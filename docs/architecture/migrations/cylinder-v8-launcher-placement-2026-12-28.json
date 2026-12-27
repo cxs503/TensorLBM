@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "base_main": "ca1a7b28a8f17a7ea782b1f51fd301453102afd6",
+  "base_main_tree": "905f2fd85d71de4b8b4276e6d8fc15639a12550e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 195,
+  "scripts_tracked_files_after": 192,
+  "entries": [
+    {
+      "old_path": "scripts/run_cylinder_v8_streamwise_clearance.sh",
+      "new_path": "benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v8_streamwise_clearance.sh",
+      "mode": "100755",
+      "original_git_blob": "9d0a81f50536f1c464eda819ca4592e512750b55",
+      "original_bytes": 1394,
+      "original_sha256": "b3da732a07f7e14032b9021226ab9c0c6804c40b5c3879820dcb37fa767814d0",
+      "candidate_git_blob": "4bf1df91be24400e4ca661f7311af2b673b4c4b3",
+      "candidate_sha256": "e27e96f73446fa4d233dbb45f5c08142072eea665ab8f0610921722322537f18",
+      "dependencies": [
+        "CUDA-enabled Torch",
+        "examples/cylinder_bfl_cv_validate.py",
+        "Optional matching V8 checkpoint"
+      ],
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ca1a7b28a8f17a7ea782b1f51fd301453102afd6/scripts/run_cylinder_v8_streamwise_clearance.sh",
+      "compatibility_command": "bash benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v8_streamwise_clearance.sh PHYSICAL_GPU_UUID"
+    },
+    {
+      "old_path": "scripts/run_cylinder_v8_assess_when_ready.sh",
+      "new_path": "benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v8_assess_when_ready.sh",
+      "mode": "100755",
+      "original_git_blob": "fb8815152ea2ceac9174f45eb6f0737d9726cec3",
+      "original_bytes": 1266,
+      "original_sha256": "aa917fd6000790887096959a5aa24187fe4a0436ab1956619ed816e16220c868",
+      "candidate_git_blob": "91ea7891555a2acd3017a1b92d18c510aeebb5d8",
+      "candidate_sha256": "9f62249ab871317843fdfefaac1e747e7c4b3f0a790bc64faae42eede63957a2",
+      "dependencies": [
+        "Linux /proc for live owner PID",
+        "Original V7/V8 result JSON pair",
+        "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_streamwise_clearance_pair.py"
+      ],
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ca1a7b28a8f17a7ea782b1f51fd301453102afd6/scripts/run_cylinder_v8_assess_when_ready.sh",
+      "compatibility_command": "bash benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v8_assess_when_ready.sh CYLINDER_V8_OWNER_PID"
+    },
+    {
+      "old_path": "scripts/run_sphere_r9_then_cylinder_v8_streamwise.sh",
+      "new_path": "benchmarks/cylinder_drag_geometry_history/tools/run_sphere_r9_then_cylinder_v8_streamwise.sh",
+      "mode": "100755",
+      "original_git_blob": "eba5c766c9ae49de9aee30c99ae7bc5aee52df16",
+      "original_bytes": 720,
+      "original_sha256": "82e8c61c443bc69b1a667929c6fec44d7e2b920f6f6749a45788827f55920ffb",
+      "candidate_git_blob": "4de7d7a1d3f7544029db21c5fe43f7227084c435",
+      "candidate_sha256": "267479d04c7e27de4f67e3d9c7cc6fdc5d39916d4ec24d96d491722323d7426d",
+      "dependencies": [
+        "Linux /proc for live owner PID",
+        "Sphere R9 predecessor",
+        "benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v8_streamwise_clearance.sh"
+      ],
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ca1a7b28a8f17a7ea782b1f51fd301453102afd6/scripts/run_sphere_r9_then_cylinder_v8_streamwise.sh",
+      "compatibility_command": "bash benchmarks/cylinder_drag_geometry_history/tools/run_sphere_r9_then_cylinder_v8_streamwise.sh SPHERE_R9_OWNER_PID PHYSICAL_GPU_UUID"
+    }
+  ],
+  "updated_consumers": [
+    "benchmarks/cylinder_drag_geometry_history/benchmark_case.json",
+    "tests/test_validation_campaign_launchers.py"
+  ],
+  "verification_scope": "Static launcher compatibility, real invalid-argument, PID and missing-input guards, links and registry. Original V7/V8 result pair and CUDA replay remain outstanding."
+}

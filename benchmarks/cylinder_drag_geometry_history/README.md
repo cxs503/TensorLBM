@@ -34,3 +34,9 @@ The [tools](tools/) compare two compatible cylinder-run JSON artifacts. The
 records the documented command inputs, original checksums and a
 [short CPU replay](evidence/cli-compatibility-2026-12-13/). The two short-run
 pairs were rejected by the original gates.
+
+The V8 streamwise-clearance launcher, its sphere-R9 queue entry and its V7/V8
+assessment watcher live in [tools](tools/). The
+[launcher placement ledger](../../docs/architecture/migrations/cylinder-v8-launcher-placement-2026-12-28.json)
+records the original commands and checksums. CUDA and the matching original V7
+and V8 result files are required for a full campaign and assessment.
