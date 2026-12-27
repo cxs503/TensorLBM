@@ -73,7 +73,7 @@ recorded, not fixed; test tolerances are not changed.
 | P | method | output |
 |---|---|---|
 | P0 | claims list + review plan | this document |
-| P1 | recompute >= 30% of the cells of each evidence table from the raw JSON | `examples/review_rvad1.py` -> `docs/evidence/review_rvad1/recompute.json` |
+| P1 | recompute >= 30% of the cells of each evidence table from the raw JSON | [review audit tool](../../development/audit/review_rvad1/review_rvad1.py) and [archived recomputation](../evidence/review_rvad1/recompute.json) |
 | P2 | re-run the four test suites, record pass/fail/skip/time per case | `docs/evidence/review_rvad1/tests.json` |
 | P3 | remote re-test: L = 120, W = 4 packed, 16 domains, AD step + gradient equivalence vs single-process 4-domain baseline (fp32 state / fp64 SDF) | `docs/evidence/review_rvad1/remote_L120.json` |
 | P4 | site-information scan of the four PRs' changed files + PR title vs task-book check | `docs/evidence/review_rvad1/scan_titles.json` |
@@ -165,7 +165,7 @@ Remote node-time used by this review: 0 (no remote job completed). Container tim
 
 ## Reproduce
 
-- Recompute: `PYTHONPATH=src python examples/review_rvad1.py` -> `docs/evidence/review_rvad1/recompute.json`.
+- Recompute: `python development/audit/review_rvad1/review_rvad1.py` writes a fresh receipt under `outputs/review_rvad1/`. The [original receipt](../evidence/review_rvad1/recompute.json) stays at its published path.
 - Tests: `PYTHONPATH=src python -m pytest tests/test_suboff_ad_fp32_gradient.py tests/test_small_k_gemm.py tests/test_suboff_ad_shard.py` (batched) -> `docs/evidence/review_rvad1/tests.json`.
 - Site scan of this review's files: container scanner, 0 hits (see the Site scan section above).
 - Remote re-measurement: not reproducible in this environment (see Open item 2).

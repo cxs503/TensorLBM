@@ -6,19 +6,18 @@ evidence JSON, recomputes the derived table cells (relative deviations, sums, sp
 per-file test counts) and compares them against the values printed in the review documents.
 Discrepancies are recorded in the output, not fixed.
 
-Output: docs/evidence/review_rvad1/recompute.json
+Default output: outputs/review_rvad1/recompute.json
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
-import os
-import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
-OUT = REPO / "docs" / "evidence" / "review_rvad1" / "recompute.json"
+REPO = Path(__file__).resolve().parents[3]
+OUT = REPO / "outputs" / "review_rvad1" / "recompute.json"
 
 
 def rel(a: float, b: float) -> float:
@@ -52,7 +51,10 @@ def check(name: str, printed: float, recomputed: float, tol: float = 5e-3) -> di
             "rel_diff": d, "match": "PASS" if d <= tol else "MISMATCH"}
 
 
-def main() -> None:
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUT)
+    output = parser.parse_args().output
     cells: list[dict] = []
     summary: dict[str, dict] = {}
 
@@ -253,16 +255,16 @@ def main() -> None:
     n_na = sum(1 for c in cells if c["match"] == "n/a")
     out = {
         "schema": "tensorlbm.review_rvad1.recompute/1",
-        "generated_by": "examples/review_rvad1.py",
+        "generated_by": Path(__file__).resolve().relative_to(REPO).as_posix(),
         "cells_total": n_cells,
         "cells_mismatch": n_mismatch,
         "cells_na": n_na,
         "summary": summary,
         "cells": cells,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=1))
-    print(f"wrote {OUT}: {n_cells} cells, {n_mismatch} mismatch, {n_na} n/a")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(out, indent=1))
+    print(f"wrote {output}: {n_cells} cells, {n_mismatch} mismatch, {n_na} n/a")
     return 0 if n_mismatch == 0 else 1
 
 

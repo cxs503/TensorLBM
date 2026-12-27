@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "source_pr": 3917,
+  "source_pr_head": "55a85d3e254426f1a2ce2f9ce8895695a6c92888",
+  "observed_main": "ca1a7b28a8f17a7ea782b1f51fd301453102afd6",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "file_moves": [
+    {
+      "old_path": "examples/review_rvad1.py",
+      "new_path": "development/audit/review_rvad1/review_rvad1.py",
+      "old_path_state": "feature branch only",
+      "original_execution_url": "https://github.com/cxs503/TensorLBM/blob/55a85d3e254426f1a2ce2f9ce8895695a6c92888/examples/review_rvad1.py",
+      "original_git_blob": "06f223af3b462492f7bb768add7a681702cb8360",
+      "original_sha256": "0bfeaa5dcf3940cd617feeccdeacd7959e661d9565834f19411c97d822a52c2c",
+      "original_bytes": 15012,
+      "candidate_sha256": "5b5e039b11afc5bbd210e33fbe66a1c49bc385bd6d88af7759e12e86d06e9bc0",
+      "compatibility_command": "python development/audit/review_rvad1/review_rvad1.py [--output PATH]",
+      "inputs": [
+        "docs/evidence/ad_shard1/",
+        "docs/evidence/cpu_compat_audit/",
+        "docs/evidence/gemm_k19/",
+        "docs/evidence/adw32/"
+      ],
+      "consumers": [
+        "docs/reviews/2026-12-ad-gemm-batch-independent-review.md",
+        "benchmarks/review_rvad1/benchmark_case.json"
+      ]
+    }
+  ],
+  "evidence_owners": [
+    {
+      "path": "docs/evidence/review_rvad1/recompute.json",
+      "role": "results",
+      "original_git_blob": "6cc37e524c0ffd3d69a69eb7ddd419168aeb9401",
+      "original_sha256": "7afdffa62d029b741e69314cbea064572989f1ad77c01dce883b98808278a10d"
+    },
+    {
+      "path": "docs/evidence/review_rvad1/remote_L120.json",
+      "role": "evidence",
+      "original_git_blob": "58f222111292b2590e11a7eed8ad6b26d51f02b6",
+      "original_sha256": "aa6701807b446d103b3a7e387c6fdc956037d20fa6ddea5bc2b4d4aeba805788"
+    },
+    {
+      "path": "docs/evidence/review_rvad1/scan_titles.json",
+      "role": "evidence",
+      "original_git_blob": "c36904545b44fcb7a420f2491149bbc4509bdd1d",
+      "original_sha256": "9548b2d6bbbe6a9cbc0125e69401c95e4bc0fdbc53a36848065c3066a8fc17f7"
+    },
+    {
+      "path": "docs/evidence/review_rvad1/tests.json",
+      "role": "evidence",
+      "original_git_blob": "bb5bdf6a7ebf2f0be99f7760e4191539e6fba798",
+      "original_sha256": "28692079f2d0f062678b2db7511a5b1027b6d2a8b9170ce8b3df3e54caf99db9"
+    }
+  ],
+  "source_governance_failure": "Repository governance job 161237181381 found four unowned review_rvad1 receipts.",
+  "verification": {
+    "scopes": [
+      "Run original and relocated review CLIs against the same tracked input files, each writing to an isolated temporary directory.",
+      "Compare all output after excluding only the generated_by path.",
+      "Report 446 cells, 0 mismatches, 0 n/a in both runs. One archived row differed from both fresh outputs solely in floating-point representation: 0.14659999999999998 versus 0.1466 node-hours (relative delta 1.8932861947905124e-16)."
+    ],
+    "scientific_remeasurement": "not_run",
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}
