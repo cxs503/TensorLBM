@@ -24,11 +24,11 @@ CROSS已读：CMB3-REGSMAG（combo_hydro 1.750541D 满窗 -5.75%）、TURB2-WALE
 ## 3. 命令与车道
 - 命令（铁律：--steps 10000 满窗；旗标与任务书逐项一致）：
   `PYTHONPATH=.:src python3 benchmarks/water_entry/single_drop/free_surface_probe.py --cells 8 --gap 0.18 --speed 0.06 --capacity --simple-exchange --release-speed 1.53 --span 4 --pool-depth 3 --u-limit 0.15 --cav-clos-alpha {0.5|0.3|0.15} --steps 10000 --out runs/K1-CAVCLOS-R2{,-a03,-a015}/result.json`（主臂另加 --planes runs/K1-CAVCLOS-R2/planes.npz）
-- 车道：SDAA 共享包装器 /root/tp-agent/cluster/sdaa_fs_probe.py 本机被 compute guard 硬拦
+- 车道：SDAA 共享包装器 `<platform>`/cluster/sdaa_fs_probe.py 本机被 compute guard 硬拦
   （120s 工具超时 + nohup/setsid 拦截；CMB3/CONT2 同款）⇒ 集群正典车道（run_compute，stage_dir=工作树，
   8 核，CMB3 先例）。包装器已最小扩展 --cav-clos-alpha 旗标（默认 0.0=位级零行为，备份 .bak.m27075）。
 - 集群账单号：cj6093（α=0.5 主臂）/ cj6094（α=0.3）/ cj6095（α=0.15）；
-  作业日志 /root/tp-agent/cluster/jobs/cj609{3,4,5}.log（rc 以日志为准——门禁 DB 的 rc 列恒 0，
+  作业日志 `<platform>`/cluster/jobs/cj609{3,4,5}.log（rc 以日志为准——门禁 DB 的 rc 列恒 0，
   系 cluster_exec c_run 未传播退出码，见 §7）。
 
 ## 4. 实测三元组（程序化取自 runs/K1-CAVCLOS-R2*/result.json，零手抄）

@@ -38,4 +38,4 @@ m26883 抢救 diff 含两处实现缺陷，本单最小修复（各 1 行级）�
 ## 5. 交付
 
 - 闭合点轨迹 (x, z vs t) 数字表 + t_close + U_close（程序化提取，零手抄）。
-- 卡落共享正典位 /root/tp-agent/drop_entry/BB/X/DIAG2-CAVCLSE.md + 树内双写。
+- 卡落共享正典位 `<platform>`/drop_entry/BB/X/DIAG2-CAVCLSE.md + 树内双写。

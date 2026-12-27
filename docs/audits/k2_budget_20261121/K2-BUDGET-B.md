@@ -114,7 +114,7 @@ python3 tools/sdaa_fs_probe_split.py collect --arm <臂名> --tree .
 python3 tools/k2_budget_verdict.py --tree .
 # 3) 图 + 交付件 + 报告
 python3 tools/k2_budget_figures.py --tree .
-python3 tools/k2_budget_card.py --tree . --card /root/tp-agent/drop_entry/BB/X/K2-BUDGET-B.md
+python3 tools/k2_budget_card.py --tree . --card <platform>/drop_entry/BB/X/K2-BUDGET-B.md
 python3 tools/k2_budget_report.py --tree . --payload /tmp/k2budget_report.json --publish
 ```
 
@@ -122,5 +122,5 @@ python3 tools/k2_budget_report.py --tree . --payload /tmp/k2budget_report.json -
 - 工件：`runs/k2budget/{result.json,run.log}`（含逐项时序 `budget_diag.rows`）、`runs/k2budget_ctrl/{result.json,run.log}`、`runs/k2budget_planes/{result.json,run.log,planes.npz}`、`runs/k2budget_verdict/{verdict.json,verdict.md}`
 - 图：`docs/audits/k2_budget_20261121/figs/*.png`
 - 预登记：`docs/audits/k2_budget_20261121/PREREG.md`
-- 锚参照（只读）：/root/tp-agent/work/m26392/runs/cavsweep/ctrl.json（锚峰深 1.4352204748 D）
+- 锚参照（只读）：`<worktree>`/runs/cavsweep/ctrl.json（锚峰深 1.4352204748 D）
 

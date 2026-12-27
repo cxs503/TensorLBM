@@ -76,4 +76,4 @@
 
 - patch 原样应用（14 行，free_surface_lbm.py L1218-1231）；另加 1 行空串门控
   （`not in (None, "")`）：共享包装器对 off 臂传空串 env，`float("")` 会崩，空串=off 语义不变。
-- 派车：/root/tp-agent/cluster/sdaa_fs_probe.py 共享包装器（--tree 工作树 + env 透传），双臂并行双卡。
+- 派车：`<platform>`/cluster/sdaa_fs_probe.py 共享包装器（--tree 工作树 + env 透传），双臂并行双卡。

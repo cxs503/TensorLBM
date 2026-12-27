@@ -27,13 +27,13 @@
   `_cav_clos = _kappa*(1+cav_clos_alpha) if cav_clos_alpha>0 else _kappa`，
   `to_liq = interface_mask & (fill > 1.0 + _cav_clos)`）。口径：对全部 INTERFACE 胞的 I→L 转换行生效
   （任务书"仅空穴壁面胞"为物理意图描述；预登记即按此接线登记）。
-- **车道**：SDAA 共享包装器 /root/tp-agent/cluster/sdaa_fs_probe.py 本机被 compute guard 硬拦
+- **车道**：SDAA 共享包装器 `<platform>`/cluster/sdaa_fs_probe.py 本机被 compute guard 硬拦
   （120s 工具超时 + nohup/setsid 拦截；CMB3/CONT2 同款）⇒ 集群正典车道（run_compute，stage_dir=工作树，
   8 核，CMB3 先例）。包装器已最小扩展 --cav-clos-alpha 旗标（默认 0.0=位级零行为，备份 .bak.m27075）。
 - **命令**（铁律 --steps 10000 满窗）：
   `PYTHONPATH=.:src python3 benchmarks/water_entry/single_drop/free_surface_probe.py --cells 8 --gap 0.18 --speed 0.06 --capacity --simple-exchange --release-speed 1.53 --span 4 --pool-depth 3 --u-limit 0.15 --cav-clos-alpha {0.5|0.3|0.15} --steps 10000 --out runs/K1-CAVCLOS-R2*/result.json`（主臂另加 --planes）
 - **集群账单号**：cj6093（α=0.5）/ cj6094（α=0.3）/ cj6095（α=0.15）；
-  作业日志 /root/tp-agent/cluster/jobs/cj609{3,4,5}.log（rc 以日志为准，见 ⑤）。
+  作业日志 `<platform>`/cluster/jobs/cj609{3,4,5}.log（rc 以日志为准，见 ⑤）。
 - **分析**：tools/k1r2_analyze.py（三元组+预登记判定，零手抄）+ tools/k1r2_figures.py（图）。
 
 ## ③ 计算结果（程序化注入，零手抄）

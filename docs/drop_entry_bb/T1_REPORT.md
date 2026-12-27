@@ -31,7 +31,7 @@ python -m benchmarks.water_entry.single_drop.score --output runs/t1_score.json r
 
 ## 4. 异议节（处方缺陷，仍按处方实现）
 ① 成本节命令用 `--n`，实际 CLI flag 是 `--cells`（run.py L287）；照抄 `--n` 直接报错。
-② 成本节 `cd /root/tp-agent/work/m26266` 指向他人工作树；本单在本树 m26277 执行。
+② 成本节 `cd <worktree>` 指向他人工作树；本单在本树 m26277 执行。
 ③ 处方指「run() L101/L103 默认值」，run() 签名无默认值；实际默认在 CLI L288/289（本单改 CLI 默认）。
 ④ score.py 的 numeric_pass/converged 对双相路径**结构性不可达**：run.py 不输出 side_view_measurement → camera_error=None → numeric_pass 恒 False（score.py L120-128、L212-235）。
 ⑤ volume_drift 门（1e-4，phi 和）对界面宽度**非不变量**：width↑ 系统性抬高 phi 和漂移（n=8：6.3e-4/ms vs 基线 1.5e-4/ms，约 4×），风险①在 n=8 兑现。

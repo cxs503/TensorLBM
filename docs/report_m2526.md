@@ -34,7 +34,7 @@
 - 本单 = 自主工时，扫描**全只读**。
 
 **扫描对象（据原单声明）**：
-1. `/root/tp-agent/proposals/` **提案池**（p1–p…）；
+1. `<platform>/proposals/` **提案池**（p1–p…）；
 2. `GET /api/v1/tensor/reports?limit=20` 的**「局限/待办」节**；
 3. **guide_track**（guide tracker）。
 

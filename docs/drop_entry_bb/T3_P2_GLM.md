@@ -21,7 +21,7 @@
 
 ## 4. 成本
 最小验证跑（8 cells/D 单档先证存活；probe 退出码 0 当且仅当 window_complete 且 geometric_volume_drift≤tol，A2§2b）：
-cd /root/tp-agent/work/m26271/benchmarks/water_entry/single_drop && python free_surface_probe.py --cells 8 --capacity --nearest-surface --span 6.0 --pool-depth 4.0 --out /tmp/p2_glm_cal8.json && python score.py /tmp/p2_glm_cal8.json --output /tmp/p2_glm_score8.json
+cd `<worktree>`/benchmarks/water_entry/single_drop && python free_surface_probe.py --cells 8 --capacity --nearest-surface --span 6.0 --pool-depth 4.0 --out /tmp/p2_glm_cal8.json && python score.py /tmp/p2_glm_cal8.json --output /tmp/p2_glm_score8.json
 第二档（收敛门）：python free_surface_probe.py --cells 12 --capacity --nearest-surface --span 6.0 --pool-depth 4.0 --out /tmp/p2_glm_cal12.json && python score.py /tmp/p2_glm_cal8.json /tmp/p2_glm_cal12.json --output /tmp/p2_glm_score.json
 判读：out JSON stop_reason=window_complete、postcontact_healthy_ms≥10.394；score status=eligible_for_review 为全门通过。
 

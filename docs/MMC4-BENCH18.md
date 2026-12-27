@@ -17,9 +17,9 @@
 
 | 数据源 | 路径 | 内容 |
 |--------|------|------|
-| 实验 | `/root/tp-agent/work/m26747/benchmarks/water_entry/single_drop/fig5_experiment.csv` | 18 测点，Santini case-3，D=2.27mm, U=1.40m/s, Re=3715, We=62.1, Fr=88 |
-| 仿真 | `/root/tp-agent/work/m26693/runs/KERN-A-R2/result.json` | 2017 步，peak=1.3701D@22.947ms，window_complete 24.552ms |
-| 仿真日志 | `/root/tp-agent/work/m26693/runs/KERN-A-R2/run.log` | arm=KERN-A-R2 card=0 commit=badf6b70c steps=10000 |
+| 实验 | `<worktree>/benchmarks/water_entry/single_drop/fig5_experiment.csv` | 18 测点，Santini case-3，D=2.27mm, U=1.40m/s, Re=3715, We=62.1, Fr=88 |
+| 仿真 | `<worktree>/runs/KERN-A-R2/result.json` | 2017 步，peak=1.3701D@22.947ms，window_complete 24.552ms |
+| 仿真日志 | `<worktree>/runs/KERN-A-R2/run.log` | arm=KERN-A-R2 card=0 commit=badf6b70c steps=10000 |
 | 基线锚 | MMC3-RUNSDIFF.md | ctrl 1.4352D@11.091ms (abs) / 10.543ms (pc)，实验 1.857434D@10.394ms (pc) |
 
 **时轴口径**：实验 CSV 的 `time_ms` 为 post-contact (pc) 口径；仿真 `history.time_ms` 为 absolute (abs) 口径。两轴差 = contact 时刻 0.547ms（step 45 × dt）。仿真时间已转换：`t_pc = t_abs - 0.547`。
@@ -148,9 +148,9 @@
 
 | 产物 | 路径 |
 |------|------|
-| 残差图 | `/root/tp-agent/work/m26747/bench18_residual.png` |
-| 分析脚本 | `/root/tp-agent/work/m26747/analyze_bench18.py` |
-| 草稿 | `/root/tp-agent/work/m26747/MMC4-BENCH18.draft.md` |
+| 残差图 | `<worktree>/bench18_residual.png` |
+| 分析脚本 | `<worktree>/analyze_bench18.py` |
+| 草稿 | `<worktree>/MMC4-BENCH18.draft.md` |
 
 ## 局限
 

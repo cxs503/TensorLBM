@@ -8,7 +8,7 @@
 ## Findings
 1. **Report**: `tensor_reports.report_id` is NULL. No paper-level report was published.
 2. **Commit**: `result.head_commit` is NULL. No code was committed.
-3. **Worktree**: `/root/tp-agent/work/m23191` does not exist (recycled).
+3. **Worktree**: `<worktree>` does not exist (recycled).
 4. **Benchmark**: `tensor_benchmark_cases` has 0 rows for anchor `XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY`.
 5. **Quality Gate**: `server_quality_audit.gate_valid` is false.
 

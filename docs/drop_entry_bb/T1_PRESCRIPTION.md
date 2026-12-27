@@ -28,7 +28,7 @@ Mach 基线（门限 0.3 的余量），使触水后 1~15 ms 的 `health_limit`/
 ## 4. 成本
 最小验证跑（可直跑命令行，双相入口 run.py）：
 ```
-cd /root/tp-agent/work/m26266
+cd <worktree>
 python -m benchmarks.water_entry.single_drop.run --n 12 --speed 0.03 --width 6.0 --out runs/t1_cac_w6_s03.json
 python -m benchmarks.water_entry.single_drop.run --n 8  --speed 0.03 --width 6.0 --out runs/t1_cac_w6_s03_n8.json
 python -m benchmarks.water_entry.single_drop.score --output runs/t1_score.json runs/t1_cac_w6_s03.json runs/t1_cac_w6_s03_n8.json
