@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "base_main": "0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e",
+  "base_main_tree": "36a7b60d86ad98287c6e8797f2618193f99edfb6",
+  "verified_with_mn_r3_governance_base": "57f700cc964c29b270db867a7f6f8b8e2059d560",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 195,
+  "scripts_tracked_files_after": 189,
+  "entries": [
+    {
+      "old_path": "scripts/build_ship_wind_database.py",
+      "new_path": "development/verification/in38_n04_ship_wind/build_ship_wind_database.py",
+      "git_mode": "100644",
+      "original_git_blob": "24b37274e4eda4397446419b897dd3f9689bb8dd",
+      "original_sha256": "b37a882f16b3eef7bd0f98c668d7f7991a04d98933a43acd7518240eb5dccefe",
+      "original_size_bytes": 29703,
+      "candidate_git_blob": "562d627f7e0ce75ed3bab449fba19568a3e03627",
+      "candidate_sha256": "0935f4df2602fd57b3ea458c012da8f77472100fbf31a8707158ac2384837991",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/build_ship_wind_database.py",
+      "compatibility_command": "PYTHONPATH=src python development/verification/in38_n04_ship_wind/build_ship_wind_database.py",
+      "dependencies": [
+        "Original IN38-N04 run files under runs/in38_n04/raw",
+        "NumPy and Matplotlib"
+      ],
+      "path_edits": [
+        {
+          "old_text": "os.path.dirname(os.path.dirname(os.path.abspath(__file__)))",
+          "new_text": "os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))",
+          "count": 1
+        },
+        {
+          "old_text": "scripts/run_ship_wind_campaign.py",
+          "new_text": "development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_ship_wind_batch.py",
+      "new_path": "development/verification/in38_n04_ship_wind/run_ship_wind_batch.py",
+      "git_mode": "100644",
+      "original_git_blob": "e580ba746310afeee5492b904ef2cc1184ce3236",
+      "original_sha256": "616bef81aa8008dc95072f995374620dea4da4dcabe249d4bd1c23cb7844f53b",
+      "original_size_bytes": 6025,
+      "candidate_git_blob": "e6f7535292b06eb2d19d720524da2cf38dd1c61d",
+      "candidate_sha256": "540bd8b55ded9a7b15676c84e6c2cb9f5f6436980806d56d9414adb18197b161",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_ship_wind_batch.py",
+      "compatibility_command": "PYTHONPATH=src python development/verification/in38_n04_ship_wind/run_ship_wind_batch.py",
+      "dependencies": [
+        "Original IN38-N04 run files under runs/in38_n04/raw",
+        "development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py",
+        "Linux nice"
+      ],
+      "path_edits": [
+        {
+          "old_text": "os.path.dirname(os.path.dirname(os.path.abspath(__file__)))",
+          "new_text": "os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))",
+          "count": 1
+        },
+        {
+          "old_text": "scripts/run_ship_wind_batch.py",
+          "new_text": "development/verification/in38_n04_ship_wind/run_ship_wind_batch.py",
+          "count": 2
+        },
+        {
+          "old_text": "os.path.join(HERE, \"scripts\",",
+          "new_text": "os.path.join(HERE, \"development/verification/in38_n04_ship_wind\",",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_ship_wind_campaign.py",
+      "new_path": "development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py",
+      "git_mode": "100644",
+      "original_git_blob": "cebaa2358b7bcfe6928d70b86f6daf039054c628",
+      "original_sha256": "d0e9d77a2c30b7a60c37ff3c3bfa9c0e454a28cbbc43d584697f82fd1e18a99e",
+      "original_size_bytes": 9978,
+      "candidate_git_blob": "6cb8f5cbeb215ca7ee0cfb84b865341d45edd755",
+      "candidate_sha256": "c1a94436740fcfcf5b23644ccbb2ba1271248d2291d9059686d05b8aea4bca00",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_ship_wind_campaign.py",
+      "compatibility_command": "PYTHONPATH=src python development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py",
+      "dependencies": [
+        "Original IN38-N04 run files under runs/in38_n04/raw",
+        "development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py (restart prolongation)",
+        "NumPy and PyTorch"
+      ],
+      "path_edits": [
+        {
+          "old_text": "os.path.dirname(os.path.dirname(os.path.abspath(__file__)))",
+          "new_text": "os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))",
+          "count": 1
+        },
+        {
+          "old_text": "scripts/run_ship_wind_campaign.py",
+          "new_text": "development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py",
+          "count": 2
+        },
+        {
+          "old_text": "os.path.join(HERE, \"scripts\")",
+          "new_text": "os.path.join(HERE, \"development/verification/p16_n7_lng_wind_load\")",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/build_wind_campaign.py",
+      "new_path": "development/verification/p16_n7_lng_wind_load/build_wind_campaign.py",
+      "git_mode": "100644",
+      "original_git_blob": "aa0d5b7062617670dfaa43e7a7504e30adf613dd",
+      "original_sha256": "06edd0031ecd87c05f258eed26f9f526a0a3bd2577aa47ff0bd1d465873dddee",
+      "original_size_bytes": 29423,
+      "candidate_git_blob": "936a86593c7f8092aff5d265c732a87e00908df5",
+      "candidate_sha256": "d185f4d7cf937ca70324bf0b8e130b21c9c7e248cabd431a51bd22be07f1791c",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/build_wind_campaign.py",
+      "compatibility_command": "PYTHONPATH=src python development/verification/p16_n7_lng_wind_load/build_wind_campaign.py",
+      "dependencies": [
+        "Original P16-N7 outputs under runs/p16n7 and artifacts/p16n7, as applicable",
+        "NumPy and Matplotlib"
+      ],
+      "path_edits": [
+        {
+          "old_text": "os.path.dirname(os.path.dirname(os.path.abspath(__file__)))",
+          "new_text": "os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))",
+          "count": 1
+        },
+        {
+          "old_text": "scripts/run_lng_wind_load.py",
+          "new_text": "development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/inject_wind_table.py",
+      "new_path": "development/verification/p16_n7_lng_wind_load/inject_wind_table.py",
+      "git_mode": "100644",
+      "original_git_blob": "59547a2959aaa6832d3af5ca7d5b4504362ddf98",
+      "original_sha256": "eb3ec6d33591c44b465fd71cee3e3b0491ac4fd157b2d8e7b87b8790dcb6d7fb",
+      "original_size_bytes": 9281,
+      "candidate_git_blob": "6c0623302536daf85604975fc12e72b09397fc05",
+      "candidate_sha256": "6429b2ac051b27eaeae1636f2b0bf344ffa47ef956109f53436b9e61057809b9",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/inject_wind_table.py",
+      "compatibility_command": "PYTHONPATH=src python development/verification/p16_n7_lng_wind_load/inject_wind_table.py",
+      "dependencies": [
+        "Original P16-N7 outputs under runs/p16n7 and artifacts/p16n7, as applicable",
+        "Live ship-platform endpoint for integration, not used during placement tests"
+      ],
+      "path_edits": [
+        {
+          "old_text": "os.path.dirname(os.path.dirname(os.path.abspath(__file__)))",
+          "new_text": "os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))",
+          "count": 1
+        },
+        {
+          "old_text": "scripts/inject_wind_table.py",
+          "new_text": "development/verification/p16_n7_lng_wind_load/inject_wind_table.py",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_lng_wind_load.py",
+      "new_path": "development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py",
+      "git_mode": "100644",
+      "original_git_blob": "af151261c6f7f3aea86589840f39dcd5c9d2bcb1",
+      "original_sha256": "cab8fc9e64f28e7b8c31b9865ab3dd65aec57cfd131b2f9315d810a38ce62506",
+      "original_size_bytes": 8938,
+      "candidate_git_blob": "35ca9c683921e4e95a873abfb68becbfb79249b4",
+      "candidate_sha256": "34c06aca3f6a4470360dce94aa84a80d41c37434faccec0acec1e76a6a88ff8f",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_lng_wind_load.py",
+      "compatibility_command": "PYTHONPATH=src python development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py",
+      "dependencies": [
+        "Original P16-N7 outputs under runs/p16n7 and artifacts/p16n7, as applicable",
+        "NumPy and PyTorch"
+      ],
+      "path_edits": [
+        {
+          "old_text": "os.path.dirname(os.path.dirname(os.path.abspath(__file__)))",
+          "new_text": "os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))",
+          "count": 1
+        },
+        {
+          "old_text": "scripts/run_lng_wind_load.py",
+          "new_text": "development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "updated_callers": [
+    {
+      "path": "scripts/verify_wall_model_usability.py",
+      "git_mode": "100644",
+      "original_git_blob": "e52aedb1c00c0e31be3f7e4f5b47e7aacc477412",
+      "original_sha256": "e316796f6dfef39815716f737b7ff8b8e63364b70346c745ccd43c4f18501b47",
+      "original_size_bytes": 28466,
+      "candidate_git_blob": "64de932605a02fc2db7db1213b8b47118001917f",
+      "candidate_sha256": "b46ef567bbc254f27bd7be5546ba88e55fd0c770e090c2a8d83b7742e210dd9c",
+      "path_edits": [
+        {
+          "old_text": "run scripts/run_ship_wind_campaign.py",
+          "new_text": "run development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "published_reports": [
+    {
+      "path": "docs/IN38_N04_SHIP_WIND_HYBRID.md",
+      "original_sha256": "4428d944fc615ef2d6879c5718e305342feb94cf4732ef6a87f1a5f3eff8cd8d",
+      "stable_url": "https://github.com/cxs503/TensorLBM/blob/main/docs/IN38_N04_SHIP_WIND_HYBRID.md"
+    },
+    {
+      "path": "docs/P16_N7_LNG_WIND_LOAD.md",
+      "original_sha256": "4baea92fd9bc0ac70e518668b47e5005c572e11fee0ef5cc5bac0f6a688bc195",
+      "stable_url": "https://github.com/cxs503/TensorLBM/blob/main/docs/P16_N7_LNG_WIND_LOAD.md"
+    }
+  ],
+  "verification_limits": [
+    "Original wind run JSON and restart files are not tracked in the inspected tree.",
+    "The archived renderers and their published output remain byte-identical.",
+    "The P16-N7 builder records the new driver path for future summaries. Archived outputs keep the original path.",
+    "Scientific reruns and live platform integration were outside this directory migration."
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

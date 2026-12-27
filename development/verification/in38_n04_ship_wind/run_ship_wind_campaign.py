@@ -7,11 +7,11 @@ balance and timing, plus an optional restartable ``.npz`` state file.
 
 Examples
 --------
-    python scripts/run_ship_wind_campaign.py --ship container --angle 90 \
+    python development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py --ship container --angle 90 \
         --dx 2.5 --steps 1600 --avg-from 800 --out runs/in38_n04/container_090.json
 
     # canonical bluff-body anchor (cube, Re based on the side length)
-    python scripts/run_ship_wind_campaign.py --case cube --re 20000 --cells 12 \
+    python development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py --case cube --re 20000 --cells 12 \
         --steps 800 --avg-from 400 --out runs/in38_n04/cube_re20000.json
 """
 
@@ -26,7 +26,7 @@ import time
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
 if os.path.join(HERE, "src") not in sys.path:
     sys.path.insert(0, os.path.join(HERE, "src"))
 
@@ -139,7 +139,7 @@ def main() -> int:
     setup_s = time.time() - t0
 
     if args.init_from:
-        sys.path.insert(0, os.path.join(HERE, "scripts"))
+        sys.path.insert(0, os.path.join(HERE, "development/verification/p16_n7_lng_wind_load"))
         from run_lng_wind_load import prolongate  # type: ignore
 
         prolongate(solver, dict(np.load(args.init_from, allow_pickle=False)))
