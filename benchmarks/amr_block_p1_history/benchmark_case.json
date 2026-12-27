@@ -1,0 +1,30 @@
+{
+  "scope": "Historical P1 two-level D3Q19 block refinement engineering receipts and a D=16 coarse sphere throughput smoke run.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "scope": "Original engineering records retain their individual methods and limitations. The Re=100 refined-shell versus uniform-fine accuracy comparison and SUBOFF shell validation are outstanding."
+  },
+  "source": [
+    "src/tensorlbm/amr_block.py",
+    "examples/amr_block_evidence.py",
+    "examples/amr_block_sphere.py",
+    "tests/test_amr_block.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/amr_block_p1_history/README.md",
+    "docs/amr_block.md"
+  ],
+  "reference_files": [],
+  "references": [],
+  "results": [
+    "docs/evidence/amr_p1/conservation.json",
+    "docs/evidence/amr_p1/convergence.json",
+    "docs/evidence/amr_p1/equivalence.json",
+    "docs/evidence/amr_p1/poiseuille.json",
+    "docs/evidence/amr_p1/sphere_coarse_d16_smoke.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m35627-amr-p1-governance-2026-12-27.json"
+  ]
+}

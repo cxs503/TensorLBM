@@ -271,7 +271,10 @@ def run_case(args) -> dict:
             hist.append({"step": done_step, "fx": ckpt_last_fx, "cd": ckpt_last_fx / dpS})
             hist.sort(key=lambda e: e["step"])
         start_step = done_step + 1
-        print(f"[resume] loaded {ckpt_path} at step {done_step}; continuing from {start_step}", flush=True)
+        print(
+            f"[resume] loaded {ckpt_path} at step {done_step}; continuing from {start_step}",
+            flush=True,
+        )
     else:
         # Initial condition: uniform flow (equilibrium) everywhere.
         ones = torch.ones(nz, ny, nx, dtype=torch.float32, device=dev)
@@ -292,7 +295,9 @@ def run_case(args) -> dict:
     diverged_at = None
     last_fx = float("nan")
     t0 = time.time()
-    print(f"[LBM-SPHERE-DRAG-SN-R3] D={D} Re={Re} tau={tau} nu={nu:.5f} u_in={u_in:.5f}", flush=True)
+    print(
+        f"[LBM-SPHERE-DRAG-SN-R3] D={D} Re={Re} tau={tau} nu={nu:.5f} u_in={u_in:.5f}", flush=True
+    )
     print(f"  domain={nx}x{ny}x{nz} (x,y,z)  solid={n_solid}  bfl_links={n_links}", flush=True)
     print(
         f"  blockage={math.pi * R * R / (ny * nz) * 100:.2f}%  steps={steps} "

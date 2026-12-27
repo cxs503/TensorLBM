@@ -11,7 +11,6 @@ Writes:
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
 import matplotlib
@@ -43,17 +42,26 @@ def fig_convergence() -> None:
 
     fig, ax = plt.subplots(figsize=(8.0, 5.0), dpi=150)
     ax.plot(steps, cds, "-", color="tab:blue", lw=1.6, label="R3 BFL ledger Cd (sampled /50 steps)")
-    ax.axhline(ref, color="tab:red", lw=1.4, ls="-",
-               label=f"Schiller-Naumann ref = {ref:.4f}")
-    ax.axhline(SPEC_REF, color="tab:red", lw=1.0, ls=":",
-               label=f"R3 spec sheet value = {SPEC_REF}")
-    ax.axhline(TIER_D40, color="tab:green", lw=1.0, ls="--",
-               label=f"verified tier D=40 (GPU) = {TIER_D40:.4f}")
-    ax.axhline(TIER_D60, color="tab:olive", lw=1.0, ls="--",
-               label=f"verified tier D=60 (GPU) = {TIER_D60:.4f}")
+    ax.axhline(ref, color="tab:red", lw=1.4, ls="-", label=f"Schiller-Naumann ref = {ref:.4f}")
+    ax.axhline(SPEC_REF, color="tab:red", lw=1.0, ls=":", label=f"R3 spec sheet value = {SPEC_REF}")
+    ax.axhline(
+        TIER_D40,
+        color="tab:green",
+        lw=1.0,
+        ls="--",
+        label=f"verified tier D=40 (GPU) = {TIER_D40:.4f}",
+    )
+    ax.axhline(
+        TIER_D60,
+        color="tab:olive",
+        lw=1.0,
+        ls="--",
+        label=f"verified tier D=60 (GPU) = {TIER_D60:.4f}",
+    )
     ax.axhspan(ref * 0.92, ref * 1.08, color="tab:red", alpha=0.08, label="8% tolerance band")
-    ax.axhline(cd, color="k", lw=0.8, ls="-.",
-               label=f"R3 window mean = {cd:.4f} ({rel * 100:+.2f}%)")
+    ax.axhline(
+        cd, color="k", lw=0.8, ls="-.", label=f"R3 window mean = {cd:.4f} ({rel * 100:+.2f}%)"
+    )
     ax.set_xlabel("LBM step")
     ax.set_ylabel("Drag coefficient $C_d$")
     ax.set_title(

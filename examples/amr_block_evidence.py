@@ -97,9 +97,7 @@ def run_equivalence(steps=20, nc=8, tau_c=0.8):
     for mode in ("fine_periodic", "coarse_interp"):
         amr = BlockAMR(
             coarse0,
-            BlockAMRConfig(
-                box=Box(0, nc, 0, nc, 0, nc), tau_coarse=tau_c, ghost_mode=mode
-            ),
+            BlockAMRConfig(box=Box(0, nc, 0, nc, 0, nc), tau_coarse=tau_c, ghost_mode=mode),
         )
         amr.set_fine_state(fine0)
         ref = fine0.clone()
@@ -136,8 +134,16 @@ def run_conservation(steps=60, nc=16, tau_c=0.8):
             "min_population": diag["min_population"],
             "final_max_velocity": float(u.abs().max()),
         }
-    exact = float(tg((nc, nc, nc), 1.0, float(steps), (tau_c - 0.5) / 3.0, length=float(nc)).abs().max())
-    return {"steps": steps, "coarse_cells": nc**3, "box": [4, 12, 4, 12, 4, 12], "exact_max_velocity": exact, "runs": results}
+    exact = float(
+        tg((nc, nc, nc), 1.0, float(steps), (tau_c - 0.5) / 3.0, length=float(nc)).abs().max()
+    )
+    return {
+        "steps": steps,
+        "coarse_cells": nc**3,
+        "box": [4, 12, 4, 12, 4, 12],
+        "exact_max_velocity": exact,
+        "runs": results,
+    }
 
 
 def run_convergence(steps=50, tau_c=0.8):
@@ -146,7 +152,9 @@ def run_convergence(steps=50, tau_c=0.8):
     for nc, box in ((16, Box(4, 12, 4, 12, 4, 12)), (24, Box(6, 18, 6, 18, 6, 18))):
         t0 = time.time()
         amr = setup(nc, box, tau_c, torch.float64)
-        ref = equilibrium(*tg((2 * nc, 2 * nc, 2 * nc), 0.5, 0.0, 0.0, with_density=True, length=float(nc)))
+        ref = equilibrium(
+            *tg((2 * nc, 2 * nc, 2 * nc), 0.5, 0.0, 0.0, with_density=True, length=float(nc))
+        )
         for _ in range(steps):
             amr.step()
             for _ in range(2):
@@ -211,7 +219,10 @@ def run_poiseuille(steps=400, height=8, tau_c=0.8, g=1e-4):
                     (torch.tensor([0]),), torch.full((1, nz, height, nx), g, dtype=torch.float64)
                 ),
                 # the lattice acceleration scales with dt: g_f = g_c / 2
-                fine_force=torch.zeros((3, 2 * box.shape[0] + 2, 2 * box.shape[1] + 2, 2 * box.shape[2] + 2), dtype=torch.float64).index_put_(
+                fine_force=torch.zeros(
+                    (3, 2 * box.shape[0] + 2, 2 * box.shape[1] + 2, 2 * box.shape[2] + 2),
+                    dtype=torch.float64,
+                ).index_put_(
                     (torch.tensor([0]),),
                     torch.full(
                         (1, 2 * box.shape[0] + 2, 2 * box.shape[1] + 2, 2 * box.shape[2] + 2),
@@ -263,9 +274,7 @@ def run_poiseuille(steps=400, height=8, tau_c=0.8, g=1e-4):
                 "placement": label,
                 "block": [box.z0, box.z1, box.y0, box.y1, box.x0, box.x1],
                 "steps": steps,
-                "block_rel_l2_error": float(
-                    ((u_comp - exact_f) ** 2).sum() / (exact_f**2).sum()
-                )
+                "block_rel_l2_error": float(((u_comp - exact_f) ** 2).sum() / (exact_f**2).sum())
                 ** 0.5,
                 "uniform_fine_rel_l2_error": float(
                     ((u_fine - exact_f) ** 2).sum() / (exact_f**2).sum()
@@ -284,7 +293,9 @@ def run_poiseuille(steps=400, height=8, tau_c=0.8, g=1e-4):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("what", choices=("equivalence", "conservation", "convergence", "poiseuille"))
+    parser.add_argument(
+        "what", choices=("equivalence", "conservation", "convergence", "poiseuille")
+    )
     parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args()
     torch.set_num_threads(args.threads)

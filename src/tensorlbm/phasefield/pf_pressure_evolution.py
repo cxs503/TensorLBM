@@ -259,9 +259,7 @@ def mrt_relax(
     return torch.tensordot(moments_inv, s, dims=([1], [0]))
 
 
-def viscous_lambda(
-    relax: torch.Tensor, st: Stencil, *, dtype=None, device=None
-) -> torch.Tensor:
+def viscous_lambda(relax: torch.Tensor, st: Stencil, *, dtype=None, device=None) -> torch.Tensor:
     """``lambda`` with ``1`` everywhere except the two viscous moments."""
     lam = torch.ones(
         (st.q,) + tuple(relax.shape),
@@ -385,8 +383,7 @@ class PFPressureEvolution:
         m = torch.tensor(D2Q9_MOMENTS, dtype=self.dtype, device=self.device)
         self._moments = m
         self._moments_inv = torch.linalg.inv(m)
-        self.f = torch.zeros((self.st.q,) + tuple(self.shape), dtype=self.dtype,
-                             device=self.device)
+        self.f = torch.zeros((self.st.q,) + tuple(self.shape), dtype=self.dtype, device=self.device)
         self.h = torch.zeros_like(self.f)
 
     # -- derived fields -------------------------------------------------
@@ -425,8 +422,13 @@ class PFPressureEvolution:
         nb = _neighbours(phi, self.st)
         grad = isotropic_gradient(phi, self.st, nb)
         mu = chem_potential(
-            phi, self.st, sigma=self.sigma, width=self.width,
-            phi_h=self.phi_h, phi_l=self.phi_l, nb=nb,
+            phi,
+            self.st,
+            sigma=self.sigma,
+            width=self.width,
+            phi_h=self.phi_h,
+            phi_l=self.phi_l,
+            nb=nb,
         )
         return phi, nb, grad, mu
 
@@ -437,8 +439,12 @@ class PFPressureEvolution:
         )
 
     def velocity(
-        self, phi: torch.Tensor | None = None, body: tuple[torch.Tensor, ...] | None = None,
-        *, grad: tuple[torch.Tensor, ...] | None = None, mu: torch.Tensor | None = None,
+        self,
+        phi: torch.Tensor | None = None,
+        body: tuple[torch.Tensor, ...] | None = None,
+        *,
+        grad: tuple[torch.Tensor, ...] | None = None,
+        mu: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, ...]:
         phi = self.phi if phi is None else phi
         if grad is None or mu is None:
@@ -455,7 +461,9 @@ class PFPressureEvolution:
 
     # -- initialization -------------------------------------------------
     def initialize(
-        self, phi0: torch.Tensor, u0: tuple[torch.Tensor, ...] | None = None,
+        self,
+        phi0: torch.Tensor,
+        u0: tuple[torch.Tensor, ...] | None = None,
         body: tuple[torch.Tensor, ...] | None = None,
     ) -> None:
         """Initialize h at equilibrium and f with zero physical pressure.
@@ -467,15 +475,14 @@ class PFPressureEvolution:
         phi0 = phi0.to(dtype=self.dtype, device=self.device)
         if tuple(phi0.shape) != tuple(self.shape):
             raise ValueError(f"phi0 shape {tuple(phi0.shape)} != {self.shape}")
-        self.h = torch.zeros((self.st.q,) + tuple(phi0.shape), dtype=self.dtype,
-                             device=self.device)
+        self.h = torch.zeros((self.st.q,) + tuple(phi0.shape), dtype=self.dtype, device=self.device)
         self.f = torch.zeros_like(self.h)
         self.step_count = 0
         # mass is tracked over fluid nodes only when a wall mask is installed, so
         # the reference value must be taken the same way (otherwise the wall rows
         # appear as an instant mass jump at the first step)
-        _phi_ref = phi0 if self.solid is None else torch.where(
-            self.solid, torch.zeros_like(phi0), phi0
+        _phi_ref = (
+            phi0 if self.solid is None else torch.where(self.solid, torch.zeros_like(phi0), phi0)
         )
         self.mass0 = float(_phi_ref.sum().item())
 
@@ -483,8 +490,13 @@ class PFPressureEvolution:
         nb = _neighbours(phi0, self.st)
         grad = isotropic_gradient(phi0, self.st, nb)
         mu = chem_potential(
-            phi0, self.st, sigma=self.sigma, width=self.width,
-            phi_h=self.phi_h, phi_l=self.phi_l, nb=nb,
+            phi0,
+            self.st,
+            sigma=self.sigma,
+            width=self.width,
+            phi_h=self.phi_h,
+            phi_l=self.phi_l,
+            nb=nb,
         )
         explicit_velocity = u0 is not None
         if u0 is None:
@@ -513,17 +525,12 @@ class PFPressureEvolution:
 
         if explicit_velocity:
             rho = self.density(phi0)
-            self.f = self.f + gbar_equilibrium(
-                gamma, torch.zeros_like(phi0), rho, self.st
-            )
+            self.f = self.f + gbar_equilibrium(gamma, torch.zeros_like(phi0), rho, self.st)
             # Correct only zeroth and first moments. Directional interface
             # discretization need not reproduce their continuum identities.
             recovered = velocity(self.momentum(), rho, mu, grad, body)
-            dp = -pressure_from_populations(
-                self.f.sum(0), grad, u0, self.rho_h, self.rho_l
-            )
-            dm = tuple(rho * (target - got) / 3.0
-                       for target, got in zip(u0, recovered))
+            dp = -pressure_from_populations(self.f.sum(0), grad, u0, self.rho_h, self.rho_l)
+            dm = tuple(rho * (target - got) / 3.0 for target, got in zip(u0, recovered))
             self.f = self.f + w * (
                 dp.unsqueeze(0)
                 + 3.0 * _cdot(self.st, dm, ndim, dtype=self.dtype, device=self.device)
@@ -531,8 +538,11 @@ class PFPressureEvolution:
 
     @staticmethod
     def tanh_drop(
-        shape: tuple[int, int], radius: float, width: float,
-        center: tuple[float, float] | None = None, inside: bool = True,
+        shape: tuple[int, int],
+        radius: float,
+        width: float,
+        center: tuple[float, float] | None = None,
+        inside: bool = True,
     ) -> torch.Tensor:
         """``phi = 1/2 [1 -/+ tanh(2 (r - R)/W)]`` (the reference model's init)."""
         ny, nx = shape
@@ -618,8 +628,7 @@ class PFPressureEvolution:
         self.solid = solid
         if wall_velocity is None:
             self.wall_velocity = tuple(
-                torch.zeros(self.shape, dtype=self.dtype, device=self.device)
-                for _ in range(2)
+                torch.zeros(self.shape, dtype=self.dtype, device=self.device) for _ in range(2)
             )
         else:
             self.wall_velocity = tuple(
@@ -715,9 +724,7 @@ class PFPressureEvolution:
             phi_wall = torch.where(fill, acc / torch.clamp(cnt, min=1e-30), phi_wall)
             known = known | fill
         phi_wall = torch.where(self.solid, phi_wall, phi)
-        w = st.W.to(dtype=self.dtype, device=self.device).view(
-            st.q, *([1] * phi.dim())
-        )
+        w = st.W.to(dtype=self.dtype, device=self.device).view(st.q, *([1] * phi.dim()))
         self.h = torch.where(self.solid.unsqueeze(0), w * phi_wall.unsqueeze(0), self.h)
 
     def step(self, body: tuple[torch.Tensor, ...] | None = None) -> None:

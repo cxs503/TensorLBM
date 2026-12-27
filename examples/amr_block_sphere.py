@@ -36,7 +36,6 @@ from tensorlbm.amr_block import (
     collide_bgk,
     convective_tau,
     d3q19_equilibrium,
-    d3q19_moments,
     momentum_exchange_force,
     stream_pull,
 )
@@ -116,7 +115,10 @@ def run_uniform(
             samples.append(float(force[0]))
         if step % max(1, steps // 10) == 0:
             cd_now = float(force[0]) / (0.5 * 1.0 * u_in * u_in * area)
-            print(f"  [{case}] step {step}/{steps} Cd={cd_now:.4f} t={time.time() - t0:.1f}s", flush=True)
+            print(
+                f"  [{case}] step {step}/{steps} Cd={cd_now:.4f} t={time.time() - t0:.1f}s",
+                flush=True,
+            )
     if checkpoint is not None:
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"step": end, "f": f}, checkpoint)
@@ -171,7 +173,11 @@ def run_amr(
     box = Box(cz - half, cz + half, cy - half, cy + half, cx - half, cx + half)
     bz, by, bx = box.shape
     fine_shape = (2 * bz + 2, 2 * by + 2, 2 * bx + 2)
-    fine_centre = (2 * (centre[0] - box.z0) + 1, 2 * (centre[1] - box.y0) + 1, 2 * (centre[2] - box.x0) + 1)
+    fine_centre = (
+        2 * (centre[0] - box.z0) + 1,
+        2 * (centre[1] - box.y0) + 1,
+        2 * (centre[2] - box.x0) + 1,
+    )
     fine_solid = sphere_solid(fine_shape, fine_centre, float(d), device)
     fine_solid[0] = False
     fine_solid[-1] = False
@@ -226,7 +232,9 @@ def run_amr(
             samples.append(float(force[0]))
         if step % max(1, steps // 10) == 0:
             cd_now = float(force[0]) / (0.5 * 1.0 * u_in * u_in * area)
-            print(f"  [amr] step {step}/{steps} Cd={cd_now:.4f} t={time.time() - t0:.1f}s", flush=True)
+            print(
+                f"  [amr] step {step}/{steps} Cd={cd_now:.4f} t={time.time() - t0:.1f}s", flush=True
+            )
     if checkpoint is not None:
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"step": end, "coarse": amr.coarse, "fine": amr.fine}, checkpoint)
@@ -275,16 +283,38 @@ def main() -> None:
     torch.set_num_threads(args.threads)
     device = torch.device("cpu")
     dtype = torch.float32 if args.dtype == "float32" else torch.float64
-    print(f"case={args.case} D={args.diameter} steps={args.steps} threads={args.threads}", flush=True)
+    print(
+        f"case={args.case} D={args.diameter} steps={args.steps} threads={args.threads}", flush=True
+    )
     if args.case == "amr":
         result = run_amr(
-            args.diameter, args.steps, args.u_in, args.reynolds, args.pad, device, dtype,
-            args.nx_factor, args.start_step, args.end_step, args.resume, args.checkpoint,
+            args.diameter,
+            args.steps,
+            args.u_in,
+            args.reynolds,
+            args.pad,
+            device,
+            dtype,
+            args.nx_factor,
+            args.start_step,
+            args.end_step,
+            args.resume,
+            args.checkpoint,
         )
     else:
         result = run_uniform(
-            args.case, args.diameter, args.steps, args.u_in, args.reynolds, device, dtype,
-            args.nx_factor, args.start_step, args.end_step, args.resume, args.checkpoint,
+            args.case,
+            args.diameter,
+            args.steps,
+            args.u_in,
+            args.reynolds,
+            device,
+            dtype,
+            args.nx_factor,
+            args.start_step,
+            args.end_step,
+            args.resume,
+            args.checkpoint,
         )
     result["threads"] = args.threads
     result["dtype"] = args.dtype

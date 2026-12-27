@@ -35,16 +35,25 @@ def _load_run_module():
     spec.loader.exec_module(mod)
     return mod
 
+
 # Small case shared by all runs (identical physics-defining parameters).
 BASE_ARGS = [
-    "--Re", "100",
-    "--device", "cpu",
-    "--threads", "4",
-    "--lat", "1.5",
-    "--up", "1.5",
-    "--down", "2.0",
-    "--sample", "20",
-    "--ckpt_every", "60",
+    "--Re",
+    "100",
+    "--device",
+    "cpu",
+    "--threads",
+    "4",
+    "--lat",
+    "1.5",
+    "--up",
+    "1.5",
+    "--down",
+    "2.0",
+    "--sample",
+    "20",
+    "--ckpt_every",
+    "60",
 ]
 
 

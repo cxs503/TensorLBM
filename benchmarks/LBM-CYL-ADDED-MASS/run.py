@@ -258,7 +258,9 @@ def main():
     parser.add_argument("--device", type=str, default="cpu")
     args = parser.parse_args()
 
-    print(f"Running LBM-CYL-ADDED-MASS benchmark (R={args.R}, L={args.L}, tau={args.tau}, steps={args.steps}) ...")
+    print(
+        f"Running LBM-CYL-ADDED-MASS benchmark (R={args.R}, L={args.L}, tau={args.tau}, steps={args.steps}) ..."
+    )
     try:
         r = run_added_mass(
             R=args.R,
@@ -275,6 +277,7 @@ def main():
     except Exception as e:
         print(f"  FAILED: {e}")
         import traceback
+
         traceback.print_exc()
         r = {"error": str(e)}
 

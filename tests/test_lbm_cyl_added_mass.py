@@ -65,8 +65,7 @@ def test_impulse_has_correct_sign():
     # m_added * U0 = pi*R^2 * U0 (within the 15% tolerance band).
     expected = math.pi * 16**2 * 0.001
     assert abs(abs(r["impulse_x"]) - expected) < 0.15 * expected, (
-        f"|impulse_x| = {abs(r['impulse_x']):.6f}, "
-        f"expected ~{expected:.6f} (added-mass impulse)"
+        f"|impulse_x| = {abs(r['impulse_x']):.6f}, expected ~{expected:.6f} (added-mass impulse)"
     )
 
 
