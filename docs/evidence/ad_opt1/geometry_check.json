@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "L": 12.0,
+   "grid": [
+    25,
+    25,
+    72
+   ],
+   "volume_grid": 43.28150617726007,
+   "wetted_area_grid": 52.80168382556357,
+   "volume_revolved": 17.22353628637998,
+   "wetted_area_revolved": 49.95568884783974,
+   "volume_rel": 1.512927975858605,
+   "wetted_area_rel": 0.056970388025124885
+  },
+  {
+   "L": 40.0,
+   "grid": [
+    84,
+    84,
+    240
+   ],
+   "volume_grid": 645.659625409366,
+   "wetted_area_grid": 499.9768391229038,
+   "volume_revolved": 567.0574739729576,
+   "wetted_area_revolved": 522.1909414440339,
+   "volume_rel": 0.138614082423957,
+   "wetted_area_rel": -0.04254019087290295
+  },
+  {
+   "L": 60.0,
+   "grid": [
+    126,
+    126,
+    360
+   ],
+   "volume_grid": 1984.572460511797,
+   "wetted_area_grid": 1131.2209235922312,
+   "volume_revolved": 1941.2526870692789,
+   "wetted_area_revolved": 1181.0399255029138,
+   "volume_rel": 0.02231537075573531,
+   "wetted_area_rel": -0.042182318171393285
+  }
+ ]
+}
