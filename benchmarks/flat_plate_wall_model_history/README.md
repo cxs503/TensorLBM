@@ -29,3 +29,11 @@ Related registry IDs (not aliases): `benchmarks/pending/blasius_flat_plate`.
 | [wall-traction-source-moment-audit-r1.json](../../docs/evidence/wall-traction-source-moment-audit-r1.json) | evidence | corrected_and_regression_tested | not declared |
 
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
+
+The [launcher directory](tools/) holds the V4 and V5 equivalent-grid jobs and
+the V6 physical-Re job chain. Run from the checkout root. Set
+`TENSORLBM_PYTHON` to the interpreter that has the site's CUDA-enabled Torch.
+The level jobs require CUDA and the V5 and V6 assessors require the matching
+original L256, L384 and L512 JSONs. Exact commands, dependencies and the
+commit-pinned former paths are in the
+[launcher migration ledger](../../docs/architecture/migrations/flat-plate-launcher-placement-2026-12-27.json).

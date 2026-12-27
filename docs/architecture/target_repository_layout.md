@@ -1391,3 +1391,9 @@ and a bearer token supplied by the caller. The
 [AMR P1 archive](../../benchmarks/amr_block_p1_history/README.md) indexes the
 five original evidence files at their published paths. The Re=100
 refined-shell comparison and SUBOFF validation are still outstanding.
+
+The [flat-plate launcher placement ledger](migrations/flat-plate-launcher-placement-2026-12-27.json)
+places seven L256/L384/L512 campaign scripts with the flat-plate case and the
+dependent V45 gate with the SUBOFF high-Re case. The ledger records the
+original checksums, relocated commands and matching result prerequisites.
+The CUDA runs and the original assessment inputs remain outside this migration.

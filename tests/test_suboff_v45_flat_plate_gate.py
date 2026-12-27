@@ -4,23 +4,25 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
+V45 = (
+    ROOT
+    / "benchmarks"
+    / "suboff_highre_precision_history"
+    / "tools"
+    / "run_suboff_v45_after_physical_re_flat_plate.sh"
+)
 
 
 def test_v45_queue_and_parameterised_suboff_runner_are_valid_shell() -> None:
-    for name in (
-        "run_suboff_mixed_precision_long.sh",
-        "run_suboff_v45_after_physical_re_flat_plate.sh",
-    ):
+    for launcher in (ROOT / "scripts" / "run_suboff_mixed_precision_long.sh", V45):
         subprocess.run(
-            ["bash", "-n", str(ROOT / "scripts" / name)],
+            ["bash", "-n", str(launcher)],
             check=True,
         )
 
 
 def test_v45_is_gated_by_canonical_flat_plate_and_viscosity() -> None:
-    queue = (ROOT / "scripts" / "run_suboff_v45_after_physical_re_flat_plate.sh").read_text(
-        encoding="utf-8"
-    )
+    queue = V45.read_text(encoding="utf-8")
     assert 'assessment.get("admitted") is not True' in queue
     assert "all_levels_recover_configured_viscosity" in queue
     assert "configured_reynolds_sequence_admitted" in queue
