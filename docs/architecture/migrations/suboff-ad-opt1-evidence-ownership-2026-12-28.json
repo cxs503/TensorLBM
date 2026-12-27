@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "source_pr": 3922,
+  "source_merge_commit": "77ce1af1bb27b0aba8be8c7b2eb6a685dee37999",
+  "verified_main": "cd32f28cb0a66b35038f9f7f354ba60a85ac2223",
+  "verified_main_tree": "0d4688a731c86910ec1fe77dbae76dc387dc7264",
+  "roots_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "roots_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_files_before": 184,
+  "scripts_files_after": 184,
+  "case_manifest": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+  "published_report": "docs/suboff_shape_opt.md",
+  "entries": [
+    {
+      "path": "docs/evidence/ad_opt1/audit_fp32_W20_raw.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "20d81d450ccd8cd4e56555468ddf86c765e9d59d",
+      "sha256": "b833bf832e575ce8c66c050d149310d5a082622c6598ed4b04da57ab13e4bd01",
+      "size_bytes": 5269
+    },
+    {
+      "path": "docs/evidence/ad_opt1/fx_base_4000_W20job.txt",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "44749a29140c4ab0462555f54e0cd2f9c8b3cbcc",
+      "sha256": "19e725e6a890c8d128470996a686eabe4ade341169bb6b015dde2eba81b82d16",
+      "size_bytes": 257
+    },
+    {
+      "path": "docs/evidence/ad_opt1/fx_base_4000_W4job.txt",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "44749a29140c4ab0462555f54e0cd2f9c8b3cbcc",
+      "sha256": "19e725e6a890c8d128470996a686eabe4ade341169bb6b015dde2eba81b82d16",
+      "size_bytes": 257
+    },
+    {
+      "path": "docs/evidence/ad_opt1/fx_base_4004.txt",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "ff34478cbc1b0fa79da8d3bc11fc5096430e301c",
+      "sha256": "e53404ccd4e97a1e1fc66aa1734c6899443b910b8169e34ce5c8877a02ffe3a1",
+      "size_bytes": 191277
+    },
+    {
+      "path": "docs/evidence/ad_opt1/geometry_check.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "c2958b281de3d91a2be0cca5b197504d96e21a9a",
+      "sha256": "a2713b206589849eb5cff9a782e8930b7d88a10c12a87f2ff80791e511869f40",
+      "size_bytes": 955
+    },
+    {
+      "path": "docs/evidence/ad_opt1/micro_loop_L12.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "82ed533ae799ae097a817cc785a3cbe12104e864",
+      "sha256": "9c48a63091318d3dfe3bcd6e11815084044e303ff57d51e053956bae1dfeb27a",
+      "size_bytes": 26348
+    }
+  ],
+  "scientific_replay": false,
+  "scientific_acceptance": "not_evaluated",
+  "ruff_cleanup": [
+    {
+      "path": "src/tensorlbm/suboff_shape_opt.py",
+      "original_sha256": "225f9d145264ee470f157dd1353c5b7e39cdbb515ce6cc68edfe75c7dc73948a",
+      "candidate_sha256": "95b5359c99a446cf10d630873e94d46775ce2b4a3dea7ea472ff83624a1112e6",
+      "normalized_ast_equal": true
+    },
+    {
+      "path": "tests/test_suboff_shape_opt.py",
+      "original_sha256": "d532b20006c91aa383e26bf1dc792800bc1e49ce0e0832b4e24915f716be1ff5",
+      "candidate_sha256": "1f449610c4a866cf09a8d347e834d13629f321b8d9cbdf3c6a3a401fa52d7244",
+      "normalized_ast_equal": true
+    }
+  ]
+}

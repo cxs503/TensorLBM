@@ -14,8 +14,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 from tensorlbm.diff_voxelize import DIFF_PARAM_NAMES  # noqa: E402
 from tensorlbm.suboff_shape_opt import (  # noqa: E402
-    Evaluator,
     HULL_PARAMS,
+    Evaluator,
     LoopOptions,
     project_volume,
     revolved_hull_measure,
@@ -45,7 +45,13 @@ def test_project_volume_restores_the_band_and_the_box():
     gv = {"r_over_l": 2.0, "l_over_d_mult": -2.0, "nose_len_mult": -0.1, "stern_len_mult": -0.2}
     tol = 0.01
     # a step that leaves the band is pulled back to its boundary (linearised volume)
-    x = project_volume({"r_over_l": 0.95, "l_over_d_mult": 1.05, "nose_len_mult": 1.0, "stern_len_mult": 1.0}, gv, tol, lo, hi)
+    x = project_volume(
+        {"r_over_l": 0.95, "l_over_d_mult": 1.05, "nose_len_mult": 1.0, "stern_len_mult": 1.0},
+        gv,
+        tol,
+        lo,
+        hi,
+    )
     v = 1.0 + sum(gv[n] * (x[n] - 1.0) for n in x)
     assert v == pytest.approx(1.0 - tol, abs=1e-12)
     assert all(lo[n] <= x[n] <= hi[n] for n in x)
@@ -53,7 +59,13 @@ def test_project_volume_restores_the_band_and_the_box():
     x0 = {"r_over_l": 1.001, "l_over_d_mult": 1.0, "nose_len_mult": 1.0, "stern_len_mult": 1.0}
     assert project_volume(x0, gv, tol, lo, hi) == x0
     # the box wins over an unreachable volume target
-    x = project_volume({"r_over_l": 0.0, "l_over_d_mult": 0.0, "nose_len_mult": 1.0, "stern_len_mult": 1.0}, gv, tol, lo, hi)
+    x = project_volume(
+        {"r_over_l": 0.0, "l_over_d_mult": 0.0, "nose_len_mult": 1.0, "stern_len_mult": 1.0},
+        gv,
+        tol,
+        lo,
+        hi,
+    )
     assert all(lo[n] <= x[n] <= hi[n] for n in x)
 
 
@@ -76,7 +88,9 @@ def test_micro_loop_runs_two_iterations(tmp_path):
     for rec in hist[:2]:
         assert rec["accepted"] == "armijo"
         assert rec["alpha"] in {opts.alpha0 * 0.5**k for k in range(opts.backtracks + 1)}
-        assert rec["trials"] and all({"J", "dv", "slope", "feasible", "armijo"} <= set(t) for t in rec["trials"])
+        assert rec["trials"] and all(
+            {"J", "dv", "slope", "feasible", "armijo"} <= set(t) for t in rec["trials"]
+        )
         assert any(t["feasible"] and t["armijo"] for t in rec["trials"])
         # the accepted trial is the feasible Armijo trial with the lowest J
         best = min(t["J"] for t in rec["trials"] if t["feasible"] and t["armijo"])
@@ -158,7 +172,9 @@ def test_two_ranks_reproduce_the_single_rank_gradient(tmp_path):
     assert g2["wetted_area"] == pytest.approx(g1["wetted_area"], rel=1e-6)
     # the per-rank volume gradient is a partial sum: the merged record must be the sum over the ranks
     assert g2["grad_volume"]["r_over_l"] == pytest.approx(g1["grad_volume"]["r_over_l"], rel=1e-6)
-    assert g2["grad_volume"]["l_over_d_mult"] == pytest.approx(g1["grad_volume"]["l_over_d_mult"], rel=1e-6)
+    assert g2["grad_volume"]["l_over_d_mult"] == pytest.approx(
+        g1["grad_volume"]["l_over_d_mult"], rel=1e-6
+    )
     ref = {"V0": g1["volume"], "S_ref": g1["wetted_area"], "lam": 0.0}
     groups = [{"params": list(HULL_PARAMS), "rel_steps": [1e-3]}]
     r1 = run_audit(one, g1["theta"], [2], groups, ref)["windows"][0]
