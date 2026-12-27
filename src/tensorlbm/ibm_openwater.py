@@ -970,9 +970,9 @@ def _disk_mask_2d(shape: tuple[int, int], center, radius: float) -> torch.Tensor
 
 def _apply_inlet_outlet_2d(f: torch.Tensor, u_inflow: float, dtype: torch.dtype) -> torch.Tensor:
     ny, nx = f.shape[1], f.shape[2]
-    ones = torch.ones((ny,), dtype=dtype)
-    zeros = torch.zeros((ny,), dtype=dtype)
-    feq = _eq2d(ones, u_inflow * ones, zeros).reshape(9, ny)
+    ones = torch.ones((ny, 1), dtype=dtype)
+    zeros = torch.zeros_like(ones)
+    feq = _eq2d(ones, u_inflow * ones, zeros).squeeze(-1)
     out = f.clone()
     out[:, :, 0] = feq
     out[:, :, nx - 1] = f[:, :, nx - 2]

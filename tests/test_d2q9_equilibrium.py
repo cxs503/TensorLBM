@@ -23,6 +23,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 import pytest
+import torch
 
 import tensorlbm
 from tensorlbm.d2q9_equilibrium import (
@@ -188,9 +189,9 @@ def test_cross_validation_against_torch_d2q9() -> None:
     for rho, ux, uy in _states():
         got = equilibrium(rho, ux, uy)
         ref = torch_equilibrium(
-            __import__("torch").tensor(rho, dtype=__import__("torch").float64),
-            __import__("torch").tensor(ux, dtype=__import__("torch").float64),
-            __import__("torch").tensor(uy, dtype=__import__("torch").float64),
+            torch.tensor([[rho]], dtype=torch.float64),
+            torch.tensor([[ux]], dtype=torch.float64),
+            torch.tensor([[uy]], dtype=torch.float64),
         )
         ref_list = [float(v) for v in ref.flatten()]
         assert len(ref_list) == 9

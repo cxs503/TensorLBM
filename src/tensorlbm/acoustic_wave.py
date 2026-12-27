@@ -176,9 +176,9 @@ def run_1d_sinusoidal_wave(
 
     # Initial condition: sinusoidal density perturbation, zero velocity
     x = torch.arange(nx, dtype=torch.float64, device=device)
-    rho_init = rho0 + wave.amplitude * torch.sin(k * x)
-    ux_init = torch.zeros(nx, dtype=torch.float64, device=device)
-    uy_init = torch.zeros(nx, dtype=torch.float64, device=device)
+    rho_init = (rho0 + wave.amplitude * torch.sin(k * x)).unsqueeze(0)
+    ux_init = torch.zeros_like(rho_init)
+    uy_init = torch.zeros_like(rho_init)
 
     f = equilibrium(rho_init, ux_init, uy_init, device=device)
 

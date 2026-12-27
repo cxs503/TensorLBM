@@ -763,8 +763,8 @@ def nonequilibrium_extrapolation_outlet_2d(f: torch.Tensor) -> torch.Tensor:
     ux_b = ux_b * scale
     uy_b = uy_b * scale
 
-    f_eq_out = equilibrium(rho_b, ux_b, uy_b)
-    f_eq_neighbour = equilibrium(rho_b1, ux_b1, uy_b1)
+    f_eq_out = equilibrium(rho_b.unsqueeze(-1), ux_b.unsqueeze(-1), uy_b.unsqueeze(-1))
+    f_eq_neighbour = equilibrium(rho_b1.unsqueeze(-1), ux_b1.unsqueeze(-1), uy_b1.unsqueeze(-1))
 
     # Only the populations entering the domain (c_x < 0 at the right plane) are
     # unknown after streaming; the outgoing ones already carry the correct
