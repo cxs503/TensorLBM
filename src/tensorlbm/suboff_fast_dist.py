@@ -74,9 +74,27 @@ from tensorlbm.suboff_fast_cpu import (
 
 
 # D3Q19 velocity set (shared with the single-node fast path)
-C = [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1],
-     [1, 1, 0], [-1, -1, 0], [1, -1, 0], [-1, 1, 0], [1, 0, 1], [-1, 0, -1], [1, 0, -1], [-1, 0, 1],
-     [0, 1, 1], [0, -1, -1], [0, 1, -1], [0, -1, 1]]
+C = [
+    [0, 0, 0],
+    [1, 0, 0],
+    [-1, 0, 0],
+    [0, 1, 0],
+    [0, -1, 0],
+    [0, 0, 1],
+    [0, 0, -1],
+    [1, 1, 0],
+    [-1, -1, 0],
+    [1, -1, 0],
+    [-1, 1, 0],
+    [1, 0, 1],
+    [-1, 0, -1],
+    [1, 0, -1],
+    [-1, 0, 1],
+    [0, 1, 1],
+    [0, -1, -1],
+    [0, 1, -1],
+    [0, -1, 1],
+]
 # D3Q19 z-direction sets (the c_z = +1 / -1 directions)
 IN_Z_POS = [q for q in range(19) if C[q][2] == 1]
 IN_Z_NEG = [q for q in range(19) if C[q][2] == -1]
@@ -183,8 +201,16 @@ class SuboffFastDistConfig:
 # --------------------------------------------------------------------------- #
 # worker (one per NUMA node; intra-node shared memory + inter-node staging planes)
 # --------------------------------------------------------------------------- #
-def _worker(rank, cfg: SuboffFastDistConfig, b1: Barrier, b2: Barrier, b3: Barrier, b4: Barrier,
-            q: Queue, names: dict) -> None:
+def _worker(
+    rank,
+    cfg: SuboffFastDistConfig,
+    b1: Barrier,
+    b2: Barrier,
+    b3: Barrier,
+    b4: Barrier,
+    q: Queue,
+    names: dict,
+) -> None:
     """One compute process, pinned to NUMA domain ``rank``.
 
     Three-barrier lock-step with the driver: ``b1`` after the boundary planes are staged,
@@ -203,7 +229,11 @@ def _worker(rank, cfg: SuboffFastDistConfig, b1: Barrier, b2: Barrier, b3: Barri
         ncpu = len(os.sched_getaffinity(0))
         import torch
 
-        torch.set_num_threads(cfg.threads if cfg.threads > 0 else max(1, len(os.sched_getaffinity(0)) // max(1, cfg.p_local)))
+        torch.set_num_threads(
+            cfg.threads
+            if cfg.threads > 0
+            else max(1, len(os.sched_getaffinity(0)) // max(1, cfg.p_local))
+        )
         nz, ny, nx = cfg.shape
         P = cfg.P
         g = cfg.node * cfg.p_local + rank  # global slab index
@@ -217,7 +247,9 @@ def _worker(rank, cfg: SuboffFastDistConfig, b1: Barrier, b2: Barrier, b3: Barri
         shm_fg = shared_memory.SharedMemory(name=names["force_global"])
         shm_ref = shared_memory.SharedMemory(name=names["ref"]) if names["ref"] else None
         shm_w = shared_memory.SharedMemory(name=names["w"]) if names["w"] else None
-        shms = shm_lo + shm_hi + [shm_fp, shm_fg] + [s_ for s_ in (shm_ref, shm_w) if s_ is not None]
+        shms = (
+            shm_lo + shm_hi + [shm_fp, shm_fg] + [s_ for s_ in (shm_ref, shm_w) if s_ is not None]
+        )
         lo_np = [np.ndarray((19, ny, nx), dtype=np.float32, buffer=s.buf) for s in shm_lo]
         hi_np = [np.ndarray((19, ny, nx), dtype=np.float32, buffer=s.buf) for s in shm_hi]
         fp_np = np.ndarray((P, 19), dtype=np.float32, buffer=shm_fp.buf)
@@ -360,8 +392,10 @@ def _worker(rank, cfg: SuboffFastDistConfig, b1: Barrier, b2: Barrier, b3: Barri
             t1 = time.perf_counter()
             fx, fy, fz = step()
             tmin = min(tmin, time.perf_counter() - t1)
-            if rank == 0 and cfg.node == 0 and (
-                (k + 1) % cfg.log_every == 0 or k == 0 or k == cfg.steps - 1
+            if (
+                rank == 0
+                and cfg.node == 0
+                and ((k + 1) % cfg.log_every == 0 or k == 0 or k == cfg.steps - 1)
             ):
                 hist.append((k + 1, fx, fy, fz))
                 print("FX step=%d fx=%.6e fy=%.6e fz=%.6e" % (k + 1, fx, fy, fz), flush=True)
@@ -401,15 +435,29 @@ def _worker(rank, cfg: SuboffFastDistConfig, b1: Barrier, b2: Barrier, b3: Barri
     except Exception:  # noqa: BLE001
         import traceback
 
-        q.put((rank, None, None, None, None, None, None, None, None, None, traceback.format_exc()[:600], None, None))
+        q.put(
+            (
+                rank,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                None,
+                traceback.format_exc()[:600],
+                None,
+                None,
+            )
+        )
     finally:
         for s_ in shms:
             try:
                 s_.close()
             except Exception:  # noqa: BLE001
                 pass
-
-
 
                 pass
 
@@ -445,8 +493,7 @@ def _driver(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
         )
     else:
         store = os.path.join(tempfile.gettempdir(), "gloo_%d" % os.getpid())
-        dist.init_process_group(backend="gloo", init_method="file://" + store,
-                                rank=0, world_size=1)
+        dist.init_process_group(backend="gloo", init_method="file://" + store, rank=0, world_size=1)
 
     # ---- shared-memory names (per node, unique) + intra-node halo (driver owns lifecycle)
     tag = cfg.tag or "sfd"
@@ -511,8 +558,8 @@ def _driver(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
         plo = torch.from_numpy(np.stack([slo_np[d] for d in IN_Z_POS], axis=0).copy())
         phi = torch.from_numpy(np.stack([shi_np[d] for d in IN_Z_NEG], axis=0).copy())
         # one contiguous strip tensor per stream (send and recv)
-        plo_strips = [plo[:, :, sb[i]:sb[i + 1]].contiguous() for i in range(nstrip)]
-        phi_strips = [phi[:, :, sb[i]:sb[i + 1]].contiguous() for i in range(nstrip)]
+        plo_strips = [plo[:, :, sb[i] : sb[i + 1]].contiguous() for i in range(nstrip)]
+        phi_strips = [phi[:, :, sb[i] : sb[i + 1]].contiguous() for i in range(nstrip)]
         rlo_strips = [torch.empty(5, ny, sb[i + 1] - sb[i]) for i in range(nstrip)]
         rhi_strips = [torch.empty(5, ny, sb[i + 1] - sb[i]) for i in range(nstrip)]
         ops = []
@@ -550,20 +597,23 @@ def _driver(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
     n_steps = cfg.warm + cfg.steps
     t_exch = 0.0
     t_red = 0.0
-    print("DRIVER: starting %d steps, p_local=%d, n_nodes=%d" % (n_steps, cfg.p_local, cfg.n_nodes), flush=True)
+    print(
+        "DRIVER: starting %d steps, p_local=%d, n_nodes=%d" % (n_steps, cfg.p_local, cfg.n_nodes),
+        flush=True,
+    )
     for _ in range(n_steps):
-        b1.wait()          # (1) workers' boundary planes staged
+        b1.wait()  # (1) workers' boundary planes staged
         t0 = time.perf_counter()
-        exchange_halo()    # inter-node exchange (nstrip parallel streams)
+        exchange_halo()  # inter-node exchange (nstrip parallel streams)
         t1 = time.perf_counter()
         t_exch += t1 - t0
-        b2.wait()          # (2) received planes published
-        b3.wait()          # (3) workers' per-worker force written
+        b2.wait()  # (2) received planes published
+        b3.wait()  # (3) workers' per-worker force written
         t2 = time.perf_counter()
-        reduce_force()     # cross-node all_reduce
+        reduce_force()  # cross-node all_reduce
         t3 = time.perf_counter()
         t_red += t3 - t2
-        b4.wait()          # (4) global force published
+        b4.wait()  # (4) global force published
 
     # ---- collect worker results
     res, dead = [], ""
@@ -601,9 +651,6 @@ def _driver(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
         "workers": res,
         "dead": dead,
     }
-
-
-
 
 
 # --------------------------------------------------------------------------- #

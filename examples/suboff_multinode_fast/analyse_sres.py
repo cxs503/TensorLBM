@@ -28,8 +28,12 @@ def parse_sres(text: str) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", required=True, help="path to the run log (p3_all.txt / out.txt)")
-    ap.add_argument("--single-mlups", type=float, default=603.0,
-                    help="single-node P=16 fast-path MLUPS (coordinator measurement)")
+    ap.add_argument(
+        "--single-mlups",
+        type=float,
+        default=603.0,
+        help="single-node P=16 fast-path MLUPS (coordinator measurement)",
+    )
     a = ap.parse_args()
 
     text = open(a.log).read()
@@ -70,10 +74,14 @@ def main() -> int:
     print(f"grid={nx}x{ny}x{nz}  ncell={ncell}")
     print(f"aggregate MLUPS = {mlups:.1f}")
     print(f"parallel efficiency = {par_eff:.3f}  (vs {a.single_mlups} MLUPS single-node)")
-    print(f"per-step: compute={t_compute/22:.3f}s  comm={t_comm/22:.3f}s  idle={t_idle/22:.3f}s  "
-          f"comm_frac={comm_frac:.3f}")
-    print(f"halo: {halo_mb:.1f} MB/step  bandwidth={halo_mb/ (t_exch/22) / 1000:.3f} GB/s  "
-          f"t_exch={t_exch/22:.3f}s/step")
+    print(
+        f"per-step: compute={t_compute / 22:.3f}s  comm={t_comm / 22:.3f}s  idle={t_idle / 22:.3f}s  "
+        f"comm_frac={comm_frac:.3f}"
+    )
+    print(
+        f"halo: {halo_mb:.1f} MB/step  bandwidth={halo_mb / (t_exch / 22) / 1000:.3f} GB/s  "
+        f"t_exch={t_exch / 22:.3f}s/step"
+    )
     print(f"wall to 2000 steps = {wall_2000:.1f} min")
     print(f"t_total (driver) = {t_total:.1f}s")
     return 0

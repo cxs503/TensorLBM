@@ -225,7 +225,6 @@ def cmd_repro(a):
     print("PROBE_DONE", flush=True)
 
 
-
 # --------------------------------------------------------------------------- #
 # mechanism: precision bisection of the weight map
 # --------------------------------------------------------------------------- #
@@ -272,7 +271,9 @@ def _upstream(dtype, L, steps, solver):
 
 
 def _vjp(w, params, name, g):
-    return float(torch.autograd.grad(w, getattr(params, name), grad_outputs=g, retain_graph=True)[0])
+    return float(
+        torch.autograd.grad(w, getattr(params, name), grad_outputs=g, retain_graph=True)[0]
+    )
 
 
 def _cellwise_tangent(dt, name, L):
@@ -284,7 +285,9 @@ def _cellwise_tangent(dt, name, L):
     tang = {n: torch.tensor(1.0 if n == name else 0.0, dtype=dt) for n in DIFF_PARAM_NAMES}
 
     def f(d):
-        return suboff_fluid_weight(cfg.grid, DiffParams(**d), cfg.epsilon, device=geom.device, dtype=dt)
+        return suboff_fluid_weight(
+            cfg.grid, DiffParams(**d), cfg.epsilon, device=geom.device, dtype=dt
+        )
 
     _, dw = jvp(f, (base,), (tang,))
     return dw.detach(), cfg
@@ -340,6 +343,7 @@ def _reverse_profile(dt, L):
                     and t.requires_grad
                     and t.numel() > 1
                 ):
+
                     def hook(g, fn=getattr(func, "__name__", str(func))):
                         recs.append((fn, float(g.abs().max()), float(g.abs().sum())))
 
@@ -355,7 +359,10 @@ def _reverse_profile(dt, L):
     with Prof():
         w = suboff_fluid_weight(cfg.grid, p, cfg.epsilon, device=geom.device, dtype=dt)
     grads = torch.autograd.grad(
-        w, [getattr(p, n) for n in DIFF_PARAM_NAMES], grad_outputs=torch.ones_like(w), allow_unused=True
+        w,
+        [getattr(p, n) for n in DIFF_PARAM_NAMES],
+        grad_outputs=torch.ones_like(w),
+        allow_unused=True,
     )
     by_max = max(recs, key=lambda r: r[1])
     by_sum = max(recs, key=lambda r: r[2])
@@ -387,7 +394,11 @@ def _segment_masks(dt, L):
     xm = _pw_map_t(x_var, _variant_nodes_t(geom.params), _HULL_NODES_FT)
     xi = xm / float(_SUBOFF_L_FT)
     length_ft = float(_SUBOFF_L_FT)
-    bow_end, mid_end, stern_end = _BOW_END_FT / length_ft, _MID_END_FT / length_ft, _STERN_END_FT / length_ft
+    bow_end, mid_end, stern_end = (
+        _BOW_END_FT / length_ft,
+        _MID_END_FT / length_ft,
+        _STERN_END_FT / length_ft,
+    )
     return {
         "bow": (xi >= 0.0) & (xi < bow_end),
         "mid": (xi >= bow_end) & (xi <= mid_end),
@@ -427,8 +438,8 @@ def cmd_mechanism(a):
     w64, p64, _ = _plain_map(torch.float64, L)
     r32 = _ratio(torch.float32, L).detach()
     r64 = _ratio(torch.float64, L).detach()
-    soft32 = ((w32.detach() > 0) & (w32.detach() < 1))
-    soft64 = ((w64.detach() > 0) & (w64.detach() < 1))
+    soft32 = (w32.detach() > 0) & (w32.detach() < 1)
+    soft64 = (w64.detach() > 0) & (w64.detach() < 1)
     rows = []
     for name in ACTIVE:
         v_32_32 = _vjp(w32, p32, name, g32)
@@ -478,14 +489,20 @@ def cmd_mechanism(a):
             table.append(row)
             print(json.dumps(row), flush=True)
         canc = {}
-        for tag, m in (("upstream_half", half_up), ("downstream_half", half_dn), ("all", torch.ones_like(m))):
+        for tag, m in (
+            ("upstream_half", half_up),
+            ("downstream_half", half_dn),
+            ("all", torch.ones_like(m)),
+        ):
             canc[tag] = {
                 "chain32_up32": _vjp(w32, p32, name, g32 * m.float()),
                 "chain64_up64": _vjp(w64, p64, name, g64 * m.double()),
                 "chain64_up32": _vjp(w64, p64, name, g32.double() * m.double()),
             }
         up, dn = canc["upstream_half"]["chain64_up64"], canc["downstream_half"]["chain64_up64"]
-        canc["cancellation_factor_fp64"] = (abs(up) + abs(dn)) / max(abs(canc["all"]["chain64_up64"]), 1e-300)
+        canc["cancellation_factor_fp64"] = (abs(up) + abs(dn)) / max(
+            abs(canc["all"]["chain64_up64"]), 1e-300
+        )
         canc["experiment"] = "cancellation"
         canc["solver"] = solver
         canc["param"] = name
@@ -494,7 +511,7 @@ def cmd_mechanism(a):
     out["bin_table"] = table
     # --- H3: branch flips of the piecewise profile ---------------------------
     m32, m64 = _segment_masks(torch.float32, L), _segment_masks(torch.float64, L)
-    band = (r64.abs() < 16.6)
+    band = r64.abs() < 16.6
     flips = {}
     for k in m64:
         x = m32[k] ^ m64[k]
@@ -521,24 +538,40 @@ def cmd_mechanism(a):
                 "sum_abs_fp64_tangent": float(d64.abs().sum()),
             }
         )
-        print(json.dumps({"experiment": "h3_tangent_mismatch", "solver": solver, **census[-1]}), flush=True)
+        print(
+            json.dumps({"experiment": "h3_tangent_mismatch", "solver": solver, **census[-1]}),
+            flush=True,
+        )
     out["h3_tangent_mismatch"] = census
     out["tip_singularity"] = _tip_singularity(L)
     out["reverse_profile"] = {
         "fp32": _reverse_profile(torch.float32, L),
         "fp64": _reverse_profile(torch.float64, L),
     }
-    print(json.dumps({"experiment": "reverse_profile", "solver": solver, **out["reverse_profile"]}), flush=True)
-    print(json.dumps({"experiment": "tip_singularity", "solver": solver, **out["tip_singularity"]}), flush=True)
+    print(
+        json.dumps({"experiment": "reverse_profile", "solver": solver, **out["reverse_profile"]}),
+        flush=True,
+    )
+    print(
+        json.dumps({"experiment": "tip_singularity", "solver": solver, **out["tip_singularity"]}),
+        flush=True,
+    )
     # --- H1: cells the float32 map saturates but the float64 map keeps -------
     sat_only = soft64 & (~soft32)
     out["h1_saturation"] = {
         "cells": int(sat_only.sum()),
         "max_abs_ratio_fp64": float(r64[sat_only].abs().max()) if bool(sat_only.any()) else None,
-        "contribution_l_over_d_chain64_up64": _vjp(w64, p64, "l_over_d_mult", g64.double() * sat_only.double()),
-        "contribution_stern_chain64_up64": _vjp(w64, p64, "stern_len_mult", g64.double() * sat_only.double()),
+        "contribution_l_over_d_chain64_up64": _vjp(
+            w64, p64, "l_over_d_mult", g64.double() * sat_only.double()
+        ),
+        "contribution_stern_chain64_up64": _vjp(
+            w64, p64, "stern_len_mult", g64.double() * sat_only.double()
+        ),
     }
-    print(json.dumps({"experiment": "h1_saturation", "solver": solver, **out["h1_saturation"]}), flush=True)
+    print(
+        json.dumps({"experiment": "h1_saturation", "solver": solver, **out["h1_saturation"]}),
+        flush=True,
+    )
     dump(out, a.out)
     print("PROBE_DONE", flush=True)
 
@@ -562,10 +595,16 @@ def cmd_verify(a):
     fixed = {"geom_kw": {"weight_dtype": "float64"}}
     for solver in a.solvers:
         block = {"solver": solver}
-        l_leg, ad_leg, _, f_leg, b_leg = run_loss(torch.float32, {}, L, steps, solver, grad=True, **legacy)
-        l_fix, ad_fix, _, f_fix, b_fix = run_loss(torch.float32, {}, L, steps, solver, grad=True, **fixed)
+        l_leg, ad_leg, _, f_leg, b_leg = run_loss(
+            torch.float32, {}, L, steps, solver, grad=True, **legacy
+        )
+        l_fix, ad_fix, _, f_fix, b_fix = run_loss(
+            torch.float32, {}, L, steps, solver, grad=True, **fixed
+        )
         if OPTS["fp64_legacy"]:
-            l_64l, ad_64l, _, _, _ = run_loss(torch.float64, {}, L, steps, solver, grad=True, **legacy)
+            l_64l, ad_64l, _, _, _ = run_loss(
+                torch.float64, {}, L, steps, solver, grad=True, **legacy
+            )
         else:
             l_64l, ad_64l = float("nan"), {n: float("nan") for n in DIFF_PARAM_NAMES}
         l_64f, ad_64f, _, _, _ = run_loss(torch.float64, {}, L, steps, solver, grad=True, **fixed)
@@ -580,7 +619,9 @@ def cmd_verify(a):
                 "ad64": ad_64f[name],
                 "rel_ad32_legacy_vs_ad64": rel(ad_leg[name], ad_64f[name]),
                 "rel_ad32_fixed_vs_ad64": rel(ad_fix[name], ad_64f[name]),
-                "rel_ad64_fixed_vs_legacy": rel(ad_64f[name], ad_64l[name]) if OPTS["fp64_legacy"] else None,
+                "rel_ad64_fixed_vs_legacy": rel(ad_64f[name], ad_64l[name])
+                if OPTS["fp64_legacy"]
+                else None,
             }
             for e in a.eps if name in OPTS["params"] else ():
                 fd = {}
@@ -635,7 +676,16 @@ def cmd_verify(a):
             "rel": rel(ad_64f["r_over_l"] * n0, fd_fx),
             "cd_over_r_over_l": l_64f / base,
         }
-        print(json.dumps({k: v for k, v in block.items() if k not in ("rows", "fx_history_legacy", "fx_history_fixed")}), flush=True)
+        print(
+            json.dumps(
+                {
+                    k: v
+                    for k, v in block.items()
+                    if k not in ("rows", "fx_history_legacy", "fx_history_fixed")
+                }
+            ),
+            flush=True,
+        )
         out["blocks"][solver] = block
         dump(out, a.out)
     print("PROBE_DONE", flush=True)
@@ -991,8 +1041,12 @@ def main(argv=None):
         s.add_argument("--repeat", type=int, default=3)
         s.add_argument("--checkpoint", action="store_true", help="gradient checkpointing per step")
         s.add_argument("--params", nargs="+", default=list(ACTIVE), help="FD parameters of verify")
-        s.add_argument("--no-radial", action="store_true", help="skip the r_over_l normalisation check")
-        s.add_argument("--skip-fp64-legacy", action="store_true", help="skip the legacy float64 rollout")
+        s.add_argument(
+            "--no-radial", action="store_true", help="skip the r_over_l normalisation check"
+        )
+        s.add_argument(
+            "--skip-fp64-legacy", action="store_true", help="skip the legacy float64 rollout"
+        )
     r = sub.add_parser("render", help="inject the doc tables from the JSON evidence")
     r.add_argument("--doc", default="docs/suboff_ad_fp32_gradient.md")
     r.add_argument("--evidence", default="docs/evidence/adw32")

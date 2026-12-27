@@ -162,9 +162,9 @@ def test_float32_ad_matches_float32_central_difference(solver: str) -> None:
     """(2) The float32 autodiff gradient is the derivative of the float32 forward model."""
     _, g32 = ad("float32", solver, FIXED)
     for name in LENGTHY:
-        fd = (cd("float32", solver, name, 1.0 + FD_STEP) - cd("float32", solver, name, 1.0 - FD_STEP)) / (
-            2.0 * FD_STEP
-        )
+        fd = (
+            cd("float32", solver, name, 1.0 + FD_STEP) - cd("float32", solver, name, 1.0 - FD_STEP)
+        ) / (2.0 * FD_STEP)
         assert fd != 0.0
         assert rel(g32[name], fd) <= TOL_FD, (solver, name, g32[name], fd)
 

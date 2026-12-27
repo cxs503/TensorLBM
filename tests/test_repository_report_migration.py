@@ -1173,6 +1173,28 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(len(raw), size, str(path))
         self.assertEqual(hashlib.sha256(raw).hexdigest(), sha256, str(path))
 
+    def published_original_bytes(self, path: Path) -> bytes:
+        raw = path.read_bytes()
+        revisions = json.loads(
+            (LEDGER_PATH.parent / "path-clean1-published-revisions-2026-12-27.json").read_text(
+                encoding="utf-8"
+            )
+        )["published_reports"]
+        revision = revisions.get(path.relative_to(REPO).as_posix())
+        if revision is None:
+            return raw
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), revision["published_sha256"])
+        self.assertEqual(len(raw), revision["published_size_bytes"])
+        lines = raw.decode("utf-8").splitlines(keepends=True)
+        for edit in revision["edits"]:
+            index = edit["line"] - 1
+            self.assertEqual(lines[index], edit["published"])
+            lines[index] = edit["original"]
+        original = "".join(lines).encode("utf-8")
+        self.assertEqual(hashlib.sha256(original).hexdigest(), revision["original_sha256"])
+        self.assertEqual(len(original), revision["original_size_bytes"])
+        return original
+
     def test_report_bodies_unchanged_except_declared_links_and_note(self):
         for item in self.ledger["reports"]:
             with self.subTest(report=item["new_path"]):
@@ -2106,9 +2128,9 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         for item in ledger["entries"]:
             with self.subTest(path=item["new_path"]):
                 destination = item["new_path"]
-                self.assert_fingerprint(
-                    current_archive_path(destination), item["sha256"], item["size_bytes"]
-                )
+                raw = self.published_original_bytes(current_archive_path(destination))
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), item["sha256"])
+                self.assertEqual(len(raw), item["size_bytes"])
                 self.assertEqual(manifest[item["old_path"]], destination)
                 self.assertFalse((REPO / item["old_path"]).exists())
         index = REPO / "docs/reports/water_entry/README.md"
@@ -2199,7 +2221,9 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                         self.assertEqual(manifest[item["old_path"]]["new_path"], item["new_path"])
                     self.assertFalse((REPO / item["old_path"]).exists())
                     if "published_duplicate" in item:
-                        self.assertEqual((REPO / item["published_duplicate"]).read_bytes(), raw)
+                        self.assertEqual(
+                            self.published_original_bytes(REPO / item["published_duplicate"]), raw
+                        )
         m26734 = json.loads(ledgers[0].read_text(encoding="utf-8"))
         published = m26734["entries"][0]["published_duplicate"]
         self.assertEqual(

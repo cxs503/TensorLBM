@@ -1,0 +1,51 @@
+{
+  "scope": "Historical SUBOFF NUMA-domain differentiable rollout equivalence and scaling, including FP32 limitations and negative results.",
+  "criteria": {
+    "scope": "Preserve the original per-run evidence, protocol limits and documented inconsistencies.",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/suboff_ad_shard.py",
+    "src/tensorlbm/suboff_ad_shard.py",
+    "tests/test_suboff_ad_shard.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_ad_shard.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/ad_shard1/equivalence_container.json",
+    "docs/evidence/ad_shard1/equivalence_container_fp32sdf.json",
+    "docs/evidence/ad_shard1/runs_p1p.json",
+    "docs/evidence/ad_shard1/runs_p1q.json",
+    "docs/evidence/ad_shard1/runs_p1r.json",
+    "docs/evidence/ad_shard1/runs_p1s.json",
+    "docs/evidence/ad_shard1/runs_p1t.json",
+    "docs/evidence/ad_shard1/runs_p1u.json",
+    "docs/evidence/ad_shard1/runs_p2h.json",
+    "docs/evidence/ad_shard1/runs_p2i.json",
+    "docs/evidence/ad_shard1/runs_p2j.json"
+  ],
+  "evidence": [
+    "docs/evidence/ad_shard1/jobs.json",
+    "docs/evidence/ad_shard1/node_p1p_after.json",
+    "docs/evidence/ad_shard1/node_p1p_before.json",
+    "docs/evidence/ad_shard1/node_p1q_after.json",
+    "docs/evidence/ad_shard1/node_p1q_before.json",
+    "docs/evidence/ad_shard1/node_p1r_after.json",
+    "docs/evidence/ad_shard1/node_p1r_before.json",
+    "docs/evidence/ad_shard1/node_p1s_after.json",
+    "docs/evidence/ad_shard1/node_p1s_before.json",
+    "docs/evidence/ad_shard1/node_p1t_after.json",
+    "docs/evidence/ad_shard1/node_p1t_before.json",
+    "docs/evidence/ad_shard1/node_p1u_after.json",
+    "docs/evidence/ad_shard1/node_p1u_before.json",
+    "docs/evidence/ad_shard1/node_p2h_after.json",
+    "docs/evidence/ad_shard1/node_p2h_before.json",
+    "docs/evidence/ad_shard1/node_p2i_after.json",
+    "docs/evidence/ad_shard1/node_p2i_before.json",
+    "docs/evidence/ad_shard1/node_p2j_after.json",
+    "docs/evidence/ad_shard1/node_p2j_before.json"
+  ]
+}

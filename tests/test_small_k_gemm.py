@@ -34,7 +34,12 @@ def test_fallback_contract() -> None:
     assert sk.small_k_mm(torch.randn(64, 19), torch.randn(19, 8)) is None  # R > 32
     assert sk.small_k_mm(torch.randn(4, 33), torch.randn(33, 8)) is None  # K > 32
     assert sk.small_k_mm(torch.randn(4, 19), torch.randn(18, 8)) is None  # K mismatch
-    assert sk.small_k_mm(torch.randn(4, 19, dtype=torch.float16), torch.randn(19, 8, dtype=torch.float16)) is None
+    assert (
+        sk.small_k_mm(
+            torch.randn(4, 19, dtype=torch.float16), torch.randn(19, 8, dtype=torch.float16)
+        )
+        is None
+    )
     assert sk.small_k_mm(torch.randn(4, 19, 3), torch.randn(19, 8)) is None  # not a matrix
     if _LIB is None:
         assert sk.small_k_mm(A, X) is None

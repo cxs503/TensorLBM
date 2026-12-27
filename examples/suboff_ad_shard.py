@@ -117,18 +117,24 @@ def main() -> int:
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--fd-rel", type=float, default=1e-2)
     ap.add_argument("--fd-rel-list", default="", help="extra relative steps for the O(h^2) study")
-    ap.add_argument("--sdf-dtype", default="", help="precision of the SDF -> weight map (default: state dtype)")
+    ap.add_argument(
+        "--sdf-dtype", default="", help="precision of the SDF -> weight map (default: state dtype)"
+    )
     ap.add_argument("--out", default="")
     args = ap.parse_args()
     torch.set_num_threads(args.threads)  # tiny grids: thread overhead dominates otherwise
 
     dtypes = ["float32", "float64"]
     sdf_dtype = args.sdf_dtype or None
-    ref = {dt: baseline(SuboffAdConfig(**cfg_dict(args.L, args.steps, dt)), sdf_dtype) for dt in dtypes}
+    ref = {
+        dt: baseline(SuboffAdConfig(**cfg_dict(args.L, args.steps, dt)), sdf_dtype) for dt in dtypes
+    }
     fd_steps = [args.fd_rel] + [float(x) for x in args.fd_rel_list.split(",") if x]
     fd = {
         str(h): {
-            n: central_difference(SuboffAdConfig(**cfg_dict(args.L, args.steps, "float64")), n, h, sdf_dtype)
+            n: central_difference(
+                SuboffAdConfig(**cfg_dict(args.L, args.steps, "float64")), n, h, sdf_dtype
+            )
             for n in DIFF_PARAM_NAMES
         }
         for h in fd_steps
@@ -138,8 +144,12 @@ def main() -> int:
         for world in [int(w) for w in args.world_sizes.split(",")]:
             for dt in dtypes:
                 rec = spawn_sharded(
-                    cfg_dict(args.L, args.steps, dt), world, os.path.join(tmp, f"w{world}_{dt}"),
-                    steps=args.steps, threads=args.threads, sdf_dtype=sdf_dtype,
+                    cfg_dict(args.L, args.steps, dt),
+                    world,
+                    os.path.join(tmp, f"w{world}_{dt}"),
+                    steps=args.steps,
+                    threads=args.threads,
+                    sdf_dtype=sdf_dtype,
                 )
                 r = ref[dt]
                 row = {
@@ -153,9 +163,12 @@ def main() -> int:
                     "rel_fx_max": max(rel(a, b) for a, b in zip(rec["fx"], r["fx"])),
                     "rel_loss": rel(rec["loss"], r["loss"]),
                     "rel_grad": {n: rel(rec["grads"][n], r["grads"][n]) for n in DIFF_PARAM_NAMES},
-                    "rel_grad_max": max(rel(rec["grads"][n], r["grads"][n]) for n in DIFF_PARAM_NAMES),
+                    "rel_grad_max": max(
+                        rel(rec["grads"][n], r["grads"][n]) for n in DIFF_PARAM_NAMES
+                    ),
                     "rel_grad_vs_fp64": {
-                        n: rel(rec["grads"][n], ref["float64"]["grads"][n]) for n in DIFF_PARAM_NAMES
+                        n: rel(rec["grads"][n], ref["float64"]["grads"][n])
+                        for n in DIFF_PARAM_NAMES
                     },
                     "ref_rel_grad_vs_fp64": {
                         n: rel(r["grads"][n], ref["float64"]["grads"][n]) for n in DIFF_PARAM_NAMES
@@ -183,7 +196,9 @@ def main() -> int:
                     row["rel_fx_max"] <= tol["fx"] and row["rel_grad_max"] <= tol["grad"]
                 )
                 rows.append(row)
-    print(f"{'ranks':>5} {'dtype':>8} {'sdf':>8} {'rel fx max':>11} {'rel loss':>11} {'rel grad max':>13}  pass")
+    print(
+        f"{'ranks':>5} {'dtype':>8} {'sdf':>8} {'rel fx max':>11} {'rel loss':>11} {'rel grad max':>13}  pass"
+    )
     for row in rows:
         print(
             f"{row['world_size']:>5} {row['dtype']:>8} {row['sdf_dtype']:>8} {row['rel_fx_max']:>11.3e} "
@@ -192,12 +207,22 @@ def main() -> int:
     for row in rows:
         if "rel_grad_vs_fd" in row:
             for h, dev in row["rel_grad_vs_fd"].items():
-                print(f"  AD vs central difference, h={h}: " + ", ".join(
-                    f"{n}={v:.2e}" for n, v in dev.items() if v is not None))
+                print(
+                    f"  AD vs central difference, h={h}: "
+                    + ", ".join(f"{n}={v:.2e}" for n, v in dev.items() if v is not None)
+                )
     grid = SuboffAdConfig(**cfg_dict(args.L, args.steps, "float32")).grid
     out = {
-        "case": {"L": args.L, "steps": args.steps, "init": "rest", "solver": "gemm", "form": "split",
-                 "checkpoint": False, "threads_per_rank": args.threads, "sdf_dtype": sdf_dtype or "state dtype"},
+        "case": {
+            "L": args.L,
+            "steps": args.steps,
+            "init": "rest",
+            "solver": "gemm",
+            "form": "split",
+            "checkpoint": False,
+            "threads_per_rank": args.threads,
+            "sdf_dtype": sdf_dtype or "state dtype",
+        },
         "grid": {"nz": grid.nz, "ny": grid.ny, "nx": grid.nx},
         "tolerance": TOL,
         "fd_rel_steps": fd_steps,

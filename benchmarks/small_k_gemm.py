@@ -59,8 +59,19 @@ def _rel(out: torch.Tensor, ref: torch.Tensor) -> float:
     return float((out - ref).abs().max() / ref.abs().max().clamp_min(1e-300))
 
 
-def bench_case(name: str, R: int, K: int, N: int, dtype: torch.dtype, threads: int, reps: int, warmup: int,
-               want_torch: bool, want_kernel: bool, reuse_out: bool = False) -> dict:
+def bench_case(
+    name: str,
+    R: int,
+    K: int,
+    N: int,
+    dtype: torch.dtype,
+    threads: int,
+    reps: int,
+    warmup: int,
+    want_torch: bool,
+    want_kernel: bool,
+    reuse_out: bool = False,
+) -> dict:
     torch.set_num_threads(threads)
     torch.manual_seed(R * 1000 + K)
     A = torch.randn(R, K, dtype=dtype)
@@ -68,9 +79,20 @@ def bench_case(name: str, R: int, K: int, N: int, dtype: torch.dtype, threads: i
     item = dtype.itemsize
     nbytes = (K * N + R * N + R * K) * item
     row = {
-        "name": name, "R": R, "K": K, "N": N, "dtype": str(dtype).split(".")[-1], "threads": threads,
-        "bytes": nbytes, "torch_ms": None, "kernel_ms": None, "torch_gbs": None, "kernel_gbs": None,
-        "speedup": None, "rel_err": None, "reuse_out": reuse_out,
+        "name": name,
+        "R": R,
+        "K": K,
+        "N": N,
+        "dtype": str(dtype).split(".")[-1],
+        "threads": threads,
+        "bytes": nbytes,
+        "torch_ms": None,
+        "kernel_ms": None,
+        "torch_gbs": None,
+        "kernel_gbs": None,
+        "speedup": None,
+        "rel_err": None,
+        "reuse_out": reuse_out,
     }
     C = torch.zeros((R, N), dtype=dtype) if reuse_out else None
     if want_torch:
@@ -116,15 +138,24 @@ def step_worker(args) -> int:
 
     torch.set_num_threads(args.step_threads)
     cfg = SuboffAdConfig(
-        L=args.L, n_steps=args.steps, device="cpu", dtype=args.dtype, solver="gemm", form="split",
+        L=args.L,
+        n_steps=args.steps,
+        device="cpu",
+        dtype=args.dtype,
+        solver="gemm",
+        form="split",
         checkpoint=False,
     )
     geom = SuboffAdGeometry(cfg.grid, cfg.mults, epsilon=cfg.epsilon, device="cpu", dtype=cfg.dt)
     w = geom.fluid_weight(cfg.grid.nz, cfg.grid.ny, cfg.grid.nx, dtype=cfg.dt, device="cpu")
     f0 = initial_field(w, cfg)
     res = {
-        "L": args.L, "cells": int(cfg.grid.nz * cfg.grid.ny * cfg.grid.nx), "steps": args.steps,
-        "dtype": args.dtype, "threads": args.step_threads, "mm": os.environ.get("TENSORLBM_GEMM_MM", "torch"),
+        "L": args.L,
+        "cells": int(cfg.grid.nz * cfg.grid.ny * cfg.grid.nx),
+        "steps": args.steps,
+        "dtype": args.dtype,
+        "threads": args.step_threads,
+        "mm": os.environ.get("TENSORLBM_GEMM_MM", "torch"),
         "kernel": sk.build_info(),
     }
     for _ in range(args.warmup + 1):
@@ -157,16 +188,29 @@ def step_driver(args) -> int:
             env["OMP_NUM_THREADS"] = str(args.step_threads)
             env["OPENBLAS_NUM_THREADS"] = str(args.step_threads)
             cmd = [
-                sys.executable, os.path.abspath(__file__), "--step-worker", "--L", str(args.L),
-                "--steps", str(args.steps), "--dtype", args.dtype, "--step-threads", str(args.step_threads),
-                "--warmup", str(args.warmup),
+                sys.executable,
+                os.path.abspath(__file__),
+                "--step-worker",
+                "--L",
+                str(args.L),
+                "--steps",
+                str(args.steps),
+                "--dtype",
+                args.dtype,
+                "--step-threads",
+                str(args.step_threads),
+                "--warmup",
+                str(args.warmup),
             ]
             proc = subprocess.run(cmd, env=env, capture_output=True, text=True)
             lines = [ln for ln in proc.stdout.splitlines() if ln.startswith("STEP_JSON ")]
             if proc.returncode != 0 or not lines:
-                print(f"worker {mm} pair {pair} failed rc={proc.returncode}: {proc.stderr[-600:]}", flush=True)
+                print(
+                    f"worker {mm} pair {pair} failed rc={proc.returncode}: {proc.stderr[-600:]}",
+                    flush=True,
+                )
                 continue
-            row = json.loads(lines[-1][len("STEP_JSON "):])
+            row = json.loads(lines[-1][len("STEP_JSON ") :])
             row["pair"] = pair
             rows.append(row)
             print(
@@ -187,24 +231,42 @@ def step_driver(args) -> int:
     if "torch" in summary and "smallk" in summary:
         summary["fwd_speedup"] = summary["torch"]["fwd_s"] / summary["smallk"]["fwd_s"]
         summary["ad_speedup"] = summary["torch"]["ad_s"] / summary["smallk"]["ad_s"]
-        summary["loss_rel_diff"] = abs(summary["smallk"]["loss"] - summary["torch"]["loss"]) / abs(summary["torch"]["loss"])
+        summary["loss_rel_diff"] = abs(summary["smallk"]["loss"] - summary["torch"]["loss"]) / abs(
+            summary["torch"]["loss"]
+        )
         summary["grad_norm_rel_diff"] = abs(
             summary["smallk"]["grad_norm"] - summary["torch"]["grad_norm"]
         ) / abs(summary["torch"]["grad_norm"])
     print(json.dumps(summary, indent=1), flush=True)
     if args.out:
         with open(args.out, "w") as fh:
-            json.dump({"meta": {"L": args.L, "steps": args.steps, "dtype": args.dtype,
-                                "step_threads": args.step_threads, "pairs": args.pairs, "warmup": args.warmup,
-                                "tag": args.tag, "torch": torch.__version__}, "runs": rows, "summary": summary},
-                      fh, indent=1)
+            json.dump(
+                {
+                    "meta": {
+                        "L": args.L,
+                        "steps": args.steps,
+                        "dtype": args.dtype,
+                        "step_threads": args.step_threads,
+                        "pairs": args.pairs,
+                        "warmup": args.warmup,
+                        "tag": args.tag,
+                        "torch": torch.__version__,
+                    },
+                    "runs": rows,
+                    "summary": summary,
+                },
+                fh,
+                indent=1,
+            )
         print("wrote", args.out, flush=True)
     return 0 if rows else 1
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--step", action="store_true", help="measure the GEMM step (SUBOFF bare hull) instead")
+    ap.add_argument(
+        "--step", action="store_true", help="measure the GEMM step (SUBOFF bare hull) instead"
+    )
     ap.add_argument("--step-worker", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--L", type=float, default=60.0)
     ap.add_argument("--steps", type=int, default=5)
@@ -218,7 +280,9 @@ def main() -> int:
     ap.add_argument("--reps", type=int, default=5)
     ap.add_argument("--warmup", type=int, default=1)
     ap.add_argument("--torch-only", action="store_true")
-    ap.add_argument("--reuse-out", action="store_true", help="time into a preallocated output tensor")
+    ap.add_argument(
+        "--reuse-out", action="store_true", help="time into a preallocated output tensor"
+    )
     ap.add_argument("--kernel-only", action="store_true")
     ap.add_argument("--out", default="")
     ap.add_argument("--tag", default="")
@@ -239,9 +303,15 @@ def main() -> int:
 
     info = sk.build_info()
     meta = {
-        "tag": args.tag, "torch": torch.__version__, "python": platform.python_version(),
-        "machine": platform.machine(), "kernel": info, "kernel_error": sk.last_error(),
-        "reps": args.reps, "warmup": args.warmup, "sched_affinity": len(os.sched_getaffinity(0)),
+        "tag": args.tag,
+        "torch": torch.__version__,
+        "python": platform.python_version(),
+        "machine": platform.machine(),
+        "kernel": info,
+        "kernel_error": sk.last_error(),
+        "reps": args.reps,
+        "warmup": args.warmup,
+        "sched_affinity": len(os.sched_getaffinity(0)),
         "omp_num_threads": os.environ.get("OMP_NUM_THREADS", ""),
     }
     print(json.dumps(meta), flush=True)
@@ -252,8 +322,19 @@ def main() -> int:
                 continue  # X alone would be 10.6 GB
             for name, R, K in shapes:
                 for t in threads:
-                    row = bench_case(name, R, K, N, dtype, t, args.reps, args.warmup,
-                                     not args.kernel_only, not args.torch_only, args.reuse_out)
+                    row = bench_case(
+                        name,
+                        R,
+                        K,
+                        N,
+                        dtype,
+                        t,
+                        args.reps,
+                        args.warmup,
+                        not args.kernel_only,
+                        not args.torch_only,
+                        args.reuse_out,
+                    )
                     results.append(row)
                     print(
                         f"{row['dtype']:>7} N={N:>9} {name:<22} ({R:>2}x{K:<2}) thr={t:<3} "

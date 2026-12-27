@@ -53,8 +53,9 @@ def main() -> int:
         device="cpu",
     )
 
-    dist.init_process_group(backend="gloo", init_method=f"tcp://{master}:{port}",
-                            rank=rank, world_size=world)
+    dist.init_process_group(
+        backend="gloo", init_method=f"tcp://{master}:{port}", rank=rank, world_size=world
+    )
     runner = SuboffTorchDistributedRunner(
         config,
         world_size=world,

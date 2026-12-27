@@ -44,25 +44,86 @@ def _parse_sres(text: str) -> list[dict]:
 def test_fx_matches_single_node(n_nodes: int, p_local: int) -> None:
     """Distributed fx (L=20, N nodes × P slabs) matches the single-node P=2 reference."""
     # single-node reference (P = n_nodes * p_local, one process)
-    ref = _run([sys.executable, "-m", "tensorlbm.suboff_fast_cpu",
-                "--L", "20", "--P", str(n_nodes * p_local),
-                "--steps", "2", "--warm", "1", "--pin", "none", "--threads", "2",
-                "--init", "uniform"])
-    ref_fx = [float(l.split("fx=")[1].split()[0]) for l in ref.splitlines() if l.startswith("FX step=")]
+    ref = _run(
+        [
+            sys.executable,
+            "-m",
+            "tensorlbm.suboff_fast_cpu",
+            "--L",
+            "20",
+            "--P",
+            str(n_nodes * p_local),
+            "--steps",
+            "2",
+            "--warm",
+            "1",
+            "--pin",
+            "none",
+            "--threads",
+            "2",
+            "--init",
+            "uniform",
+        ]
+    )
+    ref_fx = [
+        float(l.split("fx=")[1].split()[0]) for l in ref.splitlines() if l.startswith("FX step=")
+    ]
 
     # distributed (n_nodes processes, p_local slabs each)
     if n_nodes == 1:
-        dist = _run([sys.executable, "-m", "tensorlbm.suboff_fast_dist",
-                     "--L", "20", "--n-nodes", "1", "--p-local", str(p_local),
-                     "--steps", "2", "--warm", "1", "--pin", "none", "--threads", "2",
-                     "--init", "uniform"])
+        dist = _run(
+            [
+                sys.executable,
+                "-m",
+                "tensorlbm.suboff_fast_dist",
+                "--L",
+                "20",
+                "--n-nodes",
+                "1",
+                "--p-local",
+                str(p_local),
+                "--steps",
+                "2",
+                "--warm",
+                "1",
+                "--pin",
+                "none",
+                "--threads",
+                "2",
+                "--init",
+                "uniform",
+            ]
+        )
     else:
-        dist = _run(["torchrun", "--standalone", "--nproc_per_node", str(n_nodes),
-                     "-m", "tensorlbm.suboff_fast_dist",
-                     "--L", "20", "--n-nodes", str(n_nodes), "--p-local", str(p_local),
-                     "--steps", "2", "--warm", "1", "--pin", "none", "--threads", "2",
-                     "--init", "uniform"])
-    dist_fx = [float(l.split("fx=")[1].split()[0]) for l in dist.splitlines() if l.startswith("FX step=")]
+        dist = _run(
+            [
+                "torchrun",
+                "--standalone",
+                "--nproc_per_node",
+                str(n_nodes),
+                "-m",
+                "tensorlbm.suboff_fast_dist",
+                "--L",
+                "20",
+                "--n-nodes",
+                str(n_nodes),
+                "--p-local",
+                str(p_local),
+                "--steps",
+                "2",
+                "--warm",
+                "1",
+                "--pin",
+                "none",
+                "--threads",
+                "2",
+                "--init",
+                "uniform",
+            ]
+        )
+    dist_fx = [
+        float(l.split("fx=")[1].split()[0]) for l in dist.splitlines() if l.startswith("FX step=")
+    ]
 
     assert len(dist_fx) == len(ref_fx), f"fx length mismatch: {dist_fx} vs {ref_fx}"
     for i, (d, r) in enumerate(zip(dist_fx, ref_fx)):
@@ -72,11 +133,32 @@ def test_fx_matches_single_node(n_nodes: int, p_local: int) -> None:
 
 def test_finite_and_force_reduce() -> None:
     """The distributed run is finite and the force all_reduce is consistent."""
-    out = _run(["torchrun", "--standalone", "--nproc_per_node", "2",
-                "-m", "tensorlbm.suboff_fast_dist",
-                "--L", "20", "--n-nodes", "2", "--p-local", "2",
-                "--steps", "2", "--warm", "1", "--pin", "none", "--threads", "2",
-                "--init", "uniform"])
+    out = _run(
+        [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node",
+            "2",
+            "-m",
+            "tensorlbm.suboff_fast_dist",
+            "--L",
+            "20",
+            "--n-nodes",
+            "2",
+            "--p-local",
+            "2",
+            "--steps",
+            "2",
+            "--warm",
+            "1",
+            "--pin",
+            "none",
+            "--threads",
+            "2",
+            "--init",
+            "uniform",
+        ]
+    )
     sres = _parse_sres(out)
     assert len(sres) == 2, f"expected 2 SRES (one per node), got {len(sres)}"
     for r in sres:

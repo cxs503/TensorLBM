@@ -109,7 +109,12 @@ def plan_shards(nz: int, world_size: int) -> list[ShardPlan]:
     if world_size < 1 or world_size > nz:
         raise ValueError(f"cannot split nz={nz} into {world_size} slabs")
     return [
-        ShardPlan(r, world_size, (r * nz) // world_size, ((r + 1) * nz) // world_size - (r * nz) // world_size)
+        ShardPlan(
+            r,
+            world_size,
+            (r * nz) // world_size,
+            ((r + 1) * nz) // world_size - (r * nz) // world_size,
+        )
         for r in range(world_size)
     ]
 
@@ -322,7 +327,9 @@ def sharded_rollout(
         f_ext = f_loc if comm is None else comm.pad(f_loc)
         if f_ext_first is None:
             f_ext_first = f_ext
-        if _TRACE and f_ext.requires_grad:  # debugging aid: which step's padded gradient is computed
+        if (
+            _TRACE and f_ext.requires_grad
+        ):  # debugging aid: which step's padded gradient is computed
             step_index = len(probes)
             f_ext.register_hook(
                 lambda g, k=step_index: _trace_line(
@@ -359,7 +366,9 @@ def sharded_rollout(
     return ShardRollout(f, probes, w_loc, fx, geom, plan, w_touch, halo_calls_start, bool(ckpt))
 
 
-def sharded_drag_loss(run: ShardRollout, cfg: SuboffAdConfig, comm: HaloExchange | None) -> torch.Tensor:
+def sharded_drag_loss(
+    run: ShardRollout, cfg: SuboffAdConfig, comm: HaloExchange | None
+) -> torch.Tensor:
     """Window-mean drag coefficient: local probe forces summed over the ranks (one all-reduce)."""
     fx_loc = torch.stack(run.fx_local).mean()
     fx = fx_loc if comm is None else AllReduceSum.apply(fx_loc, comm)
@@ -516,7 +525,12 @@ def run_rank(
                         cfg_fd = SuboffAdConfig(**{**cfg_fields, "mults": mults})
                         with torch.no_grad():
                             r = sharded_rollout(
-                                cfg_fd, plan, comm, n_steps=steps, checkpoint=False, sdf_dtype=sdf_dtype
+                                cfg_fd,
+                                plan,
+                                comm,
+                                n_steps=steps,
+                                checkpoint=False,
+                                sdf_dtype=sdf_dtype,
                             )
                             # the loss normalisation stays that of the unperturbed config (the AD
                             # gradient is taken with cfg.mults empty, i.e. with a fixed Cd denominator)
@@ -530,7 +544,9 @@ def run_rank(
                         "loss_minus": vals[1],
                         "g_fd": g_fd,
                         "g_ad": g_ad,
-                        "rel_err": None if g_ad is None else abs(g_fd - g_ad) / max(abs(g_ad), 1e-300),
+                        "rel_err": None
+                        if g_ad is None
+                        else abs(g_fd - g_ad) / max(abs(g_ad), 1e-300),
                     }
             out["fd"] = fd
         out["peak_rss_mb"] = _peak_rss_mb()
@@ -558,7 +574,9 @@ def merge_results(results: list[dict[str, Any]]) -> dict[str, Any]:
         merged["peak_rss_mb_min"] = min(rss)
     if "fwd_s" in merged and merged["fwd_s"] > 0.0:
         g = merged["grid"]
-        merged["fwd_mlups"] = float(g[0] * g[1] * g[2]) * merged["fwd_steps"] / merged["fwd_s"] / 1e6
+        merged["fwd_mlups"] = (
+            float(g[0] * g[1] * g[2]) * merged["fwd_steps"] / merged["fwd_s"] / 1e6
+        )
     return merged
 
 
@@ -590,7 +608,9 @@ def spawn_sharded(
         _spawn_worker(0, 1, cfg_dict, opts, out_dir)
     else:
         opts["port"] = opts.get("port") or free_port()
-        mp.spawn(_spawn_worker, args=(world_size, cfg_dict, opts, out_dir), nprocs=world_size, join=True)
+        mp.spawn(
+            _spawn_worker, args=(world_size, cfg_dict, opts, out_dir), nprocs=world_size, join=True
+        )
     results = []
     for r in range(world_size):
         with open(os.path.join(out_dir, f"rank{r}.json")) as fh:
@@ -632,8 +652,17 @@ def launch_sharded(
                 cmd += ["numactl", "--cpunodebind=0-3", "--interleave=0-3"]
         cmd += [sys.executable, "-m", "tensorlbm.suboff_ad_shard", *_cli_args(cfg_dict)]
         cmd += [
-            "--rank", str(r), "--world-size", str(world_size), "--master-port", str(port),
-            "--out-dir", out_dir, "--threads", str(threads), *extra_args,
+            "--rank",
+            str(r),
+            "--world-size",
+            str(world_size),
+            "--master-port",
+            str(port),
+            "--out-dir",
+            out_dir,
+            "--threads",
+            str(threads),
+            *extra_args,
         ]
         if sdf_dtype:
             cmd += ["--sdf-dtype", sdf_dtype]
@@ -642,9 +671,7 @@ def launch_sharded(
             env[var] = str(threads)
         # the ranks import the package this module was loaded from, whatever the working directory
         pkg_parent = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        env["PYTHONPATH"] = os.pathsep.join(
-            x for x in (pkg_parent, env.get("PYTHONPATH", "")) if x
-        )
+        env["PYTHONPATH"] = os.pathsep.join(x for x in (pkg_parent, env.get("PYTHONPATH", "")) if x)
         procs.append(subprocess.Popen(cmd, env=env))
     deadline = None if timeout_s is None else time.time() + float(timeout_s)
     aborted = ""
@@ -702,7 +729,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--L", type=float, default=60.0)
     ap.add_argument("--steps", type=int, default=None, help="steps of the AD window")
-    ap.add_argument("--fwd-steps", type=int, default=0, help="graph-free steps timed before the AD step")
+    ap.add_argument(
+        "--fwd-steps", type=int, default=0, help="graph-free steps timed before the AD step"
+    )
     ap.add_argument("--dtype", default="float32")
     ap.add_argument("--form", default="split", choices=["split", "packed"])
     ap.add_argument("--init", default="rest", choices=["rest", "uniform"])
@@ -711,9 +740,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-checkpoint", action="store_true")
     ap.add_argument("--mults", default="", help="JSON object of geometry multipliers")
     ap.add_argument("--threads", type=int, default=0)
-    ap.add_argument("--fd", default="", help="comma-separated parameter names for central differences")
-    ap.add_argument("--fd-rel", default="1e-2", help="relative step(s) of the central differences, comma separated")
-    ap.add_argument("--sdf-dtype", default="", help="precision of the SDF -> weight map (default: the state dtype)")
+    ap.add_argument(
+        "--fd", default="", help="comma-separated parameter names for central differences"
+    )
+    ap.add_argument(
+        "--fd-rel",
+        default="1e-2",
+        help="relative step(s) of the central differences, comma separated",
+    )
+    ap.add_argument(
+        "--sdf-dtype",
+        default="",
+        help="precision of the SDF -> weight map (default: the state dtype)",
+    )
     ap.add_argument("--world-size", type=int, default=1)
     ap.add_argument("--rank", type=int, default=-1, help="this process' rank (default: launch all)")
     ap.add_argument("--master-port", type=int, default=0)
@@ -738,26 +777,49 @@ def main(argv: list[str] | None = None) -> int:
     if args.rank < 0:
         if args.world_size == 1:
             merged = spawn_sharded(
-                cfg_dict, 1, args.out_dir, steps=args.steps, fwd_steps=args.fwd_steps,
-                threads=args.threads or 0, fd_params=fd, fd_rel=args.fd_rel,
+                cfg_dict,
+                1,
+                args.out_dir,
+                steps=args.steps,
+                fwd_steps=args.fwd_steps,
+                threads=args.threads or 0,
+                fd_params=fd,
+                fd_rel=args.fd_rel,
                 sdf_dtype=args.sdf_dtype or None,
             )
         else:
             merged = launch_sharded(
-                cfg_dict, args.world_size, args.out_dir, threads=args.threads, bind=args.bind,
+                cfg_dict,
+                args.world_size,
+                args.out_dir,
+                threads=args.threads,
+                bind=args.bind,
                 port=args.master_port or None,
                 extra_args=(
-                    "--steps", str(cfg_dict["n_steps"]), "--fwd-steps", str(args.fwd_steps),
-                    "--fd", args.fd, "--fd-rel", str(args.fd_rel),
+                    "--steps",
+                    str(cfg_dict["n_steps"]),
+                    "--fwd-steps",
+                    str(args.fwd_steps),
+                    "--fd",
+                    args.fd,
+                    "--fd-rel",
+                    str(args.fd_rel),
                 ),
                 sdf_dtype=args.sdf_dtype or None,
             )
     else:
         cfg = SuboffAdConfig(**cfg_dict)
         res = run_rank(
-            cfg, args.rank, args.world_size, steps=args.steps, fwd_steps=args.fwd_steps,
-            threads=args.threads, fd_params=fd, fd_rel=args.fd_rel,
-            sdf_dtype=args.sdf_dtype or None, master_port=args.master_port or None,
+            cfg,
+            args.rank,
+            args.world_size,
+            steps=args.steps,
+            fwd_steps=args.fwd_steps,
+            threads=args.threads,
+            fd_params=fd,
+            fd_rel=args.fd_rel,
+            sdf_dtype=args.sdf_dtype or None,
+            master_port=args.master_port or None,
         )
         with open(os.path.join(args.out_dir, f"rank{args.rank}.json"), "w") as fh:
             json.dump(res, fh)

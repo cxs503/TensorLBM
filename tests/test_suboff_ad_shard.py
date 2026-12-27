@@ -135,7 +135,9 @@ def baseline(dtype: str, sdf_dtype: str | None = None, **over: Any) -> dict[str,
     return {"loss": float(loss), "fx": fx, "grads": grads}
 
 
-def central_difference(dtype: str, name: str, rel_step: float, sdf_dtype: str | None = None) -> float:
+def central_difference(
+    dtype: str, name: str, rel_step: float, sdf_dtype: str | None = None
+) -> float:
     torch.set_num_threads(THREADS)
     cfg = SuboffAdConfig(**cfg_dict(dtype))
     p0 = float(getattr(make_geom(cfg, mults={}, sdf_dtype=sdf_dtype).params, name))
@@ -149,7 +151,9 @@ def central_difference(dtype: str, name: str, rel_step: float, sdf_dtype: str | 
     return (loss_at(p0 + h) - loss_at(p0 - h)) / (2.0 * h)
 
 
-def sharded(cfgs: list[dict[str, Any]], world_size: int, tmp_path: Path, timeout: int = 100, **opts: Any):
+def sharded(
+    cfgs: list[dict[str, Any]], world_size: int, tmp_path: Path, timeout: int = 100, **opts: Any
+):
     """Run the sharded rollout for every config in a guarded subprocess; list of merged records."""
     if world_size > 1 and not (dist.is_available() and dist.is_gloo_available()):
         pytest.skip("gloo is not available")
@@ -159,7 +163,15 @@ def sharded(cfgs: list[dict[str, Any]], world_size: int, tmp_path: Path, timeout
     opts.setdefault("threads", THREADS)
     try:
         proc = subprocess.run(
-            [sys.executable, "-c", _RUNNER, json.dumps(cfgs), str(world_size), str(out), json.dumps(opts)],
+            [
+                sys.executable,
+                "-c",
+                _RUNNER,
+                json.dumps(cfgs),
+                str(world_size),
+                str(out),
+                json.dumps(opts),
+            ],
             capture_output=True,
             text=True,
             timeout=timeout,
@@ -168,7 +180,9 @@ def sharded(cfgs: list[dict[str, Any]], world_size: int, tmp_path: Path, timeout
     except subprocess.TimeoutExpired:
         pytest.skip(f"sharded run with world_size={world_size} timed out after {timeout}s")
     if proc.returncode != 0:
-        pytest.fail(f"sharded run failed (rc={proc.returncode}):\n{proc.stdout[-3000:]}\n{proc.stderr[-3000:]}")
+        pytest.fail(
+            f"sharded run failed (rc={proc.returncode}):\n{proc.stdout[-3000:]}\n{proc.stderr[-3000:]}"
+        )
     return json.loads((out / "merged.json").read_text())
 
 
@@ -252,7 +266,9 @@ def test_fp32_state_with_fp64_sdf_matches_single_process(tmp_path: Path) -> None
 
 
 @pytest.mark.slow
-@pytest.mark.xfail(strict=True, reason="fp32 SDF derivative of the stretched parameters is noise-dominated at L=12")
+@pytest.mark.xfail(
+    strict=True, reason="fp32 SDF derivative of the stretched parameters is noise-dominated at L=12"
+)
 def test_fp32_sdf_gradients_of_stretched_parameters_are_not_reproducible(tmp_path: Path) -> None:
     """Documented negative result: with the SDF map in fp32 the gradients of ``l_over_d_mult`` and
     ``stern_len_mult`` do not reproduce to 1e-4 (the single-process fp32 gradient itself is off the
@@ -260,7 +276,9 @@ def test_fp32_sdf_gradients_of_stretched_parameters_are_not_reproducible(tmp_pat
     (record,) = sharded([cfg_dict("float32")], 2, tmp_path, timeout=100)
     ref32, ref64 = baseline("float32"), baseline("float64")
     for name in FP32_SDF_ILL_CONDITIONED:
-        assert rel(ref32["grads"][name], ref64["grads"][name]) > 1e-2  # the fp32 reference is itself off
+        assert (
+            rel(ref32["grads"][name], ref64["grads"][name]) > 1e-2
+        )  # the fp32 reference is itself off
     assert_equivalent(record, ref32, "float32")
 
 
@@ -274,8 +292,12 @@ def test_fp64_gradient_matches_central_difference(tmp_path: Path) -> None:
         if g_ad is None:  # parameter the bare hull does not depend on
             continue
         dev = {h: rel(g_ad, central_difference("float64", name, h)) for h in (1e-2, 1e-3)}
-        assert dev[1e-3] <= FD_TOL, f"d/d{name}: AD {g_ad!r} vs central difference (h=1e-3): {dev[1e-3]:.2e}"
-        assert 50.0 <= dev[1e-2] / max(dev[1e-3], 1e-300) <= 200.0, f"d/d{name}: not an O(h^2) error: {dev}"
+        assert dev[1e-3] <= FD_TOL, (
+            f"d/d{name}: AD {g_ad!r} vs central difference (h=1e-3): {dev[1e-3]:.2e}"
+        )
+        assert 50.0 <= dev[1e-2] / max(dev[1e-3], 1e-300) <= 200.0, (
+            f"d/d{name}: not an O(h^2) error: {dev}"
+        )
 
 
 @pytest.mark.slow
@@ -352,7 +374,9 @@ def test_halo_pad_gathers_neighbour_planes_and_routes_gradients(tmp_path: Path) 
     try:
         proc = subprocess.run(
             [sys.executable, str(script), "2", str(free_port()), str(out)],
-            capture_output=True, text=True, timeout=100,
+            capture_output=True,
+            text=True,
+            timeout=100,
             env=child_env(),
         )
     except subprocess.TimeoutExpired:
@@ -361,8 +385,12 @@ def test_halo_pad_gathers_neighbour_planes_and_routes_gradients(tmp_path: Path) 
         pytest.fail(f"halo probe failed:\n{proc.stdout[-3000:]}\n{proc.stderr[-3000:]}")
     ranks = [json.loads((out / f"rank{r}.json").read_text()) for r in range(2)]
     assert ranks[0]["nzl"] == 3 and ranks[1]["z0"] == 3
-    torch.testing.assert_close(torch.tensor(ranks[0]["ext"]), torch.tensor(ranks[0]["full"])[:, 0:4])
-    torch.testing.assert_close(torch.tensor(ranks[1]["ext"]), torch.tensor(ranks[1]["full"])[:, 2:6])
+    torch.testing.assert_close(
+        torch.tensor(ranks[0]["ext"]), torch.tensor(ranks[0]["full"])[:, 0:4]
+    )
+    torch.testing.assert_close(
+        torch.tensor(ranks[1]["ext"]), torch.tensor(ranks[1]["full"])[:, 2:6]
+    )
     for r in ranks:
         ref = torch.tensor(r["ref"])[:, r["z0"] : r["z0"] + r["nzl"]]
         torch.testing.assert_close(torch.tensor(r["grad"]), ref)

@@ -197,7 +197,9 @@ def main() -> int:
         "torch": torch.__version__,
     }
 
-    dist.init_process_group(backend="gloo", init_method=f"tcp://{master}:{port}", rank=rank, world_size=world)
+    dist.init_process_group(
+        backend="gloo", init_method=f"tcp://{master}:{port}", rank=rank, world_size=world
+    )
     try:
         rec["gloo"] = gloo_bench(rank, world, a.mb)
         rec["tcp"] = tcp_bandwidth(rank, world, master, a.tcp_mb, a.tcp_streams)
