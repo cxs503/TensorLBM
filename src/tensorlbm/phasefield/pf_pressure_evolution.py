@@ -458,7 +458,12 @@ class PFPressureEvolution:
         self, phi0: torch.Tensor, u0: tuple[torch.Tensor, ...] | None = None,
         body: tuple[torch.Tensor, ...] | None = None,
     ) -> None:
-        """Reference initialisation: ``h = h^eq``, ``f = -I/2 - F/2`` (``p = 0``)."""
+        """Initialize h at equilibrium and f with zero physical pressure.
+
+        Preserve the reference half-source initialization when u0 is omitted.
+        For explicit u0, add equilibrium and project the initial pressure and
+        momentum moments onto their requested values, including half-force.
+        """
         phi0 = phi0.to(dtype=self.dtype, device=self.device)
         if tuple(phi0.shape) != tuple(self.shape):
             raise ValueError(f"phi0 shape {tuple(phi0.shape)} != {self.shape}")
@@ -481,8 +486,11 @@ class PFPressureEvolution:
             phi0, self.st, sigma=self.sigma, width=self.width,
             phi_h=self.phi_h, phi_l=self.phi_l, nb=nb,
         )
+        explicit_velocity = u0 is not None
         if u0 is None:
             u0 = tuple(torch.zeros_like(phi0) for _ in range(2))
+        else:
+            u0 = tuple(v.to(dtype=self.dtype, device=self.device) for v in u0)
         gamma = maxwellian(self.st, u0, ndim, dtype=self.dtype, device=self.device)
         mag = torch.zeros_like(phi0)
         for g in grad:
@@ -502,6 +510,24 @@ class PFPressureEvolution:
             self.f = -0.5 * int_pre - 0.5 * body_term(gamma, u0, body, self.st)
         else:
             self.f = -0.5 * int_pre
+
+        if explicit_velocity:
+            rho = self.density(phi0)
+            self.f = self.f + gbar_equilibrium(
+                gamma, torch.zeros_like(phi0), rho, self.st
+            )
+            # Correct only zeroth and first moments. Directional interface
+            # discretization need not reproduce their continuum identities.
+            recovered = velocity(self.momentum(), rho, mu, grad, body)
+            dp = -pressure_from_populations(
+                self.f.sum(0), grad, u0, self.rho_h, self.rho_l
+            )
+            dm = tuple(rho * (target - got) / 3.0
+                       for target, got in zip(u0, recovered))
+            self.f = self.f + w * (
+                dp.unsqueeze(0)
+                + 3.0 * _cdot(self.st, dm, ndim, dtype=self.dtype, device=self.device)
+            )
 
     @staticmethod
     def tanh_drop(
