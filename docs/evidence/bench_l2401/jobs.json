@@ -1,0 +1,69 @@
+{
+  "schema": "tensorlbm-suboff-fast-cpu-node-bench-jobs/1",
+  "note": "waited_s/wall_s are the values returned by the submission client per job; jobs were dispatched within ~1 min of submission, so waited_s is the client's wait for the terminal state, not queue time. node_hours = wall_s / 3600 (whole-node exclusive jobs).",
+  "jobs": [
+    {
+      "job_id": "bl240_p2a",
+      "node_label": "node-A",
+      "cpus_requested": 592,
+      "rc": 0,
+      "waited_s": 2713.8,
+      "wall_s": 2741.0,
+      "node_hours": 0.761,
+      "status": "completed: 2 repeats back to back (L=240, P=16, 2000 steps, warm 20, init rest)"
+    },
+    {
+      "job_id": "bl240_p2b",
+      "node_label": "node-B",
+      "cpus_requested": 592,
+      "rc": 0,
+      "waited_s": 2592.9,
+      "wall_s": 2620.7,
+      "node_hours": 0.728,
+      "status": "completed: 2 repeats back to back (L=240, P=16, 2000 steps, warm 20, init rest)"
+    },
+    {
+      "job_id": "bl240_p2c",
+      "node_label": "node-C",
+      "cpus_requested": 592,
+      "rc": 0,
+      "waited_s": 2653.3,
+      "wall_s": 2681.0,
+      "node_hours": 0.745,
+      "status": "completed: 2 repeats back to back (L=240, P=16, 2000 steps, warm 20, init rest)"
+    },
+    {
+      "job_id": "bl240_p1a",
+      "node_label": "node-A",
+      "cpus_requested": 256,
+      "rc": "terminated by job kill during repeat 2",
+      "waited_s": null,
+      "wall_s": 1659,
+      "node_hours": 0.461,
+      "wall_s_estimated_from_ps_start_to_kill": true,
+      "status": "aborted probe: allocation 256 cores (affinity 592); no SRES record (see probe_low_allocation.json)"
+    },
+    {
+      "job_id": "bl240_p1b",
+      "node_label": "node-B",
+      "cpus_requested": 256,
+      "rc": "terminated by job kill during repeat 2",
+      "waited_s": null,
+      "wall_s": 1663,
+      "node_hours": 0.462,
+      "wall_s_estimated_from_ps_start_to_kill": true,
+      "status": "aborted probe: allocation 256 cores (affinity 592); no SRES record (see probe_low_allocation.json)"
+    },
+    {
+      "job_id": "bl240_p1c",
+      "node_label": "node-C",
+      "cpus_requested": 256,
+      "rc": "terminated by job kill during repeat 2",
+      "waited_s": null,
+      "wall_s": 1649,
+      "node_hours": 0.458,
+      "wall_s_estimated_from_ps_start_to_kill": true,
+      "status": "aborted probe: allocation 256 cores (affinity 592); no SRES record (see probe_low_allocation.json)"
+    }
+  ]
+}

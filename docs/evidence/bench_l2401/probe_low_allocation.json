@@ -1,0 +1,168 @@
+{
+  "schema": "tensorlbm-suboff-fast-cpu-node-bench-probe/1",
+  "provenance": "container-side timestamped samples of the solver's own fx-file row counter; jobs were terminated during repeat 2 so no SRES record exists",
+  "allocation_requested_cores": 256,
+  "affinity_cores": 592,
+  "threads_per_rank_solver_default": 35,
+  "ranks": 16,
+  "killed_local_time": "19:14:17",
+  "nodes": {
+    "node-A": {
+      "job_id": "bl240_p1a",
+      "job_start_local": "18:46:49",
+      "samples": [
+        {
+          "local_time": "19:06:32",
+          "repeat": 1,
+          "step": 1800,
+          "seconds_since_job_start": 1183.0
+        },
+        {
+          "local_time": "19:07:26",
+          "repeat": 1,
+          "step": 2000,
+          "seconds_since_job_start": 1237.0
+        },
+        {
+          "local_time": "19:11:53",
+          "repeat": 2,
+          "step": 300,
+          "seconds_since_job_start": 1504.0
+        },
+        {
+          "local_time": "19:14:17",
+          "repeat": 2,
+          "step": 600,
+          "seconds_since_job_start": 1648.0
+        }
+      ],
+      "interval_rates": [
+        {
+          "repeat": 1,
+          "from_step": 1800,
+          "to_step": 2000,
+          "seconds": 54.0,
+          "ms_per_step_lower_bound": 270.0
+        },
+        {
+          "repeat": 2,
+          "from_step": 300,
+          "to_step": 600,
+          "seconds": 144.0,
+          "ms_per_step_lower_bound": 480.0
+        }
+      ]
+    },
+    "node-B": {
+      "job_id": "bl240_p1b",
+      "job_start_local": "18:46:45",
+      "samples": [
+        {
+          "local_time": "19:06:32",
+          "repeat": 1,
+          "step": 1800,
+          "seconds_since_job_start": 1187.0
+        },
+        {
+          "local_time": "19:07:26",
+          "repeat": 1,
+          "step": 1800,
+          "seconds_since_job_start": 1241.0
+        },
+        {
+          "local_time": "19:08:14",
+          "repeat": 1,
+          "step": 1900,
+          "seconds_since_job_start": 1289.0
+        },
+        {
+          "local_time": "19:11:53",
+          "repeat": 2,
+          "step": 100,
+          "seconds_since_job_start": 1508.0
+        },
+        {
+          "local_time": "19:14:17",
+          "repeat": 2,
+          "step": 400,
+          "seconds_since_job_start": 1652.0
+        }
+      ],
+      "interval_rates": [
+        {
+          "repeat": 1,
+          "from_step": 1800,
+          "to_step": 1900,
+          "seconds": 48.0,
+          "ms_per_step_lower_bound": 480.0
+        },
+        {
+          "repeat": 2,
+          "from_step": 100,
+          "to_step": 400,
+          "seconds": 144.0,
+          "ms_per_step_lower_bound": 480.0
+        }
+      ]
+    },
+    "node-C": {
+      "job_id": "bl240_p1c",
+      "job_start_local": "18:46:59",
+      "samples": [
+        {
+          "local_time": "19:06:32",
+          "repeat": 1,
+          "step": 1800,
+          "seconds_since_job_start": 1173.0
+        },
+        {
+          "local_time": "19:07:26",
+          "repeat": 1,
+          "step": 1900,
+          "seconds_since_job_start": 1227.0
+        },
+        {
+          "local_time": "19:08:14",
+          "repeat": 1,
+          "step": 2000,
+          "seconds_since_job_start": 1275.0
+        },
+        {
+          "local_time": "19:11:53",
+          "repeat": 2,
+          "step": 300,
+          "seconds_since_job_start": 1494.0
+        },
+        {
+          "local_time": "19:14:17",
+          "repeat": 2,
+          "step": 500,
+          "seconds_since_job_start": 1638.0
+        }
+      ],
+      "interval_rates": [
+        {
+          "repeat": 1,
+          "from_step": 1800,
+          "to_step": 1900,
+          "seconds": 54.0,
+          "ms_per_step_lower_bound": 540.0
+        },
+        {
+          "repeat": 1,
+          "from_step": 1900,
+          "to_step": 2000,
+          "seconds": 48.0,
+          "ms_per_step_lower_bound": 480.0
+        },
+        {
+          "repeat": 2,
+          "from_step": 300,
+          "to_step": 500,
+          "seconds": 144.0,
+          "ms_per_step_lower_bound": 720.0
+        }
+      ]
+    }
+  }
+}
