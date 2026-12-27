@@ -1,0 +1,42 @@
+{
+  "scope": "HYB-SCALE1 NUMA scheduler and workload sizing measurements on three load scales, as reported by the original campaign.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "reported_utilisation_target": 0.8,
+    "reported_target_outcome": "failed",
+    "scope": "The four original measured summaries remain historical results. Container smoke, topology, probe, health and queue receipts are diagnostic evidence. Independent hardware replay is outstanding."
+  },
+  "source": [
+    "examples/hybrid_compute_demo/analyze_scale.py",
+    "examples/hybrid_compute_demo/hyb_scale_gemm.py",
+    "examples/hybrid_compute_demo/hyb_scale_orch.py",
+    "examples/hybrid_compute_demo/hyb_scale_plan.py",
+    "examples/hybrid_compute_demo/hyb_scale_run.sh",
+    "examples/hybrid_compute_demo/hyb_scale_sampler.py",
+    "examples/hybrid_compute_demo/hyb_scale_selftest.py"
+  ],
+  "config": [
+    "docs/evidence/hyb_scale1/full_plan.json"
+  ],
+  "documentation": [
+    "docs/hybrid_scale.md"
+  ],
+  "reference_files": [
+    "examples/hybrid_compute_demo/a100_reference.json"
+  ],
+  "results": [
+    "docs/evidence/hyb_scale1/design1_small_metrics.json",
+    "docs/evidence/hyb_scale1/full_metrics.json",
+    "docs/evidence/hyb_scale1/medium_metrics.json",
+    "docs/evidence/hyb_scale1/small_metrics.json"
+  ],
+  "evidence": [
+    "docs/evidence/hyb_scale1/container_smoke_metrics.json",
+    "docs/evidence/hyb_scale1/full_analyze.log",
+    "docs/evidence/hyb_scale1/full_health.json",
+    "docs/evidence/hyb_scale1/full_numactl.txt",
+    "docs/evidence/hyb_scale1/full_probe.json",
+    "docs/evidence/hyb_scale1/job_ledger.json",
+    "docs/architecture/migrations/hyb-scale1-evidence-ownership-2026-12-28.json"
+  ]
+}
