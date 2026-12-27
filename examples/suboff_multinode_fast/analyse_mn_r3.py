@@ -85,7 +85,9 @@ def main() -> int:
             "ms_step_mean": round(sum(ms) / len(ms), 3),
             "ms_step_min": round(min(ms), 3),
             "tmin_ms_min": round(min(r["tmin_ms"] for r in ranks), 3),
-            "halo_ms_step_mean": round(sum(r["t_halo"] for r in ranks) / len(ranks) / steps * 1e3, 3),
+            "halo_ms_step_mean": round(
+                sum(r["t_halo"] for r in ranks) / len(ranks) / steps * 1e3, 3
+            ),
             "halo_ms_step_max": round(max(r["t_halo"] for r in ranks) / steps * 1e3, 3),
             "red_ms_step_mean": round(sum(r["t_red"] for r in ranks) / len(ranks) / steps * 1e3, 3),
             "compute_ms_step_mean": round(
@@ -127,7 +129,10 @@ def main() -> int:
         with open(os.path.join(a.out, "%s.json" % name[:-5]), "w") as fh:
             json.dump(d, fh, indent=1)
         if os.path.exists(fx_path):
-            with open(fx_path) as fh, open(os.path.join(a.out, "fx_%s.txt" % name[5:-5]), "w") as out:
+            with (
+                open(fx_path) as fh,
+                open(os.path.join(a.out, "fx_%s.txt" % name[5:-5]), "w") as out,
+            ):
                 out.write(fh.read())
 
     with open(os.path.join(a.out, "summary_%s.json" % a.job_id), "w") as fh:
@@ -153,9 +158,16 @@ def main() -> int:
         print(
             "RUN %s arm=%s t=%.3f ms (min %.3f) S=%.3f eff=%.3f halo=%.2f/%.2f ms red=%.2f ms steps=%d"
             % (
-                r["file"], r["arm"], r["ms_step_max"], r["tmin_ms_min"],
-                r["speedup_vs_single_node"], r["efficiency"], r["halo_ms_step_mean"],
-                r["halo_ms_step_max"], r["red_ms_step_mean"], r["steps_done"],
+                r["file"],
+                r["arm"],
+                r["ms_step_max"],
+                r["tmin_ms_min"],
+                r["speedup_vs_single_node"],
+                r["efficiency"],
+                r["halo_ms_step_mean"],
+                r["halo_ms_step_max"],
+                r["red_ms_step_mean"],
+                r["steps_done"],
             )
         )
     return 0

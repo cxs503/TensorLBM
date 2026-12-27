@@ -169,7 +169,9 @@ def test_finite_and_force_reduce() -> None:
 # --------------------------------------------------------------------------- #
 # full-node mode (one process per slab, every process a gloo rank)
 # --------------------------------------------------------------------------- #
-def _fullnode_cmd(n_nodes: int, p_local: int, steps: int, overlap: bool, extra: list[str]) -> list[str]:
+def _fullnode_cmd(
+    n_nodes: int, p_local: int, steps: int, overlap: bool, extra: list[str]
+) -> list[str]:
     cmd = [
         sys.executable,
         "-m",
@@ -204,7 +206,9 @@ def _fullnode_cmd(n_nodes: int, p_local: int, steps: int, overlap: bool, extra: 
 def test_fullnode_matches_single_rank(overlap: bool) -> None:
     """4 gloo ranks (2 nodes x 2 slabs) reproduce the single-rank fx history (L=20)."""
     ref = _run(_fullnode_cmd(1, 1, 4, overlap, []), timeout=180)
-    ref_fx = [float(l.split("fx=")[1].split()[0]) for l in ref.splitlines() if l.startswith("FX step=")]
+    ref_fx = [
+        float(l.split("fx=")[1].split()[0]) for l in ref.splitlines() if l.startswith("FX step=")
+    ]
     assert ref_fx, "reference produced no FX line"
 
     dist = _run(

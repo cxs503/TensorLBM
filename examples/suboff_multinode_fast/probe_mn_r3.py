@@ -95,6 +95,7 @@ def gloo_multi(nbytes: int, k: int, iters: int, groups: list) -> float:
     """``k`` messages of ``nbytes/k`` each, one per group (a group has its own worker thread)."""
     per = max(4, nbytes // k)
     bufs = [torch.empty(per // 4, dtype=torch.float32) for _ in range(k)]
+
     def once() -> None:
         works = []
         for i, b in enumerate(bufs):
