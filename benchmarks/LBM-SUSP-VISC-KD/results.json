@@ -1,0 +1,22 @@
+[
+  {
+    "phi_target": 0.05,
+    "phi_achieved": 0.054653,
+    "seed": 1,
+    "radius": 3.0,
+    "n_steps": 200,
+    "tau_pure": 0.000174,
+    "tau_susp": 0.000184,
+    "gdot_pure": 0.001739,
+    "gdot_susp": 0.001672,
+    "r2_pure": 1.0,
+    "r2_susp": 0.997647,
+    "eta_r": 1.1036,
+    "eta_r_uncorrected": 1.1036,
+    "K_HS": 1.0,
+    "eta_r_corrected": 1.1036,
+    "n_particles": 7,
+    "tau_corrected_pure": 0.000174,
+    "tau_corrected_susp": 0.000184
+  }
+]
