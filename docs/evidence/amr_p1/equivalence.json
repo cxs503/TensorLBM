@@ -1,0 +1,16 @@
+{
+  "steps": 20,
+  "coarse_cells": 512,
+  "fine_cells": 4096,
+  "modes": {
+    "fine_periodic": {
+      "max_abs_population_difference_vs_uniform_fine": 0.0,
+      "min_population": 0.026282457706011324
+    },
+    "coarse_interp": {
+      "max_abs_population_difference_vs_uniform_fine": 6.820785216131442e-05,
+      "min_population": 0.026282457706011324
+    }
+  },
+  "threads": 4
+}

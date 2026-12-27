@@ -1,0 +1,26 @@
+{
+  "steps": 50,
+  "rows": [
+    {
+      "coarse_cells": 4096,
+      "block_coarse_cells": 512,
+      "block_fine_cells": 4096,
+      "steps": 50,
+      "rel_velocity_difference_block_vs_uniform_fine": 0.3255599879311147,
+      "max_abs_density_difference": 2.0701065763129023e-05,
+      "max_rel_step_drift": 2.220446049250313e-16,
+      "wall_seconds": 4.202829599380493
+    },
+    {
+      "coarse_cells": 13824,
+      "block_coarse_cells": 1728,
+      "block_fine_cells": 13824,
+      "steps": 50,
+      "rel_velocity_difference_block_vs_uniform_fine": 0.11920905537393184,
+      "max_abs_density_difference": 0.00011821692645097581,
+      "max_rel_step_drift": 3.9474596431116675e-16,
+      "wall_seconds": 9.992248296737671
+    }
+  ],
+  "threads": 6
+}

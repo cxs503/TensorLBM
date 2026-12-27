@@ -1,0 +1,44 @@
+{
+  "steps": 60,
+  "coarse_cells": 4096,
+  "box": [
+    4,
+    12,
+    4,
+    12,
+    4,
+    12
+  ],
+  "exact_max_velocity": 0.0011755085597573843,
+  "runs": {
+    "float64_target_bookkeeping": {
+      "max_rel_step_drift": 2.220446049250313e-16,
+      "max_abs_step_drift": 9.094947017729282e-13,
+      "raw_interface_mass_defect": 0.01033594331135812,
+      "min_population": 0.026176374242791074,
+      "final_max_velocity": 0.0011283113899752666
+    },
+    "float32_target_bookkeeping": {
+      "max_rel_step_drift": 1.231546787843809e-07,
+      "max_abs_step_drift": 0.0005044415593147278,
+      "raw_interface_mass_defect": 0.010140081867575645,
+      "min_population": 0.026176372542977333,
+      "final_max_velocity": 0.0011283204657956958
+    },
+    "float64_none": {
+      "max_rel_step_drift": 2.613400872375493e-07,
+      "max_abs_step_drift": 0.001070448997325002,
+      "raw_interface_mass_defect": 0.0,
+      "min_population": 0.026176374242791074,
+      "final_max_velocity": 0.0011283461017335494
+    },
+    "float64_link_flux": {
+      "max_rel_step_drift": 3.3306690738754696e-16,
+      "max_abs_step_drift": 1.3642420526593924e-12,
+      "raw_interface_mass_defect": -133.69950672984058,
+      "min_population": 0.014796039064528489,
+      "final_max_velocity": 0.046188012117193984
+    }
+  },
+  "threads": 4
+}
