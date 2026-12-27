@@ -840,6 +840,11 @@ regression tests against the archived plan and matched-arm roster.
 
 The [knowledge-base probe ledger](migrations/knowledge-base-probe-and-token-cache-2026-12-14.json) archives the historical probe and records removal of its tracked credential cache. The layout check rejects new tracked copies.
 
+The [maritime wind campaign ledger](migrations/maritime-wind-campaign-tools-2026-12-28.json)
+places the IN38-N04 and P16-N7 research tools beside the archived renderers.
+Both reports keep their published URLs and original bytes. The ledger pins
+the old commands and records the batch and restart dependencies.
+
 ## Second-level placement
 
 The [MPI Taylor–Green reference audit placement ledger](migrations/mpi-tgv-reference-audit-placement-2026-12-13.json) puts the serial audit CLI in its Benchmark. Published XVAL report links and native MPI entry points remain in place.

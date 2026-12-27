@@ -2,7 +2,7 @@
 """IN38-N04 analysis: LBM superstructure database -> hybrid engine -> report.
 
 Reads the raw LBM campaign records written by
-``scripts/run_ship_wind_campaign.py`` (``runs/in38_n04/raw/*.json``) and builds
+``development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py`` (``runs/in38_n04/raw/*.json``) and builds
 
 * ``artifacts/in38_n04/wind_database.json``  -- the coefficient database, the
   geometry validation, the empirical models, the grid-convergence result, the
@@ -26,7 +26,7 @@ import sys
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
 if os.path.join(HERE, "src") not in sys.path:
     sys.path.insert(0, os.path.join(HERE, "src"))
 

@@ -8,12 +8,12 @@ series statistics) plus a restartable ``.npz`` state file.
 Examples
 --------
     # canonical cube validation (Re = 3e3, 8 cells per side)
-    python scripts/run_lng_wind_load.py --case cube --re 3000 --cells 8 \
+    python development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py --case cube --re 3000 --cells 8 \
         --steps 900 --avg-from 500 --u-lat 0.08 --threads 10 \
         --out runs/p16n7/cube_re3000.json
 
     # ship, beam wind, medium grid
-    python scripts/run_lng_wind_load.py --case ship --angle 90 --dx 1.0 \
+    python development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py --case ship --angle 90 --dx 1.0 \
         --steps 1500 --avg-from 600 --u-lat 0.15 --threads 10 \
         --out runs/p16n7/ship_theta090_dx1.0.json --state runs/p16n7/ship_theta090_dx1.0.npz
 """
@@ -29,7 +29,7 @@ import time
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
 if os.path.join(HERE, "src") not in sys.path:
     sys.path.insert(0, os.path.join(HERE, "src"))
 

@@ -18,7 +18,7 @@ What this script does
 
 Usage
 -----
-    python scripts/inject_wind_table.py [--base http://127.0.0.1:8002/api/v1]
+    python development/verification/p16_n7_lng_wind_load/inject_wind_table.py [--base http://127.0.0.1:8002/api/v1]
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ import sys
 import urllib.error
 import urllib.request
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
 sys.path.insert(0, os.path.join(HERE, "src"))
 
 from tensorlbm.wind_load_table import interpolate, loads, to_platform_payload  # noqa: E402

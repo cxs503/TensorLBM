@@ -6,8 +6,8 @@ one-thread process with ``nice``, and keeps at most ``--workers`` in flight.
 Each case writes ``runs/in38_n04/raw/<tag>.json``; failures are recorded in
 ``runs/in38_n04/raw/_log.txt`` so a re-run only repeats missing cases.
 
-    python3 scripts/run_ship_wind_batch.py --workers 7            # everything
-    python3 scripts/run_ship_wind_batch.py --only polar            # main polar
+    python3 development/verification/in38_n04_ship_wind/run_ship_wind_batch.py --workers 7            # everything
+    python3 development/verification/in38_n04_ship_wind/run_ship_wind_batch.py --only polar            # main polar
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import subprocess
 import sys
 import time
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
 RAW = os.path.join(HERE, "runs", "in38_n04", "raw")
 
 ANGLES = (0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0)
@@ -71,7 +71,7 @@ def tasks(only: str) -> list[dict]:
 
 
 def cmd_for(t: dict) -> list[str]:
-    exe = [sys.executable, os.path.join(HERE, "scripts",
+    exe = [sys.executable, os.path.join(HERE, "development/verification/in38_n04_ship_wind",
                                         "run_ship_wind_campaign.py")]
     if t.get("cube"):
         return exe + ["--case", "cube", "--cells", str(t["cells"]),
