@@ -1,0 +1,96 @@
+{
+  "mission_id": 35587,
+  "verdict": "FAIL",
+  "fail_stage": "measurement",
+  "failure_reason": "LBM shear-cell eta_r is non-physical at phi>=0.10: it DECREASES from 1.1149 (phi~0.052) to 1.0833 (phi~0.104) to 1.1080 (phi~0.188) \u2014 a passive suspension cannot be less viscous than the carrier at higher phi. Consequently eta_r(phi=0.10) is 17.5% below Krieger-Dougherty and eta_r(phi=0.20) is 39.3% below Krieger-Dougherty (tol 10%). The dilute-limit slope (2.21315) is 11.5% below Einstein 2.5 (tol 10%). This matches the predeclared design doc's documented near-wall stress-measurement failure at phi>=0.15. The dilute regime (phi<=0.05) is good (within ~1-3% of Einstein) and the pure-fluid control closes to 0.009%.",
+  "rerun_got": {
+    "eta_r_phi0.10": 1.0832667463292711,
+    "eta_r_phi0.20": 1.1080259414796567,
+    "phi_achieved_phi0.10": 0.10369456627680312,
+    "phi_achieved_phi0.20": 0.1875837597465887,
+    "dilute_points": {
+      "phi0.005": 1.01211,
+      "phi0.010": 1.03459,
+      "phi0.020": 1.05472,
+      "phi0.050": 1.11493
+    },
+    "pure_control_eta_eff_over_nu": 1.0000879152362305,
+    "pure_control_tau": 7.27335237360631e-05,
+    "pure_control_gdot": 0.000727271299132564,
+    "pure_control_r2": 0.9999999998735868
+  },
+  "rel_error": {
+    "vs_Einstein_phi0.10": 0.13339,
+    "vs_KD_phi0.10": 0.1749,
+    "vs_KD_phi0.20": 0.39284
+  },
+  "rel_error_at_achieved_phi": {
+    "vs_Einstein_at_achieved": 0.13974,
+    "vs_KD_at_achieved": 0.365
+  },
+  "slope": {
+    "n_dilute_points": 4,
+    "phi_used": [
+      0.008018,
+      0.011932,
+      0.023955,
+      0.051794
+    ],
+    "eta_r_used": [
+      1.012111,
+      1.034588,
+      1.054723,
+      1.11493
+    ],
+    "slope_ols_all": 2.21315,
+    "intercept_ols_all": 1.00114,
+    "slope_kd_curvature_mean": 2.12721,
+    "rel_err_ols_vs_2.5": 0.11474,
+    "rel_err_kd_vs_2.5": 0.14912
+  },
+  "monotonicity": {
+    "monotonic": false,
+    "phi_eta_sequence": [
+      [
+        0.008,
+        1.01211
+      ],
+      [
+        0.0119,
+        1.03459
+      ],
+      [
+        0.024,
+        1.05472
+      ],
+      [
+        0.0518,
+        1.11493
+      ],
+      [
+        0.1037,
+        1.08327
+      ],
+      [
+        0.1876,
+        1.10803
+      ]
+    ]
+  },
+  "checks": {
+    "eta_r_phi0.10_vs_KD(<=10%)": false,
+    "eta_r_phi0.10_vs_Einstein(<=10%)": false,
+    "eta_r_phi0.20_vs_KD(<=10%)": false,
+    "dilute_slope_vs_2.5(<=10%)": false,
+    "eta_r_monotonic_in_phi": false
+  },
+  "ref_check": "refs independently recomputed and confirmed: KD(0.10)=1.31289, KD(0.20)=1.82494, Einstein(0.10)=1.25, [eta]=2.5. Sources: Einstein (1906) [eta]=5/2; Krieger (1959)/Dougherty (1949) eta_r=(1-phi/phi_m)^(-2.5 phi_m), phi_m=0.63 (random close packing). In-repo independent source: benchmarks/suspension/P46W3_N03_PREDECLARED_DESIGN.md section 4 (lists the same Einstein/KD baselines and phi_m=0.63). Sources agree.",
+  "tamper_check": "m35517 commit b231ab34c (cherry-picked as 4e5a79458) only ADDED 4 files under benchmarks/LBM-SUSP-VISC-KD/ (case.json, run.py, results.json, verdict.json); it did NOT modify src/, tests, or any existing ref/tolerance. case.json refs [1.25,1.31289,1.82494,2.5] and tolerance rel_tol=0.1 match the task spec exactly. run.py/audit_driver.py contain no hardcoded eta_r (all from the LBM measurement). results.json (eta_r=1.1036 at phi=0.05) reproduced EXACTLY by an independent local rerun. NOTE: the previous round's PASS compared a phi=0.05 point against refs (1.125/1.138) that are NOT in the spec's ref list, and never ran the spec's actual refs (phi=0.10/0.20) or the dilute slope \u2014 so that PASS is unsupported.",
+  "evidence": [
+    "cluster job cj16309 (n330): pure + phi=0.10,0.20 -> runs/out_A.json, runs/out_A.log",
+    "cluster job cj16310 (a100): pure + dilute phi=0.005,0.01,0.02,0.05 -> runs/out_B.json, runs/out_B.log",
+    "local rerun of m35517 repro point (phi=0.05,r=3,steps=200,grid24x24x25): eta_r=1.1036 (exact match to verdict.json)",
+    "config: grid 48x48x57, nu=0.1, u_wall=0.02, D3Q19, mem_sum, wall_band=4, steps=1400, warmup=100, sample_every=25, seed=1, r=5.0",
+    "pure control: tau=7.273352e-05, gdot=7.272713e-04, R2=1.000000, eta_eff/nu=1.00009"
+  ]
+}

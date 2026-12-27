@@ -1,0 +1,56 @@
+{
+  "code": "LBM-SUSP-VISC-KD",
+  "title": "Rigid-sphere suspension effective viscosity in LBM shear cell: eta_r(phi) vs Einstein (dilute) and Krieger-Dougherty (full-range) formulas",
+  "physics": "Couette/shear cell with dispersed rigid spheres (frozen microstructure, multi-seed); measures the relative viscosity eta_r = (tau_susp/tau_pure)*(gdot_pure/gdot_susp) from wall momentum-exchange stress and fitted shear rate, and compares the dilute-limit slope [eta] to Einstein 2.5 and the full-range curve to Krieger-Dougherty with phi_m=0.63.",
+  "params": {
+    "nu": 0.1,
+    "cell": [48, 48, 57],
+    "phi_m": 0.63,
+    "radii": [3.0, 4.0, 5.0],
+    "seeds": [1, 2],
+    "u_wall": 0.02,
+    "lattice": "D3Q19",
+    "n_steps": 1400,
+    "dense_phi": [0.15, 0.25, 0.35, 0.45],
+    "dilute_phi": [0.005, 0.01, 0.02, 0.05],
+    "wall_margin": 7,
+    "sample_every": 25,
+    "confined_correction": "Haberman-Sayre K_HS factor reported alongside uncorrected value"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.25,
+      "source": "Einstein (1906) eta_r = 1 + 2.5*phi at phi=0.10",
+      "locator": "eta_r(0.10)=1+2.5*0.10=1.25 (computed); cf. benchmarks/suspension/P46W3_N03_PREDECLARED_DESIGN.md section 4",
+      "quantity": "eta_r at phi=0.10 (Einstein dilute)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.31289,
+      "source": "Krieger (1959) / Dougherty (1949) eta_r = (1-phi/phi_m)^(-2.5*phi_m) with phi_m=0.63 at phi=0.10",
+      "locator": "eta_r(0.10)=(1-0.10/0.63)^(-1.575)=1.31289 (computed)",
+      "quantity": "eta_r at phi=0.10 (Krieger-Dougherty)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.82494,
+      "source": "Same Krieger-Dougherty formula with phi_m=0.63 at phi=0.20",
+      "locator": "eta_r(0.20)=(1-0.20/0.63)^(-1.575)=1.82494 (computed)",
+      "quantity": "eta_r at phi=0.20 (Krieger-Dougherty)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 2.5,
+      "source": "Einstein (1906) intrinsic viscosity [eta]=2.5 for rigid spheres",
+      "locator": "Einstein 1906; predeclared threshold |slope/2.5 - 1| <= 5% in benchmarks/suspension/P46W3_N03_PREDECLARED_DESIGN.md section 5",
+      "quantity": "dilute-limit slope [eta] (d eta_r / d phi as phi->0)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "eta_r vs Krieger-Dougherty (full range) and dilute slope vs Einstein 2.5"
+  },
+  "suggested_command": "PYTHONPATH=src:. python benchmarks/LBM-SUSP-VISC-KD/run.py --phi 0.10 --seed 1 --r 5.0 --steps 1400",
+  "compute_estimate": "~15 min CPU per (phi,seed) point; full dilute+dense sweep ~2-3 h (cluster_queue, jobs=12)"
+}
