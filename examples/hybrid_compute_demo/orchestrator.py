@@ -55,12 +55,31 @@ def build_cmd(item: dict, g: dict, out_dir: str, data_dir: str) -> list[str]:
     t = item["type"]
     p = item["params"]
     if t == "fwd":
-        cmd = [py, "-m", FWD, "--L", str(p["L"]), "--P", str(p.get("P", len(g["domains"]))),
-               "--pin", p.get("pin", "numa"), "--init", "rest", "--steps", str(p["steps"]),
-               "--threads", str(p.get("threads", g["threads"])),
-               "--warm", str(p.get("warm", 20)), "--log-every", "1",
-               "--fx-file", os.path.join(out_dir, "fx_%s.txt" % item["id"]),
-               "--tag", item["id"]]
+        cmd = [
+            py,
+            "-m",
+            FWD,
+            "--L",
+            str(p["L"]),
+            "--P",
+            str(p.get("P", len(g["domains"]))),
+            "--pin",
+            p.get("pin", "numa"),
+            "--init",
+            "rest",
+            "--steps",
+            str(p["steps"]),
+            "--threads",
+            str(p.get("threads", g["threads"])),
+            "--warm",
+            str(p.get("warm", 20)),
+            "--log-every",
+            "1",
+            "--fx-file",
+            os.path.join(out_dir, "fx_%s.txt" % item["id"]),
+            "--tag",
+            item["id"],
+        ]
         for k in ("eps", "u_in", "re", "rho0"):
             if k in p:
                 cmd += ["--" + k.replace("_", "-"), str(p[k])]
@@ -70,32 +89,70 @@ def build_cmd(item: dict, g: dict, out_dir: str, data_dir: str) -> list[str]:
     if t == "ad":
         # the AD entry point takes the shape-parameter subset through --params; the
         # geometry itself is the baseline hull (no multiplier flag on this path)
-        cmd = [py, AD, "adcheck", "--device", "cpu", "--dtype", "float64",
-               "--solver", "gemm", "--form", p.get("form", "packed"),
-               "--threads", str(g["threads"]), "--L", str(p["L"]),
-               "--ad-window", str(p.get("W", 4))]
+        cmd = [
+            py,
+            AD,
+            "adcheck",
+            "--device",
+            "cpu",
+            "--dtype",
+            "float64",
+            "--solver",
+            "gemm",
+            "--form",
+            p.get("form", "packed"),
+            "--threads",
+            str(g["threads"]),
+            "--L",
+            str(p["L"]),
+            "--ad-window",
+            str(p.get("W", 4)),
+        ]
         if p.get("params"):
             cmd += ["--params", p["params"]]
         if p.get("fd_h"):
             cmd += ["--fd-h", str(p["fd_h"])]
         return cmd
     if t == "nn":
-        cmd = [py, os.path.join(HERE, "nn_surrogate.py"),
-               "--data-dir", data_dir, "--fx-dir", out_dir,
-               "--out-dir", os.path.join(out_dir, item["id"]),
-               "--epochs", str(p.get("epochs", 60)), "--threads", str(g["threads"]),
-               "--dtype", p.get("dtype", "fp32"), "--seed", str(p.get("seed", 7))]
+        cmd = [
+            py,
+            os.path.join(HERE, "nn_surrogate.py"),
+            "--data-dir",
+            data_dir,
+            "--fx-dir",
+            out_dir,
+            "--out-dir",
+            os.path.join(out_dir, item["id"]),
+            "--epochs",
+            str(p.get("epochs", 60)),
+            "--threads",
+            str(g["threads"]),
+            "--dtype",
+            p.get("dtype", "fp32"),
+            "--seed",
+            str(p.get("seed", 7)),
+        ]
         if p.get("init_weights"):
             cmd += ["--init-weights", os.path.join(out_dir, p["init_weights"])]
         if p.get("data_tags"):
             cmd += ["--data-tags", p["data_tags"]]
         return cmd
     if t == "fd":
-        cmd = [py, os.path.join(HERE, "eval_check.py"), "fdgrad",
-               "--L", str(p["L"]), "--steps", str(p.get("steps", 4)),
-               "--P", str(p.get("P", len(g["domains"]))),
-               "--threads", str(g["threads"]),
-               "--out", os.path.join(out_dir, "fd_%s.json" % item["id"])]
+        cmd = [
+            py,
+            os.path.join(HERE, "eval_check.py"),
+            "fdgrad",
+            "--L",
+            str(p["L"]),
+            "--steps",
+            str(p.get("steps", 4)),
+            "--P",
+            str(p.get("P", len(g["domains"]))),
+            "--threads",
+            str(g["threads"]),
+            "--out",
+            os.path.join(out_dir, "fd_%s.json" % item["id"]),
+        ]
         for k in ("eps", "u_in"):
             if k in p:
                 cmd += ["--" + k.replace("_", "-"), str(p[k])]
@@ -107,16 +164,28 @@ def build_cmd(item: dict, g: dict, out_dir: str, data_dir: str) -> list[str]:
             cmd += ["--h", str(p["h"])]
         return cmd
     if t == "blind":
-        cmd = [py, os.path.join(HERE, "eval_check.py"), "blindtest",
-               "--weights", os.path.join(out_dir, p["weights"]), "--data-dir", data_dir,
-               "--fx-dir", out_dir,
-               "--out", os.path.join(out_dir, "blind_%s.json" % item["id"]),
-               "--threads", str(g["threads"])]
+        cmd = [
+            py,
+            os.path.join(HERE, "eval_check.py"),
+            "blindtest",
+            "--weights",
+            os.path.join(out_dir, p["weights"]),
+            "--data-dir",
+            data_dir,
+            "--fx-dir",
+            out_dir,
+            "--out",
+            os.path.join(out_dir, "blind_%s.json" % item["id"]),
+            "--threads",
+            str(g["threads"]),
+        ]
         return cmd
     raise ValueError("unknown item type %s" % t)
 
 
-def worker(group: str, g: dict, task_q: Queue, result_q: Queue, out_dir: str, data_dir: str) -> None:
+def worker(
+    group: str, g: dict, task_q: Queue, result_q: Queue, out_dir: str, data_dir: str
+) -> None:
     """One engine group: pull items from the global queue, execute, report."""
     bind = ",".join(str(d) for d in g["domains"])
     py = os.environ["PYB"]
@@ -135,7 +204,9 @@ def worker(group: str, g: dict, task_q: Queue, result_q: Queue, out_dir: str, da
         ru0 = resource.getrusage(resource.RUSAGE_CHILDREN)
         prefix = [] if no_numactl else ["numactl", "--cpunodebind=%s" % bind, "--membind=%s" % bind]
         with open(logf, "w") as lf:
-            rc = subprocess.call(prefix + cmd, stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=REPO)
+            rc = subprocess.call(
+                prefix + cmd, stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=REPO
+            )
         wall = time.perf_counter() - t0
         ru1 = resource.getrusage(resource.RUSAGE_CHILDREN)
         cpu = (ru1.ru_utime - ru0.ru_utime) + (ru1.ru_stime - ru0.ru_stime)
@@ -146,18 +217,41 @@ def worker(group: str, g: dict, task_q: Queue, result_q: Queue, out_dir: str, da
             if os.path.exists(final):
                 with open(logf, "a") as lf:
                     prep_rc = subprocess.call(
-                        [py, os.path.join(HERE, "nn_data_prep.py"), "--final", final,
-                         "--out", feat, "--down", str(item["params"].get("dump_down", 8))],
-                        stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=REPO)
+                        [
+                            py,
+                            os.path.join(HERE, "nn_data_prep.py"),
+                            "--final",
+                            final,
+                            "--out",
+                            feat,
+                            "--down",
+                            str(item["params"].get("dump_down", 8)),
+                        ],
+                        stdout=lf,
+                        stderr=subprocess.STDOUT,
+                        env=env,
+                        cwd=REPO,
+                    )
             else:
                 prep_rc = 3
-        result_q.put({"id": item["id"], "group": group, "type": item["type"],
-                      "rc": rc, "prep_rc": prep_rc, "wall_s": round(wall, 2),
-                      "cpu_s": round(cpu, 2), "log": logf, "ts": time.time()})
+        result_q.put(
+            {
+                "id": item["id"],
+                "group": group,
+                "type": item["type"],
+                "rc": rc,
+                "prep_rc": prep_rc,
+                "wall_s": round(wall, 2),
+                "cpu_s": round(cpu, 2),
+                "log": logf,
+                "ts": time.time(),
+            }
+        )
 
 
-def gen_design_batch(rng, batch_no: int, n: int, L: float, steps: int, dump: bool,
-                     re: float = 1000.0) -> list[dict]:
+def gen_design_batch(
+    rng, batch_no: int, n: int, L: float, steps: int, dump: bool, re: float = 1000.0
+) -> list[dict]:
     """Runtime design-point generation (the queue-refill 'useful work')."""
     eps_grid = [0.3, 0.5, 0.7]
     u_grid = [0.03, 0.04, 0.06, 0.08, 0.10]
@@ -166,12 +260,23 @@ def gen_design_batch(rng, batch_no: int, n: int, L: float, steps: int, dump: boo
         e = eps_grid[rng.randrange(len(eps_grid))]
         u = u_grid[rng.randrange(len(u_grid))]
         tag = "b%d_%d_e%d_u%d" % (batch_no, i, int(e * 10), int(u * 100))
-        items.append({
-            "id": "fwd_%s" % tag, "group": "fwd", "type": "fwd",
-            "params": {"L": L, "steps": steps, "eps": e, "u_in": u, "re": re,
-                       "dump": bool(dump), "dump_down": 8},
-            "deps": [],
-        })
+        items.append(
+            {
+                "id": "fwd_%s" % tag,
+                "group": "fwd",
+                "type": "fwd",
+                "params": {
+                    "L": L,
+                    "steps": steps,
+                    "eps": e,
+                    "u_in": u,
+                    "re": re,
+                    "dump": bool(dump),
+                    "dump_down": 8,
+                },
+                "deps": [],
+            }
+        )
     return items
 
 
@@ -184,16 +289,20 @@ def write_design(data_dir: str, items: dict, only_new: bool = False) -> None:
             continue
         p = it["params"]
         design[it["id"]] = {
-            "eps": p.get("eps", 0.5), "u_in": p.get("u_in", 0.06),
-            "re": p.get("re", 1000.0), "rho0": p.get("rho0", 1.0),
-            "L": p["L"], "steps": p["steps"],
+            "eps": p.get("eps", 0.5),
+            "u_in": p.get("u_in", 0.06),
+            "re": p.get("re", 1000.0),
+            "rho0": p.get("rho0", 1.0),
+            "L": p["L"],
+            "steps": p["steps"],
         }
     with open(path, "w") as fh:
         json.dump(design, fh, indent=1)
 
 
-def run_orchestrator(plan: dict, mode: str, out_dir: str, data_dir: str,
-                     sampler_interval: float, wall_budget: float) -> dict:
+def run_orchestrator(
+    plan: dict, mode: str, out_dir: str, data_dir: str, sampler_interval: float, wall_budget: float
+) -> dict:
     # absolute paths: item subprocesses run with cwd=repo root
     out_dir = os.path.abspath(out_dir)
     data_dir = os.path.abspath(data_dir)
@@ -212,16 +321,26 @@ def run_orchestrator(plan: dict, mode: str, out_dir: str, data_dir: str,
     write_design(data_dir, items)
     # sampler (per-domain /proc/stat busy fraction)
     sampler = subprocess.Popen(
-        [os.environ["PYB"], os.path.join(HERE, "numa_sampler.py"),
-         "--interval", str(sampler_interval), "--out", os.path.join(out_dir, "sampler.json"),
-         "--tag", mode],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        [
+            os.environ["PYB"],
+            os.path.join(HERE, "numa_sampler.py"),
+            "--interval",
+            str(sampler_interval),
+            "--out",
+            os.path.join(out_dir, "sampler.json"),
+            "--tag",
+            mode,
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
 
     task_qs = {g: Queue() for g in groups}
     result_q = Queue()
-    procs = {g: Process(target=worker, args=(g, groups[g], task_qs[g], result_q, out_dir, data_dir))
-             for g in groups}
+    procs = {
+        g: Process(target=worker, args=(g, groups[g], task_qs[g], result_q, out_dir, data_dir))
+        for g in groups
+    }
     t_start = time.perf_counter()
     recs = []
     serial_order = plan.get("serial_order", ["fwd", "ad", "nn", "eval"])
@@ -261,14 +380,21 @@ def run_orchestrator(plan: dict, mode: str, out_dir: str, data_dir: str,
             # same item list); the guard keeps a refill-enabled serial run from
             # generating forward items after the forward group has been switched off.
             depth = sum(1 for i in pending if items[i]["group"] == "fwd") + sum(
-                1 for g, i in in_flight.items() if items[i]["group"] == "fwd")
+                1 for g, i in in_flight.items() if items[i]["group"] == "fwd"
+            )
             fwd_active = (mode != "serial") or (serial_group == "fwd")
             if fwd_active and depth < threshold and refill_idx < len(refill_batches):
                 batch = refill_batches[refill_idx]
                 refill_idx += 1
-                new_items = gen_design_batch(rng, refill_idx, batch["n"], batch["L"],
-                                             batch["steps"], batch.get("dump_every", 0),
-                                             batch.get("re", 1000.0))
+                new_items = gen_design_batch(
+                    rng,
+                    refill_idx,
+                    batch["n"],
+                    batch["L"],
+                    batch["steps"],
+                    batch.get("dump_every", 0),
+                    batch.get("re", 1000.0),
+                )
                 for it in new_items:
                     items[it["id"]] = it
                     pending.add(it["id"])
@@ -279,7 +405,10 @@ def run_orchestrator(plan: dict, mode: str, out_dir: str, data_dir: str,
                     if it["type"] == "nn" and iid not in done and iid not in in_flight.values():
                         it["deps"] = list(dict.fromkeys(it.get("deps", []) + dumped))
                 write_design(data_dir, {it["id"]: it for it in new_items}, only_new=True)
-                print("REFILL batch=%d n=%d depth=%d" % (refill_idx, len(new_items), depth), flush=True)
+                print(
+                    "REFILL batch=%d n=%d depth=%d" % (refill_idx, len(new_items), depth),
+                    flush=True,
+                )
             if mode == "serial" and serial_group is None and not in_flight:
                 break
             # collect one result (1 s poll)
@@ -294,10 +423,17 @@ def run_orchestrator(plan: dict, mode: str, out_dir: str, data_dir: str,
             recs.append(r)
             with open(os.path.join(out_dir, "items.jsonl"), "a") as fh:
                 fh.write(json.dumps(r) + "\n")
-            print("DONE %s %s rc=%d wall=%.1fs cpu=%.1fs" % (r["group"], r["id"], r["rc"], r["wall_s"], r["cpu_s"]), flush=True)
+            print(
+                "DONE %s %s rc=%d wall=%.1fs cpu=%.1fs"
+                % (r["group"], r["id"], r["rc"], r["wall_s"], r["cpu_s"]),
+                flush=True,
+            )
             if mode == "serial":
                 # next group once the current one has no more work
-                if not any(items[i]["group"] == serial_group for i in pending) and r["group"] not in in_flight:
+                if (
+                    not any(items[i]["group"] == serial_group for i in pending)
+                    and r["group"] not in in_flight
+                ):
                     idx = serial_order.index(serial_group)
                     serial_group = serial_order[idx + 1] if idx + 1 < len(serial_order) else None
                     print("SERIAL_NEXT %s" % (serial_group or "<end>"), flush=True)
@@ -352,9 +488,12 @@ def main() -> int:
     a = ap.parse_args()
     plan = json.load(open(a.plan))
     data_dir = a.data_dir or os.path.join(a.out_dir, "nn_data")
-    summary = run_orchestrator(plan, a.mode, a.out_dir, data_dir,
-                               a.sampler_interval, a.wall_budget)
-    print("ORCH_SUMMARY %s" % json.dumps({k: summary[k] for k in ("mode", "wall_s", "n_done", "n_ok")}), flush=True)
+    summary = run_orchestrator(plan, a.mode, a.out_dir, data_dir, a.sampler_interval, a.wall_budget)
+    print(
+        "ORCH_SUMMARY %s"
+        % json.dumps({k: summary[k] for k in ("mode", "wall_s", "n_done", "n_ok")}),
+        flush=True,
+    )
     return 0 if summary["n_ok"] == summary["n_done"] == summary["n_items"] else 1
 
 

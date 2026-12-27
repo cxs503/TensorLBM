@@ -17,7 +17,7 @@ Two figures, both from measured numbers only:
 
 Usage::
 
-    PYTHONPATH=src python3 scripts/make_microbubble_figures.py --out artifacts/microbubble_dr_p106w2_n01
+    PYTHONPATH=src python3 development/verification/p106w2_n01_microbubble_drag/render_figures.py --out artifacts/microbubble_dr_p106w2_n01
 """
 
 from __future__ import annotations
@@ -67,9 +67,16 @@ def laminar_case(ny: int = 32, nx: int = 8, nz: int = 4, F0: float = 2e-5, tau: 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="artifacts/microbubble_dr_p106w2_n01")
+    ap.add_argument("--out", type=Path, default=Path("artifacts/microbubble_dr_p106w2_n01"))
+    ap.add_argument("--feasibility", type=Path, help="Original feasibility map JSON; defaults to the output directory")
     args = ap.parse_args()
-    out = Path(args.out)
+    out = args.out
+    feasibility = args.feasibility if args.feasibility is not None else out / "feasibility_map.json"
+    if not feasibility.is_file():
+        ap.error(f"original feasibility map unavailable: {feasibility}")
+    outputs = {"fig1_laminar_validation.png", "fig2_feasibility_map.png", "criteria.json"}
+    if feasibility.resolve() in {(out / name).resolve() for name in outputs}:
+        ap.error("the feasibility map cannot also be a generated output")
     out.mkdir(parents=True, exist_ok=True)
 
     rec, an = laminar_case()
@@ -107,7 +114,7 @@ def main() -> int:
     fig.savefig(out / "fig1_laminar_validation.png", dpi=150)
     plt.close(fig)
 
-    feas = json.loads((out / "feasibility_map.json").read_text())
+    feas = json.loads(feasibility.read_text())
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
     for r in feas["rows"]:
         dx = 0.5 * r["dy_plus"]

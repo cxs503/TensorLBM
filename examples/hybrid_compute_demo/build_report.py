@@ -69,7 +69,7 @@ def build_namespace(ev: str) -> dict:
             ns["ledger_" + str(job["label"])] = job
     # derived helpers used by the template (kept here so the template stays declarative)
     a = ns.get("a100") or {}
-    act = (a.get("nsys_stream_activity") or {})
+    act = a.get("nsys_stream_activity") or {}
     vals = [v for k, v in act.items() if isinstance(v, (int, float))]
     if vals:
         mean = sum(vals) / len(vals)
@@ -84,7 +84,7 @@ def build_namespace(ev: str) -> dict:
     except (TypeError, ValueError):
         pass
     # forward throughput ratios used by the comparison table
-    cal = (((ns.get("p2_full") or {}).get("calibration")) or {})
+    cal = ((ns.get("p2_full") or {}).get("calibration")) or {}
     f40, f120 = (cal.get("fwd_L40") or {}).get("mlups"), (cal.get("fwd_L120") or {}).get("mlups")
     if f40 and f120:
         ns["fwd40_to_fwd120"] = round(f120 / f40, 2)
@@ -92,7 +92,8 @@ def build_namespace(ev: str) -> dict:
         ns["fwd120_vs_a100_eager"] = round(f120 / float(ns["a100"]["fwd_eager_L120_mlups"]), 2)
     if f120 and (ns.get("a100") or {}).get("fwd_gemm_fused_L120_mlups_collision_only"):
         ns["a100_fused_vs_fwd120"] = round(
-            float(ns["a100"]["fwd_gemm_fused_L120_mlups_collision_only"]) / f120, 2)
+            float(ns["a100"]["fwd_gemm_fused_L120_mlups_collision_only"]) / f120, 2
+        )
     # capacity-weighted ceiling of the node utilisation with a perfectly packed queue:
     # each engine group can at best reach the core efficiency of its own items
     for key in list(ns):
@@ -101,29 +102,42 @@ def build_namespace(ev: str) -> dict:
         scale = key[3:]
         for phase, ph in ((ns[key] or {}).get("phases") or {}).items():
             ice = ph.get("item_core_efficiency") or {}
-            num = sum(v["capacity_cores"] * v["median"] for v in ice.values() if v.get("capacity_cores"))
+            num = sum(
+                v["capacity_cores"] * v["median"] for v in ice.values() if v.get("capacity_cores")
+            )
             den = sum(v["capacity_cores"] for v in ice.values() if v.get("capacity_cores"))
             if den:
                 ns["ceiling_%s_%s" % (scale, phase)] = round(num / den, 4)
         ph = (ns[key] or {}).get("phases") or {}
         # per-item core efficiency (cpu time over the cores of the item's group times its wall)
         for phase_name, phase in ph.items():
-            caps = {g: v.get("capacity_cores")
-                    for g, v in (phase.get("item_core_efficiency") or {}).items()}
+            caps = {
+                g: v.get("capacity_cores")
+                for g, v in (phase.get("item_core_efficiency") or {}).items()
+            }
             for iid, item in (phase.get("items") or {}).items():
-                grp = ("fwd" if iid.startswith("fwd_") else "ad" if iid.startswith("ad_")
-                       else "nn" if iid.startswith("nn_") else "eval")
+                grp = (
+                    "fwd"
+                    if iid.startswith("fwd_")
+                    else "ad"
+                    if iid.startswith("ad_")
+                    else "nn"
+                    if iid.startswith("nn_")
+                    else "eval"
+                )
                 cap = caps.get(grp)
                 if cap and item.get("cpu_s") and item.get("wall_s"):
                     ns["item_eff_%s_%s_%s" % (scale, phase_name, iid)] = round(
-                        float(item["cpu_s"]) / (float(cap) * float(item["wall_s"])), 4)
+                        float(item["cpu_s"]) / (float(cap) * float(item["wall_s"])), 4
+                    )
         wl = (ns[key] or {}).get("waste_ledger") or {}
         solo, conc = ph.get("solo") or {}, ph.get("conc_r1") or {}
         if solo.get("wall_s") and conc.get("wall_s"):
             ns["speedup_%s" % scale] = round(solo["wall_s"] / conc["wall_s"], 3)
         if wl.get("solo", {}).get("waste_core_s") and wl.get("conc_r1", {}).get("waste_core_s"):
             ns["waste_ratio_%s" % scale] = round(
-                wl["conc_r1"]["waste_core_s"] / wl["solo"]["waste_core_s"], 3)
+                wl["conc_r1"]["waste_core_s"] / wl["solo"]["waste_core_s"], 3
+            )
     return ns
 
 
@@ -159,7 +173,7 @@ def render(template: str, ns: dict) -> tuple[str, list[str]]:
             except (TypeError, ValueError):
                 return str(val)
         if isinstance(val, float):
-            return ("%.4g" % val)
+            return "%.4g" % val
         if isinstance(val, (dict, list)):
             return json.dumps(val, sort_keys=True)
         return str(val)

@@ -20,7 +20,9 @@ import numpy as np
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--final", required=True, help="(19, nz, ny, nx) fp32 field written by --dump-final")
+    ap.add_argument(
+        "--final", required=True, help="(19, nz, ny, nx) fp32 field written by --dump-final"
+    )
     ap.add_argument("--out", required=True, help="destination .npy with the downsampled density")
     ap.add_argument("--down", type=int, default=8, help="cube edge D of the downsampled density")
     ap.add_argument("--keep", action="store_true", help="keep the large final field")

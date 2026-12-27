@@ -72,8 +72,11 @@ def main() -> int:
         }
         if phase == "sim":
             ref = solo.get(("solo", dtype, n), {})
-            ratios = [doms[d]["gflops_median"] / ref[d]["gflops_median"]
-                      for d in doms if d in ref and ref[d]["gflops_median"]]
+            ratios = [
+                doms[d]["gflops_median"] / ref[d]["gflops_median"]
+                for d in doms
+                if d in ref and ref[d]["gflops_median"]
+            ]
             if ratios:
                 entry["vs_solo_median_ratio"] = round(statistics.median(ratios), 4)
                 entry["vs_solo_min_ratio"] = round(min(ratios), 4)
@@ -84,11 +87,19 @@ def main() -> int:
     for phase, entries in out["phases"].items():
         for key, e in sorted(entries.items()):
             if True:
-                print("%-5s %-28s domains=%d per-domain median %.1f GFLOP/s aggregate %.1f %s"
-                      % (phase, key, e["n_domains"], e["per_domain_median_gflops"],
-                         e["aggregate_gflops"],
-                         "vs solo x%.4f" % e["vs_solo_median_ratio"]
-                         if "vs_solo_median_ratio" in e else ""))
+                print(
+                    "%-5s %-28s domains=%d per-domain median %.1f GFLOP/s aggregate %.1f %s"
+                    % (
+                        phase,
+                        key,
+                        e["n_domains"],
+                        e["per_domain_median_gflops"],
+                        e["aggregate_gflops"],
+                        "vs solo x%.4f" % e["vs_solo_median_ratio"]
+                        if "vs_solo_median_ratio" in e
+                        else "",
+                    )
+                )
     print("wrote %s" % a.out)
     return 0
 

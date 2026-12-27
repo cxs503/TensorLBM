@@ -58,10 +58,18 @@ def blindtest(weights: str, data_dir: str, out: str, threads: int, fx_dir: str =
     with torch.no_grad():
         pred = model(Xbl).reshape(-1)
         rmse = float(torch.sqrt(torch.nn.functional.mse_loss(pred, Ybl.reshape(-1))))
-    rec = {"weights": weights, "n_blind": int(len(idx["blind"])), "blind_tags": sorted(set(tags[idx["blind"]])), "blind_rmse": rmse}
+    rec = {
+        "weights": weights,
+        "n_blind": int(len(idx["blind"])),
+        "blind_tags": sorted(set(tags[idx["blind"]])),
+        "blind_rmse": rmse,
+    }
     with open(out, "w") as fh:
         json.dump(rec, fh, indent=1)
-    print("BLINDTEST %s rmse=%.6e n=%d" % (os.path.basename(weights), rmse, len(idx["blind"])), flush=True)
+    print(
+        "BLINDTEST %s rmse=%.6e n=%d" % (os.path.basename(weights), rmse, len(idx["blind"])),
+        flush=True,
+    )
     return 0
 
 
@@ -94,8 +102,18 @@ def read_ad_grads(path: str) -> dict:
     return out
 
 
-def fdgrad(L: float, steps: int, P: int, threads: int, eps: float, u_in: float,
-           h: float, out: str, params: tuple = ("eps",), pin: str = "numa") -> int:
+def fdgrad(
+    L: float,
+    steps: int,
+    P: int,
+    threads: int,
+    eps: float,
+    u_in: float,
+    h: float,
+    out: str,
+    params: tuple = ("eps",),
+    pin: str = "numa",
+) -> int:
     """G-EVAL: central-difference sensitivity of the window-mean drag (first ``steps`` steps from
     rest) w.r.t. the case parameters the production FP32 path exposes (``eps``, ``u_in``), used as
     an independent code path from the FP64 AD engine.  ``h`` is relative to the base value."""
@@ -104,8 +122,17 @@ def fdgrad(L: float, steps: int, P: int, threads: int, eps: float, u_in: float,
     py = os.environ["PYB"]
     base = {"eps": eps, "u_in": u_in}
     per_rank = max(1, int(threads) // max(1, int(P)))
-    rec = {"L": L, "steps": steps, "P": P, "eps": eps, "u_in": u_in, "h": h,
-           "pin": pin, "threads_per_rank": per_rank, "params": {}}
+    rec = {
+        "L": L,
+        "steps": steps,
+        "P": P,
+        "eps": eps,
+        "u_in": u_in,
+        "h": h,
+        "pin": pin,
+        "threads_per_rank": per_rank,
+        "params": {},
+    }
     for name in params:
         if name not in base:
             continue
@@ -116,17 +143,50 @@ def fdgrad(L: float, steps: int, P: int, threads: int, eps: float, u_in: float,
             vals = dict(base)
             vals[name] = val
             fxp = os.path.join(os.path.dirname(out) or ".", "fd_fx_%s_%s.txt" % (name, sign))
-            cmd = [py, "-m", "tensorlbm.suboff_fast_cpu", "--L", str(L), "--P", str(P),
-                   "--pin", pin, "--init", "rest", "--steps", str(steps), "--warm", "0",
-                   "--threads", str(per_rank),
-                   "--log-every", "1", "--fx-file", fxp, "--tag", "fd_%s_%s" % (name, sign),
-                   "--eps", str(vals["eps"]), "--u-in", str(vals["u_in"])]
+            cmd = [
+                py,
+                "-m",
+                "tensorlbm.suboff_fast_cpu",
+                "--L",
+                str(L),
+                "--P",
+                str(P),
+                "--pin",
+                pin,
+                "--init",
+                "rest",
+                "--steps",
+                str(steps),
+                "--warm",
+                "0",
+                "--threads",
+                str(per_rank),
+                "--log-every",
+                "1",
+                "--fx-file",
+                fxp,
+                "--tag",
+                "fd_%s_%s" % (name, sign),
+                "--eps",
+                str(vals["eps"]),
+                "--u-in",
+                str(vals["u_in"]),
+            ]
             env = dict(os.environ)
             env["OMP_NUM_THREADS"] = str(per_rank)
-            env["PYTHONPATH"] = os.path.abspath(os.path.join(HERE, "..", "..")) + "/src:" + os.path.abspath(os.path.join(HERE, "..", ".."))
+            env["PYTHONPATH"] = (
+                os.path.abspath(os.path.join(HERE, "..", ".."))
+                + "/src:"
+                + os.path.abspath(os.path.join(HERE, "..", ".."))
+            )
             with open(fxp + ".log", "w") as lf:
-                rc = subprocess.call(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env,
-                                      cwd=os.path.abspath(os.path.join(HERE, "..", "..")))
+                rc = subprocess.call(
+                    cmd,
+                    stdout=lf,
+                    stderr=subprocess.STDOUT,
+                    env=env,
+                    cwd=os.path.abspath(os.path.join(HERE, "..", "..")),
+                )
             if rc != 0:
                 rec["params"][name] = {"error": "rollout %s rc=%d" % (sign, rc)}
                 break
@@ -141,7 +201,9 @@ def fdgrad(L: float, steps: int, P: int, threads: int, eps: float, u_in: float,
             rec["g_fd_%s" % name] = g
     with open(out, "w") as fh:
         json.dump(rec, fh, indent=1)
-    print("FDGRAD %s" % json.dumps({k: v.get("g_fd") for k, v in rec["params"].items()}), flush=True)
+    print(
+        "FDGRAD %s" % json.dumps({k: v.get("g_fd") for k, v in rec["params"].items()}), flush=True
+    )
     return 0
 
 
@@ -212,8 +274,12 @@ def verify(solo_dir: str, conc_dir: str, out: str, plan_path: str = "") -> int:
     worst = 0.0
     n_e = 0
     for iid in by_type.get("fd", []) + by_type.get("blind", []):
-        js = os.path.join(solo_dir, "%s_%s.json" % ("fd" if iid in by_type.get("fd", []) else "blind", iid))
-        jc = os.path.join(conc_dir, "%s_%s.json" % ("fd" if iid in by_type.get("fd", []) else "blind", iid))
+        js = os.path.join(
+            solo_dir, "%s_%s.json" % ("fd" if iid in by_type.get("fd", []) else "blind", iid)
+        )
+        jc = os.path.join(
+            conc_dir, "%s_%s.json" % ("fd" if iid in by_type.get("fd", []) else "blind", iid)
+        )
         if not (os.path.exists(js) and os.path.exists(jc)):
             continue
         a, b = json.load(open(js)), json.load(open(jc))
@@ -258,8 +324,18 @@ def main() -> int:
     if a.mode == "blindtest":
         return blindtest(a.weights, a.data_dir, a.out, a.threads, a.fx_dir)
     if a.mode == "fdgrad":
-        return fdgrad(a.L, a.steps, a.P, a.threads, a.eps, a.u_in, a.h, a.out,
-                      tuple(x for x in a.param.split(",") if x), a.pin)
+        return fdgrad(
+            a.L,
+            a.steps,
+            a.P,
+            a.threads,
+            a.eps,
+            a.u_in,
+            a.h,
+            a.out,
+            tuple(x for x in a.param.split(",") if x),
+            a.pin,
+        )
     return verify(a.solo, a.conc, a.out, a.plan)
 
 
