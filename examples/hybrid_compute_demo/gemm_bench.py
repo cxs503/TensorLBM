@@ -73,7 +73,24 @@ def main() -> int:
     }
     with open(a.out, "w") as fh:
         json.dump(rec, fh)
-    print(json.dumps({k: rec[k] for k in ("label", "dtype", "n", "threads", "n_gemm", "gflops_median", "gflops_min", "gflops_max")}), flush=True)
+    print(
+        json.dumps(
+            {
+                k: rec[k]
+                for k in (
+                    "label",
+                    "dtype",
+                    "n",
+                    "threads",
+                    "n_gemm",
+                    "gflops_median",
+                    "gflops_min",
+                    "gflops_max",
+                )
+            }
+        ),
+        flush=True,
+    )
     return 0
 
 

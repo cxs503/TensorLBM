@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "base_main": "951ecba1da3227ea5896ac700bd0b383ef2ae5c6",
+  "base_main_tree": "e8c0266814a77d68056152af38b9fc35849d54a8",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 199,
+  "scripts_tracked_files_after": 198,
+  "entries": [
+    {
+      "old_path": "scripts/make_microbubble_figures.py",
+      "new_path": "development/verification/p106w2_n01_microbubble_drag/render_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "ced4d9e2cdf38cd2723e84d607b027d7ac79434f",
+      "original_sha256": "6b458309f1ff64ca3c4c8c64f4723162808268ef5c4f6fb1851a4cf74d663431",
+      "original_size_bytes": 7502,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/951ecba1da3227ea5896ac700bd0b383ef2ae5c6/scripts/make_microbubble_figures.py",
+      "candidate_git_blob": "4e1bb9db80cf91049274e193e5c58088c48cbdec",
+      "candidate_sha256": "446af447b1f8f3b557713eaf9675dba7969989752e416d4b850a997e7203064b",
+      "renderer_dependencies": [
+        "Python",
+        "NumPy",
+        "Matplotlib",
+        "PyTorch",
+        "src/tensorlbm/microbubble_dr",
+        "artifacts/microbubble_dr_p106w2_n01/feasibility_map.json"
+      ],
+      "compatibility_command": "PYTHONPATH=src python development/verification/p106w2_n01_microbubble_drag/render_figures.py --out artifacts/microbubble_dr_p106w2_n01",
+      "offline_input_option": "Pass --feasibility to use a campaign file outside the output directory."
+    }
+  ],
+  "published_report": {
+    "path": "docs/P106W2_N01_MICROBUBBLE_DR.md",
+    "original_sha256": "9d571763a8136d55363d9d119eae165899225afbac11ba056a151bd62f0bc215",
+    "current_sha256": "185b0a1f8f2b364bf64437d48e30d4d120cbab53cda05f0e47b2173929ae04cb",
+    "original_url": "https://github.com/cxs503/TensorLBM/blob/951ecba1da3227ea5896ac700bd0b383ef2ae5c6/docs/P106W2_N01_MICROBUBBLE_DR.md",
+    "change": "Only the two references to the relocated figure command changed."
+  },
+  "verification": {
+    "static": "Laminar solver and reporting AST retained after normalizing the feasibility-map read.",
+    "command_line": "Help and both missing-input paths passed, with no output or solver work on missing input.",
+    "missing_original_inputs": [
+      "artifacts/microbubble_dr_p106w2_n01/feasibility_map.json"
+    ],
+    "scope": "The original feasibility map is absent from the base tree. No substitute result was generated."
+  },
+  "concurrent_format_repair": {
+    "scope": "Thirteen #3888 Python files only. AST and type-ignore tags match.",
+    "files": [
+      {
+        "path": "examples/hybrid_compute_demo/analyze_p1.py",
+        "original_sha256": "19dc4a9451b5c7981d83a354b970e493ea33a5e4c9cb3c619d05a842221fef6c",
+        "candidate_sha256": "ed12a0fbe20c97ace55527a19a551142667309732231006e8aba5d4fe4c5389c"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/analyze_p2.py",
+        "original_sha256": "6189fc17c22f8dd29590d55f14d597c445b56fd98d029356f5a59f7dd969d2f5",
+        "candidate_sha256": "51541b551c5f3098c64c84208862219838653b8b3e6a7f0a3c497b63dd20a685"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/build_report.py",
+        "original_sha256": "a92feabb15cbd37c3b7fd4390dbb3c02aa775c5e7bd0981ed1d550137d24a4fe",
+        "candidate_sha256": "eeeed950004e01b37209d7d20ebccaf13a9b59a1c64cf18961fded7e5590bfd6"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/eval_check.py",
+        "original_sha256": "0cb2ede8356be36b0bff23bbb1029eaad9f319ca3708e9824e2d6b893d949730",
+        "candidate_sha256": "30410126d35870b3dd3a3532381dbe2f70d7774ffc3195d571797ae06781709b"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/gemm_bench.py",
+        "original_sha256": "2e06e23a82a6492ad3c12a34559c40daf2ad66be84237f75c0181d00b09e9d8d",
+        "candidate_sha256": "a9f0ee328de0b206d1fdd50aa05e3adcc278a9304d7fecec3db6670039829217"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/make_figures.py",
+        "original_sha256": "f010c601030f024e2a86729412f23927a81ec942fced6969cb410ce6a65ca506",
+        "candidate_sha256": "5d96355f27b442cbf87511a8bcf81712d62aad3c9171f06d2b49304977f041e5"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/make_plan.py",
+        "original_sha256": "0ed0ac420526b34ca113c3340d3ff575553563d8cb54a10f3517bc6d298272f3",
+        "candidate_sha256": "c05f00647a3cf9a15787d30dbc94c10df58a0c7ea8cc30872670e96bbaf87410"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/nn_data_prep.py",
+        "original_sha256": "b676902e7c58291d5d49de67b1840a6ca6fb35937ec59c3f2985ec0a69a5e4d9",
+        "candidate_sha256": "929fc3d1e68c94733bff03264bf4e2a39688ad42f502b02f9f6cfe6c7ea301ea"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/nn_recheck.py",
+        "original_sha256": "de9acaa29cda9f7b0cfa85e0a27d75a5ea24454f2425ab51e000ae6ca951f907",
+        "candidate_sha256": "72dd8c0f737adcdb0f618df3985788d47334f0a7ffb4848f7bc004ddf6515aba"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/nn_surrogate.py",
+        "original_sha256": "6dae122b8fe50db2507fc888aa9e6b9af050dbebbd7954d11016be6a33dea8f5",
+        "candidate_sha256": "a2d443f2dbe5bbb57ee3ba8c7031156ca719c5424a226bfe70d709ef7b590ebc"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/numa_sampler.py",
+        "original_sha256": "ca36ee6267db60aab8a37c836ef3320122a6f08af8781821d0ee550f44bb7da7",
+        "candidate_sha256": "3e711a26a056ec9f3d2512406037a848ebbb609e290788df683d4bf668a3cf15"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/orchestrator.py",
+        "original_sha256": "35978d77fc4285aedcc39bb2fe963a69c3ea0e82cdf7474acdda995534edd5f2",
+        "candidate_sha256": "72b745e0c22943bb982bbc4e1a3d20aa5882129c0ccc50525ea7c996c8f7d530"
+      },
+      {
+        "path": "tests/test_hybrid_compute_demo.py",
+        "original_sha256": "bcfa40293884c8ff87ac9813b1ec2da32ee57e8764ffc409789466fb46e08f3e",
+        "candidate_sha256": "d5ec156c3f660e047466c10f5f183e6c6bc94ddaf6e516c25f1db17aeb564051"
+      }
+    ]
+  },
+  "retained_roots": {
+    "app": "Published product and deployment paths.",
+    "models": "Original-data inference and public checkpoint compatibility remain open.",
+    "scripts": "Active launchers, shared tools and published compatibility commands remain."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

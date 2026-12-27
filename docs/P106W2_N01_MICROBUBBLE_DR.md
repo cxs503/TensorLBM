@@ -155,12 +155,12 @@ Re_tau=180 / Δy⁺=9 / G=4.3 / α∈{0,0.3,1,3}% / d⁺∈{60,120,180}：**全�
 ```bash
 pip install -e .   # 或 PYTHONPATH=src
 PYTHONPATH=src python -m pytest tests/test_microbubble_dr.py -q          # 10 passed
-PYTHONPATH=src python scripts/make_microbubble_figures.py --out artifacts/microbubble_dr_p106w2_n01
+PYTHONPATH=src python development/verification/p106w2_n01_microbubble_drag/render_figures.py --out artifacts/microbubble_dr_p106w2_n01
 PYTHONPATH=src python -m tensorlbm.microbubble_dr.campaign --out runs/mbdr --probe
 PYTHONPATH=src python -m tensorlbm.microbubble_dr.campaign --out runs/mbdr --only baseline   # 需集群
 PYTHONPATH=src python -m tensorlbm.microbubble_dr.campaign --out runs/mbdr --merge
 ```
 
 审计链：判据数字全部由 `artifacts/microbubble_dr_p106w2_n01/{criteria.json,feasibility_map.json}` 程序化注入
-（`criteria.json` 由 `scripts/make_microbubble_figures.py` 现场重算并写盘，`feasibility_map.json` 的每一行对应一次
+（`criteria.json` 由 `development/verification/p106w2_n01_microbubble_drag/render_figures.py` 现场重算并写盘，`feasibility_map.json` 的每一行对应一次
 命名算例的实测输出）；无手抄数字。
