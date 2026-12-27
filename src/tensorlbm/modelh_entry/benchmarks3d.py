@@ -277,7 +277,7 @@ def bubble_rise3d(radius: float = 6.0, steps: int = 1200, every: int = 100,
                         # boundary: Dirichlet needs a gas/liquid interface that
                         # reaches a wall to set the pressure level, and a bubble
                         # floating in the middle has none.
-                        gas=GasEOSConfig(enabled=True, couple=eos_couple, dirichlet=False, relax=0.3),
+                        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=False, relax=0.3),
                         numerics=NumericsConfig(dt=dt, gravity=gravity, solid_bc=1,
                                                 phi_fix=True, phi_fix_mode="normal",
                                                 pressure_iters=20))
@@ -303,18 +303,6 @@ def bubble_rise3d(radius: float = 6.0, steps: int = 1200, every: int = 100,
     slices: List[list] = []
     for k in range(1, steps + 1):
         s.step()
-        if prescribe_speed:
-            # The Fr-based closure scaling is written for an impactor that
-            # arrives at U and is not slowed by its own gravity over the life of
-            # the cavity.  The solver integrates the sphere as a free body
-            # (vz += (fz - mg)/m dt), which decelerates it from U to 0.1 U within
-            # one radius of travel and turns the case into a sinking ball.  Pin
-            # the centre to the analytic trajectory instead.
-            s.cz = z_start - u0 * k * dt
-            s.vz = -u0
-            s.refresh_body()
-            if s.cz - radius < 2.0:
-                break
         if k % every:
             continue
         fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
