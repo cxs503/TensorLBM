@@ -22,7 +22,11 @@
     "examples/sphere_domain_convergence_assess.py",
     "examples/sphere_boundary_factorial_assess.py",
     "examples/sphere_inlet_sponge_sensitivity_assess.py",
-    "benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py"
+    "benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_r9.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_level.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_assess_when_ready.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_convergence_after_r9.sh"
   ],
   "config": [],
   "documentation": [
@@ -89,6 +93,7 @@
   "evidence": [
     "docs/evidence/bfl-link-fraction-and-reconstruction-correction-r1.json",
     "docs/evidence/farfield-vs-channel-cd-comparison.json",
-    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
+    "docs/architecture/migrations/sphere-projected-pressure-launcher-placement-2026-12-28.json"
   ]
 }

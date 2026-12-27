@@ -26,3 +26,8 @@ Related registry IDs (not aliases): `benchmarks/verified/sphere_re100`, `benchma
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
 
 Assessment commands and original paths are listed in the [assessor placement ledger](../../docs/architecture/migrations/force-assessor-placement-2026-12-27.json).
+
+The four [V10 diagnostic launchers](tools/) live alongside the case. Their
+[commands and dependencies](../../docs/architecture/migrations/sphere-projected-pressure-launcher-placement-2026-12-28.json)
+are recorded for forensic replay. The preserved R9 rejection limits the
+projected-pressure observer to forensic and manufactured checks.

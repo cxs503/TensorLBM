@@ -7,7 +7,7 @@ if [[ $# -lt 1 || $# -gt 2 || $1 != GPU-* ]]; then
 fi
 gpu=$1
 result_dir=${2:-results/sphere_projected_pressure}
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 mkdir -p "$result_dir"
 python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python}
