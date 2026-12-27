@@ -1,0 +1,108 @@
+{
+  "L": 60.0,
+  "blocks": {
+    "eager": {
+      "ad_step_s_fixed_all": [
+        116.18393173601362
+      ],
+      "ad_step_s_fixed_min": 116.18393173601362,
+      "ad_step_s_legacy_all": [
+        73.4831203899812
+      ],
+      "ad_step_s_legacy_min": 73.4831203899812,
+      "ad_step_time_source": "first AD run",
+      "fx_history_fixed": [
+        75.7462387084961,
+        14.171630859375,
+        22.401092529296875,
+        8.603706359863281,
+        14.899436950683594,
+        7.3298492431640625,
+        11.230850219726562,
+        6.161766052246094,
+        8.964569091796875,
+        5.316444396972656
+      ],
+      "fx_history_legacy": [
+        75.7462387084961,
+        14.171630859375,
+        22.401092529296875,
+        8.603706359863281,
+        14.899436950683594,
+        7.3298492431640625,
+        11.230850219726562,
+        6.161766052246094,
+        8.964569091796875,
+        5.316444396972656
+      ],
+      "loss_fp32_fixed": 7.359714508056641,
+      "loss_fp32_legacy": 7.359714508056641,
+      "max_rel_fx_history_diff": 0.0,
+      "radial_normalisation_check": {
+        "ad_d_fx_d_r_over_l_fp64": 245.98716342773062,
+        "cd_over_r_over_l": 126.14533229584053,
+        "fd_d_fx_d_r_over_l": NaN,
+        "rel": NaN
+      },
+      "rel_ad_step_time_fixed_vs_legacy": 1.5810968712190714,
+      "rel_loss_fp32_fixed_vs_legacy": 0.0,
+      "rel_loss_fp64_fixed_vs_legacy": null,
+      "rows": [
+        {
+          "ad32_fixed": 103.55435180664062,
+          "ad32_legacy": 103.553955078125,
+          "ad64": 103.5543597473839,
+          "fd32_0.01": -22.592593193054196,
+          "param": "r_over_l",
+          "rel_ad32_fixed_vs_ad64": 7.668188276152232e-08,
+          "rel_ad32_fixed_vs_fd32_0.01": 5.583553154866573,
+          "rel_ad32_legacy_vs_ad64": 3.9077954794541286e-06,
+          "rel_ad64_fixed_vs_legacy": null,
+          "solver": "eager"
+        },
+        {
+          "ad32_fixed": -4.980791091918945,
+          "ad32_legacy": -5.0625,
+          "ad64": -4.9807927918948955,
+          "fd32_0.01": -4.98051643371582,
+          "param": "l_over_d_mult",
+          "rel_ad32_fixed_vs_ad64": 3.413062982659136e-07,
+          "rel_ad32_fixed_vs_fd32_0.01": 5.5146530842803664e-05,
+          "rel_ad32_legacy_vs_ad64": 0.01640445839025151,
+          "rel_ad64_fixed_vs_legacy": null,
+          "solver": "eager"
+        },
+        {
+          "ad32_fixed": -0.3599804639816284,
+          "ad32_legacy": -0.3599795699119568,
+          "ad64": -0.35998065229597875,
+          "fd32_0.01": -0.3602027893066406,
+          "param": "nose_len_mult",
+          "rel_ad32_fixed_vs_ad64": 5.231235321524535e-07,
+          "rel_ad32_fixed_vs_fd32_0.01": 0.000617222663489542,
+          "rel_ad32_legacy_vs_ad64": 3.006783878697269e-06,
+          "rel_ad64_fixed_vs_legacy": null,
+          "solver": "eager"
+        },
+        {
+          "ad32_fixed": -0.7863631248474121,
+          "ad32_legacy": -0.7831758260726929,
+          "ad64": -0.7863632365469546,
+          "fd32_0.01": -0.7868051528930664,
+          "param": "stern_len_mult",
+          "rel_ad32_fixed_vs_ad64": 1.4204573320954098e-07,
+          "rel_ad32_fixed_vs_fd32_0.01": 0.0005618011575406806,
+          "rel_ad32_legacy_vs_ad64": 0.004053356421210847,
+          "rel_ad64_fixed_vs_legacy": null,
+          "solver": "eager"
+        }
+      ],
+      "solver": "eager"
+    }
+  },
+  "steps": 10,
+  "subcommand": "verify",
+  "task": "ADW32-1",
+  "threads": 37,
+  "torch": "2.9.1+cpu"
+}
