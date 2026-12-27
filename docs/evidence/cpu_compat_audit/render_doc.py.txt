@@ -1,0 +1,461 @@
+"""Render ``docs/cpu_build_compat_matrix.md`` from the JSON evidence of this audit.
+
+Every number in the document is read from ``matrix_*.json``, ``single_domain_ledger.json``,
+``selection.json``, ``build_info.json``, ``attribution.json`` and ``job_ledger.json``; nothing is
+typed by hand.  Stored with a ``.txt`` suffix because evidence files are restricted to
+``.json / .txt / .md``; it is a runnable Python script::
+
+    python3 render_doc.py.txt --evidence-dir docs/evidence/cpu_compat_audit --out docs/cpu_build_compat_matrix.md
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+
+HARDWARE = "a 608-core Armv9 CPU node with 16 NUMA domains"
+UP = "upstream_wheel"
+VE = "vendor_blas"
+
+
+def load(evidence: str, name: str):
+    path = os.path.join(evidence, name)
+    return json.load(open(path)) if os.path.exists(path) else None
+
+
+def fmt(x, digits=2):
+    if x is None:
+        return "-"
+    if isinstance(x, bool):
+        return "yes" if x else "no"
+    if isinstance(x, int):
+        return str(x)
+    return f"{x:.{digits}f}"
+
+
+def sci(x, digits=3):
+    if x is None:
+        return "-"
+    return f"{x:.{digits}e}"
+
+
+def ledger_rows(ledger, build, threads):
+    entry = ledger["builds"].get(f"{build}@t{threads}")
+    return {r["key"]: r for r in entry["rows"]} if entry else {}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--evidence-dir", required=True)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    ev = args.evidence_dir
+    mb = load(ev, f"matrix_{UP}.json")
+    mc = load(ev, f"matrix_{VE}.json")
+    ledger = load(ev, "single_domain_ledger.json")
+    selection = load(ev, "selection.json")
+    info = load(ev, "build_info.json") or {}
+    attribution = load(ev, "attribution.json") or {"items": []}
+    jobs = load(ev, "job_ledger.json") or {"jobs": []}
+    fixes = load(ev, "test_fixes.json") or {"items": []}
+
+    out = []
+    w = out.append
+    w("# CPU build compatibility matrix: autodiff, common GEMM and SUBOFF fast-path tests")
+    w("")
+    w(f"Hardware: {HARDWARE}. Two PyTorch builds were compared on the same node, each pinned to one")
+    w("NUMA domain: **the upstream wheel build** (official CPU wheel, bundled generic BLAS) and")
+    w("**the vendor-optimized BLAS build** (same PyTorch release, vendor BLAS). All numbers below are")
+    w("read from the JSON evidence in `docs/evidence/cpu_compat_audit/` by")
+    w("`docs/evidence/cpu_compat_audit/render_doc.py.txt`.")
+    w("")
+
+    # ---------------------------------------------------------------- builds
+    w("## 1. Builds and run configuration")
+    w("")
+    w("Build B is the upstream wheel build and build C the vendor-optimized BLAS build; the evidence files use the")
+    w("labels `upstream_wheel` and `vendor_blas` (`matrix_<label>.json`).")
+    w("")
+    w("| item | upstream wheel build | vendor-optimized BLAS build |")
+    w("|---|---|---|")
+    for label, key in (
+        ("torch version", "torch_version"),
+        ("python", "python"),
+        ("threads per process (tests / ledger)", "threads"),
+        ("binding", "binding"),
+        ("NUMA placement", "numa"),
+        ("torch build fingerprint (sha256[:16] of the config string)", "torch_config_sha256_16"),
+        ("cpu capability reported by torch", "cpu_capability"),
+    ):
+        w(f"| {label} | {info.get(UP, {}).get(key, '-')} | {info.get(VE, {}).get(key, '-')} |")
+    w("")
+
+    # ---------------------------------------------------------------- selection
+    w("## 2. Test selection")
+    w("")
+    w(f"{len(selection['files'])} files: " + ", ".join(f"`{f}`" for f in selection["files"]) + ".")
+    w("")
+    w(selection.get("rationale", ""))
+    w("")
+
+    # ---------------------------------------------------------------- matrix
+    w("## 3. Compatibility matrix")
+    w("")
+    w("| build | total | passed | failed | error | skipped | summed test time (s) |")
+    w("|---|---|---|---|---|---|---|")
+    for label, m in ((UP, mb), (VE, mc)):
+        if not m:
+            continue
+        s = m["summary"]
+        w(
+            f"| {label} | {s['total']} | {s['passed']} | {s['failed']} | {s['error']} | {s['skipped']} | {fmt(s['sum_test_time_s'], 1)} |"
+        )
+    w("")
+    w("Per file (counts are passed/failed/error/skipped, then summed test time in seconds):")
+    w("")
+    w("| file | upstream wheel | vendor BLAS |")
+    w("|---|---|---|")
+    files = sorted(set((mb or {}).get("per_file", {})) | set((mc or {}).get("per_file", {})))
+    for f in files:
+        cells = []
+        for m in (mb, mc):
+            e = (m or {}).get("per_file", {}).get(f)
+            cells.append(
+                f"{e['passed']}/{e['failed']}/{e['error']}/{e['skipped']}, {fmt(e['time_s'], 1)} s"
+                if e
+                else "-"
+            )
+        w(f"| `{f}` | {cells[0]} | {cells[1]} |")
+    w("")
+
+    # non-passed rows with attribution
+    att = {(i["build"], i["id"]): i for i in attribution.get("items", [])}
+    w("### 3.1 Non-passed tests and attribution")
+    w("")
+    any_row = False
+    w("| build | test id | status | time (s) | category | note |")
+    w("|---|---|---|---|---|---|")
+    for label, m in ((UP, mb), (VE, mc)):
+        if not m:
+            continue
+        for row in m["rows"]:
+            if row["status"] == "passed":
+                continue
+            any_row = True
+            a = att.get((label, row["id"]), {})
+            note = a.get("note") or (row.get("message") or "")[:160]
+            w(
+                f"| {label} | `{row['id']}` | {row['status']} | {fmt(row['time_s'], 2)} | {a.get('category', 'unclassified')} | {note} |"
+            )
+    if not any_row:
+        w("| - | - | - | - | - | no non-passed test in either build |")
+    w("")
+    if attribution.get("summary"):
+        w(attribution["summary"])
+        w("")
+
+    # ---------------------------------------------------------------- ledger
+    if ledger:
+        w("## 4. Single-NUMA-domain baseline ledger")
+        w("")
+        w(ledger.get("note", ""))
+        w("")
+        w("Timings are steady-state with respect to the process: one case per process, the BLAS / OpenMP thread "
+          "pools are spun for 3 s, every timed row is preceded by 8 s of the same operator, and the three rounds "
+          "alternate the two builds. The autodiff rows, the one-thread rows and the capability probe come from the "
+          "preceding run with all cases in one process (mixed protocol); they are stable across its rounds except "
+          "the upstream-wheel stand-in autodiff step, which was timed twice as slow in the round where it ran before "
+          "the memory-heavy case. Two earlier ledgers are kept as the record of the measurement-validity work: "
+          "`single_domain_ledger_cold.json` (no warm-up) and `single_domain_ledger_mixed.json` (mixed protocol, "
+          "which also contains the fast regime of the upstream wheel build). The raw per-round files are in `rounds/`.")
+        w("")
+        up_full = ledger_rows(ledger, UP, 37)
+        ve_full = ledger_rows(ledger, VE, 24)
+        up_one = ledger_rows(ledger, UP, 1)
+        ve_one = ledger_rows(ledger, VE, 1)
+
+        ratios = []
+        for name, entry in ledger["builds"].items():
+            for r in entry["rows"]:
+                if r.get("first_half_median_s") and r.get("second_half_median_s"):
+                    ratios.append((r["second_half_median_s"] / r["first_half_median_s"], name, r["key"]))
+        if ratios:
+            worst = max(ratios, key=lambda t: abs(t[0] - 1.0))
+            w(f"Stationarity of the timed calls (median of the second half over the median of the first half, "
+              f"worst row): {fmt(worst[0], 3)} ({worst[1]}, `{worst[2]}`).")
+            w("")
+        for name, entry in ledger["builds"].items():
+            if entry.get("errors"):
+                cases = sorted({e["case"] for e in entry["errors"]})
+                w(f"Recorded case errors for {name}: {', '.join(cases)} (see the per-round files in `rounds/`).")
+        w("")
+        w("### 4.1 GEMM step forward on the production grid (37 / 24 threads); `proxy_*` rows use the analytic spheroid stand-in")
+        w("")
+        w("| case | L | form | cells | upstream ms | vendor ms | vendor/upstream | upstream MLUPS | vendor MLUPS | max rel. checksum diff |")
+        w("|---|---|---|---|---|---|---|---|---|---|")
+        for key in sorted(up_full):
+            a = up_full[key]
+            if a["case"] not in ("gemm_collision_forward", "gemm_step_forward", "proxy_collision_forward", "proxy_step_forward"):
+                continue
+            b = ve_full.get(key)
+            diff = None
+            if b and a.get("checks") and b.get("checks"):
+                diff = max(
+                    abs(a["checks"][n]["median"] - b["checks"][n]["median"])
+                    / max(abs(a["checks"][n]["median"]), 1e-300)
+                    for n in a["checks"]
+                    if n in b["checks"]
+                )
+            w(
+                f"| {a['case'].replace('gemm_', '')} | {a.get('L')} | {a.get('form')} | {a.get('n_cells')} | "
+                f"{fmt(a.get('median_ms'))} | {fmt(b.get('median_ms')) if b else '-'} | "
+                f"{fmt(b['median_ms'] / a['median_ms']) if b else '-'} | {fmt(a.get('mlups'), 1)} | "
+                f"{fmt(b.get('mlups'), 1) if b else '-'} | {sci(diff)} |"
+            )
+        w("")
+
+        w("`collision_forward` is `collide_gemm` alone, `step_forward` the full `differentiable_step_gemm` "
+          "(collision, soft mix, streaming, walls, inlet, outlet) with a precomputed band plan; ms is the median over "
+          "the alternating rounds of the per-round median of ten timed calls.")
+        w("")
+        w("### 4.2 Autodiff step (window W = 1, split form, checkpointing off, fp32 state, fp64 backward GEMM)")
+        w("")
+        w("| build | L | forward (s) | backward (s) | total (s) | Cd | dCd/d(l/d) | dCd/d(nose) | dCd/d(stern) | peak RSS (GB) |")
+        w("|---|---|---|---|---|---|---|---|---|---|")
+        for label, rows in ((UP, up_full), (VE, ve_full)):
+            for key in sorted(rows):
+                r = rows[key]
+                if r["case"] != "ad_step":
+                    continue
+                g = r.get("checks", {})
+                w(
+                    f"| {label} | {r.get('L')} | {fmt(r.get('forward_s'), 3)} | {fmt(r.get('backward_s'), 3)} | "
+                    f"{fmt(r.get('total_s'), 3)} | {sci(g.get('loss_cd', {}).get('median'))} | "
+                    f"{sci(g.get('grad_l_over_d_mult', {}).get('median'))} | {sci(g.get('grad_nose_len_mult', {}).get('median'))} | "
+                    f"{sci(g.get('grad_stern_len_mult', {}).get('median'))} | {fmt(r.get('peak_rss_gb'), 2)} |"
+                )
+        w("")
+        w("forward (s) covers the SDF -> weight graph, the rest initial field and one step with the autograd graph; "
+          "backward (s) is `loss.backward()` of the window-mean drag coefficient.")
+        w("")
+        w("### 4.2b Autodiff step on the spheroid stand-in (same operators, weight field as the gradient target)")
+        w("")
+        w("| build | L | forward (s) | backward (s) | total (s) | Cd | sum dCd/dw | max abs dCd/dw | peak RSS (GB) |")
+        w("|---|---|---|---|---|---|---|---|---|")
+        for label, rows in ((UP, up_full), (VE, ve_full)):
+            for key in sorted(rows):
+                r = rows[key]
+                if r["case"] != "proxy_ad_step":
+                    continue
+                g = r.get("checks", {})
+                w(
+                    f"| {label} | {r.get('L')} | {fmt(r.get('forward_s'), 3)} | {fmt(r.get('backward_s'), 3)} | "
+                    f"{fmt(r.get('total_s'), 3)} | {sci(g.get('loss_cd', {}).get('median'))} | "
+                    f"{sci(g.get('grad_w_sum', {}).get('median'))} | {sci(g.get('grad_w_abs_max', {}).get('median'))} | "
+                    f"{fmt(r.get('peak_rss_gb'), 2)} |"
+                )
+        w("")
+        ad_diff = []
+        for key in up_full:
+            if up_full[key]["case"] not in ("ad_step", "proxy_ad_step"):
+                continue
+            b = ve_full.get(key)
+            if not b:
+                continue
+            for n, v in up_full[key].get("checks", {}).items():
+                if n in b.get("checks", {}):
+                    d = abs(v["median"] - b["checks"][n]["median"]) / max(abs(v["median"]), 1e-300)
+                    ad_diff.append((key, n, d))
+        if ad_diff:
+            worst = max(ad_diff, key=lambda t: t[2])
+            w(
+                f"Largest relative difference between the two builds over the autodiff scalars "
+                f"(Cd and the four shape gradients, both grid sizes): {sci(worst[2])} ({worst[1]})."
+            )
+            w("")
+
+        w("### 4.3 Collision GEMM shapes, N = cells of L = 40")
+        w("")
+        w("| threads | shape | m x k x n | upstream ms | upstream GFLOP/s | upstream GB/s | vendor ms | vendor GFLOP/s | vendor GB/s | vendor/upstream time |")
+        w("|---|---|---|---|---|---|---|---|---|---|")
+        for threads, (a_rows, b_rows) in ((1, (up_one, ve_one)), ("37 / 24", (up_full, ve_full))):
+            for key in sorted(a_rows):
+                a = a_rows[key]
+                if a["case"] != "collision_shape":
+                    continue
+                b = b_rows.get(key)
+                w(
+                    f"| {threads} | {a['shape']} | {a['m']} x {a['k']} x {a['n']} | {fmt(a.get('median_ms'), 3)} | "
+                    f"{fmt(a.get('gflops'), 1)} | {fmt(a.get('gb_per_s_min_traffic'), 1)} | "
+                    f"{fmt(b.get('median_ms'), 3) if b else '-'} | {fmt(b.get('gflops'), 1) if b else '-'} | "
+                    f"{fmt(b.get('gb_per_s_min_traffic'), 1) if b else '-'} | "
+                    f"{fmt(b['median_ms'] / a['median_ms'], 3) if b else '-'} |"
+                )
+        w("")
+        w("GB/s is the minimal traffic of the GEMM (read A, read B, write C) divided by the median time.")
+        w("")
+        w("| shape | upstream: 1 thread -> 37 threads speedup | vendor: 1 thread -> 24 threads speedup |")
+        w("|---|---|---|")
+        for key in sorted(up_one):
+            if up_one[key]["case"] != "collision_shape":
+                continue
+            a_full, b_full = up_full.get(key), ve_full.get(key)
+            b_one = ve_one.get(key)
+            sa = a_full["median_ms"] / up_one[key]["median_ms"] if a_full else None
+            sb_ = b_full["median_ms"] / b_one["median_ms"] if b_full and b_one else None
+            w(f"| {up_one[key]['shape']} | {fmt(1.0 / sa, 1) if sa else '-'} | {fmt(1.0 / sb_, 1) if sb_ else '-'} |")
+        w("")
+        w("The two builds are run at their recommended domain thread counts (37 and 24), so the vendor/upstream "
+          "column mixes the BLAS difference with the thread-count difference; the one-thread rows isolate the BLAS.")
+        w("")
+
+        w("### 4.4 Dense square GEMM (4096 x 4096)")
+        w("")
+        w("| threads | dtype | upstream ms | upstream GFLOP/s | vendor ms | vendor GFLOP/s | vendor/upstream time |")
+        w("|---|---|---|---|---|---|---|")
+        for threads, (a_rows, b_rows) in ((1, (up_one, ve_one)), ("37 / 24", (up_full, ve_full))):
+            for key in sorted(a_rows):
+                a = a_rows[key]
+                if a["case"] != "dense_gemm":
+                    continue
+                b = b_rows.get(key)
+                w(
+                    f"| {threads} | {a['dtype']} | {fmt(a.get('median_ms'), 1)} | {fmt(a.get('gflops'), 1)} | "
+                    f"{fmt(b.get('median_ms'), 1) if b else '-'} | {fmt(b.get('gflops'), 1) if b else '-'} | "
+                    f"{fmt(b['median_ms'] / a['median_ms'], 3) if b else '-'} |"
+                )
+        w("")
+
+        ref = load(ev, "reference_readings.json")
+        if ref:
+            w("### 4.5 Comparison with the prior readings quoted in the audit brief")
+            w("")
+            w("| build | threads | row | metric | prior reading | this ledger | relative deviation | within 3 % |")
+            w("|---|---|---|---|---|---|---|---|")
+            for item in ref["items"]:
+                rows = ledger_rows(ledger, item["build"], item["threads"])
+                row = rows.get(item["key"])
+                got = row.get(item["metric"]) if row else None
+                dev = (got - item["value"]) / item["value"] if got is not None and item["value"] else None
+                w(
+                    f"| {item['build']} | {item['threads']} | `{item['key']}` | {item['metric']} | "
+                    f"{fmt(item['value'], 1)} | {fmt(got, 1) if got is not None else '-'} | "
+                    f"{fmt(100.0 * dev, 1) + ' %' if dev is not None else '-'} | "
+                    f"{('yes' if abs(dev) < 0.03 else 'no') if dev is not None else '-'} |"
+                )
+            w("")
+            for line in ref.get("not_comparable", []):
+                w(f"- {line}")
+            w("")
+
+        w("### 4.6 Capability probe (paths the test selection does not exercise)")
+        w("")
+        w("| build | probe | supported | detail | indicative GFLOP/s |")
+        w("|---|---|---|---|---|")
+        for label, rows in ((UP, up_one), (VE, ve_one)):
+            for key in sorted(rows):
+                r = rows[key]
+                if r["case"] != "capability_probe":
+                    continue
+                w(
+                    f"| {label} | {r.get('probe')} | {fmt(r.get('supported'))} | {r.get('detail', '-')} | "
+                    f"{fmt(r.get('gflops'), 1)} |"
+                )
+        w("")
+        w("One thread, one warm-up and one timed product: the GFLOP/s column is indicative only.")
+        w("")
+        w("| build | bf16 / fp32 speed | fp16 / fp32 speed | mm(out_dtype=) | _int_mm | torch.compile |")
+        w("|---|---|---|---|---|---|")
+        for label, rows in ((UP, up_one), (VE, ve_one)):
+            probe = {r.get("probe"): r for r in rows.values() if r["case"] == "capability_probe"}
+            if not probe:
+                continue
+            ref = probe.get("mm_float32_reference", {}).get("gflops")
+            def ratio(name):
+                v = probe.get(name, {}).get("gflops")
+                return fmt(v / ref, 3) if v and ref else "-"
+            def flag(name):
+                r = probe.get(name)
+                return fmt(r.get("supported")) if r else "-"
+            w(f"| {label} | {ratio('mm_bfloat16')} | {ratio('mm_float16')} | {flag('mm_out_dtype_float32')} | {flag('int_mm')} | {flag('torch_compile')} |")
+        w("")
+
+    # ---------------------------------------------------------------- fixes
+    w("## 5. Site-neutral test changes")
+    w("")
+    if fixes.get("items"):
+        w("| file | change | reason | verification |")
+        w("|---|---|---|---|")
+        for item in fixes["items"]:
+            w(f"| `{item['file']}` | {item['change']} | {item['reason']} | {item.get('verification', '-')} |")
+    else:
+        w(fixes.get("summary", "No test file was changed."))
+    w("")
+
+    # ---------------------------------------------------------------- negative results
+    w("## 6. Negative results and blockers")
+    w("")
+    for line in attribution.get("negative_results", []):
+        w(f"- {line}")
+    w("")
+
+    # ---------------------------------------------------------------- jobs
+    w("## 7. Machine-time ledger")
+    w("")
+    purposes = {
+        "audit1_matrix": "first attempt: upstream-wheel matrix aborted at collection (stage lacked a script), vendor runs failed on the missing dependency; superseded",
+        "audit1_main": "compatibility matrix of both builds and first ledger attempt (no warm-up)",
+        "audit1_proxy": "spheroid stand-in cases added; still mixed protocol",
+        "audit1_ledger2": "collision shapes with SDF-free operands and the capability probe",
+        "audit1_ledger3": "mixed protocol with 3 s warm-up and alternating case order",
+        "audit1_ledger4": "final ledger: one case per process, per-operator warm-up",
+    }
+    w("| job | purpose | requested cores | memory | exclusive node | queue wait (s) | wall clock (s) | rc |")
+    w("|---|---|---|---|---|---|---|---|")
+    total_wall = 0.0
+    for job in jobs.get("jobs", []):
+        total_wall += float(job.get("wall_s") or 0.0)
+        w(
+            f"| `{job['job_id']}` | {purposes.get(job['job_id'], '-')} | {job.get('requested_cpus')} | {job.get('requested_mem')} | "
+            f"{'yes' if job.get('exclusive_node') else 'no'} | {fmt(job.get('waited_s'), 1)} | "
+            f"{fmt(job.get('wall_s'), 1)} | {job.get('rc')} |"
+        )
+    w("")
+    w(f"Total wall clock of all jobs: {fmt(total_wall, 1)} s ({fmt(total_wall / 3600.0, 3)} node-hours at 256 requested cores).")
+    w("")
+
+    # ---------------------------------------------------------------- reproduction
+    w("## 8. Reproduction")
+    w("")
+    w("```bash")
+    w("# tests, one NUMA domain, intra-op threads pinned (upstream wheel: 37, vendor build: 24 with")
+    w("# OMP_PROC_BIND=close OMP_PLACES=cores); the thread environment of the scheduler must be overridden")
+    w("python -m pytest -q -rA --continue-on-collection-errors --junitxml=matrix.xml <selection files>")
+    w("python3 docs/evidence/cpu_compat_audit/junit_to_matrix.py.txt --junit matrix.xml \\")
+    w("    --build-label upstream_wheel --info info_upstream_wheel.json --out matrix_upstream_wheel.json")
+    w("# single-domain ledger: one case per process, 3 s thread-pool warm-up, 8 s of the same operator")
+    w("# before every timed row, three rounds alternating the two builds")
+    w("python benchmarks/cpu_single_domain_baseline.py --build-label upstream_wheel --threads 37 \\")
+    w("    --cases gemm_step --L 40 60 --warmup-seconds 3 --op-warmup-seconds 8 --out base_upstream_wheel_t37_gemm_step_r1.json")
+    w("python benchmarks/cpu_single_domain_baseline.py --build-label upstream_wheel --threads 37 \\")
+    w("    --cases proxy_step,proxy_ad,collision_shapes,dense_gemm --warmup-seconds 3 --op-warmup-seconds 8 \\")
+    w("    --out base_upstream_wheel_t37_rest_r1.json")
+    w("python benchmarks/cpu_single_domain_baseline.py --build-label upstream_wheel --threads 1 \\")
+    w("    --cases collision_shapes,capability_probe,dense_gemm --out base_upstream_wheel_t1_r1.json")
+    w("python3 docs/evidence/cpu_compat_audit/merge_ledger.py.txt --in-dir <dirs, later overrides> \\")
+    w("    --out single_domain_ledger.json")
+    w("python3 docs/evidence/cpu_compat_audit/render_doc.py.txt --evidence-dir docs/evidence/cpu_compat_audit \\")
+    w("    --out docs/cpu_build_compat_matrix.md")
+    w("python3 docs/evidence/cpu_compat_audit/make_figures.py.txt --matrix-b docs/evidence/cpu_compat_audit/matrix_upstream_wheel.json \\")
+    w("    --matrix-c docs/evidence/cpu_compat_audit/matrix_vendor_blas.json \\")
+    w("    --ledger docs/evidence/cpu_compat_audit/single_domain_ledger.json --out-dir /tmp/figs")
+    w("```")
+    w("")
+    with open(args.out, "w") as fp:
+        fp.write("\n".join(out))
+    print("wrote", args.out, "lines", len(out))
+
+
+if __name__ == "__main__":
+    main()

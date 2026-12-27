@@ -1,0 +1,45 @@
+{
+  "schema": "tensorlbm.cpu_compat_audit.reference_readings/1",
+  "source": "prior readings quoted in the audit brief (upstream wheel build unless stated), one NUMA domain, threads pinned unless stated",
+  "items": [
+    {
+      "key": "case=dense_gemm|dtype=float64|n=4096",
+      "build": "upstream_wheel",
+      "threads": 1,
+      "metric": "gflops",
+      "value": 34.0
+    },
+    {
+      "key": "case=dense_gemm|dtype=float64|n=4096",
+      "build": "upstream_wheel",
+      "threads": 37,
+      "metric": "gflops",
+      "value": 873.0
+    },
+    {
+      "key": "case=dense_gemm|dtype=float64|n=4096",
+      "build": "vendor_blas",
+      "threads": 1,
+      "metric": "gflops",
+      "value": 105.0
+    },
+    {
+      "key": "case=dense_gemm|dtype=float64|n=4096",
+      "build": "vendor_blas",
+      "threads": 24,
+      "metric": "gflops",
+      "value": 2089.0
+    },
+    {
+      "key": "case=gemm_collision_forward|L=40.0|form=packed|dtype=float32",
+      "build": "upstream_wheel",
+      "threads": 37,
+      "metric": "median_ms",
+      "value": 14.1
+    }
+  ],
+  "not_comparable": [
+    "L=120 adjoint-shape readings (0.93 s forward step; 6.44 s AD step with W=4; 3.4-3.5 s AD step with W=1) use a 45.7M-cell grid spread over 4 domains / 148 threads; the L=40 and L=60 single-domain rows of this ledger are a different case and are not compared with them.",
+    "The earlier suite reading (11 gemm/suboff files, 87 passed, 211 s at 32 threads) is a different file set and thread count than this audit's 22-file selection."
+  ]
+}

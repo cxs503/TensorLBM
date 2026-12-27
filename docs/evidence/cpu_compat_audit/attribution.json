@@ -1,0 +1,63 @@
+{
+  "schema": "tensorlbm.cpu_compat_audit.attribution/1",
+  "items": [
+    {
+      "build": "vendor_blas",
+      "id": "tests.test_suboff_ad (collection)",
+      "category": "environment: declared dependency missing",
+      "note": "matplotlib is a declared hard dependency of the package but is absent from the vendor build's interpreter; tensorlbm.diff_voxelize imports tensorlbm.ai at module import, whose cylinder_multimodal_data imports matplotlib.image. The module therefore cannot be collected (source-level hard import, recorded not fixed)."
+    },
+    {
+      "build": "vendor_blas",
+      "id": "tests.test_suboff_fast_cpu (collection)",
+      "category": "environment: declared dependency missing",
+      "note": "matplotlib is a declared hard dependency of the package but is absent from the vendor build's interpreter; tensorlbm.diff_voxelize imports tensorlbm.ai at module import, whose cylinder_multimodal_data imports matplotlib.image. The module therefore cannot be collected (source-level hard import, recorded not fixed)."
+    },
+    {
+      "build": "upstream_wheel",
+      "id": "tests.test_autograd_path::test_cuda_parity_masked_rollout",
+      "category": "capability skip (CUDA-only test)",
+      "note": "no CUDA device"
+    },
+    {
+      "build": "upstream_wheel",
+      "id": "tests.test_autograd_path::test_bounded_cuda_parity",
+      "category": "capability skip (CUDA-only test)",
+      "note": "no CUDA device"
+    },
+    {
+      "build": "upstream_wheel",
+      "id": "tests.test_autograd_path::test_bounded_box_cuda_parity",
+      "category": "capability skip (CUDA-only test)",
+      "note": "no CUDA device"
+    },
+    {
+      "build": "vendor_blas",
+      "id": "tests.test_autograd_path::test_cuda_parity_masked_rollout",
+      "category": "capability skip (CUDA-only test)",
+      "note": "no CUDA device"
+    },
+    {
+      "build": "vendor_blas",
+      "id": "tests.test_autograd_path::test_bounded_cuda_parity",
+      "category": "capability skip (CUDA-only test)",
+      "note": "no CUDA device"
+    },
+    {
+      "build": "vendor_blas",
+      "id": "tests.test_autograd_path::test_bounded_box_cuda_parity",
+      "category": "capability skip (CUDA-only test)",
+      "note": "no CUDA device"
+    }
+  ],
+  "summary": "217 test ids pass on both builds; the upstream wheel build additionally passes the 14 tests of the two modules the vendor build cannot import. No numerical-tolerance, dtype/operator, performance-assertion, compiler or thread-oversubscription failure was observed in either build. The only non-passed outcomes are the CUDA-only skips (both builds) and the two collection errors of the vendor build caused by the missing declared dependency matplotlib.",
+  "negative_results": [
+    "The vendor build's interpreter (python 3.11.6) has no matplotlib, a declared hard dependency of the package; no matplotlib for that interpreter exists on the node, so tests/test_suboff_ad.py and tests/test_suboff_fast_cpu.py (14 tests on the upstream wheel build) could not be collected there. Minimal reproduction: `python -c \"import tensorlbm.diff_voxelize\"` raises ModuleNotFoundError: No module named 'matplotlib' through tensorlbm.ai.__init__ -> cylinder_multimodal_data. The source-level fix (lazy import of the plotting dependency) is out of scope for this audit and is recorded for scheduling.",
+    "For the same reason the SUBOFF-geometry rows of the single-domain ledger (gemm_step / ad_step) could not be produced on the vendor build; the ledger reports them on the upstream wheel build only and adds the spheroid stand-in rows (same GEMM step and autodiff step operators, no CAD/SDF modules) on both builds.",
+    "The first remote job (audit1_matrix) aborted the upstream-wheel matrix at collection because the staged snapshot lacked scripts/assess_suboff_mixed_precision_pilot.py, and its vendor-build runs all failed on the matplotlib import; both were fixed by restaging (audit1_main) and are kept here as the record of the failed run.",
+    "Measurement validity, first attempt (single_domain_ledger_cold.json): without any warm-up the first case of a process was timed about three times slower than the same operator later in the same process.",
+    "Measurement validity, second attempt (single_domain_ledger_mixed.json): with a 3 s warm-up but all cases in one process the position of a case inside the process decided whether it was timed in a slow or a fast regime (upstream wheel build: every case that ran after the autodiff case was about three times faster, in both round orders).",
+    "Measurement validity, final protocol (this ledger): one case per process, 3 s of thread-pool warm-up and 8 s of the same operator before every timed row, three alternating rounds. In this protocol the upstream wheel build stays in the slow regime throughout (for example the (19x29)@(29xN) shape at 8.5 ms against 2.7 ms in the fast regime of the mixed run), while the vendor build is insensitive to it. The cause was not identified within this audit (thread or page placement inside the domain is the hypothesis); the ledger reports the fresh-process regime because a standalone run reproduces it and the prior readings quoted in the brief are closer to it. Pinning the threads of the upstream wheel build is the recommended follow-up.",
+    "The collision-shape case originally built its operands through the SDF modules and failed on the vendor build (NameError) in audit1_proxy; it now builds them without those modules."
+  ]
+}

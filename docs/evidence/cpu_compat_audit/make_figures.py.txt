@@ -1,0 +1,113 @@
+"""Render the audit figures from the JSON evidence (no hand-copied numbers).
+
+    python3 make_figures.py.txt --matrix-b matrix_upstream_wheel.json --matrix-c matrix_vendor_blas.json \
+        --ledger single_domain_ledger.json --out-dir /tmp/figs
+
+Figure 1: per-file outcome counts of the two builds (passed / failed / error / skipped).
+Figure 2: single-domain ledger, median over rounds, upstream wheel vs vendor BLAS build.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+UP = "upstream_wheel"
+VE = "vendor_blas"
+
+
+def fig_outcomes(b: dict, c: dict, path: str) -> None:
+    files = sorted(set(b["per_file"]) | set(c["per_file"]))
+    labels = [f.split("/")[-1].replace("test_", "").replace(".py", "") for f in files]
+    fig, axes = plt.subplots(1, 2, figsize=(13, 0.42 * len(files) + 2.2), sharey=True)
+    for ax, data in ((axes[0], b), (axes[1], c)):
+        left = [0.0] * len(files)
+        for status, colour in (
+            ("passed", "#2b8cbe"),
+            ("failed", "#e34a33"),
+            ("error", "#8856a7"),
+            ("skipped", "#bdbdbd"),
+        ):
+            vals = [data["per_file"].get(f, {}).get(status, 0) for f in files]
+            ax.barh(labels, vals, left=left, color=colour, label=status)
+            left = [x + v for x, v in zip(left, vals)]
+        s = data["summary"]
+        ax.set_title(
+            f"{data['build_label']}: {s['passed']} passed, {s['failed']} failed, "
+            f"{s['error']} error, {s['skipped']} skipped"
+        )
+        ax.set_xlabel("tests")
+        ax.grid(axis="x", alpha=0.3)
+    axes[1].legend(loc="lower right", fontsize=8)
+    fig.suptitle("Test-suite outcome per file, two CPU torch builds on one NUMA domain")
+    fig.tight_layout()
+    fig.savefig(path, dpi=90)
+    plt.close(fig)
+
+
+def _rows(ledger: dict, build: str, threads: int) -> dict:
+    entry = ledger["builds"].get(f"{build}@t{threads}")
+    return {r["key"]: r for r in entry["rows"]} if entry else {}
+
+
+def _panel(ax, a_rows: dict, b_rows: dict, case: str, field: str, title: str, xlabel: str) -> None:
+    keys = [k for k in sorted(a_rows) if a_rows[k]["case"] == case and field in a_rows[k]]
+    labels, a_vals, b_vals = [], [], []
+    for key in keys:
+        row = a_rows[key]
+        label = row.get("shape") or f"{row.get('dtype', '')} {row.get('n', row.get('L', ''))}"
+        if row["case"] in ("gemm_step_forward", "gemm_collision_forward", "proxy_step_forward"):
+            label = f"L={row.get('L'):g} {row.get('form')}"
+        labels.append(label)
+        a_vals.append(row[field])
+        other = b_rows.get(key)
+        b_vals.append(other[field] if other and field in other else float("nan"))
+    y = list(range(len(labels)))
+    ax.barh([i + 0.2 for i in y], a_vals, height=0.4, label="upstream wheel", color="#2b8cbe")
+    ax.barh([i - 0.2 for i in y], b_vals, height=0.4, label="vendor BLAS", color="#e34a33")
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=8)
+    ax.set_xlabel(xlabel)
+    ax.set_title(title)
+    ax.grid(axis="x", alpha=0.3)
+    ax.legend(fontsize=8)
+
+
+def fig_ledger(ledger: dict, path: str) -> None:
+    up_full, ve_full = _rows(ledger, UP, 37), _rows(ledger, VE, 24)
+    up_one, ve_one = _rows(ledger, UP, 1), _rows(ledger, VE, 1)
+    fig, axes = plt.subplots(2, 2, figsize=(13, 8))
+    _panel(axes[0][0], up_one, ve_one, "collision_shape", "median_ms", "collision GEMM shapes, 1 thread", "median ms (lower is better)")
+    _panel(axes[0][1], up_full, ve_full, "collision_shape", "median_ms", "collision GEMM shapes, 37 / 24 threads", "median ms (lower is better)")
+    _panel(axes[1][0], up_one, ve_one, "dense_gemm", "gflops", "dense 4096 x 4096, 1 thread", "GFLOP/s (higher is better)")
+    _panel(axes[1][1], up_full, ve_full, "dense_gemm", "gflops", "dense 4096 x 4096, 37 / 24 threads", "GFLOP/s (higher is better)")
+    fig.suptitle("Single-NUMA-domain baseline ledger, median over alternating rounds (NaN = not measured on that build)")
+    fig.tight_layout()
+    fig.savefig(path, dpi=90)
+    plt.close(fig)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--matrix-b", required=True)
+    ap.add_argument("--matrix-c", required=True)
+    ap.add_argument("--ledger", required=True)
+    ap.add_argument("--out-dir", required=True)
+    args = ap.parse_args()
+    os.makedirs(args.out_dir, exist_ok=True)
+    b = json.load(open(args.matrix_b))
+    c = json.load(open(args.matrix_c))
+    ledger = json.load(open(args.ledger))
+    fig_outcomes(b, c, os.path.join(args.out_dir, "outcomes.png"))
+    fig_ledger(ledger, os.path.join(args.out_dir, "ledger.png"))
+    print("figures written to", args.out_dir)
+
+
+if __name__ == "__main__":
+    main()

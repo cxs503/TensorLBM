@@ -1,0 +1,196 @@
+"""Merge the per-round single-domain baseline JSON files into the audit ledger.
+
+Site-neutral: reads the JSON files written by ``benchmarks/cpu_single_domain_baseline.py`` (one file
+per build / thread count / round) and writes one ledger with the median over rounds of every
+timing, plus checksum agreement within and across builds.  Stored with a ``.txt`` suffix because
+evidence files are restricted to ``.json / .txt / .md``; it is a runnable Python script::
+
+    python3 merge_ledger.py.txt --in-dir <dir with base_*.json> --out single_domain_ledger.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import statistics
+
+METRICS = (
+    "median_s",
+    "min_s",
+    "max_s",
+    "median_ms",
+    "mlups",
+    "gflops",
+    "gb_per_s_min_traffic",
+    "forward_s",
+    "backward_s",
+    "total_s",
+    "peak_rss_gb",
+    "first_half_median_s",
+    "second_half_median_s",
+)
+KEY_FIELDS = ("case", "L", "form", "shape", "dtype", "n", "window_steps", "probe")
+PASSTHROUGH = (
+    "m",
+    "k",
+    "n_cells",
+    "grid",
+    "geometry",
+    "checkpoint",
+    "backward_precision",
+    "rss_after_forward_gb",
+    "supported",
+    "detail",
+)
+
+
+def key_of(row: dict) -> str:
+    parts = []
+    for field in KEY_FIELDS:
+        if field in row:
+            parts.append(f"{field}={row[field]}")
+    return "|".join(parts)
+
+
+def rel_diff(a: float, b: float) -> float:
+    den = max(abs(a), abs(b), 1e-300)
+    return abs(a - b) / den
+
+
+def scalar_checks(row: dict) -> dict[str, float]:
+    out: dict[str, float] = {}
+    cs = row.get("checksum")
+    if isinstance(cs, dict):
+        for name in ("sum", "abs_max"):
+            if name in cs:
+                out[f"checksum_{name}"] = float(cs[name])
+    if "loss_cd" in row:
+        out["loss_cd"] = float(row["loss_cd"])
+    for name, value in (row.get("grads") or {}).items():
+        if value is not None:
+            out[f"grad_{name}"] = float(value)
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in-dir", required=True, nargs="+", help="one or more directories; a later directory overrides earlier rounds of the same row key")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--pattern", default="base_*.json")
+    args = ap.parse_args()
+
+    runs: dict[tuple[str, int], dict[str, list[dict]]] = {}
+    meta: dict[str, dict] = {}
+    for index, directory in enumerate(args.in_dir):
+        for path in sorted(glob.glob(os.path.join(directory, args.pattern))):
+            data = json.load(open(path))
+            build = data["build_label"]
+            threads = int(data["threads"])
+            grouped_runs = runs.setdefault((build, threads), {})
+            for row in data["rows"]:
+                key = key_of(row)
+                if key not in grouped_runs or grouped_runs[key][-1][0] != index:
+                    grouped_runs[key] = []  # a later directory supersedes the rounds of earlier ones
+                grouped_runs[key].append((index, row))
+            meta.setdefault(build, {})
+            for name in ("torch_version", "cpu_capability"):
+                meta[build][name] = data.get(name)
+            meta[build].setdefault("affinity_cores", data.get("affinity_cores"))
+
+    ledger: dict[str, dict] = {}
+    for (build, threads), grouped_runs in sorted(runs.items()):
+        grouped = {key: [row for _index, row in items] for key, items in grouped_runs.items()}
+        datas = []
+        rows = []
+        for key, group in grouped.items():
+            first = group[0]
+            entry = {"key": key, "rounds": len(group)}
+            for field in KEY_FIELDS + PASSTHROUGH:
+                if field in first:
+                    entry[field] = first[field]
+            for metric in METRICS:
+                values = [float(r[metric]) for r in group if r.get(metric) is not None]
+                if len(values) == len(group) and values:
+                    entry[metric] = statistics.median(values)
+                    entry[f"{metric}_rounds"] = [round(v, 9) for v in values]
+            scalars = [scalar_checks(r) for r in group]
+            names = sorted({n for s in scalars for n in s})
+            if names:
+                entry["checks"] = {}
+                for name in names:
+                    values = [s[name] for s in scalars if name in s]
+                    entry["checks"][name] = {
+                        "median": statistics.median(values),
+                        "max_rel_diff_across_rounds": max(
+                            rel_diff(v, statistics.median(values)) for v in values
+                        ),
+                    }
+            if any(r.get("finite") is False for r in group) or any(
+                (r.get("checksum") or {}).get("finite") is False for r in group
+            ):
+                entry["finite"] = False
+            rows.append(entry)
+        errors = [
+            e
+            for directory in args.in_dir
+            for path in sorted(glob.glob(os.path.join(directory, args.pattern)))
+            for e in json.load(open(path)).get("errors", [])
+            if json.load(open(path))["build_label"] == build and int(json.load(open(path))["threads"]) == threads
+        ]
+        ledger[f"{build}@t{threads}"] = {
+            "build_label": build,
+            "threads": threads,
+            "rounds": len(datas),
+            "torch_version": meta[build].get("torch_version"),
+            "cpu_capability": meta[build].get("cpu_capability"),
+            "affinity_cores": meta[build].get("affinity_cores"),
+            "rows": rows,
+            "errors": errors,
+        }
+
+    # cross-build comparison on identical keys (same thread count)
+    cross = []
+    labels = sorted({v["build_label"] for v in ledger.values()})
+    if len(labels) >= 2:
+        a_label, b_label = labels[0], labels[1]
+        for threads in sorted({v["threads"] for v in ledger.values()}):
+            a = ledger.get(f"{a_label}@t{threads}")
+            b = ledger.get(f"{b_label}@t{threads}")
+            if not a or not b:
+                continue
+            b_rows = {r["key"]: r for r in b["rows"]}
+            for row in a["rows"]:
+                other = b_rows.get(row["key"])
+                if other is None:
+                    continue
+                item = {"key": row["key"], "threads": threads, "a_build": a_label, "b_build": b_label}
+                for metric in METRICS:
+                    if metric in row and metric in other:
+                        item[f"{metric}_a"] = row[metric]
+                        item[f"{metric}_b"] = other[metric]
+                        item[f"{metric}_b_over_a"] = other[metric] / row[metric] if row[metric] else None
+                checks = {}
+                for name, value in (row.get("checks") or {}).items():
+                    if name in (other.get("checks") or {}):
+                        checks[name] = rel_diff(value["median"], other["checks"][name]["median"])
+                if checks:
+                    item["max_rel_diff_between_builds"] = max(checks.values())
+                    item["rel_diff_between_builds"] = checks
+                cross.append(item)
+
+    report = {
+        "schema": "tensorlbm.cpu_compat_audit.single_domain_ledger/1",
+        "note": "timings are the median over the alternating rounds of the per-round median; "
+        "checksums are compared within and across builds to separate numerical from timing effects",
+        "builds": ledger,
+        "cross_build": cross,
+    }
+    with open(args.out, "w") as fp:
+        json.dump(report, fp, indent=2, allow_nan=False)
+    print("builds", list(ledger), "cross", len(cross))
+
+
+if __name__ == "__main__":
+    main()

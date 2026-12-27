@@ -1,0 +1,215 @@
+{
+  "schema": "tensorlbm.cpu_compat_audit.matrix/1",
+  "build_label": "container_smoke",
+  "info": {
+    "torch_version": "2.7.1",
+    "threads": 2,
+    "note": "container CPU smoke of the five fastest selected files; 2 threads; wall 7 s including interpreter start; the full selection runs on the remote node only"
+  },
+  "selection": null,
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "sum_test_time_s": 0.162
+  },
+  "suite_wall_s": 4.641,
+  "per_file": {
+    "tests/test_common_split_gemm.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.043
+    },
+    "tests/test_common_bgk_gemm.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.073
+    },
+    "tests/test_mixed_ad.py": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.01
+    },
+    "tests/test_control_volume_autograd.py": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.016
+    },
+    "tests/test_common_mrt_dispatch.py": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.02
+    }
+  },
+  "rows": [
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype0-D2Q9-9-2]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.009,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype0-D3Q19-19-3]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype0-D3Q27-27-3]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype1-D2Q9-9-2]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.006,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype1-D3Q19-19-3]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype1-D3Q27-27-3]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype0-D2Q9-2-9]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.041,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype0-D3Q19-3-19]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype0-D3Q27-3-27]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.006,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype1-D2Q9-2-9]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.005,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype1-D3Q19-3-19]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype1-D3Q27-3-27]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null
+    },
+    {
+      "id": "tests.test_mixed_ad::test_mixed_collision[True]",
+      "file": "tests/test_mixed_ad.py",
+      "classname": "tests.test_mixed_ad",
+      "status": "passed",
+      "time_s": 0.006,
+      "message": null
+    },
+    {
+      "id": "tests.test_mixed_ad::test_mixed_collision[False]",
+      "file": "tests/test_mixed_ad.py",
+      "classname": "tests.test_mixed_ad",
+      "status": "passed",
+      "time_s": 0.004,
+      "message": null
+    },
+    {
+      "id": "tests.test_control_volume_autograd::test_control_volume_force_gradient[19]",
+      "file": "tests/test_control_volume_autograd.py",
+      "classname": "tests.test_control_volume_autograd",
+      "status": "passed",
+      "time_s": 0.008,
+      "message": null
+    },
+    {
+      "id": "tests.test_control_volume_autograd::test_control_volume_force_gradient[27]",
+      "file": "tests/test_control_volume_autograd.py",
+      "classname": "tests.test_control_volume_autograd",
+      "status": "passed",
+      "time_s": 0.008,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_mrt_dispatch::test_dispatch[9-shape0-collide_mrt]",
+      "file": "tests/test_common_mrt_dispatch.py",
+      "classname": "tests.test_common_mrt_dispatch",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_mrt_dispatch::test_dispatch[27-shape1-collide_mrt27]",
+      "file": "tests/test_common_mrt_dispatch.py",
+      "classname": "tests.test_common_mrt_dispatch",
+      "status": "passed",
+      "time_s": 0.009,
+      "message": null
+    },
+    {
+      "id": "tests.test_common_mrt_dispatch::test_repeated_tensor_tau_graph",
+      "file": "tests/test_common_mrt_dispatch.py",
+      "classname": "tests.test_common_mrt_dispatch",
+      "status": "passed",
+      "time_s": 0.004,
+      "message": null
+    }
+  ]
+}

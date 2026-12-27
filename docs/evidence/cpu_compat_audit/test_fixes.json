@@ -1,0 +1,5 @@
+{
+  "schema": "tensorlbm.cpu_compat_audit.test_fixes/1",
+  "items": [],
+  "summary": "No test file was changed. The 217 tests collected on both builds pass on both builds without any relaxation, so no capability probe was needed for an unsupported dtype or operator; the selected files contain no timing or 'one build is faster' assertion (see selection_no_perf_assertions.txt); and the two vendor-build collection errors come from a declared hard dependency (matplotlib) missing in that interpreter, which a skip would hide rather than fix. Source-level findings are recorded in attribution.json for scheduling."
+}
