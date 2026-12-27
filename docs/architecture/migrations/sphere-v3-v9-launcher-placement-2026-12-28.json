@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "base_main": "0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e",
+  "base_main_tree": "36a7b60d86ad98287c6e8797f2618193f99edfb6",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_on_main": 195,
+  "scripts_tracked_files_on_pr_before_this_batch": 191,
+  "scripts_tracked_files_in_combined_candidate": 174,
+  "entries": [
+    {
+      "old_path": "scripts/run_sphere_v3_equivalent_level.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+      "mode": "100755",
+      "original_git_blob": "040a461413b9dab05b2ba473333758b6e900848d",
+      "original_sha256": "aedeb5e6bb14f2cff67ec3e152361395529952d5f591a894faff01801e3ce2bb",
+      "original_bytes": 4241,
+      "candidate_sha256": "51cce073dd085d6b4ac669390f05bf062fdc34cb50bd4f311a82341a140bd2cc",
+      "candidate_git_blob": "92432addf5ad0da8ce00d86452e39a2a7af79e7c",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v3_equivalent_level.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+      "dependencies": [
+        "examples/sphere_bfl_cv_validate.py",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v4_bounded_natural_kbc_level.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v4_bounded_natural_kbc_level.sh",
+      "mode": "100755",
+      "original_git_blob": "1eb0b52d7bdf8511441a5b18e54c5b3d9dc974f4",
+      "original_sha256": "beac284cc406576b25dabf834e8523f2a5fcb6b19851a08a1a712ce914c39f5d",
+      "original_bytes": 512,
+      "candidate_sha256": "ee6fd312cc5bef45d21efe7ed9c35d9bba5b9e89a2af10daa3b241fec3bee3f6",
+      "candidate_git_blob": "44a2be0084ae5ebd103f4b7000bdefa37946f9ed",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v4_bounded_natural_kbc_level.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v4_bounded_natural_kbc_level.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v3_equivalent_level.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v4_convergence_assess.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v4_convergence_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "dd1276125992acb63dec4837319412f571034645",
+      "original_sha256": "9482712270455041b37eec30d14103229194723847fa7475d481dd56d1046d71",
+      "original_bytes": 1663,
+      "candidate_sha256": "f7b88ddf110fedfeab5546e3584368221bbc8263f1130af352be734bd4d97519",
+      "candidate_git_blob": "48f34a5b18ce904280d6b479c030a5ef03e1533b",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v4_convergence_assess.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v4_convergence_assess.sh",
+      "dependencies": [
+        "examples/sphere_grid_convergence_assess.py",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "Matching original result JSON"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v5_domain_convergence_assess.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_convergence_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "003eaf605e8327b641a313a1ca99b3d9c97146c5",
+      "original_sha256": "a59e690d28256255551f00b4fdbd3014920133afa14708e2c21576675bbb06f3",
+      "original_bytes": 888,
+      "candidate_sha256": "95d88dcb4ceaabd024f867bdf5df8161257e77cfe314e8ce89b73a3a6b2bbf89",
+      "candidate_git_blob": "f6bd50f1fc5869770e73027c40846aa69b285690",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v5_domain_convergence_assess.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_convergence_assess.sh",
+      "dependencies": [
+        "examples/sphere_domain_convergence_assess.py",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "Matching original result JSON"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v5_domain_pair_assess.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_pair_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "3350f7a3428a5db9baf55428e871a8ef9575a399",
+      "original_sha256": "21cc7efb1bd446e1c14b71034580375de9175685f0b0cda1db0299c61b0acd6a",
+      "original_bytes": 820,
+      "candidate_sha256": "bcd62d00a17647114c2e25e2487ebfcfb7fb56e8695f76d50f455609bf3a3f52",
+      "candidate_git_blob": "3245339ce605c1b2c088f542dabc305a030fda6c",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v5_domain_pair_assess.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_pair_assess.sh",
+      "dependencies": [
+        "examples/sphere_domain_sensitivity_assess.py",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "Matching original result JSON"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v5_domain_w20_r12.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w20_r12.sh",
+      "mode": "100755",
+      "original_git_blob": "1317dcaca49fc801573138dbd9907a5008e3b7db",
+      "original_sha256": "c951af301b22365abeaf7ad5f0a0d0ea5d9636266684675c7effcdf76cfbf661",
+      "original_bytes": 760,
+      "candidate_sha256": "91ecb701f5ffc5a59b40fa06e7e8aa139938e7aad1ba64fa11de0235a938c752",
+      "candidate_git_blob": "b4cca354ea04a1e1ec1cf71ce591e280e573d88e",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v5_domain_w20_r12.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w20_r12.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v3_equivalent_level.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v5_domain_w20_r9.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w20_r9.sh",
+      "mode": "100755",
+      "original_git_blob": "b13d8e2552c8cbdb2dc2106c5b9d124bb3bb4244",
+      "original_sha256": "8e51088d0d89c067553f88a811758c957a6282a13b85c7d360702b1875abff5c",
+      "original_bytes": 672,
+      "candidate_sha256": "ecd465ab3caf0288f288835a0b2ea31ea1dceea5f09fdf8ff7bdf6cd5678a0c1",
+      "candidate_git_blob": "d9ec0ccb8a210d1aa6c352e980dd0e9518b6da0e",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v5_domain_w20_r9.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w20_r9.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v3_equivalent_level.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v5_domain_w24_r9.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w24_r9.sh",
+      "mode": "100755",
+      "original_git_blob": "3b611729814c35d6750db26047d8620f6d6acc4f",
+      "original_sha256": "645c6910a7bdf4dfd083ddc934b32597428430c6de3dccccefd4566c2bc3bf29",
+      "original_bytes": 627,
+      "candidate_sha256": "6b8e0fac5967c2d3b246e64279668cf0bed09bdc0d8623b9cc6f09a4084c954d",
+      "candidate_git_blob": "2f8defded4f879dc0a629bb2c3476b2ac0df9299",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v5_domain_w24_r9.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w24_r9.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v3_equivalent_level.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v6_inlet_sponge_pair_assess.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v6_inlet_sponge_pair_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "d344fe575e4cb4c10fc7fec5eda9434db231c638",
+      "original_sha256": "e817f34c27d28ec90d0160ce726cf0450e919c5e5f0e8f2a4217f8ec0973dfa0",
+      "original_bytes": 844,
+      "candidate_sha256": "4af75abba15017d3326a20b2df1c34c3d47225b14b06c9b15ac8af190b18a37d",
+      "candidate_git_blob": "4f2cc9a4c2726ce03109dd54777ceb8ad56b9109",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v6_inlet_sponge_pair_assess.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v6_inlet_sponge_pair_assess.sh",
+      "dependencies": [
+        "examples/sphere_inlet_sponge_sensitivity_assess.py",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "Matching original result JSON"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v6_no_inlet_sponge_r9.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v6_no_inlet_sponge_r9.sh",
+      "mode": "100755",
+      "original_git_blob": "4aa7bac4a3c53269a3b94dd6ef66a272337fccc4",
+      "original_sha256": "d40c9ce4e344d89f7274c468a3df40ee5d132e6e6899424554175377cec9c8bd",
+      "original_bytes": 643,
+      "candidate_sha256": "ebcb99aeb211f69dddbc810a3a732d6b41e83395e6741ab1ecebe101f8b14d35",
+      "candidate_git_blob": "c307f7ce9c8f62739fa3a9afac406a875003e2ee",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v6_no_inlet_sponge_r9.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v6_no_inlet_sponge_r9.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v3_equivalent_level.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v7_no_inlet_convergence_assess.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v7_no_inlet_convergence_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "2a0cacc71422748c0d7d37b715852c0cf97b64db",
+      "original_sha256": "4f84202338abc9f8b4b063c51e2fc17428a574727c0cf8d2506fd0777cbce6cb",
+      "original_bytes": 1255,
+      "candidate_sha256": "252eec67030789ddabfb236dbdcd5b2d1e4deda074d977ebc2bdfe979e70046b",
+      "candidate_git_blob": "d45172bbca8ad363feec7ae4c1b5c70fc5381df5",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v7_no_inlet_convergence_assess.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v7_no_inlet_convergence_assess.sh",
+      "dependencies": [
+        "examples/sphere_grid_convergence_assess.py",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "Matching original result JSON"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v7_no_inlet_family_level.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v7_no_inlet_family_level.sh",
+      "mode": "100755",
+      "original_git_blob": "581b718fc1575b735b573e29d7580254c59227aa",
+      "original_sha256": "83002eb364c89a81823c21fd7b341b5c0591c271964c7b11196e7d2f257b51bc",
+      "original_bytes": 683,
+      "candidate_sha256": "931dbc4e7133aec31d7445e93b8978a3c33f2f8c369ea029b46382323cc6ad4f",
+      "candidate_git_blob": "682c7bd9e7dde991405701f73cd336560fa6c2ec",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v7_no_inlet_family_level.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v7_no_inlet_family_level.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v3_equivalent_level.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v8_boundary_factorial_assess.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v8_boundary_factorial_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "d2c5a3281be2dc32e121deafc2b7ca62c18d6e00",
+      "original_sha256": "48c186aee98db247f52a86639ed4e55db65b6aa6f764aba7b7ca4131aafd3da2",
+      "original_bytes": 986,
+      "candidate_sha256": "16cb64b47433523e461ce5fc1318f545615b758697e59ebe096f11c93339f2b1",
+      "candidate_git_blob": "483af3aa05d2164967b6ec84ace5f0984b89307f",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v8_boundary_factorial_assess.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v8_boundary_factorial_assess.sh",
+      "dependencies": [
+        "examples/sphere_boundary_factorial_assess.py",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "Matching original result JSON"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v8_no_inlet_domain_w24_r9.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v8_no_inlet_domain_w24_r9.sh",
+      "mode": "100755",
+      "original_git_blob": "f6d34906cf1cafd8f8736a2fea6c929549123e5a",
+      "original_sha256": "ae5fd95e6d4e6d12a9e3bb9e284fd6eda6eff430df496e8037d22808c969b540",
+      "original_bytes": 604,
+      "candidate_sha256": "9810456617455e81dfafc0454208f1a9870c91ab12c28947936ca64d35072f17",
+      "candidate_git_blob": "8f61a38d89bf9c62ee079a61dacdf63581081ce0",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v8_no_inlet_domain_w24_r9.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v8_no_inlet_domain_w24_r9.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v3_equivalent_level.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v9_convergence_when_ready.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_convergence_when_ready.sh",
+      "mode": "100755",
+      "original_git_blob": "ba87a0d38a815ccea64174a7c4ba3dc652dac92a",
+      "original_sha256": "aabf36b8721159062d490685249aa11c637c8f1c698e88349ec7f858609ad73b",
+      "original_bytes": 1051,
+      "candidate_sha256": "48f5258e822f84ad0f2e88084b0039d058c24806cda42872c2f224cd1f657a83",
+      "candidate_git_blob": "e4c6b0c36ac62de7cb29c0af1494efdb8c2e11f3",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v9_convergence_when_ready.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_convergence_when_ready.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_convergence_assess.sh",
+        "Linux /proc ownership checks",
+        "Original R9/R12/R15 result JSON"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v9_corrected_bfl_convergence_assess.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_convergence_assess.sh"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v9_corrected_bfl_convergence_assess.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_convergence_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "fddcbbb8a5e679619c1adfee0e7a8415f3cbd9cb",
+      "original_sha256": "91957b2ae099e6787ecc0cd5e1f9889d8e6ea9a9fe46338e2b105dead3f87bba",
+      "original_bytes": 864,
+      "candidate_sha256": "59830c3f11dd2dab8126e1831dd426acf0122abed66712ba66b2bb28eeba4fd5",
+      "candidate_git_blob": "c398e86883f6d864a909ac2dfce43c9c982a442b",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v9_corrected_bfl_convergence_assess.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_convergence_assess.sh",
+      "dependencies": [
+        "examples/sphere_grid_convergence_assess.py",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "Matching original result JSON"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v9_corrected_bfl_family_level.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh",
+      "mode": "100755",
+      "original_git_blob": "ac91ec145cbc54a78d44e7366779ddf5e18c4572",
+      "original_sha256": "75855c981c8f8beedaf8be3bafdfddc79d2bb1bb5bcb35aee4852b2f08899f06",
+      "original_bytes": 573,
+      "candidate_sha256": "8b723fb6b5da8ae99e8fb1839c08c2ad09895ea658cf42ed471baa04abb1528a",
+      "candidate_git_blob": "de329e0a2096c28a3d029ecea8fd73390600cd8e",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e/scripts/run_sphere_v9_corrected_bfl_family_level.sh",
+      "current_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+        "Python (TENSORLBM_PYTHON where configured)",
+        "CUDA-enabled PyTorch for solver execution",
+        "Matching prior checkpoint when resuming"
+      ],
+      "path_edits": [
+        {
+          "from": "\")/..\" && pwd)",
+          "to": "\")/../../..\" && pwd)"
+        },
+        {
+          "from": "scripts/run_sphere_v3_equivalent_level.sh",
+          "to": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh"
+        }
+      ]
+    }
+  ],
+  "updated_cross_case_callers": [
+    {
+      "path": "scripts/run_channel_r3_then_sphere_v9_r15.sh",
+      "mode": "100755",
+      "original_git_blob": "759bea3ebf1e5cea30f05de33017d4e960a02c86",
+      "original_sha256": "9c893e90e40b2fb6cdc7854210a0fb2832d6f253ed95b73b022bd9deb80571b6",
+      "original_bytes": 1342,
+      "candidate_sha256": "a1fb3e25a018337cd59416144228147e643f95441fa74e4d31f78c60f43f8733",
+      "candidate_git_blob": "34d9b887e778551ca52f1b524a0914074409bd62",
+      "path_edits": [
+        {
+          "from": "exec scripts/run_sphere_v9_corrected_bfl_family_level.sh",
+          "to": "exec benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh"
+        }
+      ]
+    },
+    {
+      "path": "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+      "mode": "100755",
+      "original_git_blob": "28e5837efb5199b3da9fcea2c949113faa62e288",
+      "original_sha256": "e7e5784cf3aeb13b186a444673b96cf1fe9ab63f72e818891a557b674be785c8",
+      "original_bytes": 1619,
+      "candidate_sha256": "d640c05e25d0f68f7b18e6b8e910dbf3d9f18aba7b8adbcce6b82ba9f9a416b3",
+      "candidate_git_blob": "b1a9b5ddcf7c5410d7fd97902de0c0794fd32398",
+      "path_edits": [
+        {
+          "from": "exec scripts/run_sphere_v9_corrected_bfl_family_level.sh",
+          "to": "exec benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh"
+        }
+      ]
+    },
+    {
+      "path": "scripts/run_cylinder_v7_then_sphere_v9_r9.sh",
+      "mode": "100755",
+      "original_git_blob": "28724ee0045984e4966b0f2da5889b3061e59929",
+      "original_sha256": "c91c9561089b2f1a31e9549ca477cf89312a79a96c98a310fb62be34927b41d5",
+      "original_bytes": 1433,
+      "candidate_sha256": "3d087ca1bee24b6c6821b818bd9d4867ffff98480c0268fa1d92601bb35416e1",
+      "candidate_git_blob": "6d10699d713d58037da5acc8487469853caa5935",
+      "path_edits": [
+        {
+          "from": "exec scripts/run_sphere_v9_corrected_bfl_family_level.sh",
+          "to": "exec benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh"
+        }
+      ]
+    },
+    {
+      "path": "scripts/run_suboff_v30_then_sphere_v9_r12.sh",
+      "mode": "100755",
+      "original_git_blob": "91ebbd075ba6a77ae9b911320bc35b1cb6bb52a8",
+      "original_sha256": "3db8b04e1c42cf46c22c91ab39cb9ee4e169b8187a006009e96f212a1643315a",
+      "original_bytes": 1336,
+      "candidate_sha256": "eda276e1d5bf4a9017085131977fe6f9e8a0f49377d993d1dbbdafb4feb08a0e",
+      "candidate_git_blob": "f533056d3b03d955be5550a5b9db3544c8b63868",
+      "path_edits": [
+        {
+          "from": "exec scripts/run_sphere_v9_corrected_bfl_family_level.sh",
+          "to": "exec benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh"
+        }
+      ]
+    }
+  ],
+  "current_acceptance": "not_evaluated",
+  "scientific_replay": false,
+  "retained_gaps": [
+    "The remaining scripts root needs owner-by-owner compatibility review.",
+    "Original full GPU campaign and matching checkpoints are unavailable locally.",
+    "External callers may use the old revision pinned for each launcher."
+  ]
+}

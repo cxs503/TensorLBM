@@ -1396,3 +1396,9 @@ and a bearer token supplied by the caller. The
 [AMR P1 archive](../../benchmarks/amr_block_p1_history/README.md) indexes the
 five original evidence files at their published paths. The Re=100
 refined-shell comparison and SUBOFF validation are still outstanding.
+
+The [sphere V3–V9 launcher ledger](migrations/sphere-v3-v9-launcher-placement-2026-12-28.json)
+places the grid, domain, inlet and corrected-BFL launchers and assessors
+with their historical Benchmark. The four cross-case queue commands retain
+their paths and target the relocated V9 launcher. Published evidence and
+numerical settings retain their original scope.

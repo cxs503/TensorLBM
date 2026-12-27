@@ -8,30 +8,31 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
+SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
 
 
 @pytest.mark.parametrize(
     ("script", "level"),
     (
-        ("run_suboff_v8_equivalent_level.sh", "L90"),
-        ("run_suboff_v9_equivalent_level.sh", "L90"),
-        ("run_suboff_nested_v3_equivalent_level.sh", "L90"),
-        ("run_suboff_nested_v4_continuation_level.sh", "L90"),
-        ("run_suboff_nested_v10_scaled_level.sh", "L90"),
-        ("run_suboff_nested_v11_scaled_wall_level.sh", "L90"),
-        ("run_suboff_nested_v12_four_level_l90.sh", "L90"),
-        ("run_suboff_nested_v13_mass_conservative_l90.sh", "L90"),
-        ("run_suboff_nested_v16_aff8_allocation_probe.sh", "L90"),
-        ("run_sphere_v3_equivalent_level.sh", "R9"),
-        ("run_cylinder_v4_equivalent_level.sh", "R9"),
-        ("run_cylinder_v4_domain_width.sh", "W30"),
-        ("run_flat_plate_v4_equivalent_level.sh", "L256"),
-        ("run_flat_plate_v5_mass_conservative_level.sh", "L256"),
+        ("scripts/run_suboff_v8_equivalent_level.sh", "L90"),
+        ("scripts/run_suboff_v9_equivalent_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v3_equivalent_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v4_continuation_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v10_scaled_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v11_scaled_wall_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v12_four_level_l90.sh", "L90"),
+        ("scripts/run_suboff_nested_v13_mass_conservative_l90.sh", "L90"),
+        ("scripts/run_suboff_nested_v16_aff8_allocation_probe.sh", "L90"),
+        (SPHERE_LAUNCHERS / "run_sphere_v3_equivalent_level.sh", "R9"),
+        ("scripts/run_cylinder_v4_equivalent_level.sh", "R9"),
+        ("scripts/run_cylinder_v4_domain_width.sh", "W30"),
+        ("scripts/run_flat_plate_v4_equivalent_level.sh", "L256"),
+        ("scripts/run_flat_plate_v5_mass_conservative_level.sh", "L256"),
     ),
 )
 def test_campaign_launcher_preflight_imports_current_checkout(
     tmp_path: Path,
-    script: str,
+    script: str | Path,
     level: str,
 ) -> None:
     env = os.environ.copy()
@@ -42,7 +43,7 @@ def test_campaign_launcher_preflight_imports_current_checkout(
         }
     )
     completed = subprocess.run(
-        ["bash", str(ROOT / "scripts" / script), level, "0", str(tmp_path)],
+        ["bash", str(ROOT / script), level, "0", str(tmp_path)],
         cwd=ROOT,
         env=env,
         check=False,
@@ -620,7 +621,7 @@ def test_sphere_launcher_names_natural_kbc_variant_separately(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v3_equivalent_level.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v3_equivalent_level.sh"),
             "R9",
             "0",
             str(tmp_path),
@@ -1133,7 +1134,7 @@ def test_sphere_v4_launcher_locks_bounded_compiled_family(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v4_bounded_natural_kbc_level.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v4_bounded_natural_kbc_level.sh"),
             "R15",
             "0",
             str(tmp_path),
@@ -1170,7 +1171,7 @@ def test_sphere_v5_w20_changes_only_transverse_domain_label(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v5_domain_w20_r12.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v5_domain_w20_r12.sh"),
             "0",
             str(tmp_path),
         ],
@@ -1208,7 +1209,7 @@ def test_sphere_v5_w20_r9_is_memory_bounded_domain_pilot(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v5_domain_w20_r9.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v5_domain_w20_r9.sh"),
             "0",
             str(tmp_path),
         ],
@@ -1244,7 +1245,7 @@ def test_sphere_v5_w24_r9_is_third_domain_member(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v5_domain_w24_r9.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v5_domain_w24_r9.sh"),
             "0",
             str(tmp_path),
         ],
@@ -1280,7 +1281,7 @@ def test_sphere_v6_r9_is_matched_no_inlet_sponge_ab(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v6_no_inlet_sponge_r9.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v6_no_inlet_sponge_r9.sh"),
             "0",
             str(tmp_path),
         ],
@@ -1316,7 +1317,7 @@ def test_sphere_v7_no_inlet_family_preserves_equivalent_r12_scaling(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v7_no_inlet_family_level.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v7_no_inlet_family_level.sh"),
             "R12",
             "0",
             str(tmp_path),
@@ -1355,7 +1356,7 @@ def test_sphere_v8_is_no_inlet_w24_factorial_member(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v8_no_inlet_domain_w24_r9.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v8_no_inlet_domain_w24_r9.sh"),
             "0",
             str(tmp_path),
         ],
@@ -1396,7 +1397,7 @@ def test_sphere_v4_convergence_assessor_uses_only_matching_family(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_sphere_v4_convergence_assess.sh"),
+            str(ROOT / SPHERE_LAUNCHERS / "run_sphere_v4_convergence_assess.sh"),
             str(tmp_path),
         ],
         cwd=ROOT,

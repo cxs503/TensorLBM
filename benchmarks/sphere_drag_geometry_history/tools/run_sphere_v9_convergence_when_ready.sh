@@ -30,6 +30,6 @@ while :; do
   sleep 30
 done
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
-exec scripts/run_sphere_v9_corrected_bfl_convergence_assess.sh "$result_dir"
+exec benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_convergence_assess.sh "$result_dir"

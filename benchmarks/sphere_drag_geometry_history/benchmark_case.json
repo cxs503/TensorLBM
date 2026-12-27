@@ -26,7 +26,24 @@
     "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_r9.sh",
     "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_level.sh",
     "benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_assess_when_ready.sh",
-    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_convergence_after_r9.sh"
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_convergence_after_r9.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v4_bounded_natural_kbc_level.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v4_convergence_assess.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_convergence_assess.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_pair_assess.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w20_r12.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w20_r9.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v5_domain_w24_r9.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v6_inlet_sponge_pair_assess.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v6_no_inlet_sponge_r9.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v7_no_inlet_convergence_assess.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v7_no_inlet_family_level.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v8_boundary_factorial_assess.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v8_no_inlet_domain_w24_r9.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_convergence_when_ready.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_convergence_assess.sh",
+    "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh"
   ],
   "config": [],
   "documentation": [
@@ -94,6 +111,7 @@
     "docs/evidence/bfl-link-fraction-and-reconstruction-correction-r1.json",
     "docs/evidence/farfield-vs-channel-cd-comparison.json",
     "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
-    "docs/architecture/migrations/sphere-projected-pressure-launcher-placement-2026-12-28.json"
+    "docs/architecture/migrations/sphere-projected-pressure-launcher-placement-2026-12-28.json",
+    "docs/architecture/migrations/sphere-v3-v9-launcher-placement-2026-12-28.json"
   ]
 }
