@@ -41,7 +41,7 @@ if [[ -n "$wait_for_pid" ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 mkdir -p "$result_dir"
 if [[ -n ${TENSORLBM_PYTHON:-} ]]; then

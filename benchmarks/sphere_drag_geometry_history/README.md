@@ -26,3 +26,15 @@ Related registry IDs (not aliases): `benchmarks/verified/sphere_re100`, `benchma
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
 
 Assessment commands and original paths are listed in the [assessor placement ledger](../../docs/architecture/migrations/force-assessor-placement-2026-12-27.json).
+
+The four [V10 diagnostic launchers](tools/) live alongside the case. Their
+[commands and dependencies](../../docs/architecture/migrations/sphere-projected-pressure-launcher-placement-2026-12-28.json)
+are recorded for forensic replay. The preserved R9 rejection limits the
+projected-pressure observer to forensic and manufactured checks.
+
+The V3–V9 launchers and assessors are also in [tools/](tools/). Run them from
+the repository root. The [migration ledger](../../docs/architecture/migrations/sphere-v3-v9-launcher-placement-2026-12-28.json) records
+the original launch paths, required inputs and cross-case callers. For
+example, use `bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh R9 GPU [RESULT_DIR]`
+for the V3 grid family or `bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_convergence_assess.sh RESULT_DIR`
+to assess the three existing V9 receipts. The historical result scope applies.

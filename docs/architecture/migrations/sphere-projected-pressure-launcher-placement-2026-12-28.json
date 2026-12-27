@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "base_main": "ca1a7b28a8f17a7ea782b1f51fd301453102afd6",
+  "base_main_tree": "905f2fd85d71de4b8b4276e6d8fc15639a12550e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 195,
+  "scripts_tracked_files_after": 191,
+  "entries": [
+    {
+      "old_path": "scripts/run_sphere_v10_projected_pressure_r9.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_r9.sh",
+      "mode": "100755",
+      "original_git_blob": "e875c858d8728d1eadd85653617b3ff9b1ae67c6",
+      "original_sha256": "954faca03e8553e3eea36c472a9849febb5a24e4b16914b04451313c23047ed4",
+      "original_bytes": 1295,
+      "candidate_sha256": "11b81442d93d758b7fbf234f113fc0bf2317dbc1547c6055bf386cc43b4afdee",
+      "candidate_git_blob": "af183e7431dbc019ea8a20e3bced87d6fec499f1",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ca1a7b28a8f17a7ea782b1f51fd301453102afd6/scripts/run_sphere_v10_projected_pressure_r9.sh",
+      "compatibility_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_r9.sh GPU_UUID [RESULT_DIR]",
+      "dependencies": [
+        "examples/sphere_bfl_cv_validate.py",
+        "CUDA-enabled Torch",
+        "Optional matching R9 checkpoint"
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_v10_projected_pressure_level.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_level.sh",
+      "mode": "100755",
+      "original_git_blob": "5013dfef76b4014cf4d6b2c4a66fea17cf0b67a0",
+      "original_sha256": "01b34816f80d68015b1badf0b0a05fbd6923b69c0864826d6f66a01c77a7af02",
+      "original_bytes": 1990,
+      "candidate_sha256": "c49265248abbc289e19a91f489ba5ba39b6ad896b1081ff45d821dff7176151b",
+      "candidate_git_blob": "339c8cd9f18b87ba4beb04712c0d7de1154a8537",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ca1a7b28a8f17a7ea782b1f51fd301453102afd6/scripts/run_sphere_v10_projected_pressure_level.sh",
+      "compatibility_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_level.sh R9|R12|R15 GPU_UUID [RESULT_DIR]",
+      "dependencies": [
+        "examples/sphere_bfl_cv_validate.py",
+        "CUDA-enabled Torch",
+        "Optional matching level checkpoint"
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_projected_assess_when_ready.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_assess_when_ready.sh",
+      "mode": "100755",
+      "original_git_blob": "6fcb5c80debb5e7e2344e2ef9f87c1b58aef804c",
+      "original_sha256": "0b679c9734a02d158844972a214b3d8a2d1c936d3e5043ca94cd6e549f3d010c",
+      "original_bytes": 1061,
+      "candidate_sha256": "f0529751716490991ae400457848d575948642471e566a6ec18db3746dec3bb7",
+      "candidate_git_blob": "2bc1d4b5dda1e7d20ab894880504f44d2d608ca2",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ca1a7b28a8f17a7ea782b1f51fd301453102afd6/scripts/run_sphere_projected_assess_when_ready.sh",
+      "compatibility_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_assess_when_ready.sh SPHERE_PID [RESULT_DIR]",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py",
+        "Original R9 JSON and matching checkpoint",
+        "Linux /proc for a live owner PID"
+      ]
+    },
+    {
+      "old_path": "scripts/run_sphere_projected_convergence_after_r9.sh",
+      "new_path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_convergence_after_r9.sh",
+      "mode": "100755",
+      "original_git_blob": "0a0f16767e91d536062c0e3fb883906d6b265337",
+      "original_sha256": "07ab4c607fd15ba044a7ba87a81d5f1ffd7654fabd5e003958fb0935f7bc4df8",
+      "original_bytes": 1694,
+      "candidate_sha256": "2702f90b0e85c79cfe568c976346bdb96bfb2377e66eb25c18cc1b5954a96778",
+      "candidate_git_blob": "82ca34f7fe35a61b5f2dd284cb4498f7ba938995",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ca1a7b28a8f17a7ea782b1f51fd301453102afd6/scripts/run_sphere_projected_convergence_after_r9.sh",
+      "compatibility_command": "bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_projected_convergence_after_r9.sh R9_ASSESSMENT_PID GPU_UUID [RESULT_DIR]",
+      "dependencies": [
+        "benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py",
+        "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_level.sh",
+        "Admitted R9 assessment",
+        "CUDA-enabled Torch"
+      ]
+    }
+  ],
+  "updated_consumers": [
+    "benchmarks/sphere_drag_geometry_history/benchmark_case.json",
+    "tests/test_sphere_v10_projected_script.py"
+  ],
+  "stable_evidence": "docs/evidence/sphere-v10-projected-linear-r9-rejected-r1.json",
+  "verification_scope": "Shell syntax, original modes and hashes, path-only source comparison and real missing or rejected input behavior. GPU execution and matching untracked CUDA checkpoints remain outstanding. The archive retains its rejected outcome."
+}

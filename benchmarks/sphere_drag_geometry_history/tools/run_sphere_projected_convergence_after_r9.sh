@@ -17,7 +17,7 @@ if [[ -r /proc/$assessment_pid/stat ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python}
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
@@ -34,7 +34,7 @@ PY
 
 for specification in "R12 9600" "R15 12000"; do
   read -r level steps <<<"$specification"
-  "$root/scripts/run_sphere_v10_projected_pressure_level.sh" \
+  "$root/benchmarks/sphere_drag_geometry_history/tools/run_sphere_v10_projected_pressure_level.sh" \
     "$level" "$gpu" "$result_dir"
   radius=${level#R}
   stem="$result_dir/sphere-v10-natural-kbc-projected-linear-r${radius}-${steps}"

@@ -35,7 +35,7 @@ import shutil
 import subprocess
 import sys
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Any, Callable
 
 os.environ.setdefault("TORCH_DEVICE_BACKEND_AUTOLOAD", "0")
@@ -99,9 +99,7 @@ def _sum_over_ranks(
     grads: tuple[torch.Tensor | None, ...], comm: HaloExchange | None
 ) -> dict[str, float]:
     """Sum per-rank gradients of the geometry parameters over the ranks."""
-    vals = torch.tensor(
-        [0.0 if g is None else float(g) for g in grads], dtype=torch.float64
-    )
+    vals = torch.tensor([0.0 if g is None else float(g) for g in grads], dtype=torch.float64)
     if comm is not None:
         dist.all_reduce(vals)
     return {n: float(v) for n, v in zip(DIFF_PARAM_NAMES, vals.tolist())}
@@ -166,16 +164,21 @@ def revolved_hull_measure(
     nr = int(1.3 * r_max * refine) + 2
     nx = int(round(lf)) + 1
     grid = type(cfg.grid)(L=lf, nz=1, ny=nr, nx=nx, cx=lf / 2.0, cy=0.0, cz=0.0)
-    sdf = suboff_component_sdfs(grid=grid, params=p, smooth_k=0.01, device="cpu", dtype=torch.float64)[
-        "hull"
-    ][0]
+    sdf = suboff_component_sdfs(
+        grid=grid, params=p, smooth_k=0.01, device="cpu", dtype=torch.float64
+    )["hull"][0]
     r = (sdf < 0).sum(dim=0).to(torch.float64) / refine  # solid from the axis outwards
     dx = 1.0 / refine
     dr = (r[2:] - r[:-2]) / (2.0 * dx)
     rc = r[1:-1]
     volume = math.pi * float((r * r).sum()) * dx
     area = 2.0 * math.pi * float((rc * (1.0 + dr * dr).sqrt()).sum()) * dx
-    out: dict[str, Any] = {"volume": volume, "wetted_area": area, "r_max_lu": r_max, "samples": [nr, nx]}
+    out: dict[str, Any] = {
+        "volume": volume,
+        "wetted_area": area,
+        "r_max_lu": r_max,
+        "samples": [nr, nx],
+    }
     if return_profile:
         out["x"] = [i * dx for i in range(nx)]
         out["r"] = [float(v) for v in r]
@@ -264,7 +267,12 @@ def _objective(
 
 
 def run_rank_request(
-    req: dict[str, Any], rank: int, world_size: int, *, threads: int = 0, master_port: int | None = None
+    req: dict[str, Any],
+    rank: int,
+    world_size: int,
+    *,
+    threads: int = 0,
+    master_port: int | None = None,
 ) -> dict[str, Any]:
     """Evaluate one request (see :class:`Evaluator`) on one rank and return its record."""
     if threads:
@@ -294,9 +302,7 @@ def run_rank_request(
         "steps": int(req.get("n_steps") or 0),
     }
     try:
-        f0 = (
-            load_slab(req["f0_path"], plan, cfg.grid, cfg.dt) if req.get("f0_path") else None
-        )
+        f0 = load_slab(req["f0_path"], plan, cfg.grid, cfg.dt) if req.get("f0_path") else None
         ref = req.get("ref") or {}
         mode = req["mode"]
         n_steps = int(req.get("n_steps") or 0)
@@ -337,14 +343,30 @@ def run_rank_request(
             res = []
             for th in req.get("thetas") or []:
                 r = _objective(
-                    cfg, plan, comm, sdf_dtype, theta=th, f0=f0, n_steps=n_steps, ref=ref, want_grad=False
+                    cfg,
+                    plan,
+                    comm,
+                    sdf_dtype,
+                    theta=th,
+                    f0=f0,
+                    n_steps=n_steps,
+                    ref=ref,
+                    want_grad=False,
                 )
                 r.pop("fx", None)
                 res.append(r)
             out["results"] = res
         elif mode == "audit":
             base = _objective(
-                cfg, plan, comm, sdf_dtype, theta=req.get("theta"), f0=f0, n_steps=n_steps, ref=ref, want_grad=True
+                cfg,
+                plan,
+                comm,
+                sdf_dtype,
+                theta=req.get("theta"),
+                f0=f0,
+                n_steps=n_steps,
+                ref=ref,
+                want_grad=True,
             )
             out.update(base)
             fd: dict[str, Any] = {}
@@ -361,7 +383,15 @@ def run_rank_request(
                     th = dict(theta)
                     th[name] = theta[name] * (1.0 + sgn * rel)
                     r = _objective(
-                        cfg, plan, comm, sdf_dtype, theta=th, f0=f0, n_steps=n_steps, ref=ref, want_grad=False
+                        cfg,
+                        plan,
+                        comm,
+                        sdf_dtype,
+                        theta=th,
+                        f0=f0,
+                        n_steps=n_steps,
+                        ref=ref,
+                        want_grad=False,
                     )
                     vals.append(r["J"])
                 h = theta[name] * rel
@@ -611,7 +641,11 @@ def run_loop(
     names = list(theta0)
     lo = {n: 1.0 - opts.bound for n in names}
     hi = {n: 1.0 + opts.bound for n in names}
-    x = {n: 1.0 for n in names} if opts.x_start is None else {n: float(opts.x_start[n]) for n in names}
+    x = (
+        {n: 1.0 for n in names}
+        if opts.x_start is None
+        else {n: float(opts.x_start[n]) for n in names}
+    )
     ref = dict(ref0)
     if opts.lam is not None:
         ref["lam"] = float(opts.lam)
@@ -625,7 +659,9 @@ def run_loop(
         if cs0 is None:
             cs0 = r["cs"]
             if opts.lam is None:
-                ref["lam"] = opts.lam_rel * cs0  # dv = 0 at the baseline: J and its gradient are unchanged
+                ref["lam"] = (
+                    opts.lam_rel * cs0
+                )  # dv = 0 at the baseline: J and its gradient are unchanged
         lam = float(ref.get("lam", 0.0))
         gv = {n: r["grad_volume"][n] * theta0[n] for n in names}
         gj = {n: r["grads"][n] * theta0[n] for n in names}
@@ -671,7 +707,11 @@ def run_loop(
             for k in range(opts.backtracks + 1):
                 alpha = opts.alpha0 * 0.5**k
                 xt = project_volume(
-                    {n: x[n] + alpha * d[n] for n in names}, gv, opts.tol_volume * opts.margin, lo, hi
+                    {n: x[n] + alpha * d[n] for n in names},
+                    gv,
+                    opts.tol_volume * opts.margin,
+                    lo,
+                    hi,
                 )
                 cands.append((label, alpha, xt))
         rf = evaluate(
@@ -848,7 +888,9 @@ def summarize_audit(
             "volume_revolved": rv.get("volume"),
             "wetted_area_revolved": rv.get("wetted_area"),
             "volume_rel": (ref["V0"] / rv["volume"] - 1.0) if rv.get("volume") else None,
-            "wetted_area_rel": (ref["S_ref"] / rv["wetted_area"] - 1.0) if rv.get("wetted_area") else None,
+            "wetted_area_rel": (ref["S_ref"] / rv["wetted_area"] - 1.0)
+            if rv.get("wetted_area")
+            else None,
         },
         "windows": [int(r["steps"]) for r in rows],
     }
@@ -870,7 +912,9 @@ def summarize_audit(
                 "peak_rss_mb_max": r.get("peak_rss_mb_max"),
                 "wall_s": r.get("wall_s"),
             }
-            for step, v in sorted((r.get("fd") or {}).get(name, {}).items(), key=lambda kv: float(kv[0])):
+            for step, v in sorted(
+                (r.get("fd") or {}).get(name, {}).items(), key=lambda kv: float(kv[0])
+            ):
                 cell[f"g_fd_{step}"] = v["g_fd"]
                 cell[f"rel_{step}"] = v["rel_err"]
             table.append(cell)
@@ -887,7 +931,9 @@ def summarize_audit(
         ]
         na = math.sqrt(sum(x * x for x in ga))
         nb = math.sqrt(sum(x * x for x in gb))
-        sens[f"cosine_{a}_{b}"] = sum(x * y for x, y in zip(ga, gb)) / (na * nb) if na and nb else None
+        sens[f"cosine_{a}_{b}"] = (
+            sum(x * y for x, y in zip(ga, gb)) / (na * nb) if na and nb else None
+        )
     sens["rel_change_last_vs_first"] = [
         (sens["scaled_grad"][str(ws[-1])][i] - sens["scaled_grad"][str(ws[0])][i])
         / abs(sens["scaled_grad"][str(ws[-1])][i])
@@ -988,6 +1034,7 @@ def summarize_loop(raw: dict[str, Any]) -> dict[str, Any]:
 
 def md_table(headers: list[str], rows: list[list[Any]]) -> str:
     """Markdown table with a fixed number of significant digits (program output)."""
+
     def fmt(v: Any) -> str:
         if v is None:
             return "-"
@@ -1034,10 +1081,23 @@ def audit_markdown(out: dict[str, Any]) -> str:
     parts.append(
         md_table(
             ["V0 (cells)", "S_ref (cells^2)", "V revolved", "rel.", "S revolved", "rel."],
-            [[ref["V0"], ref["S_ref"], ref["volume_revolved"], ref["volume_rel"], ref["wetted_area_revolved"], ref["wetted_area_rel"]]],
+            [
+                [
+                    ref["V0"],
+                    ref["S_ref"],
+                    ref["volume_revolved"],
+                    ref["volume_rel"],
+                    ref["wetted_area_revolved"],
+                    ref["wetted_area_rel"],
+                ]
+            ],
         )
     )
-    parts += ["", "**Gradient audit: AD against central differences** (scaled variables x = theta / theta0).", ""]
+    parts += [
+        "",
+        "**Gradient audit: AD against central differences** (scaled variables x = theta / theta0).",
+        "",
+    ]
     rows = []
     for c in out["table"]:
         rows.append(
@@ -1051,34 +1111,119 @@ def audit_markdown(out: dict[str, Any]) -> str:
                 c.get("rel_0.01"),
             ]
         )
-    parts.append(md_table(["param", "W", "g_AD", "g_FD (1e-3)", "rel. dev.", "g_FD (1e-2)", "rel. dev."], rows))
+    parts.append(
+        md_table(
+            ["param", "W", "g_AD", "g_FD (1e-3)", "rel. dev.", "g_FD (1e-2)", "rel. dev."], rows
+        )
+    )
     sens = out["window_sensitivity"]
     ws = [str(w) for w in out["windows"]]
     rows = []
     for i, name in enumerate(sens["params"]):
-        rows.append([name] + [sens["scaled_grad"][w][i] for w in ws] + [sens["rel_change"].get(f"{a}_to_{b}", [None] * 4)[i] for a, b in zip(ws[:-1], ws[1:])])
-    parts += ["", "**Window-length sensitivity** (scaled gradient, relative change between consecutive windows).", ""]
-    parts.append(md_table(["param"] + [f"W={w}" for w in ws] + [f"{a}->{b}" for a, b in zip(ws[:-1], ws[1:])], rows))
-    parts += ["", f"Cosine between the scaled gradient vectors: " + ", ".join(f"{a}-{b}: {sens.get(f'cosine_{a}_{b}'):.4f}" for a, b in zip(ws[:-1], ws[1:])) + ".", ""]
+        rows.append(
+            [name]
+            + [sens["scaled_grad"][w][i] for w in ws]
+            + [
+                sens["rel_change"].get(f"{a}_to_{b}", [None] * 4)[i]
+                for a, b in zip(ws[:-1], ws[1:])
+            ]
+        )
+    parts += [
+        "",
+        "**Window-length sensitivity** (scaled gradient, relative change between consecutive windows).",
+        "",
+    ]
+    parts.append(
+        md_table(
+            ["param"] + [f"W={w}" for w in ws] + [f"{a}->{b}" for a, b in zip(ws[:-1], ws[1:])],
+            rows,
+        )
+    )
+    parts += [
+        "",
+        "Cosine between the scaled gradient vectors: "
+        + ", ".join(f"{a}-{b}: {sens.get(f'cosine_{a}_{b}'):.4f}" for a, b in zip(ws[:-1], ws[1:]))
+        + ".",
+        "",
+    ]
     rows = []
     for w in out["table"][:: len(out["theta0"])]:
-        rows.append([w["W"], w["J"], w["ad_fwd_s"], w["ad_bwd_s"], w["ad_s"], w["halo_s"], w["peak_rss_mb_max"], w["wall_s"]])
-    parts += ["**Cost of one AD step** (worst rank; wall clock of the whole evaluation in the last column).", ""]
-    parts.append(md_table(["W", "J", "AD fwd (s)", "AD bwd (s)", "AD total (s)", "halo (s)", "peak RSS (MB)", "eval wall (s)"], rows))
+        rows.append(
+            [
+                w["W"],
+                w["J"],
+                w["ad_fwd_s"],
+                w["ad_bwd_s"],
+                w["ad_s"],
+                w["halo_s"],
+                w["peak_rss_mb_max"],
+                w["wall_s"],
+            ]
+        )
+    parts += [
+        "**Cost of one AD step** (worst rank; wall clock of the whole evaluation in the last column).",
+        "",
+    ]
+    parts.append(
+        md_table(
+            [
+                "W",
+                "J",
+                "AD fwd (s)",
+                "AD bwd (s)",
+                "AD total (s)",
+                "halo (s)",
+                "peak RSS (MB)",
+                "eval wall (s)",
+            ],
+            rows,
+        )
+    )
     if "fx_consistency" in out:
-        rows = [[c["W"], c["fx_ad_first"], c["fx_fast_first"], c["rel_first"], c["max_rel"]] for c in out["fx_consistency"]]
-        parts += ["", f"**Consistency of the differentiable step with the fast path on the same field** (first step of the window; the field is the state after step {out['fx_consistency'][0]['f0_step']} of the fast path).", ""]
-        parts.append(md_table(["W", "fx AD", "fx fast path", "rel. dev. first step", "max rel. dev. over the window"], rows))
+        rows = [
+            [c["W"], c["fx_ad_first"], c["fx_fast_first"], c["rel_first"], c["max_rel"]]
+            for c in out["fx_consistency"]
+        ]
+        parts += [
+            "",
+            f"**Consistency of the differentiable step with the fast path on the same field** (first step of the window; the field is the state after step {out['fx_consistency'][0]['f0_step']} of the fast path).",
+            "",
+        ]
+        parts.append(
+            md_table(
+                [
+                    "W",
+                    "fx AD",
+                    "fx fast path",
+                    "rel. dev. first step",
+                    "max rel. dev. over the window",
+                ],
+                rows,
+            )
+        )
     if "fast_path" in out:
         fp = out["fast_path"]
         rows = [[k + 1, m] for k, m in enumerate(fp["flow_through_mean_fx"])]
-        parts += ["", f"**Fast-path baseline from rest** ({fp['steps']} steps, {fp['flow_through_steps']} steps per flow-through).", ""]
+        parts += [
+            "",
+            f"**Fast-path baseline from rest** ({fp['steps']} steps, {fp['flow_through_steps']} steps per flow-through).",
+            "",
+        ]
         parts.append(md_table(["flow-through", "mean fx"], rows))
         parts.append("")
-        parts.append(f"Drift between the last two flow-throughs: {fp['drift_last_two']:.3e} (relative).")
+        parts.append(
+            f"Drift between the last two flow-throughs: {fp['drift_last_two']:.3e} (relative)."
+        )
     if "fp64_check" in out:
-        rows = [[n, v["g_ad"] * out["theta0"][n], v["g_fd"] * out["theta0"][n], v["rel_err"]] for n, v in out["fp64_check"]["params"].items()]
-        parts += ["", f"**fp64 state, W={out['fp64_check']['W']}**: AD against central differences at 1e-3.", ""]
+        rows = [
+            [n, v["g_ad"] * out["theta0"][n], v["g_fd"] * out["theta0"][n], v["rel_err"]]
+            for n, v in out["fp64_check"]["params"].items()
+        ]
+        parts += [
+            "",
+            f"**fp64 state, W={out['fp64_check']['W']}**: AD against central differences at 1e-3.",
+            "",
+        ]
         parts.append(md_table(["param", "g_AD", "g_FD (1e-3)", "rel. dev."], rows))
     return "\n".join(parts) + "\n"
 
@@ -1104,11 +1249,39 @@ def loop_markdown(out: dict[str, Any]) -> str:
                 r["wall_s"],
             ]
         )
-    parts = ["**Loop trajectory** (W = %d, %d iterations requested; `cs` is the drag coefficient on the baseline wetted area, `dv` the relative volume change)." % (out["options"]["window"], out["options"]["iters"]), ""]
-    parts.append(md_table(["iter", "J", "C_S", "dV/V", "|g|", "|g_red|", "direction", "step", "accepted", "feasible", "Armijo", "trials", "wall (s)"], rows))
+    parts = [
+        "**Loop trajectory** (W = %d, %d iterations requested; `cs` is the drag coefficient on the baseline wetted area, `dv` the relative volume change)."
+        % (out["options"]["window"], out["options"]["iters"]),
+        "",
+    ]
+    parts.append(
+        md_table(
+            [
+                "iter",
+                "J",
+                "C_S",
+                "dV/V",
+                "|g|",
+                "|g_red|",
+                "direction",
+                "step",
+                "accepted",
+                "feasible",
+                "Armijo",
+                "trials",
+                "wall (s)",
+            ],
+            rows,
+        )
+    )
     t0, t1 = out["theta0"], out["theta_final"]
     parts += ["", "**Parameters** (baseline -> final).", ""]
-    parts.append(md_table(["param", "theta0", "theta final", "x final"], [[n, t0[n], t1[n], out["x_final"][n]] for n in t0]))
+    parts.append(
+        md_table(
+            ["param", "theta0", "theta final", "x final"],
+            [[n, t0[n], t1[n], out["x_final"][n]] for n in t0],
+        )
+    )
     return "\n".join(parts) + "\n"
 
 
@@ -1116,14 +1289,37 @@ def final_markdown(out: dict[str, Any]) -> str:
     """Markdown table of the final fast-path evaluation."""
     rows = []
     for name, r in out["runs"].items():
-        rows.append([name, r["steps"], r["last_fx"], r["converged_fx"], r.get("cs"), r["drift_last_two"]] + [m for m in r["flow_through_mean_fx"]])
+        rows.append(
+            [name, r["steps"], r["last_fx"], r["converged_fx"], r.get("cs"), r["drift_last_two"]]
+            + [m for m in r["flow_through_mean_fx"]]
+        )
     n_ft = max(len(r["flow_through_mean_fx"]) for r in out["runs"].values())
-    parts = ["**Final evaluation with the fast path from rest** (converged fx = mean of the last flow-through).", ""]
-    parts.append(md_table(["run", "steps", "last fx", "converged fx", "C_S", "drift (last two FT)"] + [f"FT{k + 1} mean fx" for k in range(n_ft)], rows))
+    parts = [
+        "**Final evaluation with the fast path from rest** (converged fx = mean of the last flow-through).",
+        "",
+    ]
+    parts.append(
+        md_table(
+            ["run", "steps", "last fx", "converged fx", "C_S", "drift (last two FT)"]
+            + [f"FT{k + 1} mean fx" for k in range(n_ft)],
+            rows,
+        )
+    )
     parts += ["", "**Groups.**", ""]
-    parts.append(md_table(["group", "runs", "mean converged fx", "repeat spread (rel.)", "max drift (rel.)"], [[g, len(v["runs"]), v["mean"], v["spread_rel"], v["max_abs_drift"]] for g, v in out["groups"].items()]))
+    parts.append(
+        md_table(
+            ["group", "runs", "mean converged fx", "repeat spread (rel.)", "max drift (rel.)"],
+            [
+                [g, len(v["runs"]), v["mean"], v["spread_rel"], v["max_abs_drift"]]
+                for g, v in out["groups"].items()
+            ],
+        )
+    )
     if "improvement_rel" in out:
-        parts += ["", f"Improvement of the second group over the first: {out['improvement_rel']:.4e} (relative). Ratio to the repeat spread: {out['improvement_vs_spread']}; ratio to the convergence drift: {out['improvement_vs_drift']}."]
+        parts += [
+            "",
+            f"Improvement of the second group over the first: {out['improvement_rel']:.4e} (relative). Ratio to the repeat spread: {out['improvement_vs_spread']}; ratio to the convergence drift: {out['improvement_vs_drift']}.",
+        ]
     return "\n".join(parts) + "\n"
 
 
@@ -1150,7 +1346,11 @@ def summarize_final(
         n_ft = last // flow_through
         means = []
         for k in range(n_ft - 1, -1, -1):  # flow-throughs counted back from the end of the run
-            vals = [hist[s] for s in steps if last - (k + 1) * flow_through < s <= last - k * flow_through]
+            vals = [
+                hist[s]
+                for s in steps
+                if last - (k + 1) * flow_through < s <= last - k * flow_through
+            ]
             if vals:
                 means.append(sum(vals) / len(vals))
         n_ft = len(means)
@@ -1180,7 +1380,9 @@ def summarize_final(
         base, opt = out["groups"][groups[0]]["mean"], out["groups"][groups[1]]["mean"]
         out["improvement_rel"] = (base - opt) / abs(base)
         spread = max(out["groups"][g]["spread_rel"] for g in groups[:2])
-        out["improvement_vs_spread"] = None if spread <= 0.0 else abs(base - opt) / (abs(base) * spread)
+        out["improvement_vs_spread"] = (
+            None if spread <= 0.0 else abs(base - opt) / (abs(base) * spread)
+        )
         out["improvement_vs_drift"] = abs(base - opt) / max(
             abs(base) * max(out["groups"][g]["max_abs_drift"] for g in groups[:2]), 1e-300
         )
@@ -1190,7 +1392,9 @@ def summarize_final(
 # --------------------------------------------------------------------------- #
 # command line
 # --------------------------------------------------------------------------- #
-def _cfg_dict(L: float, *, n_steps: int = 1, checkpoint: bool = True, dtype: str = "float32") -> dict[str, Any]:
+def _cfg_dict(
+    L: float, *, n_steps: int = 1, checkpoint: bool = True, dtype: str = "float32"
+) -> dict[str, Any]:
     return {
         "L": float(L),
         "n_steps": int(n_steps),
@@ -1216,7 +1420,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--f0", default="", help="dumped global field (19, nz, ny, nx) .npy")
     ap.add_argument("--out-dir", default="shape_opt_out")
     ap.add_argument("--out", default="", help="write the driver record here (JSON)")
-    ap.add_argument("--final", default="", help="'<name>=<fx file>,...' runs of the final evaluation")
+    ap.add_argument(
+        "--final", default="", help="'<name>=<fx file>,...' runs of the final evaluation"
+    )
     ap.add_argument("--s-ref", type=float, default=0.0)
     ap.add_argument("--markdown", action="store_true", help="print markdown tables instead of JSON")
     ap.add_argument("--loop-raw", default="")
@@ -1263,7 +1469,11 @@ def main(argv: list[str] | None = None) -> int:
         with open(args.request) as fh:
             req = json.load(fh)
         res = run_rank_request(
-            req, args.rank, args.world_size, threads=args.threads, master_port=args.master_port or None
+            req,
+            args.rank,
+            args.world_size,
+            threads=args.threads,
+            master_port=args.master_port or None,
         )
         with open(os.path.join(args.out_dir, f"rank{args.rank}.json"), "w") as fh:
             json.dump(res, fh)
@@ -1292,7 +1502,11 @@ def main(argv: list[str] | None = None) -> int:
         out = summarize_loop(raw)
         with open(args.out, "w") as fh:
             json.dump(out, fh, indent=1)
-        print(loop_markdown(out) if args.markdown else json.dumps({k: v for k, v in out.items() if k != "history"}, indent=1)[:3500])
+        print(
+            loop_markdown(out)
+            if args.markdown
+            else json.dumps({k: v for k, v in out.items() if k != "history"}, indent=1)[:3500]
+        )
         return 0
 
     if args.role == "summarize":
@@ -1320,7 +1534,11 @@ def main(argv: list[str] | None = None) -> int:
         )
         with open(args.out, "w") as fh:
             json.dump(out, fh, indent=1)
-        print(audit_markdown(out) if args.markdown else json.dumps({k: out[k] for k in out if k != "table"}, indent=1)[:3000])
+        print(
+            audit_markdown(out)
+            if args.markdown
+            else json.dumps({k: out[k] for k in out if k != "table"}, indent=1)[:3000]
+        )
         return 0
 
     if args.role == "geometry":
@@ -1375,6 +1593,7 @@ def main(argv: list[str] | None = None) -> int:
         "revolved_measure": revolved_hull_measure(theta0, args.L),
         "geometry_s": g.get("geometry_s"),
     }
+
     def save() -> None:
         if args.out:
             os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
@@ -1394,7 +1613,9 @@ def main(argv: list[str] | None = None) -> int:
             groups.append(
                 {"params": [x for x in names.split(",") if x], "rel_steps": [float(step)]}
             )
-        record["audit"] = run_audit(ev, theta0, windows, groups, ref, log=lambda a: (record.update(audit=a), save()))
+        record["audit"] = run_audit(
+            ev, theta0, windows, groups, ref, log=lambda a: (record.update(audit=a), save())
+        )
     else:
         opts = LoopOptions(
             iters=args.iters,
