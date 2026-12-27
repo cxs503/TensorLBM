@@ -1,0 +1,218 @@
+{
+ "seed": 11,
+ "refill_threshold": 2,
+ "refill_batches": [],
+ "serial_order": [
+  "fwd",
+  "ad",
+  "nn",
+  "eval"
+ ],
+ "groups": {
+  "fwd": {
+   "domains": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "threads": 37
+  },
+  "ad": {
+   "domains": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "threads": 148
+  },
+  "nn": {
+   "domains": [
+    12,
+    13
+   ],
+   "threads": 74
+  },
+  "eval": {
+   "domains": [
+    14,
+    15
+   ],
+   "threads": 74
+  }
+ },
+ "items": [
+  {
+   "id": "fwd_d00_e3_u3",
+   "group": "fwd",
+   "type": "fwd",
+   "params": {
+    "L": 40.0,
+    "steps": 300,
+    "eps": 0.3,
+    "u_in": 0.03,
+    "re": 1000.0,
+    "dump": true,
+    "dump_down": 8,
+    "pin": "numa"
+   },
+   "deps": []
+  },
+  {
+   "id": "fwd_d01_e5_u3",
+   "group": "fwd",
+   "type": "fwd",
+   "params": {
+    "L": 40.0,
+    "steps": 300,
+    "eps": 0.5,
+    "u_in": 0.03,
+    "re": 1000.0,
+    "dump": true,
+    "dump_down": 8,
+    "pin": "numa"
+   },
+   "deps": []
+  },
+  {
+   "id": "fwd_d02_e7_u3",
+   "group": "fwd",
+   "type": "fwd",
+   "params": {
+    "L": 40.0,
+    "steps": 300,
+    "eps": 0.7,
+    "u_in": 0.03,
+    "re": 1000.0,
+    "dump": true,
+    "dump_down": 8,
+    "pin": "numa"
+   },
+   "deps": []
+  },
+  {
+   "id": "fwd_d03_e3_u4",
+   "group": "fwd",
+   "type": "fwd",
+   "params": {
+    "L": 40.0,
+    "steps": 300,
+    "eps": 0.3,
+    "u_in": 0.04,
+    "re": 1000.0,
+    "dump": true,
+    "dump_down": 8,
+    "pin": "numa"
+   },
+   "deps": []
+  },
+  {
+   "id": "fwd_d04_e5_u4",
+   "group": "fwd",
+   "type": "fwd",
+   "params": {
+    "L": 40.0,
+    "steps": 300,
+    "eps": 0.5,
+    "u_in": 0.04,
+    "re": 1000.0,
+    "dump": true,
+    "dump_down": 8,
+    "pin": "numa"
+   },
+   "deps": []
+  },
+  {
+   "id": "fwd_d05_e7_u4",
+   "group": "fwd",
+   "type": "fwd",
+   "params": {
+    "L": 40.0,
+    "steps": 300,
+    "eps": 0.7,
+    "u_in": 0.04,
+    "re": 1000.0,
+    "dump": true,
+    "dump_down": 8,
+    "pin": "numa"
+   },
+   "deps": []
+  },
+  {
+   "id": "ad_00_L40_packed",
+   "group": "ad",
+   "type": "ad",
+   "params": {
+    "L": 40.0,
+    "W": 4,
+    "form": "packed",
+    "params": "l_over_d_mult",
+    "fd_h": 0.001
+   },
+   "deps": []
+  },
+  {
+   "id": "ad_01_L40_split",
+   "group": "ad",
+   "type": "ad",
+   "params": {
+    "L": 40.0,
+    "W": 4,
+    "form": "split",
+    "params": "nose_len_mult",
+    "fd_h": 0.001
+   },
+   "deps": []
+  },
+  {
+   "id": "nn_1",
+   "group": "nn",
+   "type": "nn",
+   "params": {
+    "epochs": 20,
+    "dtype": "fp32",
+    "seed": 7
+   },
+   "deps": [
+    "fwd_d00_e3_u3",
+    "fwd_d01_e5_u3",
+    "fwd_d02_e7_u3",
+    "fwd_d03_e3_u4",
+    "fwd_d04_e5_u4",
+    "fwd_d05_e7_u4"
+   ]
+  },
+  {
+   "id": "fd_00",
+   "group": "eval",
+   "type": "fd",
+   "params": {
+    "L": 40.0,
+    "steps": 4,
+    "P": 2,
+    "eps": 0.3,
+    "u_in": 0.06,
+    "param": "eps",
+    "h": 0.01,
+    "pin": "numa"
+   },
+   "deps": []
+  },
+  {
+   "id": "blind_nn_1",
+   "group": "eval",
+   "type": "blind",
+   "params": {
+    "weights": "nn_1/weights_fp32.npz"
+   },
+   "deps": [
+    "nn_1"
+   ]
+  }
+ ]
+}

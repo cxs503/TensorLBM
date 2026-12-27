@@ -1,0 +1,24 @@
+HYB-CONT1 P2 poll log -- one line per poll (UTC time, job scale, state).
+Site-local job ids are not recorded here; the evidence files under evidence/ carry the numbers.
+
+2026-12-27T05:23:32Z small-scale job: running  
+2026-12-27T05:23:32Z medium-scale job: running  
+2026-12-27T05:27:55Z small-scale job: running  
+2026-12-27T05:27:55Z medium-scale job: running  
+2026-12-27T05:31:52Z small-scale job: running  
+2026-12-27T05:36:51Z small-scale job: running  
+2026-12-27T05:39:01Z large-scale job submitted (full preset + solo engine calibration, one concurrent round)
+2026-12-27T05:39:01Z small-scale job: running  
+2026-12-27T05:45:28Z small-scale job: running  
+2026-12-27T05:48:22Z second small-scale job submitted with a smaller memory request (300 GB) to test whether the memory request is what keeps the queue from starting
+2026-12-27T05:48:52Z poll: all four jobs still waiting for a node (see the queue note in the closure record)
+2026-12-27T05:52:38Z queue note: the three jobs that requested 450 GB never started; the 300 GB job started within a minute, so the memory request was the blocker. Those three were cancelled and resubmitted with 300 GB.
+2026-12-27T05:54:19Z small-scale job (300 GB request): running  
+2026-12-27T05:58:48Z small-scale job running on the node (started 05:49 UTC); medium and full jobs started 05:53 UTC
+2026-12-27T06:02:36Z small-scale job still running (done)
+2026-12-27T06:13:16Z medium-scale job: running 
+2026-12-27T06:18:27Z medium and full jobs still executing on the node (small-scale evidence already extracted)
+2026-12-27T06:21:17Z medium-scale job finished rc=0; evidence extracted (solo 648.1 s, concurrent 398.5 s, all gates PASS)
+2026-12-27T06:27:14Z full-scale job still running
+2026-12-27T06:35:46Z full-scale job still running (41 min)
+2026-12-27T06:42:08Z full-scale job finished rc=0 (solo 1551.5 s, orchestrated 994.0 s, 57/57 items, all gates PASS); evidence extracted, report rendered, figures generated

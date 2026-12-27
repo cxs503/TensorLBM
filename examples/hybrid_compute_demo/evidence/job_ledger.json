@@ -1,0 +1,34 @@
+{
+ "jobs": [
+  {
+   "label": "small",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "timeout_s": 5400,
+   "queue_plus_run_s": 814.2,
+   "measured_run_span_s": 775,
+   "total_elapsed_s": 851.4,
+   "rc": 0
+  },
+  {
+   "label": "medium",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "timeout_s": 7200,
+   "queue_plus_run_s": 1508.2,
+   "measured_run_span_s": 1476,
+   "total_elapsed_s": 1695.2,
+   "rc": 0
+  },
+  {
+   "label": "full",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "timeout_s": 7200,
+   "queue_plus_run_s": 2716.6,
+   "measured_run_span_s": 2681,
+   "total_elapsed_s": 2775.5,
+   "rc": 0
+  }
+ ]
+}
