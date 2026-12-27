@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the P16-N7 LNG wind-load campaign: table, criteria, figures.
 
-Reads the per-case JSON records produced by ``scripts/run_lng_wind_load.py``,
+Reads the per-case JSON records produced by ``development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py``,
 computes the derived quantities (Strouhal numbers, Roache GCI, mass budget),
 writes the ship-platform coefficient table and the campaign summary, and
 renders the report figures.
@@ -23,7 +23,7 @@ import sys
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
 sys.path.insert(0, os.path.join(HERE, "src"))
 
 import matplotlib  # noqa: E402
@@ -378,7 +378,7 @@ def main() -> int:
         provenance={
             "code": {"module": "tensorlbm.wind_load_lng",
                      "solver": "D3Q19 BGK + Smagorinsky LES + log-law wall function",
-                     "driver": "scripts/run_lng_wind_load.py"},
+                     "driver": "development/verification/p16_n7_lng_wind_load/run_lng_wind_load.py"},
             "physical_model": {
                 "cs_smag": recs[0]["solver"]["cs_smag"],
                 "tau_min": recs[0]["solver"].get("tau_min", 0.51),

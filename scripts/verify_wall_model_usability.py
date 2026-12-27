@@ -299,7 +299,7 @@ def _read_run(tag: str) -> dict:
     path = RUNS / f"{tag}.json"
     if not path.exists():
         raise SystemExit(
-            f"missing wind-ladder run {path}; run scripts/run_ship_wind_campaign.py "
+            f"missing wind-ladder run {path}; run development/verification/in38_n04_ship_wind/run_ship_wind_campaign.py "
             f"--ship container --angle 0 --wall-law spalding --dx ... --out {path}"
         )
     return json.loads(path.read_text())
