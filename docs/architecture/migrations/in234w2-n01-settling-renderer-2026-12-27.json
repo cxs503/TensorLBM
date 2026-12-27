@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "base_main": "d4408696a5ab4a28793c286d0e6a9407180e571e",
+  "base_main_tree": "8a2455e6d7bd9c51180e0b9d929bdda3fba53961",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 201,
+  "scripts_tracked_files_after": 200,
+  "entries": [
+    {
+      "old_path": "scripts/make_settling_dispersion_doc.py",
+      "new_path": "development/verification/in234w2_n01_settling_dispersion/render_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "878014efb57286534aae938b7a84f72a6e26498b",
+      "original_sha256": "18a574575e8618b6ef1e307dc0014a8946b66797517e85fb69491ca861ab4967",
+      "original_size_bytes": 24171,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d4408696a5ab4a28793c286d0e6a9407180e571e/scripts/make_settling_dispersion_doc.py",
+      "candidate_git_blob": "dde61fd774f418826427f7cc84a1aa32e250c5f0",
+      "candidate_sha256": "54f2b1ae7cc26e23b3c51c4bab1c304529c57c2a5518acc044b6cef336a4be0b",
+      "upstream_runner": "benchmarks/settling_dispersion_bench.py",
+      "renderer_dependencies": [
+        "Python standard library",
+        "artifacts/settling_dispersion/summary.json"
+      ],
+      "compatibility_command": "python development/verification/in234w2_n01_settling_dispersion/render_report.py --summary artifacts/settling_dispersion/summary.json --out outputs/in234w2_n01/report.md"
+    }
+  ],
+  "published_report": {
+    "path": "docs/IN234W2_N01_settling_coupling_dispersion.md",
+    "original_git_blob": "9b030d779d7d46a67b91a80a55ef9e86b9daa08c",
+    "original_sha256": "46b4566fea57facca16747bf0f78d528b2bbd9be977ad2789164597d57868ab0",
+    "current_sha256": "8fa925b244580ecf22bbd909f6a31a3cb5060e33ea3098414bfd64730c04832d",
+    "original_url": "https://github.com/cxs503/TensorLBM/blob/d4408696a5ab4a28793c286d0e6a9407180e571e/docs/IN234W2_N01_settling_coupling_dispersion.md",
+    "change": "Update only the renderer path in the audit chain. The published URL and historical metrics, thresholds and verdicts are unchanged."
+  },
+  "verification": {
+    "static": "The formatting helpers and report-rendering statements match the original Python AST after reversing the renderer path change. The published report matches its original bytes after the same substitution.",
+    "command_line": "Help, default and explicit missing-input errors, and direct and symlinked published-output protection passed from outside the checkout.",
+    "missing_original_inputs": [
+      "artifacts/settling_dispersion/summary.json"
+    ],
+    "scope": "Directory placement and report provenance only. The original campaign input is absent from the main tree. The campaign was not run and no substitute evidence was produced."
+  },
+  "retained_roots": {
+    "app": "Published product and deployment compatibility.",
+    "models": "Original-data inference and public consumer compatibility are open.",
+    "scripts": "Published CLI compatibility entry points and shared workflow tooling are still active."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
