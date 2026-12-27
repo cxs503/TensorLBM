@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import statistics
 import subprocess
 import sys
 import unittest
@@ -193,6 +194,41 @@ class BenchmarkRegistryTests(unittest.TestCase):
             record["variants"][0]["source"],
         )
         self.assertNotIn("scripts/diag_stale_tensor.py", record["variants"][0]["source"])
+
+    def test_sphere_r3_cuda_record_and_cpu_audit_have_distinct_roles(self):
+        directory = "benchmarks/LBM-SPHERE-DRAG-SN-R3"
+        ledger = "docs/architecture/migrations/sphere-r3-evidence-reconciliation-2026-12-28.json"
+        (case,) = self.registry("--case", "campaign:LBM-SPHERE-DRAG-SN-R3")
+        self.assertEqual(case["current_acceptance"], "not_evaluated")
+        metadata = case["standalone_campaign"]["criteria"]
+        self.assertEqual(metadata["specified_cpu_rerun"], "not_completed")
+        (assets,) = case["variants"]
+        self.assertIn(f"{directory}/results.json", assets["results"])
+        self.assertIn(f"{directory}/cd_history.json", assets["results"])
+        self.assertIn(f"{directory}/audit.json", assets["evidence"])
+        self.assertIn(f"{directory}/verdict.json", assets["evidence"])
+        self.assertIn(ledger, assets["evidence"])
+        receipt = json.loads((ROOT / ledger).read_bytes())
+        for original in receipt["preserved_originals"]:
+            self.assertEqual(
+                hashlib.sha256((ROOT / original["path"]).read_bytes()).hexdigest(),
+                original["sha256"],
+            )
+        results = json.loads((ROOT / directory / "results.json").read_bytes())
+        history = json.loads((ROOT / directory / "cd_history.json").read_bytes())["history"]
+        config = json.loads((ROOT / directory / "case.json").read_bytes())
+        specification = f"{directory}/spec.json"
+        self.assertIn(specification, assets["config"])
+        spec = json.loads((ROOT / specification).read_bytes())
+        self.assertEqual(spec, {key: config[key] for key in spec})
+        window = max(1, int(len(history) * config["params"]["sample_window_frac"]))
+        tail = history[-window:]
+        self.assertEqual(results["device"], "cuda")
+        self.assertEqual((len(history), window), (results["n_samples"], results["n_window"]))
+        self.assertAlmostEqual(statistics.mean(row["cd"] for row in tail), results["Cd"])
+        self.assertAlmostEqual(statistics.mean(row["fx"] for row in tail), results["Fx_avg"])
+        self.assertEqual(receipt["current_scientific_acceptance"], "not_evaluated")
+        self.assertEqual(receipt["specified_cpu_rerun"], "not_completed")
 
     def test_historical_engineering_receipts_have_exact_owners_without_promotion(self):
         ledger = json.loads(
