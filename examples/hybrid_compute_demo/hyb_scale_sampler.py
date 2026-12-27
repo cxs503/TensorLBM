@@ -164,7 +164,9 @@ def main() -> int:
     def write(final: bool = False) -> None:
         means = {}
         for d in domains:
-            vals = [r["own"].get(str(d)) for r in state["series"] if r["own"].get(str(d)) is not None]
+            vals = [
+                r["own"].get(str(d)) for r in state["series"] if r["own"].get(str(d)) is not None
+            ]
             means[str(d)] = round(sum(vals) / len(vals), 4) if vals else None
         with open(out_path, "w") as fh:
             json.dump(

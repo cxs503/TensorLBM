@@ -33,7 +33,11 @@ def test_plan_invariants() -> None:
         assert len(ids) == len(set(ids)), "duplicate item id at scale %s" % scale
         assert [it["order"] for it in items] == list(range(len(items)))
         n_heavy = sum(1 for it in items if it["cls"] == "fwd_L90")
-        assert n_heavy % SLOTS == 0, "heavy class %d is not a multiple of %d at %s" % (n_heavy, SLOTS, scale)
+        assert n_heavy % SLOTS == 0, "heavy class %d is not a multiple of %d at %s" % (
+            n_heavy,
+            SLOTS,
+            scale,
+        )
         assert n_heavy >= SLOTS, "every slot must have a heavy item in the first wave"
         tail = [i for i, it in enumerate(items) if it["cls"] in ("fwd_L90s", "ad_L50_W1")]
         head = [i for i, it in enumerate(items) if it["cls"] not in ("fwd_L90s", "ad_L50_W1")]
@@ -57,7 +61,12 @@ def test_scales_are_fractions_of_the_full_list() -> None:
 def test_sampler_means_constant_series() -> None:
     f = 0.625
     series = [
-        {"t": float(t), "own": {"0": f, "1": f}, "stat": {"0": 0.9, "1": 0.9}, "nproc": {"0": 3, "1": 3}}
+        {
+            "t": float(t),
+            "own": {"0": f, "1": f},
+            "stat": {"0": 0.9, "1": 0.9},
+            "nproc": {"0": 3, "1": 3},
+        }
         for t in range(1, 61)
     ]
     sampler = {"series": series, "domains": [0, 1], "slots": 3}

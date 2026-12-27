@@ -71,7 +71,10 @@ def usable_domains() -> tuple[list[int], dict[int, int]]:
 
 
 def node_info() -> dict:
-    info = {"affinity": len(os.sched_getaffinity(0)), "loadavg": open("/proc/loadavg").read().split()[:3]}
+    info = {
+        "affinity": len(os.sched_getaffinity(0)),
+        "loadavg": open("/proc/loadavg").read().split()[:3],
+    }
     mem = {}
     for line in open("/proc/meminfo"):
         if line.startswith(("MemTotal", "MemAvailable")):
@@ -87,11 +90,29 @@ def build_cmd(item: dict, threads: int, out_dir: str) -> list[str]:
     t, p = item["type"], item["params"]
     if t == "fwd":
         cmd = [
-            py, "-m", FWD,
-            "--L", str(p["L"]), "--P", "1", "--pin", "none", "--init", "rest",
-            "--steps", str(p["steps"]), "--threads", str(threads),
-            "--warm", str(p.get("warm", 20)), "--log-every", str(p.get("log_every", 40)),
-            "--fx-file", os.path.join(out_dir, "fx_%s.txt" % item["id"]), "--tag", item["id"],
+            py,
+            "-m",
+            FWD,
+            "--L",
+            str(p["L"]),
+            "--P",
+            "1",
+            "--pin",
+            "none",
+            "--init",
+            "rest",
+            "--steps",
+            str(p["steps"]),
+            "--threads",
+            str(threads),
+            "--warm",
+            str(p.get("warm", 20)),
+            "--log-every",
+            str(p.get("log_every", 40)),
+            "--fx-file",
+            os.path.join(out_dir, "fx_%s.txt" % item["id"]),
+            "--tag",
+            item["id"],
         ]
         for k in ("eps", "u_in", "re", "rho0"):
             if k in p:
@@ -99,9 +120,23 @@ def build_cmd(item: dict, threads: int, out_dir: str) -> list[str]:
         return cmd
     if t == "ad":
         cmd = [
-            py, AD, "adcheck", "--device", "cpu", "--dtype", "float64", "--solver", "gemm",
-            "--form", p.get("form", "packed"), "--threads", str(threads),
-            "--L", str(p["L"]), "--ad-window", str(p.get("W", 4)),
+            py,
+            AD,
+            "adcheck",
+            "--device",
+            "cpu",
+            "--dtype",
+            "float64",
+            "--solver",
+            "gemm",
+            "--form",
+            p.get("form", "packed"),
+            "--threads",
+            str(threads),
+            "--L",
+            str(p["L"]),
+            "--ad-window",
+            str(p.get("W", 4)),
         ]
         if p.get("params"):
             cmd += ["--params", p["params"]]
@@ -110,9 +145,20 @@ def build_cmd(item: dict, threads: int, out_dir: str) -> list[str]:
         return cmd
     if t == "gemm":
         return [
-            py, GEMM, "--n", str(p["n"]), "--reps", str(p["reps"]),
-            "--dtype", p.get("dtype", "float32"), "--threads", str(threads),
-            "--out", os.path.join(out_dir, "gemm_%s.json" % item["id"]), "--label", item["id"],
+            py,
+            GEMM,
+            "--n",
+            str(p["n"]),
+            "--reps",
+            str(p["reps"]),
+            "--dtype",
+            p.get("dtype", "float32"),
+            "--threads",
+            str(threads),
+            "--out",
+            os.path.join(out_dir, "gemm_%s.json" % item["id"]),
+            "--label",
+            item["id"],
         ]
     raise ValueError("unknown item type %s" % t)
 
@@ -153,18 +199,32 @@ class Launcher:
         log_path = os.path.join(self.log_dir, "item_%s.log" % item["id"])
         with open(log_path, "w") as lf:
             proc = subprocess.Popen(
-                prefix + cmd, stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=REPO,
+                prefix + cmd,
+                stdout=lf,
+                stderr=subprocess.STDOUT,
+                env=env,
+                cwd=REPO,
                 start_new_session=True,
             )
         rec = {
-            "id": item["id"], "type": item["type"], "cls": item.get("cls", item["type"]),
-            "domain": domain, "slot": slot, "threads": threads, "pid": proc.pid,
-            "t_start": time.time(), "t0": time.perf_counter(), "log": log_path,
-            "work": item.get("work"), "work_unit": item.get("work_unit"),
+            "id": item["id"],
+            "type": item["type"],
+            "cls": item.get("cls", item["type"]),
+            "domain": domain,
+            "slot": slot,
+            "threads": threads,
+            "pid": proc.pid,
+            "t_start": time.time(),
+            "t0": time.perf_counter(),
+            "log": log_path,
+            "work": item.get("work"),
+            "work_unit": item.get("work_unit"),
             "mem_gb": item.get("mem_gb"),
         }
-        self.reg_fh.write(json.dumps({"pid": proc.pid, "domain": domain, "item": item["id"],
-                                      "t": rec["t_start"]}) + "\n")
+        self.reg_fh.write(
+            json.dumps({"pid": proc.pid, "domain": domain, "item": item["id"], "t": rec["t_start"]})
+            + "\n"
+        )
         self.reg_fh.flush()
         return rec
 
@@ -204,8 +264,15 @@ class Launcher:
 
 
 def run_queue(
-    items: list[dict], slots: list[tuple[int, int]], threads: int, out_dir: str,
-    wall_budget: float, no_numactl: bool, sampler: bool, cores: dict[int, int], tag: str,
+    items: list[dict],
+    slots: list[tuple[int, int]],
+    threads: int,
+    out_dir: str,
+    wall_budget: float,
+    no_numactl: bool,
+    sampler: bool,
+    cores: dict[int, int],
+    tag: str,
     mem_budget: float = 1e9,
 ) -> dict:
     """Run the items over the slots (work-conserving FIFO, memory-aware admission).
@@ -221,14 +288,25 @@ def run_queue(
         cfg_path = os.path.join(out_dir, "sampler_config.json")
         with open(cfg_path, "w") as fh:
             json.dump(
-                {"domains": sorted({d for d, _ in slots}), "cores": {str(d): cores[d] for d, _ in slots},
-                 "registry": lau.registry, "out": os.path.join(out_dir, "sampler.json")},
+                {
+                    "domains": sorted({d for d, _ in slots}),
+                    "cores": {str(d): cores[d] for d, _ in slots},
+                    "registry": lau.registry,
+                    "out": os.path.join(out_dir, "sampler.json"),
+                },
                 fh,
             )
         sampler_proc = subprocess.Popen(
-            [os.environ["PYB"], os.path.join(HERE, "hyb_scale_sampler.py"), "--config", cfg_path,
-             "--interval", "1.0"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            [
+                os.environ["PYB"],
+                os.path.join(HERE, "hyb_scale_sampler.py"),
+                "--config",
+                cfg_path,
+                "--interval",
+                "1.0",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
         )
     pending = list(items)
     free = list(slots)
@@ -255,7 +333,14 @@ def run_queue(
                     items_fh.flush()
                     print(
                         "DONE %-16s d%-2d s%d rc=%d wall=%.1fs cpu=%.1fs"
-                        % (rec["id"], rec["domain"], rec["slot"], rec["rc"], rec["wall_s"], rec.get("cpu_s", -1)),
+                        % (
+                            rec["id"],
+                            rec["domain"],
+                            rec["slot"],
+                            rec["rc"],
+                            rec["wall_s"],
+                            rec.get("cpu_s", -1),
+                        ),
                         flush=True,
                     )
             if wall_budget and time.perf_counter() - t0 > wall_budget and pending:
@@ -332,8 +417,16 @@ def class_subset(items: list[dict], per_class: int) -> list[dict]:
     return out
 
 
-def probe(domains: list[int], cores: dict[int, int], ks: list[int], out_dir: str,
-          no_numactl: bool, L: float, steps: int, warm: int) -> list[dict]:
+def probe(
+    domains: list[int],
+    cores: dict[int, int],
+    ks: list[int],
+    out_dir: str,
+    no_numactl: bool,
+    L: float,
+    steps: int,
+    warm: int,
+) -> list[dict]:
     """Slot calibration on the first domain: K concurrent forward items, floor(cores/K) threads."""
     d0 = domains[0]
     ncore = cores[d0]
@@ -342,24 +435,49 @@ def probe(domains: list[int], cores: dict[int, int], ks: list[int], out_dir: str
     for K in ks:
         threads = max(1, ncore // K)
         items = [
-            {"id": "probe_K%d_%d" % (K, i), "type": "fwd", "cls": "probe",
-             "params": {"L": L, "steps": steps, "warm": warm, "eps": 0.5, "u_in": 0.06,
-                        "re": 1000.0, "log_every": steps}}
+            {
+                "id": "probe_K%d_%d" % (K, i),
+                "type": "fwd",
+                "cls": "probe",
+                "params": {
+                    "L": L,
+                    "steps": steps,
+                    "warm": warm,
+                    "eps": 0.5,
+                    "u_in": 0.06,
+                    "re": 1000.0,
+                    "log_every": steps,
+                },
+            }
             for i in range(K)
         ]
         od = os.path.join(out_dir, "probe_K%d" % K)
-        s = run_queue(items, [(d0, i) for i in range(K)], threads, od, 0.0, no_numactl, False,
-                      cores, "probe_K%d" % K)
+        s = run_queue(
+            items,
+            [(d0, i) for i in range(K)],
+            threads,
+            od,
+            0.0,
+            no_numactl,
+            False,
+            cores,
+            "probe_K%d" % K,
+        )
         cpu = sum(r.get("cpu_s", 0.0) for r in s["items"])
         wall = s["wall_s"]
         mlups = [r.get("mlups") for r in s["items"] if r.get("mlups")]
         rec = {
-            "K": K, "threads": threads, "cores": ncore, "domain": d0, "wall_s": wall,
+            "K": K,
+            "threads": threads,
+            "cores": ncore,
+            "domain": d0,
+            "wall_s": wall,
             "cpu_s": round(cpu, 2),
             "busy_fraction": round(cpu / (wall * ncore), 4) if wall else None,
             "mlups_item": mlups[0] if mlups else None,
             "mlups_domain": round(sum(mlups), 1) if mlups else None,
-            "cells": cells, "steps": steps,
+            "cells": cells,
+            "steps": steps,
             "n_ok": s["n_ok"],
         }
         print("PROBE " + json.dumps(rec), flush=True)
@@ -367,8 +485,16 @@ def probe(domains: list[int], cores: dict[int, int], ks: list[int], out_dir: str
     return res
 
 
-def probe_node_wide(domains: list[int], cores: dict[int, int], ks: list[int], out_dir: str,
-                    no_numactl: bool, L: float, steps: int, warm: int) -> list[dict]:
+def probe_node_wide(
+    domains: list[int],
+    cores: dict[int, int],
+    ks: list[int],
+    out_dir: str,
+    no_numactl: bool,
+    L: float,
+    steps: int,
+    warm: int,
+) -> list[dict]:
     """Node-wide reference: K concurrent forward items on EVERY domain at once.
 
     This is the measurement the single-domain probe cannot give: the useful throughput of the
@@ -382,24 +508,52 @@ def probe_node_wide(domains: list[int], cores: dict[int, int], ks: list[int], ou
     for K in ks:
         threads = max(1, ncore // K)
         items = [
-            {"id": "nw_K%d_d%d_%d" % (K, d, i), "type": "fwd", "cls": "probe_nodewide",
-             "params": {"L": L, "steps": steps, "warm": warm, "eps": 0.5, "u_in": 0.06,
-                        "re": 1000.0, "log_every": steps}}
-            for d in domains for i in range(K)
+            {
+                "id": "nw_K%d_d%d_%d" % (K, d, i),
+                "type": "fwd",
+                "cls": "probe_nodewide",
+                "params": {
+                    "L": L,
+                    "steps": steps,
+                    "warm": warm,
+                    "eps": 0.5,
+                    "u_in": 0.06,
+                    "re": 1000.0,
+                    "log_every": steps,
+                },
+            }
+            for d in domains
+            for i in range(K)
         ]
         od = os.path.join(out_dir, "nodewide_K%d" % K)
-        s = run_queue(items, [(d, i) for d in domains for i in range(K)], threads, od, 0.0,
-                      no_numactl, False, cores, "nodewide_K%d" % K)
+        s = run_queue(
+            items,
+            [(d, i) for d in domains for i in range(K)],
+            threads,
+            od,
+            0.0,
+            no_numactl,
+            False,
+            cores,
+            "nodewide_K%d" % K,
+        )
         cpu = sum(r.get("cpu_s", 0.0) for r in s["items"])
         wall = s["wall_s"]
         mlups = [r.get("mlups") for r in s["items"] if r.get("mlups")]
         rec = {
-            "K": K, "threads": threads, "cores": ncore, "n_domains": ndom, "wall_s": wall,
-            "cpu_s": round(cpu, 2), "n_items": len(items), "n_ok": s["n_ok"],
+            "K": K,
+            "threads": threads,
+            "cores": ncore,
+            "n_domains": ndom,
+            "wall_s": wall,
+            "cpu_s": round(cpu, 2),
+            "n_items": len(items),
+            "n_ok": s["n_ok"],
             "busy_fraction": round(cpu / (wall * ncore * ndom), 4) if wall else None,
             "mlups_node": round(sum(mlups), 1) if mlups else None,
             "mlups_per_domain": round(sum(mlups) / ndom, 2) if mlups else None,
-            "cells": cells, "steps": steps,
+            "cells": cells,
+            "steps": steps,
         }
         print("PROBE_NODEWIDE " + json.dumps(rec), flush=True)
         res.append(rec)
@@ -413,18 +567,27 @@ def main() -> int:
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--slots", type=int, default=1, help="concurrent items per domain")
     ap.add_argument("--threads", type=int, default=0, help="threads per item (0: plan value)")
-    ap.add_argument("--domains", default="", help="comma separated domain ids (default: all usable)")
+    ap.add_argument(
+        "--domains", default="", help="comma separated domain ids (default: all usable)"
+    )
     ap.add_argument("--solo-per-class", type=int, default=1)
     ap.add_argument("--wall-budget", type=float, default=0.0)
     ap.add_argument("--probe-ks", default="1,2,3")
     ap.add_argument("--probe-l", type=float, default=90.0)
     ap.add_argument("--probe-steps", type=int, default=60)
     ap.add_argument("--probe-warm", type=int, default=10)
-    ap.add_argument("--with-node-wide", action="store_true",
-                    help="also measure the node-wide throughput of the same items per slot count")
+    ap.add_argument(
+        "--with-node-wide",
+        action="store_true",
+        help="also measure the node-wide throughput of the same items per slot count",
+    )
     ap.add_argument("--probe-nw-steps", type=int, default=30)
-    ap.add_argument("--mem-budget", type=float, default=0.0,
-                    help="per-domain memory budget in GB (0: plan value)")
+    ap.add_argument(
+        "--mem-budget",
+        type=float,
+        default=0.0,
+        help="per-domain memory budget in GB (0: plan value)",
+    )
     ap.add_argument("--no-numactl", action="store_true")
     ap.add_argument("--no-sampler", action="store_true")
     a = ap.parse_args()
@@ -442,11 +605,21 @@ def main() -> int:
         res = probe(dom, cores, ks, a.out_dir, a.no_numactl, a.probe_l, a.probe_steps, a.probe_warm)
         nw = []
         if a.with_node_wide:
-            nw = probe_node_wide(dom, cores, ks, a.out_dir, a.no_numactl, a.probe_l,
-                                 a.probe_nw_steps, a.probe_warm)
+            nw = probe_node_wide(
+                dom, cores, ks, a.out_dir, a.no_numactl, a.probe_l, a.probe_nw_steps, a.probe_warm
+            )
         with open(os.path.join(a.out_dir, "probe.json"), "w") as fh:
-            json.dump({"domain": dom[0], "cores": cores[dom[0]], "results": res,
-                       "node_wide": nw, "node": node_info()}, fh, indent=1)
+            json.dump(
+                {
+                    "domain": dom[0],
+                    "cores": cores[dom[0]],
+                    "results": res,
+                    "node_wide": nw,
+                    "node": node_info(),
+                },
+                fh,
+                indent=1,
+            )
         return 0
 
     plan = json.load(open(a.plan))
@@ -459,9 +632,18 @@ def main() -> int:
     else:
         slots = [(d, i) for d in dom for i in range(a.slots)]
         tag = "orch"
-    summary = run_queue(items, slots, threads, a.out_dir, a.wall_budget, a.no_numactl,
-                        (not a.no_sampler) and a.mode == "orch", cores, tag,
-                        mem_budget=a.mem_budget or float(plan.get("mem_budget_gb", 1e9)))
+    summary = run_queue(
+        items,
+        slots,
+        threads,
+        a.out_dir,
+        a.wall_budget,
+        a.no_numactl,
+        (not a.no_sampler) and a.mode == "orch",
+        cores,
+        tag,
+        mem_budget=a.mem_budget or float(plan.get("mem_budget_gb", 1e9)),
+    )
     summary["mode"] = a.mode
     summary["scale"] = plan.get("scale")
     summary["domains"] = dom
@@ -471,8 +653,12 @@ def main() -> int:
         json.dump(summary, fh, indent=1)
     print(
         "ORCH_SUMMARY %s"
-        % json.dumps({k: summary[k] for k in ("mode", "wall_s", "n_items", "n_done", "n_ok",
-                                              "budget_truncated")}),
+        % json.dumps(
+            {
+                k: summary[k]
+                for k in ("mode", "wall_s", "n_items", "n_done", "n_ok", "budget_truncated")
+            }
+        ),
         flush=True,
     )
     return 0 if (summary["n_ok"] == summary["n_done"] == summary["n_items"]) else 1

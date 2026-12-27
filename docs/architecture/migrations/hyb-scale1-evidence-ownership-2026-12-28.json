@@ -101,5 +101,35 @@
       "sha256": "449603c6414323870eb929c41ec1bd9daec68ceafcef6a8272174f02be43fb43"
     }
   ],
-  "verification_scope": "Registry ownership, original bytes and classification of historical results and diagnostic files. Independent node-scale execution remains outstanding."
+  "verification_scope": "Registry ownership, original bytes and classification of historical results and diagnostic files. Independent node-scale execution remains outstanding.",
+  "lint_recovery": {
+    "operation": "Ruff formatting only, identical Python ASTs",
+    "files": [
+      {
+        "path": "examples/hybrid_compute_demo/analyze_scale.py",
+        "original_sha256": "779e5f2b60421786a270795791488915e99db908d19501fd58d822393c657064",
+        "formatted_sha256": "7f4fc134a092a54a3d20f1f69557ead3e66cabcb2be8cede7de4db68bee91a79"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/hyb_scale_orch.py",
+        "original_sha256": "cc75e5ea4a9b65df0a6412cd636bb7c8843e30a0eb7c337ac32ce3ce3f8ccbc2",
+        "formatted_sha256": "d9e88ab54bc47e680345d1f585a8c5eda7cf5df9ac0907d5dab066d1ed78755a"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/hyb_scale_plan.py",
+        "original_sha256": "85f1edb8aa34e845e41048b35784a41f39eeb94c14010e1be7b31f73c041432b",
+        "formatted_sha256": "21c2b0227b5d4ce9dca191fbfe544d3111b44bea42989a7a6addeb3b5d15bba4"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/hyb_scale_sampler.py",
+        "original_sha256": "db459167e453ae4fd121176a06713820d8d7cd7c86806083acff06b71026c9bd",
+        "formatted_sha256": "73e30946af81395250643a6dbd6a3e9bd8d702cce0caa069a09c531ca75395ce"
+      },
+      {
+        "path": "examples/hybrid_compute_demo/hyb_scale_selftest.py",
+        "original_sha256": "798bad388663f6e44a156772039e4e8080f139e4bd949ea3a51c70adfc62cb37",
+        "formatted_sha256": "c70dc50f2eadc0e1c343802738bf82fc3f039bff6f817c2641b36894cca4e26e"
+      }
+    ]
+  }
 }

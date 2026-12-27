@@ -64,7 +64,9 @@ def solo_table(solo_items: list[dict], K: int) -> dict:
             "n_measured": len(its),
             "wall_mean_s": rnd(wall, 2),
             "cpu_mean_s": rnd(cpu, 2),
-            "core_efficiency": rnd(cpu / (wall * its[0]["threads"]), 4) if wall and its[0].get("threads") else None,
+            "core_efficiency": rnd(cpu / (wall * its[0]["threads"]), 4)
+            if wall and its[0].get("threads")
+            else None,
             "mlups": rnd(mean([i.get("mlups") for i in its]), 2),
             "maxrss_kb": max((i.get("maxrss_kb", 0) for i in its), default=0),
         }
@@ -181,8 +183,9 @@ def reproducibility(rounds: list[dict]) -> dict:
     return {"n_items_compared": n, "max_rel_diff_fx_last": rnd(worst, 8)}
 
 
-def round_metrics(base: str, r: int, plan: dict, solo: dict, K: int, T: int,
-                  n_dom: int, cores: int) -> dict | None:
+def round_metrics(
+    base: str, r: int, plan: dict, solo: dict, K: int, T: int, n_dom: int, cores: int
+) -> dict | None:
     od = os.path.join(base, "orch_r%d" % r)
     sm = load_json(os.path.join(od, "summary.json"))
     if not sm:
@@ -266,7 +269,9 @@ def round_metrics(base: str, r: int, plan: dict, solo: dict, K: int, T: int,
         "utilisation_sampled": s_all.get("own"),
         "utilisation_sampled_steady": s_half.get("own"),
         "domain_stat_busy_sampled": s_all.get("stat"),
-        "foreign_load_sampled": rnd((s_all.get("stat") or 0) - (s_all.get("own") or 0), 4) if s_all else None,
+        "foreign_load_sampled": rnd((s_all.get("stat") or 0) - (s_all.get("own") or 0), 4)
+        if s_all
+        else None,
         "idle_slot_fraction": s_all.get("idle_slot_fraction"),
         "underused_fraction": s_all.get("underused_fraction"),
         "t_serial_list_s": rnd(t_serial, 1),
@@ -333,8 +338,12 @@ def main() -> int:
 
     def col(key):
         vals = [r[key] for r in rounds if r.get(key) is not None]
-        return {"mean": rnd(mean(vals)), "min": rnd(min(vals)) if vals else None,
-                "max": rnd(max(vals)) if vals else None, "n": len(vals)}
+        return {
+            "mean": rnd(mean(vals)),
+            "min": rnd(min(vals)) if vals else None,
+            "max": rnd(max(vals)) if vals else None,
+            "n": len(vals),
+        }
 
     repro = reproducibility(rounds)
     for r in rounds:
@@ -346,9 +355,15 @@ def main() -> int:
         "effective_efficiency": col("effective_efficiency"),
         "waste_pct_of_allocated": col("waste_pct_of_allocated"),
         "waste_domain_s": col("waste_domain_s"),
-        "idle_domain_s": {"mean": rnd(mean([r["waste_components_domain_s"]["idle"] for r in rounds]), 1)},
-        "interference_domain_s": {"mean": rnd(mean([r["waste_components_domain_s"]["interference"] for r in rounds]), 1)},
-        "baseline_slack_domain_s": {"mean": rnd(mean([r["waste_components_domain_s"]["baseline_slack"] for r in rounds]), 1)},
+        "idle_domain_s": {
+            "mean": rnd(mean([r["waste_components_domain_s"]["idle"] for r in rounds]), 1)
+        },
+        "interference_domain_s": {
+            "mean": rnd(mean([r["waste_components_domain_s"]["interference"] for r in rounds]), 1)
+        },
+        "baseline_slack_domain_s": {
+            "mean": rnd(mean([r["waste_components_domain_s"]["baseline_slack"] for r in rounds]), 1)
+        },
         "wall_s": col("wall_s"),
         "speedup_vs_single_domain": col("speedup_vs_single_domain"),
         "foreign_load_sampled": col("foreign_load_sampled"),
@@ -368,13 +383,21 @@ def main() -> int:
             "loadavg_start": (solo_sm.get("node") or {}).get("loadavg"),
         },
         "probe": (load_json(os.path.join(a.base, "probe", "probe.json")) or {}).get("results"),
-        "probe_node_wide": (load_json(os.path.join(a.base, "probe", "probe.json")) or {}).get("node_wide"),
-        "plan": {"n_items": plan.get("n_items", len(plan["items"])), "classes": n_cls, "est_total_s": plan.get("est_total_s")},
+        "probe_node_wide": (load_json(os.path.join(a.base, "probe", "probe.json")) or {}).get(
+            "node_wide"
+        ),
+        "plan": {
+            "n_items": plan.get("n_items", len(plan["items"])),
+            "classes": n_cls,
+            "est_total_s": plan.get("est_total_s"),
+        },
         "solo": {
             "classes": solo,
             "t_serial_list_s": rnd(t_serial_plan, 1),
             "node_hours_of_list_on_one_domain": rnd(t_serial_plan / 3600.0, 2),
-            "list_over_steady_window_capacity": rnd(t_serial_plan / (n_dom * (rounds[0]["wall_s"] / 2.0)), 2),
+            "list_over_steady_window_capacity": rnd(
+                t_serial_plan / (n_dom * (rounds[0]["wall_s"] / 2.0)), 2
+            ),
         },
         "ledger": ledger,
         "reproducibility_across_rounds": repro,
@@ -396,23 +419,55 @@ def main() -> int:
     with open(a.out, "w") as fh:
         json.dump(out, fh, indent=1)
 
-    print("SCALE %s  domains=%d cores/domain=%d slots/domain=%d threads/item=%d"
-          % (scale, n_dom, cores, K, T))
-    print("single-domain cost of the list: %.0f s (%.2f h); list / steady-window capacity = %.2f"
-          % (t_serial_plan, t_serial_plan / 3600.0, out["solo"]["list_over_steady_window_capacity"]))
-    print("probe: " + json.dumps([{k: p.get(k) for k in ("K", "threads", "busy_fraction", "mlups_domain")}
-                                  for p in (out["probe"] or [])]))
-    print("probe node-wide: " + json.dumps([{k: p.get(k) for k in ("K", "threads", "busy_fraction", "mlups_node", "mlups_per_domain")}
-                                           for p in (out["probe_node_wide"] or [])]))
-    print("%-6s %8s %6s %6s %8s %8s %8s %8s %8s %8s" % (
-        "round", "wall_s", "done", "ok", "util", "util_st", "eff", "waste%", "idle%", "foreign"))
+    print(
+        "SCALE %s  domains=%d cores/domain=%d slots/domain=%d threads/item=%d"
+        % (scale, n_dom, cores, K, T)
+    )
+    print(
+        "single-domain cost of the list: %.0f s (%.2f h); list / steady-window capacity = %.2f"
+        % (t_serial_plan, t_serial_plan / 3600.0, out["solo"]["list_over_steady_window_capacity"])
+    )
+    print(
+        "probe: "
+        + json.dumps(
+            [
+                {k: p.get(k) for k in ("K", "threads", "busy_fraction", "mlups_domain")}
+                for p in (out["probe"] or [])
+            ]
+        )
+    )
+    print(
+        "probe node-wide: "
+        + json.dumps(
+            [
+                {
+                    k: p.get(k)
+                    for k in ("K", "threads", "busy_fraction", "mlups_node", "mlups_per_domain")
+                }
+                for p in (out["probe_node_wide"] or [])
+            ]
+        )
+    )
+    print(
+        "%-6s %8s %6s %6s %8s %8s %8s %8s %8s %8s"
+        % ("round", "wall_s", "done", "ok", "util", "util_st", "eff", "waste%", "idle%", "foreign")
+    )
     for r in rounds:
-        print("%-6d %8.1f %6d %6d %8.4f %8.4f %8.4f %8.2f %8.2f %8.4f" % (
-            r["round"], r["wall_s"], r["n_done"], r["n_ok"], r["utilisation"] or -1,
-            r["utilisation_steady_first_half"] or -1, r["effective_efficiency"] or -1,
-            r["waste_pct_of_allocated"] or -1,
-            100 * r["waste_components_domain_s"]["idle"] / r["allocated_domain_s"],
-            r["foreign_load_sampled"] or 0.0))
+        print(
+            "%-6d %8.1f %6d %6d %8.4f %8.4f %8.4f %8.2f %8.2f %8.4f"
+            % (
+                r["round"],
+                r["wall_s"],
+                r["n_done"],
+                r["n_ok"],
+                r["utilisation"] or -1,
+                r["utilisation_steady_first_half"] or -1,
+                r["effective_efficiency"] or -1,
+                r["waste_pct_of_allocated"] or -1,
+                100 * r["waste_components_domain_s"]["idle"] / r["allocated_domain_s"],
+                r["foreign_load_sampled"] or 0.0,
+            )
+        )
     print("ledger: " + json.dumps(ledger))
     return 0
 

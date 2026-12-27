@@ -177,7 +177,7 @@ def build_plan(scale: str, threads: int, slots: int) -> dict:
             "mlups_core": MLUPS_CORE,
             "gemm_gflops": GEMM_GFLOPS,
             "note": "estimates under full-node load, for sizing only; the ledger uses measured "
-                    "single-domain costs",
+            "single-domain costs",
         },
         "items": items,
     }
@@ -205,7 +205,10 @@ def main() -> int:
         )
     )
     for cls, c in plan["classes"].items():
-        print("  %-12s n=%3d est=%8.1f s  (%.1f %%)" % (cls, c["n"], c["est_s"], 100 * c["est_s"] / plan["est_total_s"]))
+        print(
+            "  %-12s n=%3d est=%8.1f s  (%.1f %%)"
+            % (cls, c["n"], c["est_s"], 100 * c["est_s"] / plan["est_total_s"])
+        )
     return 0
 
 
