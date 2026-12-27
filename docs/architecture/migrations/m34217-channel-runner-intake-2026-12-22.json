@@ -62,7 +62,7 @@
     "new_command": "python benchmarks/in99_n03_channel_turb/run_channel_dns.py --re-tau 180",
     "compatibility_entrypoint_created": false,
     "compatibility_reason": "The loose root command was first merged minutes before this recovery, had no released stable-root contract, and immediately violated the repository root policy. The full asset remains executable at its formal-case path.",
-    "old_dns_default": "/root/tp-agent/work/m34217/benchmarks/in99_n03_channel_turb/dns_ref",
+    "old_dns_default": "<worktree>/benchmarks/in99_n03_channel_turb/dns_ref",
     "new_dns_default": "benchmarks/in99_n03_channel_turb/dns_ref"
   },
   "scope": {

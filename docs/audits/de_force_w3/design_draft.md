@@ -1,6 +1,6 @@
 # DE-NXT-FORCE-W3 · 力评估与边界专线 · 设计官草稿（预研，未定稿）
 
-状态：草稿（开工 ≤5 次调用内落地）。终稿 = /root/tp-agent/drop_entry/BB/NEXT/TRACK_FORCE_W3.md
+状态：草稿（开工 ≤5 次调用内落地）。终稿 = `<platform>`/drop_entry/BB/NEXT/TRACK_FORCE_W3.md
 
 ## 0. 已读
 CROSS/T1–T5 DIGEST 全读；X/ 定谳卡读 FORCE2-MOMENTUM_VOL（力线本波）、KERN-B、CONV12；NEXT/TRACK_FORCE_W1(LADD_WET)、W2(MOMENTUM_VOL) 已读；

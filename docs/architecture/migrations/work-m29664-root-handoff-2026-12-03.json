@@ -71,7 +71,7 @@
   "stable_report": "docs/m29664/audit_m29466_phasefield_mcmp_poiseuille.md",
   "compatibility": {
     "old_paths": "The original paths are available at the pinned main revision. No tracked caller outside work/ uses the old paths.",
-    "builder_and_publisher": "Historical audit scripts reference the original /root/tp-agent/work/m29664 workspace and authenticated platform or cluster inputs. Static compilation only.",
+    "builder_and_publisher": "Historical audit scripts reference the original <worktree> workspace and authenticated platform or cluster inputs. Static compilation only.",
     "sql": "Historical database verdict submission, preserved byte for byte."
   },
   "scientific_acceptance": "not_evaluated"

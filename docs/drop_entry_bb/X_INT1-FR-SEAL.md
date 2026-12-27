@@ -33,7 +33,7 @@
 - **判定：命中（未证伪）**——实验峰 1.857434D=0.606×deep-seal<2.45D，浅 seal 假设成立。
 
 ## 6. 诚实披露
-- 本单=纯后处理（无新仿真），所有数字溯自：实验 CSV（fig5_experiment.csv 18 点）+ ctrl 基线（/root/tp-agent/work/m26392/runs/cavsweep/ctrl.json，rc=0 集群账）+ protocol.json。
+- 本单=纯后处理（无新仿真），所有数字溯自：实验 CSV（fig5_experiment.csv 18 点）+ ctrl 基线（`<worktree>`/runs/cavsweep/ctrl.json，rc=0 集群账）+ protocol.json。
 - 模型峰 1.4352D 与实验峰 1.857434D 均 <deep-seal 深度（3.06D）→ 欠深根因不在 deep-seal 物理，而在**浅 seal 区触线/缘波动力学**（峰深由表面动力学定，非液滴穿透）。
 - 模型峰深较实验 -22.73%（恒定项=气穴欠深，与 CAVSWEEP/ABBS 定谳一致）。
 
@@ -42,4 +42,4 @@
 - 不重开：网格/参数/u_limit/ABB/空穴压亏（已排除，见 CAVSWEEP/KERN-B/ABBS 卡）。
 
 ## 8. 复现
-- 数据：实验 CSV benchmarks/water_entry/single_drop/fig5_experiment.csv（18 点）；ctrl 基线 /root/tp-agent/work/m26392/runs/cavsweep/ctrl.json（2020 步，window_complete）。
+- 数据：实验 CSV benchmarks/water_entry/single_drop/fig5_experiment.csv（18 点）；ctrl 基线 `<worktree>`/runs/cavsweep/ctrl.json（2020 步，window_complete）。

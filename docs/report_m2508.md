@@ -50,7 +50,7 @@ Rt = Rf(1+k) + Rapp + Rw + Rb + Rtr + Ra
 
 依据嵌入的原单声明，本单执行路径为：
 
-1. **扫描选题**（全只读）：扫描 `/root/tp-agent/proposals/` 提案池、`GET /api/v1/tensor/reports?limit=20` 的「局限/待办」节、guide_tracker 缺口，定位 **Holtrop-Mennen (1984) 阻力预报验证欠账** 作为清偿对象。
+1. **扫描选题**（全只读）：扫描 `<platform>/proposals/` 提案池、`GET /api/v1/tensor/reports?limit=20` 的「局限/待办」节、guide_tracker 缺口，定位 **Holtrop-Mennen (1984) 阻力预报验证欠账** 作为清偿对象。
 2. **后续执行**：原单声明的后续步骤（构造输入对象、逐速度点调用 `holtrop1984_resistance()`、提取分项阻力、与基准逐项比对、误差统计等）**未留档**，无法从工作树提取。
 
 ### 工具链

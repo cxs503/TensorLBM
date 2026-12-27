@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "base_main": "e9cd2282bef17cedf1ef344c9646b80d8f44ad30",
+  "base_main_tree": "a52b52a45f4aab4b303ccb6bafb5133c714a0d7d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "predecessor": "e24184659ec4cfd27424e5c6cc85611f302c6238",
+  "published_revision": "e9cd2282bef17cedf1ef344c9646b80d8f44ad30",
+  "published_reports": {
+    "docs/MMC4-BENCH18.md": {
+      "original_sha256": "5dc6ace0b7c9518a9d18653099d60cb4cb8ceb2b17f20c401af218341c4e5306",
+      "published_sha256": "bfa775acf3039a09e4481d2b28b5a94fca2932d6a5f4dec300eefe5a0adac645",
+      "original_size_bytes": 7045,
+      "published_size_bytes": 6949,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e24184659ec4cfd27424e5c6cc85611f302c6238/docs/MMC4-BENCH18.md",
+      "edits": [
+        {
+          "line": 20,
+          "original": "| 实验 | `/root/tp-agent/work/m26747/benchmarks/water_entry/single_drop/fig5_experiment.csv` | 18 测点，Santini case-3，D=2.27mm, U=1.40m/s, Re=3715, We=62.1, Fr=88 |\n",
+          "published": "| 实验 | `<worktree>/benchmarks/water_entry/single_drop/fig5_experiment.csv` | 18 测点，Santini case-3，D=2.27mm, U=1.40m/s, Re=3715, We=62.1, Fr=88 |\n"
+        },
+        {
+          "line": 21,
+          "original": "| 仿真 | `/root/tp-agent/work/m26693/runs/KERN-A-R2/result.json` | 2017 步，peak=1.3701D@22.947ms，window_complete 24.552ms |\n",
+          "published": "| 仿真 | `<worktree>/runs/KERN-A-R2/result.json` | 2017 步，peak=1.3701D@22.947ms，window_complete 24.552ms |\n"
+        },
+        {
+          "line": 22,
+          "original": "| 仿真日志 | `/root/tp-agent/work/m26693/runs/KERN-A-R2/run.log` | arm=KERN-A-R2 card=0 commit=badf6b70c steps=10000 |\n",
+          "published": "| 仿真日志 | `<worktree>/runs/KERN-A-R2/run.log` | arm=KERN-A-R2 card=0 commit=badf6b70c steps=10000 |\n"
+        },
+        {
+          "line": 151,
+          "original": "| 残差图 | `/root/tp-agent/work/m26747/bench18_residual.png` |\n",
+          "published": "| 残差图 | `<worktree>/bench18_residual.png` |\n"
+        },
+        {
+          "line": 152,
+          "original": "| 分析脚本 | `/root/tp-agent/work/m26747/analyze_bench18.py` |\n",
+          "published": "| 分析脚本 | `<worktree>/analyze_bench18.py` |\n"
+        },
+        {
+          "line": 153,
+          "original": "| 草稿 | `/root/tp-agent/work/m26747/MMC4-BENCH18.draft.md` |\n",
+          "published": "| 草稿 | `<worktree>/MMC4-BENCH18.draft.md` |\n"
+        }
+      ]
+    },
+    "docs/audits/diag2_cavclse_20261121/DIAG2-CAVCLSE.md": {
+      "original_sha256": "1e94d5dbd9eb35cf04add3341177a81fc1534f18f330e6550ceb5f3a2f82bbbb",
+      "published_sha256": "25416fb518ac7717ec776ad1c61c1d600fc9980a77e1cf8c4a606317fa85c32b",
+      "original_size_bytes": 12510,
+      "published_size_bytes": 12508,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e24184659ec4cfd27424e5c6cc85611f302c6238/docs/audits/diag2_cavclse_20261121/DIAG2-CAVCLSE.md",
+      "edits": [
+        {
+          "line": 17,
+          "original": "- 车道：SDAA 太初卡共享 wrapper /root/tp-agent/cluster/sdaa_fs_probe.py（坑⑧ 禁裸跑），commit 488ff9408。\n",
+          "published": "- 车道：SDAA 太初卡共享 wrapper `<platform>`/cluster/sdaa_fs_probe.py（坑⑧ 禁裸跑），commit 488ff9408。\n"
+        }
+      ]
+    },
+    "docs/drop_entry_bb/X_TENS1-CSF-SMOOTH-R2.md": {
+      "original_sha256": "639bbb41dc435533a203b0f411423bd54f1e889bc7d832807fd7596b332ddd86",
+      "published_sha256": "42c1e5753011ea2b81c02c520abfe543839103b36d651302ab7a3994d5ea688a",
+      "original_size_bytes": 6246,
+      "published_size_bytes": 6232,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e24184659ec4cfd27424e5c6cc85611f302c6238/docs/drop_entry_bb/X_TENS1-CSF-SMOOTH-R2.md",
+      "edits": [
+        {
+          "line": 25,
+          "original": "| csf_smooth | /root/tp-agent/work/m26894（当前树，滤波在 2d/27） | fe3d13b64 | 1 | sdaa_csf_smooth_1795279052 | runs/csf_smooth/result.json |\n",
+          "published": "| csf_smooth | `<worktree>`（当前树，滤波在 2d/27） | fe3d13b64 | 1 | sdaa_csf_smooth_1795279052 | runs/csf_smooth/result.json |\n"
+        }
+      ]
+    },
+    "docs/drop_entry_bb/X_DE-X-SURV1-MMREVIEW.md": {
+      "original_sha256": "d6331d3067589de338f957af626d335c655b160e78305956c42b330d4b91da2e",
+      "published_sha256": "36cdddcb2ac28e1e72de8a337e8dc10f4ea86041905f7635561ee87c4fbb21e1",
+      "original_size_bytes": 26968,
+      "published_size_bytes": 26964,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e24184659ec4cfd27424e5c6cc85611f302c6238/docs/drop_entry_bb/X_DE-X-SURV1-MMREVIEW.md",
+      "edits": [
+        {
+          "line": 98,
+          "original": "| **M3** | **HSD 比例控制** | 术语**章程未定义** | — | — | **WITHHELD_UNDEFINED_TERM**：`BB/NEXT/TRACK_COMB_W1.md` 无 \"HSD\"；`/root/tp-agent/drop_entry` 全目录 grep \"HSD\" **零命中** ⇒ 本卡不臆造模型。仓内**最近邻**的\"比例控制面\"是：气相密度 `free_surface_lbm.py:992` `rho_gas`、浮力比 `multiphase.py:1266-1267`、EOS 共存密度比 `pseudopotential_edm3d.py:504` `maxwell_coexistence`、黏度比 `two_phase_viscosity.py:142` `viscosity_ratio_from_tau` |\n",
+          "published": "| **M3** | **HSD 比例控制** | 术语**章程未定义** | — | — | **WITHHELD_UNDEFINED_TERM**：`BB/NEXT/TRACK_COMB_W1.md` 无 \"HSD\"；`<platform>/drop_entry` 全目录 grep \"HSD\" **零命中** ⇒ 本卡不臆造模型。仓内**最近邻**的\"比例控制面\"是：气相密度 `free_surface_lbm.py:992` `rho_gas`、浮力比 `multiphase.py:1266-1267`、EOS 共存密度比 `pseudopotential_edm3d.py:504` `maxwell_coexistence`、黏度比 `two_phase_viscosity.py:142` `viscosity_ratio_from_tau` |\n"
+        }
+      ]
+    }
+  },
+  "scientific_acceptance": "not_evaluated"
+}

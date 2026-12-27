@@ -1,0 +1,21 @@
+[
+ {
+  "tag": "W10S_ckpt_t24_w16",
+  "L": 240,
+  "steps": 10,
+  "form": "split",
+  "world": 16,
+  "threads": 24,
+  "bind": null,
+  "fd": null,
+  "fd_rel": null,
+  "sdf": null,
+  "fwd_steps": 0,
+  "timeout_s": 400,
+  "checkpoint": true,
+  "world_size": 16,
+  "sdf_dtype": "float32",
+  "error": "RuntimeError('no rank produced a result (return codes [-9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9])')",
+  "wall_s": 44.560537815093994
+ }
+]

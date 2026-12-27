@@ -22,7 +22,7 @@
 | 臂 | 运行树 | commit | 卡 | 容器 | 工件 |
 |---|---|---|---|---|---|
 | ctrl | /tmp/tens1_ctrl_tree（当前树；2d/27 两文件恢复 32349e84e~1 预滤波态，kappa_smooth 计数=0；core free_surface_lbm.py 与主树 diff 恒等） | fe3d13b64（树 HEAD；/tmp 非 git 目录故 run.log 记 dirty） | 0 | sdaa_ctrl_1795279023 | runs/ctrl/result.json |
-| csf_smooth | /root/tp-agent/work/m26894（当前树，滤波在 2d/27） | fe3d13b64 | 1 | sdaa_csf_smooth_1795279052 | runs/csf_smooth/result.json |
+| csf_smooth | `<worktree>`（当前树，滤波在 2d/27） | fe3d13b64 | 1 | sdaa_csf_smooth_1795279052 | runs/csf_smooth/result.json |
 
 ## 3. ctrl 锚检查（位级）
 | 锚量 | 锚值 | ctrl 实测 | 判定 |

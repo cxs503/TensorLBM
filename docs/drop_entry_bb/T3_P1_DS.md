@@ -15,7 +15,7 @@
 
 ## 4. 成本（最小验证跑·可直跑命令行）
 ```
-cd /root/tp-agent/work/m26270
+cd <worktree>
 python benchmarks/water_entry/single_drop/free_surface_probe.py \
   --cells 8 --speed 0.04 --gap 0.4 --simple-exchange \
   --out runs/simple8.json

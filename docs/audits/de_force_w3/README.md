@@ -1,7 +1,7 @@
 # DE-NXT-FORCE-W3 · 力评估与边界专线设计卡（编排单，不跑仿真）
 
-主交付：`docs/audits/de_force_w3/TRACK_FORCE_W3.md`（= `/root/tp-agent/drop_entry/BB/NEXT/TRACK_FORCE_W3.md`，机器解析格式，2 臂 + 预登记）。
-设计过程与假说更新史：`docs/audits/de_force_w3/design_draft.md`（= `/root/tp-agent/drop_entry/BB/tmp/DE-NXT-FORCE-W3.draft.md`）。
+主交付：`docs/audits/de_force_w3/TRACK_FORCE_W3.md`（= `<platform>/drop_entry/BB/NEXT/TRACK_FORCE_W3.md`，机器解析格式，2 臂 + 预登记）。
+设计过程与假说更新史：`docs/audits/de_force_w3/design_draft.md`（= `<platform>/drop_entry/BB/tmp/DE-NXT-FORCE-W3.draft.md`）。
 证据图与数字：`artifacts/de_force_w3/fig_force_w3.png`、`artifacts/de_force_w3/numbers.json`、`artifacts/de_force_w3/make_fig.py`（数字程序化提取自 `BB/X/*.md` 定谳卡 + `benchmarks/water_entry/single_drop/fig5_experiment.csv`，零手抄）。
 报告：`artifacts/de_force_w3/build_report.py` → `/tmp/report.json`，`publish_report.py` 负责登录与投递（平台报告 id=22733）。
 

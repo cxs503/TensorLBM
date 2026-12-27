@@ -1074,8 +1074,10 @@ The [shell BFL analytic diagnostic follow-up](migrations/octree-shell-bfl-analyt
 The [octree analytic driver placement ledger](migrations/octree-analytic-driver-retirement-2026-12-13.json) relocates the historic analytic CLI to the same archive. Both parent-field modes preserved the reduced CPU outputs and the existing scientific criteria.
 
 The [concurrent CPU evidence ledger](migrations/concurrent-cpu-evidence-ownership-2026-12-27.json)
-indexes the SUBOFF gradient, CPU build compatibility, and small-K GEMM deliveries while
-preserving the 127 published evidence paths and their original bytes.
+indexes the SUBOFF gradient, CPU build, small-K GEMM and NUMA-sharded AD deliveries.
+It preserves the 157 published evidence paths and original bytes. The
+[PATH-CLEAN1 revision ledger](migrations/path-clean1-published-revisions-2026-12-27.json)
+records the four portable published copies and their exact historical fingerprints.
 
 The [historical engineering evidence ownership ledger](migrations/engineering-evidence-ownership-2026-12-01.json) associates 140 previously unassigned original evidence assets with eleven distinct archive-only case scopes, and explicitly classifies one CI process record as non-benchmark. Original published paths, raw verdicts and bytes remain unchanged; a separate real CPU checkpoint/restart software replay is recorded without scientific promotion.
 

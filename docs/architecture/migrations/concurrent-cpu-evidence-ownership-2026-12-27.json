@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_main": "abc7fae8588c7bdc8e22851d64a87956d9e79552",
-  "base_main_tree": "92015e6e67c52f0b1653e50edc295d1e2e96d6d1",
+  "base_main": "e9cd2282bef17cedf1ef344c9646b80d8f44ad30",
+  "base_main_tree": "a52b52a45f4aab4b303ccb6bafb5133c714a0d7d",
   "top_level_directories_before": [
     ".github",
     "app",
@@ -32,7 +32,8 @@
   "published_report_sha256": {
     "docs/suboff_ad_fp32_gradient.md": "f7b3f0fc1358d677ada596c4bf38da22b2780b0bf44bb481e3862befee6a5146",
     "docs/cpu_build_compat_matrix.md": "728703557a5e37476690be2d8b72179dcfcccccb8b14bcbaab3cb347e2d7de2b",
-    "docs/small_k_gemm.md": "174b8ead07f5cf4992fa7bfb2efd4e4a4462f9a158c997db5365a32628cf71ab"
+    "docs/small_k_gemm.md": "174b8ead07f5cf4992fa7bfb2efd4e4a4462f9a158c997db5365a32628cf71ab",
+    "docs/suboff_ad_shard.md": "f2ea4007f26ef3bd22e1a1f34caa2a4114f76702c08379eef46901993e062569"
   },
   "cases": {
     "campaign:suboff_ad_fp32_gradient_history": {
@@ -49,6 +50,11 @@
       "manifest": "benchmarks/small_k_gemm_cpu_history/benchmark_case.json",
       "results": 39,
       "evidence": 27
+    },
+    "campaign:suboff_ad_numa_shard_history": {
+      "manifest": "benchmarks/suboff_ad_numa_shard_history/benchmark_case.json",
+      "results": 11,
+      "evidence": 19
     }
   },
   "entries": [
@@ -1194,6 +1200,276 @@
       "git_blob": "86ab71228a83e812ac8237624682a16635c46a9a",
       "sha256": "6c032bd3eea21d9840565973483c49dddcb45ddbfcb07a604fb4f25498e1a3fa",
       "size_bytes": 128
+    },
+    {
+      "path": "docs/evidence/ad_shard1/equivalence_container.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "c18a65caa6ae93afe609e225fa87e20ea100d35d",
+      "sha256": "c9e659bf924dde8b2f2c9696eea4274a9e180b3cc857f7a7acf31570f8c4a8d0",
+      "size_bytes": 16140
+    },
+    {
+      "path": "docs/evidence/ad_shard1/equivalence_container_fp32sdf.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "4688f300cf4805bb667114afbc7606e57b2a8f51",
+      "sha256": "e8845031091045f1e6c9d4324322927db48151823ae74719a971253d0412b039",
+      "size_bytes": 16014
+    },
+    {
+      "path": "docs/evidence/ad_shard1/jobs.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "1be42acbf82ddc8cf1c37c5e2633183e4afec60f",
+      "sha256": "804540ec32e52ea85bd0d925d62ac4e184b90ba000ca28624503c5b908a1abac",
+      "size_bytes": 6079
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1p_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "d401c9c571a37a8abc562e670a7aff9e45b33023",
+      "sha256": "8940824996bd1738f9123a5b0c01bed7d9cf591b2bb5fb2e424668c73525000d",
+      "size_bytes": 94
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1p_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "77d9aff0cd13ca9319933bc7d8a6e379de764ebc",
+      "sha256": "f6deb6ca371888002dece72c689b6f253e47867a31aaa82a5e0f5787d1b36415",
+      "size_bytes": 518
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1q_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "efc82a22c4c88531bda0726a1b47b530d805efc2",
+      "sha256": "ee23938ba0cdf96103c8364423aa99f994929f44461b555a29f375ca60bc84ac",
+      "size_bytes": 94
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1q_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "55ca8cab769801fa6c16c04b286a3da0f26fc3cc",
+      "sha256": "323b514e522c0eb7cf99a9d3f41d6c522438219a1e127bf122296c3b6db9449c",
+      "size_bytes": 517
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1r_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "2fe8197dc31eb040243c4b48b9d5a4faf5ed6828",
+      "sha256": "ee993ad0ab4a93a667e97284cdca68cf6da8bf056da6749872552ec1639817d2",
+      "size_bytes": 94
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1r_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "2318462e9d374c1c8c6e2aaea78792391a57b4e3",
+      "sha256": "a6adcc37c50c24164ecad838d66918eb1c32bd6e05519efbbf2b771dc1283d2e",
+      "size_bytes": 518
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1s_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "5a51e42f6499473b26c5cb493b4d2f7a87d1f9f0",
+      "sha256": "f2c17a4f1be1959a053a831bda1d86364d96686775360b55b560c8c9a10d19f0",
+      "size_bytes": 94
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1s_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "af0b7afee86eec307e28776d424e9cd4e0b105a5",
+      "sha256": "348d68add3e17228bc5bbb0dfccf6712ffa3fdcefd06993c4211cbbfd8489b08",
+      "size_bytes": 517
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1t_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "03f76af5025d6c839404925f92e303b208f1be22",
+      "sha256": "1ff6045afa3611f0a23b0b9525ef439d8ee828180696db8bb96a05c079e5c688",
+      "size_bytes": 93
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1t_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "2b7fbeaf64dfa365eb00fb69ee23c861e5ea6d82",
+      "sha256": "d5717ed0c2621da206592af4cc6f5004e5417df5849f29a2c7d4f13562af20ef",
+      "size_bytes": 517
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1u_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "c71d1776e4a92a85ddfac3633108efdabe6e66cc",
+      "sha256": "c0d1dab92da680efd6e7a1eb3de5cc20d591fc40386058e5ee3af50a69fdd85e",
+      "size_bytes": 94
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p1u_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "62f8751fbe4813b0912963160cb76c80e1afbc74",
+      "sha256": "158ded31ecd7ab1d6bdf3a7b98efe97af3460c24154f3b4316f5e6deb773ba58",
+      "size_bytes": 516
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p2h_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "ad7318e60b3a7791780f111d4b20262b3dcdb63d",
+      "sha256": "d6a9741c64b1b5430bbb825a521e99229e51ea809ab598c02d89a4e474854557",
+      "size_bytes": 95
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p2h_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "33b43c7efc712773309e99588b9a55edafc5bf82",
+      "sha256": "7e1353b493a292013854ebd3781fc1ce41ba395e71e64cc8f550fb87aa703b8b",
+      "size_bytes": 518
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p2i_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "04c29ff945ff38837f838ac9d3d0675fa8ff4a8e",
+      "sha256": "ae998a7809375ab3aa3a0c41bbbd373977c579a40a02f4a128849ad1b04cdada",
+      "size_bytes": 95
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p2i_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "16b8a37f5095f9e139566424f458c1d006d5e93b",
+      "sha256": "6e19da0cdc258077fd669bf175e4bbfc847f7199d56eaa845eb8863e41d0118d",
+      "size_bytes": 517
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p2j_after.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "6704b1afaa982a9f2f23a5f4cc03fccbb32b59b4",
+      "sha256": "dad18b74b9ea2355ef60474d9c0d482ec75ff4218b48393ea55a9ee26ae1fc49",
+      "size_bytes": 94
+    },
+    {
+      "path": "docs/evidence/ad_shard1/node_p2j_before.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "06002c0f420b90e67bd981b49f23599dbbacb65d",
+      "sha256": "b0f73de4e8eb18c51c4d587eec6ab71ea9a6829f53376e8f85d097cb541235a4",
+      "size_bytes": 517
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p1p.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "9a246743f7c48f897ddd27bf2f7f59bdbd59d0cb",
+      "sha256": "75fdcefe407d4cf863199b145bdf15666a5710e5d7e5a1300c78d3e5bf5dddb3",
+      "size_bytes": 10045
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p1q.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "51520c9d3dc3e122779f4441cf4a3b66ca3529c7",
+      "sha256": "583f11137822bca75143bcb5d180a6c66ececab1721c725507659fa9513cd531",
+      "size_bytes": 10079
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p1r.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "12ee7f9e5212af4dc0050ccaf80787730df5fa24",
+      "sha256": "95979e7d60874ecd3c3790ca2cc0108c9e2e20878a13d993e5c0facb13651cd3",
+      "size_bytes": 11637
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p1s.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "35f8acf06236bd6c62530e62f2e78bcda6573fbe",
+      "sha256": "e3e40f81f181c6f4680d5bb0d1b298a0594b09e94097e5fa0f3e875da305cd01",
+      "size_bytes": 11298
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p1t.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "4714fbb1f77c58cc163fb48a3e19720a5a73495e",
+      "sha256": "9e20d53049840694daf134c790373fd92bb4cf93d02fda2777765792da84db4b",
+      "size_bytes": 17035
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p1u.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "eacf7a4f535c23159f78bd2b5aff0a55cba2dc78",
+      "sha256": "29d6193af0666cfce60e5491ffe736f580c7f45db7a9c1f4925b987a9419979e",
+      "size_bytes": 10458
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p2h.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "f594d6f8afe90e9162b0b99c546dc7a2d4c62990",
+      "sha256": "4414f54579e65a420f29f9c5f360b9fca68c927b8705485cf45b0e13f45a8bfe",
+      "size_bytes": 6180
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p2i.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "32658dcba545e0bef165e9a9df5867daedb8baba",
+      "sha256": "e1ef49de6e7026ed68eef54b54c73636362fdf0a718fa755328827c0192eb630",
+      "size_bytes": 6090
+    },
+    {
+      "path": "docs/evidence/ad_shard1/runs_p2j.json",
+      "case_id": "campaign:suboff_ad_numa_shard_history",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "a7f12315573777c6c23732d978ef754ee2c10a22",
+      "sha256": "8e3a24f1262b04245d3830fdec38cc4b56c65ce5702739075402e38f2671bf31",
+      "size_bytes": 453
     }
   ],
   "format_only_files": [
@@ -1251,6 +1527,21 @@
       "path": "tests/test_suboff_fast_dist.py",
       "original_sha256": "de595908f3d9c455b93e4ff35b4eaacd3273ed78eccafd94305be6d2b09479e1",
       "formatted_sha256": "0f181ac54d9fdf50985d23ad650ada548fbe8513ff95671ff8fe35417ca02d98"
+    },
+    {
+      "path": "examples/suboff_ad_shard.py",
+      "original_sha256": "73f9406c896916e6be71442b7025a49c01f9089951aea9c64845302114cf0b95",
+      "formatted_sha256": "888b6358b7b6f4750d08f1f130974ab5cf286e70168c1eb1af9df194a918e859"
+    },
+    {
+      "path": "src/tensorlbm/suboff_ad_shard.py",
+      "original_sha256": "b474a86e21273d8f63351591c846c9131fa73dba700ba27066cd8dfe833f1e11",
+      "formatted_sha256": "806e7f594d21e3fc7198030c68d9dd9c316e854c6d0717ab425d8fa349af7e47"
+    },
+    {
+      "path": "tests/test_suboff_ad_shard.py",
+      "original_sha256": "ec246a7afe21f377655edce5c3703a343e65a947fd2a3718eb9e351e50891b7e",
+      "formatted_sha256": "cb32d9a4b3dee88bfd704057a8477330604121ccb721c7e04ab11537a8020517"
     }
   ],
   "format_verification": "Python AST equality including ordered type-ignore tags. Type-ignore line numbers differ after formatting.",
@@ -1260,5 +1551,6 @@
     "sha256": "cb5caba489d1d77f320691d83e39e796f25e9f3bbf04418050576e8ce3e531ac"
   },
   "scientific_acceptance": "not_evaluated",
-  "initial_base_main": "98aeec6618172c1987b3b5df7a12ba07b9960742"
+  "initial_base_main": "98aeec6618172c1987b3b5df7a12ba07b9960742",
+  "previous_base_main": "abc7fae8588c7bdc8e22851d64a87956d9e79552"
 }
