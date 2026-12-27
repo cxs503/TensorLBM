@@ -50,7 +50,9 @@ def read_stat() -> dict[int, tuple[int, int]]:
     return out
 
 
-def domain_busy(prev: dict[int, tuple[int, int]], cur: dict[int, tuple[int, int]], domains: dict[int, list[int]]) -> dict[int, float | None]:
+def domain_busy(
+    prev: dict[int, tuple[int, int]], cur: dict[int, tuple[int, int]], domains: dict[int, list[int]]
+) -> dict[int, float | None]:
     out: dict[int, float | None] = {}
     for d, cpus in domains.items():
         busy = tot = 0
@@ -87,15 +89,28 @@ def main() -> int:
             vals = [r["domains"].get(d) for r in state["series"] if r["domains"].get(d) is not None]
             means[str(d)] = round(sum(vals) / len(vals), 4) if vals else None
         with open(a.out, "w") as fh:
-            json.dump({"tag": a.tag, "interval": a.interval, "n_samples": len(state["series"]),
-                       "final": final, "domain_mean_busy": means,
-                       "domain_cpus": {str(d): len(c) for d, c in sorted(domains.items())},
-                       "n_cpus": sum(len(c) for c in domains.values()),
-                       "series": state["series"]}, fh)
+            json.dump(
+                {
+                    "tag": a.tag,
+                    "interval": a.interval,
+                    "n_samples": len(state["series"]),
+                    "final": final,
+                    "domain_mean_busy": means,
+                    "domain_cpus": {str(d): len(c) for d, c in sorted(domains.items())},
+                    "n_cpus": sum(len(c) for c in domains.values()),
+                    "series": state["series"],
+                },
+                fh,
+            )
 
     def dump(signum=None, frame=None):  # noqa: ANN001 - signal handler
         cur = read_stat()
-        state["series"].append({"t": round(time.time() - state["t0"], 2), "domains": domain_busy(state["prev"], cur, domains)})
+        state["series"].append(
+            {
+                "t": round(time.time() - state["t0"], 2),
+                "domains": domain_busy(state["prev"], cur, domains),
+            }
+        )
         write(final=True)
         sys.exit(0)
 
@@ -104,7 +119,12 @@ def main() -> int:
     while True:
         time.sleep(a.interval)
         cur = read_stat()
-        state["series"].append({"t": round(time.time() - state["t0"], 2), "domains": domain_busy(state["prev"], cur, domains)})
+        state["series"].append(
+            {
+                "t": round(time.time() - state["t0"], 2),
+                "domains": domain_busy(state["prev"], cur, domains),
+            }
+        )
         state["prev"] = cur
         write()
 

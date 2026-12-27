@@ -15,8 +15,9 @@ import sys
 import numpy as np
 import pytest
 
-DEMO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "examples", "hybrid_compute_demo")
+DEMO = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "examples", "hybrid_compute_demo"
+)
 if DEMO not in sys.path:
     sys.path.insert(0, DEMO)
 
@@ -58,8 +59,7 @@ def test_plan_is_well_formed(kind):
     assert len(seen) == sum(make_plan.PRESETS[kind]["alloc"])
 
     # the surrogate may only depend on dumped design points
-    dumped = {it["id"] for it in plan["items"]
-              if it["type"] == "fwd" and it["params"].get("dump")}
+    dumped = {it["id"] for it in plan["items"] if it["type"] == "fwd" and it["params"].get("dump")}
     for it in plan["items"]:
         if it["type"] == "nn":
             assert dumped, "nn item without dumped design points"
@@ -93,8 +93,7 @@ def _cmds(plan):
     os.environ.setdefault("PYB", sys.executable)
     out = {}
     for it in plan["items"]:
-        out[it["id"]] = orchestrator.build_cmd(it, plan["groups"][it["group"]],
-                                               "/out", "/data")
+        out[it["id"]] = orchestrator.build_cmd(it, plan["groups"][it["group"]], "/out", "/data")
     return out
 
 
@@ -142,10 +141,16 @@ def test_refill_batches_are_deterministic_and_undumped():
 
 def test_write_design_records_only_dumped_items(tmp_path):
     items = {
-        "a": {"id": "a", "type": "fwd", "params": {"dump": True, "eps": 0.5, "u_in": 0.06,
-                                                   "L": 40.0, "steps": 500}},
-        "b": {"id": "b", "type": "fwd", "params": {"dump": False, "eps": 0.3, "u_in": 0.04,
-                                                   "L": 40.0, "steps": 500}},
+        "a": {
+            "id": "a",
+            "type": "fwd",
+            "params": {"dump": True, "eps": 0.5, "u_in": 0.06, "L": 40.0, "steps": 500},
+        },
+        "b": {
+            "id": "b",
+            "type": "fwd",
+            "params": {"dump": False, "eps": 0.3, "u_in": 0.04, "L": 40.0, "steps": 500},
+        },
         "c": {"id": "c", "type": "ad", "params": {"L": 40.0}},
     }
     orchestrator.write_design(str(tmp_path), items)
@@ -161,9 +166,19 @@ def test_nn_data_prep_downsamples_and_removes(tmp_path):
     rng = np.random.default_rng(0)
     np.save(final, rng.random((19, 16, 16, 32), dtype=np.float32))
     out = tmp_path / "feat_x.npy"
-    rc = subprocess.call([sys.executable, os.path.join(DEMO, "nn_data_prep.py"),
-                          "--final", str(final), "--out", str(out), "--down", "8"],
-                         stdout=subprocess.DEVNULL)
+    rc = subprocess.call(
+        [
+            sys.executable,
+            os.path.join(DEMO, "nn_data_prep.py"),
+            "--final",
+            str(final),
+            "--out",
+            str(out),
+            "--down",
+            "8",
+        ],
+        stdout=subprocess.DEVNULL,
+    )
     assert rc == 0
     feat = np.load(out)
     assert feat.shape == (512,)
@@ -173,9 +188,18 @@ def test_nn_data_prep_downsamples_and_removes(tmp_path):
 def test_nn_data_prep_rejects_bad_shape(tmp_path):
     final = tmp_path / "final_y.npy"
     np.save(final, np.zeros((4, 4), dtype=np.float32))
-    rc = subprocess.call([sys.executable, os.path.join(DEMO, "nn_data_prep.py"),
-                          "--final", str(final), "--out", str(tmp_path / "f.npy")],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    rc = subprocess.call(
+        [
+            sys.executable,
+            os.path.join(DEMO, "nn_data_prep.py"),
+            "--final",
+            str(final),
+            "--out",
+            str(tmp_path / "f.npy"),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
     assert rc != 0
 
 
@@ -187,13 +211,19 @@ def _write_dataset(tmp_path, tags=("a", "b", "c", "d", "e"), steps=6, d=8):
     design = {}
     rng = np.random.default_rng(1)
     for i, tag in enumerate(tags):
-        np.save(data / ("feat_%s.npy" % tag), rng.random(d ** 3).astype(np.float32))
+        np.save(data / ("feat_%s.npy" % tag), rng.random(d**3).astype(np.float32))
         with open(fx / ("fx_%s.txt" % tag), "w") as fh:
             fh.write("# step fx fy fz\n")
             for s in range(1, steps + 1):
                 fh.write("%d %.7e 0.0 0.0\n" % (s, 1.0 + 0.1 * i + 0.01 * s))
-        design[tag] = {"eps": 0.3 + 0.1 * i, "u_in": 0.04, "re": 1000.0, "rho0": 1.0,
-                       "L": 40.0, "steps": steps}
+        design[tag] = {
+            "eps": 0.3 + 0.1 * i,
+            "u_in": 0.04,
+            "re": 1000.0,
+            "rho0": 1.0,
+            "L": 40.0,
+            "steps": steps,
+        }
     json.dump(design, open(data / "design.json", "w"))
     return str(data), str(fx), design
 
@@ -249,11 +279,22 @@ def test_verify_detects_a_difference(tmp_path):
 # --------------------------------------------------------------------------- #
 # The tokens are assembled from parts on purpose: this file is itself scanned by
 # the repository gate for site-specific strings, and a literal list would trip it.
-FORBIDDEN = tuple("".join(parts) for parts in (
-    ("/", "home", "/"), ("/", "root", "/"), ("/", "tmp", "/"), ("tp", "-agent"),
-    ("root", "@"), ("CCS", "_"), ("module", " load"), ("ea", "pp"), ("cn", "14"),
-    ("ling", "sheng"), ("Don", "au"),
-))
+FORBIDDEN = tuple(
+    "".join(parts)
+    for parts in (
+        ("/", "home", "/"),
+        ("/", "root", "/"),
+        ("/", "tmp", "/"),
+        ("tp", "-agent"),
+        ("root", "@"),
+        ("CCS", "_"),
+        ("module", " load"),
+        ("ea", "pp"),
+        ("cn", "14"),
+        ("ling", "sheng"),
+        ("Don", "au"),
+    )
+)
 
 
 def test_demo_files_are_site_neutral():
@@ -268,8 +309,9 @@ def test_demo_files_are_site_neutral():
     assert not bad, "site specific tokens in demo files: %s" % bad
 
 
-@pytest.mark.parametrize("script", ["hyb_p1.sh", "hyb_p1b.sh", "hyb_p2.sh", "hyb_p2s.sh",
-                                    "hyb_p2f.sh", "pyc_wrapper.sh"])
+@pytest.mark.parametrize(
+    "script", ["hyb_p1.sh", "hyb_p1b.sh", "hyb_p2.sh", "hyb_p2s.sh", "hyb_p2f.sh", "pyc_wrapper.sh"]
+)
 def test_shell_scripts_parse(script):
     rc = subprocess.call(["bash", "-n", os.path.join(DEMO, script)])
     assert rc == 0

@@ -18,8 +18,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-COLORS = {"solo": "#888888", "conc_r1": "#1f77b4", "conc_r2": "#2ca02c",
-          "conc_r3": "#d62728"}
+COLORS = {"solo": "#888888", "conc_r1": "#1f77b4", "conc_r2": "#2ca02c", "conc_r3": "#d62728"}
 
 
 def load(path: str):
@@ -52,8 +51,9 @@ def fig_utilisation(ev: str, out_dir: str, png: bool, dpi: int = 140) -> bool:
                 continue
             xs = sorted(series, key=lambda k: int(k))
             mean = [sum(series[b].values()) / max(1, len(series[b])) for b in xs]
-            ax.plot([int(b) * 10 for b in xs], mean, label=phase,
-                    color=COLORS.get(phase), linewidth=1.4)
+            ax.plot(
+                [int(b) * 10 for b in xs], mean, label=phase, color=COLORS.get(phase), linewidth=1.4
+            )
         ax.set_title("scale: %s" % s, fontsize=10)
         ax.set_xlabel("time in the window (s)")
         ax.set_ylabel("mean busy fraction of the sampled domains")

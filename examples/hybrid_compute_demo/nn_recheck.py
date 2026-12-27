@@ -46,16 +46,34 @@ def main() -> int:
         if init:
             p["init_weights"] = os.path.join(a.out_dir, init)
         outd = os.path.join(a.out_dir, it["id"])
-        cmd = [py, os.path.join(HERE, "nn_surrogate.py"),
-               "--data-dir", a.data_dir, "--fx-dir", a.fx_dir, "--out-dir", outd,
-               "--epochs", str(p["epochs"]), "--threads", str(a.threads),
-               "--dtype", p["dtype"], "--seed", str(p.get("seed", 7))]
+        cmd = [
+            py,
+            os.path.join(HERE, "nn_surrogate.py"),
+            "--data-dir",
+            a.data_dir,
+            "--fx-dir",
+            a.fx_dir,
+            "--out-dir",
+            outd,
+            "--epochs",
+            str(p["epochs"]),
+            "--threads",
+            str(a.threads),
+            "--dtype",
+            p["dtype"],
+            "--seed",
+            str(p.get("seed", 7)),
+        ]
         if p.get("init_weights"):
             cmd += ["--init-weights", p["init_weights"]]
         with open(os.path.join(a.out_dir, "recheck_%s.log" % it["id"]), "w") as lf:
             rc = subprocess.call(
                 ["numactl", "--cpunodebind=%s" % a.domains, "--membind=%s" % a.domains] + cmd,
-                stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=REPO)
+                stdout=lf,
+                stderr=subprocess.STDOUT,
+                env=env,
+                cwd=REPO,
+            )
         entry = {"rc": rc}
         ws = os.path.join(a.out_dir, it["id"], "weights_%s.npz" % p["dtype"])
         wc = os.path.join(a.conc_dir, it["id"], "weights_%s.npz" % p["dtype"])
@@ -69,7 +87,11 @@ def main() -> int:
     rec["weights_pass"] = bool(worst <= rec["gate"])
     with open(a.out, "w") as fh:
         json.dump(rec, fh, indent=1)
-    print("NN_RECHECK %s" % json.dumps({"weight_max_delta": worst, "weights_pass": rec["weights_pass"]}), flush=True)
+    print(
+        "NN_RECHECK %s"
+        % json.dumps({"weight_max_delta": worst, "weights_pass": rec["weights_pass"]}),
+        flush=True,
+    )
     return 0
 
 

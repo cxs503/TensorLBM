@@ -1,10 +1,11 @@
 # Validation matrix — reference vs got (generated, zero hand-copy)
 
-generated: 2026-12-27T08:58:14Z | matrix v1.2 | **passed 8 / failed 3 / pending 1**
+generated: 2026-12-27T09:51:54Z | matrix v1.2 | **passed 8 / failed 3 / pending 1**
 
 Gate: |err| <= tol at every gated level AND the level series converges (span <= declared max_span_pct; monotone where required)
 
 Every number below is read from the case artifact and judged by `criteria.py`; the reference column carries its in-repo anchor and the sha256 of the file the anchor was read from.
+Unavailable values appear as — (null in JSON).
 
 ## Per-level comparison
 
@@ -18,8 +19,8 @@ Every number below is read from the case artifact and judged by `criteria.py`; t
 | `cylinder_re100` | cylinder | st_err_pct | D64 | — | -2.4 | -2.4 | 3 | yes | **passed** |
 | `sphere_re100` | sphere | cd | D40 | 1.09173 | 1.12198 | 2.77076 | 3 | yes | **passed** |
 | `sphere_re100` | sphere | cd | D60 | 1.09173 | 1.11946 | 2.54009 | 3 | yes | **passed** |
-| `channel_turb_re180` | channel | uplus_rms_err_pct | coarse | — | nan | nan | 3 | NO | **failed** |
-| `channel_turb_re180` | channel | uplus_rms_err_pct | fine | — | nan | nan | 3 | NO | **failed** |
+| `channel_turb_re180` | channel | uplus_rms_err_pct | coarse | — | — | — | 3 | NO | **failed** |
+| `channel_turb_re180` | channel | uplus_rms_err_pct | fine | — | — | — | 3 | NO | **failed** |
 | `taylor_green_2d` | taylor_green | gamma_e | first-half | 0.00061685 | 0.000616395 | -0.0738252 | 1 | yes | **passed** |
 | `taylor_green_2d` | taylor_green | gamma_e | second-half | 0.00061685 | 0.00061673 | -0.0195285 | 1 | yes | **passed** |
 | `static_droplet_laplace_ci` | static_droplet | laplace_max_dev_pct | R=8/12/16 | — | 0.821534 | 0.821534 | 3 | yes | **passed** |
@@ -59,7 +60,7 @@ Every number below is read from the case artifact and judged by `criteria.py`; t
 | `cylinder_re100` | cd_err_pct | 1.53 → 2.55 | 1.02 | 3 | no | yes |
 | `cylinder_re100` | st_err_pct | 0.7 → 2.4 | 1.7 | 3.5 | no | yes |
 | `sphere_re100` | cd | 1.12198 → 1.11946 | 0.0025184 | 3 | yes | yes |
-| `channel_turb_re180` | uplus_rms_err_pct | nan → nan | nan | 3 | no | NO |
+| `channel_turb_re180` | uplus_rms_err_pct | — → — | — | 3 | no | NO |
 | `taylor_green_2d` | gamma_e | 0.000616395 → 0.00061673 | 3.3493e-07 | 1 | no | yes |
 | `static_droplet_laplace_ci` | laplace_max_dev_pct | 0.821534 → 0.591709 | 0.229825 | 3 | yes | yes |
 | `static_droplet_laplace_ci` | sigma_pair_dev_pct | 0.258157 → 0.258157 | 1.2379e-14 | 3 | yes | yes |

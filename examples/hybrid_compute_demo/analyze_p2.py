@@ -35,8 +35,11 @@ def sampler_util(sampler_path: str) -> dict:
         "n_domains": len(busy),
         "n_cpus": n_cpus,
         "mean_busy": round(sum(busy.values()) / len(busy), 4) if busy else None,
-        "cpu_weighted_busy": (round(sum(busy[k] * cpus.get(k, 0) for k in busy) / n_cpus, 4)
-                              if busy and n_cpus else None),
+        "cpu_weighted_busy": (
+            round(sum(busy[k] * cpus.get(k, 0) for k in busy) / n_cpus, 4)
+            if busy and n_cpus
+            else None
+        ),
         "min_busy": min(busy.values()) if busy else None,
         "max_busy": max(busy.values()) if busy else None,
         "per_domain": {str(k): v for k, v in sorted(busy.items())},
@@ -56,8 +59,10 @@ def series_buckets(series: list, bucket: float = 10.0, max_buckets: int = 180) -
             acc.setdefault(str(b), {}).setdefault(str(d), []).append(float(v))
     out = {}
     for b in sorted(acc, key=lambda x: int(x))[:max_buckets]:
-        out[b] = {d: round(sum(v) / len(v), 3)
-                  for d, v in sorted(acc[b].items(), key=lambda kv: int(kv[0]))}
+        out[b] = {
+            d: round(sum(v) / len(v), 3)
+            for d, v in sorted(acc[b].items(), key=lambda kv: int(kv[0]))
+        }
     return out
 
 
@@ -119,7 +124,9 @@ def ad_timing(log_path: str) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--base", required=True, help="p2f dir (solo/, conc_rN/, verify.json, weight_cmp.json)")
+    ap.add_argument(
+        "--base", required=True, help="p2f dir (solo/, conc_rN/, verify.json, weight_cmp.json)"
+    )
     ap.add_argument("--p1b", default="", help="p1b calibration dir")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -177,13 +184,19 @@ def main() -> int:
             cap = group_capacity(util, dom)
             if not cap:
                 continue
-            vals = [r["cpu_s"] / (cap * r["wall_s"]) for r in rows
-                    if r.get("group") == g and r.get("wall_s") and r.get("cpu_s") is not None]
+            vals = [
+                r["cpu_s"] / (cap * r["wall_s"])
+                for r in rows
+                if r.get("group") == g and r.get("wall_s") and r.get("cpu_s") is not None
+            ]
             if vals:
                 ph["item_core_efficiency"][g] = {
-                    "n": len(vals), "capacity_cores": cap,
+                    "n": len(vals),
+                    "capacity_cores": cap,
                     "median": round(sorted(vals)[len(vals) // 2], 4),
-                    "min": round(min(vals), 4), "max": round(max(vals), 4)}
+                    "min": round(min(vals), 4),
+                    "max": round(max(vals), 4),
+                }
 
     # gates
     ver = load(os.path.join(base, "verify.json"))
@@ -205,8 +218,11 @@ def main() -> int:
                     if line.startswith("SRES "):
                         try:
                             r = json.loads(line[5:])
-                            cal["fwd_L%d" % L] = {"mlups": r.get("mlups"), "n_cells": r.get("n_cells"),
-                                                  "wall_s": r.get("wall_s")}
+                            cal["fwd_L%d" % L] = {
+                                "mlups": r.get("mlups"),
+                                "n_cells": r.get("n_cells"),
+                                "wall_s": r.get("wall_s"),
+                            }
                         except json.JSONDecodeError:
                             pass
                         break
@@ -241,8 +257,11 @@ def main() -> int:
             # useful work proxy: n_ok items (same item list in both phases)
             ws = sg["n_ok"] / sg["wall_s"]
             wc = cg["n_ok"] / cg["wall_s"]
-            e[g] = {"solo_items_per_s": round(ws, 6), "conc_items_per_s": round(wc, 6),
-                    "efficiency": round(wc / ws, 4) if ws else None}
+            e[g] = {
+                "solo_items_per_s": round(ws, 6),
+                "conc_items_per_s": round(wc, 6),
+                "efficiency": round(wc / ws, 4) if ws else None,
+            }
         eff[phase] = e
     rec["effective_efficiency"] = eff
 
@@ -257,11 +276,24 @@ def main() -> int:
                 s_it = solo["items"].get(iid)
                 if not s_it or not s_it.get("wall_s") or not it.get("wall_s"):
                     continue
-                t = "fwd" if iid.startswith("fwd_") else ("ad" if iid.startswith("ad_") else
-                                                         ("nn" if iid.startswith("nn_") else "eval"))
+                t = (
+                    "fwd"
+                    if iid.startswith("fwd_")
+                    else (
+                        "ad"
+                        if iid.startswith("ad_")
+                        else ("nn" if iid.startswith("nn_") else "eval")
+                    )
+                )
                 by_type.setdefault(t, []).append(it["wall_s"] / s_it["wall_s"])
-            inter[phase] = {t: {"n": len(v), "median_wall_ratio": round(sorted(v)[len(v) // 2], 4),
-                                "max_wall_ratio": round(max(v), 4)} for t, v in sorted(by_type.items())}
+            inter[phase] = {
+                t: {
+                    "n": len(v),
+                    "median_wall_ratio": round(sorted(v)[len(v) // 2], 4),
+                    "max_wall_ratio": round(max(v), 4),
+                }
+                for t, v in sorted(by_type.items())
+            }
     rec["interference"] = inter
 
     # waste ledger (core-seconds) from the sampled per-domain CPU counts

@@ -1,6 +1,6 @@
 {
   "kind": "tensorlbm.validation_matrix.benchmark_table/v1",
-  "generated_utc": "2026-12-27T08:58:14Z",
+  "generated_utc": "2026-12-27T09:51:54Z",
   "matrix_version": "1.2",
   "gate": "|err| <= tol at every gated level AND the level series converges (span <= declared max_span_pct; monotone where required)",
   "counts": {
@@ -266,8 +266,8 @@
           "metric": "uplus_rms_err_pct",
           "level": "coarse",
           "reference": null,
-          "got": NaN,
-          "err_pct": NaN,
+          "got": null,
+          "err_pct": null,
           "tol_pct": 3.0,
           "gated": true,
           "pass": false
@@ -276,8 +276,8 @@
           "metric": "uplus_rms_err_pct",
           "level": "fine",
           "reference": null,
-          "got": NaN,
-          "err_pct": NaN,
+          "got": null,
+          "err_pct": null,
           "tol_pct": 3.0,
           "gated": true,
           "pass": false
@@ -287,11 +287,11 @@
         {
           "metric": "uplus_rms_err_pct",
           "errors_abs_pct": [
-            NaN,
-            NaN
+            null,
+            null
           ],
           "max_span_pct": 3.0,
-          "span_pct": NaN,
+          "span_pct": null,
           "monotone": false,
           "require_monotone": false,
           "span_ok": false,

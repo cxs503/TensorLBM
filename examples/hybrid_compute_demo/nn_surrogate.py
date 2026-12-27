@@ -81,7 +81,11 @@ def split_by_tag(tags: np.ndarray, design: dict):
     n_blind = max(1, n // 5)
     n_val = max(1, n // 5)
     blind = set(all_tags[-n_blind:])
-    val = set(all_tags[-n_blind - n_val : -n_blind]) if n > n_blind + n_val else set(all_tags[-n_blind - 1 : -n_blind])
+    val = (
+        set(all_tags[-n_blind - n_val : -n_blind])
+        if n > n_blind + n_val
+        else set(all_tags[-n_blind - 1 : -n_blind])
+    )
     train = [t for t in all_tags if t not in blind and t not in val]
     idx = {k: [] for k in ("train", "val", "blind")}
     for i, t in enumerate(tags):
@@ -104,8 +108,18 @@ def make_mlp(in_dim: int) -> torch.nn.Module:
     )
 
 
-def train_one(dtype: torch.dtype, Xtr, Ytr, Xval, Yval, Xbl, Ybl, epochs: int, seed: int,
-              init_weights: str = "") -> dict:
+def train_one(
+    dtype: torch.dtype,
+    Xtr,
+    Ytr,
+    Xval,
+    Yval,
+    Xbl,
+    Ybl,
+    epochs: int,
+    seed: int,
+    init_weights: str = "",
+) -> dict:
     torch.manual_seed(seed)
     model = make_mlp(Xtr.shape[1]).to(dtype=dtype)
     if init_weights:
@@ -161,7 +175,9 @@ def main() -> int:
     ap.add_argument("--threads", type=int, default=37)
     ap.add_argument("--dtype", default="both", choices=["fp32", "bf16", "both"])
     ap.add_argument("--init-weights", default="", help="npz state_dict to continue training from")
-    ap.add_argument("--data-tags", default="", help="comma separated design-point tags (default: all)")
+    ap.add_argument(
+        "--data-tags", default="", help="comma separated design-point tags (default: all)"
+    )
     ap.add_argument("--fx-dir", default="", help="dir holding fx_<tag>.txt (default: data dir)")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
@@ -192,8 +208,11 @@ def main() -> int:
         "threads": a.threads,
         "epochs": a.epochs,
     }
-    dtypes = {"fp32": (torch.float32, "fp32"), "bf16": (torch.bfloat16, "bf16"),
-              "both": ((torch.float32, "fp32"), (torch.bfloat16, "bf16"))}[a.dtype]
+    dtypes = {
+        "fp32": (torch.float32, "fp32"),
+        "bf16": (torch.bfloat16, "bf16"),
+        "both": ((torch.float32, "fp32"), (torch.bfloat16, "bf16")),
+    }[a.dtype]
     if isinstance(dtypes, tuple):
         dtypes = (dtypes,)
     for dtype, name in dtypes:
@@ -201,7 +220,11 @@ def main() -> int:
         w = r.pop("weights")
         np.savez(os.path.join(a.out_dir, "weights_%s.npz" % name), **w)
         out[name] = {k: v for k, v in r.items()}
-        print("NN %s: train_s=%.3f val_rmse=%.4e blind_rmse=%.4e" % (name, r["train_s"], r["val_rmse"], r["blind_rmse"]), flush=True)
+        print(
+            "NN %s: train_s=%.3f val_rmse=%.4e blind_rmse=%.4e"
+            % (name, r["train_s"], r["val_rmse"], r["blind_rmse"]),
+            flush=True,
+        )
 
     # BF16 validity gate: faster AND holdout error <= 1.1x FP32 (only when both trained)
     if "fp32" in out and "bf16" in out:
@@ -216,7 +239,11 @@ def main() -> int:
     with open(os.path.join(a.out_dir, "nn_result.json"), "w") as fh:
         json.dump(out, fh, indent=1)
     if "bf16_effective" in out:
-        print("NN result: bf16_effective=%s faster=%s err_ok=%s speedup=%.3f err_ratio=%.4f" % (out["bf16_effective"], faster, err_ok, out["bf16_speedup"], out["bf16_err_ratio"]), flush=True)
+        print(
+            "NN result: bf16_effective=%s faster=%s err_ok=%s speedup=%.3f err_ratio=%.4f"
+            % (out["bf16_effective"], faster, err_ok, out["bf16_speedup"], out["bf16_err_ratio"]),
+            flush=True,
+        )
     else:
         print("NN result: single-dtype run (%s)" % a.dtype, flush=True)
     return 0

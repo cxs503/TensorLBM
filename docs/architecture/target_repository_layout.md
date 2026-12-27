@@ -1227,6 +1227,10 @@ The [m30182 wall-shear ledger](migrations/m30182-wall-shear-intake-2026-12-10.js
 places the private publisher with the historical audit and registers both
 preserved summaries. The raw cluster result and two plots remain unavailable.
 
+The [P106W2-N01 microbubble figure ledger](migrations/p106w2-n01-microbubble-figures-2026-12-27.json)
+records the historical renderer, its published report URL, and its unavailable original input.
+It also records format-only CI repairs for the concurrent hybrid-compute delivery.
+
 The [P16-N7 LNG wind-load renderer ledger](migrations/p16-n7-lng-wind-load-renderer-2026-12-27.json)
 records the relocated offline renderer and preserves the published report bytes.
 The original campaign inputs required for regeneration are absent from the base tree.
