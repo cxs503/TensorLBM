@@ -51,7 +51,7 @@
         "sha256": "c1dad541bc62656ec38db1fc48c0e1c6d04b6b5f755bbb30f78d0dd66348f3c1",
         "bytes": 948
       },
-      "references": "No maintained caller. Previous manifest rows for the reused root path refer to earlier source revisions.",
+      "references": "No maintained caller. The CSV still indexes the earlier m33183 revision of this reused root path. This ledger identifies the distinct m35627 object by its source main commit and blob.",
       "compatibility": "Use bash with an explicit readable report JSON and TENSOR_REPORT_TOKEN. TENSOR_REPORT_BASE_URL defaults to the original localhost service. The historical credential-bearing blob is identified by revision and checksum."
     }
   ],
