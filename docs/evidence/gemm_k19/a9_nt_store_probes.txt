@@ -1,0 +1,13 @@
+== non-temporal store probes 04:06:40
+CC1_VARIANT1 FAIL: /tmp/cc0rOS0J.s:24: Error: operand 1 must be a floating-point register -- `stnp z0.d,z1.d,[x0]'
+CC1_VARIANT2 FAIL: /tmp/ccStHr8t.s:24: Error: operand 1 must be a floating-point register -- `stnp z0.d,z1.d,[x0,#0,MUL VL]'
+CC1_VARIANT3 FAIL: /tmp/cchma4c1.s:24: Error: operand 1 must be a floating-point register -- `stnp z0.d,z1.d,[x0]'
+CC1_VARIANT4 FAIL: /tmp/ccfm76B7.s:24: Error: operand 1 must be a floating-point register -- `stnp z0.d,z1.d,[x0,#0,MUL VL]'
+CC1_VARIANT5 FAIL: /tmp/ccMDoGpy.s:24: Error: operand 1 must be a floating-point register -- `stnp z0.d,z1.d,[x0]'
+cc2_ok=yes
+CC2_VARIANT1 FAIL: ntprobe.c:21:69: error: invalid operand for instruction
+CC2_VARIANT2 FAIL: ntprobe.c:21:69: error: invalid operand for instruction
+CC2_VARIANT3 FAIL: ntprobe.c:21:69: error: invalid operand for instruction
+CC2_VARIANT4 FAIL: ntprobe.c:21:69: error: invalid operand for instruction
+CC2_VARIANT5 FAIL: ntprobe.c:21:69: error: invalid operand for instruction
+chosen variant: none

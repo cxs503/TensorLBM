@@ -1,0 +1,2 @@
+{'available': True, 'sve': False, 'nt_store': False, 'prefetch': False}
+error: None

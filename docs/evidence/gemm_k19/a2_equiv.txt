@@ -1,0 +1,4 @@
+build_info {'available': True, 'sve': False, 'nt_store': False, 'prefetch': False}
+worst rel vs torch.mm torch.float64 3.500416941881574e-16
+worst rel vs torch.mm torch.float32 1.6855595674769575e-07
+# (the collision part of that run failed in the harness script, not in the kernel; fixed in job a3)

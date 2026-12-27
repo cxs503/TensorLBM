@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "processes": 16,
+  "threads_per_process": 37
+ },
+ "results": [
+  {
+   "dtype": "float32",
+   "name": "packed M@[f;rho;J;K]",
+   "R": 19,
+   "K": 29,
+   "N": 1690000,
+   "domains": 16,
+   "torch_aggregate_gbs": 10.732640934590101,
+   "kernel_aggregate_gbs": 12.534735433509082,
+   "ratio": 1.1679078346049043,
+   "torch_ms_median": 28.69875601027161,
+   "kernel_ms_median": 24.724379007238895
+  },
+  {
+   "dtype": "float64",
+   "name": "packed M@[f;rho;J;K]",
+   "R": 19,
+   "K": 29,
+   "N": 1690000,
+   "domains": 16,
+   "torch_aggregate_gbs": 19.239074956419703,
+   "kernel_aggregate_gbs": 19.29034634883791,
+   "ratio": 1.002664961414951,
+   "torch_ms_median": 36.59661699202843,
+   "kernel_ms_median": 37.903568998444825
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+BW arrays_gb=1.50 threads=37 GBps=285

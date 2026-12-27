@@ -1,0 +1,11 @@
+build_info {'available': True, 'sve': True, 'nt_store': False, 'prefetch': False, 'sme': True, 'axpy': False, 'grouped_axpy': False}
+case torch.float64 K 4 R 4 N 8
+   rel 0.0
+case torch.float64 K 4 R 4 N 64
+   rel 10.382630328792505
+case torch.float64 K 4 R 4 N 1000
+   rel 109.971094249918
+case torch.float64 K 4 R 4 N 65536
+Fatal Python error: Segmentation fault
+
+Current thread 0x0000400010a88160 (most recent call first):

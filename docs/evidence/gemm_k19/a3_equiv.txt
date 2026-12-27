@@ -1,0 +1,7 @@
+build_info {'available': True, 'sve': True, 'nt_store': False, 'prefetch': False, 'sme': False, 'axpy': False} attempts 0
+worst rel vs torch.mm torch.float64 3.500416941881574e-16
+worst rel vs torch.mm torch.float32 1.6855595674769575e-07
+collision torch.float64 split False fwd rel 0.0 vjp rel 0.0
+collision torch.float64 split True fwd rel 0.0 vjp rel 0.0
+collision torch.float32 split False fwd rel 0.0 vjp rel 0.0
+collision torch.float32 split True fwd rel 0.0 vjp rel 0.0

@@ -1,0 +1,6 @@
+stnp 0
+fmla 24
+ld1d 0
+ld1w 0
+dup 16
+whilelt 0
