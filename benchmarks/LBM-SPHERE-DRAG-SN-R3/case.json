@@ -1,0 +1,50 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-R3",
+  "title": "球 Re=100 阻力——Schiller-Naumann 关联校验（R3 集群重跑）",
+  "physics": "D3Q19 BGK 球绕流 Re=100，BFL（Boundary Force Ledger）动量交换台账测 Cd，对标 Schiller-Naumann 关联式。R3 轮：使用已修复的 BFL 力核 + 8D×7D×7D 域（1.6% 阻塞）+ tau=0.56/u_in=0.05/nu=0.02 参数，12000 步（阻力在 ~8000 步收敛）。",
+  "params": {
+    "D": 40,
+    "Re": 100,
+    "tau": 0.56,
+    "u_in": 0.05,
+    "nu_lb": 0.02,
+    "steps": 12000,
+    "domain": "320 x 280 x 280 (8D x 7D x 7D), far-field BC, BFL interpolated smooth wall",
+    "lattice": "D3Q19",
+    "collision": "BGK",
+    "warmup_frac": 0.5,
+    "blockage_pct": 1.6,
+    "force_method": "BFL (Boundary Force Ledger, tensorlbm.bfl_common.bfl_force_ledger_sparse)",
+    "sample_window_frac": 0.2
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0917310910948732,
+      "value_spec_original": 1.087,
+      "source": "Clift, R., Grace, J. R., & Weber, M. E. (1978). Bubbles, Drops, and Particles. Academic Press. p. 93, Table 3.2 (Schiller-Naumann correlation for sphere drag). Cd = 24/Re * (1 + 0.15*Re^0.687) at Re=100.",
+      "locator": "p. 93, Eq. 3.18 (Schiller-Naumann)",
+      "quantity": "Cd",
+      "verification_note": "R3 参考值核对：规格原值 1.087 与其自身给出的 Schiller-Naumann 公式 24/Re*(1+0.15*Re^0.687) 在 Re=100 的精确值 1.0917310910948732 不一致（低 0.43%）。按任务规程以核对值为准：本单判级用 1.0917310910948732（= 仓内已验证档 LBM-SPHERE-DRAG-SN-RE100 的同一参考值，mission 30330 round 3 PASS）。1.087 视为 Clift 表值舍入，两值均在 8% 容差内不改变判级。"
+    }
+  ],
+  "tolerance": {
+    "note": "8% tolerance per anchor; R2 verified tier (D=40/D=60) got Cd=1.122/+1.119 (+2.77%/+2.54%), well within 8% and even 3% gate",
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-R3/run.py --D 40 --Re 100 --steps 12000 --device cpu --threads 128",
+  "compute_estimate": "~65 min CPU (128 threads, loongarch64; submit to cluster queue)",
+  "r3_context": {
+    "r1": "FAIL — naive Ladd MEM 力核系统偏差 + 100 步瞬态 + 19.6% 阻塞（mission 31022 round 1）",
+    "r2": "FAIL (honest) — 根因修复入库（BFL 力核 + 8D×7D×7D 域 + 12000 步），但 cj9418 在节点 git checkout 阶段即失败（分支 agent/m31022 不在 GitHub，pathspec 错误），队列却记 succeeded/rc=0 —— 假成功，全量跑从未执行（mission 31022 round 2）",
+    "r3": "m35437: stage_dir 直传工作树代码集群重跑；cj16039 撞 7200s 墙钟上限，远端孤儿进程后续被杀且未写出结果文件（结果丢失）",
+    "r3_1": "m35553（本单）: 第一次全量判级跑 cj16215（a100 GPU 12000 步完成）得 Cd=0.6966（-36.2%）→ FAIL。根因 A（主因）= run.py 固体掩码用单元中心(i+0.5)判固、BFL q 场用节点位置(整数 i)判固，两约定相差半格，2173 个表面单元不一致（996 个幽灵单元被 BFL 当墙、自身按流体演化）→ 边界部分泄漏/有效滑移 → 阻力系统性偏低（0.697/1.122=0.621≈Stokes 滑移比 2/3）。根因 B（次因）= 球心硬编码 cx=nx/2=160（3.5D/3.5D），规格与已验证档 W8-A 均为 cx=up*D+R=140（3D/4D）。修正=build_sphere_solid 改整数节点约定 + cx=up*D+R（与 W8-A 几何完全一致）；另加 --ckpt_every/--resume/--out_dir 检查点续跑（化解 7200s 墙钟）与 --device auto 节点自适应。回归测试 tests/test_lbm_sphere_drag_sn_r3.py（3 passed；修前 2 项失败）。3000 步 GPU 冒烟（cj16244）Cd=1.1635，与 W8-A 同点 1.1612 轨迹一致 → 全量判级跑 cj16247。"
+  },
+  "fix_r3_1": {
+    "what": "benchmarks/LBM-SPHERE-DRAG-SN-R3/run.py: (A) build_sphere_solid 固体掩码改整数节点约定（与 tensorlbm.interpolated_bc.compute_q_sphere 一致，消除半格偏移的泄漏边界）；(B) 球心 cx=up*D+R（3D/4D 前后距，与已验证档 W8-A 几何一致）；(C) --ckpt_every/--resume/--out_dir 检查点续跑；(D) --device auto 节点自适应",
+    "why": "第一次全量跑 Cd=0.6966（-36.2%）vs 已验证档 W8-A 同参数同域 Cd=1.1224；速度场切片证明流场正常（非失稳），几何审计发现掩码/q 场约定不一致（2173 单元）",
+    "regression_test": "tests/test_lbm_sphere_drag_sn_r3.py（3 passed）: test_solid_mask_matches_q_field_convention（修前 mismatch>0 失败/修后 0 通过）+ test_resume_reproduces_continuous_run（修前 unrecognized arguments 失败/修后逐位一致）+ test_resume_rejects_config_mismatch",
+    "physics_change": "无（仅几何约定与运行器机制；碰撞/边界/力核/参数均未动）"
+  }
+}
