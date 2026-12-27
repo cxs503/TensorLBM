@@ -61,6 +61,6 @@ CROSS已读：TRACK_RELX_W1（PHASE-TAU 处方+预登记）、GAS1-GASVISC（分
 ## 7. 复现
 - 模型：`src/tensorlbm/free_surface_lbm.py::free_surface_step(iface_tau_dose=...)` + `benchmarks/water_entry/single_drop/free_surface_probe.py`（--iface-tau-dose / phase_tau_dose.json，默认关）
 - 单测：`PYTHONPATH=src:. python3 -m pytest tests/test_iface_tau_dose.py -q` → 4 passed（位级不变/掩膜局部性/稳定底/剂量通道）
-- 车道：`python3 tools/sdaa_fs_probe_pt.py launch|poll|collect --arm <臂名> --tree <臂树> --steps 10000`（臂树=src+benchmarks 拷贝+phase_tau_dose.json；共享包装器 /root/tp-agent/cluster/sdaa_fs_probe.py 协议不变）
+- 车道：`python3 tools/sdaa_fs_probe_pt.py launch|poll|collect --arm <臂名> --tree <臂树> --steps 10000`（臂树=src+benchmarks 拷贝+phase_tau_dose.json；共享包装器 `<platform>`/cluster/sdaa_fs_probe.py 协议不变）
 - 工件：`runs/<臂名>/{result.json,run.log}`、`runs/phasetau_summary.json`、`runs/phasetau_depth_time.png`
 - 分析/出图：`python3 benchmarks/water_entry/single_drop/phasetau_analyze.py runs`、`phasetau_figures.py`、`phasetau_report.py`（数字程序化注入，零手抄）

@@ -223,7 +223,7 @@
     "continue_proposals": 6
   },
   "raw_evidence": {
-    "artifacts_dir": "/root/tp-agent/artifacts/TensorLBM/ledger-audit-ledlbm/",
+    "artifacts_dir": "<platform>/artifacts/TensorLBM/ledger-audit-ledlbm/",
     "cluster_jobs": [
       "cj14610 (full pytest, FAILED at staging: git clone 300s timeout on node m22, infra not test)",
       "cj14611 (full pytest resubmit, 16 cores, 7200s cap, queued position 1, 2026-12-21)"

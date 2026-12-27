@@ -14,7 +14,7 @@
 
 - 探针（read-only，不改内核）：`closure_point()` 每步在基准同 ROI（半径 1.5n 圆柱）内找与大气（headspace，自顶播种）连通的气→液 floor 交点的最深者，亚胞位置 z = k + (φ_k−0.5)/(φ_k−φ_{k+1})；`_closure_summary()` 取深度峰后第一个上移步为 t_close，该步垂向速度为 U_close（向上为正）。轴约定：轴 0 指向上，小索引=深。
 - 抢救补丁三处实现缺陷最小修复（预测/判据未动）：①cav_closure 门控独立化；②上移判据 z>prev_z（原 z<prev_z 与轴约定相反）；③headspace_mask 导入缺失。
-- 车道：SDAA 太初卡共享 wrapper /root/tp-agent/cluster/sdaa_fs_probe.py（坑⑧ 禁裸跑），commit 488ff9408。
+- 车道：SDAA 太初卡共享 wrapper `<platform>`/cluster/sdaa_fs_probe.py（坑⑧ 禁裸跑），commit 488ff9408。
 - 臂：diag2_ctrl（探针关）+ diag2_cavclse（探针开），各 1 臂，不重跑取最好。
 
 ## 3. 计算结果（数字表，程序化注入）

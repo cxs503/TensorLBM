@@ -150,20 +150,20 @@ u_lower(h) = u_upper(h),  ν_lower·u_lower'(h) = ν_upper·u_upper'(h)
 
 ### 复现命令
 ```bash
-cd /root/tp-agent/work/m33619
+cd <worktree>
 PYTHONPATH=src:. python3 benchmarks/LBM-MCMP-POISEUILLE-M5/run.py \
     --M 5 --ny 33 --steps 30000 --out runs/mcmp_poiseuille_m5_qw36_final.json
 ```
 
 ### 解析解验证命令
 ```bash
-cd /root/tp-agent/work/m33619
+cd <worktree>
 python3 benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw36/derive_analytical_v2.py
 ```
 
 ### 壁面校准命令
 ```bash
-cd /root/tp-agent/work/m33619
+cd <worktree>
 PYTHONPATH=src:. python3 -c "
 from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import run_case
 rec = run_case(ny=33, nx=4, half=16, tau_lower=1.0, tau_upper=3.0,
