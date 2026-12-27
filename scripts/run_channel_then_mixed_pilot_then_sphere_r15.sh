@@ -39,5 +39,5 @@ pilot_status=$?
 set -e
 echo "mixed-precision SUBOFF pilot exit status: $pilot_status"
 
-exec scripts/run_sphere_v9_corrected_bfl_family_level.sh \
+exec benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh \
   R15 "$gpu" "$sphere_result_dir"

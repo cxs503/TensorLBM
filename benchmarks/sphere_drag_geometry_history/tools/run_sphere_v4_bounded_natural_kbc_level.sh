@@ -9,5 +9,5 @@ export TENSORLBM_COLLISION_CHUNK_CELLS=262144
 export TENSORLBM_COMPILE_NATURAL_KBC=1
 export TENSORLBM_SPONGE_INLET=1
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-exec "$root/scripts/run_sphere_v3_equivalent_level.sh" "$@"
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
+exec "$root/benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh" "$@"

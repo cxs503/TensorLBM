@@ -6,7 +6,7 @@ if [[ $# != 1 ]]; then
   exit 2
 fi
 result_dir=$1
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python}
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
 inputs=(

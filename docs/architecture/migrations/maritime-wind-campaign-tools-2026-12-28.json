@@ -261,5 +261,13 @@
     "tracked_scripts_after": 178,
     "top_level_directories_before": 11,
     "top_level_directories_after": 11
+  },
+  "superseding_main_integration": {
+    "main_commit": "a89dbb86459ae1f45918929be6494e1bd6efb1db",
+    "main_tree": "7b8d53b833871bdb389adb7ef71e417ca0f8c2a3",
+    "tracked_scripts_before": 163,
+    "tracked_scripts_after": 157,
+    "top_level_directories_before": 11,
+    "top_level_directories_after": 11
   }
 }

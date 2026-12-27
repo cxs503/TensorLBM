@@ -36,5 +36,5 @@ if not bool(result["acceptance"].get("population_health_target_met")):
     raise SystemExit("SUBOFF v30 failed population health; refusing queued launch")
 PY
 
-exec scripts/run_sphere_v9_corrected_bfl_family_level.sh \
+exec benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh \
   R12 "$gpu" "$sphere_result_dir"

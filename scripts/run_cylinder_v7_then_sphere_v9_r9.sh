@@ -36,5 +36,5 @@ assessment=results/cylinder_collision_sensitivity/cylinder-v6-v7-planar-causal-a
   --intervention collision_model \
   --output "$assessment"
 
-exec scripts/run_sphere_v9_corrected_bfl_family_level.sh \
+exec benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh \
   R9 "$gpu" "$sphere_result_dir"

@@ -28,7 +28,7 @@ if [[ -n $wait_pid_list ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 if [[ -n ${TENSORLBM_PYTHON:-} ]]; then
   python=$TENSORLBM_PYTHON
 elif [[ -x $root/.venv/bin/python ]]; then

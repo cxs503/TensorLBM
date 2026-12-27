@@ -1388,6 +1388,11 @@ and relocated path. It registers the incomplete oscillating-cylinder round,
 the conflicting suspension results and the SUBOFF L=240 performance receipts
 under their respective case owners. Historical verdicts retain their scope.
 
+The [projected-pressure launcher placement ledger](migrations/sphere-projected-pressure-launcher-placement-2026-12-28.json)
+places the four sphere V10 launchers and assessment watchers with their case.
+The record includes source checksums, command mappings and the prerequisites
+for GPU replay. The historical R9 rejection still governs use of the observer.
+
 The [force-assessor placement ledger](migrations/force-assessor-placement-2026-12-27.json)
 moves three read-only assessors out of the shared scripts directory and into
 the sphere geometry and SUBOFF high-Re case histories. Maintained launchers
@@ -1407,3 +1412,9 @@ places seven L256/L384/L512 campaign scripts with the flat-plate case and the
 dependent V45 gate with the SUBOFF high-Re case. The ledger records the
 original checksums, relocated commands and matching result prerequisites.
 The CUDA runs and the original assessment inputs remain outside this migration.
+
+The [sphere V3–V9 launcher ledger](migrations/sphere-v3-v9-launcher-placement-2026-12-28.json)
+places the grid, domain, inlet and corrected-BFL launchers and assessors
+with their historical Benchmark. The four cross-case queue commands retain
+their paths and target the relocated V9 launcher. Published evidence and
+numerical settings retain their original scope.
