@@ -1383,3 +1383,11 @@ moves three read-only assessors out of the shared scripts directory and into
 the sphere geometry and SUBOFF high-Re case histories. Maintained launchers
 and test imports point to their owning cases. The original input pairs and
 sphere checkpoint are still required for a campaign replay.
+
+The [m35627 and AMR P1 governance ledger](migrations/m35627-amr-p1-governance-2026-12-27.json)
+places the historical m35627 report publisher under development and records
+its original checksum. The archived command accepts an explicit report file
+and a bearer token supplied by the caller. The
+[AMR P1 archive](../../benchmarks/amr_block_p1_history/README.md) indexes the
+five original evidence files at their published paths. The Re=100
+refined-shell comparison and SUBOFF validation are still outstanding.

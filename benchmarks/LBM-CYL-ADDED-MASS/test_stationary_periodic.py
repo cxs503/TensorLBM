@@ -13,7 +13,7 @@ _SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from tensorlbm.d2q9 import C, W, OPPOSITE, equilibrium, macroscopic
+from tensorlbm.d2q9 import OPPOSITE, C, equilibrium
 from tensorlbm.solver import collide_bgk, stream
 
 
@@ -25,7 +25,9 @@ def bounce_back_cells(f: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
     return torch.where(mask.unsqueeze(0), f[opp], f)
 
 
-def compute_obstacle_forces(f: torch.Tensor, obstacle_mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+def compute_obstacle_forces(
+    f: torch.Tensor, obstacle_mask: torch.Tensor
+) -> tuple[torch.Tensor, torch.Tensor]:
     """Momentum-exchange drag and lift forces on a stationary obstacle."""
     c = C.to(dtype=f.dtype, device=f.device)
     cx = c[:, 0].view(9, 1, 1)
@@ -36,7 +38,9 @@ def compute_obstacle_forces(f: torch.Tensor, obstacle_mask: torch.Tensor) -> tup
     return fx, fy
 
 
-def cylinder_mask(nx: int, ny: int, cx: float, cy: float, radius: float, device: torch.device) -> torch.Tensor:
+def cylinder_mask(
+    nx: int, ny: int, cx: float, cy: float, radius: float, device: torch.device
+) -> torch.Tensor:
     """Boolean mask for circular obstacle in a 2D grid."""
     yy, xx = torch.meshgrid(
         torch.arange(ny, device=device, dtype=torch.float32),
@@ -112,6 +116,7 @@ def main():
     except Exception as e:
         print(f"  FAILED: {e}")
         import traceback
+
         traceback.print_exc()
 
     return 0

@@ -13,7 +13,7 @@ _SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from tensorlbm.d2q9 import C, W, OPPOSITE, equilibrium, macroscopic
+from tensorlbm.d2q9 import equilibrium
 from tensorlbm.solver import collide_bgk, stream
 
 
@@ -73,6 +73,7 @@ def main():
     except Exception as e:
         print(f"  FAILED: {e}")
         import traceback
+
         traceback.print_exc()
 
     return 0

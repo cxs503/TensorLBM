@@ -72,7 +72,7 @@ from dataclasses import dataclass, field
 
 import torch
 
-from .d3q19 import C, W
+from .d3q19 import C
 
 __all__ = [
     "Box",
@@ -133,7 +133,11 @@ def d3q19_equilibrium(rho: torch.Tensor, j: torch.Tensor) -> torch.Tensor:
     u = (j / rho).reshape(3, -1)
     cu = c @ u
     usq = (u * u).sum(dim=0)
-    out = w.reshape(19, 1) * rho.reshape(1, -1) * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * usq.reshape(1, -1))
+    out = (
+        w.reshape(19, 1)
+        * rho.reshape(1, -1)
+        * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * usq.reshape(1, -1))
+    )
     return out.reshape((19, *shape))
 
 
@@ -382,7 +386,9 @@ class BlockAMR:
             b = self.box
             full = (b.z0, b.z1, b.y0, b.y1, b.x0, b.x1) == (0, self.nz, 0, self.ny, 0, self.nx)
             if not (full and all(self.config.periodic)):
-                raise ValueError("fine_periodic ghost mode requires a block covering a periodic domain")
+                raise ValueError(
+                    "fine_periodic ghost mode requires a block covering a periodic domain"
+                )
 
     # -- geometry -----------------------------------------------------------
     def _build_geometry(self) -> None:
@@ -594,7 +600,6 @@ class BlockAMR:
                     cell = (hz, hy, hx)
                     for i in range(1, 19):
                         cx_i, cy_i, cz_i = (int(v) for v in c[i])
-                        step = (cz_i, cy_i, cx_i)
                         nxt = (hz + cz_i, hy + cy_i, hx + cx_i)
                         src = (hz - cz_i, hy - cy_i, hx - cx_i)
                         if not self._in_domain(nxt) or not self._in_domain(src):
@@ -604,7 +609,9 @@ class BlockAMR:
                                 (t[0] - cz_i, t[1] - cy_i, t[2] - cx_i)
                                 for t in children(cell)
                                 if self._fine_in_array((t[0] - cz_i, t[1] - cy_i, t[2] - cx_i))
-                                and not self._fine_is_interior((t[0] - cz_i, t[1] - cy_i, t[2] - cx_i))
+                                and not self._fine_is_interior(
+                                    (t[0] - cz_i, t[1] - cy_i, t[2] - cx_i)
+                                )
                             ]
                             if rows:
                                 gid = len(in_group_link)
@@ -620,7 +627,9 @@ class BlockAMR:
                                 t
                                 for t in children(cell)
                                 if self._fine_in_array((t[0] + cz_i, t[1] + cy_i, t[2] + cx_i))
-                                and not self._fine_is_interior((t[0] + cz_i, t[1] + cy_i, t[2] + cx_i))
+                                and not self._fine_is_interior(
+                                    (t[0] + cz_i, t[1] + cy_i, t[2] + cx_i)
+                                )
                             ]
                             if rows:
                                 gid = len(out_group_link)
@@ -646,7 +655,9 @@ class BlockAMR:
         self._out_group_n = torch.tensor(out_group_n, dtype=torch.float64, device=dev)
 
     # -- interface operators ------------------------------------------------
-    def _interpolate(self, coarse_f: torch.Tensor, plan: tuple[torch.Tensor, torch.Tensor]) -> torch.Tensor:
+    def _interpolate(
+        self, coarse_f: torch.Tensor, plan: tuple[torch.Tensor, torch.Tensor]
+    ) -> torch.Tensor:
         idx, w = plan
         flat = coarse_f.reshape(19, -1)
         out = torch.zeros((19, idx.shape[1]), dtype=self.dtype, device=self.device)
@@ -677,7 +688,9 @@ class BlockAMR:
         out[:, self._ghost_flat] = ghost_values
         return out.reshape(19, *self.fine_shape)
 
-    def _coarse_for_ghost(self, coarse_outside: torch.Tensor, fine_state: torch.Tensor) -> torch.Tensor:
+    def _coarse_for_ghost(
+        self, coarse_outside: torch.Tensor, fine_state: torch.Tensor
+    ) -> torch.Tensor:
         """Coarse field for the ghost interpolation: hole = restricted fine state.
 
         The trilinear stencil of a ghost cell reaches into the hole, whose
@@ -687,7 +700,9 @@ class BlockAMR:
         """
         b = self.box
         out = coarse_outside.clone()
-        out[:, b.z0 : b.z1, b.y0 : b.y1, b.x0 : b.x1] = self._restrict(fine_state, post_collision=False)
+        out[:, b.z0 : b.z1, b.y0 : b.y1, b.x0 : b.x1] = self._restrict(
+            fine_state, post_collision=False
+        )
         return out
 
     def _restrict(self, fine_f: torch.Tensor, post_collision: bool = True) -> torch.Tensor:
@@ -851,7 +866,9 @@ class BlockAMR:
             # both ghost layers are built before the substeps so that the
             # link-local correction can be applied to the pair
             ghost1 = self._scatter_ghost(
-                self._ghost_post(self._prolong_ghost(self._coarse_for_ghost(coarse_before, self.fine)))
+                self._ghost_post(
+                    self._prolong_ghost(self._coarse_for_ghost(coarse_before, self.fine))
+                )
             )
             coarse_mid = 0.5 * (coarse_before + coarse_next)
             ghost2 = self._scatter_ghost(
@@ -870,7 +887,9 @@ class BlockAMR:
             # time and the restricted fine state at t + dt_c/2, which is only
             # available after substep 1 (the streamed hole cells are garbage)
             ghost1 = self._scatter_ghost(
-                self._ghost_post(self._prolong_ghost(self._coarse_for_ghost(coarse_before, self.fine)))
+                self._ghost_post(
+                    self._prolong_ghost(self._coarse_for_ghost(coarse_before, self.fine))
+                )
             )
             fine_post1 = self._collide_fine(self.fine)
             fine1 = self._stream_fine(fine_post1, ghost1)
@@ -1020,7 +1039,9 @@ class BlockAMR:
         if self.fine_solid is not None:
             fmask = ~self.fine_solid[1:-1, 1:-1, 1:-1]
             mass += float(rho_f[fmask].sum(dtype=torch.float64)) / 8.0
-            mom = mom + torch.stack([j_f[d][fmask].sum(dtype=torch.float64) for d in range(3)]) / 8.0
+            mom = (
+                mom + torch.stack([j_f[d][fmask].sum(dtype=torch.float64) for d in range(3)]) / 8.0
+            )
         else:
             mass += float(rho_f.sum(dtype=torch.float64)) / 8.0
             mom = mom + torch.stack([j_f.sum(dtype=torch.float64) for d in range(3)]) / 8.0
@@ -1081,7 +1102,9 @@ class BlockAMR:
         inner = fine_inner.to(device=self.device, dtype=self.dtype)
         if self.fine_solid is not None:
             rest = self.w.reshape(19, *([1] * 3))
-            inner = torch.where(self.fine_solid[1:-1, 1:-1, 1:-1].unsqueeze(0), rest.expand_as(inner), inner)
+            inner = torch.where(
+                self.fine_solid[1:-1, 1:-1, 1:-1].unsqueeze(0), rest.expand_as(inner), inner
+            )
         self.fine = torch.zeros_like(self.fine)
         self.fine[:, 1:-1, 1:-1, 1:-1] = inner
         self.fine[:, self.fine_ghost] = self.w.reshape(19, 1)

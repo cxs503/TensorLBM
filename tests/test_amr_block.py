@@ -86,7 +86,9 @@ def _tg_velocity(
     if not with_density:
         return u
     pressure = (
-        0.25 * u0 * u0
+        0.25
+        * u0
+        * u0
         * (torch.cos(2 * k * xx) + torch.cos(2 * k * yy))
         * torch.cos(k * zz) ** 2
         * decay
@@ -291,7 +293,6 @@ def _block_vs_uniform_fine(nc: int, box: Box, steps: int) -> dict[str, float]:
     same sub-volume of a uniform fine grid after ``steps`` coarse steps."""
     tau_c = 0.8
     tau_f = convective_tau(tau_c)
-    nu_c = (tau_c - 0.5) / 3.0
     amr = _interior_block_setup(nc=nc, box=box, tau_c=tau_c)
     fine_ref = _equilibrium(
         *_tg_velocity((2 * nc, 2 * nc, 2 * nc), 0.5, 0.0, 0.0, with_density=True, length=float(nc))

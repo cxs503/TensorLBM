@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "9e5dcfe115021af05f08fc916a68f01943feea4e",
+  "source_main_tree": "b2cbc3fe70955467a5f493ec74181b3853770e5f",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "source_prs": [
+    3905,
+    3906,
+    3907,
+    3908,
+    3911
+  ],
+  "retired_root_files": [
+    "submit_report.sh"
+  ],
+  "file_moves": [
+    {
+      "old_path": "submit_report.sh",
+      "new_path": "development/audit/m35627/tools/submit_report.sh",
+      "original": {
+        "sha256": "c448ddde86c26b383e6f6deec99b58de1ed150871f92050e3c540024da8dcbe6",
+        "bytes": 396,
+        "git_blob": "01500b9226ce3efea5388337993f54885e8f3434"
+      },
+      "current": {
+        "sha256": "c1dad541bc62656ec38db1fc48c0e1c6d04b6b5f755bbb30f78d0dd66348f3c1",
+        "bytes": 948
+      },
+      "references": "No maintained caller. The CSV still indexes the earlier m33183 revision of this reused root path. This ledger identifies the distinct m35627 object by its source main commit and blob.",
+      "compatibility": "Use bash with an explicit readable report JSON and TENSOR_REPORT_TOKEN. TENSOR_REPORT_BASE_URL defaults to the original localhost service. The historical credential-bearing blob is identified by revision and checksum."
+    }
+  ],
+  "evidence_owner": "campaign:amr_block_p1_history",
+  "current_scientific_acceptance": "not_evaluated",
+  "engineering_receipts": [
+    {
+      "path": "docs/evidence/amr_p1/conservation.json",
+      "role": "results",
+      "original": {
+        "sha256": "d32f0b8a2a6170980ad9f80f4d78e3c323096100a019d68792f6ccc4e79a6a01",
+        "bytes": 1330,
+        "git_blob": "7fa0e2166ae38d7ae5553a715021d5522486664c"
+      }
+    },
+    {
+      "path": "docs/evidence/amr_p1/convergence.json",
+      "role": "results",
+      "original": {
+        "sha256": "72273f93df1be20f481dd712da9bfa6e2465e6be171728ae85b9875f63540b70",
+        "bytes": 756,
+        "git_blob": "d86322578187c4980cfd1ddbb44b5a717d915439"
+      }
+    },
+    {
+      "path": "docs/evidence/amr_p1/equivalence.json",
+      "role": "results",
+      "original": {
+        "sha256": "b518a71da0d296affc1910c0dc1275024f2334bba9920b2edbca37158b620cef",
+        "bytes": 383,
+        "git_blob": "e4bbc2a85d51f7a6f3d10fca49108dc1c66f56dd"
+      }
+    },
+    {
+      "path": "docs/evidence/amr_p1/poiseuille.json",
+      "role": "results",
+      "original": {
+        "sha256": "c367c26ce8ddfee8c70011ad051047394914c465b73ac6c0a1cd4cde7dc3b2b8",
+        "bytes": 940,
+        "git_blob": "ffbd5f53e0f83b117eb9e85e994db69c10475b69"
+      }
+    },
+    {
+      "path": "docs/evidence/amr_p1/sphere_coarse_d16_smoke.json",
+      "role": "results",
+      "original": {
+        "sha256": "d7ef5988ba4eddb1fbd87b70c9441b568ea3fe5eda6a21d004d14f48c03c479b",
+        "bytes": 879,
+        "git_blob": "be14ec8f31a6e46b0bae231dfe2c62f69b612a51"
+      }
+    }
+  ],
+  "lint_recovery": {
+    "scope": "Ruff safe fixes, formatting and two unused local assignments. Numeric operations and assertion thresholds are unchanged.",
+    "removed_unused_locals": {
+      "src/tensorlbm/amr_block.py": {
+        "step": "(cz_i, cy_i, cx_i)"
+      },
+      "tests/test_amr_block.py": {
+        "nu_c": "(tau_c - 0.5) / 3.0"
+      }
+    },
+    "files": [
+      {
+        "path": "benchmarks/LBM-CYL-ADDED-MASS/run.py",
+        "original": {
+          "sha256": "15b7e6c9751d0f5d06e53158a72cfa83d4c442f657ddf58e637f8e63ed5ef412",
+          "bytes": 9698,
+          "git_blob": "0c96558ba0663b07231e212314167bf78070a635"
+        },
+        "normalized_non_import_ast_sha256": "3d01ba7b2216fae6d0d136eaa493b408961c06c495fd76cc8fc9989c7eede9c4"
+      },
+      {
+        "path": "benchmarks/LBM-CYL-ADDED-MASS/test_periodic.py",
+        "original": {
+          "sha256": "3b7479836913e741032ddc4e01263b5f12f8bcbf69ba256ded11ee51dbe65eb6",
+          "bytes": 1851,
+          "git_blob": "e01c63cb57a4259190bbf31aaca2639da5478497"
+        },
+        "normalized_non_import_ast_sha256": "652b6d444f62d2733700b5149186e99f40cac35d215dd348525b77fe81ded84a"
+      },
+      {
+        "path": "benchmarks/LBM-CYL-ADDED-MASS/test_stationary.py",
+        "original": {
+          "sha256": "5c342d20a438f46d3a32a370cbd149aff6fe65ca82b7e4b237362af58c3c9c5d",
+          "bytes": 2408,
+          "git_blob": "358edfe5e6043cdb433385ad4105d1bc0288472c"
+        },
+        "normalized_non_import_ast_sha256": "cdf1b69aa37baef82fda6c34c0facd2ee3c26002dcb4918202aa3bab7ebbab3e"
+      },
+      {
+        "path": "benchmarks/LBM-CYL-ADDED-MASS/test_stationary_periodic.py",
+        "original": {
+          "sha256": "c2a80cd8400a3f5dfc4464284975d90fcca9a100fc11de30c3b7fda410f6cfef",
+          "bytes": 3331,
+          "git_blob": "d5c6600bee33642eae91bc92f698656a808e4fe1"
+        },
+        "normalized_non_import_ast_sha256": "8a1ccc8813655c2f52a00e54fa1af306337b0e059cf2d5c753087dc1d23b4e35"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/make_figures.py",
+        "original": {
+          "sha256": "911482346b5f8fb561ec666baa6538d04fe9d1e3efee7a20635d86b0457816c8",
+          "bytes": 3525,
+          "git_blob": "a5dd3dd625f5722d3410e7c9435a70b413f93661"
+        },
+        "normalized_non_import_ast_sha256": "e2d1011cd9d0a390b20cf2b04740e2b1b773e01a5422e3f9fca286047ed8f452"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/make_report.py",
+        "original": {
+          "sha256": "965493a85dc7498eb7456274a70bb66eb89860ac00299e567bb21ef07a7cd791",
+          "bytes": 10127,
+          "git_blob": "471161a0d14dea6b5243c1c29a48b0d58097278d"
+        },
+        "normalized_non_import_ast_sha256": "4077b5eb2dc3378d00bbfb888090151e6e9157fc6d4374cdbb39b5cb8d0f76b4"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/run.py",
+        "original": {
+          "sha256": "c896facf65caf94d5e53b8c93cd6f35586b2a6bb64d4fe207d9417ae8fc3a2bc",
+          "bytes": 18610,
+          "git_blob": "370ced4fc99fd76921985621b007e9af1a1b60d0"
+        },
+        "normalized_non_import_ast_sha256": "4c7989b3e7de0e8ac883689b61c359445fe55e678efa8004552e1100d7407df8"
+      },
+      {
+        "path": "examples/amr_block_evidence.py",
+        "original": {
+          "sha256": "cd5231447820cde7f4c80e41c305086208e883645f185be46da2c0c152cf8853",
+          "bytes": 12003,
+          "git_blob": "38cf8e8710599425eb8baf8b9a4821c66ecda2c4"
+        },
+        "normalized_non_import_ast_sha256": "f633a2345c0e95baf9ab39399ce74ab56eae60759d30dc7c401764ba86ade2c4"
+      },
+      {
+        "path": "examples/amr_block_sphere.py",
+        "original": {
+          "sha256": "2c715a92dcc2824ebea011969c198f2b9d1c5f373fb66a5a4fbab964a94438b9",
+          "bytes": 11292,
+          "git_blob": "0a41406405300e73b1c30229a63b165b3ff9c6df"
+        },
+        "normalized_non_import_ast_sha256": "9fbee8a8c0ce97bcdb6e102896dfeb77aadb0052501bb9d5331d2d1a2c005859"
+      },
+      {
+        "path": "src/tensorlbm/amr_block.py",
+        "original": {
+          "sha256": "666f394664a7603d38aaea7a726a9c85c8802b70339bff04f19044c257ac83a9",
+          "bytes": 49791,
+          "git_blob": "c376dd61e3fb075026c876dbfe7698335814b557"
+        },
+        "normalized_non_import_ast_sha256": "2cb7585d9ef517b30736cba0e639af047ccfed85575e0e94a5cf653a3ec8753c"
+      },
+      {
+        "path": "src/tensorlbm/phasefield/pf_pressure_evolution.py",
+        "original": {
+          "sha256": "20111f2db4aee5a6caa856065bcc690c669de9c548f8c0ffe48bc587c2bacee6",
+          "bytes": 33355,
+          "git_blob": "cee45a49317f80267a3aab5d37c9bc27d0973c54"
+        },
+        "normalized_non_import_ast_sha256": "b948a98b698f4e656bb043b301154342e25dc01a08015dfd8bb3960e87eee080"
+      },
+      {
+        "path": "tests/test_amr_block.py",
+        "original": {
+          "sha256": "dc419b829af4908aaba9e911c866d992bbd8e45ff594bc38195460562bd14f11",
+          "bytes": 13509,
+          "git_blob": "e407a0db95cdb7c91f49b5baf29b9104b5917f46"
+        },
+        "normalized_non_import_ast_sha256": "5f03bfb8a79d3c4beafdba4a1598870679050def4d88e7e914ed6f6791b34f09"
+      },
+      {
+        "path": "tests/test_lbm_cyl_added_mass.py",
+        "original": {
+          "sha256": "510103e87d2ead5346bc3df075959902a1cc927c802164c8aced757a937e48c0",
+          "bytes": 3209,
+          "git_blob": "517e03ef46d28dd45e71423157ee2f32ac90a558"
+        },
+        "normalized_non_import_ast_sha256": "2aba90611de45bb72441f38f260c05f8ac6a8b35740d4fc5551ec237fb2689ab"
+      },
+      {
+        "path": "tests/test_lbm_sphere_drag_sn_r3.py",
+        "original": {
+          "sha256": "b0d5b6dac015cdd2b3ce802ba520f28db24e7bc14f5155fdaef5d2dcb4ced67b",
+          "bytes": 5580,
+          "git_blob": "0a95591952230a7589cad0f1202e5f27e4a26e31"
+        },
+        "normalized_non_import_ast_sha256": "eaf70512a5611882afb42ab5c55d460eea0861b94e4b7684a64479e8462dc96f"
+      },
+      {
+        "path": "tests/test_pf_pressure_initial_velocity.py",
+        "original": {
+          "sha256": "b6d4b228f5ce73fa868c42098e8a73ec7704a08cb20540bcfaa646147fae74c9",
+          "bytes": 2123,
+          "git_blob": "d1659c0f9190a34708582ccd2243db6de5098500"
+        },
+        "normalized_non_import_ast_sha256": "d0e3969dad5813b5a45b5e3765e6f609268568aba112585054de79ef4e125a75"
+      }
+    ]
+  }
+}

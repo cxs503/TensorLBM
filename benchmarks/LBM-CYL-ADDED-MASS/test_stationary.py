@@ -15,11 +15,10 @@ if _SRC not in sys.path:
 
 from tensorlbm.boundaries import (
     apply_simple_channel_boundaries,
-    bounce_back_cells,
     cylinder_mask,
     make_channel_wall_mask,
 )
-from tensorlbm.d2q9 import C, W, equilibrium
+from tensorlbm.d2q9 import equilibrium
 from tensorlbm.solver import collide_bgk, stream
 
 
@@ -92,6 +91,7 @@ def main():
     except Exception as e:
         print(f"  FAILED: {e}")
         import traceback
+
         traceback.print_exc()
 
     return 0
