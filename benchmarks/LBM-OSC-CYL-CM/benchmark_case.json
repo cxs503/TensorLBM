@@ -1,0 +1,20 @@
+{
+  "scope": "Historical diagnostic round m35532. The recorded FAIL and incomplete campaign remain open.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-OSC-CYL-CM/run.py"
+  ],
+  "config": [
+    "benchmarks/LBM-OSC-CYL-CM/case.json"
+  ],
+  "documentation": [],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-OSC-CYL-CM/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m35532-m35587-m35594-m35603-intake-2026-12-27.json"
+  ]
+}

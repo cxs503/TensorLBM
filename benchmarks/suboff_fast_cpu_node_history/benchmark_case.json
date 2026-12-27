@@ -1,0 +1,26 @@
+{
+  "scope": "Historical L=240 NUMA performance receipts and low-allocation probe. The throughput target was not reproduced; physical convergence was not tested.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/suboff_fast_cpu_node.py",
+    "src/tensorlbm/suboff_fast_cpu.py",
+    "tests/test_suboff_fast_cpu_node_smoke.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_fast_cpu_node_benchmark.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/bench_l2401/node-A.json",
+    "docs/evidence/bench_l2401/node-B.json",
+    "docs/evidence/bench_l2401/node-C.json"
+  ],
+  "evidence": [
+    "docs/evidence/bench_l2401/jobs.json",
+    "docs/evidence/bench_l2401/probe_low_allocation.json",
+    "docs/architecture/migrations/m35532-m35587-m35594-m35603-intake-2026-12-27.json"
+  ]
+}

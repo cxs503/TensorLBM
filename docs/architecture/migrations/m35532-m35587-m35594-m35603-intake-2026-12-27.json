@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "base_main": "e6e10db3f1340ab39a6aff78fabf80ffa9523340",
+  "base_main_tree": "e0e7882f9a39600852498eeb5f4b47d5069a8400",
+  "source_prs": [
+    3896,
+    3897,
+    3898,
+    3899,
+    3900
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "update_verdict.sql",
+      "new_path": "development/audit/m35603/update_verdict.sql",
+      "original_git_blob": "0a196e427e49f44dc574c6e1e8856da54f92a58f",
+      "original_sha256": "5e495621770dc9c1bc256896205b65da28a746de118910ee3b1dee6b9b43fff8",
+      "current_sha256": "5e495621770dc9c1bc256896205b65da28a746de118910ee3b1dee6b9b43fff8",
+      "original_size": 1262,
+      "bytes_preserved": true
+    }
+  ],
+  "python_lint_repair": {
+    "files": [
+      {
+        "old_path": "benchmarks/LBM-OSC-CYL-CM/run.py",
+        "new_path": "benchmarks/LBM-OSC-CYL-CM/run.py",
+        "original_git_blob": "dab44c57c6057f93efd1eeb687a0959c8810fc2f",
+        "original_sha256": "dce1afc10e709b48e6fd90bf7aef3837ded21480d5416bcdd33d28a9815f9ee2",
+        "current_sha256": "6068362fc0305b398d95e17529e423e10e7193688cd6d1cec975ca5226ee3df1",
+        "original_size": 10403,
+        "bytes_preserved": false
+      },
+      {
+        "old_path": "benchmarks/LBM-SUSP-VISC-KD/analyze_audit.py",
+        "new_path": "benchmarks/LBM-SUSP-VISC-KD/analyze_audit.py",
+        "original_git_blob": "259f1f03870399b918b563582d4da37b11d15635",
+        "original_sha256": "cb7ba31068fe08e623d77856ebff300ac1221ef57b337385710733c7313321c3",
+        "current_sha256": "3b5902897f6adbe84215bcf30fbd2c221a272249ef6987ad5f73a436e4badb05",
+        "original_size": 9436,
+        "bytes_preserved": false
+      },
+      {
+        "old_path": "benchmarks/LBM-SUSP-VISC-KD/audit_driver.py",
+        "new_path": "benchmarks/LBM-SUSP-VISC-KD/audit_driver.py",
+        "original_git_blob": "658a0f201d781574cb35aa36bcb88bdbc3b78841",
+        "original_sha256": "9801c4ad7272e3e25532247ceaa03eb12dbf336003dcaa8ad066a8e7593cbe57",
+        "current_sha256": "694bf847ebb4232fdc95e7e095bc7010954044049b0ddb7b36e76b4c259b7b25",
+        "original_size": 5433,
+        "bytes_preserved": false
+      },
+      {
+        "old_path": "benchmarks/LBM-SUSP-VISC-KD/make_figures.py",
+        "new_path": "benchmarks/LBM-SUSP-VISC-KD/make_figures.py",
+        "original_git_blob": "06ae8ced216626232f29b32fdbf45f2f28893227",
+        "original_sha256": "a6669cc3d3cda1049aed93d8ac19cc94df64e6fb66c56121bfb3627d8d129438",
+        "current_sha256": "8a20db5c5bbeb5fc50110f39b6df7a3835782109c8de434ea676c078b0b60d1b",
+        "original_size": 5087,
+        "bytes_preserved": false
+      },
+      {
+        "old_path": "benchmarks/LBM-SUSP-VISC-KD/post_report.py",
+        "new_path": "benchmarks/LBM-SUSP-VISC-KD/post_report.py",
+        "original_git_blob": "d2fc68d0d87db4ba577fafee44135e19469467e9",
+        "original_sha256": "8e570e8e20af0cb063a1bd3d54ffff03da99371d8a35bb3f1767ed4c0190d626",
+        "current_sha256": "92ea080fcc21bf86551fa539e724a905517ed5d34c5236f75174ed1c2dd04e2b",
+        "original_size": 11304,
+        "bytes_preserved": false
+      },
+      {
+        "old_path": "benchmarks/LBM-SUSP-VISC-KD/run.py",
+        "new_path": "benchmarks/LBM-SUSP-VISC-KD/run.py",
+        "original_git_blob": "f68235761ed022802da92c0bc4e6c743e2dd3e4f",
+        "original_sha256": "2462edb5d13f212ed9a857ea2bb522f7177c1e9946e287c0ad726fb86b79e776",
+        "current_sha256": "530d7a30e86ad57f8ae9c5fd927280b9406640dce2224610b0908fca8cbd50f9",
+        "original_size": 7995,
+        "bytes_preserved": false
+      },
+      {
+        "old_path": "benchmarks/suboff_fast_cpu_node.py",
+        "new_path": "benchmarks/suboff_fast_cpu_node.py",
+        "original_git_blob": "2fd9ab06bb73d604775d4dbca3a98b7c8a762eb5",
+        "original_sha256": "2a3de7be040b8ba39d5fffc577ac864404c3e7e964a66f08bdbe54d64f2d337d",
+        "current_sha256": "8d83fee015bfc6d7a7d7bed972ea0f13e0c665620622ce541d3138100d6ff667",
+        "original_size": 17255,
+        "bytes_preserved": false
+      },
+      {
+        "old_path": "tests/test_suboff_fast_cpu_node_smoke.py",
+        "new_path": "tests/test_suboff_fast_cpu_node_smoke.py",
+        "original_git_blob": "8f8cb72e0aeac9c926a2f47c15c6dc9a2a7611cd",
+        "original_sha256": "a1ba0d34fa619cba0a9a78dcbbf43b8efe27e35114f473bdcbacb05a03209e1c",
+        "current_sha256": "5d214275ea4f8c4dabda629b8006f91171f95e2ea1c4cecab7cf1f005f34a889",
+        "original_size": 5503,
+        "bytes_preserved": false
+      }
+    ],
+    "verification": "Executable ASTs match after ignoring import statements, docstring trailing whitespace, constant-only f-string syntax and type-ignore line positions."
+  },
+  "owned_receipts": [
+    {
+      "old_path": "docs/evidence/bench_l2401/jobs.json",
+      "new_path": "docs/evidence/bench_l2401/jobs.json",
+      "original_git_blob": "34d97201d4a4a185c9262341992b8ac9250dd76d",
+      "original_sha256": "9c5fb124fc10f3ae81dbb5dd62cf647bcc1770e150994123536fedf531041404",
+      "current_sha256": "9c5fb124fc10f3ae81dbb5dd62cf647bcc1770e150994123536fedf531041404",
+      "original_size": 2414,
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/evidence/bench_l2401/node-A.json",
+      "new_path": "docs/evidence/bench_l2401/node-A.json",
+      "original_git_blob": "e74693c2e61d935ec65c7f23908e7d085b60c833",
+      "original_sha256": "d447889b159036fbb3511c8ad774a1c02e1c95b72e52433e45d259f54f615331",
+      "current_sha256": "d447889b159036fbb3511c8ad774a1c02e1c95b72e52433e45d259f54f615331",
+      "original_size": 10254,
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/evidence/bench_l2401/node-B.json",
+      "new_path": "docs/evidence/bench_l2401/node-B.json",
+      "original_git_blob": "94beeafabcc81006696764b5698cefbd7c8c1960",
+      "original_sha256": "e7ed582adeccace031a54cc1deb37119c47517344bb7c5fe5ed942b85d414a54",
+      "current_sha256": "e7ed582adeccace031a54cc1deb37119c47517344bb7c5fe5ed942b85d414a54",
+      "original_size": 10244,
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/evidence/bench_l2401/node-C.json",
+      "new_path": "docs/evidence/bench_l2401/node-C.json",
+      "original_git_blob": "7da483c08f6f8e37e92d414c76cf0e5d8c230a0c",
+      "original_sha256": "ea6f9a1958710def515d6a223b0f822780e71c6627ede899c92550e42fcd2ad5",
+      "current_sha256": "ea6f9a1958710def515d6a223b0f822780e71c6627ede899c92550e42fcd2ad5",
+      "original_size": 10248,
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/evidence/bench_l2401/probe_low_allocation.json",
+      "new_path": "docs/evidence/bench_l2401/probe_low_allocation.json",
+      "original_git_blob": "f579b7d4ca720c2ded46788059c94286cfc712f9",
+      "original_sha256": "3587d59e06b14a0073d02489293951032d4dcc7e5d12576c363b0915a3920dfc",
+      "current_sha256": "3587d59e06b14a0073d02489293951032d4dcc7e5d12576c363b0915a3920dfc",
+      "original_size": 4089,
+      "bytes_preserved": true
+    }
+  ],
+  "compatibility": {
+    "sql": "Archived SQL only; no execution. No active tracked callers. The original Git path remains readable at the base revision.",
+    "benchmark_files": "Published commands and evidence remain at their original paths.",
+    "retained_roots": {
+      "app": "Supported application and deployment paths.",
+      "models": "Original SUBOFF inference snapshots and published checkpoint path compatibility remain unverified.",
+      "scripts": "Active legacy callers require compatibility review."
+    }
+  },
+  "science": {
+    "current_acceptance": "not_evaluated",
+    "campaign_replay": false,
+    "dfg_matrix_status": "failed",
+    "suspension_audit": "FAIL",
+    "oscillating_cylinder": "FAIL"
+  }
+}

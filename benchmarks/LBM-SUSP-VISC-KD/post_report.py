@@ -4,6 +4,7 @@
 All numbers injected from audit.json / raw outputs (zero hand-copy). Figures
 embedded as base64. Payload kept < 250 KB.
 """
+
 import base64
 import json
 import os
@@ -47,7 +48,7 @@ for p in allpts:
     k = kd(pa)
     rows.append(
         f"| {p['phi_target']:.3f} | {pa:.4f} | {p['n_particles']} | {p['eta_r']:.5f} "
-        f"| {e:.5f} | {k:.5f} | {abs(p['eta_r']/k-1)*100:.1f}% |"
+        f"| {e:.5f} | {k:.5f} | {abs(p['eta_r'] / k - 1) * 100:.1f}% |"
     )
 table = "\n".join(rows)
 
@@ -59,9 +60,9 @@ md = f"""# {V} — LBM-SUSP-VISC-KD 独立复核：剪切元胞 η_r 在 φ≥0.
 
 **headline: {V}** — 独立复核官（m35587）不信任上轮 m35517 的 PASS 报告，按规格重跑其全部 ref 点
 （φ=0.10/0.20 + 稀薄扫掠 φ∈{{0.005,0.01,0.02,0.05}}）后判定 **{V}**：LBM 剪切元胞在 φ≥0.10 出现
-**非物理的非单调 η_r**（被动悬浮液不可能比载体更稀），η_r(0.10) 低于 Krieger-Dougherty {rel['vs_KD_phi0.10']*100:.1f}%、
-η_r(0.20) 低于 KD {rel['vs_KD_phi0.20']*100:.1f}%（容差 10%），稀薄斜率 {slope['slope_ols_all']} 低于 Einstein 2.5 达
-{slope['rel_err_ols_vs_2.5']*100:.1f}%。上轮 PASS 仅基于一个 **不在规格 ref 列表内** 的 φ=0.05 单点，从未跑规格的
+**非物理的非单调 η_r**（被动悬浮液不可能比载体更稀），η_r(0.10) 低于 Krieger-Dougherty {rel["vs_KD_phi0.10"] * 100:.1f}%、
+η_r(0.20) 低于 KD {rel["vs_KD_phi0.20"] * 100:.1f}%（容差 10%），稀薄斜率 {slope["slope_ols_all"]} 低于 Einstein 2.5 达
+{slope["rel_err_ols_vs_2.5"] * 100:.1f}%。上轮 PASS 仅基于一个 **不在规格 ref 列表内** 的 φ=0.05 单点，从未跑规格的
 φ=0.10/0.20 与斜率判据，故不成立。
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）
@@ -103,18 +104,18 @@ Krieger-Dougherty 全域式 η_r=(1−φ/φ_m)^(−2.5φ_m)（φ_m=0.63，随机
 
 ## ③ 计算结果（数字表，程序化注入）
 
-**纯流体负控**（测量链自检）：τ={pure['tau_corrected']:.6e}，γ̇={pure['gamma_dot_measured']:.6e}，
-R²={pure['profile_r2']:.6f}，**η_eff/ν={pure['eta_eff_over_nu']:.5f}**（偏差 {abs(pure['eta_eff_over_nu']-1)*100:.3f}%，远优于 0.5% 负控门）。
+**纯流体负控**（测量链自检）：τ={pure["tau_corrected"]:.6e}，γ̇={pure["gamma_dot_measured"]:.6e}，
+R²={pure["profile_r2"]:.6f}，**η_eff/ν={pure["eta_eff_over_nu"]:.5f}**（偏差 {abs(pure["eta_eff_over_nu"] - 1) * 100:.3f}%，远优于 0.5% 负控门）。
 
 | φ_target | φ_achieved | n_颗粒 | η_r(LBM) | Einstein(φ_ach) | KD(φ_ach) | \\|η_r/KD−1\\| |
 |---|---|---|---|---|---|---|
 {table}
 
 **关键读数**：
-- η_r(φ≈0.104)={p010['eta_r']:.5f}（Einstein {ein(p010['phi_achieved']):.5f} / KD {kd(p010['phi_achieved']):.5f}）
-- η_r(φ≈0.188)={p020['eta_r']:.5f}（KD {kd(p020['phi_achieved']):.5f}）
-- **非单调**：η_r 从 φ≈0.052 的 {d005['eta_r']:.5f} **降到** φ≈0.104 的 {p010['eta_r']:.5f}（被动悬浮液不可能变稀）→ 高 φ 测量失效。
-- 稀薄斜率：OLS={slope['slope_ols_all']}（截距 {slope['intercept_ols_all']}），KD 曲率一致估计={slope['slope_kd_curvature_mean']}。
+- η_r(φ≈0.104)={p010["eta_r"]:.5f}（Einstein {ein(p010["phi_achieved"]):.5f} / KD {kd(p010["phi_achieved"]):.5f}）
+- η_r(φ≈0.188)={p020["eta_r"]:.5f}（KD {kd(p020["phi_achieved"]):.5f}）
+- **非单调**：η_r 从 φ≈0.052 的 {d005["eta_r"]:.5f} **降到** φ≈0.104 的 {p010["eta_r"]:.5f}（被动悬浮液不可能变稀）→ 高 φ 测量失效。
+- 稀薄斜率：OLS={slope["slope_ols_all"]}（截距 {slope["intercept_ols_all"]}），KD 曲率一致估计={slope["slope_kd_curvature_mean"]}。
 
 ## ④ 结果图
 
@@ -136,11 +137,11 @@ R²={pure['profile_r2']:.6f}，**η_eff/ν={pure['eta_eff_over_nu']:.5f}**（偏
 
 | 关键量 | 基准 | got | 误差 | <3%? | <10%(规格容差)? |
 |---|---|---|---|---|---|
-| η_r(φ=0.10) | KD 1.31289 | {p010['eta_r']:.5f} | {rel['vs_KD_phi0.10']*100:.1f}% | 否 | **否（FAIL）** |
-| η_r(φ=0.10) | Einstein 1.25 | {p010['eta_r']:.5f} | {rel['vs_Einstein_phi0.10']*100:.1f}% | 否 | **否（FAIL）** |
-| η_r(φ=0.20) | KD 1.82494 | {p020['eta_r']:.5f} | {rel['vs_KD_phi0.20']*100:.1f}% | 否 | **否（FAIL）** |
-| 稀薄斜率 [η] | 2.5 | {slope['slope_ols_all']} | {slope['rel_err_ols_vs_2.5']*100:.1f}% | 否 | **否（FAIL）** |
-| 纯控 η_eff/ν | 1.0 | {pure['eta_eff_over_nu']:.5f} | {abs(pure['eta_eff_over_nu']-1)*100:.3f}% | **是** | 是（负控 PASS） |
+| η_r(φ=0.10) | KD 1.31289 | {p010["eta_r"]:.5f} | {rel["vs_KD_phi0.10"] * 100:.1f}% | 否 | **否（FAIL）** |
+| η_r(φ=0.10) | Einstein 1.25 | {p010["eta_r"]:.5f} | {rel["vs_Einstein_phi0.10"] * 100:.1f}% | 否 | **否（FAIL）** |
+| η_r(φ=0.20) | KD 1.82494 | {p020["eta_r"]:.5f} | {rel["vs_KD_phi0.20"] * 100:.1f}% | 否 | **否（FAIL）** |
+| 稀薄斜率 [η] | 2.5 | {slope["slope_ols_all"]} | {slope["rel_err_ols_vs_2.5"] * 100:.1f}% | 否 | **否（FAIL）** |
+| 纯控 η_eff/ν | 1.0 | {pure["eta_eff_over_nu"]:.5f} | {abs(pure["eta_eff_over_nu"] - 1) * 100:.3f}% | **是** | 是（负控 PASS） |
 | η_r(φ≤0.05) 各点 | Einstein(φ_ach) | 见表 | ≤~3% | 边界（≤0.05 区良好） | 是 |
 
 **结论**：4 项规格判据全部 FAIL（η_r@0.10 vs KD/Einstein、η_r@0.20 vs KD、稀薄斜率 vs 2.5），
@@ -157,28 +158,41 @@ R²={pure['profile_r2']:.6f}，**η_eff/ν={pure['eta_eff_over_nu']:.5f}**（偏
 """
 
 figures = [
-    {"name": "fig1_eta_r_vs_phi.png",
-     "caption": "η_r–φ：LBM 剪切元胞（黑点）vs Einstein 稀薄式（蓝虚）vs Krieger-Dougherty（绿实）。"
-                "LBM 在 φ≤0.05 贴 Einstein，φ≥0.10 明显偏低且非单调（红三角=规格 ref）。",
-     "png_base64": b64("fig1_eta_r_vs_phi.png")},
-    {"name": "fig2_velocity_profile.png",
-     "caption": "Couette 速度剖面 u_x(z)：纯流体 vs 最高 φ 悬浮液。悬浮液实测剪切率更低（η_r>1 的机制），"
-                "但高 φ 点应力测量已失效。",
-     "png_base64": b64("fig2_velocity_profile.png")},
-    {"name": "fig3_dilute_zoom.png",
-     "caption": "稀薄区放大：LBM 稀薄点 vs Einstein/KD，紫线=OLS 拟合（斜率 2.21，低于 Einstein 2.5 约 11%）。",
-     "png_base64": b64("fig3_dilute_zoom.png")},
+    {
+        "name": "fig1_eta_r_vs_phi.png",
+        "caption": "η_r–φ：LBM 剪切元胞（黑点）vs Einstein 稀薄式（蓝虚）vs Krieger-Dougherty（绿实）。"
+        "LBM 在 φ≤0.05 贴 Einstein，φ≥0.10 明显偏低且非单调（红三角=规格 ref）。",
+        "png_base64": b64("fig1_eta_r_vs_phi.png"),
+    },
+    {
+        "name": "fig2_velocity_profile.png",
+        "caption": "Couette 速度剖面 u_x(z)：纯流体 vs 最高 φ 悬浮液。悬浮液实测剪切率更低（η_r>1 的机制），"
+        "但高 φ 点应力测量已失效。",
+        "png_base64": b64("fig2_velocity_profile.png"),
+    },
+    {
+        "name": "fig3_dilute_zoom.png",
+        "caption": "稀薄区放大：LBM 稀薄点 vs Einstein/KD，紫线=OLS 拟合（斜率 2.21，低于 Einstein 2.5 约 11%）。",
+        "png_base64": b64("fig3_dilute_zoom.png"),
+    },
 ]
 
 payload = {
     "title": f"{V} | LBM-SUSP-VISC-KD 独立复核：剪切元胞 η_r 在 φ≥0.10 失效，上轮 PASS 不成立",
     "summary": f"独立复核 m35517（不信任其 PASS）：按规格重跑 φ=0.10/0.20+稀薄扫掠，判定 {V}。"
-               f"η_r(0.10) 低于 KD {rel['vs_KD_phi0.10']*100:.1f}%、η_r(0.20) 低于 KD {rel['vs_KD_phi0.20']*100:.1f}%、"
-               f"稀薄斜率 {slope['slope_ols_all']} 低于 2.5 达 {slope['rel_err_ols_vs_2.5']*100:.1f}%，且 η_r 在 φ≥0.10 非物理非单调。"
-               f"上轮 PASS 基于不在规格 ref 内的 φ=0.05 单点，不成立。纯控 η_eff/ν 偏差 0.009%（测量链自检通过）。",
+    f"η_r(0.10) 低于 KD {rel['vs_KD_phi0.10'] * 100:.1f}%、η_r(0.20) 低于 KD {rel['vs_KD_phi0.20'] * 100:.1f}%、"
+    f"稀薄斜率 {slope['slope_ols_all']} 低于 2.5 达 {slope['rel_err_ols_vs_2.5'] * 100:.1f}%，且 η_r 在 φ≥0.10 非物理非单调。"
+    f"上轮 PASS 基于不在规格 ref 内的 φ=0.05 单点，不成立。纯控 η_eff/ν 偏差 0.009%（测量链自检通过）。",
     "scenario_key": "LBM-SUSP-VISC-KD",
     "mission_id": 35587,
-    "tags": ["benchmark", "TensorLBM", "suspension", "viscosity", "independent-review", "honest-fail"],
+    "tags": [
+        "benchmark",
+        "TensorLBM",
+        "suspension",
+        "viscosity",
+        "independent-review",
+        "honest-fail",
+    ],
     "markdown": md,
     "figures": figures,
 }

@@ -6,9 +6,10 @@ phi=0.005,0.01,0.02,0.05), computes rel_error vs the spec refs, fits the
 dilute-limit slope, checks monotonicity, and writes audit.json.  Every number
 is injected from the raw JSON (zero hand-copy).
 """
+
+import glob
 import json
 import math
-import glob
 import sys
 from pathlib import Path
 
@@ -33,9 +34,14 @@ def einstein(phi, eta=2.5):
 
 def load_points():
     pts = []
-    for pat in ["/tmp/m35587/out_A*.json", "/tmp/m35587/out_B*.json",
-                str(HERE / "out_A*.json"), str(HERE / "out_B*.json"),
-                str(HERE / "runs" / "out_A*.json"), str(HERE / "runs" / "out_B*.json")]:
+    for pat in [
+        "/tmp/m35587/out_A*.json",
+        "/tmp/m35587/out_B*.json",
+        str(HERE / "out_A*.json"),
+        str(HERE / "out_B*.json"),
+        str(HERE / "runs" / "out_A*.json"),
+        str(HERE / "runs" / "out_B*.json"),
+    ]:
         for p in sorted(glob.glob(pat)):
             d = json.load(open(p))
             for pt in d.get("points", []):
@@ -46,7 +52,7 @@ def load_points():
     seen = set()
     out = []
     for pt in pts:
-        k = (round(pt["phi_target"], 5), pt.get("seed", pt["_cfg"].get("seed",1)))
+        k = (round(pt["phi_target"], 5), pt.get("seed", pt["_cfg"].get("seed", 1)))
         if k in seen:
             continue
         seen.add(k)
@@ -114,7 +120,9 @@ def main():
 
     # ---- monotonicity (passive suspension must thicken with phi) --------
     mono_ok = all(pts[i + 1]["eta_r"] >= pts[i]["eta_r"] for i in range(len(pts) - 1))
-    mono_detail = [(round(pts[i]["phi_achieved"], 4), round(pts[i]["eta_r"], 5)) for i in range(len(pts))]
+    mono_detail = [
+        (round(pts[i]["phi_achieved"], 4), round(pts[i]["eta_r"], 5)) for i in range(len(pts))
+    ]
 
     # ---- checks ----------------------------------------------------------
     checks = {}
@@ -135,12 +143,12 @@ def main():
         fail_stage = "measurement"
         failure_reason = (
             "LBM shear-cell eta_r is non-physical at phi>=0.10: it DECREASES from "
-            f"{[p['eta_r'] for p in pts if abs(p['phi_target']-0.05)<1e-4][0]:.4f} (phi~0.052) to "
+            f"{[p['eta_r'] for p in pts if abs(p['phi_target'] - 0.05) < 1e-4][0]:.4f} (phi~0.052) to "
             f"{p010['eta_r']:.4f} (phi~0.104) to {p020['eta_r']:.4f} (phi~0.188) — a passive suspension "
             "cannot be less viscous than the carrier at higher phi. Consequently eta_r(phi=0.10) is "
-            f"{rel['vs_KD_phi0.10']*100:.1f}% below Krieger-Dougherty and eta_r(phi=0.20) is "
-            f"{rel['vs_KD_phi0.20']*100:.1f}% below Krieger-Dougherty (tol 10%). The dilute-limit slope "
-            f"({slope_info.get('slope_ols_all')}) is {slope_info.get('rel_err_ols_vs_2.5', float('nan'))*100:.1f}% "
+            f"{rel['vs_KD_phi0.10'] * 100:.1f}% below Krieger-Dougherty and eta_r(phi=0.20) is "
+            f"{rel['vs_KD_phi0.20'] * 100:.1f}% below Krieger-Dougherty (tol 10%). The dilute-limit slope "
+            f"({slope_info.get('slope_ols_all')}) is {slope_info.get('rel_err_ols_vs_2.5', float('nan')) * 100:.1f}% "
             "below Einstein 2.5 (tol 10%). This matches the predeclared design doc's documented "
             "near-wall stress-measurement failure at phi>=0.15. The dilute regime (phi<=0.05) is good "
             "(within ~1-3% of Einstein) and the pure-fluid control closes to 0.009%."
