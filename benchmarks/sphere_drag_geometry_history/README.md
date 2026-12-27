@@ -24,3 +24,5 @@ Related registry IDs (not aliases): `benchmarks/verified/sphere_re100`, `benchma
 | [sphere-v9-corrected-bfl-r9-r12-r15-convergence-admitted-r1.json](../../docs/evidence/sphere-v9-corrected-bfl-r9-r12-r15-convergence-admitted-r1.json) | results | admitted | true |
 
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
+
+Assessment commands and original paths are listed in the [assessor placement ledger](../../docs/architecture/migrations/force-assessor-placement-2026-12-27.json).

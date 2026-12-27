@@ -41,7 +41,7 @@ precision=docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json
 [[ -f $pilot ]] || { echo "missing mixed-precision pilot result" >&2; exit 4; }
 [[ -f $precision ]] || { echo "missing mixed-precision viscosity evidence" >&2; exit 4; }
 
-"$python" scripts/assess_suboff_mixed_precision_pilot.py \
+"$python" benchmarks/suboff_highre_precision_history/assess_suboff_mixed_precision_pilot.py \
   "$pilot" "$precision" --output "$assessment"
 
 exec scripts/run_suboff_mixed_precision_re1m_long.sh "$gpu"

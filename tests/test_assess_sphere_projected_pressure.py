@@ -9,7 +9,7 @@ import pytest
 import torch
 
 ROOT = Path(__file__).parents[1]
-PATH = ROOT / "scripts" / "assess_sphere_projected_pressure.py"
+PATH = ROOT / "benchmarks" / "sphere_drag_geometry_history" / "assess_sphere_projected_pressure.py"
 SPEC = importlib.util.spec_from_file_location("assess_sphere_projected", PATH)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)

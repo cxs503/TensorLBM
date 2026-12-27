@@ -38,7 +38,7 @@ for specification in "R12 9600" "R15 12000"; do
     "$level" "$gpu" "$result_dir"
   radius=${level#R}
   stem="$result_dir/sphere-v10-natural-kbc-projected-linear-r${radius}-${steps}"
-  "$python" scripts/assess_sphere_projected_pressure.py \
+  "$python" benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py \
     "$stem.json" "$stem.ckpt" \
     --output "$result_dir/sphere-v10-projected-linear-r${radius}-assessment.json"
 done

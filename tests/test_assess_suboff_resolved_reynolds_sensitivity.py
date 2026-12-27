@@ -8,7 +8,8 @@ import pytest
 
 SCRIPT = (
     Path(__file__).resolve().parents[1]
-    / "scripts"
+    / "benchmarks"
+    / "suboff_highre_precision_history"
     / ("assess_suboff_resolved_reynolds_sensitivity.py")
 )
 SPEC = importlib.util.spec_from_file_location("resolved_re_assessor", SCRIPT)

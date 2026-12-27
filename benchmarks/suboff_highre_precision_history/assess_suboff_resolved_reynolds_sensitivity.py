@@ -56,9 +56,7 @@ def _sha256(path: Path) -> str:
 
 
 def _strict_trend(values: list[float]) -> str:
-    differences = [
-        right - left for left, right in zip(values, values[1:], strict=False)
-    ]
+    differences = [right - left for left, right in zip(values, values[1:], strict=False)]
     if all(value < 0.0 for value in differences):
         return "strictly_decreasing"
     if all(value > 0.0 for value in differences):
@@ -85,9 +83,7 @@ def assess(
         missing = [field for field in IDENTITY_FIELDS if field not in configuration]
         if missing:
             raise ValueError(f"configuration lacks identity fields {missing}: {path}")
-        current_identity = {
-            field: configuration[field] for field in IDENTITY_FIELDS
-        }
+        current_identity = {field: configuration[field] for field in IDENTITY_FIELDS}
         if identity is None:
             identity = current_identity
         elif current_identity != identity:
@@ -98,45 +94,34 @@ def assess(
         acceptance = payload["acceptance"]
         values = {
             "mean_resistance_n": float(statistics["mean_resistance_n"]),
-            "mean_link_plus_wall_stress_n": float(
-                statistics["mean_bfl_plus_wall_stress_n"]
-            ),
+            "mean_link_plus_wall_stress_n": float(statistics["mean_bfl_plus_wall_stress_n"]),
             "mean_link_impulse_n": float(statistics["mean_bfl_pressure_n"]),
             "mean_wall_shear_n": float(statistics["mean_wall_shear_n"]),
         }
         if not all(math.isfinite(value) for value in values.values()):
             raise ValueError(f"non-finite force statistic: {path}")
-        cases.append({
-            "path": str(path),
-            "sha256": _sha256(path),
-            "resolved_reynolds": float(configuration["resolved_reynolds"]),
-            "tau_by_level": [float(value) for value in configuration["tau_by_level"]],
-            "population_storage_dtype": configuration["population_storage_dtype"],
-            "natural_kbc_compute_dtype": configuration[
-                "natural_kbc_compute_dtype"
-            ],
-            **values,
-            "sampling_convective_times": float(
-                statistics["sampling_convective_times"]
-            ),
-            "integration_smoke_admitted": bool(
-                acceptance["integration_smoke_admitted"]
-            ),
-            "population_health_target_met": bool(
-                acceptance["population_health_target_met"]
-            ),
-            "nested_control_volume_target_met": bool(
-                acceptance["nested_control_volume_target_met"]
-            ),
-            "stationarity_target_met": bool(
-                acceptance["stationarity_target_met"]
-            ),
-        })
+        cases.append(
+            {
+                "path": str(path),
+                "sha256": _sha256(path),
+                "resolved_reynolds": float(configuration["resolved_reynolds"]),
+                "tau_by_level": [float(value) for value in configuration["tau_by_level"]],
+                "population_storage_dtype": configuration["population_storage_dtype"],
+                "natural_kbc_compute_dtype": configuration["natural_kbc_compute_dtype"],
+                **values,
+                "sampling_convective_times": float(statistics["sampling_convective_times"]),
+                "integration_smoke_admitted": bool(acceptance["integration_smoke_admitted"]),
+                "population_health_target_met": bool(acceptance["population_health_target_met"]),
+                "nested_control_volume_target_met": bool(
+                    acceptance["nested_control_volume_target_met"]
+                ),
+                "stationarity_target_met": bool(acceptance["stationarity_target_met"]),
+            }
+        )
     cases.sort(key=lambda item: item["resolved_reynolds"])
     reynolds = [item["resolved_reynolds"] for item in cases]
     if len(set(reynolds)) != len(reynolds) or any(
-        right <= left
-        for left, right in zip(reynolds, reynolds[1:], strict=False)
+        right <= left for left, right in zip(reynolds, reynolds[1:], strict=False)
     ):
         raise ValueError("resolved Reynolds numbers must be strictly increasing")
     component_fields = (
@@ -149,8 +134,7 @@ def assess(
     for field in component_fields:
         values = [item[field] for item in cases]
         adjacent_changes_pct = [
-            (right / left - 1.0) * 100.0
-            for left, right in zip(values, values[1:], strict=False)
+            (right / left - 1.0) * 100.0 for left, right in zip(values, values[1:], strict=False)
         ]
         trends[field] = {
             "values": values,
@@ -177,34 +161,38 @@ def assess(
             if len(scheduled_taus) != len(case["tau_by_level"]) or any(
                 not math.isclose(actual, expected, rel_tol=0.0, abs_tol=1.0e-12)
                 for actual, expected in zip(
-                    scheduled_taus, case["tau_by_level"], strict=True,
+                    scheduled_taus,
+                    case["tau_by_level"],
+                    strict=True,
                 )
             ):
                 raise ValueError(f"viscosity schedule tau mismatch: {path}")
             if schedule.get("dtype") != case["population_storage_dtype"]:
                 raise ValueError(f"viscosity schedule storage dtype mismatch: {path}")
-            if schedule.get("natural_kbc_compute_dtype", "storage") != case[
-                "natural_kbc_compute_dtype"
-            ]:
+            if (
+                schedule.get("natural_kbc_compute_dtype", "storage")
+                != case["natural_kbc_compute_dtype"]
+            ):
                 raise ValueError(f"viscosity schedule compute dtype mismatch: {path}")
             admitted = bool(
                 schedule.get("acceptance", {}).get(
                     "all_levels_recover_configured_viscosity",
                 )
             )
-            viscosity_certificates.append({
-                "path": str(path),
-                "sha256": _sha256(path),
-                "resolved_reynolds": case["resolved_reynolds"],
-                "admitted": admitted,
-            })
-        viscosity_certified = all(
-            item["admitted"] for item in viscosity_certificates
-        )
+            viscosity_certificates.append(
+                {
+                    "path": str(path),
+                    "sha256": _sha256(path),
+                    "resolved_reynolds": case["resolved_reynolds"],
+                    "admitted": admitted,
+                }
+            )
+        viscosity_certified = all(item["admitted"] for item in viscosity_certificates)
     causal_quality = health_quality and viscosity_certified
-    status = "causal_sequence_admitted" if causal_quality else (
-        "rejected_uncertified_collision_viscosity"
-        if not viscosity_certified else "rejected"
+    status = (
+        "causal_sequence_admitted"
+        if causal_quality
+        else ("rejected_uncertified_collision_viscosity" if not viscosity_certified else "rejected")
     )
     return {
         "schema": "tensorlbm-suboff-resolved-reynolds-sensitivity-v2",
@@ -218,12 +206,8 @@ def assess(
             "configuration_identity_admitted": True,
             "strictly_increasing_resolved_reynolds": True,
             "all_integration_health_gates_met": health_quality,
-            "all_collision_viscosity_schedules_admitted": (
-                viscosity_certified
-            ),
-            "all_stationarity_gates_met": all(
-                item["stationarity_target_met"] for item in cases
-            ),
+            "all_collision_viscosity_schedules_admitted": (viscosity_certified),
+            "all_stationarity_gates_met": all(item["stationarity_target_met"] for item in cases),
             "causal_sensitivity_admitted": causal_quality,
             "time_convergence_assessed": False,
             "grid_convergence_assessed": False,

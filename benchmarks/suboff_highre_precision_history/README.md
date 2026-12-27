@@ -25,3 +25,5 @@ Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/
 The shared [viscosity schedule CLI](../../tools/assess_collision_viscosity_schedule.py) runs the tracked
 operator audit. The [placement ledger](../../docs/architecture/migrations/collision-viscosity-schedule-cli-placement-2026-12-16.json) records the path
 change and the reduced CPU compatibility run.
+
+Assessment commands and original paths are listed in the [assessor placement ledger](../../docs/architecture/migrations/force-assessor-placement-2026-12-27.json).

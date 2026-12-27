@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "base_main": "fcd805a692f6ee1e79a81133d3131bd6f906d99d",
+  "base_main_tree": "7c8dbd65466daf02367aec43720cd4d0a02d092b",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 198,
+  "scripts_tracked_files_after": 195,
+  "entries": [
+    {
+      "old_path": "scripts/assess_sphere_projected_pressure.py",
+      "new_path": "benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py",
+      "mode": "100755",
+      "original_git_blob": "1cdaaab0ac9e00c5128e59ba6a5b5878d3967950",
+      "original_sha256": "60907c1b3e7e7b500045e91ee991f6d6a0a80a7f1708986a162c53b162daeed0",
+      "original_bytes": 7587,
+      "compatibility_command": "PYTHONPATH=src python benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py --help",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/fcd805a692f6ee1e79a81133d3131bd6f906d99d/scripts/assess_sphere_projected_pressure.py",
+      "active_consumers": [
+        "benchmarks/sphere_drag_geometry_history/benchmark_case.json",
+        "tests/test_assess_sphere_projected_pressure.py",
+        "scripts/run_sphere_projected_assess_when_ready.sh",
+        "scripts/run_sphere_projected_convergence_after_r9.sh"
+      ],
+      "required_original_inputs": [
+        "original projected-pressure sphere result JSON",
+        "co-terminal torch checkpoint"
+      ],
+      "candidate_git_blob": "d067753c790e9a8d4fe5648928f220f466a462c9",
+      "candidate_sha256": "6e20a776ad94f73a11dbcd460497f6ce3887c5f21028da0a85f320b4b216f7c1"
+    },
+    {
+      "old_path": "scripts/assess_suboff_mixed_precision_pilot.py",
+      "new_path": "benchmarks/suboff_highre_precision_history/assess_suboff_mixed_precision_pilot.py",
+      "mode": "100755",
+      "original_git_blob": "4e25e5e0ed5f16d9ebf3fd3f52e193f1e4732bbf",
+      "original_sha256": "91949a2a29b65d9b13878f892f5cc401c117f326541fe08ce5716297e2731c6e",
+      "original_bytes": 7899,
+      "compatibility_command": "PYTHONPATH=src python benchmarks/suboff_highre_precision_history/assess_suboff_mixed_precision_pilot.py --help",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/fcd805a692f6ee1e79a81133d3131bd6f906d99d/scripts/assess_suboff_mixed_precision_pilot.py",
+      "active_consumers": [
+        "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+        "tests/test_assess_suboff_mixed_precision_pilot.py",
+        "scripts/run_suboff_v37_and_mixed_pilot_then_v40.sh"
+      ],
+      "required_original_inputs": [
+        "original SUBOFF runtime pilot JSON",
+        "the matching viscosity precision-evidence JSON"
+      ],
+      "candidate_git_blob": "a7b7ce65f5bc4429dc84a544488373afdd0810ac",
+      "candidate_sha256": "a5f9d222071aac100c04a206cabf6bf2afc196a91d19788306e23be49e25aef7"
+    },
+    {
+      "old_path": "scripts/assess_suboff_resolved_reynolds_sensitivity.py",
+      "new_path": "benchmarks/suboff_highre_precision_history/assess_suboff_resolved_reynolds_sensitivity.py",
+      "mode": "100644",
+      "original_git_blob": "7506b952b817d679d875c9e170f0bd278c2f39f6",
+      "original_sha256": "e43695a630935c01cb189511122bf5449fdb0c589f6281f5491c3ec4c351d145",
+      "original_bytes": 10129,
+      "compatibility_command": "PYTHONPATH=src python benchmarks/suboff_highre_precision_history/assess_suboff_resolved_reynolds_sensitivity.py --help",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/fcd805a692f6ee1e79a81133d3131bd6f906d99d/scripts/assess_suboff_resolved_reynolds_sensitivity.py",
+      "active_consumers": [
+        "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+        "tests/test_assess_suboff_resolved_reynolds_sensitivity.py",
+        "scripts/run_suboff_v37_then_re2m.sh"
+      ],
+      "required_original_inputs": [
+        "original SUBOFF resolution-ladder result JSONs",
+        "matching viscosity schedules when supplied"
+      ],
+      "candidate_git_blob": "cf0d43dbf6c77f6b7f7083fd829b0f2065485c0c",
+      "candidate_sha256": "2dbd1592ee7bda38fccdcfebf6924613961fb61c7c0138688e0f7e9c41a09a62"
+    }
+  ],
+  "compatibility": {
+    "runtime": "Python standard library for both SUBOFF readers; PyTorch and the canonical tensorlbm.force_convergence for the sphere reader.",
+    "retained_roots": {
+      "app": "Current product deployment.",
+      "models": "Published checkpoint compatibility and original inference inputs remain unverified.",
+      "scripts": "Remaining launchers and legacy commands require independent compatibility review."
+    },
+    "historical_path_literals": "Archived audit reports, evidence and corpus retain the revision-specific historical literals.",
+    "formatter": "Ruff formatting is required inside the benchmark lint scope. Each relocated assessor has an equal Python AST; the original file remains retrievable at base_main."
+  },
+  "science": {
+    "current_acceptance": "not_evaluated",
+    "campaign_replay": false,
+    "reason": "Original runtime input pairs and the co-terminal sphere checkpoint are not in this Git tree."
+  }
+}

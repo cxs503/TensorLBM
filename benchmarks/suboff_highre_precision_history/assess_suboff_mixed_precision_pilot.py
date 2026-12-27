@@ -29,9 +29,7 @@ def assess(
     if result.get("schema") != "tensorlbm-suboff-nested-amr-smoke-v3":
         raise ValueError("unsupported SUBOFF result schema")
     evidence = json.loads(precision_evidence_path.read_text(encoding="utf-8"))
-    if evidence.get("schema") != (
-        "tensorlbm-suboff-collision-viscosity-precision-evidence-v1"
-    ):
+    if evidence.get("schema") != ("tensorlbm-suboff-collision-viscosity-precision-evidence-v1"):
         raise ValueError("unsupported collision precision evidence schema")
     if maximum_seconds_per_root_step <= 0.0:
         raise ValueError("maximum seconds per root step must be positive")
@@ -48,15 +46,11 @@ def assess(
     seconds_per_step = runtime.get("seconds_per_root_step")
     minimum_population = flow.get("minimum_observed_population")
     maximum_speed = flow.get("maximum_observed_speed")
-    maximum_reflux = flow.get(
-        "maximum_reflux_applied_correction_fraction_by_interface", []
-    )
+    maximum_reflux = flow.get("maximum_reflux_applied_correction_fraction_by_interface", [])
     signatures = execution.get("input_signatures", [])
 
     scheduled_taus = [float(value) for value in configuration["tau_by_level"]]
-    evidence_taus = [
-        float(value) for value in evidence["audit_configuration"]["taus_by_level"]
-    ]
+    evidence_taus = [float(value) for value in evidence["audit_configuration"]["taus_by_level"]]
     tau_identity = len(scheduled_taus) == len(evidence_taus) and all(
         math.isclose(actual, expected, rel_tol=0.0, abs_tol=1.0e-12)
         for actual, expected in zip(scheduled_taus, evidence_taus, strict=True)
@@ -65,8 +59,7 @@ def assess(
     viscosity_certificate_admitted = (
         mixed_certificate.get("status") == "admitted"
         and all(mixed_certificate.get("admitted_by_level", []))
-        and len(mixed_certificate.get("admitted_by_level", []))
-        == len(scheduled_taus)
+        and len(mixed_certificate.get("admitted_by_level", [])) == len(scheduled_taus)
     )
     precision_identity = (
         evidence["audit_configuration"].get("storage_dtype") == "float32"
@@ -116,9 +109,7 @@ def assess(
             "pilot_result": str(result_path),
             "pilot_result_sha256": _sha256(result_path),
             "collision_precision_evidence": str(precision_evidence_path),
-            "collision_precision_evidence_sha256": _sha256(
-                precision_evidence_path
-            ),
+            "collision_precision_evidence_sha256": _sha256(precision_evidence_path),
         },
         "observations": {
             "root_steps_advanced": runtime.get("root_steps_advanced"),
@@ -127,8 +118,7 @@ def assess(
             "minimum_observed_population": minimum_population,
             "maximum_observed_speed": maximum_speed,
             "maximum_reflux_applied_correction_fraction": (
-                max(float(value) for value in maximum_reflux)
-                if maximum_reflux else None
+                max(float(value) for value in maximum_reflux) if maximum_reflux else None
             ),
             "collision_calls": execution.get("collision_calls"),
             "torch_dynamo_process_unique_graphs": execution.get(

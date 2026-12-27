@@ -1377,3 +1377,9 @@ archives the DFG audit SQL under development and records its original object
 and relocated path. It registers the incomplete oscillating-cylinder round,
 the conflicting suspension results and the SUBOFF L=240 performance receipts
 under their respective case owners. Historical verdicts retain their scope.
+
+The [force-assessor placement ledger](migrations/force-assessor-placement-2026-12-27.json)
+moves three read-only assessors out of the shared scripts directory and into
+the sphere geometry and SUBOFF high-Re case histories. Maintained launchers
+and test imports point to their owning cases. The original input pairs and
+sphere checkpoint are still required for a campaign replay.
