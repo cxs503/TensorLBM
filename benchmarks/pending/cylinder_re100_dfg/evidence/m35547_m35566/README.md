@@ -23,8 +23,9 @@ remain available at their original published paths, with the original bytes.
   for drag. It does not adjudicate lift, shedding frequency or pressure.
 - The [m23014 deviations](../../../../../development/audit/m23014/DEVIATIONS.json)
   record the withheld D48/D56 refinement and the unresolved lift reference
-  traceability. The case stays pending. Current scientific acceptance is
-  unevaluated.
+  traceability. The [frozen validation matrix](../../../../validation_matrix/BENCHMARK_REF_VS_GOT.md)
+  still records a failed comparison for this case. Current scientific
+  acceptance is unevaluated.
 
 To repeat the offline drag replay from the repository root, use
 `PYTHONPATH=src python benchmarks/verified/cylinder/re100_dfg/recompute_m31820.py --out runs/dfg-drag-offline`.
