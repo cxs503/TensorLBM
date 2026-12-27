@@ -1,5 +1,5 @@
 {
-  "scope": "Existing confined DFG 2D-2 Re=100 pending matrix case; m23014 historical hypothesis audit and frozen inputs. No new acceptance. m31820 adds a separate offline replay of the existing solver series with the original 5/12-period protocol and drag-only verdict. The force, pressure and native-run limitations in its report still apply.",
+  "scope": "Existing confined DFG 2D-2 Re=100 pending matrix case; m23014 historical hypothesis audit and frozen inputs. No new acceptance. m31820 adds a separate offline replay of the existing solver series with the original 5/12-period protocol and drag-only verdict. The force, pressure and native-run limitations in its report still apply. m35570 adds separately indexed force histories and a development audit of estimator, window and grid sensitivity. Matrix acceptance is unchanged.",
   "criteria": {
     "matrix_id": "cylinder_re100_dfg",
     "matrix_definition": "benchmarks/validation_matrix/BENCHMARK_REF_VS_GOT.json",
@@ -14,13 +14,19 @@
     "benchmarks/verified/cylinder/re100_dfg/recompute_m31820.py",
     "development/verification/m31820/gen_figs.py",
     "docs/m31820/run.py",
-    "docs/m31820/gen_figs.py"
+    "docs/m31820/gen_figs.py",
+    "docs/m35570/assemble.py",
+    "docs/m35570/dfg_isolation.py",
+    "docs/m35570/make_report.py",
+    "docs/m35570/publish_report.py",
+    "docs/m35570/write_report.py"
   ],
   "config": [
     "development/audit/m23014/PREREG.json",
     "development/audit/m23014/DEVIATIONS.json",
     "benchmarks/verified/cylinder/re100_dfg/artifacts/benchmark.json",
-    "docs/m31820/case.json"
+    "docs/m31820/case.json",
+    "docs/m35570/.gitignore"
   ],
   "documentation": [
     "benchmarks/pending/cylinder_re100_dfg/README.md",
@@ -33,7 +39,11 @@
     "development/verification/m31820/README.md",
     "benchmarks/pending/cylinder_re100_dfg/evidence/m35547_m35566/README.md",
     "docs/m35547_report.md",
-    "docs/m35566/report.json"
+    "docs/m35566/report.json",
+    "docs/m35570/README.md",
+    "docs/m35570/RECOMMENDED_CASE_FIX.md",
+    "docs/m35570/m35570_report.md",
+    "benchmarks/pending/cylinder_re100_dfg/evidence/m35570/README.md"
   ],
   "reference_files": [
     "benchmarks/verified/cylinder/re100_dfg/REFERENCE.md"
@@ -94,7 +104,27 @@
     "development/audit/m28104/cl_cd_table.json",
     "development/audit/m28104/root_cause_verdict.json",
     "docs/m31820/results.json",
-    "docs/m31820/verdict.json"
+    "docs/m31820/verdict.json",
+    "docs/m35570/results/figures_index.json",
+    "docs/m35570/results/isolation_table.json",
+    "docs/m35570/results/runs_meta.json",
+    "docs/m35570/results/scores_all.json",
+    "docs/m35570/results/scores_d40.json",
+    "docs/m35570/results/scores_d48.json",
+    "docs/m35570/results/scores_frozen.json",
+    "docs/m35570/results/scores_long.json",
+    "docs/m35570/results/scores_new.json",
+    "docs/m35570/results/scores_seed.json",
+    "docs/m35570/results/scores_tau.json",
+    "docs/m35570/runs/run_confirm_D40.json",
+    "docs/m35570/runs/run_local_field_D20.json",
+    "docs/m35570/runs/run_long_D40.json",
+    "docs/m35570/runs/run_repro_D28.json",
+    "docs/m35570/runs/run_res_D48.json",
+    "docs/m35570/runs/run_seed_D20_a001.json",
+    "docs/m35570/runs/run_seed_D20_a005.json",
+    "docs/m35570/runs/run_seed_D20_a020.json",
+    "docs/m35570/runs/run_tau_D40_u006.json"
   ],
   "evidence": [
     "benchmarks/verified/cylinder/re100_dfg/artifacts/benchmark.json",
@@ -122,6 +152,24 @@
     "docs/m31630/field_D20.npz",
     "docs/m31630/report.md",
     "docs/m31630/verdict.json",
-    "docs/architecture/migrations/m31820-dfg-evidence-intake-2026-12-13.json"
+    "docs/architecture/migrations/m31820-dfg-evidence-intake-2026-12-13.json",
+    "docs/m35570/figures/fig1_rootcause.png",
+    "docs/m35570/figures/fig2_envelope.png",
+    "docs/m35570/figures/fig3_grid.png",
+    "docs/m35570/figures/fig4_window.png",
+    "docs/m35570/figures/fig5_seed.png",
+    "docs/m35570/figures/fig6_field.png",
+    "docs/m35570/series/field_local_field_D20.npz",
+    "docs/m35570/series/series_confirm_D40.npz",
+    "docs/m35570/series/series_local_field_D20.npz",
+    "docs/m35570/series/series_long_D40.npz",
+    "docs/m35570/series/series_repro_D28.npz",
+    "docs/m35570/series/series_res_D48.npz",
+    "docs/m35570/series/series_seed_D20_a001.npz",
+    "docs/m35570/series/series_seed_D20_a005.npz",
+    "docs/m35570/series/series_seed_D20_a020.npz",
+    "docs/m35570/series/series_tau_D40_u006.npz",
+    "docs/m35570/test_dfg_isolation.py",
+    "docs/architecture/migrations/m35570-dfg-evidence-intake-2026-12-27.json"
   ]
 }
