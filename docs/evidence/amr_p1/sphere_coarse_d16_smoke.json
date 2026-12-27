@@ -1,0 +1,26 @@
+{
+  "note": "D=16 uniform-coarse smoke run from remote job amrp1_sph1 (the job was killed by the 2389 s leash before the amr/fine legs finished; only this leg completed). Values are the driver's own JSON output, captured from the job status record, not transcribed.",
+  "job_id": "amrp1_sph1",
+  "node": "a 608-core Armv9 CPU node with 16 NUMA domains, SVE-512 and SME matrix units",
+  "affinity_cores": 592,
+  "torch": "2.9.1+cpu",
+  "result": {
+    "case": "coarse",
+    "cells": 65536,
+    "steps": 3000,
+    "cell_updates": 196608000,
+    "tau": 0.548,
+    "nu": 0.016,
+    "diameter_cells": 16,
+    "cd": 2.0072721112649385,
+    "cd_samples": 1500,
+    "wall_seconds": 313.6100947856903,
+    "min_population": 0.01855262741446495,
+    "threads": 32,
+    "dtype": "float32"
+  },
+  "derived": {
+    "us_per_cell_update": 1.595103428068493,
+    "mlups": 0.626918594997252
+  }
+}

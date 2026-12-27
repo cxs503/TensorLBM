@@ -1,0 +1,43 @@
+{
+  "steps": 400,
+  "height": 8,
+  "tau_coarse": 0.8,
+  "body_force": 0.0001,
+  "rows": [
+    {
+      "placement": "centred",
+      "block": [
+        0,
+        4,
+        2,
+        6,
+        0,
+        4
+      ],
+      "steps": 400,
+      "block_rel_l2_error": 0.26120264983513486,
+      "uniform_fine_rel_l2_error": 0.0005108391140626764,
+      "uniform_coarse_rel_l2_error": 0.01553816250717589,
+      "max_rel_step_drift": 3.2898587654095484e-07,
+      "min_population": 0.027113156061786735
+    },
+    {
+      "placement": "wall",
+      "block": [
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+      ],
+      "steps": 400,
+      "block_rel_l2_error": 0.24390069383949173,
+      "uniform_fine_rel_l2_error": 0.0006434161278309297,
+      "uniform_coarse_rel_l2_error": 0.019664373967814834,
+      "max_rel_step_drift": 0.00024735094854477785,
+      "min_population": 0.024640223659704655
+    }
+  ],
+  "threads": 4
+}
