@@ -1215,6 +1215,11 @@ published command forwards to development and its report keeps its stable URL.
 The ledger records the two unavailable original inputs and the retained
 `scripts/` root.
 
+The [cylinder V8 launcher placement ledger](migrations/cylinder-v8-launcher-placement-2026-12-28.json)
+co-locates the sphere-to-cylinder queue, cylinder launcher and assessment watcher
+with the cylinder case. The ledger retains their original checksums, compatible
+commands and hardware and result prerequisites.
+
 The [flat-plate checkpoint inspector ledger](migrations/flat-plate-checkpoint-inspector-2026-12-15.json) records the move from `scripts/` to the case, the pinned former path and the read-only checkpoint comparison.
 
 The [historical CHT figure and compressible timing ledger](migrations/historical-cht-and-compressible-timing-tools-2026-12-14.json) archives two verification helpers and records CLI compatibility and three byte-identical analytic figures.
@@ -1396,6 +1401,12 @@ and a bearer token supplied by the caller. The
 [AMR P1 archive](../../benchmarks/amr_block_p1_history/README.md) indexes the
 five original evidence files at their published paths. The Re=100
 refined-shell comparison and SUBOFF validation are still outstanding.
+
+The [flat-plate launcher placement ledger](migrations/flat-plate-launcher-placement-2026-12-27.json)
+places seven L256/L384/L512 campaign scripts with the flat-plate case and the
+dependent V45 gate with the SUBOFF high-Re case. The ledger records the
+original checksums, relocated commands and matching result prerequisites.
+The CUDA runs and the original assessment inputs remain outside this migration.
 
 The [sphere V3–V9 launcher ledger](migrations/sphere-v3-v9-launcher-placement-2026-12-28.json)
 places the grid, domain, inlet and corrected-BFL launchers and assessors

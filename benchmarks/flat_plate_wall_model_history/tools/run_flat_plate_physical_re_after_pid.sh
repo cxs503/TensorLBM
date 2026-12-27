@@ -20,6 +20,6 @@ if [[ -r /proc/$owner_pid/stat ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-exec "$root/scripts/run_flat_plate_physical_re_level.sh" \
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
+exec "$root/benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_level.sh" \
   "$level" "$gpu" "$result_dir"

@@ -26,7 +26,7 @@ if [[ -n $wait_pid_list ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 if [[ -n ${TENSORLBM_PYTHON:-} ]]; then
   python=$TENSORLBM_PYTHON
 elif [[ -x $root/.venv/bin/python ]]; then
@@ -53,5 +53,5 @@ for input in "${inputs[@]}"; do
   }
 done
 output="$result_dir/flat-plate-v5-l256-l384-l512-convergence.json"
-exec "$python" examples/flat_plate_convergence_assess.py \
+exec "$python" "$root/examples/flat_plate_convergence_assess.py" \
   "${inputs[@]}" --output "$output"

@@ -1,0 +1,231 @@
+{
+ "scale": "container_smoke",
+ "generated_utc": "2026-12-27T10:56:39Z",
+ "node": {
+  "n_domains": 1,
+  "cores_per_domain": 32,
+  "slots_per_domain": 1,
+  "threads_per_item": 2,
+  "affinity": 128,
+  "loadavg_start": [
+   "43.67",
+   "49.24",
+   "52.98"
+  ]
+ },
+ "probe": null,
+ "plan": {
+  "n_items": 5,
+  "classes": {
+   "fwd_small": 3,
+   "ad_small": 1,
+   "gemm_small": 1
+  },
+  "est_total_s": null
+ },
+ "solo": {
+  "classes": {
+   "fwd_small": {
+    "n_measured": 1,
+    "wall_mean_s": 5.0,
+    "cpu_mean_s": 5.25,
+    "core_efficiency": 0.5241,
+    "mlups": 4.56,
+    "maxrss_kb": 640832
+   },
+   "ad_small": {
+    "n_measured": 1,
+    "wall_mean_s": 7.4,
+    "cpu_mean_s": 8.59,
+    "core_efficiency": 0.58,
+    "mlups": null,
+    "maxrss_kb": 1206096
+   },
+   "gemm_small": {
+    "n_measured": 1,
+    "wall_mean_s": 6.4,
+    "cpu_mean_s": 6.8,
+    "core_efficiency": 0.5306,
+    "mlups": null,
+    "maxrss_kb": 482656
+   }
+  },
+  "t_serial_list_s": 28.8,
+  "node_hours_of_list_on_one_domain": 0.01,
+  "list_over_steady_window_capacity": 3.94
+ },
+ "ledger": {
+  "utilisation": {
+   "mean": 0.033,
+   "min": 0.033,
+   "max": 0.033,
+   "n": 1
+  },
+  "utilisation_steady_first_half": {
+   "mean": 0.0223,
+   "min": 0.0223,
+   "max": 0.0223,
+   "n": 1
+  },
+  "utilisation_sampled": {
+   "mean": 0.0162,
+   "min": 0.0162,
+   "max": 0.0162,
+   "n": 1
+  },
+  "effective_efficiency": {
+   "mean": 0.9843,
+   "min": 0.9843,
+   "max": 0.9843,
+   "n": 1
+  },
+  "waste_pct_of_allocated": {
+   "mean": 1.57,
+   "min": 1.57,
+   "max": 1.57,
+   "n": 1
+  },
+  "waste_domain_s": {
+   "mean": 0.5,
+   "min": 0.5,
+   "max": 0.5,
+   "n": 1
+  },
+  "idle_domain_s": {
+   "mean": 28.3
+  },
+  "interference_domain_s": {
+   "mean": 0.0
+  },
+  "baseline_slack_domain_s": {
+   "mean": 27.8
+  },
+  "wall_s": {
+   "mean": 14.63,
+   "min": 14.63,
+   "max": 14.63,
+   "n": 1
+  },
+  "speedup_vs_single_domain": {
+   "mean": 1.969,
+   "min": 1.969,
+   "max": 1.969,
+   "n": 1
+  },
+  "foreign_load_sampled": {
+   "mean": 0.0311,
+   "min": 0.0311,
+   "max": 0.0311,
+   "n": 1
+  },
+  "idle_slot_fraction": {
+   "mean": 0.101,
+   "min": 0.101,
+   "max": 0.101,
+   "n": 1
+  },
+  "underused_fraction": {
+   "mean": 0.8707,
+   "min": 0.8707,
+   "max": 0.8707,
+   "n": 1
+  }
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "wall_s": 14.63,
+   "n_items": 5,
+   "n_done": 5,
+   "n_ok": 5,
+   "budget_truncated": false,
+   "n_not_run": 0,
+   "allocated_domain_s": 29.3,
+   "busy_domain_s": 1.0,
+   "utilisation": 0.033,
+   "utilisation_steady_first_half": 0.0223,
+   "utilisation_sampled": 0.0162,
+   "utilisation_sampled_steady": 0.0157,
+   "domain_stat_busy_sampled": 0.0473,
+   "foreign_load_sampled": 0.0311,
+   "idle_slot_fraction": 0.101,
+   "underused_fraction": 0.8707,
+   "t_serial_list_s": 28.8,
+   "speedup_vs_single_domain": 1.969,
+   "effective_efficiency": 0.9843,
+   "waste_domain_s": 0.5,
+   "waste_pct_of_allocated": 1.57,
+   "waste_components_domain_s": {
+    "idle": 28.3,
+    "interference": -0.0,
+    "baseline_slack": 27.8
+   },
+   "per_class": {
+    "ad_small": {
+     "n": 1,
+     "wall_mean_s": 8.41,
+     "cpu_mean_s": 10.15,
+     "solo_wall_mean_s": 7.4,
+     "conc_over_solo_wall": 1.1362,
+     "core_efficiency": 0.6038,
+     "mlups": null
+    },
+    "fwd_small": {
+     "n": 3,
+     "wall_mean_s": 4.8,
+     "cpu_mean_s": 5.15,
+     "solo_wall_mean_s": 5.0,
+     "conc_over_solo_wall": 0.9609,
+     "core_efficiency": 0.536,
+     "mlups": 4.29
+    },
+    "gemm_small": {
+     "n": 1,
+     "wall_mean_s": 4.8,
+     "cpu_mean_s": 5.3,
+     "solo_wall_mean_s": 6.4,
+     "conc_over_solo_wall": 0.7505,
+     "core_efficiency": 0.5517,
+     "mlups": null
+    }
+   },
+   "classes_without_baseline": [],
+   "useful_work": {
+    "x": 5.0
+   },
+   "fwd_node_mlups_incl_setup": 0.2,
+   "loadavg_end": [
+    "48.39",
+    "56.48",
+    "55.83"
+   ]
+  }
+ ],
+ "timeline_10s": [
+  {
+   "round": 1,
+   "bin_s": 10.0,
+   "own": [
+    0.036,
+    0.028
+   ],
+   "stat": [
+    0.104,
+    0.087
+   ],
+   "per_domain_mean_own": {
+    "0": null,
+    "1": null
+   },
+   "per_domain_starved_s": {
+    "0": 0.0,
+    "1": 2.31
+   },
+   "per_domain_own_cpu_s": {
+    "0": 12.17,
+    "1": 12.35
+   }
+  }
+ ],
+ "_note": "Container smoke test of the orchestrator, the sampler and the analysis (2 threads per item, no domain binding, tiny items). Not a measurement: the ledger numbers below are meaningless, they only show that the pipeline runs end to end."
+}

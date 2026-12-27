@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "ca1a7b28a8f17a7ea782b1f51fd301453102afd6",
+  "source_main_tree": "905f2fd85d71de4b8b4276e6d8fc15639a12550e",
+  "source_prs": [
+    3911,
+    3915,
+    3918
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "files_relocated": [],
+  "registered_case_id": "campaign:LBM-SPHERE-DRAG-SN-R3",
+  "verification_scope": "Offline reconciliation of the current main artifacts, using the runner window and Schiller–Naumann formula. Solver execution and cluster provenance were outside this check.",
+  "preserved_originals": [
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/audit.json",
+      "git_blob": "5310023a4b6f603b9d28dcf5383350ebf60a8835",
+      "sha256": "256fd5b93ac78014fad5b7144b5822b8fe1488f8bbd684a03ca14d69ad1c167f"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/case.json",
+      "git_blob": "d727657a343d3f404aa0732891fedae1576b5648",
+      "sha256": "ffd68f32b7a8d4225204491e595e9f3ab8df84412d3ad7a86b87ac45c966568d"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/cd_history.json",
+      "git_blob": "39265faa83effc1a7358b11eccb5cfa908f530d3",
+      "sha256": "351948f129ccc1e9049295e5f2573fc0ccf4d9eef087e39fc90a445f3efa314e"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/results.json",
+      "git_blob": "877344d5e7c82905289810971bf8280b9a36780a",
+      "sha256": "406551a5ea8a6e70cb60ea14d8f7845461879774452e05c0b7079559ddc7ebb3"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/verdict.json",
+      "git_blob": "9394a1113d6d8d49c27e0ab97a6a417b8d27d8b4",
+      "sha256": "d60dddfc973c50501d7deb142ab68a85cbf80dfd6b412964617a45ea25346866"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/velocity_slice_midy.npz",
+      "git_blob": "b2a8d9b16a8cab82758feaf341c441a8ff67f3c7",
+      "sha256": "cdb93af2a9e41ab32fa8c1ac4ea19282f54d04e30dfa26fe3be917f0e46f2b6f"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/PROGRESS.md",
+      "git_blob": "d100d370961f3ac495cea30fbbf812a38c151cdf",
+      "sha256": "f3f044f43ab6b1fb51e1a974a9686ae42462c74cab899ac5f2443c6d9daf9b08"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/spec.json",
+      "git_blob": "0b65c5776a5257efb51b862b12a77804b6434fba",
+      "sha256": "e3195d770d3919de15893e626578d161bcfcaa801c0a812f5a00ce544b1d241e"
+    }
+  ],
+  "main_cuda_record": {
+    "device": "cuda",
+    "job_id_claimed_in_original_verdict": "cj16247",
+    "first_history_step": 6000,
+    "last_history_step": 12000,
+    "n_samples": 121,
+    "n_window": 24,
+    "first_final_window_step": 10850,
+    "Cd_ref": 1.0917310910948732,
+    "derived": {
+      "Cd": 1.1219139210038662,
+      "Fx_avg": 1.7622982660929363,
+      "Cd_prev_window": 1.1223105779156655,
+      "drift_pct": -0.035342882763869723,
+      "rel_error": 0.0276467622431851
+    },
+    "original_results_and_verdict_agree_with_history": true
+  },
+  "audit_scope": "The mismatched numbers in m35671 audit.json refer to a separate worktree attributed to m35631. That worktree was unavailable for independent verification. The tracked CUDA bundle on source main contains different numbers.",
+  "current_scientific_acceptance": "not_evaluated",
+  "specified_cpu_rerun": "not_completed",
+  "reported_cpu_rerun_blocker": "The audit reports stale cluster checkout dbc613257 and earlier permission failures. Local artifact reconciliation does not verify cluster behavior.",
+  "published_readme_baseline": {
+    "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/README.md",
+    "git_blob": "fe3ec83ed8ea9b4c3ed910987189c9505bebb95a",
+    "sha256": "cb91e2ac1038fbb9e2102bd3931402d91567e2f27492ca762018a7367c00fb29"
+  },
+  "spec_relationship": "spec.json agrees with case.json for every field it defines."
+}

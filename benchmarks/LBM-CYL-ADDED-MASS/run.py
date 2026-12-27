@@ -10,10 +10,10 @@ compared to the exact potential-flow (doublet) value C_a = 1.
 
 Parameters
 ----------
-R : int — cylinder radius in lattice cells (default 16)
-L_box : int — domain size in lattice cells (default 64, periodic)
-tau : float — BGK relaxation time (default 1.0)
-steps : int — total simulation steps (default 500)
+R : int — cylinder radius in lattice cells (default 8, per spec)
+L_box : int — domain size in lattice cells (default 16, per spec)
+tau : float — BGK relaxation time (default 10.0, per spec)
+steps : int — total simulation steps (default 2000, per spec)
 U_0 : float — target cylinder velocity in lattice units (default 0.001)
 acc_steps : int — number of steps for acceleration (default 50)
 
@@ -24,17 +24,8 @@ with the **moving-wall correction**:
 
     F = 2 * sum_links c_i * f_i  -  6 * sum_links w_i * rho * c_i * (c_i . u_w)
 
-The first term is the stationary-wall momentum flux (the post-streaming
-population that will be reflected by the subsequent bounce-back).  The second
-term is the momentum transferred by the wall's own motion; it is required for
-a body with a prescribed velocity (Ladd 1994, J. Fluid Mech. 271, 285-309;
-the ``MovingDisk`` reference implementation in ``tensorlbm.moving_boundary_2d``
-includes it as ``reflected = post[opp] + 6*W[i]*rho*(C[i]@velocity)``).
-
-Without the correction the measured impulse is biased high by ~39% (the
-previous round m35518 reported C_a = 1.394 against the exact 1.0); with it the
-impulse is the physical added-mass impulse and C_a converges to 1 within the
-staircase-discretisation error of the half-way bounce-back (~5% at R=16).
+The first term is the stationary-wall momentum flux. The second term is the
+momentum transferred by the wall's own motion.
 
 Output
 ------
@@ -42,7 +33,7 @@ Output
 
 Run
 ---
-    PYTHONPATH=src:. python benchmarks/LBM-CYL-ADDED-MASS/run.py --R 16 --L 64 --tau 1.0 --steps 500
+    PYTHONPATH=src:. python benchmarks/LBM-CYL-ADDED-MASS/run.py --R 8 --L 16 --tau 10.0 --steps 2000
 """
 
 from __future__ import annotations
@@ -118,8 +109,7 @@ def link_based_force(
     Must be called AFTER streaming but BEFORE bounce-back.
 
     Includes the moving-wall correction ``-6 * w_i * rho * c_i * (c_i . u_w)``
-    which is the momentum transferred by the wall's own motion.  Without it the
-    measured impulse is biased high (the m35518 round reported C_a = 1.394).
+    which is the momentum transferred by the wall's own motion.
     """
     device = f.device
     ny, nx = obstacle.shape
@@ -146,10 +136,10 @@ def link_based_force(
 
 
 def run_added_mass(
-    R: int = 16,
-    L_box: int = 64,
-    tau: float = 1.0,
-    steps: int = 500,
+    R: int = 8,
+    L_box: int = 16,
+    tau: float = 10.0,
+    steps: int = 2000,
     U_0: float = 0.001,
     acc_steps: int = 50,
     device: str = "cpu",
@@ -250,10 +240,10 @@ def run_added_mass(
 
 def main():
     parser = argparse.ArgumentParser(description="LBM-CYL-ADDED-MASS benchmark")
-    parser.add_argument("--R", type=int, default=16)
-    parser.add_argument("--L", type=int, default=64)
-    parser.add_argument("--tau", type=float, default=1.0)
-    parser.add_argument("--steps", type=int, default=500)
+    parser.add_argument("--R", type=int, default=8)
+    parser.add_argument("--L", type=int, default=16)
+    parser.add_argument("--tau", type=float, default=10.0)
+    parser.add_argument("--steps", type=int, default=2000)
     parser.add_argument("--U0", type=float, default=0.001)
     parser.add_argument("--device", type=str, default="cpu")
     args = parser.parse_args()
@@ -282,7 +272,6 @@ def main():
         r = {"error": str(e)}
 
     # Save results
-    # Save results next to the benchmark script (consistent artifact path)
     output_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json")
     with open(output_file, "w") as f:
         json.dump(r, f, indent=2)

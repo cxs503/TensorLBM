@@ -1,0 +1,143 @@
+{
+ "jobs": [
+  {
+   "job_id": "hybs1_small",
+   "scale": "small",
+   "status": "failed",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 31.0,
+   "adapter_wall_s": 58.9,
+   "run_span_s": 5,
+   "queue_plus_stage_s": 53.9,
+   "rc": 1,
+   "note": "interpreter env var not set; aborted at start"
+  },
+  {
+   "job_id": "hybs1_small2",
+   "scale": "small",
+   "status": "failed",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 31.0,
+   "adapter_wall_s": 54.5,
+   "run_span_s": 5,
+   "queue_plus_stage_s": 49.5,
+   "rc": 1,
+   "note": "retry of the same defect; aborted at start"
+  },
+  {
+   "job_id": "hybs1_small3",
+   "scale": "small",
+   "status": "ok",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 1989.2,
+   "adapter_wall_s": 2017.4,
+   "run_span_s": 1946,
+   "queue_plus_stage_s": 71.4,
+   "rc": 0,
+   "note": "design round 1, small scale, three rounds"
+  },
+  {
+   "job_id": "hybs1_d2_small",
+   "scale": "small",
+   "status": "failed",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 1327.7,
+   "adapter_wall_s": 1369.8,
+   "run_span_s": 10,
+   "queue_plus_stage_s": 1359.8,
+   "rc": 1,
+   "note": "design round 2 first attempt; probe.json write race, aborted at probe"
+  },
+  {
+   "job_id": "hybs1_d2_medium",
+   "scale": "medium",
+   "status": "failed",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 1327.3,
+   "adapter_wall_s": 1362.7,
+   "run_span_s": 10,
+   "queue_plus_stage_s": 1352.7,
+   "rc": 1,
+   "note": "design round 2 first attempt; probe.json write race, aborted at probe"
+  },
+  {
+   "job_id": "hybs1_d2_full",
+   "scale": "full",
+   "status": "failed",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 1357.4,
+   "adapter_wall_s": 1385.9,
+   "run_span_s": 10,
+   "queue_plus_stage_s": 1375.9,
+   "rc": 1,
+   "note": "design round 2 first attempt; probe.json write race, aborted at probe"
+  },
+  {
+   "job_id": "hybs1_d2_full_k1",
+   "scale": "full",
+   "status": "failed",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 1326.8,
+   "adapter_wall_s": 1376.8,
+   "run_span_s": 10,
+   "queue_plus_stage_s": 1366.8,
+   "rc": 1,
+   "note": "design round 2 first attempt, K=1 variant; probe.json write race, aborted at probe"
+  },
+  {
+   "job_id": "hybs1_d2b_small",
+   "scale": "small",
+   "status": "ok",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 1778.6,
+   "adapter_wall_s": 1823.7,
+   "run_span_s": 1740,
+   "queue_plus_stage_s": 83.7,
+   "rc": 0,
+   "note": "design round 2, small scale, three rounds"
+  },
+  {
+   "job_id": "hybs1_d2b_medium",
+   "scale": "medium",
+   "status": "ok",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 2682.8,
+   "adapter_wall_s": 2720.5,
+   "run_span_s": 2647,
+   "queue_plus_stage_s": 73.5,
+   "rc": 0,
+   "note": "design round 2, medium scale, three rounds"
+  },
+  {
+   "job_id": "hybs1_d2b_full",
+   "scale": "full",
+   "status": "ok",
+   "cores_requested": 256,
+   "mem_requested": "300GB",
+   "adapter_waited_s": 4614.3,
+   "adapter_wall_s": 4643.9,
+   "run_span_s": 4585,
+   "queue_plus_stage_s": 58.9,
+   "rc": 0,
+   "note": "design round 2, full scale, three rounds"
+  }
+ ],
+ "totals": {
+  "node_occupancy_s": 10968,
+  "node_occupancy_node_hours": 3.047,
+  "queue_plus_stage_s": 5846.1,
+  "queue_plus_stage_node_hours": 1.624,
+  "total_wall_s": 16814.1,
+  "total_wall_node_hours": 4.671
+ },
+ "_note": "node_occupancy = time the job actually ran on the node (first to last phase timestamp in out.txt); queue_plus_stage = adapter_wall_s - run_span_s (staging upload plus queue wait, listed separately per the task budget rule); adapter_waited_s = queue + run as reported by the submission adapter; adapter_wall_s = staging + queue + run. Budget caliber: machine time is counted as node occupancy (the node is not occupied while the job queues)."
+}

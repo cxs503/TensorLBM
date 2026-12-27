@@ -1,0 +1,91 @@
+{
+  "schema": "tensorlbm.review_rvad1.tests/1",
+  "generated_by": "RV-AD1 independent re-verification (m35595)",
+  "environment": {
+    "torch": "2.7.1",
+    "python": "3.11.6",
+    "device_backend_autoload": "0",
+    "py_path": "src",
+    "host": "container (CPU)"
+  },
+  "suites": [
+    {
+      "file": "tests/test_small_k_gemm.py",
+      "pr": "#3882",
+      "command": "python -m pytest tests/test_small_k_gemm.py -q",
+      "collected": 172,
+      "passed": 172,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "wall_s": 8.1,
+      "note": "full suite in one batch"
+    },
+    {
+      "file": "tests/test_suboff_ad_fp32_gradient.py",
+      "pr": "#3881",
+      "command": "python -m pytest tests/test_suboff_ad_fp32_gradient.py -q -k <group> (6 batches)",
+      "collected": 14,
+      "passed": 14,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "wall_s": 187.6,
+      "note": "sum of batch wall times: 11.53 + 27.77 + 71.28 + 34.05 + 19.30 + 24.18",
+      "batches": [
+        {"k": "weight_forward or legacy_weight or gradient_stays or invalid_weight", "passed": 4, "wall_s": 11.53},
+        {"k": "float32_ad_matches_float64_ad", "passed": 2, "wall_s": 27.77},
+        {"k": "float32_ad_matches_float32_central_difference", "passed": 2, "wall_s": 71.28},
+        {"k": "float64_gradient_is_unchanged", "passed": 2, "wall_s": 34.05},
+        {"k": "float32_forward_trajectory", "passed": 2, "wall_s": 19.30},
+        {"k": "positive_control", "passed": 2, "wall_s": 24.18}
+      ]
+    },
+    {
+      "file": "tests/test_suboff_ad_shard.py",
+      "pr": "#3886",
+      "command": "python -m pytest tests/test_suboff_ad_shard.py -q -k <group> (7 batches)",
+      "collected": 13,
+      "passed": 12,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 1,
+      "wall_s": 195.3,
+      "note": "sum of batch wall times: 6.64 + 30.31 + 51.06 + 18.47 + 20.17 + 25.45 + 43.20; the xfail is test_fp32_sdf_gradients_of_stretched_parameters_are_not_reproducible (strict)",
+      "batches": [
+        {"k": "shard_plan or single_rank", "passed": 3, "wall_s": 6.64},
+        {"k": "two_ranks", "passed": 2, "wall_s": 30.31},
+        {"k": "four_ranks", "passed": 3, "wall_s": 51.06},
+        {"k": "fp32_state_with_fp64_sdf", "passed": 1, "wall_s": 18.47},
+        {"k": "fp32_sdf_gradients", "xfailed": 1, "wall_s": 20.17},
+        {"k": "fp64_gradient", "passed": 1, "wall_s": 25.45},
+        {"k": "checkpointed or halo_pad", "passed": 2, "wall_s": 43.20}
+      ]
+    },
+    {
+      "file": "tests/test_suboff_fast_cpu.py",
+      "pr": "#3880",
+      "command": "python -m pytest tests/test_suboff_fast_cpu.py -q",
+      "collected": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "wall_s": 41.6,
+      "note": "full suite in one batch"
+    }
+  ],
+  "total": {
+    "collected": 205,
+    "passed": 204,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 1
+  },
+  "verdict": "all re-run outcomes match the claims of the four PRs (no unexpected failure; the single xfail is the predeclared negative result of #3886 section 3)"
+}

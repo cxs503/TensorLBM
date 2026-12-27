@@ -19,7 +19,10 @@
     "examples/cylinder_domain_convergence_assess.py",
     "examples/cylinder_grid_convergence_assess.py",
     "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_causal_pair.py",
-    "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_streamwise_clearance_pair.py"
+    "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_streamwise_clearance_pair.py",
+    "benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v8_streamwise_clearance.sh",
+    "benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v8_assess_when_ready.sh",
+    "benchmarks/cylinder_drag_geometry_history/tools/run_sphere_r9_then_cylinder_v8_streamwise.sh"
   ],
   "config": [],
   "documentation": [
@@ -84,6 +87,7 @@
     "docs/architecture/migrations/cylinder-pair-assessors-placement-2026-12-13.json",
     "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/baseline.json",
     "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/expanded.json",
-    "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/planar.json"
+    "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/planar.json",
+    "docs/architecture/migrations/cylinder-v8-launcher-placement-2026-12-28.json"
   ]
 }

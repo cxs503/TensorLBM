@@ -22,15 +22,15 @@ if [[ -n $wait_for_pid ]]; then
   fi
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 for level in L256 L384 L512; do
-  "$root/scripts/run_flat_plate_physical_re_level.sh" \
+  "$root/benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_level.sh" \
     "$level" "$gpu" "$result_dir"
 done
 
 python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python}
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
-exec "$python" examples/flat_plate_convergence_assess.py \
+exec "$python" "$root/examples/flat_plate_convergence_assess.py" \
   "$result_dir/flat-plate-v6-physical-re13p213m-l256-32000.json" \
   "$result_dir/flat-plate-v6-physical-re13p213m-l384-48000.json" \
   "$result_dir/flat-plate-v6-physical-re13p213m-l512-64000.json" \

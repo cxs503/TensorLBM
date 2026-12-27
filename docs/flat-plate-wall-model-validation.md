@@ -101,3 +101,9 @@ configuration records `sponge_width/L=24/256`, `cv_margin/L=6/256`, and all
 other identity fields.  The case-specific aggregator now checks these two
 scaled numerical lengths in addition to domain and exchange-height ratios.
 V3 L384 and L512 remain required before formal admission.
+
+## Campaign launchers
+
+The V4 and V5 equivalent-grid launchers, the V6 physical-Re chain and their
+assessment commands are listed in the [flat-plate campaign archive](../benchmarks/flat_plate_wall_model_history/README.md).
+The archive specifies the CUDA and original-result prerequisites.

@@ -1,0 +1,99 @@
+{
+ "schema": "tensorlbm.review.rvad1.scan/1",
+ "generated_by": "RV-AD1 independent re-verification (m35595)",
+ "per_pr": {
+  "#3880": {
+   "merge_commit": "7055f28156ada9645726e636efefb799f90271ee",
+   "files_changed": 52,
+   "hits_total": 0,
+   "hits_loopback": 0,
+   "hits_non_loopback": 0,
+   "loopback_hits": [],
+   "non_loopback_hits": []
+  },
+  "#3881": {
+   "merge_commit": "7a055699447d6350c43253012436764d854b9d7a",
+   "files_changed": 15,
+   "hits_total": 0,
+   "hits_loopback": 0,
+   "hits_non_loopback": 0,
+   "loopback_hits": [],
+   "non_loopback_hits": []
+  },
+  "#3882": {
+   "merge_commit": "15e378cf7325415cecfdf450e8cf6fbb5c9b7036",
+   "files_changed": 73,
+   "hits_total": 0,
+   "hits_loopback": 0,
+   "hits_non_loopback": 0,
+   "loopback_hits": [],
+   "non_loopback_hits": []
+  },
+  "#3886": {
+   "merge_commit": "e24184659ec4cfd27424e5c6cc85611f302c6238",
+   "files_changed": 34,
+   "hits_total": 3,
+   "hits_loopback": 3,
+   "hits_non_loopback": 0,
+   "loopback_hits": [
+    {
+     "file": "src/tensorlbm/suboff_ad_shard.py",
+     "line": 415,
+     "pattern": "\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b",
+     "match": "127.0.0.1",
+     "text": "s.bind((\"127.0.0.1\", 0))"
+    },
+    {
+     "file": "src/tensorlbm/suboff_ad_shard.py",
+     "line": 447,
+     "pattern": "\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b",
+     "match": "127.0.0.1",
+     "text": "master_addr: str = \"127.0.0.1\","
+    },
+    {
+     "file": "tests/test_suboff_ad_shard.py",
+     "line": 327,
+     "pattern": "\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b",
+     "match": "127.0.0.1",
+     "text": "dist.init_process_group(\"gloo\", rank=rank, world_size=world, init_method=\"tcp://127.0.0.1:%d\" % port)"
+    }
+   ],
+   "non_loopback_hits": []
+  }
+ },
+ "titles": {
+  "#3880": {
+   "github_title": "matured mission deliverables",
+   "state": "closed",
+   "merged": true,
+   "merge_commit_sha": "7055f28156ada9645726e636efefb799f90271ee",
+   "local_merge_subject": "Merge #3880 (m35515) via push-merge"
+  },
+  "#3881": {
+   "github_title": "matured mission deliverables",
+   "state": "closed",
+   "merged": true,
+   "merge_commit_sha": "7a055699447d6350c43253012436764d854b9d7a",
+   "local_merge_subject": "Merge #3881 (m35512) via merge-master"
+  },
+  "#3882": {
+   "github_title": "matured mission deliverables",
+   "state": "closed",
+   "merged": true,
+   "merge_commit_sha": "15e378cf7325415cecfdf450e8cf6fbb5c9b7036",
+   "local_merge_subject": "Merge #3882 (m35513) via push-merge"
+  },
+  "#3886": {
+   "github_title": "[\u951a\u70b9=AD-CLOSE1] NUMA-domain sharded differentiable SUBOFF step: merge the module, tests, scaling ledger, remote equivalence evidence and negative results onto current main",
+   "state": "closed",
+   "merged": true,
+   "merge_commit_sha": "e24184659ec4cfd27424e5c6cc85611f302c6238",
+   "local_merge_subject": "Merge #3886 (m35545) via merge-master"
+  }
+ },
+ "verdict": {
+  "site_scan": "0 non-loopback hits across the four PRs' changed files",
+  "loopback_claim_3886": "confirmed",
+  "title_check": "see titles (GitHub API reachable via urllib)"
+ }
+}

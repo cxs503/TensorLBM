@@ -1,0 +1,25 @@
+{
+  "scope": "Historical cross-PR AD/GEMM review RV-AD1, including an offline recomputation and the blocked remote L120 re-measurement.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "remote_L120_remeasurement": "not_completed",
+    "scope": "Archived table recomputation and software evidence support the original review only. The two remote claims and the node-hour accounting discrepancy remain open."
+  },
+  "source": [
+    "development/audit/review_rvad1/review_rvad1.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/reviews/2026-12-ad-gemm-batch-independent-review.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/review_rvad1/recompute.json"
+  ],
+  "evidence": [
+    "docs/evidence/review_rvad1/remote_L120.json",
+    "docs/evidence/review_rvad1/scan_titles.json",
+    "docs/evidence/review_rvad1/tests.json",
+    "docs/architecture/migrations/rvad1-evidence-ownership-2026-12-28.json"
+  ]
+}

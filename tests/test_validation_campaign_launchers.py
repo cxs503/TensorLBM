@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
+FLAT_PLATE_LAUNCHERS = Path("benchmarks/flat_plate_wall_model_history/tools")
 SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
 
 
@@ -26,8 +27,8 @@ SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
         (SPHERE_LAUNCHERS / "run_sphere_v3_equivalent_level.sh", "R9"),
         ("scripts/run_cylinder_v4_equivalent_level.sh", "R9"),
         ("scripts/run_cylinder_v4_domain_width.sh", "W30"),
-        ("scripts/run_flat_plate_v4_equivalent_level.sh", "L256"),
-        ("scripts/run_flat_plate_v5_mass_conservative_level.sh", "L256"),
+        (FLAT_PLATE_LAUNCHERS / "run_flat_plate_v4_equivalent_level.sh", "L256"),
+        (FLAT_PLATE_LAUNCHERS / "run_flat_plate_v5_mass_conservative_level.sh", "L256"),
     ),
 )
 def test_campaign_launcher_preflight_imports_current_checkout(
@@ -288,7 +289,7 @@ def test_flat_plate_v5_uses_a_distinct_checkpoint_generation(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_flat_plate_v5_mass_conservative_level.sh"),
+            str(ROOT / FLAT_PLATE_LAUNCHERS / "run_flat_plate_v5_mass_conservative_level.sh"),
             "L256",
             "0",
             str(tmp_path),
@@ -771,7 +772,11 @@ def test_cylinder_v8_changes_only_registered_streamwise_clearance(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_cylinder_v8_streamwise_clearance.sh"),
+            str(
+                ROOT
+                / "benchmarks/cylinder_drag_geometry_history/tools"
+                / "run_cylinder_v8_streamwise_clearance.sh"
+            ),
             "GPU-test",
         ],
         cwd=ROOT,

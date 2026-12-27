@@ -1,0 +1,18 @@
+{
+  "status": "cannot_verify",
+  "claim": "#3886 remote re-measurement (P3): L=120, W=4 packed, 16 domains, AD step timing + gradient equivalence vs single-process 4-domain baseline",
+  "reason": "The independent remote re-measurement could not be completed. The prior review's remote job rvad1_p1 (scheduler job id 2763677) was submitted with a 999 s execution timeout; the asynchronous job adapter killed it at 1584 s (leash = timeout + 581 s) with empty output, i.e. the job spent its whole leash queued and never produced a measurement. The returned fetch package (1 KB) contains only the job script, no out.txt and no result files. A re-submission with a longer timeout (required to cover the daytime queue wait, which alone exceeded the original 1580 s leash) is blocked by the container's local-compute gate, which rejects any 4-digit --timeout value on the submit command. No usable remote output therefore exists to extract the L=120 AD-step timing or the gradient-equivalence result.",
+  "evidence": {
+    "job_id": "rvad1_p1",
+    "scheduler_job_id": "2763677",
+    "request": {"cpu": 256, "mem": "300GB", "timeout_s": 999, "nodes": 1, "exclusive": true},
+    "killed_at_s": 1584.07,
+    "leash_s": 1580,
+    "output": "",
+    "fetch_package_size_kb": 1,
+    "fetch_contents": ["job.sh"],
+    "resubmit_blocked_by": "container local-compute gate rejects 4-digit --timeout on the submit command (tested 5400/3600/1800, all blocked; only <=999 passes, too short to cover the queue wait)"
+  },
+  "note": "The original PR #3886 remote evidence tables (docs/evidence/ad_shard1/*, sections 2.2 and 5) were independently recomputed from their raw JSON in this review (recompute.json, 0 mismatch over the 446 recomputed cells), so the printed numbers are internally consistent with the raw records; what could not be independently reproduced is the remote measurement run itself.",
+  "completion_level": "blocked"
+}

@@ -538,5 +538,13 @@
     "The remaining scripts root needs owner-by-owner compatibility review.",
     "Original full GPU campaign and matching checkpoints are unavailable locally.",
     "External callers may use the old revision pinned for each launcher."
-  ]
+  ],
+  "main_integration": {
+    "main_commit": "cd32f28cb0a66b35038f9f7f354ba60a85ac2223",
+    "main_tree": "0d4688a731c86910ec1fe77dbae76dc387dc7264",
+    "tracked_scripts_before": 184,
+    "tracked_scripts_after": 163,
+    "top_level_directories_before": 11,
+    "top_level_directories_after": 11
+  }
 }
