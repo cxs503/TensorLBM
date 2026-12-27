@@ -1,0 +1,25 @@
+{
+  "code": "LBM-CYL-ADDED-MASS",
+  "title": "2D cylinder added mass in inviscid potential flow",
+  "physics": "A 2D circular cylinder is impulsively started from rest to a constant velocity U_0 in the x-direction. The added-mass coefficient C_a = m_added / (rho * pi * R^2) is measured from the force-impulse integral during the acceleration phase and compared to the exact potential-flow (doublet) value C_a = 1.",
+  "params": {
+    "R": 16,
+    "L_box": 64,
+    "tau": 1.0,
+    "steps": 500,
+    "U_0": 0.001,
+    "acc_steps": 50,
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "boundaries": "Ladd (1994) moving-wall bounce-back with momentum-exchange force including the moving-wall correction (periodic box)"
+  },
+  "ref": {
+    "C_a": 1.0,
+    "source": "Exact inviscid potential flow (doublet) around a 2D cylinder: added mass per unit length = rho*pi*R^2 = displaced mass, so C_a=1",
+    "locator": "Lamb, Hydrodynamics, art.92; Landau & Lifshitz, Fluid Mechanics, §11"
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "C_a vs exact doublet value 1.0"
+  }
+}

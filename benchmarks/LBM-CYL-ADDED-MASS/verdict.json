@@ -1,0 +1,35 @@
+{
+  "mission_id": "m35627",
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "C_a": 1.0,
+    "source": "Exact inviscid potential flow (doublet) around a 2D cylinder: added mass per unit length = rho*pi*R^2 = displaced mass, so C_a=1",
+    "locator": "Lamb, Hydrodynamics, art.92; Landau & Lifshitz, Fluid Mechanics, §11"
+  },
+  "got": {
+    "C_a": 0.952749,
+    "impulse_x": -0.766247,
+    "impulse_y": 0.000011,
+    "displaced_mass": 804.24772,
+    "U_0": 0.001,
+    "R": 16,
+    "L_box": 64,
+    "tau": 1.0,
+    "steps": 500,
+    "acc_steps": 50
+  },
+  "rel_error": {
+    "C_a": 0.047251,
+    "tolerance": 0.15
+  },
+  "repro_cmd": "PYTHONPATH=src:. python benchmarks/LBM-CYL-ADDED-MASS/run.py --R 16 --L 64 --tau 1.0 --steps 500",
+  "artifacts": [
+    "benchmarks/LBM-CYL-ADDED-MASS/run.py",
+    "benchmarks/LBM-CYL-ADDED-MASS/case.json",
+    "benchmarks/LBM-CYL-ADDED-MASS/results.json",
+    "benchmarks/LBM-CYL-ADDED-MASS/verdict.json",
+    "tests/test_lbm_cyl_added_mass.py"
+  ],
+  "notes": "PASS: C_a error 4.7% < 15% tolerance. Root cause of the R1 (m35518) FAIL was a missing Ladd (1994) moving-wall correction in the momentum-exchange force: the benchmark's link_based_force computed only the stationary-wall flux 2 * c_i * f_i and omitted the -6 * w_i * rho * c_i * (c_i . u_w) term that a body with a prescribed velocity must carry. With the correction the measured impulse is the physical added-mass impulse (negative, opposing the +x motion) and C_a = 0.953, within the staircase-discretisation error of the half-way bounce-back (~5% at R=16). Sensitivity: the staircase error decreases with R (49.7% at R=8, 21.5% at R=12, 4.7% at R=16); the confinement effect is small at L/R=4 (L=64 vs L=128 differ by <0.1%); tau=1.0 is the best of the tested values (tau=0.6 gives 11.5%)."
+}
