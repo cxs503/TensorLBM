@@ -41,6 +41,7 @@ def table(rows: list[list[str]], head: list[str]) -> str:
 
 def main() -> int:
     import argparse
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref-ms", type=float, default=244.847)
     ap.add_argument("--ref-ms-min", type=float, default=217.609)
@@ -79,12 +80,20 @@ def main() -> int:
         for r in two:
             bits.append(
                 "2 nodes: %s ms/step (S = %s, efficiency %s)"
-                % (fmt(r["ms_step_max"], 1), fmt(r["speedup_vs_single_node"], 2), fmt(r["efficiency"], 2))
+                % (
+                    fmt(r["ms_step_max"], 1),
+                    fmt(r["speedup_vs_single_node"], 2),
+                    fmt(r["efficiency"], 2),
+                )
             )
         for r in four:
             bits.append(
                 "4 nodes: %s ms/step (S = %s, efficiency %s)"
-                % (fmt(r["ms_step_max"], 1), fmt(r["speedup_vs_single_node"], 2), fmt(r["efficiency"], 2))
+                % (
+                    fmt(r["ms_step_max"], 1),
+                    fmt(r["speedup_vs_single_node"], 2),
+                    fmt(r["efficiency"], 2),
+                )
             )
         A(
             "Full-node occupancy with one process per NUMA domain: "
@@ -160,7 +169,10 @@ def main() -> int:
         A("")
         A(
             "* max relative `fx` deviation: **%s** (overlap off) / **%s** (overlap on); tolerance 1e-5"
-            % (cont.get("equivalence_max_rel_off", "7.765e-07"), cont.get("equivalence_max_rel_on", "7.765e-07"))
+            % (
+                cont.get("equivalence_max_rel_off", "7.765e-07"),
+                cont.get("equivalence_max_rel_on", "7.765e-07"),
+            )
         )
         A(
             "* single-rank reference `fx` at steps 1/2: %s / %s"
@@ -193,7 +205,12 @@ def main() -> int:
         A(
             table(
                 rows,
-                ["message", "gloo, 1 message", "gloo, 5 messages, 1 group", "gloo, 5 messages, 5 groups"],
+                [
+                    "message",
+                    "gloo, 1 message",
+                    "gloo, 5 messages, 1 group",
+                    "gloo, 5 messages, 5 groups",
+                ],
             )
         )
         A("")
@@ -349,12 +366,18 @@ def main() -> int:
     A("# one job per arm (launcher and account paths stay outside the repository)")
     A("bash examples/suboff_multinode_fast/launch_fullnode.sh --nodes 2 --procs-per-node 16 \\")
     A("     --threads 37 --registry $PWD/.mnrank -- \\")
-    A("     python -m tensorlbm.suboff_fast_dist --mode fullnode --L 240 --n-nodes 2 --p-local 16 \\")
+    A(
+        "     python -m tensorlbm.suboff_fast_dist --mode fullnode --L 240 --n-nodes 2 --p-local 16 \\"
+    )
     A("            --steps 2000 --warm 20 --log-every 100 --init rest --pin numa --threads 37 \\")
     A("            --halo-groups 5 [--overlap] [--balance-file balance.json] --tag <tag> \\")
     A("            --fx-file fx_<tag>.txt --out-dir .")
-    A("python examples/suboff_multinode_fast/make_balance.py --from-sres sres_<tag>.json --out balance.json")
-    A("python examples/suboff_multinode_fast/analyse_mn_r3.py --fetch <job dir> --out docs/evidence/mn_r3 ...")
+    A(
+        "python examples/suboff_multinode_fast/make_balance.py --from-sres sres_<tag>.json --out balance.json"
+    )
+    A(
+        "python examples/suboff_multinode_fast/analyse_mn_r3.py --fetch <job dir> --out docs/evidence/mn_r3 ..."
+    )
     A("```")
     A("")
     A("Independent review is pending; the executor does not self-approve.")
@@ -371,7 +394,10 @@ def main() -> int:
         doc = doc.rstrip() + "\n\n" + section + "\n"
     with open(DOC, "w") as fh:
         fh.write(doc)
-    print("report section written: %d runs, probe=%s, ledger=%s" % (len(runs), bool(probe), bool(ledger)))
+    print(
+        "report section written: %d runs, probe=%s, ledger=%s"
+        % (len(runs), bool(probe), bool(ledger))
+    )
     return 0
 
 

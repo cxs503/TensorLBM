@@ -1,0 +1,118 @@
+{
+  "source_pr": 3921,
+  "source_main_commit": "0f77d14c5efbc0fc211edf41ee858dd67f1b5f5e",
+  "source_main_tree": "36a7b60d86ad98287c6e8797f2618193f99edfb6",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "case_manifest": "benchmarks/suboff_multinode_fast_history/benchmark_case.json",
+  "entries": [
+    {
+      "old_path": "docs/evidence/mn_r3/container_p0.json",
+      "new_path": "docs/evidence/mn_r3/container_p0.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "original_git_blob": "a39339d74bee8e95d62401390d5ff512d28b6b1d",
+      "original_sha256": "663d1da936df8cd0c83f371ca3e45f4fb65ff35aa166d08242e4d767f4b895a4",
+      "size_bytes": 1874
+    },
+    {
+      "old_path": "docs/evidence/mn_r3/fx_mnr3a_p2.txt",
+      "new_path": "docs/evidence/mn_r3/fx_mnr3a_p2.txt",
+      "role": "results",
+      "git_mode": "100644",
+      "original_git_blob": "0e22ed4063fc79af31938e69ce5ce8ccbf436cda",
+      "original_sha256": "8f5dca266d01c75f094021bc410f708d1e00de8bb90e680226eb32eee9ac06a5",
+      "size_bytes": 1012
+    },
+    {
+      "old_path": "docs/evidence/mn_r3/probe_mnr3a_4.json",
+      "new_path": "docs/evidence/mn_r3/probe_mnr3a_4.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "original_git_blob": "0d38f72a8435d8bbbb3ea5ea1700f2a0ce5d4ed4",
+      "original_sha256": "248b535b8057a21c9ddee282fcc9036d56c592f83b52432eb75440f21ff6ec46",
+      "size_bytes": 1277
+    },
+    {
+      "old_path": "docs/evidence/mn_r3/sres_mnr3a_p2.json",
+      "new_path": "docs/evidence/mn_r3/sres_mnr3a_p2.json",
+      "role": "results",
+      "git_mode": "100644",
+      "original_git_blob": "2ef9f95062a2fdbb0647ba39934eb38e30544f48",
+      "original_sha256": "a69085cf237faf48a3c6916f286a1d328cd32439318519d958230e9c5af85c8d",
+      "size_bytes": 22126
+    },
+    {
+      "old_path": "docs/evidence/mn_r3/summary_mnr3a_17.json",
+      "new_path": "docs/evidence/mn_r3/summary_mnr3a_17.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "original_git_blob": "cee3d7249a8e75e60ddc676c5f8dfbaddea5eff2",
+      "original_sha256": "62919f1dfd6aa50cf01589c0ede04960dfd146000f398ed8e9b4092589cf6bad",
+      "size_bytes": 4852
+    },
+    {
+      "old_path": "docs/evidence/mn_r3/summary_mnr3a_4.json",
+      "new_path": "docs/evidence/mn_r3/summary_mnr3a_4.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "original_git_blob": "5a38569493942519a64f8fca768caa577dbb7bc7",
+      "original_sha256": "4ae746c28592bc42b7e7cda056b5ee40107e516fefb839703130b5019b5adadd",
+      "size_bytes": 229
+    }
+  ],
+  "format_only_files": [
+    {
+      "path": "examples/suboff_multinode_fast/analyse_mn_r3.py",
+      "original_sha256": "87034ebc7fa2fb0265ee9bf03506dcc7645cd14a9924e3f8e16bfbf9659455b1",
+      "current_sha256": "ed72e22d3d2b5c28f91c8472ead9c979b515b717fddf6d50d0807d1e019e7510"
+    },
+    {
+      "path": "examples/suboff_multinode_fast/probe_mn_r3.py",
+      "original_sha256": "e5a9d4a81fd23620104457fd2e1e93ad65aac32e6cc724832184faedb8abe6f3",
+      "current_sha256": "846178a19149da138f902b2821d2237dee0868e2db9e2447303bc87be8903795"
+    },
+    {
+      "path": "examples/suboff_multinode_fast/report_mn_r3.py",
+      "original_sha256": "f1d05fcc5ddab3979bfbef4f37ad432f0ff9edc7e5ccb8e316d8646d122ce910",
+      "current_sha256": "330e17408300939826efcbd41fbd06d662a0753c458c2c7899b3764c8fa89c8e"
+    },
+    {
+      "path": "examples/suboff_multinode_fast/summarise_sres.py",
+      "original_sha256": "14a4e7911714a3a9ce7c82b24c9946117d8fff6761af17b65f4757115e1820d2",
+      "current_sha256": "a50d8ec5ea76e6c322af5349cbc4c179c29f0dcdd6c256e3d86fca6de383e197"
+    },
+    {
+      "path": "tests/test_suboff_fast_dist.py",
+      "original_sha256": "987254dc1e44723dd53a7655add202ccd35d0cf5e48973148391ca4110eba4fc",
+      "current_sha256": "10fe2c78183764843081f4e1c0a8a498292b37fb9b30d600c96a206d7429fa75"
+    }
+  ],
+  "compatibility": "The existing documentation, executable paths and archive paths are retained. The case manifest links the existing report and entry points to the same evidence blobs.",
+  "scientific_acceptance": "not_evaluated",
+  "scientific_replay": false
+}
