@@ -1,0 +1,31 @@
+{
+  "code": "LBM-OSC-CYL-CM",
+  "title": "2D circular cylinder in harmonic oscillatory flow: inertia (added-mass) coefficient C_M vs the exact potential-flow value C_M=1",
+  "physics": "A 2D circular cylinder in a doubly-periodic box driven by a harmonic body force (D2Q9 BGK + Guo source, halfway bounce-back, Ladd momentum exchange); in the low-Re oscillatory regime the force splits into a viscous part and an inertial (added-mass) part F_inertial = C_M * rho * pi*R^2 * du/dt, and C_M is extracted and compared to the exact 2D-cylinder added-mass value C_M=1.",
+  "params": {
+    "R": 8,
+    "bc": "halfway bounce-back + Ladd momentum exchange",
+    "tau": 0.8,
+    "L_box": 64,
+    "omega": 0.05,
+    "metric": "C_M = F_inertial/(rho*pi*R^2*du/dt)",
+    "lattice": "D2Q9",
+    "n_steps": 4000,
+    "collision": "BGK + Guo source"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "Exact potential-flow added mass of a 2D circular cylinder: m_added = rho*pi*R^2 = displaced mass, so C_M=1",
+      "locator": "Lamb, Hydrodynamics, art.92; Landau & Lifshitz, Fluid Mechanics, §11 (added mass of a cylinder)",
+      "quantity": "C_M (inertia/added-mass coefficient, 2D cylinder)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "C_M vs exact potential-flow value 1.0"
+  },
+  "suggested_command": "PYTHONPATH=src:. python benchmarks/LBM-OSC-CYL-CM/run.py --R 8 --L 64 --omega 0.05 --tau 0.8 --steps 4000",
+  "compute_estimate": "~10 min CPU (2D, 64^2 box, 4000 steps)"
+}

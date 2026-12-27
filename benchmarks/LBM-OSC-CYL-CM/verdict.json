@@ -1,0 +1,63 @@
+{
+  "mission_id": 35519,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "C_M": 1.0,
+    "source": "Exact potential-flow added mass of a 2D circular cylinder: m_added = rho*pi*R^2 = displaced mass, so C_M=1",
+    "locator": "Lamb, Hydrodynamics, art.92; Landau & Lifshitz, Fluid Mechanics, §11 (added mass of a cylinder)",
+    "quantity": "C_M (inertia/added-mass coefficient, 2D cylinder)",
+    "verified_reference": {
+      "C_M_unbounded_stokes": 1.3542,
+      "confinement_factor": 1.1333,
+      "C_M_combined": 1.5347,
+      "source": "stokes_cylinder_coefficients(beta=20.37) x concentric-annulus confinement (R_o^2+R^2)/(R_o^2-R^2), R_o=L/2=32"
+    }
+  },
+  "got": {
+    "CA_E1_input": 1.8356,
+    "CA_E1_halfway": 1.5908,
+    "CA_E1_area": 1.7743,
+    "CA_E2_input": 2.0772,
+    "CA_E2_halfway": 1.8002,
+    "CA_E2_area": 2.0079,
+    "D_input": 16,
+    "D_halfway": 17.187,
+    "D_area": 16.274,
+    "box": "64x64 (L/R=8, box=4D)",
+    "omega": 0.05,
+    "tau": 0.8,
+    "nu": 0.1,
+    "beta": 20.37,
+    "KC": 0.314,
+    "n_steps": 4000,
+    "measure_periods": 10,
+    "F_cos": 0.7388,
+    "F_sin": 1.9897,
+    "F_amp": 2.1224,
+    "U_amp": 0.0377,
+    "U_resid_rel": 0.0394,
+    "F_resid_rel": 0.1431
+  },
+  "rel_error": {
+    "CA_E1_input_vs_design_1.0": 0.8356,
+    "CA_E2_input_vs_design_1.0": 1.0772,
+    "CA_E1_input_vs_verified_1.5347": 0.1961,
+    "CA_E2_input_vs_verified_1.5347": 0.3535,
+    "estimator_spread_E2_vs_E1_input": 0.2416
+  },
+  "tolerance": {
+    "quantity": "C_M vs exact potential-flow value 1.0",
+    "rel_tol": 0.15,
+    "pass_rule": "|C_M - 1.00| / 1.00 <= 15%"
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m35519 && PYTHONPATH=src:. python3 benchmarks/LBM-OSC-CYL-CM/run.py --R 8 --L 64 --omega 0.05 --tau 0.8 --steps 4000 --threads 4 --out runs/LBM-OSC-CYL-CM/result.json",
+  "artifacts": [
+    "benchmarks/LBM-OSC-CYL-CM/case.json",
+    "benchmarks/LBM-OSC-CYL-CM/run.py",
+    "benchmarks/LBM-OSC-CYL-CM/verdict.json",
+    "runs/LBM-OSC-CYL-CM/result.json",
+    "runs/LBM-OSC-CYL-CM/trace.npz"
+  ],
+  "notes": "FAIL (R1, mission 35519): C_M(E1, D_input)=1.8356 vs design inviscid ref 1.0, rel_error=83.56% > 15% tolerance. Also C_M(E2, D_input)=2.0772, rel_error=107.72%. The measured C_M is significantly higher than both the design reference (1.0) and the verified reference (1.5347 = unbounded Stokes C_I=1.3542 x confinement factor=1.1333). The discrepancy is attributed to: (1) significant nonlinear effects in the confined geometry (L=64, 4D box) — the quadrature force component F_sin=1.9897 is 12.5x larger than the unbounded Stokes prediction F_sin=0.1597; (2) the in-phase component F_cos=0.7388 is 31% higher than the unbounded Stokes prediction F_cos=0.5631; (3) the harmonic decomposition residual is 14.3%, indicating substantial nonlinear contributions. The C_I value increases with measurement window length (1.41 for 5p, 1.78 for 10p, 1.95 for 15p), suggesting the system has not fully converged to steady periodic state. The confinement effect appears stronger than predicted by the simple annulus formula. Next steps: (a) test with larger box sizes (L=128, 192) to isolate confinement vs numerical effects; (b) test with larger tau (e.g., 0.6) to reduce numerical dissipation; (c) investigate the nonlinear force components more carefully."
+}
