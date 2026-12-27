@@ -27,3 +27,9 @@ operator audit. The [placement ledger](../../docs/architecture/migrations/collis
 change and the reduced CPU compatibility run.
 
 Assessment commands and original paths are listed in the [assessor placement ledger](../../docs/architecture/migrations/force-assessor-placement-2026-12-27.json).
+
+The [V45 launch gate](tools/run_suboff_v45_after_physical_re_flat_plate.sh)
+requires an admitted V6 flat-plate convergence assessment and the exact-weight
+collision viscosity certificate before it starts the existing SUBOFF
+mixed-precision runner. Both input paths and the former command are recorded in
+the [launcher migration ledger](../../docs/architecture/migrations/flat-plate-launcher-placement-2026-12-27.json).

@@ -16,7 +16,14 @@
     "examples/flat_plate_wall_model_validate.py",
     "examples/flat_plate_convergence_assess.py",
     "benchmarks/flat_plate_wall_model_history/inspect_flat_plate_wall_checkpoint.py",
-    "src/tensorlbm/flat_plate_wall_model.py"
+    "src/tensorlbm/flat_plate_wall_model.py",
+    "benchmarks/flat_plate_wall_model_history/tools/assess_flat_plate_physical_re_when_ready.sh",
+    "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_after_pid.sh",
+    "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_chain.sh",
+    "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_level.sh",
+    "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v4_equivalent_level.sh",
+    "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v5_convergence_assess.sh",
+    "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v5_mass_conservative_level.sh"
   ],
   "config": [],
   "documentation": [

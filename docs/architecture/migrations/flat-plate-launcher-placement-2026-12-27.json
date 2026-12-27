@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "base_main": "ee42f7b258d3bb91bd576e8b7c92a92b1f71addb",
+  "base_main_tree": "4eb7d323e60a4c298558e3bd11c91e354f74974d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 195,
+  "scripts_tracked_files_after": 187,
+  "entries": [
+    {
+      "old_path": "scripts/assess_flat_plate_physical_re_when_ready.sh",
+      "new_path": "benchmarks/flat_plate_wall_model_history/tools/assess_flat_plate_physical_re_when_ready.sh",
+      "mode": "100755",
+      "original_git_blob": "373f9c35fb0e5f23470622ba3d99d99cf2ab7914",
+      "original_sha256": "2189cce97ff1539b82c22802711c97253fbf058015f13e4874e6e95040275e7c",
+      "original_bytes": 1249,
+      "candidate_git_blob": "a59398bcf8c0e6e27498c8edd06bd805ef562f8b",
+      "candidate_sha256": "15a41acbc0498306cbcc5cca039d09bf5fff133df1e869038d43e4f53e8ffef3",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ee42f7b258d3bb91bd576e8b7c92a92b1f71addb/scripts/assess_flat_plate_physical_re_when_ready.sh",
+      "compatibility_command": "bash benchmarks/flat_plate_wall_model_history/tools/assess_flat_plate_physical_re_when_ready.sh WAIT_FOR_CHAIN_PID [RESULT_DIR]",
+      "active_consumers": [
+        "benchmarks/flat_plate_wall_model_history/benchmark_case.json",
+        "tests/test_flat_plate_physical_re_scripts.py"
+      ],
+      "required_inputs": [
+        "Completed V6 physical-Re L256/L384/L512 result JSONs"
+      ]
+    },
+    {
+      "old_path": "scripts/run_flat_plate_physical_re_after_pid.sh",
+      "new_path": "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_after_pid.sh",
+      "mode": "100755",
+      "original_git_blob": "1056ff6bbfe34f98a8bdaea271a12667eef62cfa",
+      "original_sha256": "2c30d41736ac42bc8774e72889cdf001120e3b4c24ac3ac22bc272d42bfeaded",
+      "original_bytes": 765,
+      "candidate_git_blob": "20b5fd581c39856fe879b541b09df5a27a976060",
+      "candidate_sha256": "1de4b725831f51ec511b19999ff8b0b597f8e31a69e64011929dd729335cd338",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ee42f7b258d3bb91bd576e8b7c92a92b1f71addb/scripts/run_flat_plate_physical_re_after_pid.sh",
+      "compatibility_command": "bash benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_after_pid.sh LEVEL GPU_UUID WAIT_PID [RESULT_DIR]",
+      "active_consumers": [
+        "benchmarks/flat_plate_wall_model_history/benchmark_case.json",
+        "tests/test_flat_plate_physical_re_scripts.py"
+      ],
+      "required_inputs": [
+        "Linux /proc for a live prerequisite PID",
+        "CUDA GPU",
+        "Physical-Re level launcher and optional matching checkpoint"
+      ]
+    },
+    {
+      "old_path": "scripts/run_flat_plate_physical_re_chain.sh",
+      "new_path": "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_chain.sh",
+      "mode": "100755",
+      "original_git_blob": "6d7787971dcefb7d3b61d661b90bddbf05e926a2",
+      "original_sha256": "99d6e0520272aa12372290b1a373aa03d06ef64332663af56a4207b062910de3",
+      "original_bytes": 1351,
+      "candidate_git_blob": "b77d9f6ad2d557be81a3359cc1e66ec8b57911f0",
+      "candidate_sha256": "2fbfcf2d79e966fad08679a04aa845b01cb58ccad94797ef2c2ab63c35713121",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ee42f7b258d3bb91bd576e8b7c92a92b1f71addb/scripts/run_flat_plate_physical_re_chain.sh",
+      "compatibility_command": "bash benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_chain.sh GPU_UUID [WAIT_PID] [RESULT_DIR]",
+      "active_consumers": [
+        "benchmarks/flat_plate_wall_model_history/benchmark_case.json",
+        "tests/test_flat_plate_physical_re_scripts.py"
+      ],
+      "required_inputs": [
+        "CUDA GPU",
+        "Physical-Re level launcher",
+        "Completed V6 L256/L384/L512 results for the final assessment"
+      ]
+    },
+    {
+      "old_path": "scripts/run_flat_plate_physical_re_level.sh",
+      "new_path": "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_level.sh",
+      "mode": "100755",
+      "original_git_blob": "36a5ab39c1854c9403bf26202182cadc6f44f1f5",
+      "original_sha256": "96e11388aeea420d355b627c18b215e615abd4aaeb1c2f32fce049a47dd8cfce",
+      "original_bytes": 2946,
+      "candidate_git_blob": "befaa8876da055b9295eb849ecd6cfbe8d467006",
+      "candidate_sha256": "5501a557dbd6ecce9898a8f84fe66510ba199853270f76c822776437df12aa23",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ee42f7b258d3bb91bd576e8b7c92a92b1f71addb/scripts/run_flat_plate_physical_re_level.sh",
+      "compatibility_command": "bash benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_level.sh LEVEL GPU_UUID [RESULT_DIR]",
+      "active_consumers": [
+        "benchmarks/flat_plate_wall_model_history/benchmark_case.json",
+        "tests/test_flat_plate_physical_re_scripts.py",
+        "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_chain.sh",
+        "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_physical_re_after_pid.sh"
+      ],
+      "required_inputs": [
+        "CUDA GPU and CUDA-enabled Torch",
+        "Optional matching V6 checkpoint and result",
+        "flock"
+      ]
+    },
+    {
+      "old_path": "scripts/run_flat_plate_v4_equivalent_level.sh",
+      "new_path": "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v4_equivalent_level.sh",
+      "mode": "100755",
+      "original_git_blob": "b4851ecfbf91ca7571eafccbd040e79d4f3ee108",
+      "original_sha256": "ce498faf7099a88bfe50f745d0c34323182678faa36a19cca8bd6b361e7e8abd",
+      "original_bytes": 2383,
+      "candidate_git_blob": "a09cd56e69c9373c5b964002a57a8aa36fddee0d",
+      "candidate_sha256": "5a6264f229e7112d88186efb52bbc68df1c9c2066e1c51a3df8f9c5d00f46b8e",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ee42f7b258d3bb91bd576e8b7c92a92b1f71addb/scripts/run_flat_plate_v4_equivalent_level.sh",
+      "compatibility_command": "bash benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v4_equivalent_level.sh LEVEL GPU_DEVICE [RESULT_DIR] [WAIT_PID]",
+      "active_consumers": [
+        "benchmarks/flat_plate_wall_model_history/benchmark_case.json",
+        "tests/test_validation_campaign_launchers.py",
+        "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v5_mass_conservative_level.sh"
+      ],
+      "required_inputs": [
+        "CUDA GPU and CUDA-enabled Torch",
+        "Optional matching V4 checkpoint"
+      ]
+    },
+    {
+      "old_path": "scripts/run_flat_plate_v5_convergence_assess.sh",
+      "new_path": "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v5_convergence_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "8415d0bb48a9bfedfc0ca86bc7e284b2cb20a998",
+      "original_sha256": "467ee360c422b92aff3946ab5c0dbd22ecf3791749b41602878bd085a1f0a47e",
+      "original_bytes": 1621,
+      "candidate_git_blob": "b23d18d352cdbcd969ceca552129523b7981b895",
+      "candidate_sha256": "2f00414d3205e6e24c9da060f06dcee2bded619ee0aaed3d0c0115501c086de3",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ee42f7b258d3bb91bd576e8b7c92a92b1f71addb/scripts/run_flat_plate_v5_convergence_assess.sh",
+      "compatibility_command": "bash benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v5_convergence_assess.sh RESULT_DIR [WAIT_PID_LIST]",
+      "active_consumers": [
+        "benchmarks/flat_plate_wall_model_history/benchmark_case.json"
+      ],
+      "required_inputs": [
+        "Completed V5 equivalent-grid L256/L384/L512 result JSONs"
+      ]
+    },
+    {
+      "old_path": "scripts/run_flat_plate_v5_mass_conservative_level.sh",
+      "new_path": "benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v5_mass_conservative_level.sh",
+      "mode": "100755",
+      "original_git_blob": "7fcd93b670c304b306eb24ffd1312714ab050056",
+      "original_sha256": "3feaa840afb3599f824a0c06ece66d887ab186ac825b30d25bb36f02d5e9d870",
+      "original_bytes": 232,
+      "candidate_git_blob": "aa1b04c114ac2b9dfa2cb060af9f531d95ab48ab",
+      "candidate_sha256": "2f000bb1264227bc93a08cdefe2baaa7eafe49d9d27984573b833e9208741103",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ee42f7b258d3bb91bd576e8b7c92a92b1f71addb/scripts/run_flat_plate_v5_mass_conservative_level.sh",
+      "compatibility_command": "bash benchmarks/flat_plate_wall_model_history/tools/run_flat_plate_v5_mass_conservative_level.sh LEVEL GPU_DEVICE [RESULT_DIR] [WAIT_PID]",
+      "active_consumers": [
+        "benchmarks/flat_plate_wall_model_history/benchmark_case.json",
+        "tests/test_validation_campaign_launchers.py"
+      ],
+      "required_inputs": [
+        "CUDA GPU and CUDA-enabled Torch",
+        "V4/V5 level launcher and optional matching V5 checkpoint"
+      ]
+    },
+    {
+      "old_path": "scripts/run_suboff_v45_after_physical_re_flat_plate.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v45_after_physical_re_flat_plate.sh",
+      "mode": "100755",
+      "original_git_blob": "80be7333767d244ba0e7688054d5bab1b10de6ae",
+      "original_sha256": "e1bc2dca0d59e4113d79f387855bf185bc5a1a3fbabfbcdc5ab3bc132752aafd",
+      "original_bytes": 2105,
+      "candidate_git_blob": "82e6389c0fa62d914d661f717407812cb7b30e8d",
+      "candidate_sha256": "757821d2b9408c98f5f1f55d4cd3f5b4f87a5b1e3d2bb6264c657f99e3a3aa84",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ee42f7b258d3bb91bd576e8b7c92a92b1f71addb/scripts/run_suboff_v45_after_physical_re_flat_plate.sh",
+      "compatibility_command": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_v45_after_physical_re_flat_plate.sh FLAT_PLATE_ASSESSMENT_PID GPU_UUID [RESULT_DIR]",
+      "active_consumers": [
+        "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+        "tests/test_suboff_v45_flat_plate_gate.py"
+      ],
+      "required_inputs": [
+        "Admitted V6 physical-Re convergence JSON",
+        "Admitted exact-weight viscosity certificate at results/collision-viscosity-natural-kbc-suboff-re13p213m-mixed-exactweights-r1.json",
+        "CUDA GPU and existing scripts/run_suboff_mixed_precision_long.sh launcher"
+      ]
+    }
+  ],
+  "path_changes": [
+    "Resolve repository root from the new directory depth.",
+    "Resolve relocated level launchers in the original caller chains, including the V5 wrapper.",
+    "Use absolute paths to the V5 and V6 convergence entry without changing caller-relative result input or output paths."
+  ],
+  "verification_scope": "Shell syntax, source preflight, required input handling, static repository governance and stable publication links. No GPU campaign or new scientific acceptance.",
+  "remaining_dependencies": [
+    "Original V5 and V6 raw grid results and their matched checkpoints were not recovered as complete sequences.",
+    "V45 uses the existing mixed-precision launcher in scripts/ and requires the original local admission JSONs and CUDA environment.",
+    "The tracked scripts/ and models/ directories remain pending compatibility verification."
+  ]
+}

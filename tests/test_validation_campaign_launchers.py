@@ -8,30 +8,31 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
+FLAT_PLATE_LAUNCHERS = Path("benchmarks/flat_plate_wall_model_history/tools")
 
 
 @pytest.mark.parametrize(
     ("script", "level"),
     (
-        ("run_suboff_v8_equivalent_level.sh", "L90"),
-        ("run_suboff_v9_equivalent_level.sh", "L90"),
-        ("run_suboff_nested_v3_equivalent_level.sh", "L90"),
-        ("run_suboff_nested_v4_continuation_level.sh", "L90"),
-        ("run_suboff_nested_v10_scaled_level.sh", "L90"),
-        ("run_suboff_nested_v11_scaled_wall_level.sh", "L90"),
-        ("run_suboff_nested_v12_four_level_l90.sh", "L90"),
-        ("run_suboff_nested_v13_mass_conservative_l90.sh", "L90"),
-        ("run_suboff_nested_v16_aff8_allocation_probe.sh", "L90"),
-        ("run_sphere_v3_equivalent_level.sh", "R9"),
-        ("run_cylinder_v4_equivalent_level.sh", "R9"),
-        ("run_cylinder_v4_domain_width.sh", "W30"),
-        ("run_flat_plate_v4_equivalent_level.sh", "L256"),
-        ("run_flat_plate_v5_mass_conservative_level.sh", "L256"),
+        ("scripts/run_suboff_v8_equivalent_level.sh", "L90"),
+        ("scripts/run_suboff_v9_equivalent_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v3_equivalent_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v4_continuation_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v10_scaled_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v11_scaled_wall_level.sh", "L90"),
+        ("scripts/run_suboff_nested_v12_four_level_l90.sh", "L90"),
+        ("scripts/run_suboff_nested_v13_mass_conservative_l90.sh", "L90"),
+        ("scripts/run_suboff_nested_v16_aff8_allocation_probe.sh", "L90"),
+        ("scripts/run_sphere_v3_equivalent_level.sh", "R9"),
+        ("scripts/run_cylinder_v4_equivalent_level.sh", "R9"),
+        ("scripts/run_cylinder_v4_domain_width.sh", "W30"),
+        (FLAT_PLATE_LAUNCHERS / "run_flat_plate_v4_equivalent_level.sh", "L256"),
+        (FLAT_PLATE_LAUNCHERS / "run_flat_plate_v5_mass_conservative_level.sh", "L256"),
     ),
 )
 def test_campaign_launcher_preflight_imports_current_checkout(
     tmp_path: Path,
-    script: str,
+    script: str | Path,
     level: str,
 ) -> None:
     env = os.environ.copy()
@@ -42,7 +43,7 @@ def test_campaign_launcher_preflight_imports_current_checkout(
         }
     )
     completed = subprocess.run(
-        ["bash", str(ROOT / "scripts" / script), level, "0", str(tmp_path)],
+        ["bash", str(ROOT / script), level, "0", str(tmp_path)],
         cwd=ROOT,
         env=env,
         check=False,
@@ -287,7 +288,7 @@ def test_flat_plate_v5_uses_a_distinct_checkpoint_generation(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_flat_plate_v5_mass_conservative_level.sh"),
+            str(ROOT / FLAT_PLATE_LAUNCHERS / "run_flat_plate_v5_mass_conservative_level.sh"),
             "L256",
             "0",
             str(tmp_path),

@@ -2,15 +2,15 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: $0 L256|L384|L512 PHYSICAL_GPU_UUID [RESULT_DIR]" >&2
+  echo "usage: $0 L256|L384|L512 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]" >&2
   exit 2
 }
 
-[[ $# -ge 2 && $# -le 3 ]] || usage
+[[ $# -ge 2 && $# -le 4 ]] || usage
 length=${1#L}
 gpu=$2
-result_dir=${3:-results/flat_plate_physical_re}
-[[ $gpu == GPU-* ]] || usage
+result_dir=${3:-results/flat_plate_grid_convergence}
+wait_for_pid=${4:-}
 
 case "$length" in
   256)
@@ -31,45 +31,27 @@ case "$length" in
   *) usage ;;
 esac
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+if [[ -n "$wait_for_pid" ]]; then
+  [[ "$wait_for_pid" =~ ^[0-9]+$ ]] || usage
+  while kill -0 "$wait_for_pid" 2>/dev/null; do
+    sleep 20
+  done
+fi
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 mkdir -p "$result_dir"
-python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python}
+python=${TENSORLBM_PYTHON:-$root/.venv/bin/python}
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
 if [[ ${TENSORLBM_PREFLIGHT_ONLY:-0} == 1 ]]; then
   exec "$python" -c 'import tensorlbm; print(tensorlbm.__file__)'
 fi
-
-physical_re=13213381.41322709
-stem="$result_dir/flat-plate-v6-physical-re13p213m-l${length}-${steps}"
-exec 9>"$stem.lock"
-flock 9
-if [[ -f "$stem.json" ]]; then
-  "$python" - "$stem.json" "$length" "$steps" "$physical_re" <<'PY'
-import json
-import math
-import sys
-from pathlib import Path
-
-result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-configuration = result.get("configuration", {})
-observations = result.get("result", {})
-valid = (
-    result.get("schema") == "tensorlbm-flat-plate-wall-model-v4"
-    and int(configuration.get("plate_length", -1)) == int(sys.argv[2])
-    and int(configuration.get("steps", -1)) == int(sys.argv[3])
-    and math.isclose(
-        float(configuration.get("reynolds", math.nan)),
-        float(sys.argv[4]),
-        rel_tol=1.0e-14,
-    )
-    and observations.get("finite") is True
-)
-if not valid:
-    raise SystemExit("existing physical-Re flat-plate result is incompatible")
-PY
-  exit 0
+campaign_generation=${TENSORLBM_CAMPAIGN_GENERATION:-v4}
+if [[ ! $campaign_generation =~ ^v[0-9]+$ ]]; then
+  echo "TENSORLBM_CAMPAIGN_GENERATION must look like v4 or v5" >&2
+  exit 2
 fi
+stem="$result_dir/flat-plate-${campaign_generation}-equivalent-l${length}-${steps}"
 resume=()
 if [[ -f "$stem.ckpt" ]]; then
   resume=(--resume)
@@ -79,8 +61,7 @@ export CUDA_VISIBLE_DEVICES=$gpu
 exec "$python" examples/flat_plate_wall_model_validate.py \
   --device cuda:0 --nx "$nx" --ny "$ny" --nz 3 \
   --plate-length "$length" --plate-start-fraction 0.20 \
-  --reynolds "$physical_re" --resolved-reynolds 20000 \
-  --lattice-speed 0.06 \
+  --reynolds 1000000 --resolved-reynolds 20000 --lattice-speed 0.06 \
   --steps "$steps" --warmup-steps "$warmup" --ramp-steps "$ramp" \
   --statistics-window-steps "$statistics" \
   --sponge-width "$sponge" --sponge-strength 0.2 --cv-margin "$cv" \
