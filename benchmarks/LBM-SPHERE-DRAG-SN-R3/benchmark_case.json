@@ -1,0 +1,44 @@
+{
+  "scope": "D3Q19 BGK sphere drag at Re=100, archived CUDA R3 result and separate follow-up CPU rerun audit.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "specified_cpu_rerun": "not_completed",
+    "scope": "The original 8% drag tolerance remains in case.json. The checked CUDA summary is internally consistent with its archived history. The requested CPU run and independent run provenance are outstanding."
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/make_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/make_report.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/make_figures.py",
+    "tests/test_lbm_sphere_drag_sn_r3.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/README.md",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/PROGRESS.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0917310910948732,
+      "value_spec_original": 1.087,
+      "source": "Clift, R., Grace, J. R., & Weber, M. E. (1978). Bubbles, Drops, and Particles. Academic Press. p. 93, Table 3.2 (Schiller-Naumann correlation for sphere drag). Cd = 24/Re * (1 + 0.15*Re^0.687) at Re=100.",
+      "locator": "p. 93, Eq. 3.18 (Schiller-Naumann)",
+      "quantity": "Cd",
+      "verification_note": "R3 参考值核对：规格原值 1.087 与其自身给出的 Schiller-Naumann 公式 24/Re*(1+0.15*Re^0.687) 在 Re=100 的精确值 1.0917310910948732 不一致（低 0.43%）。按任务规程以核对值为准：本单判级用 1.0917310910948732（= 仓内已验证档 LBM-SPHERE-DRAG-SN-RE100 的同一参考值，mission 30330 round 3 PASS）。1.087 视为 Clift 表值舍入，两值均在 8% 容差内不改变判级。"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/results.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/cd_history.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/velocity_slice_midy.npz"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/verdict.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/audit.json",
+    "docs/architecture/migrations/sphere-r3-evidence-reconciliation-2026-12-28.json"
+  ]
+}
