@@ -1,0 +1,3 @@
+{'available': True, 'sve': True, 'nt_store': False, 'prefetch': False, 'sme': False, 'axpy': False, 'grouped_axpy': False}
+error: None
+attempts: []

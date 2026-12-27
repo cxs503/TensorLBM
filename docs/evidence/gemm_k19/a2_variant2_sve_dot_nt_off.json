@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "tag": "variant2 [-DSKGEMM_NT_STORE=0]",
+  "torch": "2.9.1+cpu",
+  "python": "3.12.7",
+  "machine": "aarch64",
+  "kernel": {
+   "available": true,
+   "sve": true,
+   "nt_store": false,
+   "prefetch": false
+  },
+  "kernel_error": null,
+  "reps": 7,
+  "warmup": 1,
+  "sched_affinity": 37,
+  "omp_num_threads": "37"
+ },
+ "results": [
+  {
+   "name": "packed M@[f;rho;J;K]",
+   "R": 19,
+   "K": 29,
+   "N": 1690000,
+   "dtype": "float32",
+   "threads": 37,
+   "bytes": 324482204,
+   "torch_ms": null,
+   "kernel_ms": 7.6995809795334935,
+   "torch_gbs": null,
+   "kernel_gbs": 42.14283931327129,
+   "speedup": null,
+   "rel_err": 0.0
+  },
+  {
+   "name": "packed M@[f;rho;J;K]",
+   "R": 19,
+   "K": 29,
+   "N": 5700000,
+   "dtype": "float32",
+   "threads": 37,
+   "bytes": 1094402204,
+   "torch_ms": null,
+   "kernel_ms": 16.427314025349915,
+   "torch_gbs": null,
+   "kernel_gbs": 66.62088533226833,
+   "speedup": null,
+   "rel_err": 0.0
+  },
+  {
+   "name": "packed M@[f;rho;J;K]",
+   "R": 19,
+   "K": 29,
+   "N": 1690000,
+   "dtype": "float64",
+   "threads": 37,
+   "bytes": 648964408,
+   "torch_ms": null,
+   "kernel_ms": 11.439330992288888,
+   "torch_gbs": null,
+   "kernel_gbs": 56.73097565211278,
+   "speedup": null,
+   "rel_err": 0.0
+  },
+  {
+   "name": "packed M@[f;rho;J;K]",
+   "R": 19,
+   "K": 29,
+   "N": 5700000,
+   "dtype": "float64",
+   "threads": 37,
+   "bytes": 2188804408,
+   "torch_ms": null,
+   "kernel_ms": 27.621605986496434,
+   "torch_gbs": null,
+   "kernel_gbs": 79.2424744987694,
+   "speedup": null,
+   "rel_err": 0.0
+  }
+ ]
+}

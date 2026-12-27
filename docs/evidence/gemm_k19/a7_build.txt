@@ -1,0 +1,14 @@
+{'available': True, 'sve': True, 'nt_store': False, 'prefetch': False, 'sme': False, 'axpy': False, 'grouped_axpy': False}
+error: None
+ATTEMPT: probe failed: /usr/bin/cc1 -O3 -fopenmp -march=native -shared -fPIC
+/tmp/cciT4eZ9.s: Assembler messages:
+/tmp/cciT4eZ9.s:24: Error: operand 1 must be a floating-point register -- `stnp z0.d,z1.d,[x0]'
+
+ATTEMPT: probe failed: /usr/bin/cc1 -O3 -fopenmp -march=native -shared -fPIC
+rn 0; }
+      |                                                                                              ^~~~~~~~~~~
+      |                                                                                              svstnt1_f64
+/tmp/tmprmnklhlz/probe.c:2:94: error: SVE type 'svbool_t' cannot be passed to an unprototyped function
+    2 | int main(void) { double b[64]; svbool_t p = svptrue_b64(); svfloat64_t a = svdup_n_f64(1.0); svstnp1_f64(p, b, a, a); return 0; }
+      |                                                                                              ^~~~~~~~~~~~~~~~~~~~~~~
+

@@ -32,6 +32,7 @@ order, ``f_col + s (f - f_col)`` for ``w f_col + s f``): ~1e-7 relative per step
 from __future__ import annotations
 
 import functools
+import os
 from dataclasses import dataclass, fields
 
 import numpy as np
@@ -43,6 +44,34 @@ from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
 from .soft_geometry import SoftGeometry
 from .mixed_ad import mixed_mm
+
+
+def _smallk_mm(a, x, mode="float64"):
+    """``mixed_mm`` on the optional small-K CPU kernel (falls back to ``mixed_mm`` when unavailable)."""
+    from .kernels.small_k_gemm import small_k_mm_mixed
+
+    return small_k_mm_mixed(a, x, mode)
+
+
+#: matrix product of the collision per ``TENSORLBM_GEMM_MM`` (default ``torch`` = ``mixed_mm``)
+_MM_BACKENDS = {"torch": mixed_mm, "smallk": _smallk_mm}
+
+
+def _mm(a, x, mode="float64"):
+    """Matrix product of the collision; ``TENSORLBM_GEMM_MM=smallk`` routes it to the small-K kernel.
+
+    Both the forward and the backward of ``collide_gemm`` go through here, so the opt-in backend
+    speeds up the products ``P @ f``, ``M[:, 19:23] @ [rho, J]``, ``M[:, 23:] @ K`` and the
+    packed ``M @ [f; rho; J; K]`` as well as their VJPs with respect to the state.
+    """
+    backend = os.environ.get("TENSORLBM_GEMM_MM", "torch")
+    try:
+        fn = _MM_BACKENDS[backend]
+    except KeyError:
+        raise ValueError(
+            f"unknown TENSORLBM_GEMM_MM backend {backend!r} (expected one of {sorted(_MM_BACKENDS)})"
+        ) from None
+    return fn(a, x, mode)
 
 __all__ = [
     "C",
@@ -247,13 +276,13 @@ def collide_gemm(
     """
     q = f.shape[0]
     f2 = f.reshape(q, -1)
-    rho_j = mixed_mm(P, f2, backward_precision)  # (4, N)
+    rho_j = _mm(P, f2, backward_precision)  # (4, N)
     jx, jy, jz = rho_j[1], rho_j[2], rho_j[3]
     k = torch.stack([jx * jx, jy * jy, jz * jz, jx * jy, jx * jz, jy * jz]) / rho_j[0]
     if split:
-        f_col = f2 * M[0, 0] + mixed_mm(M[:, 19:23], rho_j, backward_precision) + mixed_mm(M[:, 23:], k, backward_precision)
+        f_col = f2 * M[0, 0] + _mm(M[:, 19:23], rho_j, backward_precision) + _mm(M[:, 23:], k, backward_precision)
     else:
-        f_col = mixed_mm(M, torch.cat([f2, rho_j, k]), backward_precision)
+        f_col = _mm(M, torch.cat([f2, rho_j, k]), backward_precision)
     return f_col.reshape(f.shape)
 
 
