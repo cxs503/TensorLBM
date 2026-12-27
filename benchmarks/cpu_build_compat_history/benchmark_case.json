@@ -1,0 +1,69 @@
+{
+  "scope": "CPU build compatibility and single-NUMA-domain timings for the upstream wheel and vendor BLAS builds. This entry indexes the delivered historical evidence.",
+  "criteria": {
+    "scope": "Each archived result keeps its documented method, limits and outcome.",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/cpu_single_domain_baseline.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/cpu_build_compat_matrix.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/cpu_compat_audit/container_smoke.json",
+    "docs/evidence/cpu_compat_audit/matrix_upstream_wheel.json",
+    "docs/evidence/cpu_compat_audit/matrix_vendor_blas.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t1_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t1_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t1_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_dense_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_dense_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_dense_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_gemm_step_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_gemm_step_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_gemm_step_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_proxy_step_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_proxy_step_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_proxy_step_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_shapes_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_shapes_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_upstream_wheel_t37_shapes_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t1_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t1_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t1_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_dense_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_dense_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_dense_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_proxy_step_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_proxy_step_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_proxy_step_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_r3.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_shapes_r1.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_shapes_r2.json",
+    "docs/evidence/cpu_compat_audit/rounds/base_vendor_blas_t24_shapes_r3.json",
+    "docs/evidence/cpu_compat_audit/single_domain_ledger.json",
+    "docs/evidence/cpu_compat_audit/single_domain_ledger_cold.json",
+    "docs/evidence/cpu_compat_audit/single_domain_ledger_mixed.json"
+  ],
+  "evidence": [
+    "docs/evidence/cpu_compat_audit/attribution.json",
+    "docs/evidence/cpu_compat_audit/build_info.json",
+    "docs/evidence/cpu_compat_audit/job_ledger.json",
+    "docs/evidence/cpu_compat_audit/junit_to_matrix.py.txt",
+    "docs/evidence/cpu_compat_audit/make_figures.py.txt",
+    "docs/evidence/cpu_compat_audit/merge_ledger.py.txt",
+    "docs/evidence/cpu_compat_audit/reference_readings.json",
+    "docs/evidence/cpu_compat_audit/render_doc.py.txt",
+    "docs/evidence/cpu_compat_audit/selection.json",
+    "docs/evidence/cpu_compat_audit/selection_no_perf_assertions.txt",
+    "docs/evidence/cpu_compat_audit/test_fixes.json"
+  ]
+}

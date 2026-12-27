@@ -154,9 +154,7 @@ def _build_state(L: float) -> tuple[SuboffAdConfig, SuboffAdGeometry, torch.Tens
         checkpoint=False,
         backward_precision="float64",
     )
-    geom = SuboffAdGeometry(
-        cfg.grid, {}, epsilon=cfg.epsilon, device="cpu", dtype=torch.float32
-    )
+    geom = SuboffAdGeometry(cfg.grid, {}, epsilon=cfg.epsilon, device="cpu", dtype=torch.float32)
     with torch.no_grad():
         w = geom.fluid_weight(
             cfg.grid.nz, cfg.grid.ny, cfg.grid.nx, dtype=torch.float32, device=torch.device("cpu")
@@ -294,7 +292,9 @@ def case_ad_step(args) -> list[dict[str, Any]]:
     return rows
 
 
-def _proxy_state(L: float, u_in: float = 0.06, rho0: float = 1.0, re: float = 1000.0, eps: float = 0.5):
+def _proxy_state(
+    L: float, u_in: float = 0.06, rho0: float = 1.0, re: float = 1000.0, eps: float = 0.5
+):
     """Analytic stand-in for the SUBOFF bare hull on the production grid.
 
     A prolate spheroid with the hull's length and radius (``nx = 6 L``, ``ny = nz = 2.1 L``, centre at
@@ -309,13 +309,27 @@ def _proxy_state(L: float, u_in: float = 0.06, rho0: float = 1.0, re: float = 10
     y = torch.arange(ny, dtype=torch.float32) + 0.5 - cy
     z = torch.arange(nz, dtype=torch.float32) + 0.5 - cz
     q = torch.sqrt(
-        (z / r)[:, None, None] ** 2 + (y / r)[None, :, None] ** 2 + (x / (0.5 * L))[None, None, :] ** 2
+        (z / r)[:, None, None] ** 2
+        + (y / r)[None, :, None] ** 2
+        + (x / (0.5 * L))[None, None, :] ** 2
     )
     ratio = (q - 1.0) * r / eps
     w = torch.sigmoid(ratio)
-    w = torch.where(ratio > 30.0, torch.ones_like(w), torch.where(ratio < -30.0, torch.zeros_like(w), w))
-    return SimpleNamespace(nz=nz, ny=ny, nx=nx, L=L, w=w, r=r, eps=eps, u_in=u_in, rho0=rho0,
-                           tau=0.5 + 3.0 * u_in * L / re)
+    w = torch.where(
+        ratio > 30.0, torch.ones_like(w), torch.where(ratio < -30.0, torch.zeros_like(w), w)
+    )
+    return SimpleNamespace(
+        nz=nz,
+        ny=ny,
+        nx=nx,
+        L=L,
+        w=w,
+        r=r,
+        eps=eps,
+        u_in=u_in,
+        rho0=rho0,
+        tau=0.5 + 3.0 * u_in * L / re,
+    )
 
 
 def _rest_field(w: torch.Tensor, u_in: float, rho0: float):
@@ -380,8 +394,15 @@ def case_proxy_step(args) -> list[dict[str, Any]]:
 
                 def step():
                     return differentiable_step_gemm(
-                        f0, st.tau, None, weight=st.w, form=form, inlet=inlet, outlet=outlet,
-                        walls=walls, band=plan,
+                        f0,
+                        st.tau,
+                        None,
+                        weight=st.w,
+                        form=form,
+                        inlet=inlet,
+                        outlet=outlet,
+                        walls=walls,
+                        band=plan,
                     )
 
                 times, out = _timeit(step, args.repeats, warmup_seconds=args.op_warmup_seconds)
@@ -419,13 +440,19 @@ def case_proxy_ad(args) -> list[dict[str, Any]]:
         for _ in range(args.window):
             f0, _plan = _rest_field(w, st.u_in, st.rho0)
             f, probe = differentiable_step_gemm(
-                f0, st.tau, None, weight=w, form="split", inlet=inlet, outlet=outlet, walls=walls,
-                band="auto", return_probe=True,
+                f0,
+                st.tau,
+                None,
+                weight=w,
+                form="split",
+                inlet=inlet,
+                outlet=outlet,
+                walls=walls,
+                band="auto",
+                return_probe=True,
             )
             fxs.append(obstacle_force(probe, 1.0 - w)[0])
-        loss = torch.stack(fxs).mean() / (
-            0.5 * st.rho0 * st.u_in**2 * math.pi * 2.0 * st.r * L * L
-        )
+        loss = torch.stack(fxs).mean() / (0.5 * st.rho0 * st.u_in**2 * math.pi * 2.0 * st.r * L * L)
         t_fwd = time.perf_counter() - t0
         rss_fwd = _rss_gb()
         t0 = time.perf_counter()
@@ -473,7 +500,10 @@ def case_collision_shapes(args) -> list[dict[str, Any]]:
     k = kernels(tau, dtype=torch.float32, device=torch.device("cpu"))
     torch.manual_seed(42)
     feq = equilibrium_plane(1.0, u_in, 0.0, 0.0, torch.float32, torch.device("cpu"))
-    f0 = (feq.expand(19, nz, ny, nx) * (1.0 + 0.01 * torch.rand((19, nz, ny, nx), dtype=torch.float32))).contiguous()
+    f0 = (
+        feq.expand(19, nz, ny, nx)
+        * (1.0 + 0.01 * torch.rand((19, nz, ny, nx), dtype=torch.float32))
+    ).contiguous()
     with torch.no_grad():
         f2 = f0.reshape(19, -1).contiguous()
         rho_j = torch.mm(k.P, f2)  # (4, N)
@@ -569,7 +599,9 @@ def case_capability_probe(args) -> list[dict[str, Any]]:
     try:
         fn = torch.compile(lambda x: x * 2 + 1, dynamic=False)
         out = fn(torch.ones(8))
-        add("torch_compile", bool(torch.allclose(out, torch.full((8,), 3.0))), "graph built and ran")
+        add(
+            "torch_compile", bool(torch.allclose(out, torch.full((8,), 3.0))), "graph built and ran"
+        )
     except Exception as exc:  # noqa: BLE001
         add("torch_compile", False, f"{type(exc).__name__}: {str(exc)[:160]}")
     return rows
@@ -583,7 +615,10 @@ def case_dense_gemm(args) -> list[dict[str, Any]]:
         a = torch.randn(n, n, dtype=dtype)
         b = torch.randn(n, n, dtype=dtype)
         times, out = _timeit(
-            lambda: torch.mm(a, b), args.dense_repeats, warmup=3, warmup_seconds=args.op_warmup_seconds
+            lambda: torch.mm(a, b),
+            args.dense_repeats,
+            warmup=3,
+            warmup_seconds=args.op_warmup_seconds,
         )
         st = _stat(times)
         flops = 2.0 * n**3

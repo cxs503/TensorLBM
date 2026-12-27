@@ -1,0 +1,32 @@
+{
+  "scope": "SUBOFF FP32 length-gradient finite-difference comparisons with eager and GEMM observations. This entry indexes the delivered historical evidence.",
+  "criteria": {
+    "scope": "Each archived result keeps its documented method, limits and outcome.",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/suboff_ad_fp32_gradient_probe.py",
+    "src/tensorlbm/suboff_ad.py",
+    "tests/test_suboff_ad_fp32_gradient.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_ad_fp32_gradient.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/adw32/mechanism_L12.json",
+    "docs/evidence/adw32/mechanism_L12_gemm.json",
+    "docs/evidence/adw32/remote_L40.json",
+    "docs/evidence/adw32/remote_L40_eager.json",
+    "docs/evidence/adw32/remote_L60.json",
+    "docs/evidence/adw32/remote_L60_eager.json",
+    "docs/evidence/adw32/repro_L12.json",
+    "docs/evidence/adw32/repro_L12_fixed.json",
+    "docs/evidence/adw32/verify_L12.json"
+  ],
+  "evidence": [
+    "docs/evidence/adw32/h0_static_scan.txt",
+    "docs/evidence/adw32/remote_job_ledger.md"
+  ]
+}

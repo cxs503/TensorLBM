@@ -70,7 +70,12 @@ _tried = False
 
 
 def _enabled() -> bool:
-    return os.environ.get("TENSORLBM_SMALL_K_GEMM", "1").strip().lower() not in ("0", "false", "no", "off")
+    return os.environ.get("TENSORLBM_SMALL_K_GEMM", "1").strip().lower() not in (
+        "0",
+        "false",
+        "no",
+        "off",
+    )
 
 
 def _compiler() -> str | None:
@@ -130,7 +135,9 @@ def _probe(cc: str, flags: list[str], source: str) -> bool:
         path = Path(tmp) / "probe.c"
         path.write_text(source)
         try:
-            proc = subprocess.run([cc, *flags, "-c", str(path), "-o", os.devnull], capture_output=True, text=True)
+            proc = subprocess.run(
+                [cc, *flags, "-c", str(path), "-o", os.devnull], capture_output=True, text=True
+            )
         except OSError:
             return False
     if proc.returncode != 0:
@@ -151,9 +158,10 @@ def build(*, force: bool = False) -> Path:
     cc = _compiler()
     if cc is None:
         raise RuntimeError("no C compiler found (set CC or install gcc)")
-    if "-DSKGEMM_SME" in os.environ.get("CFLAGS", "").split() and os.environ.get(
-        "TENSORLBM_ALLOW_EXPERIMENTAL_SME"
-    ) != "1":
+    if (
+        "-DSKGEMM_SME" in os.environ.get("CFLAGS", "").split()
+        and os.environ.get("TENSORLBM_ALLOW_EXPERIMENTAL_SME") != "1"
+    ):
         raise RuntimeError(
             "the SME outer-product path is experimental and did not pass its equivalence run; "
             "set TENSORLBM_ALLOW_EXPERIMENTAL_SME=1 to build it anyway"
@@ -173,7 +181,9 @@ def build(*, force: bool = False) -> Path:
             # explicit request (assembler spelling of the non-temporal store), no probing
             full.append("-DSKGEMM_NT_VARIANT=" + str(int(nt_variant)))
             full.append("-DSKGEMM_NT_ASM=1")
-        elif any(tok.startswith(("-march", "-mcpu")) for tok in flags) and _probe(cc, flags, _SVE_PROBE):
+        elif any(tok.startswith(("-march", "-mcpu")) for tok in flags) and _probe(
+            cc, flags, _SVE_PROBE
+        ):
             if _probe(cc, flags, _NT_ASM_PROBE):
                 full.append("-DSKGEMM_NT_ASM=1")
             elif not _probe(cc, flags, _NT_PROBE):
@@ -191,7 +201,9 @@ def build(*, force: bool = False) -> Path:
             os.unlink(tmp_name)
             _attempts.append(" ".join(cmd) + "\n" + proc.stderr[-2000:])
             continue
-        fd, flags_name = tempfile.mkstemp(prefix=".small_k_gemm_", suffix=".flags", dir=str(out_dir))
+        fd, flags_name = tempfile.mkstemp(
+            prefix=".small_k_gemm_", suffix=".flags", dir=str(out_dir)
+        )
         with os.fdopen(fd, "w") as fh:
             fh.write(" ".join(full) + "\n")
         os.replace(flags_name, sidecar)
@@ -204,7 +216,12 @@ def _load(path: Path) -> ctypes.CDLL:
     lib = ctypes.CDLL(str(path))
     for name in ("skgemm_f32", "skgemm_f64"):
         fn = getattr(lib, name)
-        fn.argtypes = [ctypes.c_void_p] * 3 + [ctypes.c_int, ctypes.c_int, ctypes.c_longlong, ctypes.c_int]
+        fn.argtypes = [ctypes.c_void_p] * 3 + [
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_longlong,
+            ctypes.c_int,
+        ]
         fn.restype = ctypes.c_int
     lib.skgemm_info.argtypes = []
     lib.skgemm_info.restype = ctypes.c_int
@@ -239,13 +256,23 @@ def build_info() -> dict[str, bool]:
     lib = library()
     if lib is None:
         return {
-        "available": False, "sve": False, "nt_store": False, "prefetch": False, "sme": False, "axpy": False,
-        "grouped_axpy": False,
-    }
+            "available": False,
+            "sve": False,
+            "nt_store": False,
+            "prefetch": False,
+            "sme": False,
+            "axpy": False,
+            "grouped_axpy": False,
+        }
     bits = int(lib.skgemm_info())
     return {
-        "available": True, "sve": bool(bits & 1), "nt_store": bool(bits & 2), "prefetch": bool(bits & 4),
-        "sme": bool(bits & 8), "axpy": bool(bits & 16), "grouped_axpy": bool(bits & 32),
+        "available": True,
+        "sve": bool(bits & 1),
+        "nt_store": bool(bits & 2),
+        "prefetch": bool(bits & 4),
+        "sme": bool(bits & 8),
+        "axpy": bool(bits & 16),
+        "grouped_axpy": bool(bits & 32),
     }
 
 
@@ -310,7 +337,9 @@ def small_k_mm(A: torch.Tensor, X: torch.Tensor) -> torch.Tensor | None:
     if library() is None:
         return None
     out = torch.empty((R, N), dtype=A.dtype)
-    if not _launch(A, X, out):  # pragma: no cover - the guards above already reject everything the kernel refuses
+    if not _launch(
+        A, X, out
+    ):  # pragma: no cover - the guards above already reject everything the kernel refuses
         return None
     return out
 
@@ -372,7 +401,9 @@ class _SmallKMixedMM(torch.autograd.Function):
         if ctx.mode == "float32":
             g32 = g.contiguous().float()
             dx = small_k_mm(at.float(), g32)
-            if dx is None:  # pragma: no cover - shapes are inside the kernel's range by construction
+            if (
+                dx is None
+            ):  # pragma: no cover - shapes are inside the kernel's range by construction
                 dx = torch.mm(at.float(), g32)
         else:
             dx = torch.mm(at.bfloat16(), g.bfloat16(), out_dtype=torch.float32)
@@ -392,6 +423,11 @@ def small_k_mm_mixed(a: torch.Tensor, x: torch.Tensor, mode: str = "float64") ->
         return mixed_mm(a, x, mode)
     if mode == "float64":
         return _SmallKMM.apply(a, x)
-    if mode not in ("float32", "bfloat16") or a.requires_grad or a.dtype != torch.float64 or x.dtype != torch.float64:
+    if (
+        mode not in ("float32", "bfloat16")
+        or a.requires_grad
+        or a.dtype != torch.float64
+        or x.dtype != torch.float64
+    ):
         return mixed_mm(a, x, mode)
     return _SmallKMixedMM.apply(a, x, mode)
