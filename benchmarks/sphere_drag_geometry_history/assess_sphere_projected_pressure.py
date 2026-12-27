@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Assess paired projected-pressure and control-volume sphere histories."""
+
 from __future__ import annotations
 
 import argparse
@@ -27,8 +28,12 @@ def assess(result_path: Path, checkpoint_path: Path) -> dict[str, object]:
         raise ValueError("sphere checkpoint is not co-terminal with result")
     state_configuration = state.get("configuration", {})
     for field in (
-        "shape_zyx", "radius", "reynolds", "lattice_speed",
-        "collision_model", "far_field_mode",
+        "shape_zyx",
+        "radius",
+        "reynolds",
+        "lattice_speed",
+        "collision_model",
+        "far_field_mode",
     ):
         if state_configuration.get(field) != configuration.get(field):
             raise ValueError(f"checkpoint/result identity mismatch: {field}")
@@ -36,41 +41,31 @@ def assess(result_path: Path, checkpoint_path: Path) -> dict[str, object]:
     statistics_window = int(configuration["statistics_window_steps_resolved"])
     start_step = int(configuration["steps"]) - statistics_window + 1
     samples = [
-        sample for sample in state.get("projected_pressure_samples", [])
+        sample
+        for sample in state.get("projected_pressure_samples", [])
         if int(sample["step"]) >= start_step
     ]
     projected = [float(sample["pressure_force_x"]) for sample in samples]
-    primary = [
-        float(sample["paired_control_volume_force_x"]) for sample in samples
-    ]
-    finite = bool(samples) and all(
-        math.isfinite(value) for value in (*projected, *primary)
-    )
+    primary = [float(sample["paired_control_volume_force_x"]) for sample in samples]
+    finite = bool(samples) and all(math.isfinite(value) for value in (*projected, *primary))
     projected_stationarity = assess_force_stationarity(
         projected,
         block_size=max(1, len(projected) // 8),
     )
-    projected_mean = (
-        sum(projected) / len(projected) if projected else math.nan
-    )
+    projected_mean = sum(projected) / len(projected) if projected else math.nan
     primary_mean = sum(primary) / len(primary) if primary else math.nan
     scale = max(abs(primary_mean), 1.0e-30)
     differences = [
-        candidate - reference
-        for candidate, reference in zip(projected, primary, strict=True)
+        candidate - reference for candidate, reference in zip(projected, primary, strict=True)
     ]
-    mean_difference_pct = (
-        abs(projected_mean - primary_mean) / scale * 100.0
-        if finite else math.inf
-    )
+    mean_difference_pct = abs(projected_mean - primary_mean) / scale * 100.0 if finite else math.inf
     rms_difference_pct = (
-        math.sqrt(sum(value * value for value in differences) / len(differences))
-        / scale * 100.0
-        if finite else math.inf
+        math.sqrt(sum(value * value for value in differences) / len(differences)) / scale * 100.0
+        if finite
+        else math.inf
     )
     maximum_difference_pct = (
-        max(abs(value) for value in differences) / scale * 100.0
-        if finite else math.inf
+        max(abs(value) for value in differences) / scale * 100.0 if finite else math.inf
     )
     usable_fractions = [
         float(sample["diagnostics"]["usable_links"])
@@ -98,33 +93,22 @@ def assess(result_path: Path, checkpoint_path: Path) -> dict[str, object]:
         and projected_stationarity.meets(
             registered_gates["maximum_stationarity_pct"],
         )
-        and mean_difference_pct
-        <= registered_gates["maximum_mean_difference_pct"]
-        and rms_difference_pct
-        <= registered_gates["maximum_rms_difference_pct"]
-        and minimum_usable_fraction
-        >= registered_gates["minimum_usable_link_fraction"]
-        and maximum_fallback_cells
-        <= registered_gates["maximum_fallback_cells"]
+        and mean_difference_pct <= registered_gates["maximum_mean_difference_pct"]
+        and rms_difference_pct <= registered_gates["maximum_rms_difference_pct"]
+        and minimum_usable_fraction >= registered_gates["minimum_usable_link_fraction"]
+        and maximum_fallback_cells <= registered_gates["maximum_fallback_cells"]
     )
     return {
         "schema": "tensorlbm-sphere-projected-pressure-assessment-v1",
-        "status": (
-            "single_grid_candidate_convergence_required"
-            if candidate else "rejected"
-        ),
+        "status": ("single_grid_candidate_convergence_required" if candidate else "rejected"),
         "physical_validation": False,
         "configuration": {
             "radius_cells": configuration["radius"],
             "reynolds": configuration["reynolds"],
             "lattice_speed": configuration["lattice_speed"],
             "statistics_window_steps": statistics_window,
-            "sample_interval_steps": configuration[
-                "projected_pressure_interval"
-            ],
-            "reconstruction": configuration[
-                "projected_pressure_reconstruction"
-            ],
+            "sample_interval_steps": configuration["projected_pressure_interval"],
+            "reconstruction": configuration["projected_pressure_reconstruction"],
         },
         "registered_gates": registered_gates,
         "observations": {
@@ -141,26 +125,19 @@ def assess(result_path: Path, checkpoint_path: Path) -> dict[str, object]:
         },
         "acceptance": {
             "baseline_sphere_admitted": baseline_admitted,
-            "sample_count_target_met": (
-                len(samples) >= registered_gates["minimum_samples"]
-            ),
+            "sample_count_target_met": (len(samples) >= registered_gates["minimum_samples"]),
             "projected_stationarity_target_met": (
                 projected_stationarity.meets(
                     registered_gates["maximum_stationarity_pct"],
                 )
             ),
             "mean_pair_target_met": (
-                mean_difference_pct
-                <= registered_gates["maximum_mean_difference_pct"]
+                mean_difference_pct <= registered_gates["maximum_mean_difference_pct"]
             ),
             "rms_pair_target_met": (
-                rms_difference_pct
-                <= registered_gates["maximum_rms_difference_pct"]
+                rms_difference_pct <= registered_gates["maximum_rms_difference_pct"]
             ),
-            "coverage_target_met": (
-                minimum_usable_fraction == 1.0
-                and maximum_fallback_cells == 0
-            ),
+            "coverage_target_met": (minimum_usable_fraction == 1.0 and maximum_fallback_cells == 0),
             "single_grid_candidate": candidate,
             "grid_convergence_assessed": False,
             "used_for_production_force": False,

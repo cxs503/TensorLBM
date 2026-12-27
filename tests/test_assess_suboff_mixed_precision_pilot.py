@@ -5,7 +5,10 @@ import json
 from pathlib import Path
 
 SCRIPT = (
-    Path(__file__).resolve().parents[1] / "scripts" / ("assess_suboff_mixed_precision_pilot.py")
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "suboff_highre_precision_history"
+    / ("assess_suboff_mixed_precision_pilot.py")
 )
 SPEC = importlib.util.spec_from_file_location("mixed_pilot_assessor", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)

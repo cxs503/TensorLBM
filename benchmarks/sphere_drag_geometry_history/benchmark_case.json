@@ -22,7 +22,7 @@
     "examples/sphere_domain_convergence_assess.py",
     "examples/sphere_boundary_factorial_assess.py",
     "examples/sphere_inlet_sponge_sensitivity_assess.py",
-    "scripts/assess_sphere_projected_pressure.py"
+    "benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py"
   ],
   "config": [],
   "documentation": [

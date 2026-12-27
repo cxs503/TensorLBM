@@ -22,6 +22,6 @@ python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/pyt
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
 stem="$result_dir/sphere-v10-natural-kbc-projected-linear-r9-7200"
 [[ -f "$stem.json" && -f "$stem.ckpt" ]] || exit 1
-exec "$python" scripts/assess_sphere_projected_pressure.py \
+exec "$python" benchmarks/sphere_drag_geometry_history/assess_sphere_projected_pressure.py \
   "$stem.json" "$stem.ckpt" \
   --output "$result_dir/sphere-v10-projected-linear-r9-assessment.json"

@@ -45,7 +45,7 @@ if not health or max(
     raise SystemExit("SUBOFF v37 used a collision limiter; refusing Re=2M launch")
 PY
 
-"$python" scripts/assess_suboff_resolved_reynolds_sensitivity.py \
+"$python" benchmarks/suboff_highre_precision_history/assess_suboff_resolved_reynolds_sensitivity.py \
   "$result_dir/suboff-nested-v23-equivalent-l90-3k.json" \
   "$result_dir/suboff-nested-v25-equivalent-l90-3k.json" \
   "$v37" \
