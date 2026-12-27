@@ -1,0 +1,2371 @@
+{
+  "schema": "tensorlbm.cpu_compat_audit.matrix/1",
+  "build_label": "upstream_wheel",
+  "info": {
+    "torch_version": "2.9.1+cpu",
+    "torch_num_threads": 37,
+    "torch_num_interop_threads": 608,
+    "cpu_capability": "DEFAULT",
+    "affinity_cores": 37,
+    "python": "3.12.7",
+    "torch_config_sha256_16": "13685899706da02a",
+    "env": {
+      "OMP_NUM_THREADS": "37",
+      "OPENBLAS_NUM_THREADS": "37",
+      "MKL_NUM_THREADS": "37",
+      "OMP_PROC_BIND": null,
+      "OMP_PLACES": null
+    }
+  },
+  "selection": {
+    "schema": "tensorlbm.cpu_compat_audit.selection/1",
+    "rationale": "Autodiff (AD), common-GEMM and SUBOFF fast-path test files named by the audit brief, completed with the remaining files matching tests/*fast* and tests/*suboff* that exercise the GEMM step, the fast CPU runner or the differentiable hull; capped at 22 files (<= 25). tests/test_suboff_multicard_invariants.py was dropped because it imports the multi-card example driver (a multi-GPU path, outside the CPU audit scope).",
+    "files": [
+      "tests/test_gemm_step.py",
+      "tests/test_suboff_ad.py",
+      "tests/test_mixed_ad.py",
+      "tests/test_autograd_path.py",
+      "tests/test_autograd.py",
+      "tests/test_common_bgk_gemm.py",
+      "tests/test_common_fused_bgk_gemm.py",
+      "tests/test_common_mixed_gemm.py",
+      "tests/test_common_split_gemm.py",
+      "tests/test_common_rlbm_gemm.py",
+      "tests/test_common_trt_gemm.py",
+      "tests/test_common_mrt_dispatch.py",
+      "tests/test_conservative_mixed_gemm.py",
+      "tests/test_control_volume_autograd.py",
+      "tests/test_stream_autograd.py",
+      "tests/test_suboff_fast_cpu.py",
+      "tests/test_suboff_common_gemm_matrices.py",
+      "tests/test_suboff_common_step.py",
+      "tests/test_suboff_d3q19.py",
+      "tests/performance/test_d3q19_mrt_hot_path.py",
+      "tests/performance/test_performance_contracts.py",
+      "tests/test_assess_suboff_mixed_precision_pilot.py"
+    ],
+    "container_collect": {
+      "batches": [
+        [
+          7,
+          68
+        ],
+        [
+          8,
+          29
+        ],
+        [
+          8,
+          141
+        ]
+      ],
+      "total_tests_collected": 238,
+      "torch_version": "2.7.1",
+      "note": "collect-only on the container CPU, no test executed; the dropped multi-card file contributed 0 collected tests without its example driver"
+    },
+    "container_smoke_files": [
+      "tests/test_common_split_gemm.py",
+      "tests/test_common_bgk_gemm.py",
+      "tests/test_mixed_ad.py",
+      "tests/test_control_volume_autograd.py",
+      "tests/test_common_mrt_dispatch.py"
+    ],
+    "expected_s_remote": null,
+    "expected_note": "per-file measured wall times on the remote node are recorded in matrix_<build>.json (per_file.time_s); the estimate is filled in after the first remote run."
+  },
+  "summary": {
+    "total": 234,
+    "passed": 231,
+    "failed": 0,
+    "error": 0,
+    "skipped": 3,
+    "sum_test_time_s": 326.662
+  },
+  "suite_wall_s": 333.222,
+  "per_file": {
+    "tests/test_gemm_step.py": {
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 8.12
+    },
+    "tests/test_suboff_ad.py": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 5.426
+    },
+    "tests/test_mixed_ad.py": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.051
+    },
+    "tests/test_autograd_path.py": {
+      "total": 53,
+      "passed": 50,
+      "failed": 0,
+      "error": 0,
+      "skipped": 3,
+      "time_s": 120.448
+    },
+    "tests/test_autograd.py": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 7.097
+    },
+    "tests/test_common_bgk_gemm.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.124
+    },
+    "tests/test_common_fused_bgk_gemm.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.099
+    },
+    "tests/test_common_mixed_gemm.py": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.045
+    },
+    "tests/test_common_split_gemm.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.098
+    },
+    "tests/test_common_rlbm_gemm.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.089
+    },
+    "tests/test_common_trt_gemm.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.094
+    },
+    "tests/test_common_mrt_dispatch.py": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.052
+    },
+    "tests/test_conservative_mixed_gemm.py": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.839
+    },
+    "tests/test_control_volume_autograd.py": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.041
+    },
+    "tests/test_stream_autograd.py": {
+      "total": 50,
+      "passed": 50,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 90.382
+    },
+    "tests/test_suboff_fast_cpu.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 93.176
+    },
+    "tests/test_suboff_common_gemm_matrices.py": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.124
+    },
+    "tests/test_suboff_common_step.py": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.204
+    },
+    "tests/test_suboff_d3q19.py": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.079
+    },
+    "tests/performance/test_d3q19_mrt_hot_path.py": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.04
+    },
+    "tests/performance/test_performance_contracts.py": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.015
+    },
+    "tests/test_assess_suboff_mixed_precision_pilot.py": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time_s": 0.019
+    }
+  },
+  "rows": [
+    {
+      "id": "tests.test_gemm_step::test_lattice_tables_match_d3q19_and_selectors",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.025,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_matches_collide_bgk3d[False-dtype0]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.032,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_matches_collide_bgk3d[False-dtype1]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_matches_collide_bgk3d[True-dtype0]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.009,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_matches_collide_bgk3d[True-dtype1]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.011,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_tensor_tau_keeps_gradient",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.031,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_matrices_are_the_common_bgk_backend",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.013,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_matches_common_bgk_backend[False-dtype0]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.011,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_matches_common_bgk_backend[False-dtype1]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.01,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_matches_common_bgk_backend[True-dtype0]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.009,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_collide_gemm_matches_common_bgk_backend[True-dtype1]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.01,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_stream_equals_stream3d_bitwise",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_periodic_step_matches_production[split]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.043,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_periodic_step_matches_production[packed]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.039,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_hard_mask_zouhe_convective_matches_production",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.118,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_hard_mask_suboff_closures_match_production",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.082,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_soft_sphere_matches_production_and_fixed_weight_equals_sdf_path[0.25]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.141,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_soft_sphere_matches_production_and_fixed_weight_equals_sdf_path[0.02]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.169,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_in_place_closures_match_production_apply_boundaries",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.018,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_spec_fallback_equals_production",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.022,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_gradients_f0_and_tau_match_production[dtype0-1e-08]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.224,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_gradients_f0_and_tau_match_production[dtype1-0.001]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.24,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_radius_gradient_matches_production",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.178,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_fixed_weight_gradient_chains_to_radius",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 2.275,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_rollout_step_fn_with_checkpoint",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 4.271,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_band_plan_shifted_weights_equal_full_rolls",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.01,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_band_plan_empty_and_full_flags",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.009,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_band_plan_boxes_stay_graph_connected",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.01,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_executor_kernels_match_full_field_formulas",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.018,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_stream_into_single_process_matches_torch_roll",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.011,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_stream_into_halos_match_global_roll[slice]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.014,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_stream_into_halos_match_global_roll[roll]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.011,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_roll_into_matches_torch_roll[shift0]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.004,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_roll_into_matches_torch_roll[shift1]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.004,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_roll_into_matches_torch_roll[shift2]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.004,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_roll_into_matches_torch_roll[shift3]",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.004,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_gemm_step::test_argument_validation",
+      "file": "tests/test_gemm_step.py",
+      "classname": "tests.test_gemm_step",
+      "status": "passed",
+      "time_s": 0.008,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_ad::test_fluid_weight_is_the_fast_runner_weight",
+      "file": "tests/test_suboff_ad.py",
+      "classname": "tests.test_suboff_ad",
+      "status": "passed",
+      "time_s": 0.298,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_ad::test_rest_initial_field_matches_full_field_formula",
+      "file": "tests/test_suboff_ad.py",
+      "classname": "tests.test_suboff_ad",
+      "status": "passed",
+      "time_s": 0.184,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_ad::test_gemm_rollout_matches_eager_rollout",
+      "file": "tests/test_suboff_ad.py",
+      "classname": "tests.test_suboff_ad",
+      "status": "passed",
+      "time_s": 0.95,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_ad::test_field_weight_mode_keeps_values",
+      "file": "tests/test_suboff_ad.py",
+      "classname": "tests.test_suboff_ad",
+      "status": "passed",
+      "time_s": 0.494,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_ad::test_checkpointed_rollout_matches_plain",
+      "file": "tests/test_suboff_ad.py",
+      "classname": "tests.test_suboff_ad",
+      "status": "passed",
+      "time_s": 0.467,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_ad::test_shape_gradient_matches_eager_and_finite_difference[l_over_d_mult]",
+      "file": "tests/test_suboff_ad.py",
+      "classname": "tests.test_suboff_ad",
+      "status": "passed",
+      "time_s": 1.519,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_ad::test_shape_gradient_matches_eager_and_finite_difference[nose_len_mult]",
+      "file": "tests/test_suboff_ad.py",
+      "classname": "tests.test_suboff_ad",
+      "status": "passed",
+      "time_s": 1.511,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_ad::test_config_validation",
+      "file": "tests/test_suboff_ad.py",
+      "classname": "tests.test_suboff_ad",
+      "status": "passed",
+      "time_s": 0.003,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_mixed_ad::test_mixed_collision[True]",
+      "file": "tests/test_mixed_ad.py",
+      "classname": "tests.test_mixed_ad",
+      "status": "passed",
+      "time_s": 0.037,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_mixed_ad::test_mixed_collision[False]",
+      "file": "tests/test_mixed_ad.py",
+      "classname": "tests.test_mixed_ad",
+      "status": "passed",
+      "time_s": 0.014,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_step_equals_manual_composition[obstacle]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.022,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_step_equals_manual_composition[periodic]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.024,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_solid_cells_skip_collision_and_bounce_back",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.016,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_single_step_gradients_f_and_tau[float64]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.031,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_single_step_gradients_f_and_tau[float32]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.028,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_tau_gradient_matches_finite_difference[float64]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.462,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_tau_gradient_matches_finite_difference[float32]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.41,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_f0_entry_gradients_match_fd",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.52,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_obstacle_force_probe_gradient_matches_fd",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.267,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_tau_recovery_with_obstacle",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 35.891,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_cs_recovery_smagorinsky",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 30.384,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_rollout_checkpoint_gradients_equal",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.676,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_cuda_parity_masked_rollout",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "skipped",
+      "time_s": 0.002,
+      "message": "no CUDA device",
+      "detail": "<path>/test_autograd_path.py:396: no CUDA device"
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_step_value_contract[equilibrium]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.025,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_step_value_contract[zouhe]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.028,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_tau_gradient_matches_finite_difference[equilibrium]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.495,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_tau_gradient_matches_finite_difference[zouhe]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.551,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_cs_gradient_matches_finite_difference",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.408,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_f0_boundary_entry_gradients_match_fd[equilibrium]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.973,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_f0_boundary_entry_gradients_match_fd[zouhe]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 1.088,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_uin_gradient_matches_finite_difference[equilibrium]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.491,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_uin_gradient_matches_finite_difference[zouhe]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.535,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_rollout_checkpoint_gradients_equal",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.696,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_cuda_parity",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "skipped",
+      "time_s": 0.002,
+      "message": "no CUDA device",
+      "detail": "<path>/test_autograd_path.py:707: no CUDA device"
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_wake_physics",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 2.903,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_tau_recovery_from_drag",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 28.688,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_full_box_default_bitwise_unchanged",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.431,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_free_slip_wall_value_contract",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.028,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_freestream_wall_value_contract",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.023,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_convective_outlet_value_contract",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.075,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_convective_outlet_single_step_seeding",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.041,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_box_tau_gradient_matches_finite_difference[equilibrium]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.666,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_box_tau_gradient_matches_finite_difference[zouhe]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.72,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_box_uin_gradient_matches_finite_difference",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.71,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_convective_speed_gradient_matches_finite_difference",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.694,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_box_f0_boundary_entry_gradients_match_fd",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 1.424,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_box_checkpoint_gradients_equal",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.885,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_box_cuda_parity",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "skipped",
+      "time_s": 0.002,
+      "message": "no CUDA device",
+      "detail": "<path>/test_autograd_path.py:1210: no CUDA device"
+    },
+    {
+      "id": "tests.test_autograd_path::test_wall_and_outlet_spec_validation",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.035,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_bounded_box_sphere_physics",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 7.118,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_perface_default_path_bitwise_unchanged",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.038,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_perface_uniform_overrides_equal_shared_spec",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.081,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_perface_wall_value_contract",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.038,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_perface_wall_asymmetric_physics",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.076,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_perface_wall_uinf_gradient_matches_finite_difference",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.66,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_perface_wall_checkpoint_gradients_equal",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.761,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_wallspec_to_dict_from_dict_roundtrip",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.003,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_wallspec_old_payload_without_overrides_loads",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.044,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_perface_wall_spec_validation",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.003,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_apply_boundaries_is_the_boundary_phase_of_the_step[dtype0]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.104,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_apply_boundaries_is_the_boundary_phase_of_the_step[dtype1]",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.093,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_apply_boundaries_passes_gradients_to_the_spec_tensors",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.071,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd_path::test_apply_boundaries_rejects_incomplete_outlet_history",
+      "file": "tests/test_autograd_path.py",
+      "classname": "tests.test_autograd_path",
+      "status": "passed",
+      "time_s": 0.008,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_collide_step_gradients_f_and_tau[bgk]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.014,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_collide_step_gradients_f_and_tau[bgk_fused]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.011,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_collide_step_gradients_f_and_tau[bgk_matmul]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.011,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_collide_step_gradients_f_and_tau[mrt]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.012,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_collide_step_gradients_f_and_tau[trt]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.013,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_mrt_float_tau_unchanged_by_graph_fix",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.008,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_3d_bgk_rollout_gradients[gather]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.08,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_3d_bgk_rollout_gradients[roll]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.085,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_3d_mrt_tau_gradient_flows",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.088,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_tau_gradient_matches_finite_difference[float64]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.122,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_tau_gradient_matches_finite_difference[float32]",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.105,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_initial_amplitude_gradient_matches_fd",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.126,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_initial_field_gradient_matches_fd_entries",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.184,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_sgd_tau_recovery_monotone_decrease",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 6.048,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_autograd::test_checkpointed_steps_match_plain_autograd",
+      "file": "tests/test_autograd.py",
+      "classname": "tests.test_autograd",
+      "status": "passed",
+      "time_s": 0.19,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype0-D2Q9-2-9]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.025,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype0-D3Q19-3-19]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype0-D3Q27-3-27]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.032,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype1-D2Q9-2-9]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype1-D3Q19-3-19]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_bgk_gemm::test_gemm[dtype1-D3Q27-3-27]",
+      "file": "tests/test_common_bgk_gemm.py",
+      "classname": "tests.test_common_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.018,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_fused_bgk_gemm::test_fused[dtype0-D2Q9-9-2]",
+      "file": "tests/test_common_fused_bgk_gemm.py",
+      "classname": "tests.test_common_fused_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_fused_bgk_gemm::test_fused[dtype0-D3Q19-19-3]",
+      "file": "tests/test_common_fused_bgk_gemm.py",
+      "classname": "tests.test_common_fused_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_fused_bgk_gemm::test_fused[dtype0-D3Q27-27-3]",
+      "file": "tests/test_common_fused_bgk_gemm.py",
+      "classname": "tests.test_common_fused_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_fused_bgk_gemm::test_fused[dtype1-D2Q9-9-2]",
+      "file": "tests/test_common_fused_bgk_gemm.py",
+      "classname": "tests.test_common_fused_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_fused_bgk_gemm::test_fused[dtype1-D3Q19-19-3]",
+      "file": "tests/test_common_fused_bgk_gemm.py",
+      "classname": "tests.test_common_fused_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.016,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_fused_bgk_gemm::test_fused[dtype1-D3Q27-27-3]",
+      "file": "tests/test_common_fused_bgk_gemm.py",
+      "classname": "tests.test_common_fused_bgk_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_mixed_gemm::test_mixed_contract[D2Q9-9-2]",
+      "file": "tests/test_common_mixed_gemm.py",
+      "classname": "tests.test_common_mixed_gemm",
+      "status": "passed",
+      "time_s": 0.013,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_mixed_gemm::test_mixed_contract[D3Q19-19-3]",
+      "file": "tests/test_common_mixed_gemm.py",
+      "classname": "tests.test_common_mixed_gemm",
+      "status": "passed",
+      "time_s": 0.018,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_mixed_gemm::test_mixed_contract[D3Q27-27-3]",
+      "file": "tests/test_common_mixed_gemm.py",
+      "classname": "tests.test_common_mixed_gemm",
+      "status": "passed",
+      "time_s": 0.014,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype0-D2Q9-9-2]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype0-D3Q19-19-3]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.016,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype0-D3Q27-27-3]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype1-D2Q9-9-2]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype1-D3Q19-19-3]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.016,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_split_gemm::test_split[dtype1-D3Q27-27-3]",
+      "file": "tests/test_common_split_gemm.py",
+      "classname": "tests.test_common_split_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_rlbm_gemm::test_rlbm[dtype0-D2Q9-9-2]",
+      "file": "tests/test_common_rlbm_gemm.py",
+      "classname": "tests.test_common_rlbm_gemm",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_rlbm_gemm::test_rlbm[dtype0-D3Q19-19-3]",
+      "file": "tests/test_common_rlbm_gemm.py",
+      "classname": "tests.test_common_rlbm_gemm",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_rlbm_gemm::test_rlbm[dtype0-D3Q27-27-3]",
+      "file": "tests/test_common_rlbm_gemm.py",
+      "classname": "tests.test_common_rlbm_gemm",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_rlbm_gemm::test_rlbm[dtype1-D2Q9-9-2]",
+      "file": "tests/test_common_rlbm_gemm.py",
+      "classname": "tests.test_common_rlbm_gemm",
+      "status": "passed",
+      "time_s": 0.013,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_rlbm_gemm::test_rlbm[dtype1-D3Q19-19-3]",
+      "file": "tests/test_common_rlbm_gemm.py",
+      "classname": "tests.test_common_rlbm_gemm",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_rlbm_gemm::test_rlbm[dtype1-D3Q27-27-3]",
+      "file": "tests/test_common_rlbm_gemm.py",
+      "classname": "tests.test_common_rlbm_gemm",
+      "status": "passed",
+      "time_s": 0.016,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_trt_gemm::test_trt[dtype0-D2Q9-9-2]",
+      "file": "tests/test_common_trt_gemm.py",
+      "classname": "tests.test_common_trt_gemm",
+      "status": "passed",
+      "time_s": 0.018,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_trt_gemm::test_trt[dtype0-D3Q19-19-3]",
+      "file": "tests/test_common_trt_gemm.py",
+      "classname": "tests.test_common_trt_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_trt_gemm::test_trt[dtype0-D3Q27-27-3]",
+      "file": "tests/test_common_trt_gemm.py",
+      "classname": "tests.test_common_trt_gemm",
+      "status": "passed",
+      "time_s": 0.017,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_trt_gemm::test_trt[dtype1-D2Q9-9-2]",
+      "file": "tests/test_common_trt_gemm.py",
+      "classname": "tests.test_common_trt_gemm",
+      "status": "passed",
+      "time_s": 0.013,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_trt_gemm::test_trt[dtype1-D3Q19-19-3]",
+      "file": "tests/test_common_trt_gemm.py",
+      "classname": "tests.test_common_trt_gemm",
+      "status": "passed",
+      "time_s": 0.014,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_trt_gemm::test_trt[dtype1-D3Q27-27-3]",
+      "file": "tests/test_common_trt_gemm.py",
+      "classname": "tests.test_common_trt_gemm",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_mrt_dispatch::test_dispatch[9-shape0-collide_mrt]",
+      "file": "tests/test_common_mrt_dispatch.py",
+      "classname": "tests.test_common_mrt_dispatch",
+      "status": "passed",
+      "time_s": 0.019,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_mrt_dispatch::test_dispatch[27-shape1-collide_mrt27]",
+      "file": "tests/test_common_mrt_dispatch.py",
+      "classname": "tests.test_common_mrt_dispatch",
+      "status": "passed",
+      "time_s": 0.021,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_common_mrt_dispatch::test_repeated_tensor_tau_graph",
+      "file": "tests/test_common_mrt_dispatch.py",
+      "classname": "tests.test_common_mrt_dispatch",
+      "status": "passed",
+      "time_s": 0.012,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_conservative_mixed_gemm::test_conservation[D2Q9-9-2]",
+      "file": "tests/test_conservative_mixed_gemm.py",
+      "classname": "tests.test_conservative_mixed_gemm",
+      "status": "passed",
+      "time_s": 0.197,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_conservative_mixed_gemm::test_conservation[D3Q19-19-3]",
+      "file": "tests/test_conservative_mixed_gemm.py",
+      "classname": "tests.test_conservative_mixed_gemm",
+      "status": "passed",
+      "time_s": 0.321,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_conservative_mixed_gemm::test_conservation[D3Q27-27-3]",
+      "file": "tests/test_conservative_mixed_gemm.py",
+      "classname": "tests.test_conservative_mixed_gemm",
+      "status": "passed",
+      "time_s": 0.321,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_control_volume_autograd::test_control_volume_force_gradient[19]",
+      "file": "tests/test_control_volume_autograd.py",
+      "classname": "tests.test_control_volume_autograd",
+      "status": "passed",
+      "time_s": 0.022,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_control_volume_autograd::test_control_volume_force_gradient[27]",
+      "file": "tests/test_control_volume_autograd.py",
+      "classname": "tests.test_control_volume_autograd",
+      "status": "passed",
+      "time_s": 0.019,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_streaming_functions_match_the_legacy_in_place_forms[dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.161,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_streaming_functions_match_the_legacy_in_place_forms[dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.165,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_stream_permute_matches_torch_roll_for_every_shift_sign",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.03,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_stream_permute_passes_gradcheck_and_double_backward",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 85.855,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_gemm_stream_gradient_is_the_inverse_permutation",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.015,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-suboff-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.119,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-suboff-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.121,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-periodic-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.104,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-periodic-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.107,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-inlet only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.111,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-inlet only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.116,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-outlet only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.106,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-outlet only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.11,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-walls only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.11,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[band-walls only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.114,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-suboff-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.115,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-suboff-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.121,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-periodic-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.104,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-periodic-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.111,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-inlet only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.111,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-inlet only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.115,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-outlet only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.105,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-outlet only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.109,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-walls only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.107,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[hard-walls only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.11,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-suboff-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.077,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-suboff-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.079,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-periodic-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.065,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-periodic-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.066,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-inlet only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.071,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-inlet only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.073,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-outlet only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.065,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-outlet only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.067,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-walls only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.069,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[full-walls only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.071,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-suboff-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.064,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-suboff-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.065,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-periodic-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.049,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-periodic-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.05,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-inlet only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.058,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-inlet only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.059,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-outlet only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.052,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-outlet only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.054,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-walls only-dtype0]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.056,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_matches_the_legacy_in_place_chain[empty-walls only-dtype1]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.058,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_gradients_agree_with_finite_differences[band]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.126,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_gradients_agree_with_finite_differences[full]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.095,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_gradients_agree_with_finite_differences[hard]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.124,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_double_backward_matches_the_legacy_chain[band]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.192,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_stream_autograd::test_soft_step_double_backward_matches_the_legacy_chain[full]",
+      "file": "tests/test_stream_autograd.py",
+      "classname": "tests.test_stream_autograd",
+      "status": "passed",
+      "time_s": 0.125,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_fast_cpu::test_d3q19_order_matches_tensorlbm",
+      "file": "tests/test_suboff_fast_cpu.py",
+      "classname": "tests.test_suboff_fast_cpu",
+      "status": "passed",
+      "time_s": 0.003,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_fast_cpu::test_slab_weight_is_the_full_weight_slice",
+      "file": "tests/test_suboff_fast_cpu.py",
+      "classname": "tests.test_suboff_fast_cpu",
+      "status": "passed",
+      "time_s": 0.613,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_fast_cpu::test_matches_production_chain[1]",
+      "file": "tests/test_suboff_fast_cpu.py",
+      "classname": "tests.test_suboff_fast_cpu",
+      "status": "passed",
+      "time_s": 14.983,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_fast_cpu::test_matches_production_chain[3]",
+      "file": "tests/test_suboff_fast_cpu.py",
+      "classname": "tests.test_suboff_fast_cpu",
+      "status": "passed",
+      "time_s": 12.871,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_fast_cpu::test_process_count_does_not_change_the_result",
+      "file": "tests/test_suboff_fast_cpu.py",
+      "classname": "tests.test_suboff_fast_cpu",
+      "status": "passed",
+      "time_s": 38.032,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_fast_cpu::test_rest_init_matches_reference_and_removes_the_interior_transient",
+      "file": "tests/test_suboff_fast_cpu.py",
+      "classname": "tests.test_suboff_fast_cpu",
+      "status": "passed",
+      "time_s": 26.674,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_common_gemm_matrices::test_legacy_matrices[0.501-float32]",
+      "file": "tests/test_suboff_common_gemm_matrices.py",
+      "classname": "tests.test_suboff_common_gemm_matrices",
+      "status": "passed",
+      "time_s": 0.065,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_common_gemm_matrices::test_legacy_matrices[0.501-float64]",
+      "file": "tests/test_suboff_common_gemm_matrices.py",
+      "classname": "tests.test_suboff_common_gemm_matrices",
+      "status": "passed",
+      "time_s": 0.005,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_common_gemm_matrices::test_legacy_matrices[0.8-float32]",
+      "file": "tests/test_suboff_common_gemm_matrices.py",
+      "classname": "tests.test_suboff_common_gemm_matrices",
+      "status": "passed",
+      "time_s": 0.005,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_common_gemm_matrices::test_legacy_matrices[0.8-float64]",
+      "file": "tests/test_suboff_common_gemm_matrices.py",
+      "classname": "tests.test_suboff_common_gemm_matrices",
+      "status": "passed",
+      "time_s": 0.005,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_common_gemm_matrices::test_legacy_matrices[1.0-float32]",
+      "file": "tests/test_suboff_common_gemm_matrices.py",
+      "classname": "tests.test_suboff_common_gemm_matrices",
+      "status": "passed",
+      "time_s": 0.005,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_common_gemm_matrices::test_legacy_matrices[1.0-float64]",
+      "file": "tests/test_suboff_common_gemm_matrices.py",
+      "classname": "tests.test_suboff_common_gemm_matrices",
+      "status": "passed",
+      "time_s": 0.005,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_common_gemm_matrices::test_tensor_tau_split",
+      "file": "tests/test_suboff_common_gemm_matrices.py",
+      "classname": "tests.test_suboff_common_gemm_matrices",
+      "status": "passed",
+      "time_s": 0.034,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_common_step::test_suboff_shared_step",
+      "file": "tests/test_suboff_common_step.py",
+      "classname": "tests.test_suboff_common_step",
+      "status": "passed",
+      "time_s": 0.204,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_suboff_d3q19::test_pressure_drag_is_force_on_body_not_force_on_fluid",
+      "file": "tests/test_suboff_d3q19.py",
+      "classname": "tests.test_suboff_d3q19",
+      "status": "passed",
+      "time_s": 0.079,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_d3q19_mrt_hot_path::test_initial_state_is_deterministic_d3q19_float32_cpu",
+      "file": "tests/performance/test_d3q19_mrt_hot_path.py",
+      "classname": "tests.performance.test_d3q19_mrt_hot_path",
+      "status": "passed",
+      "time_s": 0.006,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_d3q19_mrt_hot_path::test_fake_clock_excludes_warmup_and_calculates_deterministic_metrics",
+      "file": "tests/performance/test_d3q19_mrt_hot_path.py",
+      "classname": "tests.performance.test_d3q19_mrt_hot_path",
+      "status": "passed",
+      "time_s": 0.005,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_d3q19_mrt_hot_path::test_hot_path_ast_contract_uses_only_direct_kernel_calls",
+      "file": "tests/performance/test_d3q19_mrt_hot_path.py",
+      "classname": "tests.performance.test_d3q19_mrt_hot_path",
+      "status": "passed",
+      "time_s": 0.013,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_d3q19_mrt_hot_path::test_real_small_cpu_smoke_returns_finite_d3q19_mrt_artifact",
+      "file": "tests/performance/test_d3q19_mrt_hot_path.py",
+      "classname": "tests.performance.test_d3q19_mrt_hot_path",
+      "status": "passed",
+      "time_s": 0.016,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_performance_contracts::test_benchmark_spec_is_frozen_and_validates_inputs",
+      "file": "tests/performance/test_performance_contracts.py",
+      "classname": "tests.performance.test_performance_contracts",
+      "status": "passed",
+      "time_s": 0.003,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_performance_contracts::test_performance_artifact_validates_and_serializes",
+      "file": "tests/performance/test_performance_contracts.py",
+      "classname": "tests.performance.test_performance_contracts",
+      "status": "passed",
+      "time_s": 0.003,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_performance_contracts::test_benchmark_spec_rejects_boolean_numeric_values[kwargs0]",
+      "file": "tests/performance/test_performance_contracts.py",
+      "classname": "tests.performance.test_performance_contracts",
+      "status": "passed",
+      "time_s": 0.003,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_performance_contracts::test_benchmark_spec_rejects_boolean_numeric_values[kwargs1]",
+      "file": "tests/performance/test_performance_contracts.py",
+      "classname": "tests.performance.test_performance_contracts",
+      "status": "passed",
+      "time_s": 0.002,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_performance_contracts::test_benchmark_spec_rejects_boolean_numeric_values[kwargs2]",
+      "file": "tests/performance/test_performance_contracts.py",
+      "classname": "tests.performance.test_performance_contracts",
+      "status": "passed",
+      "time_s": 0.002,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.performance.test_performance_contracts::test_benchmark_spec_rejects_boolean_numeric_values[kwargs3]",
+      "file": "tests/performance/test_performance_contracts.py",
+      "classname": "tests.performance.test_performance_contracts",
+      "status": "passed",
+      "time_s": 0.002,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_assess_suboff_mixed_precision_pilot::test_admits_bounded_mixed_precision_runtime_path",
+      "file": "tests/test_assess_suboff_mixed_precision_pilot.py",
+      "classname": "tests.test_assess_suboff_mixed_precision_pilot",
+      "status": "passed",
+      "time_s": 0.006,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_assess_suboff_mixed_precision_pilot::test_rejects_native_float32_collision_identity",
+      "file": "tests/test_assess_suboff_mixed_precision_pilot.py",
+      "classname": "tests.test_assess_suboff_mixed_precision_pilot",
+      "status": "passed",
+      "time_s": 0.006,
+      "message": null,
+      "detail": null
+    },
+    {
+      "id": "tests.test_assess_suboff_mixed_precision_pilot::test_rejects_unbounded_runtime_or_nonpositive_population",
+      "file": "tests/test_assess_suboff_mixed_precision_pilot.py",
+      "classname": "tests.test_assess_suboff_mixed_precision_pilot",
+      "status": "passed",
+      "time_s": 0.007,
+      "message": null,
+      "detail": null
+    }
+  ]
+}

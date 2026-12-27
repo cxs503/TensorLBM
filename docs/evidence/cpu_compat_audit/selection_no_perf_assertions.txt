@@ -1,0 +1,25 @@
+Search of the 22 selected test files for timing/performance assertions, dtype fast paths and machine-specific CPU assumptions (run in the audit work tree; the first pattern also matches skipif lines).
+
+$ grep -nE 'faster|speedup|perf_counter|time\.|elapsed|bfloat16|float16|_int_mm|out_dtype|torch\.compile|bf16|fp16' tests/test_gemm_step.py tests/test_suboff_ad.py tests/test_mixed_ad.py tests/test_autograd_path.py tests/test_autograd.py tests/test_common_bgk_gemm.py tests/test_common_fused_bgk_gemm.py tests/test_common_mixed_gemm.py tests/test_common_split_gemm.py tests/test_common_rlbm_gemm.py tests/test_common_trt_gemm.py tests/test_common_mrt_dispatch.py tests/test_conservative_mixed_gemm.py tests/test_control_volume_autograd.py tests/test_stream_autograd.py tests/test_suboff_fast_cpu.py tests/test_suboff_common_gemm_matrices.py tests/test_suboff_common_step.py tests/test_suboff_d3q19.py tests/performance/test_d3q19_mrt_hot_path.py tests/performance/test_performance_contracts.py tests/test_assess_suboff_mixed_precision_pilot.py
+tests/test_autograd.py:104:    """Plain eager stream->collide loop (no torch.compile, autograd-safe)."""
+[exit 0]
+
+$ grep -nE 'cpu_capability|get_num_threads|set_num_threads|sched_getaffinity|platform\.machine' tests/test_gemm_step.py tests/test_suboff_ad.py tests/test_mixed_ad.py tests/test_autograd_path.py tests/test_autograd.py tests/test_common_bgk_gemm.py tests/test_common_fused_bgk_gemm.py tests/test_common_mixed_gemm.py tests/test_common_split_gemm.py tests/test_common_rlbm_gemm.py tests/test_common_trt_gemm.py tests/test_common_mrt_dispatch.py tests/test_conservative_mixed_gemm.py tests/test_control_volume_autograd.py tests/test_stream_autograd.py tests/test_suboff_fast_cpu.py tests/test_suboff_common_gemm_matrices.py tests/test_suboff_common_step.py tests/test_suboff_d3q19.py tests/performance/test_d3q19_mrt_hot_path.py tests/performance/test_performance_contracts.py tests/test_assess_suboff_mixed_precision_pilot.py
+tests/test_suboff_fast_cpu.py:154:    torch.set_num_threads(2)
+[exit 0]
+
+$ grep -nE 'assert.*(time|sec|ms|mlups|GB)' tests/test_gemm_step.py tests/test_suboff_ad.py tests/test_mixed_ad.py tests/test_autograd_path.py tests/test_autograd.py tests/test_common_bgk_gemm.py tests/test_common_fused_bgk_gemm.py tests/test_common_mixed_gemm.py tests/test_common_split_gemm.py tests/test_common_rlbm_gemm.py tests/test_common_trt_gemm.py tests/test_common_mrt_dispatch.py tests/test_conservative_mixed_gemm.py tests/test_control_volume_autograd.py tests/test_stream_autograd.py tests/test_suboff_fast_cpu.py tests/test_suboff_common_gemm_matrices.py tests/test_suboff_common_step.py tests/test_suboff_d3q19.py tests/performance/test_d3q19_mrt_hot_path.py tests/performance/test_performance_contracts.py tests/test_assess_suboff_mixed_precision_pilot.py
+tests/test_suboff_ad.py:57:    assert geom32.params.r_over_l.item() == pytest.approx(r_over_l)
+tests/test_autograd_path.py:964:    assert torch.equal(second, rollout(f0, 2, 0.7, None, outlet=outlet))
+tests/test_suboff_common_step.py:44:        assert actual.force_time_series[step] == dict(step=step + 1, fx=fx, fy=fy, fz=fz)
+tests/test_suboff_common_step.py:45:        assert actual.ct_time_series[step]["ct"] == fx / actual.dynamic_pressure
+tests/test_suboff_common_step.py:46:        assert actual.ct_time_series[step]["ct_pres"] == dp / actual.dynamic_pressure
+tests/test_suboff_common_step.py:51:    assert actual.runtime["all_populations_finite"]
+tests/performance/test_d3q19_mrt_hot_path.py:28:    assert torch.equal(first, second)
+tests/performance/test_d3q19_mrt_hot_path.py:51:    assert artifact.median_step_seconds == pytest.approx(0.2)
+tests/performance/test_d3q19_mrt_hot_path.py:52:    assert artifact.p95_step_seconds == pytest.approx(0.38)
+tests/performance/test_d3q19_mrt_hot_path.py:53:    assert artifact.mlups == pytest.approx(27 / 0.2 / 1_000_000)
+tests/test_assess_suboff_mixed_precision_pilot.py:85:    assert assessment["status"] == "runtime_path_admitted"
+tests/test_assess_suboff_mixed_precision_pilot.py:97:    assert assessment["status"] == "runtime_path_rejected"
+tests/test_assess_suboff_mixed_precision_pilot.py:108:    assert assessment["acceptance"]["runtime_and_memory_within_registered_limits"] is False
+[exit 0]

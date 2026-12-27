@@ -1,0 +1,120 @@
+"""Convert a pytest JUnit XML report into the compatibility-matrix JSON of this audit.
+
+Site-neutral: reads only the XML that ``pytest --junitxml`` wrote.  Absolute paths in failure
+messages are reduced to their basename and IP-like tokens are masked, so the evidence file can
+live in a public repository.  Stored with a ``.txt`` suffix because evidence files are restricted
+to ``.json / .txt / .md``; it is a runnable Python script::
+
+    python3 junit_to_matrix.py.txt --junit matrix_B.xml --build-label upstream_wheel \
+        --out matrix_upstream_wheel.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import xml.etree.ElementTree as ET
+
+PATH_RE = re.compile(r"(?<![\w.])/(?:[\w.\-]+/)+([\w.\-]+)")
+IP_RE = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
+
+
+def sanitize(text: str | None) -> str | None:
+    if text is None:
+        return None
+    text = PATH_RE.sub(r"<path>/\1", text)
+    text = IP_RE.sub("<ip>", text)
+    return text.strip()
+
+
+def _module_path(classname: str) -> str:
+    """``tests.performance.test_x.TestA`` -> ``tests/performance/test_x.py`` (module = lower-case segments)."""
+    parts = [p for p in classname.split(".") if p]
+    module = [p for p in parts if p[:1].islower()]
+    return "/".join(module) + ".py" if module else ""
+
+
+def parse(path: str) -> dict:
+    root = ET.parse(path).getroot()
+    suites = [root] if root.tag == "testsuite" else list(root.iter("testsuite"))
+    rows = []
+    for suite in suites:
+        for case in suite.iter("testcase"):
+            status = "passed"
+            message = None
+            detail = None
+            for child in case:
+                if child.tag in ("failure", "error", "skipped"):
+                    status = {"failure": "failed", "error": "error", "skipped": "skipped"}[
+                        child.tag
+                    ]
+                    raw = child.get("message") or (child.text or "")
+                    message = sanitize(" ".join(raw.split()))[:600]
+                    if child.text:
+                        text = sanitize(" ".join(child.text.split()))
+                        detail = text[-700:] if len(text) > 700 else text
+            classname = case.get("classname") or ""
+            name = case.get("name") or ""
+            collection = not classname and "." in name
+            file_attr = case.get("file") or _module_path(classname or name)
+            test_id = f"{classname}::{name}" if classname else name
+            if collection:
+                test_id = f"{name} (collection)"
+            rows.append(
+                {
+                    "id": test_id,
+                    "file": file_attr,
+                    "classname": classname,
+                    "status": status,
+                    "time_s": float(case.get("time") or 0.0),
+                    "message": message,
+                    "detail": detail,
+                }
+            )
+    summary = {
+        "total": len(rows),
+        "passed": sum(r["status"] == "passed" for r in rows),
+        "failed": sum(r["status"] == "failed" for r in rows),
+        "error": sum(r["status"] == "error" for r in rows),
+        "skipped": sum(r["status"] == "skipped" for r in rows),
+        "sum_test_time_s": round(sum(r["time_s"] for r in rows), 3),
+    }
+    suite_wall = sum(float(s.get("time") or 0.0) for s in suites)
+    return {"rows": rows, "summary": summary, "suite_wall_s": round(suite_wall, 3)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--junit", required=True)
+    ap.add_argument("--build-label", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--info", default=None, help="optional JSON with build/thread metadata")
+    ap.add_argument("--selection", default=None, help="optional JSON list of selected test files")
+    args = ap.parse_args()
+    parsed = parse(args.junit)
+    info = json.load(open(args.info)) if args.info else {}
+    selection = json.load(open(args.selection)) if args.selection else None
+    files = {}
+    for row in parsed["rows"]:
+        entry = files.setdefault(row["file"], {"total": 0, "passed": 0, "failed": 0, "error": 0, "skipped": 0, "time_s": 0.0})
+        entry["total"] += 1
+        entry[row["status"]] += 1
+        entry["time_s"] = round(entry["time_s"] + row["time_s"], 3)
+    report = {
+        "schema": "tensorlbm.cpu_compat_audit.matrix/1",
+        "build_label": args.build_label,
+        "info": info,
+        "selection": selection,
+        "summary": parsed["summary"],
+        "suite_wall_s": parsed["suite_wall_s"],
+        "per_file": files,
+        "rows": parsed["rows"],
+    }
+    with open(args.out, "w") as fp:
+        json.dump(report, fp, indent=2, allow_nan=False)
+    print(json.dumps(report["summary"]), "files", len(files))
+
+
+if __name__ == "__main__":
+    main()

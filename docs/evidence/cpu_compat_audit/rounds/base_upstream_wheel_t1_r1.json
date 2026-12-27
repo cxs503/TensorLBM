@@ -1,0 +1,133 @@
+{
+  "schema": "tensorlbm.cpu_single_domain_baseline/1",
+  "build_label": "upstream_wheel",
+  "torch_version": "2.9.1+cpu",
+  "threads": 1,
+  "torch_num_threads": 1,
+  "cpu_capability": "DEFAULT",
+  "affinity_cores": 37,
+  "env_threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null
+  },
+  "cases_requested": [
+    "collision_shapes",
+    "capability_probe"
+  ],
+  "warmup_seconds": 3.0,
+  "peak_rss_gb": 1.3865280151367188,
+  "rows": [
+    {
+      "case": "collision_shape",
+      "shape": "moments_4x19_19xN",
+      "m": 4,
+      "k": 19,
+      "n": 1693440,
+      "dtype": "float32",
+      "L": 40.0,
+      "median_s": 0.013483066009939648,
+      "min_s": 0.01288684201426804,
+      "max_s": 0.01683377198060043,
+      "repeats": 20,
+      "median_ms": 13.483066009939648,
+      "gflops": 19.090826953620482,
+      "min_traffic_bytes": 155796784,
+      "gb_per_s_min_traffic": 11.554996755570832,
+      "checksum": {
+        "sum": 1804020.1837219112,
+        "abs_max": 1.0087097883224487,
+        "finite": true
+      }
+    },
+    {
+      "case": "collision_shape",
+      "shape": "packed_19x29_29xN",
+      "m": 19,
+      "k": 29,
+      "n": 1693440,
+      "dtype": "float32",
+      "L": 40.0,
+      "median_s": 0.07305524800904095,
+      "min_s": 0.07269157798145898,
+      "max_s": 0.0740954680077266,
+      "repeats": 20,
+      "median_ms": 73.05524800904095,
+      "gflops": 25.544651901928415,
+      "min_traffic_bytes": 325142684,
+      "gb_per_s_min_traffic": 4.450641026634554,
+      "checksum": {
+        "sum": 1701905.1180030592,
+        "abs_max": 0.3350825607776642,
+        "finite": true
+      }
+    },
+    {
+      "case": "collision_shape",
+      "shape": "split_19x4_4xN",
+      "m": 19,
+      "k": 4,
+      "n": 1693440,
+      "dtype": "float32",
+      "L": 40.0,
+      "median_s": 0.023650877497857437,
+      "min_s": 0.023356571997283027,
+      "max_s": 0.02434479200746864,
+      "repeats": 20,
+      "median_ms": 23.650877497857437,
+      "gflops": 10.883438892418198,
+      "min_traffic_bytes": 155796784,
+      "gb_per_s_min_traffic": 6.587357446425141,
+      "checksum": {
+        "sum": 3355491.0806696936,
+        "abs_max": 0.6629270315170288,
+        "finite": true
+      }
+    },
+    {
+      "case": "capability_probe",
+      "probe": "mm_float32_reference",
+      "supported": true,
+      "detail": "dtype=torch.float32",
+      "gflops": 75.73973790513095
+    },
+    {
+      "case": "capability_probe",
+      "probe": "mm_bfloat16",
+      "supported": true,
+      "detail": "dtype=torch.bfloat16",
+      "gflops": 60.98532836808062
+    },
+    {
+      "case": "capability_probe",
+      "probe": "mm_float16",
+      "supported": true,
+      "detail": "dtype=torch.float16",
+      "gflops": 1.3200177987308075
+    },
+    {
+      "case": "capability_probe",
+      "probe": "mm_out_dtype_float32",
+      "supported": false,
+      "detail": "NotImplementedError: Could not run 'aten::mm.dtype' with arguments from the 'CPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during t",
+      "gflops": null
+    },
+    {
+      "case": "capability_probe",
+      "probe": "int_mm",
+      "supported": true,
+      "detail": "dtype=torch.int32",
+      "gflops": null
+    },
+    {
+      "case": "capability_probe",
+      "probe": "torch_compile",
+      "supported": false,
+      "detail": "InductorError: InvalidCxxCompiler: No working C++ compiler found in torch._inductor.config.cpp.cxx: (None, 'g++')\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (plea",
+      "gflops": null
+    }
+  ],
+  "errors": []
+}

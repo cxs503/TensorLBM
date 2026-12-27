@@ -1,0 +1,145 @@
+{
+  "schema": "tensorlbm.cpu_compat_audit.selection/1",
+  "rationale": "Autodiff (AD), common-GEMM and SUBOFF fast-path test files named by the audit brief, completed with the remaining files matching tests/*fast* and tests/*suboff* that exercise the GEMM step, the fast CPU runner or the differentiable hull; capped at 22 files (<= 25). tests/test_suboff_multicard_invariants.py was dropped because it imports the multi-card example driver (a multi-GPU path, outside the CPU audit scope).",
+  "files": [
+    "tests/test_gemm_step.py",
+    "tests/test_suboff_ad.py",
+    "tests/test_mixed_ad.py",
+    "tests/test_autograd_path.py",
+    "tests/test_autograd.py",
+    "tests/test_common_bgk_gemm.py",
+    "tests/test_common_fused_bgk_gemm.py",
+    "tests/test_common_mixed_gemm.py",
+    "tests/test_common_split_gemm.py",
+    "tests/test_common_rlbm_gemm.py",
+    "tests/test_common_trt_gemm.py",
+    "tests/test_common_mrt_dispatch.py",
+    "tests/test_conservative_mixed_gemm.py",
+    "tests/test_control_volume_autograd.py",
+    "tests/test_stream_autograd.py",
+    "tests/test_suboff_fast_cpu.py",
+    "tests/test_suboff_common_gemm_matrices.py",
+    "tests/test_suboff_common_step.py",
+    "tests/test_suboff_d3q19.py",
+    "tests/performance/test_d3q19_mrt_hot_path.py",
+    "tests/performance/test_performance_contracts.py",
+    "tests/test_assess_suboff_mixed_precision_pilot.py"
+  ],
+  "container_collect": {
+    "batches": [
+      [
+        7,
+        68
+      ],
+      [
+        8,
+        29
+      ],
+      [
+        8,
+        141
+      ]
+    ],
+    "total_tests_collected": 234,
+    "torch_version": "2.7.1",
+    "note": "collect-only on the container CPU (torch 2.7.1), no test executed; the remote upstream-wheel run collected the same number of tests"
+  },
+  "container_smoke_files": [
+    "tests/test_common_split_gemm.py",
+    "tests/test_common_bgk_gemm.py",
+    "tests/test_mixed_ad.py",
+    "tests/test_control_volume_autograd.py",
+    "tests/test_common_mrt_dispatch.py"
+  ],
+  "expected_s_remote": {
+    "tests/test_gemm_step.py": {
+      "upstream_wheel": 8.1,
+      "vendor_blas": 8.7
+    },
+    "tests/test_suboff_ad.py": {
+      "upstream_wheel": 5.4,
+      "vendor_blas": 0.0
+    },
+    "tests/test_mixed_ad.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.1
+    },
+    "tests/test_autograd_path.py": {
+      "upstream_wheel": 120.4,
+      "vendor_blas": 130.6
+    },
+    "tests/test_autograd.py": {
+      "upstream_wheel": 7.1,
+      "vendor_blas": 7.9
+    },
+    "tests/test_common_bgk_gemm.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.1
+    },
+    "tests/test_common_fused_bgk_gemm.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.1
+    },
+    "tests/test_common_mixed_gemm.py": {
+      "upstream_wheel": 0.0,
+      "vendor_blas": 0.1
+    },
+    "tests/test_common_split_gemm.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.1
+    },
+    "tests/test_common_rlbm_gemm.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.1
+    },
+    "tests/test_common_trt_gemm.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.1
+    },
+    "tests/test_common_mrt_dispatch.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.1
+    },
+    "tests/test_conservative_mixed_gemm.py": {
+      "upstream_wheel": 0.8,
+      "vendor_blas": 0.6
+    },
+    "tests/test_control_volume_autograd.py": {
+      "upstream_wheel": 0.0,
+      "vendor_blas": 0.0
+    },
+    "tests/test_stream_autograd.py": {
+      "upstream_wheel": 90.4,
+      "vendor_blas": 83.6
+    },
+    "tests/test_suboff_fast_cpu.py": {
+      "upstream_wheel": 93.2,
+      "vendor_blas": 0.0
+    },
+    "tests/test_suboff_common_gemm_matrices.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.2
+    },
+    "tests/test_suboff_common_step.py": {
+      "upstream_wheel": 0.2,
+      "vendor_blas": 0.2
+    },
+    "tests/test_suboff_d3q19.py": {
+      "upstream_wheel": 0.1,
+      "vendor_blas": 0.1
+    },
+    "tests/performance/test_d3q19_mrt_hot_path.py": {
+      "upstream_wheel": 0.0,
+      "vendor_blas": 0.0
+    },
+    "tests/performance/test_performance_contracts.py": {
+      "upstream_wheel": 0.0,
+      "vendor_blas": 0.0
+    },
+    "tests/test_assess_suboff_mixed_precision_pilot.py": {
+      "upstream_wheel": 0.0,
+      "vendor_blas": 0.0
+    }
+  },
+  "expected_note": "summed test time per file from the remote runs (matrix_<build>.json per_file.time_s); null means the module could not be imported on that build"
+}

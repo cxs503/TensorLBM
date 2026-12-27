@@ -1,0 +1,38 @@
+{
+  "schema": "tensorlbm.cpu_compat_audit.build_info/1",
+  "note": "copied from the per-build info files written by the job scripts; the fingerprint is a hash of the torch config string so that the two builds can be told apart without naming the BLAS vendor",
+  "upstream_wheel": {
+    "torch_version": "2.9.1+cpu",
+    "python": "3.12.7",
+    "threads": "37",
+    "binding": "none (NUMA domain only)",
+    "numa": "one NUMA domain, CPU and memory bound to it",
+    "thread_env": "OMP_NUM_THREADS=37, OPENBLAS_NUM_THREADS=37, MKL_NUM_THREADS=37; intra-op threads pinned with torch.set_num_threads(37)",
+    "torch_config_sha256_16": "13685899706da02a",
+    "cpu_capability": "DEFAULT",
+    "env_at_run": {
+      "OMP_NUM_THREADS": "37",
+      "OPENBLAS_NUM_THREADS": "37",
+      "MKL_NUM_THREADS": "37",
+      "OMP_PROC_BIND": null,
+      "OMP_PLACES": null
+    }
+  },
+  "vendor_blas": {
+    "torch_version": "2.9.1a0",
+    "python": "3.11.6",
+    "threads": "24",
+    "binding": "OMP_PROC_BIND=close, OMP_PLACES=cores",
+    "numa": "one NUMA domain, CPU and memory bound to it",
+    "thread_env": "OMP_NUM_THREADS=24, MKL_NUM_THREADS=24; intra-op threads pinned with torch.set_num_threads(24)",
+    "torch_config_sha256_16": "1295358a4fe2c5e1",
+    "cpu_capability": "DEFAULT",
+    "env_at_run": {
+      "OMP_NUM_THREADS": "24",
+      "OPENBLAS_NUM_THREADS": "256",
+      "MKL_NUM_THREADS": "24",
+      "OMP_PROC_BIND": "close",
+      "OMP_PLACES": "cores"
+    }
+  }
+}

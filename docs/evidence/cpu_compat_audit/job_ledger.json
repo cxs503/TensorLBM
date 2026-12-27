@@ -1,0 +1,72 @@
+{
+  "schema": "tensorlbm.cpu_compat_audit.job_ledger/1",
+  "note": "extracted from the job reports of the submission tool; queue wait and total wall clock are listed separately",
+  "jobs": [
+    {
+      "job_id": "audit1_ledger2",
+      "requested_cpus": 256,
+      "requested_mem": "200GB",
+      "timeout_s": 1800,
+      "exclusive_node": true,
+      "waited_s": 573.3,
+      "wall_s": 604.3,
+      "rc": 0,
+      "fetch_size_kb": 8
+    },
+    {
+      "job_id": "audit1_ledger3",
+      "requested_cpus": 256,
+      "requested_mem": "200GB",
+      "timeout_s": 2400,
+      "exclusive_node": true,
+      "waited_s": 724.1,
+      "wall_s": 754.3,
+      "rc": 0,
+      "fetch_size_kb": 18
+    },
+    {
+      "job_id": "audit1_ledger4",
+      "requested_cpus": 256,
+      "requested_mem": "200GB",
+      "timeout_s": 3000,
+      "exclusive_node": true,
+      "waited_s": 1267.0,
+      "wall_s": 1297.6,
+      "rc": 0,
+      "fetch_size_kb": 21
+    },
+    {
+      "job_id": "audit1_main",
+      "requested_cpus": 256,
+      "requested_mem": "200GB",
+      "timeout_s": 5200,
+      "exclusive_node": true,
+      "waited_s": 1206.5,
+      "wall_s": 1236.7,
+      "rc": 0,
+      "fetch_size_kb": 23
+    },
+    {
+      "job_id": "audit1_matrix",
+      "requested_cpus": 256,
+      "requested_mem": "200GB",
+      "timeout_s": 5000,
+      "exclusive_node": true,
+      "waited_s": 512.7,
+      "wall_s": 551.1,
+      "rc": 0,
+      "fetch_size_kb": 12
+    },
+    {
+      "job_id": "audit1_proxy",
+      "requested_cpus": 256,
+      "requested_mem": "200GB",
+      "timeout_s": 3000,
+      "exclusive_node": true,
+      "waited_s": 603.9,
+      "wall_s": 634.5,
+      "rc": 0,
+      "fetch_size_kb": 16
+    }
+  ]
+}

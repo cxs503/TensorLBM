@@ -1,0 +1,87 @@
+{
+  "schema": "tensorlbm.cpu_single_domain_baseline/1",
+  "build_label": "upstream_wheel",
+  "torch_version": "2.9.1+cpu",
+  "threads": 37,
+  "torch_num_threads": 37,
+  "cpu_capability": "DEFAULT",
+  "affinity_cores": 37,
+  "env_threads": {
+    "OMP_NUM_THREADS": "37",
+    "OPENBLAS_NUM_THREADS": "37",
+    "MKL_NUM_THREADS": "37",
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null
+  },
+  "cases_requested": [
+    "dense_gemm"
+  ],
+  "warmup_seconds": 3.0,
+  "op_warmup_seconds": 8.0,
+  "peak_rss_gb": 0.8764190673828125,
+  "rows": [
+    {
+      "case": "dense_gemm",
+      "n": 4096,
+      "dtype": "float32",
+      "median_s": 0.09586682249209844,
+      "min_s": 0.09491058601997793,
+      "max_s": 0.09725415200227872,
+      "repeats": 10,
+      "first_half_median_s": 0.09584523300873116,
+      "second_half_median_s": 0.09587390298838727,
+      "times_s": [
+        0.095818052,
+        0.096355906,
+        0.095397349,
+        0.096897359,
+        0.095845233,
+        0.097254152,
+        0.095873903,
+        0.094910586,
+        0.095859742,
+        0.096529687
+      ],
+      "median_ms": 95.86682249209844,
+      "gflops": 1433.644611339111,
+      "gb_per_s_min_traffic": 2.1000653486412757,
+      "checksum": {
+        "sum": 119326.33886261703,
+        "abs_max": 348.7167053222656,
+        "finite": true
+      }
+    },
+    {
+      "case": "dense_gemm",
+      "n": 4096,
+      "dtype": "float64",
+      "median_s": 0.14752143499208614,
+      "min_s": 0.14177767201908864,
+      "max_s": 0.15427220801939256,
+      "repeats": 10,
+      "first_half_median_s": 0.15241048100870103,
+      "second_half_median_s": 0.14202034499612637,
+      "times_s": [
+        0.152410481,
+        0.142554991,
+        0.154272208,
+        0.143453818,
+        0.15345742,
+        0.141781443,
+        0.15230766,
+        0.142020345,
+        0.151589052,
+        0.141777672
+      ],
+      "median_ms": 147.52143499208614,
+      "gflops": 931.6541252420232,
+      "gb_per_s_min_traffic": 2.7294554450449895,
+      "checksum": {
+        "sum": -19850.61700563661,
+        "abs_max": 346.3344654472201,
+        "finite": true
+      }
+    }
+  ],
+  "errors": []
+}
