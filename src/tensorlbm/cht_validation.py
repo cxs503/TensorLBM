@@ -272,9 +272,9 @@ def _run_cht_1d(
         state.f = bounce_back_cells(state.f, state.mask_solid)
 
         # Wall BCs: hot at y=0, cold at y=ny-1
-        rho_w = torch.ones(nx, device=dev)
-        ux_w = torch.zeros(nx, device=dev)
-        uy_w = torch.zeros(nx, device=dev)
+        rho_w = torch.ones((1, nx), device=dev)
+        ux_w = torch.zeros_like(rho_w)
+        uy_w = torch.zeros_like(rho_w)
         f_hot = equilibrium(rho_w, ux_w, uy_w, device=dev)
         f_cold = equilibrium(rho_w, ux_w, uy_w, device=dev)
         state.f[:, 0, :] = f_hot.squeeze(1)
@@ -427,9 +427,9 @@ def _run_graetz_2d(
 
         # Inlet BC
         state.f[:, :, 0] = equilibrium(
-            torch.ones(ny, device=dev),
-            ux_inlet, torch.zeros(ny, device=dev),
-        )
+            torch.ones((ny, 1), device=dev),
+            ux_inlet.unsqueeze(-1), torch.zeros((ny, 1), device=dev),
+        ).squeeze(-1)
 
         state.f = collide_bgk(state.f, cfg.tau_f)
         state.f = stream(state.f)
