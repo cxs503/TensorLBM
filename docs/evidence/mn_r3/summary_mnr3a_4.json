@@ -1,0 +1,13 @@
+{
+ "job_id": "mnr3a_4",
+ "arm": "probe",
+ "nodes": 2,
+ "cpus_per_node": 256,
+ "waited_s": 61.1,
+ "wall_s": 88.9,
+ "rc": 255,
+ "node_hours": 0.0494,
+ "ref_single_node_ms": 244.847,
+ "ref_single_node_ms_min": 217.609,
+ "runs": []
+}

@@ -1,0 +1,81 @@
+{
+ "what": "container (single machine, loopback) checks of the MN-R3 full-node path",
+ "note": "two gloo ranks on one machine; the 'inter-node' numbers are loopback numbers and only bound the intra-node halo links, they are not a statement about the cluster network",
+ "probe": [
+  {
+   "rank": 0,
+   "world": 2,
+   "host_id": "74314f90",
+   "env_rank": "0",
+   "env_local_rank": "0",
+   "env_world": "2",
+   "ifname_env": "",
+   "affinity": 128,
+   "torch": "2.7.1",
+   "n_ifaces": 0,
+   "latency_us": 103.89,
+   "gloo_1msg_gbps": {
+    "1.0": 3.2807,
+    "4.0": 5.7161
+   },
+   "gloo_5msg_gbps": {
+    "1.0": 2.2355,
+    "4.0": 4.7077
+   },
+   "gloo_5grp_gbps": {
+    "1.0": 3.5517,
+    "4.0": 10.5115
+   },
+   "tcp_gbps": {
+    "1": 3.3767,
+    "4": 7.3246
+   },
+   "tcp_loopback_gbps": {
+    "1": 2.86,
+    "4": 4.2394
+   }
+  },
+  {
+   "rank": 1,
+   "world": 2,
+   "host_id": "74314f90",
+   "env_rank": "1",
+   "env_local_rank": "1",
+   "env_world": "2",
+   "ifname_env": "",
+   "affinity": 128,
+   "torch": "2.7.1",
+   "n_ifaces": 0,
+   "latency_us": 103.62,
+   "gloo_1msg_gbps": {
+    "1.0": 3.3372,
+    "4.0": 5.6979
+   },
+   "gloo_5msg_gbps": {
+    "1.0": 2.2521,
+    "4.0": 4.7068
+   },
+   "gloo_5grp_gbps": {
+    "1.0": 3.5265,
+    "4.0": 10.6796
+   },
+   "tcp_gbps": {
+    "1": 3.3749,
+    "4": 7.3197
+   },
+   "tcp_loopback_gbps": {
+    "1": 2.4398,
+    "4": 2.048
+   }
+  }
+ ],
+ "equivalence_test": "tests/test_suboff_fast_dist.py::test_fullnode_matches_single_rank (4 gloo ranks = 2 nodes x 2 slabs, L=20, 4 steps, overlap on/off) passed",
+ "single_rank_reference_fx": {
+  "step1": 4.343529,
+  "step2": 4.209926
+ },
+ "equivalence_max_rel_off": 7.765e-07,
+ "equivalence_max_rel_on": 7.765e-07,
+ "equivalence_tolerance": 1e-05,
+ "equivalence_setup": "4 gloo ranks = 2 nodes x 2 slabs (one shm link and one gloo link per rank), L=20, 4 timed steps, init uniform"
+}
