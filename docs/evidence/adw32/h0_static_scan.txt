@@ -1,0 +1,35 @@
+# H0 static scan of the PRE-FIX sources (commit d4408696a): dtype-conditional paths, detach(), .item(),
+# no_grad and numpy fallbacks in the params -> sdf -> sigmoid -> weight path.
+# files: src/tensorlbm/suboff_ad.py (lines 1-200: weight map and geometry) and
+#        src/tensorlbm/diff_voxelize.py (lines 150-320, 440-545: hull SDF, weight helpers)
+# command: git show d4408696a:<file> | sed -n <range>p | grep -n -E 'detach\(\)|\.item\(\)|no_grad|numpy\(\)|float32|float64|torch\.where|clamp'
+
+## suboff_ad.py (lines 1-200)
+78:    dtype: torch.dtype = torch.float32,
+89:    return torch.where(
+90:        ratio > 30.0, torch.ones_like(w), torch.where(ratio < -30.0, torch.zeros_like(w), w)
+117:        self.dtype = dtype or (torch.float32 if self.device.type != "cpu" else torch.float64)
+129:            f"l/d={p.l_over_d_mult.item():.3f}, nose={p.nose_len_mult.item():.3f}, "
+130:            f"stern={p.stern_len_mult.item():.3f})"
+
+## diff_voxelize.py (lines 150-320)
+34:    h = torch.clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
+72:        dtype: torch.dtype = torch.float64,
+95:        return {name: float(getattr(self, name).detach()) for name in DIFF_PARAM_NAMES}
+131:    r_bow = (torch.clamp(a1, min=0.0) + _EPS_ROOT).pow(1.0 / 2.1)
+132:    r = torch.where(bow, r_bow, r)
+135:    r = torch.where(mid, torch.ones_like(xi), r)
+155:    r_taper = (torch.clamp(a3, min=0.0) + _EPS_SQRT).sqrt()
+156:    r = torch.where(taper, r_taper, r)
+160:    r_tail = (torch.clamp(val, min=0.0) + _EPS_SQRT).sqrt() * 0.1175
+161:    r = torch.where(tail, r_tail, r)
+163:    return torch.clamp(r, 0.0, 1.0)
+--- 440-545 ---
+18:    dtype: torch.dtype = torch.float64,
+96:    return hard + soft - soft.detach()
+
+## verdict
+The weight map is one straight-line computation in the requested dtype: no dtype-conditional branch,
+no .item(), no no_grad and no numpy fallback.  The only detach() in the scanned ranges is in
+straight_through_mask (occupancy helper of diff_voxelize, not called by suboff_fluid_weight); the only
+float64 literals are default arguments.  H0 is excluded.

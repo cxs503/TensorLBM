@@ -23,6 +23,19 @@ long thin hulls from converging at production resolutions.
 With ``solver="gemm"`` the fluid weight is evaluated once per rollout and shared by every step
 (the eager chain re-evaluates the SDF on every step).  The weight stays graph-connected, so the
 shape gradient is exact, while the SDF graph is built once instead of once per step.
+
+Float32 weight map (the production dtype).  At the stern tip the tail-profile argument
+``1 - (3.2 x_ft - 44.733333)^2`` rounds to exactly 0 in float32 (float64: -2.8e-6); ``clamp(min=0)``
+lets the gradient through at exactly 0 and the softened square root has derivative 5e5 there, so
+the cells of the tip plane carry a spurious float32 derivative, the float32 reverse pass builds up
+intermediate gradients of ~1e6 and the length-parameter gradients deviate from the float64 ones by
+up to 24 % (float32 autodiff of ``l_over_d_mult`` returned exact binary fractions such as -11.75
+where the float64 value is -12.5713).  ``SuboffAdGeometry`` therefore
+evaluates the SDF -> sigmoid map and its backward in float64 by default
+(``weight_dtype="float64"``) and hands a float32 weight of *bit-identical forward value* to the
+solver: the float32 map is still what the forward pass sees, the float64 map is what the backward
+pass differentiates (``w = w32 + (w64 - w64.detach()).float()``).  ``weight_dtype=None`` restores
+the single-precision map (legacy behaviour, wrong length gradients in float32).
 ``weight_mode="field"`` detaches the weight into a leaf instead: the backward then yields the
 sensitivity field ``d(loss)/d(w)``, which an outer loop can push through the SDF in chunks.
 
@@ -52,7 +65,7 @@ from .autograd_path import (
     obstacle_force,
     rollout,
 )
-from .diff_voxelize import _SUBOFF_L_FT, DiffParams, suboff_component_sdfs
+from .diff_voxelize import _SUBOFF_L_FT, DIFF_PARAM_NAMES, DiffParams, suboff_component_sdfs
 from .gemm_step import band_plan, differentiable_step_gemm, equilibrium_plane
 from .suboff_cad import SuboffConfig
 from .suboff_fast_cpu import SuboffGrid
@@ -91,6 +104,18 @@ def suboff_fluid_weight(
     )
 
 
+def _resolve_weight_dtype(value: torch.dtype | str | None) -> torch.dtype | None:
+    """Weight-map dtype of :class:`SuboffAdGeometry` (``None`` = follow the requested dtype)."""
+    if value is None:
+        return None
+    if isinstance(value, torch.dtype):
+        return value
+    resolved = getattr(torch, str(value), None)
+    if not isinstance(resolved, torch.dtype):
+        raise ValueError(f"invalid weight_dtype {value!r}")
+    return resolved
+
+
 class SuboffAdGeometry:
     """SUBOFF bare hull as the soft solid of the differentiable steps (the ``SoftGeometry`` interface).
 
@@ -100,7 +125,13 @@ class SuboffAdGeometry:
             :data:`tensorlbm.diff_voxelize.DIFF_PARAM_NAMES` (e.g. ``{"l_over_d_mult": 1.05}``);
             every entry becomes a zero-dim leaf tensor with ``requires_grad=True``.
         epsilon: SDF temperature in lattice units.
-        device, dtype: Evaluation device and dtype of the SDF -> weight mapping.
+        device, dtype: Evaluation device and dtype of the weight handed to the solver.
+        weight_dtype: Dtype of the SDF -> sigmoid map *and of its backward* (default
+            ``"float64"``).  When it differs from the requested ``dtype`` the forward value is the
+            requested-dtype map (bit-identical to ``weight_dtype=None``) and the gradient is the
+            one of the ``weight_dtype`` map, so the parameter-side reduction runs in double
+            precision.  ``None`` evaluates and differentiates the map in the requested dtype
+            (legacy behaviour).
     """
 
     def __init__(
@@ -111,10 +142,12 @@ class SuboffAdGeometry:
         epsilon: float | torch.Tensor = 0.5,
         device: str | torch.device = "cpu",
         dtype: torch.dtype | None = None,
+        weight_dtype: torch.dtype | str | None = "float64",
     ) -> None:
         self.grid = grid
         self.device = torch.device(device)
         self.dtype = dtype or (torch.float32 if self.device.type != "cpu" else torch.float64)
+        self.weight_dtype = _resolve_weight_dtype(weight_dtype)
         self.epsilon = epsilon
         self.params = DiffParams.from_values(
             mults, requires_grad=True, device=self.device, dtype=self.dtype
@@ -140,14 +173,27 @@ class SuboffAdGeometry:
         device: torch.device | None = None,
     ) -> torch.Tensor:
         """Fluid weight ``w = sigmoid(phi_lu / epsilon)`` of the hull, ``(nz, ny, nx)``, graph-connected
-        to :attr:`params` (evaluated on every call, as :meth:`SoftGeometry.fluid_weight` is)."""
-        return suboff_fluid_weight(
-            self.grid,
-            self.params,
-            self.epsilon,
-            device=device if device is not None else self.device,
-            dtype=dtype if dtype is not None else self.dtype,
+        to :attr:`params` (evaluated on every call, as :meth:`SoftGeometry.fluid_weight` is).
+
+        With ``weight_dtype`` different from the requested *dtype* the returned tensor carries the
+        requested-dtype forward value and the ``weight_dtype`` backward (straight-through): the
+        surrogate term ``w_hi - w_hi.detach()`` is exactly zero in the forward pass, so the weight
+        the solver sees is bit-identical to the single-precision map, while ``d(loss)/d(w)`` is
+        up-cast at the ``.to(dtype)`` node and the whole map backward -- sigmoid derivative and
+        reduction onto the parameters -- runs in ``weight_dtype``.
+        """
+        dt = dtype if dtype is not None else self.dtype
+        dev = device if device is not None else self.device
+        hi = self.weight_dtype
+        if hi is None or hi == dt:
+            return suboff_fluid_weight(self.grid, self.params, self.epsilon, device=dev, dtype=dt)
+        with torch.no_grad():
+            w_lo = suboff_fluid_weight(self.grid, self.params, self.epsilon, device=dev, dtype=dt)
+        params_hi = DiffParams.from_values(
+            {name: getattr(self.params, name) for name in DIFF_PARAM_NAMES}, device=dev, dtype=hi
         )
+        w_hi = suboff_fluid_weight(self.grid, params_hi, self.epsilon, device=dev, dtype=hi)
+        return w_lo + (w_hi - w_hi.detach()).to(dt)
 
     def solid_weight(
         self,
