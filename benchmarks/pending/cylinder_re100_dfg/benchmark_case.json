@@ -30,7 +30,10 @@
     "development/audit/m28104/README.md",
     "development/audit/m28104/REPORT.md",
     "docs/m31820/report.md",
-    "development/verification/m31820/README.md"
+    "development/verification/m31820/README.md",
+    "benchmarks/pending/cylinder_re100_dfg/evidence/m35547_m35566/README.md",
+    "docs/m35547_report.md",
+    "docs/m35566/report.json"
   ],
   "reference_files": [
     "benchmarks/verified/cylinder/re100_dfg/REFERENCE.md"
