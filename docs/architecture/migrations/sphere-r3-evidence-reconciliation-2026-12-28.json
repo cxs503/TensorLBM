@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
-  "source_main_commit": "7cc739897e20a931d6d636abc2ddec4485392db0",
-  "source_main_tree": "3696f8b2497b27cec10446ed3ea315723e8ce0b1",
+  "source_main_commit": "ca1a7b28a8f17a7ea782b1f51fd301453102afd6",
+  "source_main_tree": "905f2fd85d71de4b8b4276e6d8fc15639a12550e",
   "source_prs": [
     3911,
-    3915
+    3915,
+    3918
   ],
   "top_level_directories_before": [
     ".github",
@@ -70,6 +71,11 @@
       "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/PROGRESS.md",
       "git_blob": "d100d370961f3ac495cea30fbbf812a38c151cdf",
       "sha256": "f3f044f43ab6b1fb51e1a974a9686ae42462c74cab899ac5f2443c6d9daf9b08"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/spec.json",
+      "git_blob": "0b65c5776a5257efb51b862b12a77804b6434fba",
+      "sha256": "e3195d770d3919de15893e626578d161bcfcaa801c0a812f5a00ce544b1d241e"
     }
   ],
   "main_cuda_record": {
@@ -93,5 +99,11 @@
   "audit_scope": "The mismatched numbers in m35671 audit.json refer to a separate worktree attributed to m35631. That worktree was unavailable for independent verification. The tracked CUDA bundle on source main contains different numbers.",
   "current_scientific_acceptance": "not_evaluated",
   "specified_cpu_rerun": "not_completed",
-  "reported_cpu_rerun_blocker": "The audit reports stale cluster checkout dbc613257 and earlier permission failures. Local artifact reconciliation does not verify cluster behavior."
+  "reported_cpu_rerun_blocker": "The audit reports stale cluster checkout dbc613257 and earlier permission failures. Local artifact reconciliation does not verify cluster behavior.",
+  "published_readme_baseline": {
+    "path": "benchmarks/LBM-SPHERE-DRAG-SN-R3/README.md",
+    "git_blob": "fe3ec83ed8ea9b4c3ed910987189c9505bebb95a",
+    "sha256": "cb91e2ac1038fbb9e2102bd3931402d91567e2f27492ca762018a7367c00fb29"
+  },
+  "spec_relationship": "spec.json agrees with case.json for every field it defines."
 }

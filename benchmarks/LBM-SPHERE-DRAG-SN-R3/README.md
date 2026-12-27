@@ -1,20 +1,52 @@
-# Sphere drag at Re=100
+# LBM-SPHERE-DRAG-SN-R3: 球 Re=100 阻力——Schiller-Naumann 关联校验
 
-**Current scientific acceptance is unevaluated. The specified CPU rerun is outstanding.**
+**当前科学验收待评估。规格指定的完整 CPU 复跑仍未完成。**
 
-The archived [CUDA results](results.json), [sample history](cd_history.json)
-and [original CUDA verdict](verdict.json) are the evidence for the reported
-CUDA run. An offline reconciliation reproduces the final 24-sample averages
-for drag and force and the 2.765% relative error against the case reference.
+下面的数值来自归档 CUDA 作业。用 [采样历史](cd_history.json) 独立复算的末 24 个样本均值、参考误差与 [结果](results.json) 和 [原始 CUDA 判定](verdict.json) 一致。[复核台账](../../docs/architecture/migrations/sphere-r3-evidence-reconciliation-2026-12-28.json) 记录了原件校验和和复核范围。
 
-The [m35671 audit](audit.json) records discrepancies from another worktree
-and describes cluster checkout and permission failures on the CPU rerun.
-The archived CUDA files on the source main revision contain a different,
-internally consistent result. Access to the earlier worktree and independent
-confirmation of cluster provenance are still outstanding.
+[m35671 审计](audit.json) 描述了另一工作树的数据差异，以及 CPU 复跑遇到的集群检出和权限问题。该工作树和集群运行记录仍待独立核实。[规格](spec.json) 保留 CPU 命令。新运行请用 `--out_dir` 写入 `outputs/` 下的独立目录。
 
-The [case specification](case.json) retains the CPU command and tolerance.
-Use an explicit `--out_dir` under `outputs/` for a new run. The
-[reconciliation ledger](../../docs/architecture/migrations/sphere-r3-evidence-reconciliation-2026-12-28.json)
-records the original hashes, sampling window and scope. The
-[registry manifest](benchmark_case.json) links the original artifacts by role.
+## 1. 案例介绍
+本案例验证 D3Q19 BGK LBM 求解器在球绕流 Re=100 工况下的阻力系数（Cd）预测精度。
+物理模型：不可压缩流体绕静止球体，采用 BFL（Boundary Force Ledger）动量交换台账法计算壁面力。
+几何参数：球直径 D=40，计算域 320×280×280（8D×7D×7D），阻塞率 1.6%。
+边界条件：入口均匀流速 u_in=0.05，出口远场，壁面插值无滑移。
+物理参数：松弛时间 τ=0.56，运动粘度 ν=0.02，Re=100。
+参考基准：Schiller-Naumann 关联式 $C_d = \frac{24}{Re}(1 + 0.15 Re^{0.687})$，在 Re=100 时理论值为 1.091731。
+
+## 2. 怎么做的
+- **求解器**：TensorLBM D3Q19 BGK 碰撞，BFL 稀疏力核（`tensorlbm.bfl_common.bfl_force_ledger_sparse`）。
+- **几何处理**：`build_sphere_solid` 采用整数节点约定（与 `compute_q_sphere` 一致），消除半格偏移导致的泄漏边界；球心定位 `cx=up*D+R=140`（前距 3D，后距 4D），与已验证档 W8-A 几何完全一致。
+- **运行配置**：12000 步模拟，前 6000 步为预热（warmup），后 6000 步采样（每 50 步采样一次，共 121 个样本）。
+- **集群执行**：使用 GPU 节点（A100），通过检查点续跑机制（`--ckpt_every 1000`）规避集群 7200s 墙钟上限。
+- **回归测试**：`tests/test_lbm_sphere_drag_sn_r3.py` 验证了掩码约定一致性、检查点续跑复现性（逐位一致）及配置不匹配拦截。
+
+## 3. 归档 CUDA 结果
+- **阻力系数 Cd**：1.121914
+- **平均阻力 Fx**：1.121914 × (0.5 × ρ × u² × A) 对应力值 1.762298
+- **收敛性**：末 20% 采样窗口均值 1.121914，前一窗口 1.122311，漂移 -0.035%。
+- **质量守恒**：质量漂移 0.0000%。
+- **原始 CUDA 判定**：按公式参考值 1.091731 计算，误差 +2.76%，满足 8% 容差和附加的 3% 阈值。
+
+## 4. 绘图数据
+
+[阻力采样历史](cd_history.json) 和 [中截面速度数组](velocity_slice_midy.npz) 可供绘图脚本使用。静态图片仍待归档。
+
+## 5. 注意点
+- **R3 失败根因**：上一轮（cj16039）因全量 12000 步计算量超集群 7200s 墙钟上限，导致进程被杀且结果丢失。本轮通过检查点续跑机制解决。
+- **几何约定修复**：R3.1 轮发现固体掩码与 BFL q 场存在半格偏移（2173 个表面单元不一致），导致边界泄漏、Cd 系统性偏低（0.697）。已修复为整数节点约定。
+- **球心定位**：修正球心从 nx/2=160 到 up*D+R=140，确保前后距符合规格（3D/4D）。
+- **参考值说明**：规格原值 1.087 为 Clift 表值舍入，本单采用 Schiller-Naumann 公式精确值 1.091731 判级，参考值 1.087 对应 +3.21% 的归档误差。两个参考值都满足 8% 容差，3% 比较取决于所用参考值。
+
+## 6. 误差判定
+| 物理量 | 计算值 | 参考值 | 相对误差 | 判定 (<3%?) |
+|--------|--------|--------|----------|-------------|
+| Cd     | 1.121914 | 1.091731 | +2.76% | **是** |
+
+误差来源分析：
+- 阻塞率 1.6% 引起的有限域效应（理论无限域 Cd 略低）。
+- 离散误差（D=40 球面离散化）。
+- 采样统计误差（121 个样本，标准差极小）。
+- 数值耗散（BGK 模型在 Re=100 下稳定）。
+
+归档 CUDA 结果在公式参考值下满足 3% 阈值。当前验收仍需独立核实运行来源并完成规格指定的 CPU 复跑。

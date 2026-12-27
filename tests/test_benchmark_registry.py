@@ -217,6 +217,10 @@ class BenchmarkRegistryTests(unittest.TestCase):
         results = json.loads((ROOT / directory / "results.json").read_bytes())
         history = json.loads((ROOT / directory / "cd_history.json").read_bytes())["history"]
         config = json.loads((ROOT / directory / "case.json").read_bytes())
+        specification = f"{directory}/spec.json"
+        self.assertIn(specification, assets["config"])
+        spec = json.loads((ROOT / specification).read_bytes())
+        self.assertEqual(spec, {key: config[key] for key in spec})
         window = max(1, int(len(history) * config["params"]["sample_window_frac"]))
         tail = history[-window:]
         self.assertEqual(results["device"], "cuda")

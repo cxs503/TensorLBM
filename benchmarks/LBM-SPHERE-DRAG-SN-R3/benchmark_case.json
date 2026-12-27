@@ -13,7 +13,8 @@
     "tests/test_lbm_sphere_drag_sn_r3.py"
   ],
   "config": [
-    "benchmarks/LBM-SPHERE-DRAG-SN-R3/case.json"
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/case.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/spec.json"
   ],
   "documentation": [
     "benchmarks/LBM-SPHERE-DRAG-SN-R3/README.md",
