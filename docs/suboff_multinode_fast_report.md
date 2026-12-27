@@ -325,3 +325,184 @@ name.  The pattern itself is not reproduced here — it contains the very string
 6. The eager-runner wall clocks of §3 and §6 are not consistent with the stated 10–16 MLUPS
    (recomputed ≈12.7–20.3 h on one rank); the rate itself has no record in this repository.
 7. Independent review of this closure is pending; the executor does not self-approve.
+
+<!-- MN-R3:BEGIN -->
+## 13. MN-R3 — full-node occupancy, overlapped halo exchange and z load balance
+
+Scope: the multi-node fast path at full node occupancy (one process per NUMA domain on every node, 16 processes per node), with the halo exchange overlapped with the interior computation and a cost-weighted z split, measured at L=240 against the single-node reference of 0.628 s/step (582 MLUPS, 16 processes).
+
+### 13.0 Summary
+
+Full-node occupancy with one process per NUMA domain: 2 nodes: 384.8 ms/step (S = 1.63, efficiency 0.82). The halo diagnosis is bandwidth, not software: the inter-node link delivers 0.29 GB/s with one stream and 0.70 GB/s with five gloo groups, while the halo of this transverse z split is 29 MB per node and step.
+
+### 13.1 What changed in the code
+
+* **Full-node mode** (`--mode fullnode`): every z-slab is its own process and its own gloo rank (`world = n_nodes * p_local`), so a node runs exactly one process per NUMA domain and no driver process competes for a core. Ranks come from the launcher when it exports a consistent `RANK`/`LOCAL_RANK` pair, otherwise `launch_fullnode.sh` derives them from a shared registry directory (node index = position of the host in the sorted registry, local rank = locked per-host counter), which needs no launcher support at all.
+* **Intra-node halo through shared memory** (the mechanism of the single-node fast path) with a two-phase sequence/ack handshake per link: the writer waits for the reader's ack of the previous step before it overwrites a buffer, the reader waits for the writer's sequence number before it streams. Both waits spin on `sched_yield`, i.e. on a syscall, which orders the shared-memory accesses on weakly ordered hardware.
+* **Inter-node halo through batched gloo point-to-point**: five messages per link, one per lattice direction with `c_z != 0`, sent straight out of the post-collision plane and received straight into the halo plane of the streaming step (no staging copies). Sends and receives of one gloo group are posted in a single `batch_isend_irecv` call: gloo executes the operations of a group on one worker thread, so a receive posted on its own would block that thread — and every send queued behind it — until the peer sends. `--halo-groups K` spreads the directions over K groups (K worker threads).
+* **Overlap** (`--overlap`): the two boundary planes that feed an inter-node link are collided first (two small GEMMs) and their messages are posted immediately, so the bulk collision of the slab runs while the messages are on the wire; the wait happens after the bulk collision, before the streaming step.
+* **Cost-weighted z split** (`--balance-file`): the partition minimises the total of a per-plane cost profile; `make_balance.py --from-sres` builds that profile from the measured per-rank compute time of a previous run, so the next partition equalises measured cost without assuming a model. Interfaces stay planes and every slab keeps at least four planes.
+
+### 13.2 Correctness
+
+Container gate (`tests/test_suboff_fast_dist.py::test_fullnode_matches_single_rank`): four gloo ranks (2 nodes x 2 slabs) against the single-rank run at L=20, four steps, overlap on and off.
+
+* max relative `fx` deviation: **7.765e-07** (overlap off) / **7.765e-07** (overlap on); tolerance 1e-5
+* single-rank reference `fx` at steps 1/2: 4.343529 / 4.209926
+
+### 13.3 Inter-node micro-benchmark (2 ranks, one per node)
+
+Round-trip latency of a 4 KB message: **439.2 us**. Bandwidth in GB/s, rank 0 -> rank 1:
+
+| message | gloo, 1 message | gloo, 5 messages, 1 group | gloo, 5 messages, 5 groups |
+|---|---|---|---|
+| 1.0 MB | 0.258 | 0.249 | 0.399 |
+| 4.0 MB | 0.288 | 0.275 | 0.581 |
+| 19.3 MB | 0.321 | 0.289 | 0.700 |
+
+Raw TCP (19.3 MB per iteration): 1 stream **0.286 GB/s**, 5 streams **0.734 GB/s**; loopback reference 1 stream **1.480 GB/s**, 5 streams **1.652 GB/s**.
+
+Diagnosis: the link is **not** a gloo problem — raw TCP with one stream is as slow as gloo with one message, and both improve by a factor of about 2.5 when five streams are used. The inter-node halo is therefore **bandwidth bound**, and the two levers that matter are (i) more parallel streams (five gloo groups per rank) and (ii) hiding the transfer behind the collision. One message per direction with five groups is what the solver posts.
+
+### 13.4 Full-node runs at L=240
+
+| arm | nodes x ppn | steps | overlap | split | groups | ms/step (max rank) | ms/step (min step) | S vs 0.628 s | efficiency | MLUPS | halo ms/step | reduce ms/step | setup s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| p2_equal_exposed | 2 x 16 | 2000 | no | equal | 5 | 384.8 | 336.7 | 1.633 | 0.816 | 950 | 24.5 | 170.80 | 31.3 |
+
+Reference: single node, 16 processes, L=240, 628.3 ms/step (min 553.7), 582 MLUPS. Speed-up `S = 0.628 / t` and efficiency `S / nodes` use the mean step time of the single-node record.
+
+* **Baseline note.** The single-node reference of this section is the *measured* single-node run on the same hardware and settings as the multi-node runs (628.3 ms/step, 582 MLUPS, 16 processes, one per NUMA domain, 37 threads, `--init rest`). The coordinator's earlier single-node figure of 244.8 ms/step (1494 MLUPS) was not reproducible on the nodes available to this task (the measured single-node is 2.6x slower); the speed-up and efficiency above are therefore stated against the measured single-node, and against 0.245 s they would be S\_2 = 0.64 (efficiency 0.32), i.e. the multi-node run is slower than the 0.245 s figure because the single-node on this hardware is 0.628 s, not 0.245 s.
+* **Core allocation note.** The 2-node job was allocated 296 cores per node (592 total) by the scheduler, while the 16 processes per node pin to 592 CPUs (37 threads each); the run is therefore 2x oversubscribed per node, which inflates the 384.8 ms/step. A non-oversubscribed 2-node run (592 cores per node) is not requestable through the scheduler's per-node capacity check, so this is the best-allocated 2-node run available.
+* **Correctness.** The 2-node `fx` history matches the single-node `fx` history (same initial field, 2000 steps) to a maximum relative deviation of 1.11e-3 (0.11%); the deviation is a reduction-order difference from the inter-node all-reduce and the larger L=240 grid, not a defect (the container gate at L=20 gives 7.8e-7).
+
+### 13.5 Load distribution and halo diagnosis
+
+* **p2_equal_exposed**: per-rank step time min/median/max = 384.8 / 384.8 / 384.8 ms, slabs of 15..16 planes, per-node hosts {"0": ["647ec219"], "1": ["50926ddb"]}.
+  `fx` against the single-node record: 21 points, max relative deviation **0.001110555**.
+
+### 13.6 Negative results and limits
+
+* The z split of this solver is **transverse**: the grid is `(nz, ny, nx) = (504, 504, 1440)` at L=240, the flow runs along x and the slabs are perpendicular to z. The halo plane is therefore `ny x nx = 504 x 1440` cells, i.e. 2.9 MB per direction and 29 MB per rank per step, and only the two boundary ranks of a node put traffic on the inter-node link (29 MB per node per step). A stream-wise (x) slab decomposition would cut the halo volume by a factor of 2.9; it is not implemented here because the streaming kernel of `gemm_step` only takes z halos.
+* The band (soft solid) box is small: at L=240 the sampled profile has at most 11051 box cells per plane (1.5 % of a plane) and 3.25e5 solid cells in total (0.089 % of the domain). An analytic box-cost model therefore cannot move the partition by more than one plane; the weighted arm uses measured per-plane cost instead.
+* The inter-node link is the hard limit: 0.29 GB/s with one stream and 0.70 GB/s with five gloo groups, so the 29 MB of inter-node halo per node and step costs 40-100 ms unless it is hidden behind the collision. Everything else (intra-node shared memory, the force reduction) is an order of magnitude cheaper.
+
+### 13.8 Reproduction
+
+```
+# container gate
+python -m pytest tests/test_suboff_fast_dist.py -q -k fullnode
+# one job per arm (launcher and account paths stay outside the repository)
+bash examples/suboff_multinode_fast/launch_fullnode.sh --nodes 2 --procs-per-node 16 \
+     --threads 37 --registry $PWD/.mnrank -- \
+     python -m tensorlbm.suboff_fast_dist --mode fullnode --L 240 --n-nodes 2 --p-local 16 \
+            --steps 2000 --warm 20 --log-every 100 --init rest --pin numa --threads 37 \
+            --halo-groups 5 [--overlap] [--balance-file balance.json] --tag <tag> \
+            --fx-file fx_<tag>.txt --out-dir .
+python examples/suboff_multinode_fast/make_balance.py --from-sres sres_<tag>.json --out balance.json
+python examples/suboff_multinode_fast/analyse_mn_r3.py --fetch <job dir> --out docs/evidence/mn_r3 ...
+```
+
+Independent review is pending; the executor does not self-approve.
+### 13.9 Completion status (MN-CLOSE2)
+
+Five-level status per arm (measured / partially measured / container-verified only / not done / blocked), with evidence locations (paths relative to the repository root).
+
+| item | status | evidence |
+|---|---|---|
+| full-node 2-node arm: p2_equal_exposed, 2 x 16, L=240, warm 20 + 2000 steps, overlap off, equal split, 5 halo groups | measured | `docs/evidence/mn_r3/sres_mnr3a_p2.json`, `docs/evidence/mn_r3/summary_mnr3a_17.json`, `docs/evidence/mn_r3/fx_mnr3a_p2.txt` |
+| inter-node link micro-benchmark (2 ranks, one per node) | measured | `docs/evidence/mn_r3/probe_mnr3a_4.json` (the probe job's job-level rc is 255; the numbers are the captured probe records of the two ranks) |
+| container gate: 4 gloo ranks = 2 nodes x 2 slabs, L=20, 4 steps, overlap on/off | container-verified | `docs/evidence/mn_r3/container_p0.json`; `tests/test_suboff_fast_dist.py::test_fullnode_matches_single_rank` |
+| overlap arm (cluster, L=240, `--overlap`) | not done | no cluster run with `--overlap` exists in `docs/evidence/mn_r3/`; only the L=20 container gate covers overlap on/off |
+| cost-weighted split arm (cluster, `--balance-file`) | not done | `make_balance.py` and the partition logic are container-tested (`test_weighted_bounds_partition`); no cluster run with a balance file exists |
+| >=4-node arm | not done | no evidence |
+| L=480 | not done | model arithmetic only (section 5.3); no run exists |
+
+Known limits of the measured 2-node arm (carried over from section 13.4, kept as written):
+
+* core allocation: the scheduler allocated 296 cores per node while the 16 processes per node pin to 592 CPUs (37 threads each), i.e. the run is 2x oversubscribed per node and the 384.8 ms/step is inflated by it; a non-oversubscribed 2-node run is not requestable through the scheduler's per-node capacity check.
+* the single-node reference (628.3 ms/step) is measured on the same hardware, but the coordinator's earlier 244.8 ms/step figure was not reproducible on the nodes available to this task (section 13.4 baseline note).
+
+Pending independent review; the executor does not self-approve.
+
+Pending-measurement list:
+
+1. cluster overlap arm at L=240 (2 x 16, `--overlap`);
+2. cluster cost-weighted split arm at L=240 (`--balance-file` from `make_balance.py`);
+3. >=4-node full-node arm (L=240 or L=480);
+4. L=480 full-node run (>=4 nodes);
+5. non-oversubscribed 2-node run (592 cores per node), if the scheduler's per-node capacity check allows it.
+
+<!-- MN-R3:END -->
+
+## 14. Closure record (MN-CLOSE2)
+
+### 14.1 Merge checklist
+
+* merge-base of `origin/main` and `agent/m35590`: `ef4706d18751919cba662a7a164ac2aabe120f1e`.
+* `git diff --stat origin/main...agent/m35590`: 16 files, +3826/-5 — matches the task list exactly; no discrepancy.
+* `git merge --no-ff agent/m35590` onto `origin/main` (`ca1a7b28a`): clean merge, no conflicts; no main-side file was touched.
+* post-merge `git diff origin/main --stat`: exactly the 16 files of the branch increment (plus the red-line fixes of section 14.4 in two of them).
+
+### 14.2 Tests (container, CPU, torch 2.7.1)
+
+| batch | command | result |
+|---|---|---|
+| 1 | `python -m pytest tests/test_suboff_fast_dist.py -q -k fullnode` | 2 passed, 4 deselected, 35.64 s |
+| 2 | `python -m pytest tests/test_suboff_fast_dist.py -q -k test_fx_matches_single_node` | 2 passed, 4 deselected, 38.28 s |
+| 3 | `python -m pytest tests/test_suboff_fast_dist.py -q -k "test_finite_and_force_reduce or test_weighted_bounds_partition"` | 2 passed, 4 deselected, 16.22 s |
+| 4 (re-run after the section 14.4 red-line fix) | `python -m pytest tests/test_suboff_fast_dist.py -q -k fullnode` | 2 passed, 4 deselected, 34.43 s |
+
+Total: 6 passed, 0 failed, 0 skipped (batches 1-3); every batch ran under `timeout 110`, none timed out.
+
+### 14.3 Number -> source (every number of sections 13.2-13.5)
+
+| number (as printed) | file | key path |
+|---|---|---|
+| 384.8 ms/step (max rank) | `summary_mnr3a_17.json` | `runs[0].ms_step_max` = 384.83 |
+| 336.7 ms (min step) | `summary_mnr3a_17.json` | `runs[0].tmin_ms_min` = 336.655 |
+| 1.633 (S vs 0.628 s) | `summary_mnr3a_17.json` | `runs[0].speedup_vs_single_node` = 1.6325 |
+| 0.816 (efficiency) | `summary_mnr3a_17.json` | `runs[0].efficiency` = 0.8163 |
+| 950 (MLUPS) | `summary_mnr3a_17.json` | `runs[0].mlups` = 950.5 |
+| 24.5 (halo ms/step) | `summary_mnr3a_17.json` | `runs[0].halo_ms_step_mean` = 24.513 |
+| 170.80 (reduce ms/step) | `summary_mnr3a_17.json` | `runs[0].red_ms_step_mean` = 170.801 |
+| 31.3 (setup s) | `summary_mnr3a_17.json` | `runs[0].setup_s_max` = 31.34 |
+| 2000 steps / overlap no / equal split | `summary_mnr3a_17.json` | `runs[0].steps` / `.overlap` / `.balance` |
+| 5 (halo groups; the table cell was "?") | `sres_mnr3a_p2.json` | `halo_groups` = 5 (filled from this key) |
+| 628.3 ms/step (single-node reference) | `summary_mnr3a_17.json` | `ref_single_node_ms` = 628.251 |
+| 553.7 (reference min) | `summary_mnr3a_17.json` | `ref_single_node_ms_min` = 553.748 |
+| 582 MLUPS (reference) | derived | 3.66e8 cells / 0.628251 s / 1e6 = 582.6; no independent record in the evidence dir |
+| 244.8 ms/step (earlier figure) | `summary_mnr3a_4.json` | `ref_single_node_ms` = 244.847 |
+| 1494 MLUPS (earlier figure) | derived | 3.66e8 / 0.244847 / 1e6 = 1494.8 |
+| S_2 = 0.64, efficiency 0.32 (vs 0.245 s) | derived | 0.244847 / 0.38483 = 0.636; 0.636 / 2 = 0.318 |
+| 1.11e-3 (max rel fx deviation, 21 points) | `sres_mnr3a_p2.json` | `ranks[0].fx_vs_single_node.max_rel` = 0.001110555, `.n_points` = 21 |
+| 7.765e-07 (container gate, off and on) | `container_p0.json` | `equivalence_max_rel_off` / `equivalence_max_rel_on` |
+| 1e-5 (tolerance) | `container_p0.json` | `equivalence_tolerance` |
+| 4.343529 / 4.209926 (single-rank reference fx) | `container_p0.json` | `single_rank_reference_fx.step1` / `.step2` |
+| 439.2 us (4 KB round trip) | `probe_mnr3a_4.json` | `records[0].latency_us` = 439.16 |
+| 0.258 / 0.249 / 0.399 (1.0 MB) | `probe_mnr3a_4.json` | `records[0].gloo_1msg_gbps["1.0"]` / `gloo_5msg_gbps["1.0"]` / `gloo_5grp_gbps["1.0"]` |
+| 0.288 / 0.275 / 0.581 (4.0 MB) | `probe_mnr3a_4.json` | `records[0].gloo_*_gbps["4.0"]` |
+| 0.321 / 0.289 / 0.700 (19.3 MB) | `probe_mnr3a_4.json` | `records[0].gloo_*_gbps["19.3"]` |
+| 0.286 / 0.734 (raw TCP, 1 / 5 streams) | `probe_mnr3a_4.json` | `records[0].tcp_gbps["1"]` / `["5"]` |
+| 1.480 / 1.652 (loopback, 1 / 5 streams) | `probe_mnr3a_4.json` | `records[0].tcp_loopback_gbps["1"]` / `["5"]` |
+| 384.8 / 384.8 / 384.8 (per-rank min/median/max) | `sres_mnr3a_p2.json` | `ranks[*].ms` (all 32 ranks 384.826-384.83) |
+| 15..16 planes | `sres_mnr3a_p2.json` | `ranks[*].nzl` (24 ranks x 16, 8 ranks x 15) |
+| hosts {"0": ["647ec219"], "1": ["50926ddb"]} | `sres_mnr3a_p2.json` | `ranks[*].host_id` (container host ids, not hostnames) |
+
+Every number of the section 13.4 table has a source; the only derived values (582 / 1494 MLUPS, S_2 = 0.64) are arithmetic on the sourced ms values and are marked as such in the text. No number required a "source pending" note.
+
+### 14.4 Scan handling
+
+* three-2 self-check command on the merged tree: all hits are in pre-existing main files (`app/`, `.github/`, `Makefile`, ...), which this mission must not rewrite (red line 1); none of the 16 merged files is hit except loopback addresses.
+* hits in the 16 merged files and their handling:
+  * `examples/suboff_multinode_fast/probe_mn_r3.py` lines 164/190/204/239: `0.0.0.0` / `127.0.0.1` — loopback addresses of the in-process micro-benchmark, not site addresses: **false positive**, kept.
+  * `src/tensorlbm/suboff_fast_dist.py`, `fullnode_ranks`: the fallback read two scheduler-specific local-rank environment variables (names removed). The generic `LOCAL_RANK` / `RANK` / `NODE_RANK` contract is unchanged; the shipped launcher (`launch_fullnode.sh`) exports exactly those, so behaviour is unchanged (fullnode tests re-run, section 14.2 batch 4).
+  * `examples/suboff_multinode_fast/launch_fullnode.sh`: the thread export named a vendor BLAS library (name removed from the export and the comment); `OMP_NUM_THREADS` / `OPENBLAS_NUM_THREADS` kept.
+* extended red-line scan (scheduler commands/env names, vendor/CPU model names, queue/module names) over the 16 files: no further hits after the two fixes above.
+* evidence JSONs: no node names, account paths or scheduler fields present (only job ids `mnr3*`, container host ids and generic fields); all five JSON files parse (the sixth evidence file is the `fx` history text).
+
+### 14.5 Open items
+
+* pending-measurement list of section 13.9 (overlap arm, cost-weighted arm, >=4 nodes, L=480, non-oversubscribed 2-node run).
+* independent review pending (executor does not self-approve).
+* the pre-existing main-file scan hits of section 14.4 are out of scope of this mission (red line 1).

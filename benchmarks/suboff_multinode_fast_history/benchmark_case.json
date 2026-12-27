@@ -1,0 +1,33 @@
+{
+  "scope": "Historical SUBOFF full-node distributed performance receipts. The L=240 two-node run used 2× oversubscribed CPU placement with overlap off. The link-probe job returned 255 and its captured records are retained as evidence. The L=20 four-rank container check is separate. Cluster overlap, weighted split, four or more nodes, L=480 and a non-oversubscribed repeat remain pending.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/suboff_multinode_fast/analyse_mn_r3.py",
+    "examples/suboff_multinode_fast/build_ledger.py",
+    "examples/suboff_multinode_fast/launch_fullnode.sh",
+    "examples/suboff_multinode_fast/make_balance.py",
+    "examples/suboff_multinode_fast/probe_mn_r3.py",
+    "examples/suboff_multinode_fast/report_mn_r3.py",
+    "examples/suboff_multinode_fast/summarise_sres.py",
+    "src/tensorlbm/suboff_fast_dist.py",
+    "tests/test_suboff_fast_dist.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_multinode_fast_report.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/mn_r3/fx_mnr3a_p2.txt",
+    "docs/evidence/mn_r3/sres_mnr3a_p2.json"
+  ],
+  "evidence": [
+    "docs/evidence/mn_r3/container_p0.json",
+    "docs/evidence/mn_r3/probe_mnr3a_4.json",
+    "docs/evidence/mn_r3/summary_mnr3a_17.json",
+    "docs/evidence/mn_r3/summary_mnr3a_4.json",
+    "docs/architecture/migrations/mn-r3-evidence-ownership-2026-12-28.json"
+  ]
+}
