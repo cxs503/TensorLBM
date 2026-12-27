@@ -10,7 +10,7 @@ gpu=$2
 [[ $owner_pid =~ ^[1-9][0-9]*$ ]] || exit 2
 [[ $gpu == GPU-* ]] || exit 2
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 while [[ -r /proc/$owner_pid/cmdline ]]; do
   command_line=$(tr '\0' ' ' < "/proc/$owner_pid/cmdline")
@@ -22,4 +22,4 @@ while [[ -r /proc/$owner_pid/cmdline ]]; do
   sleep 20
 done
 
-exec scripts/run_cylinder_v8_streamwise_clearance.sh "$gpu"
+exec "$root/benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v8_streamwise_clearance.sh" "$gpu"

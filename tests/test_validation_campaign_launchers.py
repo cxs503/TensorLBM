@@ -770,7 +770,11 @@ def test_cylinder_v8_changes_only_registered_streamwise_clearance(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_cylinder_v8_streamwise_clearance.sh"),
+            str(
+                ROOT
+                / "benchmarks/cylinder_drag_geometry_history/tools"
+                / "run_cylinder_v8_streamwise_clearance.sh"
+            ),
             "GPU-test",
         ],
         cwd=ROOT,

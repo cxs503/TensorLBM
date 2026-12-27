@@ -7,7 +7,7 @@ if [[ $# != 1 ]]; then
 fi
 owner_pid=$1
 [[ $owner_pid =~ ^[1-9][0-9]*$ ]] || exit 2
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 
 while [[ -r /proc/$owner_pid/cmdline ]]; do

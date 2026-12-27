@@ -1215,6 +1215,11 @@ published command forwards to development and its report keeps its stable URL.
 The ledger records the two unavailable original inputs and the retained
 `scripts/` root.
 
+The [cylinder V8 launcher placement ledger](migrations/cylinder-v8-launcher-placement-2026-12-28.json)
+co-locates the sphere-to-cylinder queue, cylinder launcher and assessment watcher
+with the cylinder case. The ledger retains their original checksums, compatible
+commands and hardware and result prerequisites.
+
 The [flat-plate checkpoint inspector ledger](migrations/flat-plate-checkpoint-inspector-2026-12-15.json) records the move from `scripts/` to the case, the pinned former path and the read-only checkpoint comparison.
 
 The [historical CHT figure and compressible timing ledger](migrations/historical-cht-and-compressible-timing-tools-2026-12-14.json) archives two verification helpers and records CLI compatibility and three byte-identical analytic figures.
