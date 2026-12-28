@@ -5,12 +5,12 @@ Usage
 -----
 Run one shard of one case (this is what the cluster jobs do)::
 
-    python scripts/run_free_surface_tension_verification.py \\
+    python development/verification/free-surface-tension/run_free_surface_tension_verification.py \\
         --case oscillation --index 0 --total 3
 
 Merge everything, judge the criteria and draw the figures::
 
-    python scripts/run_free_surface_tension_verification.py --case aggregate
+    python development/verification/free-surface-tension/run_free_surface_tension_verification.py --case aggregate
 
 Every shard writes ``artifacts/free_surface_tension/<case>__<index>.json`` so
 that the acceptance numbers in the report are *generated*, never typed.
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.free_surface_tension import verification as V  # noqa: E402
 

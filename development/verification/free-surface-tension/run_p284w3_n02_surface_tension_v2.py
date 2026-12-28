@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """P284W3-N02 (v2) -- surface-tension anchors with the *matched* Rayleigh reference.
 
-What is new relative to ``scripts/run_free_surface_tension_verification.py``
+What is new relative to ``development/verification/free-surface-tension/run_free_surface_tension_verification.py``
 ----------------------------------------------------------------------------
 1. **Reference formula fixed.**  The previous attempt compared this
    single-phase (uniform-density) solver against the *drop-in-vacuum* Rayleigh
@@ -26,9 +26,9 @@ What is new relative to ``scripts/run_free_surface_tension_verification.py``
 
 Usage
 -----
-``python scripts/run_p284w3_n02_surface_tension_v2.py --case <name>``  run one case
-``python scripts/run_p284w3_n02_surface_tension_v2.py --case all-parallel`` run everything
-``python scripts/run_p284w3_n02_surface_tension_v2.py --case aggregate`` build summary + figures
+``python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py --case <name>``  run one case
+``python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py --case all-parallel`` run everything
+``python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py --case aggregate`` build summary + figures
 
 Artifacts: ``artifacts/p284w3_n02_v2/<case>.json`` and ``.../figures/*.png``.
 """
@@ -46,7 +46,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.free_surface_tension import (  # noqa: E402

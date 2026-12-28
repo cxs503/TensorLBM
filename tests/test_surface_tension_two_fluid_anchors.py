@@ -17,7 +17,7 @@ measurement and its binomial pre-filter:
   data and on one short end-to-end oscillation run.
 
 Long sweeps (radii, widths, viscosities, figures) live in
-``scripts/run_p284w3_n02_surface_tension_v2.py``; see
+``development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py``; see
 ``docs/P284W3_N02_SURFACE_TENSION_V2.md`` for the report.
 """
 

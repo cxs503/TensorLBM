@@ -4,7 +4,7 @@
 > 仓库/分支：TensorLBM · `agent/m13959`
 > 新增模块：`src/tensorlbm/free_surface_tension/capillary_oscillation.py`
 > 扩展：`csf.smooth_field / curvature(smooth=) / rayleigh_period_2fluid`，`SolverConfig.curvature_smooth`
-> 驱动：`scripts/run_p284w3_n02_surface_tension_v2.py`（分例 + 聚合 + 出图）
+> 驱动：`development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py`（分例 + 聚合 + 出图）
 > 测试：`tests/test_surface_tension_two_fluid_anchors.py`（16 例，全绿）
 > 工件：`artifacts/p284w3_n02_v2/*.json`、`summary.json`、`summary_tables.md`、`figures/*.png`
 > 上一版（第一次尝试）报告：`docs/FREE_SURFACE_SURFACE_TENSION_CSF.md`
@@ -142,7 +142,7 @@ T/T_inv - 1 = c ε_ν + O(ε_ν²)                                              
 
 `CapillarySolver`（D2Q9 单相 LBGK + Guo forcing + 半拉格朗日单调三次界面输运）、
 `csf.curvature(smooth=)`（二项式预滤 + 中心差分 `-∇·n̂`）、numpy 最小二乘、
-matplotlib(Agg) 出图；`scripts/run_p284w3_n02_surface_tension_v2.py` 分例跑（每例单线程，
+matplotlib(Agg) 出图；`development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py` 分例跑（每例单线程，
 多例并行），`--case aggregate` 统一出表（`summary.json` + `summary_tables.md`）与出图。
 
 ---
@@ -355,7 +355,7 @@ matplotlib(Agg) 出图；`scripts/run_p284w3_n02_surface_tension_v2.py` 分例�
     `rayleigh_period_2fluid`；`csf_force/total_force` 增 `smooth=`，**默认 0 与旧行为逐位一致**）
   * `src/tensorlbm/free_surface_tension/solver.py`（`SolverConfig.curvature_smooth`）
   * `src/tensorlbm/free_surface_tension/verification.py`（`_young_laplace(curvature_smooth=)`）
-  * `scripts/run_p284w3_n02_surface_tension_v2.py`
+  * `development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py`
   * `tests/test_surface_tension_two_fluid_anchors.py`（16 例）
 * 数字/判据：`artifacts/p284w3_n02_v2/summary.json`（程序化生成，零手抄）、
   `summary_tables.md`（报告表 1–5 的单一来源）
@@ -363,11 +363,11 @@ matplotlib(Agg) 出图；`scripts/run_p284w3_n02_surface_tension_v2.py` 分例�
 * 图：`artifacts/p284w3_n02_v2/figures/*.png`（`--case aggregate` 生成）
 * 复现：
   ```
-  OMP_NUM_THREADS=1 python scripts/run_p284w3_n02_surface_tension_v2.py --case laplace
-  OMP_NUM_THREADS=1 python scripts/run_p284w3_n02_surface_tension_v2.py --case curvature-mode2
-  OMP_NUM_THREADS=1 python scripts/run_p284w3_n02_surface_tension_v2.py --case marangoni
-  OMP_NUM_THREADS=1 python scripts/run_p284w3_n02_surface_tension_v2.py --case osc-all --workers 6
-  OMP_NUM_THREADS=1 python scripts/run_p284w3_n02_surface_tension_v2.py --case aggregate
+  OMP_NUM_THREADS=1 python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py --case laplace
+  OMP_NUM_THREADS=1 python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py --case curvature-mode2
+  OMP_NUM_THREADS=1 python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py --case marangoni
+  OMP_NUM_THREADS=1 python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py --case osc-all --workers 6
+  OMP_NUM_THREADS=1 python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py --case aggregate
   python -m pytest tests/test_surface_tension_two_fluid_anchors.py -q
   ```
 
