@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "observed_main": "910edc58f8c4ee7d92a793db5fe620e27607dab8",
+  "observed_main_tree": "94372eb6e07a7712224e7cc90960fab6730f7ffb",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 151,
+  "scripts_tracked_files_after": 149,
+  "previous_handoff": "docs/architecture/migrations/workflow-tools-handoff-2026-11-26.json",
+  "file_moves": [
+    {
+      "old_path": "scripts/check_platform_docs_consistency.py",
+      "new_path": "tools/check_platform_docs_consistency.py",
+      "original_git_blob": "ea07fbf7e1d11f47a00cd89f6b635267901a99b0",
+      "original_git_mode": "100644",
+      "original_sha256": "049acea144c433b149f5098195e2328cdbefd812d9380b161ca2b22f6e1696ff",
+      "original_bytes": 299,
+      "target_before_sha256": "6529729e595fcd723e79cb03bb7087c79befd647c9a5aa247597873d860f631e",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/910edc58f8c4ee7d92a793db5fe620e27607dab8/scripts/check_platform_docs_consistency.py",
+      "current_command": "python tools/check_platform_docs_consistency.py",
+      "target_after_sha256": "6529729e595fcd723e79cb03bb7087c79befd647c9a5aa247597873d860f631e"
+    },
+    {
+      "old_path": "scripts/model_matrix_integration.py",
+      "new_path": "tools/model_matrix_integration.py",
+      "original_git_blob": "b4bcc8bd27d442916a42efd110c2b2e5cc57fd1f",
+      "original_git_mode": "100644",
+      "original_sha256": "c166dc71f3db35fe6eab78bb1293b1ab055d47f6c1bf4761d4fbb45ad5624b93",
+      "original_bytes": 294,
+      "target_before_sha256": "5a8bfbc8527b99ff04b33423e69ee13c4cfc415a72346f2878cbcdf072f106f8",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/910edc58f8c4ee7d92a793db5fe620e27607dab8/scripts/model_matrix_integration.py",
+      "current_command": "python tools/model_matrix_integration.py",
+      "target_after_sha256": "64d77710678e2d986055539d3c6c2c3c76459525e3dd7243c7bf57c385e5fe29"
+    }
+  ],
+  "consumer_updates": [
+    {
+      "path": "tools/model_matrix_integration.py",
+      "before_sha256": "5a8bfbc8527b99ff04b33423e69ee13c4cfc415a72346f2878cbcdf072f106f8",
+      "after_sha256": "64d77710678e2d986055539d3c6c2c3c76459525e3dd7243c7bf57c385e5fe29"
+    },
+    {
+      "path": ".github/workflows/model-matrix-ci.yml",
+      "before_sha256": "4ba89dc33f0faf0126aecb4f177f4122ee1b0ed825c9c78bc8b144334a1e63ab",
+      "after_sha256": "439a9304596c7bb95beddeb7bebbf2b746c3b62e2f7ca867b0cbe636403c7592"
+    },
+    {
+      "path": "docs/audits/p0_numerical_integrity_20261117.md",
+      "before_sha256": "323ce64e3a6ac3b56de82846ff3e72e6f3fcbd865cd8d474fa622792e3f2aa9a",
+      "after_sha256": "000798a05e4f032c27060d54e5f3b40bead087e6254cf0b437e6d6aa0a21047b"
+    },
+    {
+      "path": "docs/benchmarks/tutorials/figs/cavity_natural_convection/REPORT.md",
+      "before_sha256": "45750ac97c1d6f7959b9dbf33c7bc6a7e04b40c80382158f056eba69ce1dd612",
+      "after_sha256": "e8a2ba0e0315233127d5311df49cd596b3d533b18f8db369c8f2df2eea7b100d"
+    },
+    {
+      "path": "docs/surveys/platform-survey.md",
+      "before_sha256": "708673fc0813eaff205243b4404ad9e41caccbee70fb98f656dfa91c6769812e",
+      "after_sha256": "4cebbd8f1af65501024b7288055c7ed06149dfb14cb0d61a9d8827709a1a53b9"
+    }
+  ],
+  "workflow_contract": "Both CI run commands are unchanged. Push and PR filters still watch the canonical model-matrix tool and workflow.",
+  "preserved_historical_references": [
+    "docs/m4644_ci_heal_r1.md",
+    "docs/m4645_ci_red_fix_evidence.md",
+    "docs/mission_summaries/M3650_CI_HEAL_663.md",
+    "docs/reports/REPO_ANALYSIS_2026-09-29.md"
+  ],
+  "dependencies": [
+    "Python standard library for docs consistency",
+    "PyTorch and src/tensorlbm for model-matrix integration"
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "cwd": "outside the checkout",
+    "PYTHONPATH": "unset"
+  },
+  "command_parity": [
+    {
+      "name": "check_platform_docs_consistency.py",
+      "args": [],
+      "exit_code": 0,
+      "stdout_sha256": "9bee24b1f2f36dfa38bf1f0d8c633e362ad474a88a85bbbf88270f0fe5042ee3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "model_matrix_integration.py",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c77333c31ae376f630e836897f25168bc6ab42d3ec7f483546c56e5b7239628e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "model_matrix_integration.py",
+      "args": [
+        "--retirement-unknown-option"
+      ],
+      "exit_code": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c4d248be0fa3fc573996c8f913eeb8350f075164eae6af67b7ec258677998159"
+    }
+  ],
+  "external_legacy_path": "External uses of unpinned old paths remain unverified.",
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

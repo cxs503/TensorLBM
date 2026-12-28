@@ -20,7 +20,7 @@ Artifacts: ``artifacts/model_matrix_ci/integration.json`` (+ printed table).
 
 Usage::
 
-    PYTHONPATH=src python scripts/model_matrix_integration.py \
+    PYTHONPATH=src python tools/model_matrix_integration.py \
         --out artifacts/model_matrix_ci/integration.json
 """
 

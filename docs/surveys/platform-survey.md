@@ -113,7 +113,7 @@ wxsc 近期导出确认：`phasefield/`、`free_surface_*`、`cavitation.py`、`
 
 **零/弱测试域**：cavitation.py（0 测试）；acoustic_beamforming 仅在 test_beamforming；`neural_wall_law.py`、`adjoint.py`、`pod.py`、`doe.py`、`wind_comfort.py`、`particle_tracker.py`、`cgns_export.py`、`porous_media3d` 未见专属测试【确：grep tests/ 无匹配】。app/tests 50 个覆盖 API 合同/前端一致性但为合同级冒烟。
 
-CI（.github/workflows/ci.yml）：ruff lint+format、mypy 核心门（4 文件）+ 全量 advisory、`scripts/check_platform_docs_consistency.py` 文档-实现一致性检查、pytest 全量带 coverage【确】。
+CI（.github/workflows/ci.yml）：ruff lint+format、mypy 核心门（4 文件）+ 全量 advisory、`tools/check_platform_docs_consistency.py` 文档-实现一致性检查、pytest 全量带 coverage【确】。
 
 ---
 

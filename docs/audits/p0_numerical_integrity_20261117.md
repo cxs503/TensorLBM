@@ -37,7 +37,7 @@ python examples/droplet_impact.py --fast --output-root /tmp/tensorlbm-p0 --overw
 python benchmarks/status_ledger.py --check
 python benchmarks/validation_matrix/runner.py audit
 python benchmarks/validation_matrix/independent_audit.py
-python scripts/check_platform_docs_consistency.py
+python tools/check_platform_docs_consistency.py
 python tools/lint_ratchet.py --check  # ruff==0.15.0，与既有 baseline 一致
 ```
 
