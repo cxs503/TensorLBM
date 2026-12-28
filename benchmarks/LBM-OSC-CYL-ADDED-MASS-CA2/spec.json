@@ -1,0 +1,134 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.lbm.osc_cyl_added_mass_ca2",
+    "name": "Circular cylinder added-mass coefficient C_a in harmonic oscillatory flow vs exact ideal-fluid value C_a=1 (doubly-periodic box, D2Q9)",
+    "domain": "lattice_boltzmann/fluid_dynamics",
+    "version": "1.0.0",
+    "owner": "TensorLBM",
+    "description": "Fixed circular cylinder in a doubly-periodic D2Q9 box driven by a uniform harmonic body force (Guo 2nd-order source). The added-mass coefficient C_a from a Morison least-squares force decomposition is compared with the exact inviscid potential-flow value C_a=1 (m_a=rho*pi*D^2/4 per unit length; Lamb 1932 art. 92, Landau-Lifshitz Sec. 11). In this body-force-driven configuration the ambient pressure gradient is zero, so the Froude-Krylov term is absent and the in-phase (inertial) Morison coefficient IS the added-mass coefficient C_a (not C_M=1+C_a).",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "lbm_osc_cyl_added_mass_ca2",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/run.py",
+      "--D", "16,24,32",
+      "--box", "8",
+      "--kc", "1.0",
+      "--u0", "0.02",
+      "--beta", "400",
+      "--out", "runs/osc_cyl_added_mass_ca2_r3"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "verdict.json",
+      "result_file": "result.json"
+    },
+    "configuration": {
+      "case": "fixed circular cylinder, doubly-periodic D2Q9 box",
+      "lattice": "D2Q9 BGK",
+      "wall": "halfway bounce-back",
+      "force_scheme": "Guo 2nd-order harmonic body force",
+      "precision": "float64",
+      "KC": 1.0,
+      "u0": 0.02,
+      "beta": 400.0,
+      "box_over_D": 8.0,
+      "D_ladder": [16, 24, 32],
+      "periods_total": 4.5,
+      "periods_measured": 3.0,
+      "force_read": "E2 = Ladd momentum exchange (primary) + E1 = fluid momentum budget (cross-check)"
+    },
+    "primary_metric": "C_a"
+  },
+  "metrics": [
+    {
+      "name": "C_a",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Added-mass coefficient of a circular cylinder in ideal fluid, C_a = m_a/(rho*pi*D^2/4) = 1 exactly (Lamb 1932 art. 92). Measured as the in-phase Morison coefficient on the E2 Ladd momentum-exchange trace with the measured box-mean U(t); D_halfway geometry convention (predeclared headline)."
+    },
+    {
+      "name": "C_a_E1",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Independent cross-check: in-phase coefficient from the E1 fluid-momentum budget F = sum_fluid a(t) - dP/dt, same D_halfway convention."
+    },
+    {
+      "name": "C_a_E2_area",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "informational",
+      "description": "Same E2 Ladd force with the area-equivalent diameter D_area (reported parallel convention; not the predeclared headline)."
+    },
+    {
+      "name": "C_M",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Morison inertia coefficient C_M = 1 + C_a = 2 for a circular cylinder in ideal fluid (Morison 1950; Sarpkaya 1986), secondary cross-check."
+    },
+    {
+      "name": "C_D",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "informational",
+      "description": "Drag coefficient from the same Morison least-squares decomposition (quadratic term)."
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "ca_e2_halfway_finest",
+        "metric": "rel_error_Ca_E2_halfway",
+        "comparator": "<=",
+        "threshold": 0.15,
+        "unit": "dimensionless",
+        "rationale": "Relative tolerance on the predeclared headline metric: |C_a(E2, D_halfway) - 1.00| / 1.00 <= 15% at the finest resolution (D=32). Reference value C_a=1 is the exact inviscid potential-flow added-mass coefficient of a circular cylinder (Lamb 1932 Hydrodynamics art. 92; Landau-Lifshitz 1959 Fluid Mechanics Sec. 11), m_a=rho*pi*D^2/4 per unit length. The 15% band is the mission-spec tolerance; the measured +10.3% at the R3 regime (u0=0.02, beta=400) is inside the band, with the residual decomposed into a +8.0% unsteady-Stokes viscous correction (Re Gamma(400)=1.0798), a +2.8% finite-Ma acoustic correction (K(z)=1.0276 at z=0.1088) and a -4.1% staircase-geometry offset (same-mask potential C_a=0.9593 at D_halfway)."
+      },
+      {
+        "criterion_id": "ca_e2_halfway_pass_count",
+        "metric": "pass_count_E2_halfway",
+        "comparator": ">=",
+        "threshold": 2,
+        "unit": "count",
+        "rationale": "At least 2 of the 3 predeclared resolutions (D=16, 24, 32) must individually satisfy |C_a(E2, D_halfway)-1|/1 <= 15%. This guards against a single-resolution fluke; the R3 ladder passes 3/3 (rel errors +10.2%, +11.0%, +10.3%)."
+      },
+      {
+        "criterion_id": "ca_e1_e2_consistency",
+        "metric": "max_rel_diff_E1_E2",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "The independent E1 fluid-momentum-budget estimator must agree with the primary E2 Ladd estimator to within 1% (in-phase coefficient), demonstrating that the measured C_a is not an artifact of a single force-reading scheme. R3 finest: E1=1.1025 vs E2=1.1027, diff 0.02%."
+      }
+    ],
+    "reference": {
+      "source": "Lamb, H. (1932) Hydrodynamics, 6th ed., Cambridge University Press, art. 92; Landau, L. D. & Lifshitz, E. M. (1959) Fluid Mechanics, Sec. 11",
+      "C_a_inviscid": 1.0,
+      "C_M_morison": 2.0,
+      "tolerance_pct": 15
+    }
+  },
+  "execution": {
+    "timeout_seconds": 7200,
+    "env": {
+      "PYTHONPATH": "src"
+    }
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0,
+    "transient_periods": 1.5,
+    "measure_periods": 3.0
+  }
+}

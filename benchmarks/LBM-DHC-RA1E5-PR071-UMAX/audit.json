@@ -1,0 +1,35 @@
+{
+  "mission_id": 32561,
+  "verdict": "PASS",
+  "rerun_got": {
+    "u_max": 35.62030283685736,
+    "nu": 3.9958071688691934,
+    "v_max": 64.98134732672986,
+    "u_max_y": 0.8571428571428571,
+    "v_max_x": 0.07936507936507936,
+    "steps_run": 33000,
+    "t_stop": 23000,
+    "steady_triggered": true,
+    "last_drift": 7.974026412504998e-07,
+    "correct_mass": true,
+    "elapsed_s": 329.2,
+    "dtype": "float64",
+    "tau": 0.6,
+    "tau_T": 0.6408450704225352
+  },
+  "rel_error": {
+    "u_max": 0.025930381245891816,
+    "nu": 0.11577624056888841,
+    "v_max": 0.05275003896895239
+  },
+  "ref_check": "Reference u_max=34.72 from de Vahl Davis (1983) Table 1 p.257 (Ra=1e5, Pr=0.71). Cross-checked in-repo docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md line 25 and docs/audit_m15466_ra1e5.md line 20. Literature re-tabulation 34.73 (0.03% apart, WITHHELD grade). Design value 34.72 adopted unchanged.",
+  "tamper_check": "PASS. No tampering detected. git diff main...HEAD shows only new benchmark files added (benchmarks/LBM-DHC-RA1E5-PR071-UMAX/*). run.py calculates rel_error dynamically from REF=34.72. Tolerance 0.15 is unchanged. No hardcoding of got values.",
+  "evidence": [
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/run.py",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/case.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/verdict.json",
+    "runs/dhc_ra1e5_umax.json",
+    "docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md",
+    "docs/audit_m15466_ra1e5.md"
+  ]
+}

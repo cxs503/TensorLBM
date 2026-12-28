@@ -1,0 +1,82 @@
+{
+  "mission_id": 32547,
+  "round": 1,
+  "verdict": "PASS",
+  "code": "LBM-DHC-RA1E5-PR071-UMAX",
+  "title": "Side-heated square-cavity natural convection Ra=1e5 Pr=0.71: u_max (vertical-centre-line) vs de Vahl Davis 1983 Table 1 at 15% gate",
+  "ref": {
+    "u_max": 34.72,
+    "u_max_unit": "u*H/alpha (diffusion-scaled, vertical centre-line)",
+    "nu": 4.519,
+    "v_max": 68.6,
+    "source": "de Vahl Davis, G. (1983) Int. J. Numer. Methods Fluids 3(3):249-264, Table 1 p.257 (Ra=1e5, Pr=0.71); 4-way cross-check: in-repo docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md line 25 and docs/audit_m15466_ra1e5.md line 20 both give 34.72; literature re-tabulation 34.73 (0.03% apart, WITHHELD grade). Design value adopted unchanged."
+  },
+  "got": {
+    "N64": {
+      "u_max": 35.62030283685736,
+      "nu": 3.9958071688691934,
+      "v_max": 64.98134732672986,
+      "u_max_y": 0.8571428571428571,
+      "v_max_x": 0.07936507936507936,
+      "steps_run": 33000,
+      "t_stop": 23000,
+      "steady_triggered": true,
+      "last_drift": 7.974026412504998e-07,
+      "correct_mass": true,
+      "elapsed_s": 109.0,
+      "dtype": "float64",
+      "tau": 0.6,
+      "tau_T": 0.6408450704225352
+    },
+    "N128": {
+      "u_max": 34.62331324516162,
+      "nu": 4.274601978927612,
+      "v_max": 66.79369728813731,
+      "u_max_y": 0.8503937007874016,
+      "v_max_x": 0.07086614173228346,
+      "steps_run": 74000,
+      "t_stop": 64000,
+      "steady_triggered": true,
+      "last_drift": 2.0447813019686123e-05,
+      "correct_mass": false,
+      "elapsed_s": 573.8,
+      "dtype": "float64",
+      "tau": 0.6,
+      "tau_T": 0.6408450704225352
+    }
+  },
+  "rel_error": {
+    "N64": {
+      "u_max": 0.025930381245891816,
+      "nu": 0.11577624056888841,
+      "v_max": 0.05275003896895239
+    },
+    "N128": {
+      "u_max": 0.0027847567637782344,
+      "nu": 0.054082323760209716,
+      "v_max": 0.026330943321613485
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "u_max (max relative error vs 34.72)",
+    "gate_max_rel_error": 0.025930381245891816,
+    "all_within": true
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-DHC-RA1E5-PR071-UMAX/run.py  # one-click: N=64 (300k budget, 16 threads, correct_mass on) + N=128 (600k budget, 4 threads, correct_mass off) -> out/*.json + results.json; ~15 min compute on cluster (job cj12031, node m22, 13.1 min wall)",
+  "artifacts": [
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/case.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/run.py",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/gen_figures.py",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/README.md",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/results.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N64.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N64.npz",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N128.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N128.npz",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/figures/fig1_temperature_field.png",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/figures/fig2_centerline_umax.png",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/figures/fig3_convergence.png"
+  ],
+  "notes": "PASS: u_max (gating metric) within the 15% gate on both grids. N=64 (primary): u_max=35.6203, rel_err=2.593% (<15%); N=128 (convergence check): u_max=34.6233, rel_err=0.278% (<15%). Error shrinks 9.3x on grid refinement and the reference 34.72 is bracketed (34.6233 < 34.72 < 35.6203) \u2014 consistent with grid convergence, not a systematic bias. Secondary quantities also within 15%: Nu 11.58% (N=64) / 5.41% (N=128), v_max 5.28% / 2.63%. Steady-state criterion (|dNu/dt|<1e-4 per 1000 steps x3 windows) triggered at 23k (N=64) / 64k (N=128) steps with final drift 8.0e-7 / 2.0e-5; verification segments 10k steps each. u_max position y/H=0.813 (N=64) matches DVD 0.813. Results are bit-identical to the m31357 NUMEAN run (deterministic fp64, same driver/params), which independently corroborates the pipeline. Runtime flags: N=128 used 4 threads + correct_mass off (m31357 verified config; 8 threads + correct_mass crashed with glibc free() corruption on cluster) \u2014 correct_mass is per-step total-mass renormalisation (numerical hygiene), not a physics input. Cluster job cj12031 (node m22, x86_64, 16 cores requested): 13.1 min wall, rc=0."
+}

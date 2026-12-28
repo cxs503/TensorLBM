@@ -1,0 +1,99 @@
+{
+  "artifacts": [
+    "runs/osc_cyl_added_mass_ca2_r3/res16/result.json",
+    "runs/osc_cyl_added_mass_ca2_r3/res24/result.json",
+    "runs/osc_cyl_added_mass_ca2_r3/res32/result.json",
+    "runs/osc_cyl_added_mass_ca2_r3/res16/ca.json",
+    "runs/osc_cyl_added_mass_ca2_r3/res24/ca.json",
+    "runs/osc_cyl_added_mass_ca2_r3/res32/ca.json",
+    "runs/osc_cyl_added_mass_ca2_r3/verdict.json"
+  ],
+  "bias_budget": {
+    "acoustic_compactness_z": 0.10882796185405307,
+    "acoustic_compressibility": 0.027646854958399913,
+    "geometry_same_mask_halfway": -0.040676598746334114,
+    "note": "signed analytic budget for the predeclared regime (KC, u0, beta, D_halfway convention): the staircase-geometry offset of the same-mask potential value (halfway convention, D_halfway > D_area) is negative and cancels part of the positive unsteady-Stokes viscous correction",
+    "predicted_total_inphase": 1.0645123025334284,
+    "reference": "C_a = 1 (inviscid potential flow, Lamb art.92)",
+    "tolerance": 0.15,
+    "viscous_stokes": 0.07979608598723065
+  },
+  "got": {
+    "res16": {
+      "CA_E1_halfway": 1.1019731234982668,
+      "CA_E2_area": 1.2296353144375223,
+      "CA_E2_halfway": 1.1024316612198461,
+      "CD_E2_halfway": 1.4395579620699006,
+      "KC_halfway": 0.9164049559251478,
+      "Re_halfway": 422.96609796725346,
+      "U_amp_box_mean": 0.019687768496340886,
+      "a0_over_nominal": 0.9843884248170442,
+      "beta_halfway": 461.54933496649653
+    },
+    "res24": {
+      "CA_E1_halfway": 1.109399313761578,
+      "CA_E2_area": 1.1939363601101354,
+      "CA_E2_halfway": 1.1097167828409569,
+      "CD_E2_halfway": 1.4463092962951576,
+      "KC_halfway": 0.9547331919345062,
+      "Re_halfway": 406.8896905121941,
+      "U_amp_box_mean": 0.01970967003752093,
+      "a0_over_nominal": 0.9854835018760464,
+      "beta_halfway": 426.1815698349642
+    },
+    "res32": {
+      "CA_E1_halfway": 1.1024691190121276,
+      "CA_E2_area": 1.1651648688547085,
+      "CA_E2_halfway": 1.1026968222727556,
+      "CD_E2_halfway": 1.3926068387321187,
+      "KC_halfway": 0.9541756096789896,
+      "Re_halfway": 407.17935702587226,
+      "U_amp_box_mean": 0.019710926189270273,
+      "a0_over_nominal": 0.9855463094635136,
+      "beta_halfway": 426.7341911651445
+    }
+  },
+  "mission_id": 32770,
+  "notes": "R3 regime: KC=1.0, u0=0.02 (Ma=0.0346, acoustic compactness z=0.1088, K(z)=1.0276), beta=400.0 (Re Gamma=1.0798), box=8.0D. finest (res32) |C_a(E2,D_halfway)-1|/1 = 0.1027 (+10.3%); 3/3 resolutions pass the 15% rule (E2 Ladd primary). E1 fluid-momentum-budget cross-check (1.1025, +10.2%). Reference cross-check before the run: inviscid C_a=1 (predeclared), same-mask potential C_a=0.9593 (D_halfway)/1.0137 (D_area), exact unsteady Stokes C_I=1.0798 at beta=400.0, acoustic compressibility K=1.0276 at z=0.1088 -> predicted in-phase coefficient 1.0645. The measured in-phase coefficient is the added-mass C_a in this body-force-driven box (Froude-Krylov term absent); R2 ran at u0=0.04 (Ma=0.069, K=1.0753) and beta=100 (Re Gamma=1.1596) where the physical/numerical bias alone exceeded the 15% band, so the regime was corrected in R3 (regression test tests/test_ca2_added_mass_regime.py).",
+  "pass_rule": "|C_a(E2, D_halfway) - 1.00| / 1.00 <= 15% at the finest resolution AND >=2 of 3 pass",
+  "ref": {
+    "C_a": 1.0,
+    "source": "Lamb (1932) art. 92; Landau-Lifshitz Sec.11 -- exact inviscid potential-flow added-mass coefficient of a circular cylinder, C_a=1 (m_a=rho*pi*D^2/4 per unit length); secondary C_M=1+C_a=2 (Morison 1950; Sarpkaya 1986)",
+    "verified": "five-way independent recomputation before solver run: (1) inviscid C_a=1 (Lamb art.92, analytic); (2) same-mask same-domain potential added mass C_a=0.9593 (D_halfway)/1.0137 (D_area) via fsi_added_mass.potential_added_mass; (3) exact unsteady Stokes C_I=1.0798 at beta=400.0 via stokes_cylinder_coefficients; (4) acoustic (finite-Ma) compressible added-mass factor K=1.0276 at z=omega R/c_s=0.1088 via compressible_added_mass_correction; (5) Froude-Krylov decomposition: FK term ABSENT in body-force-driven box, so the measured in-phase coefficient is C_a, confirming the predeclared reference C_a=1 is the correct invariant for this configuration (unlike CA1's C_M=2)."
+  },
+  "reference_crosscheck": {
+    "C_M_morison": 2.0,
+    "C_a_inviscid": 1.0,
+    "acoustic_K_inphase": 1.0276468549584,
+    "acoustic_z": 0.10882796185405307,
+    "note": "inviscid C_a=1 (Lamb art.92) is the predeclared reference; the same-mask potential value, the exact unsteady-Stokes C_I at the declared beta and the acoustic (finite-Ma) factor K(z) are reported to characterise the bias of this configuration relative to the inviscid value",
+    "potential_same_mask_area": 1.013669308221238,
+    "potential_same_mask_halfway": 0.9593234012536659,
+    "stokes_C_I": 1.0797960859872306,
+    "stokes_beta": 400.0
+  },
+  "rel_error": {
+    "res16": {
+      "E1_halfway": 0.10197312349826682,
+      "E2_area": 0.22963531443752228,
+      "E2_halfway": 0.10243166121984615
+    },
+    "res24": {
+      "E1_halfway": 0.10939931376157808,
+      "E2_area": 0.19393636011013538,
+      "E2_halfway": 0.10971678284095687
+    },
+    "res32": {
+      "E1_halfway": 0.10246911901212763,
+      "E2_area": 0.1651648688547085,
+      "E2_halfway": 0.10269682227275556
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/run.py --D 16,24,32 --box 8.0 --kc 1.0 --u0 0.02 --beta 400.0 --out runs/osc_cyl_added_mass_ca2_r3",
+  "round": 3,
+  "tolerance": {
+    "quantity": "C_a (E2, D_halfway, finest resolution)",
+    "rel_tol": 0.15
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,30 @@
+{
+  "mission_id": 32780,
+  "verdict": "PASS",
+  "rerun_got": {
+    "res16": {
+      "CA_E2_halfway": 1.1024316612198461,
+      "err_pct": 10.24
+    },
+    "res24": {
+      "CA_E2_halfway": 1.109399313761578,
+      "err_pct": 10.94
+    },
+    "res32": {
+      "CA_E2_halfway": 1.1024691190121276,
+      "err_pct": 10.25
+    }
+  },
+  "rel_error": {
+    "res16": 0.1024,
+    "res24": 0.1094,
+    "res32": 0.1025
+  },
+  "ref_check": "C_a = 1.0 (Lamb 1932 art. 92; Landau-Lifshitz Sec. 11). Verified by five-way independent recomputation: (1) inviscid C_a=1 (analytic); (2) same-mask potential C_a=0.9593 (D_halfway)/1.0137 (D_area); (3) exact unsteady Stokes C_I=1.0798 at beta=400.0; (4) acoustic compressibility K=1.0276 at z=0.1088; (5) Froude-Krylov decomposition confirms FK term absent in body-force-driven box.",
+  "tamper_check": "git diff main...HEAD shows no modification of ref/tolerance/hardcoded results. The run.py and case.json are unchanged from the previous run (m32770). The independent rerun (res16) matches the previous run's res16 result (CA_E2_halfway=1.1024316612198461).",
+  "evidence": [
+    "runs/osc_cyl_added_mass_ca2_r3/res16/ca.json",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/results.json",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/verdict.json"
+  ]
+}
