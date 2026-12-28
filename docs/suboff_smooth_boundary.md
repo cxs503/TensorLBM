@@ -151,7 +151,8 @@ One-click solver route for the TensorBench `suboff` resistance case
 
 **Result: HONEST-FAIL.** The L=60 tier at the physical Re = 5.025e6
 (`tau = 0.500002`) diverged to NaN at step ~1500 (drag decaying smoothly to
-~1.98 at step 1400, then NaN for the rest of the 4000-step run). The laminar
+0.19838715 at the last finite sample (step 1400). The first sampled NaN is at
+step 1600 and the history stays non-finite through step 4000). The laminar
 BGK fast path is unstable at this Re; the L=80 tier and the second-process
 reproduction were not run (the same instability would affect them). Error
 attribution: (a) BGK instability at the physical Re, (b) laminar route vs the

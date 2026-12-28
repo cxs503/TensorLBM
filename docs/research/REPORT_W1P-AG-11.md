@@ -44,7 +44,7 @@ with B/2 / L = 0.254 / 4.356 = 0.05831. **Geometry gate: PASS.**
   two equivalent-resolution tiers L = 60 and L = 80 (cells-per-hull-length
   identical). L = 120 was the suggested second tier but reaches only ~0.3
   flow-throughs in the 15-min 16-thread CPU budget and cannot converge; L = 80
-  keeps the resolution and converges (see ⑤).
+  was selected as the proposed second tier. It was not run (see ⑤).
 - **Sampling**: `Ct = fx / (0.5 rho u_in^2 S_wetted)` with the in-repo
   `drag_coefficient` normalisation (`S_wetted = pi D L`, `D = 2 r_over_l L`);
   `fx` is the tail-mean drag force from the solver's `SRES` summary.
@@ -64,7 +64,7 @@ with B/2 / L = 0.254 / 4.356 = 0.05831. **Geometry gate: PASS.**
 | 1 | 60 | 126x126x360 | 4000 | 5.025e6 | **NaN (diverged at step ~1500)** | n/a | ~210 (pre-divergence) | 15.2 min | not run |
 | 2 | 80 | 168x168x480 | 7000 | 5.025e6 | **not run** (tier 1 diverged) | n/a | n/a | n/a | not run |
 
-**Raw evidence (tier 1, fx history, from the compute-lane job):**
+**Raw evidence (tier 1, fx history, from the compute-lane job).** See the [tracked force history](../evidence/w1p11/L60_Re5.025e6_fx_history.txt).
 
 ```
 # step fx fy fz
@@ -80,8 +80,8 @@ with B/2 / L = 0.254 / 4.356 = 0.05831. **Geometry gate: PASS.**
 ...   nan nan nan   (steps 1600..4000 all NaN)
 ```
 
-The drag force decays from 75.7 (step 1) to ~1.98 (step 1400), then the field
-goes NaN at step ~1500 and stays NaN for the rest of the run. The `SRES`
+The drag force decays from 75.7 (step 1) to 0.19838715 at the last finite sample (step 1400).
+The first recorded non-finite sample is step 1600. The run stays non-finite through step 4000. The `SRES`
 summary reports `finite: false` for the tail.
 
 ## ④ 结果图 (figure)
@@ -94,7 +94,7 @@ invalid point; plotting it would misrepresent the result.
 
 - **Primary sticking point — BGK instability at the physical Re.** The
   physical Reynolds number at Fr = 0.2 is Re = 5.025e6, which gives a lattice
-  kinematic viscosity `nu = u_in*L/Re = 7.2e-4` (lattice units) and
+  kinematic viscosity `nu = u_in*L/Re ≈ 7.16e-7` (lattice units) and
   `tau = 0.5 + 3*nu = 0.500002`. The BGK collision at `tau = 0.500002` is at
   the stability limit; the L=60 run diverges to NaN at step ~1500. This is a
   **solver-stability** failure, not a convergence failure: the field is finite

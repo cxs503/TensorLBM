@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "observed_main": "8506afa12d193cf7d98724ae64d48881f5bb14e9",
+  "observed_main_tree": "5781c55631436771a4cb493792bb754561c688cd",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 125,
+  "scripts_tracked_files_after": 125,
+  "case_id": "campaign:suboff_fr02_cpu_route_history",
+  "case_manifest": "benchmarks/suboff_fr02_cpu_route_history/benchmark_case.json",
+  "raw_result": {
+    "path": "docs/evidence/w1p11/L60_Re5.025e6_fx_history.txt",
+    "git_mode": "100644",
+    "git_blob": "6b10e23a37f62fa4b3c1a19d265331ee7913f80f",
+    "sha256": "8f63df774a3fcb7f02e0532c3ca91a753293f59b4a6b63a6d1cc7f650257c69d",
+    "size_bytes": 615,
+    "samples": 21,
+    "last_finite_sample_step": 1400,
+    "last_finite_fx": 0.19838715,
+    "first_non_finite_sample_step": 1600
+  },
+  "changed_paths": [
+    {
+      "path": "examples/suboff_fr02_solver_route/run.py",
+      "original_git_blob": "602551801e3d503e2b00f303b38e2b37bdb31f2c",
+      "original_sha256": "cde86398a060b2f1d31595d3e441e11f67cb5fce92de8bd07b8dee8a954b9123",
+      "candidate_sha256": "03ea4dc600191ce7bce76df65984c6672f080c6171776b70f665ed982bbe337e"
+    },
+    {
+      "path": "docs/research/REPORT_W1P-AG-11.md",
+      "original_git_blob": "259adf2a69dbafacfa2ebbb7aca69d2d1b182aec",
+      "original_sha256": "a4a1898bf9038411a43ddb3c0b382892910150dcc0020310b9909f3ac67505bd",
+      "candidate_sha256": "3de827387a79dacd649e5e361e8049b46f4d6913ede35969284c41f7b7586bc2"
+    },
+    {
+      "path": "examples/suboff_fr02_solver_route/README.md",
+      "original_git_blob": "12c2f7f172221e27f11c1e7ad8963c04127f50f0",
+      "original_sha256": "56b6fa485032dd0c38a78ecf28dd890c20fe0b0232f72c444e3f87e914703364",
+      "candidate_sha256": "75ecefc8bea96343e9373b6e8af025c7ec002fdfedb96f20cbe5715d5b0372d4"
+    },
+    {
+      "path": "docs/suboff_smooth_boundary.md",
+      "original_git_blob": "a129e7fddf92a5932544af34332579df465a134a",
+      "original_sha256": "7ada3b7b90fe7f091bf5903626f5702ae66d92f661b83fbdc6c20e7c816beff4",
+      "candidate_sha256": "ec41f32e70a0a9cc28c283d80b0bed33240974db0dfb14848d7e45a82924eb24"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "original_git_blob": "849c40f7a7a93832a57c8625a0d91249c8c05e4e",
+      "original_sha256": "9610eb1719799b25ae6dd939e95876d0d2ff3fa225cebb666b971ed4176b048e",
+      "candidate_sha256": "a617b91c4070264c834ccaa693fdf0b234c3ef1d892db8dd6d47db27eb1ae12f"
+    }
+  ],
+  "runtime_and_compatibility": {
+    "source_authority": "src/tensorlbm",
+    "example_entry": "PYTHONPATH=src python examples/suboff_fr02_solver_route/run.py --help",
+    "launcher": "examples/suboff_fr02_solver_route/run.sh",
+    "tier_presets": "The shell launcher uses L60/L80. The Python --route preset uses L60/L120 with different step budgets. Existing numerical parameters were retained.",
+    "scope": "Ruff format only in Python. The structural AST matches the original exactly. Shell launcher and raw result are byte-identical.",
+    "historical_missing_runs": [
+      "L80 second tier",
+      "two-tier mesh trend",
+      "second-process repeat"
+    ],
+    "retained_roots": "scripts/ still contains cluster entry points. models/ still needs original SUBOFF inference-input compatibility verification."
+  },
+  "concurrent_main_governance_failure": {
+    "pr": 3949,
+    "merge": "582ad271eb213bdb53ca5a0760063ef682192fee",
+    "repository_governance_run": 52310369083,
+    "layout_ci_run": 52310369072,
+    "main_governance_run": 52314901564,
+    "failure": "The raw history was an unassigned docs/evidence asset. A new manifest assigns one exact owner and preserves the original unassigned-evidence assertion.",
+    "lint": "The new example made Ruff format debt exceed baseline by one file. Format that file only."
+  },
+  "verified_earlier_migration": {
+    "pr": 3948,
+    "merge": "8506afa12d193cf7d98724ae64d48881f5bb14e9",
+    "feature_head": "dcde4038f89dd35fcd8ad627d0672437132e7aa0",
+    "ledger": "docs/architecture/migrations/historical-campaign-forwarders-2026-12-28.json",
+    "archived_objects_verified": 3,
+    "scripts_tracked_before": 128,
+    "scripts_tracked_after": 125,
+    "exact_head_full_ci_run": 52309960136,
+    "exact_head_full_ci_observed": "in_progress"
+  },
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

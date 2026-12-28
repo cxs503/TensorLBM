@@ -29,38 +29,64 @@ import sys
 import time
 
 # Physical SUBOFF model-scale case at Fr = 0.2 (TensorBench spec, Huang et al. DTRC-92/001).
-L_PHYS_M = 4.356          # hull length, m
-V_PHYS_MS = 1.314         # speed, m/s  (Fr = V/sqrt(g L) = 0.201)
-NU_PHYS = 1.139e-6        # kinematic viscosity, fresh water 15 C, m^2/s
+L_PHYS_M = 4.356  # hull length, m
+V_PHYS_MS = 1.314  # speed, m/s  (Fr = V/sqrt(g L) = 0.201)
+NU_PHYS = 1.139e-6  # kinematic viscosity, fresh water 15 C, m^2/s
 G = 9.81
-RE_PHYS = V_PHYS_MS * L_PHYS_M / NU_PHYS          # = 5.025e6
-FR_PHYS = V_PHYS_MS / math.sqrt(G * L_PHYS_M)     # = 0.201
-CT_REF = 0.00315                            # experimental total-resistance coefficient
-TOL_PCT = 15.0                              # acceptance tolerance, %
+RE_PHYS = V_PHYS_MS * L_PHYS_M / NU_PHYS  # = 5.025e6
+FR_PHYS = V_PHYS_MS / math.sqrt(G * L_PHYS_M)  # = 0.201
+CT_REF = 0.00315  # experimental total-resistance coefficient
+TOL_PCT = 15.0  # acceptance tolerance, %
+
+
 # ITTC-1957 friction line (laminar-free empirical turbulent friction reference).
 def cf_ittc1957(re: float) -> float:
     return 0.075 / (math.log10(re) - 2.0) ** 2
 
 
-def run_tier(L: float, threads: int, steps: int, u_in: float, eps: float,
-             init: str, re: float, fx_file: str, tag: str,
-             env_extra: dict | None = None) -> dict:
+def run_tier(
+    L: float,
+    threads: int,
+    steps: int,
+    u_in: float,
+    eps: float,
+    init: str,
+    re: float,
+    fx_file: str,
+    tag: str,
+    env_extra: dict | None = None,
+) -> dict:
     """Run one grid tier of the fast CPU solver; return the parsed SRES record."""
     cmd = [
-        sys.executable, "-m", "tensorlbm.suboff_fast_cpu",
-        "--L", str(L),
-        "--re", str(re),
-        "--u-in", str(u_in),
-        "--eps", str(eps),
-        "--P", "1",
-        "--threads", str(threads),
-        "--pin", "none",
-        "--init", init,
-        "--steps", str(steps),
-        "--warm", "0",
-        "--log-every", str(max(1, steps // 20)),
-        "--fx-file", fx_file,
-        "--tag", tag,
+        sys.executable,
+        "-m",
+        "tensorlbm.suboff_fast_cpu",
+        "--L",
+        str(L),
+        "--re",
+        str(re),
+        "--u-in",
+        str(u_in),
+        "--eps",
+        str(eps),
+        "--P",
+        "1",
+        "--threads",
+        str(threads),
+        "--pin",
+        "none",
+        "--init",
+        init,
+        "--steps",
+        str(steps),
+        "--warm",
+        "0",
+        "--log-every",
+        str(max(1, steps // 20)),
+        "--fx-file",
+        fx_file,
+        "--tag",
+        tag,
     ]
     env = dict(os.environ)
     env["OMP_NUM_THREADS"] = str(threads)
@@ -74,7 +100,7 @@ def run_tier(L: float, threads: int, steps: int, u_in: float, eps: float,
     sres = None
     for line in proc.stdout.splitlines():
         if line.startswith("SRES "):
-            sres = json.loads(line[len("SRES "):])
+            sres = json.loads(line[len("SRES ") :])
             break
     if sres is None:
         raise RuntimeError(
@@ -105,7 +131,9 @@ def ct_from_sres(rec: dict) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--L", type=float, default=0.0, help="hull length in lattice units (one tier)")
-    ap.add_argument("--route", action="store_true", help="run the default two-tier mesh-trend route")
+    ap.add_argument(
+        "--route", action="store_true", help="run the default two-tier mesh-trend route"
+    )
     ap.add_argument("--threads", type=int, default=16)
     ap.add_argument("--steps", type=int, default=4500)
     ap.add_argument("--u-in", type=float, default=0.06)
@@ -136,19 +164,41 @@ def main(argv: list[str] | None = None) -> int:
             rec["err_vs_ref_pct"] = round(err_pct, 3)
             rec["within_15pct"] = abs(err_pct) <= TOL_PCT
         results.append(rec)
-        print(json.dumps({k: rec[k] for k in
-                          ("L", "grid", "steps", "ms_per_step", "wall_s", "route_wall_s",
-                           "Ct_fx_last", "Ct_fx_mean_tail", "err_vs_ref_pct", "within_15pct")
-                          if k in rec}, indent=1), flush=True)
+        print(
+            json.dumps(
+                {
+                    k: rec[k]
+                    for k in (
+                        "L",
+                        "grid",
+                        "steps",
+                        "ms_per_step",
+                        "wall_s",
+                        "route_wall_s",
+                        "Ct_fx_last",
+                        "Ct_fx_mean_tail",
+                        "err_vs_ref_pct",
+                        "within_15pct",
+                    )
+                    if k in rec
+                },
+                indent=1,
+            ),
+            flush=True,
+        )
 
     payload = {
         "case": "SUBOFF bare hull, Fr=0.2 (model scale)",
         "closure": "laminar BGK (fast CPU path, no turbulence model)",
         "physics": {
-            "L_m": L_PHYS_M, "V_ms": V_PHYS_MS, "nu_m2s": NU_PHYS,
-            "Re": RE_PHYS, "Fr": FR_PHYS,
+            "L_m": L_PHYS_M,
+            "V_ms": V_PHYS_MS,
+            "nu_m2s": NU_PHYS,
+            "Re": RE_PHYS,
+            "Fr": FR_PHYS,
             "Cf_ITTC1957": cf_ittc1957(RE_PHYS),
-            "Ct_ref": CT_REF, "tolerance_pct": TOL_PCT,
+            "Ct_ref": CT_REF,
+            "tolerance_pct": TOL_PCT,
         },
         "geometry_gate": {
             "L_over_B": L_PHYS_M / 0.508,

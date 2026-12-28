@@ -2,7 +2,7 @@
 
 One-click solver route that backs the TensorBench `suboff` resistance case
 (reference `Ct = 0.00315`, Huang et al. DTRC-92/001) with a real TensorLBM
-solver run, a mesh refinement trend and per-run wall clocks.
+solver entry point and a historical failed-run record. The L=60 run diverged, so it yielded no valid resistance coefficient or mesh trend.
 
 ## What it runs
 
@@ -38,7 +38,7 @@ Both tiers use the in-repo grid `nx = 6L, ny = nz = 2.1L` (hull centred at
 
 A flow-through is `L / u_in` steps (`u_in = 0.06`). Tier 2 is L=80 (not L=120)
 because L=120 on a 16-thread CPU budget reaches only ~0.3 flow-throughs in
-15 min and cannot converge; L=80 keeps the same resolution and converges.
+15 min and cannot converge; L=80 was selected as the second tier and remains unrun.
 
 ## Files
 
@@ -73,7 +73,7 @@ The two-tier `trend.json` collects both tiers for the mesh refinement trend.
 
 ## Reproduction
 
-The route is deterministic for a fixed (L, steps, threads, seed-free BGK); a
-second process run with the same parameters reproduces `Ct` to solver
-round-off. See `docs/research/REPORT_W1P-AG-11.md` for the pinned commit,
-geometry gate and the second-process reproduction.
+The shell launcher uses L=60/L=80. The Python `--route` preset uses
+L=60/L=120 with a different step budget. Use explicit single-tier arguments
+when matching a recorded run. The second-process reproduction was not run.
+See the [recorded result and pinned revision](../../docs/research/REPORT_W1P-AG-11.md).
