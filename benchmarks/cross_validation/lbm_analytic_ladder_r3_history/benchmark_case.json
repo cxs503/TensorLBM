@@ -1,0 +1,30 @@
+{
+  "scope": "Historical R3 Step A\u2013E analytic verification ladder. The report records the original thresholds and claims, while the generated primary metrics and figure bundle are absent.",
+  "criteria": {
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/operator_ladder/lbm_verification_report.py",
+    "tests/test_lbm_verification.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/lbm_verification_ladder_r2.md",
+    "docs/report_m2510.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/analytic-and-wall-verification-entrypoints-2026-12-28.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The submitted reports remain tracked. The named original generated evidence was not present in the inspected main tree.",
+    "missing_original_results": [
+      "artifacts/lbm_verification_ladder/metrics.json",
+      "artifacts/lbm_verification_ladder/f32/metrics.json",
+      "artifacts/lbm_verification_ladder/tables.md",
+      "artifacts/lbm_verification_ladder/fig_ladder.png",
+      "artifacts/lbm_verification_ladder/fig_dtype_error.png"
+    ]
+  }
+}

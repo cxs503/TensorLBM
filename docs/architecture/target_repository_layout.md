@@ -1426,6 +1426,12 @@ the maintained interface-layer files from #3685 and the channel validation
 test from #3686. Assertions, thresholds and numerical expressions are
 unchanged; no scientific rerun or verdict is claimed.
 
+The [analytic and wall-model verification entry-point ledger]
+(migrations/analytic-and-wall-verification-entrypoints-2026-12-28.json)
+places two historical verification commands with their archives. It records
+their checksums, published reports and current replay prerequisites, alongside
+the actual main tree and coverage results after the December merges.
+
 The [December benchmark pack intake ledger](migrations/dec28-benchmark-pack-intake-2026-12-28.json)
 registers the two #3943 case deliveries, preserves the submitted evidence, and
 records the format and import cleanup. It identifies the current CA2 import

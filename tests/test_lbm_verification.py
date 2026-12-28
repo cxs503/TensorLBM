@@ -33,7 +33,7 @@ Step F（2026-11-08）：同一条梯子从"BGK 专用"扩成"算子不变量"�
 
 r2（2026-11-07）：把这条梯子从"能红能绿"升级为"能出证据"——
 同一段代码既做断言（pytest 门），也能把实测数字写成 JSON（`--json`），
-再由 `scripts/lbm_verification_report.py` 程序化生成数字表与对照图，
+再由 `development/verification/operator_ladder/lbm_verification_report.py` 程序化生成数字表与对照图，
 避免报告里的数字靠手抄漂移。dtype 由 `TENSORLBM_TEST_DTYPE` 解析
 （缺省 float64：验证的是数值方法本身，不是 float32 舍入地板），
 并新增 Step C 的 float32 对照用例，把 dtype 敏感度变成被判据约束的事实。
