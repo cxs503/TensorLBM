@@ -10,14 +10,14 @@ Examples
 --------
 Per-Mach shards (cluster)::
 
-    python scripts/run_weak_compressibility_campaign.py \
+    python development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py \
         --task cylinder --machs 0.01 --out artifacts/IN130-N03/raw
-    python scripts/run_weak_compressibility_campaign.py \
+    python development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py \
         --task aggregate --out artifacts/IN130-N03
 
 Local smoke run::
 
-    python scripts/run_weak_compressibility_campaign.py --task all --quick
+    python development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py --task all --quick
 """
 
 from __future__ import annotations
