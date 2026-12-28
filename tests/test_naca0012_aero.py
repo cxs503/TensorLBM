@@ -13,7 +13,7 @@ Two layers are tested:
    ``q = 1/2``, GCI/polar-fit utilities, and a small end-to-end LBM case that
    must produce finite, physically signed coefficients.
 
-The three-grid polar itself is a cluster run (``scripts/run_polar_sweep.py``);
+The three-grid polar itself is a cluster run (``benchmarks/pending/naca0012_aero_polar/run_polar_sweep.py``);
 if its summary is present the test-suite also checks that every acceptance
 criterion is recorded with a finite number or an explicit WITHHELD status.
 """

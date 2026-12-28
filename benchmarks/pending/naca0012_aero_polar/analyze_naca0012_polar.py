@@ -10,7 +10,7 @@ layer), evaluates every acceptance criterion of the campaign node and writes
 
 Usage::
 
-    python scripts/analyze_naca0012_polar.py --dir artifacts/naca0012_polar \
+    python benchmarks/pending/naca0012_aero_polar/analyze_naca0012_polar.py --dir artifacts/naca0012_polar \
         --out artifacts/naca0012_polar
 
 Everything printed into the summary is computed here (no hand-copied numbers).
