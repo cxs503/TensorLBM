@@ -139,3 +139,26 @@ No modification of `suboff_fast_cpu.py`, `gemm_step.py`, `suboff_ad*.py`,
 python -m tensorlbm.suboff_smooth_cpu --L 60 --Re 1000 --arm C --out docs/evidence/smooth_sb1/v3_L60_C.json
 pytest tests/test_suboff_smooth_cpu.py -q
 ```
+
+## 8. Fr=0.2 solver route (W1P-AG-11, 2026-12-28)
+
+One-click solver route for the TensorBench `suboff` resistance case
+(reference `Ct = 0.00315`, Huang et al. DTRC-92/001) at Fr = 0.2
+(Re = 5.025e6, model scale). The route runs the in-repo fast CPU entry point
+(`tensorlbm.suboff_fast_cpu`, laminar BGK, soft SDF boundary `eps = 0.5`,
+`--init rest`) on two equivalent-resolution tiers (L = 60 / L = 80, both
+`nx = 6L, ny = nz = 2.1L`) and records Ct, the mesh trend and the wall clock.
+
+**Result: HONEST-FAIL.** The L=60 tier at the physical Re = 5.025e6
+(`tau = 0.500002`) diverged to NaN at step ~1500 (drag decaying smoothly to
+~1.98 at step 1400, then NaN for the rest of the 4000-step run). The laminar
+BGK fast path is unstable at this Re; the L=80 tier and the second-process
+reproduction were not run (the same instability would affect them). Error
+attribution: (a) BGK instability at the physical Re, (b) laminar route vs the
+turbulent experimental reference (Re ~ 5e6), (c) under-resolved boundary layer
+(~0.027 lattice units at L=60). The prior in-repo L=60 laminar result (stable
+default Re = 1000) overpredicted the experimental Ct by ~1.9x, consistent with
+the laminar-vs-turbulent gap. See `docs/research/REPORT_W1P-AG-11.md` for the
+full six-section report, the pinned commit and the raw fx history.
+
+Route files: `examples/suboff_fr02_solver_route/{run.py, run.sh, README.md}`.
