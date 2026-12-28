@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "observed_main": "3a211de995244af5d6db506d3b1e72011344cf84",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_files_before": 154,
+  "scripts_tracked_files_after": 152,
+  "retired_top_level_directories": [],
+  "previous_figure_placement": "docs/architecture/migrations/p219-n10-rarefied-audit-figures-2026-12-26.json",
+  "file_moves": [
+    {
+      "old_path": "scripts/rarefied_audit.py",
+      "new_path": "development/verification/p219_n10_rarefied_audit/rarefied_audit.py",
+      "git_mode": "100644",
+      "original_git_blob": "c2ea64f37050b1cad55fd0018da1a93a117221e1",
+      "original_sha256": "39a9c75c6db3252deaf56bb79c635464a715d104d7482ce1d0f3844ffbe3774d",
+      "new_sha256": "9ce0592cdeb3759bdfec660ac4e75df4b172856e215f68d500ed26c852618fec",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/3a211de995244af5d6db506d3b1e72011344cf84/scripts/rarefied_audit.py",
+      "new_command": "python development/verification/p219_n10_rarefied_audit/rarefied_audit.py"
+    },
+    {
+      "old_path": "scripts/generate_reference_data.py",
+      "new_path": "development/verification/p219_n10_rarefied_audit/generate_reference_data.py",
+      "git_mode": "100644",
+      "original_git_blob": "5f9a66a0d261fa49809e11444b32234310071faa",
+      "original_sha256": "19d5e1327bcba61bb283538a308544bb6daa631bed95ee1123a3e61e09e30ecf",
+      "new_sha256": "a17ecac96953b823db70b988b8d12b7eaecea1d19dacebd47cc3ef45b0dad2fb",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/3a211de995244af5d6db506d3b1e72011344cf84/scripts/generate_reference_data.py",
+      "new_command": "python development/verification/p219_n10_rarefied_audit/generate_reference_data.py"
+    }
+  ],
+  "references": [
+    {
+      "path": "development/verification/p219_n10_rarefied_audit/rarefied_reference/sharipov_poiseuille.csv",
+      "git_sha256": "d2958b53df7d3d8f3250c5f13010b04b4c0eee3e3a14d83fcc8a87fc3d2af7c9",
+      "regenerated_sha256_both_entries": "d2958b53df7d3d8f3250c5f13010b04b4c0eee3e3a14d83fcc8a87fc3d2af7c9",
+      "regeneration_matches_tracked_bytes": true
+    },
+    {
+      "path": "development/verification/p219_n10_rarefied_audit/rarefied_reference/s_model_couette.csv",
+      "git_sha256": "539068094b6309576a7157222e90168a8ad2527d6794c0737ce0af5052bc2e7a",
+      "regenerated_sha256_both_entries": "539068094b6309576a7157222e90168a8ad2527d6794c0737ce0af5052bc2e7a",
+      "regeneration_matches_tracked_bytes": true
+    }
+  ],
+  "verification": [
+    "Reverse only the documented path and usage edits to recover both original files byte for byte.",
+    "Compare actual audit help output from outside the checkout with PYTHONPATH unset.",
+    "Run both original and relocated reference generators in isolated copies and compare both emitted CSVs byte for byte."
+  ],
+  "canonical_source": "src/tensorlbm/rarefied",
+  "external_old_commands": "No active tracked caller; external use of the unpinned paths is unverified.",
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

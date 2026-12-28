@@ -1,0 +1,26 @@
+{
+  "scope": "Historical P219-N10 rarefied flow criterion audit tools and inputs. C1 and C5 thresholds are kept with the original audit configuration.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/p219_n10_rarefied_audit/rarefied_audit.py",
+    "development/verification/p219_n10_rarefied_audit/generate_reference_data.py",
+    "development/verification/p219_n10_rarefied_audit/generate_figures.py",
+    "src/tensorlbm/rarefied/bgk_slab.py",
+    "src/tensorlbm/rarefied/knudsen.py"
+  ],
+  "config": [
+    "development/verification/p219_n10_rarefied_audit/criterion_audit.yaml"
+  ],
+  "documentation": [],
+  "reference_files": [
+    "development/verification/p219_n10_rarefied_audit/rarefied_reference/sharipov_poiseuille.csv",
+    "development/verification/p219_n10_rarefied_audit/rarefied_reference/s_model_couette.csv"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/p219-n10-rarefied-audit-figures-2026-12-26.json",
+    "docs/architecture/migrations/p219-n10-rarefied-audit-launchers-2026-12-28.json"
+  ]
+}
