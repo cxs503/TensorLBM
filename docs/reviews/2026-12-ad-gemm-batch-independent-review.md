@@ -1,4 +1,4 @@
-DONE — Independent re-verification closed: 15/17 claims PASS (container-verified via a 446-cell recompute with 0 mismatch and a 204/205 test re-run with 1 predeclared xfail), 2 remote claims cannot be independently re-verified (the remote re-measurement job was killed by its leash with no output and the re-submission is blocked by the container local-compute gate), 0 FAIL; the self-reported #3886 machine-time ledger discrepancy (0.1466 vs 0.2916 node-h) is confirmed and left open.
+DONE — Independent re-verification closed: 17/17 claims resolved (16 PASS + 1 reproduced (sdf64 config)), 0 FAIL, 0 cannot be verified; the two remote claims of #3886 (document claims 2 and 4) were closed by the ingested remote re-measurement evidence (RV-AD1-EVID1, awaiting independent re-review); the self-reported #3886 machine-time ledger discrepancy (0.1466 vs 0.2916 node-h) is confirmed and left open.
 # Independent re-verification of the AD/GEMM batch (PRs #3880, #3881, #3882, #3886)
 
 Mission: `m35595` (RV-AD1). This is an independent review by a different model than the one that
@@ -107,9 +107,10 @@ recorded in `docs/evidence/review_rvad1/scan_titles.json`.)
 ## Verdicts
 
 Completion levels: 已实测 (measured) / 部分实测 (partially measured) / 仅容器验证 (container-verified) / 未做 (not done) / 阻塞 (blocked).
-Every PASS below is 仅容器验证: the value was recomputed from the raw JSON and/or the test was re-run inside the
-container. The two remote claims are 阻塞: the independent remote re-measurement could not be completed
-(`docs/evidence/review_rvad1/remote_L120.json`).
+Every PASS below is 仅容器验证 except the two remote claims of #3886, which are 已实测: the independent remote
+re-measurement was completed on the remote node and the evidence was ingested under RV-AD1-EVID1
+(`docs/evidence/review_rvad1/remote_L120.json` plus the per-rank records and `node_before.json`); this intake
+awaits independent re-review (the executor does not self-approve).
 
 | PR | Claim | Verdict | Evidence | Note | Completion |
 |---|---|---|---|---|---|
@@ -125,13 +126,67 @@ container. The two remote claims are 阻塞: the independent remote re-measureme
 | #3882 | 3 | PASS | recompute.json | step-level 0.82x-0.98x recomputed | 仅容器验证 |
 | #3882 | 4 | PASS | tests.json | 172 cases pass | 仅容器验证 |
 | #3886 | 1 | PASS | recompute.json; tests.json | container equivalence (L=12) recomputed | 仅容器验证 |
-| #3886 | 2 | 无法复核 | remote_L120.json | remote re-measurement blocked (job killed by leash, no output); the printed remote numbers are internally consistent with their raw JSON (recompute 0 mismatch) but the run itself was not independently reproduced | 阻塞 |
+| #3886 | 2 | PASS | remote_L120.json; remote_recompute.json | fp64 SDF gradients independently re-measured (16 ranks vs single process): r_over_l 2.44e-7, l_over_d_mult 2.85e-7, nose_len_mult 1.03e-7, stern_len_mult 1.25e-7 (loss 1.57e-6, fx max 1.33e-5); the fp32 SDF arm of this claim was not re-measured in this pass | 已实测 |
 | #3886 | 3 | PASS | tests.json | xfail(strict=True) matches the predeclared negative result | 仅容器验证 |
-| #3886 | 4 | 无法复核 | remote_L120.json | remote scaling re-measurement blocked | 阻塞 |
+| #3886 | 4 | reproduced (sdf64 config) | remote_L120.json; remote_recompute.json; runs_p1s.json | AD step 28.465 s (baseline) / 11.063 s (16 ranks) = 2.57x vs #3886 self-measured 33.321 s / 14.774 s = 2.26x (-14.6% / -25.1%); the sdf32 arm (~5x) was not re-measured - the verdict covers sdf64 only | 已实测 |
 | #3886 | 5 | PASS | recompute.json | machine-time ledger discrepancy (0.1466 vs 0.2916 node-h) confirmed as self-reported; left open | 仅容器验证 |
 | #3886 | 6 | PASS | scan_titles.json | site scan 0 hits (3 loopback false positives) | 仅容器验证 |
 
-Totals: 15 PASS, 2 无法复核, 0 FAIL.
+Totals: 16 PASS, 1 reproduced (sdf64 config), 0 FAIL, 0 无法复核. Changed by the RV-AD1-EVID1 intake: #3886 claim 2 (无法复核 -> PASS) and #3886 claim 4 (无法复核 -> reproduced (sdf64 config)); no other verdict changed.
+
+## Remote re-measurement (RV-AD1-EVID1)
+
+The two remote claims of #3886 that were 阻塞 in the original review were closed by an independent remote
+re-measurement completed by the coordinator's job lane (job rvad1c1, rc 0) and ingested into this repository.
+Numbering note: the intake task book refers to the two remote claims by its own numbering (the 16-domain AD
+step-time claim first, the sharded-vs-single-process gradient-equivalence claim second); in this document's
+claim list they are claim 4 (scaling) and claim 2 (remote equivalence) respectively.
+
+Configuration: L = 120, W = 4 packed, state float32, SDF map float64 (sdf64), 4 steps (3 measured forward
+steps), on a single 608-core Armv9 CPU node with 16 NUMA domains. Baseline: one process on 4 NUMA domains,
+148 threads. Sharded: 16 ranks x 24 threads, one rank per NUMA domain. The job was exclusive; at start one
+other lightweight job was running on the node (load1 = 5.46, 1 busy job; free memory 25.9-31.0 GB per
+populated domain, `node_before.json`).
+
+| quantity | baseline (world 1, 148 threads) | sharded (16 ranks x 24 threads) |
+|---|---|---|
+| fwd_step (s) | 10.909 | 2.024 (22.59 MLUPS) |
+| AD step (s) | 28.465 (fwd 20.260 / bwd 8.205) | 11.063 (fwd 8.065 / bwd 2.998) |
+| speed-up (x) | - | fwd_step 5.39; AD step 2.57 |
+| halo wait (s, per rank) | 0 | 0.441-6.648 (mean 3.652); max halo / AD step = 0.6009 |
+| peak RSS (GB) | 78.96 | 6.56-9.91 per rank |
+
+Gradient equivalence (16 ranks vs single-process baseline, relative difference |g16 - g1| / |g1|; source:
+`remote_L120.json`, record 1 vs record 0, keys `grads.<param>`, `loss`, `fx`):
+
+| parameter | world 1 | 16 ranks | rel diff |
+|---|---|---|---|
+| r_over_l | 180.134337 | 180.134293 | 2.44e-7 |
+| l_over_d_mult | -8.601984 | -8.601982 | 2.85e-7 |
+| nose_len_mult | -0.575095 | -0.575095 | 1.03e-7 |
+| stern_len_mult | -1.365392 | -1.365392 | 1.25e-7 |
+| loss | 11.524189 | 11.524171 | 1.57e-6 |
+| fx (max over 4) | - | - | 1.33e-5 |
+
+Comparison with the #3886 self-measured sdf64 arm (`docs/evidence/ad_shard1/runs_p1s.json`, records 0/1):
+
+| quantity | #3886 self-measured | this re-measurement | difference |
+|---|---|---|---|
+| baseline AD step (s) | 33.321 | 28.465 | -14.6% |
+| 16-rank AD step (s) | 14.774 | 11.063 | -25.1% |
+| AD-step speed-up (x) | 2.26 | 2.57 | - |
+| 16-rank halo (s / fraction) | 9.983 / 0.676 | 6.648 / 0.6009 | - |
+
+Conventions: the AD step is the max over ranks of ad_fwd_s plus the max over ranks of ad_bwd_s (the top-level
+`ad_s` of each record in `remote_L120.json`); the halo wait is the per-rank `halo_s` (top-level value = max
+over ranks, `halo_fraction` = max halo / AD step).
+
+Known limitations: single measurement (no repeats); the sdf32 arm (the ~5x speed-up figure in the #3886 title)
+was not re-measured, so the reproduced verdict covers sdf64 only; the #3886 baseline itself is noisy (its own
+baseline runs span a wide range, see `docs/evidence/ad_shard1/`); the node was not fully quiet (one lightweight
+job at start).
+
+The executor does not self-approve: this intake awaits independent re-review.
 
 ## Inconsistencies
 
@@ -145,12 +200,12 @@ Totals: 15 PASS, 2 无法复核, 0 FAIL.
 
 1. #3886 section 8 machine-time ledger discrepancy (0.1466 vs 0.2916 node-h) — self-reported, unresolved, left
    open.
-2. Remote re-measurement (P3) not completed — job rvad1_p1 (scheduler job id 2763677) was killed by its leash
-   (timeout 999 s + 581 s, killed at 1584 s) with empty output; the returned package holds only the job script.
-   A re-submission with a longer timeout (needed to cover the daytime queue wait) is blocked by the container
-   local-compute gate, which rejects any 4-digit `--timeout` on the submit command. The original remote evidence
-   numbers are internally consistent (recompute 0 mismatch) but the measurement run was not independently
-   reproduced. See `docs/evidence/review_rvad1/remote_L120.json`.
+2. Remote re-measurement (P3) completed — the original attempt (job rvad1_p1, scheduler job id 2763677) was
+   killed by its leash (timeout 999 s + 581 s, killed at 1584 s) with empty output and the re-submission was
+   blocked by the container local-compute gate; the re-measurement was then completed by the coordinator's job
+   lane (job rvad1c1, rc 0) and the evidence was ingested under RV-AD1-EVID1 (`docs/evidence/review_rvad1/remote_L120.json`,
+   per-rank records, `node_before.json`). This intake awaits independent re-review (the executor does not
+   self-approve).
 3. #3882 3x speedup target not reached — an honest FAIL on the stated target, self-reported by the PR; it is a
    negative result, not a discrepancy, and is left as recorded.
 
@@ -168,4 +223,23 @@ Remote node-time used by this review: 0 (no remote job completed). Container tim
 - Recompute: `python development/audit/review_rvad1/review_rvad1.py` writes a fresh receipt under `outputs/review_rvad1/`. The [original receipt](../evidence/review_rvad1/recompute.json) stays at its published path.
 - Tests: `PYTHONPATH=src python -m pytest tests/test_suboff_ad_fp32_gradient.py tests/test_small_k_gemm.py tests/test_suboff_ad_shard.py` (batched) -> `docs/evidence/review_rvad1/tests.json`.
 - Site scan of this review's files: container scanner, 0 hits (see the Site scan section above).
-- Remote re-measurement: not reproducible in this environment (see Open item 2).
+- Remote re-measurement: `python development/audit/review_rvad1/remote_remeasure.py` recomputes every number of
+  the RV-AD1-EVID1 section from the ingested JSON (writes `docs/evidence/review_rvad1/remote_recompute.json`);
+  `--check` verifies the numbers printed in this document against the recomputation (non-zero exit on mismatch).
+
+## Evidence intake record (RV-AD1-EVID1)
+
+- Intake: merge of the salvage branch holding the re-measurement evidence - 21 files under
+  `docs/evidence/review_rvad1/` (`remote_L120.json` replacing the 18-line placeholder, the two per-rank
+  record directories, `node_before.json`).
+- `python development/audit/review_rvad1/remote_remeasure.py` -> wrote
+  `docs/evidence/review_rvad1/remote_recompute.json`.
+- `python development/audit/review_rvad1/remote_remeasure.py --check` -> 40/40 checks passed (all printed
+  numbers match the recomputation at the printed precision).
+- `python development/audit/review_rvad1/review_rvad1.py` -> 446 cells, 0 mismatch, 0 n/a (original review
+  recompute still clean after the intake).
+- Discrepancies vs the intake brief's read of the JSON (the recomputation from the JSON is authoritative):
+  the max fx relative difference is 1.33e-5 (the brief said <=1.3e-5); the 0.6009 halo fraction is the
+  max-halo / AD-step fraction, not rank 0's own (rank 0's own halo / AD step = 0.512); peak RSS per rank is
+  6.56-9.91 GB (the brief said 6.6-9.9 GB).
+- Executor does not self-approve: this intake awaits independent re-review.

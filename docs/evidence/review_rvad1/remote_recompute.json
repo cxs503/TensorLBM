@@ -1,0 +1,108 @@
+{
+ "anchor": "RV-AD1-EVID1",
+ "config": {
+  "L": 120.0,
+  "form": "packed",
+  "state_dtype": "float32",
+  "sdf_dtype": "float64",
+  "steps": 4,
+  "fwd_steps_measured": 3,
+  "baseline": "1 process, 4 NUMA domains, 148 threads",
+  "sharded": "16 ranks x 24 threads, one rank per NUMA domain",
+  "node": "single node, 608-core Armv9 CPU, 16 NUMA domains, exclusive job"
+ },
+ "baseline_world1": {
+  "fwd_step_s": 10.909267221664777,
+  "ad_fwd_s": 20.259994219988585,
+  "ad_bwd_s": 8.204568915010896,
+  "ad_s": 28.46456313499948,
+  "peak_rss_gb": 78.96496484375,
+  "loss": 11.524188995361328,
+  "fx": [
+   300.982421875,
+   31.755615234375,
+   87.40380859375,
+   17.85845947265625
+  ],
+  "grads": {
+   "r_over_l": 180.13433714649773,
+   "sail_scale": null,
+   "fin_scale": null,
+   "l_over_d_mult": -8.601984434272868,
+   "nose_len_mult": -0.5750949578329939,
+   "stern_len_mult": -1.3653924724166564,
+   "sail_x_mult": null
+  }
+ },
+ "sharded_16rank": {
+  "fwd_step_s": 2.024404076325785,
+  "fwd_mlups": 22.585846637389338,
+  "ad_fwd_s": 8.065074175974587,
+  "ad_bwd_s": 2.9979768529883586,
+  "ad_s": 11.063051028962946,
+  "halo_s_min": 0.44131794199347496,
+  "halo_s_max": 6.647634285007371,
+  "halo_s_mean": 3.652493653315105,
+  "halo_fraction_max": 0.6008861631031022,
+  "halo_fraction_rank0": 0.5119438636937734,
+  "peak_rss_gb_min": 6.55678515625,
+  "peak_rss_gb_max": 9.90997265625,
+  "loss": 11.524170875549316,
+  "fx": [
+   300.9823063564254,
+   31.755225057598636,
+   87.40384566306011,
+   17.858221883791884
+  ],
+  "grads": {
+   "r_over_l": 180.1342931729892,
+   "sail_scale": null,
+   "fin_scale": null,
+   "l_over_d_mult": -8.601981982148608,
+   "nose_len_mult": -0.5750950173366337,
+   "stern_len_mult": -1.3653923016812075,
+   "sail_x_mult": null
+  }
+ },
+ "speedup_16rank_vs_world1": {
+  "fwd_step": 5.38887831201401,
+  "ad_step": 2.5729396945272662
+ },
+ "gradient_equivalence_16rank_vs_world1": {
+  "r_over_l": 2.4411508223098556e-07,
+  "l_over_d_mult": 2.850649497014138e-07,
+  "nose_len_mult": 1.0346750390135467e-07,
+  "stern_len_mult": 1.2504496131271544e-07,
+  "loss": 1.572328605423971e-06,
+  "fx": [
+   3.838050537412366e-07,
+   1.2286859299809726e-05,
+   4.2411550145005036e-07,
+   1.3303995494645858e-05
+  ],
+  "fx_max": 1.3303995494645858e-05
+ },
+ "vs_pr3886_sdf64_arm_runs_p1s": {
+  "baseline_ad_s_ours": 28.46456313499948,
+  "baseline_ad_s_p1s": 33.320866464986466,
+  "baseline_ad_pct": -14.574360889114288,
+  "sharded_ad_s_ours": 11.063051028962946,
+  "sharded_ad_s_p1s": 14.774430599994957,
+  "sharded_ad_pct": -25.12028836517922,
+  "p1s_speedup": 2.255306303648537,
+  "p1s_halo_s": 9.983405756996945,
+  "p1s_halo_fraction": 0.6757218621339188
+ },
+ "node_before": {
+  "load1": 5.46,
+  "busy_jobs": 1,
+  "populated_domains": 16,
+  "free_mb_min": 25888,
+  "free_mb_max": 30950
+ },
+ "conventions": {
+  "ad_step": "ad_s = max over ranks of ad_fwd_s + max over ranks of ad_bwd_s",
+  "halo": "per-rank halo_s; top-level halo_s is the max over ranks; halo_fraction = max halo / ad_s",
+  "gradient_rel": "|g_16rank - g_world1| / |g_world1|"
+ }
+}
