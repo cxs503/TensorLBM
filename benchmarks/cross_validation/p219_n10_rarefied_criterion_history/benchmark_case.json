@@ -22,5 +22,13 @@
   "evidence": [
     "docs/architecture/migrations/p219-n10-rarefied-audit-figures-2026-12-26.json",
     "docs/architecture/migrations/p219-n10-rarefied-audit-launchers-2026-12-28.json"
-  ]
+  ],
+  "historical_evidence_gap": {
+    "reason": "The tracked checkout contains the original configuration, reference CSVs and generators. It does not contain the original audit metrics or the two original figure files at the recorded output paths.",
+    "missing_original_results": [
+      "runs/P219-N10_audit/metrics.json",
+      "artifacts/P219-N10/figures/c1_slip_length.png",
+      "artifacts/P219-N10/figures/c1_velocity_profile.png"
+    ]
+  }
 }
