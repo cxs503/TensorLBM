@@ -8,7 +8,7 @@ This script:
 5. Outputs metrics.json, figures/, and REPORT.md.
 
 Usage:
-    python scripts/rarefied_audit.py --outdir runs/P219-N10_audit
+    python development/verification/p219_n10_rarefied_audit/rarefied_audit.py --outdir runs/P219-N10_audit
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ import json
 import math
 import os
 import sys
+from pathlib import Path
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -26,7 +27,7 @@ from typing import Any
 import numpy as np
 
 # Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.rarefied.bgk_slab import LinearizedBGKSlab
 from tensorlbm.rarefied import knudsen as K
@@ -281,14 +282,7 @@ def run_audit(outdir: str, quick: bool = False) -> dict:
     os.makedirs(outdir, exist_ok=True)
     
     # Load reference tables
-    ref_dir = os.path.join(
-        os.path.dirname(__file__),
-        "..",
-        "development",
-        "verification",
-        "p219_n10_rarefied_audit",
-        "rarefied_reference",
-    )
+    ref_dir = str(Path(__file__).resolve().parent / "rarefied_reference")
     sharipov_path = os.path.join(ref_dir, "sharipov_poiseuille.csv")
     s_model_path = os.path.join(ref_dir, "s_model_couette.csv")
     

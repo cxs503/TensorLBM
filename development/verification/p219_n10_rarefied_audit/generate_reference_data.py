@@ -13,6 +13,7 @@ import csv
 import math
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -132,14 +133,7 @@ def generate_s_model_couette(outpath: str) -> None:
 
 # ------------------------------------------------------------------ Main
 if __name__ == "__main__":
-    base = os.path.join(
-        os.path.dirname(__file__),
-        "..",
-        "development",
-        "verification",
-        "p219_n10_rarefied_audit",
-        "rarefied_reference",
-    )
+    base = str(Path(__file__).resolve().parent / "rarefied_reference")
     os.makedirs(base, exist_ok=True)
     
     generate_sharipov_table(os.path.join(base, "sharipov_poiseuille.csv"))

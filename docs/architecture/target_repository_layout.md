@@ -33,6 +33,10 @@ four published images retain their paths and bytes. The archived payload can
 be reproduced offline, and the existing benchmark is discoverable with the
 original case, result and gate files. Scientific replay remains open.
 
+The [P219-N10 audit launcher ledger](migrations/p219-n10-rarefied-audit-launchers-2026-12-28.json)
+places the audit and reference generator beside the existing P219-N10 reference tables.
+The ledger records both original command paths, the regenerated CSV checks and scope.
+
 The [P219-N10 figure migration ledger](migrations/p219-n10-rarefied-audit-figures-2026-12-26.json)
 places the rarefied-flow figure generator with the audit inputs. Both generated
 PNG files match the original entry point byte for byte. The ledger links the
