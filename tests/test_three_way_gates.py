@@ -1,6 +1,6 @@
 """Acceptance-gate tests for the three-way LBM-DEM-FSI chain (fast variants).
 
-The full-resolution gate report is produced by ``scripts/three_way_gates.py``;
+The full-resolution gate report is produced by ``development/verification/three_way_coupling/three_way_gates.py``;
 these tests exercise the same code paths on reduced settings so CI stays fast.
 """
 
@@ -72,7 +72,7 @@ def test_momentum_exchange_closure_small():
 
     Reduced settings (fewer steps than the gate report); the tolerance here is
     the smoke-test band, the acceptance number comes from
-    ``scripts/three_way_gates.py``.
+    ``development/verification/three_way_coupling/three_way_gates.py``.
     """
     run = gates.cylinder_case(radius=5, n_steps=1500)
     assert run["drag_from_momentum"] > 0.0

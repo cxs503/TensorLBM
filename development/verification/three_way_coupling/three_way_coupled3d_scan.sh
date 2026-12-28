@@ -7,14 +7,14 @@
 # residual can be attributed to confinement instead of being hidden.
 #
 # Usage (also used verbatim by the cluster submission):
-#   bash scripts/three_way_coupled3d_scan.sh
+#   bash development/verification/three_way_coupling/three_way_coupled3d_scan.sh
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../.."
 export PYTHONPATH=src
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-32}"
 for pair in "48 8" "64 10" "96 12" "64 16"; do
   set -- $pair
   n="$1"; d="$2"
-  python3 scripts/three_way_coupled3d_run.py --fluid-only \
+  python3 development/verification/three_way_coupling/three_way_coupled3d_run.py --fluid-only \
       --n "$n" --diameter "$d" --steps 3000 --measure 800 --tag "n${n}_d${d}"
 done

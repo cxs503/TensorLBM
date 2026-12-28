@@ -1,7 +1,7 @@
 # Three-way LBM–DEM–FSI coupling: ice-floe slam and hull-girder whipping
 
 **Repository** TensorLBM · **Module** `src/tensorlbm/three_way/` ·
-**Driver** `scripts/three_way_gates.py` · **Artefacts** `runs/three_way/`,
+**Driver** `development/verification/three_way_coupling/three_way_gates.py` · **Artefacts** `runs/three_way/`,
 `docs/assets/three-way-ice-floe-coupling/three_way_*.png` · **Campaign node** P35-N9
 
 ---
@@ -80,7 +80,7 @@ bounce-back and three diagnostics that all gates draw from:
 clamped-free eigenfunctions, sub-stepped for stability; the whipping stress is
 `σ(y) = E (h/2) w''(y)`.
 
-Acceptance gates (`gates.py`, run by `scripts/three_way_gates.py`):
+Acceptance gates (`gates.py`, run by `development/verification/three_way_coupling/three_way_gates.py`):
 
 | gate | operational definition | criterion |
 |---|---|---|
@@ -96,7 +96,7 @@ Acceptance gates (`gates.py`, run by `scripts/three_way_gates.py`):
 
 ## 3. Results
 
-*(numbers are written by `scripts/three_way_gates.py` into
+*(numbers are written by `development/verification/three_way_coupling/three_way_gates.py` into
 `runs/three_way/gates.json`; the tables below quote that file verbatim)*
 
 | gate | quantity | measured | criterion | verdict |
@@ -213,6 +213,6 @@ Consequently the aggregate verdict is an **honest FAIL** for gate (a).
 ## 6. Reproduction
 
 ```bash
-PYTHONPATH=src python scripts/three_way_gates.py     # ~5 min, writes runs/three_way/
+PYTHONPATH=src python development/verification/three_way_coupling/three_way_gates.py     # ~5 min, writes runs/three_way/
 PYTHONPATH=src python -m pytest tests/test_three_way_core.py tests/test_three_way_gates.py -q
 ```

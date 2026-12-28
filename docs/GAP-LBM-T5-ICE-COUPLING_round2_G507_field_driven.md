@@ -160,7 +160,7 @@ unchanged, and both variants are in the git history of the driver.
 ## 7. Reproduction
 
 ```bash
-OMP_NUM_THREADS=16 PYTHONPATH=src python scripts/three_way_g507_field_gates.py \
+OMP_NUM_THREADS=16 PYTHONPATH=src python development/verification/three_way_coupling/three_way_g507_field_gates.py \
     --D 12 --steps 900 --tau 0.518 --sample 25 --threads 16 \
     --surface-levels "10,20;12,24;16,32" --out artifacts/three_way_g507
 OMP_NUM_THREADS=1 PYTHONPATH=src python -m pytest tests/test_three_way_lbm3d_field.py -q
