@@ -6,7 +6,7 @@ each) because one 88^3 run alone takes minutes.
 
 Usage::
 
-    PYTHONPATH=src python3 scripts/run_bubble3d_sweep.py [--steps 1200] [--out DIR]
+    PYTHONPATH=src python3 development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py [--steps 1200] [--out DIR]
 """
 
 from __future__ import annotations

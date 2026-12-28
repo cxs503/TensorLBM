@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "base_main": "e4f164148ed228dd6fd937bd6821beeea87ec9f9",
+  "base_main_tree": "5f7fbbed9976fb77ddaa163d08ba0659d7e8621b",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 119,
+  "tracked_scripts_after": 117,
+  "entries": [
+    {
+      "original_git_blob": "eae1dbee3346ded7a2b67349ee661e8753687af2",
+      "original_git_mode": "100644",
+      "original_sha256": "98841b696f22a6fe2cb6488988dd51af61ce83e01bf3e2adcade481c4340c316",
+      "candidate_sha256": "b9f794abdadd8a01b446a1a5f79118d54953dfda2350de32c6b58debd640abe8",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/scripts/run_p83w2_n01_ma_error_law.py",
+      "exact_text_edits": [
+        {
+          "before": "scripts/run_p83w2_n01_ma_error_law.py",
+          "after": "development/audit/m9255/run_p83w2_n01_ma_error_law.py",
+          "count": 2
+        },
+        {
+          "before": "Path(__file__).resolve().parent.parent",
+          "after": "Path(__file__).resolve().parents[3]",
+          "count": 1
+        }
+      ],
+      "old_path": "scripts/run_p83w2_n01_ma_error_law.py",
+      "new_path": "development/audit/m9255/run_p83w2_n01_ma_error_law.py",
+      "compatibility_command": "python development/audit/m9255/run_p83w2_n01_ma_error_law.py --help",
+      "dependencies": [
+        "NumPy",
+        "src/tensorlbm/compressibility_error_law.py"
+      ],
+      "output": "Required --out; historical aggregate defaults are supplied by callers.",
+      "cli_checks": [
+        {
+          "arguments": [
+            "--help"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "a0c2b82c3e035c34be4936b68215502134b9e5ac1f0580685dd1c6a59b8772f8",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "arguments": [
+            "--task",
+            "invalid"
+          ],
+          "exit_code": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c06b7a21ae8ffac66ccea9ed1f11e0227e07d24696635a12d2caa31958d4a027"
+        }
+      ]
+    },
+    {
+      "original_git_blob": "c0dc9b9aa1366d05025a84c2a5fa92b060acaafb",
+      "original_git_mode": "100644",
+      "original_sha256": "b2e3bea9b4f46097e88a9d1381a537c1198ec8fc151f265c1bc5861956e034a5",
+      "candidate_sha256": "599a36cd97542604f233834d1e891b9523407d8103a2758cd4a23aae244fb16f",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/scripts/run_bubble3d_sweep.py",
+      "exact_text_edits": [
+        {
+          "before": "scripts/run_bubble3d_sweep.py",
+          "after": "development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py",
+          "count": 1
+        }
+      ],
+      "old_path": "scripts/run_bubble3d_sweep.py",
+      "new_path": "development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py",
+      "compatibility_command": "PYTHONPATH=src python development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py --help",
+      "dependencies": [
+        "PyTorch",
+        "src/tensorlbm/bubble_dr/bubble3d.py",
+        "spawn-capable runtime"
+      ],
+      "output": "artifacts/bubble_dr_in57_n02/bubble_sweep.json unless --out overrides the directory.",
+      "cli_checks": [
+        {
+          "arguments": [
+            "--help"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "ded2d31ae2d3971221f71385ee548102c06d0c93f52e0740d222579736ba76e4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "arguments": [
+            "--steps",
+            "invalid"
+          ],
+          "exit_code": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "991aeff4e221b81f3559c6ed7b06136a0631b066112958ebd6d9e964a16a1c1b"
+        }
+      ]
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "docs/P83W2_N01_MA_ERROR_LAW.md",
+      "original_git_blob": "8953b8872a4bcea97f248244153fb6706832cf9b",
+      "original_git_mode": "100644",
+      "original_sha256": "3cae14b14c74573332e36b3e4c6cad5d07e827f81f9d1c61f9abaee2f0c52663",
+      "candidate_sha256": "f245bb1f991fde441a3ebe2737cdaa6df7aaeb1e250ee9d15632b38f53461167",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/docs/P83W2_N01_MA_ERROR_LAW.md",
+      "exact_text_edits": [
+        {
+          "before": "scripts/run_p83w2_n01_ma_error_law.py",
+          "after": "development/audit/m9255/run_p83w2_n01_ma_error_law.py",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "path": "development/audit/m9255/make_p83w2_n01_report.py",
+      "original_git_blob": "349c4a1fc4c46541ab8ac3978d0c82e1beed78ae",
+      "original_git_mode": "100644",
+      "original_sha256": "9b8a223f4f0763e4c03e0de094c210ed812348126670bb1a6a307f6b1a54976f",
+      "candidate_sha256": "ce2fad373c66a3e01525df22e8a206463114e96376d6c2bccd0eddd83bf96ca1",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/development/audit/m9255/make_p83w2_n01_report.py",
+      "exact_text_edits": [
+        {
+          "before": "scripts/run_p83w2_n01_ma_error_law.py",
+          "after": "development/audit/m9255/run_p83w2_n01_ma_error_law.py",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "path": "docs/IN57_N02_BUBBLE_DR.md",
+      "original_git_blob": "d89176e275fcb670bae4a18057435ce4cfb9338c",
+      "original_git_mode": "100644",
+      "original_sha256": "24f8a77045e4a37dc712380bfaf942fd4fbbbebb3e95fed7402c7e99e67ec32d",
+      "candidate_sha256": "6e3370a52f208a8211a2a20ca961d37f5ef149173147d689bfa7608f32b5b00a",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/docs/IN57_N02_BUBBLE_DR.md",
+      "exact_text_edits": [
+        {
+          "before": "scripts/run_bubble3d_sweep.py",
+          "after": "development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "development/verification/in57_n02_bubble_drag/render_report.py",
+      "original_git_blob": "d352ff62b40b4f3d70fca2789cbf8676a55c1aa1",
+      "original_git_mode": "100644",
+      "original_sha256": "be47c6b87647a877515784e0f238291f9adc01822baf0bea130dbd4da02ab387",
+      "candidate_sha256": "a75b9549dc845b364a0c7c3fb44637b7b22a899af3f446ddc32842802f3bc3d9",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/development/verification/in57_n02_bubble_drag/render_report.py",
+      "exact_text_edits": [
+        {
+          "before": "scripts/run_bubble3d_sweep.py",
+          "after": "development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "src/tensorlbm/bubble_dr/campaign.py",
+      "original_git_blob": "cb01efd8cefcb7e7bc660775c09e1f9d97a5bcc3",
+      "original_git_mode": "100644",
+      "original_sha256": "5c36efbb5ed853876fff8bf7de76871ff9d8228b0f7ddf306e79fa9928ee6b92",
+      "candidate_sha256": "11a1804c80fa252ee75a4da0f8f660aaa4370dcbaaff66b47840dc03bff51197",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/src/tensorlbm/bubble_dr/campaign.py",
+      "exact_text_edits": [
+        {
+          "before": "scripts/run_bubble3d_sweep.py",
+          "after": "development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "prior_bubble_renderer_ledger": "docs/architecture/migrations/historical-report-renderers-in57-p153-2026-12-27.json",
+  "compatibility": {
+    "real_cli": "Four paired help and argument rejection probes ran from outside the checkout with the canonical src path. Whitespace and updated command paths were normalized.",
+    "published_paths": "Both published URLs remain stable. Reverse the recorded path edits to recover exact original contents.",
+    "unverified_external_commands": "External callers of the old unpinned commands were not observable. Their originals are accessible at immutable Git URLs."
+  },
+  "missing_original_outputs": [
+    "artifacts/p83w2_n01/verification.json",
+    "artifacts/bubble_dr_in57_n02/bubble_sweep.json",
+    "artifacts/bubble_dr_in57_n02/campaign.json"
+  ],
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated"
+}

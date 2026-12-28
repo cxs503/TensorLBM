@@ -25,10 +25,10 @@ Examples
 --------
 ::
 
-    python scripts/run_p83w2_n01_ma_error_law.py --task chain --re 100 \
+    python development/audit/m9255/run_p83w2_n01_ma_error_law.py --task chain --re 100 \
         --machs 0.4,0.3,0.25,0.2,0.16,0.12,0.08,0.05,0.02 --diameter 24 \
         --out artifacts/p83w2_n01/raw
-    python scripts/run_p83w2_n01_ma_error_law.py --task aggregate \
+    python development/audit/m9255/run_p83w2_n01_ma_error_law.py --task aggregate \
         --out artifacts/p83w2_n01
 """
 
@@ -52,7 +52,7 @@ import math
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.compressibility_error_law import (  # noqa: E402
     ThermalCylinderSetup,
