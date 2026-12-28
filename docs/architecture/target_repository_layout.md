@@ -27,10 +27,6 @@ and [CT pore-scale simulation](../../development/verification/ct_pore_scale_inta
 are preserved under development. Invoke these paths from the repository root
 with `PYTHONPATH=src`; the CT runner accepts an explicit `--output-dir`.
 
-The [P153W1-N05 runner placement ledger](migrations/p153w1-n05-runner-placement-2026-12-28.json)
-places both historical compressible-flow runners beside their archived renderer. The report URL and
-six original figures are preserved. The Benchmark entry records the missing original JSON outputs.
-
 The [workflow forwarder retirement ledger](migrations/workflow-tool-forwarder-retirement-2026-12-28.json)
 records the existing platform documentation check and model-matrix integration commands under
 tools/. The ledger pins the former launchers for historical reports that recorded their original
@@ -1039,6 +1035,10 @@ The [IN57-N02 and P153W1-N05 renderer ledger](migrations/historical-report-rende
 places the historical renderers under development and keeps the published
 reports at their stable paths. It records the current commands and the
 three missing original JSON inputs.
+
+The [P153W1-N05 runner placement ledger](migrations/p153w1-n05-runner-placement-2026-12-28.json)
+places both historical compressible-flow runners beside their archived renderer. The report URL and
+six original figures are preserved. The Benchmark entry records the missing original JSON outputs.
 
 The [IN62-N04 renderer ledger](migrations/in62-n04-report-renderer-2026-12-15.json)
 archives the microbubble campaign renderer, preserves the published report and
