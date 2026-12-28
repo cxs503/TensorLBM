@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "observed_main": "d8ce00395e191c64c4b1796736675a8810178e1b",
+  "observed_main_tree": "144161bc4e75d3df59fde861ddd9a5afdea41470",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 125,
+  "scripts_tracked_files_after": 125,
+  "prior_suboff_repair": "docs/architecture/migrations/suboff-fr02-evidence-ownership-2026-12-28.json",
+  "continued_pr": 3950,
+  "prior_head": "563be7ac6d25b16ce6cfba8c2c21c991bc3ca7f7",
+  "concurrent_pr": 3951,
+  "concurrent_head": "57a57e767e72503c61196b5a143985b4d01961d2",
+  "concurrent_checks": {
+    "repository_governance": 52327510547,
+    "main_governance": 52327757270,
+    "ci": 52327510579,
+    "summary": "Unowned SUBOFF raw result remained on main. The NEBB driver added three Ruff findings and one file requiring formatting."
+  },
+  "nebb_case_id": "campaign:LBM-NEBB-POISEUILLE-2D",
+  "tracked_inputs_and_evidence": [
+    {
+      "path": "benchmarks/LBM-NEBB-POISEUILLE-2D/run.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "9bfae8b679209a396d3f25fdf1102b101fcf24fe",
+      "original_sha256": "0e420311874a55904de81ecf4a718ab6443a2fafd4b1f236061b6219a336f15a",
+      "candidate_sha256": "4c0b94b2acdfa4c023d31eb4323137157cadbe403fe55a52f157841ff5bbf13e"
+    },
+    {
+      "path": "benchmarks/LBM-NEBB-POISEUILLE-2D/audit.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "e2975c8b6473b55eddc6661e9f0fde57ae9d8c18",
+      "original_sha256": "08a2866230d63df47fafb858f25654c11a395d8251dd5cd4aab6dcdf3c15fbee",
+      "candidate_sha256": "08a2866230d63df47fafb858f25654c11a395d8251dd5cd4aab6dcdf3c15fbee"
+    },
+    {
+      "path": "benchmarks/LBM-NEBB-POISEUILLE-2D/case.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "903f0d0de85f1a8f5524b4908f5efe66c70cf3ac",
+      "original_sha256": "42076c5ae0fe707d1f70468b2de8b47f58add436cad1607448428b89b64a23ec",
+      "candidate_sha256": "42076c5ae0fe707d1f70468b2de8b47f58add436cad1607448428b89b64a23ec"
+    },
+    {
+      "path": "benchmarks/LBM-NEBB-POISEUILLE-2D/results.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "3ea79c01e5859a9ea53389a6c615d523e3c6712d",
+      "original_sha256": "3ab3c77fde46db5f3d6d4086e04a4e0cb70277dead10b6e5f148e8472c4dff0b",
+      "candidate_sha256": "3ab3c77fde46db5f3d6d4086e04a4e0cb70277dead10b6e5f148e8472c4dff0b"
+    },
+    {
+      "path": "benchmarks/LBM-NEBB-POISEUILLE-2D/verdict.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "c16804cd6daa962d9aa8571e3530ffef0200915c",
+      "original_sha256": "0ed838a8a9eb2fe070c0dff753d3fb02e7e91d5e05e53b63fe9a7c0e81e7943a",
+      "candidate_sha256": "0ed838a8a9eb2fe070c0dff753d3fb02e7e91d5e05e53b63fe9a7c0e81e7943a"
+    },
+    {
+      "path": "docs/m35818/audit_report.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "63a9e92f243d95d30fe5427bd1a169384e9b6d6b",
+      "original_sha256": "ef93f9af5bf2ccc8036b6e6568ca805d61e3b3fa6b5625dd08bb918bb38e60bd",
+      "candidate_sha256": "ef93f9af5bf2ccc8036b6e6568ca805d61e3b3fa6b5625dd08bb918bb38e60bd"
+    }
+  ],
+  "published_report_unavailable_figures": [
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/fig_profile.png",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/fig_convergence.png"
+  ],
+  "report_compatibility": "The original m35818 report and numerical files are pinned and byte-identical. The report names two plots absent from the inspected Git tree.",
+  "driver_compatibility": {
+    "command": "PYTHONPATH=src python benchmarks/LBM-NEBB-POISEUILLE-2D/run.py",
+    "dependencies": [
+      "NumPy",
+      "PyTorch (D3Q19 arm)",
+      "Matplotlib (figures)"
+    ],
+    "scope": "Ruff formatting, unused imports and an unneeded f-string prefix. AST comparison permits only those edits. gpu_core_path imports PyTorch itself.",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "remaining_roots": {
+    "scripts": "Active cluster launch chains require external compatibility checks.",
+    "models": "Original SUBOFF inference inputs and runtime compatibility remain uncertified."
+  },
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

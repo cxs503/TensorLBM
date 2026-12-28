@@ -1,0 +1,29 @@
+{
+  "scope": "Historical m35806 NEBB and D3Q19 Poiseuille runs and m35818 audit under the original wall-location conventions.",
+  "criteria": {
+    "recorded_pass_rule": "PASS iff max_rel_global <= 0.15 for every arm and every ny; stretch: arm A < 1e-12, arm B < 0.03",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/run.py",
+    "src/tensorlbm/nebb_bodyforce.py",
+    "src/tensorlbm/gpu_core_path.py"
+  ],
+  "config": [
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/case.json"
+  ],
+  "documentation": [
+    "docs/m35818/audit_report.md"
+  ],
+  "reference_files": [
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared.json"
+  ],
+  "results": [
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/results.json",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/audit.json",
+    "docs/architecture/migrations/suboff-nebb-main-recovery-2026-12-28.json"
+  ]
+}
