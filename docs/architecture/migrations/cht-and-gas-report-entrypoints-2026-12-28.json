@@ -76,13 +76,6 @@
       "candidate_sha256": "4934cb1a4517d5b0188221bcbf94027be3e0c8981b2b64a3bc7787b655e484b4"
     },
     {
-      "path": "development/audit/m5759/cht_publish_report.py",
-      "original_git_mode": "100644",
-      "original_git_blob": "564437b442a766dcdf8394576f15d8b7b468643d",
-      "original_sha256": "e73b0e2bd3a1093ac041ece9b0e093b09fa69290a4622bac3b273ad7e3eff4e2",
-      "candidate_sha256": "c95badd5d0be5a8936cb27857e267d0596d1919b8ddc2fd3586e1db96f41ec5e"
-    },
-    {
       "path": "development/audit/m5759/README.md",
       "original_git_mode": "100644",
       "original_git_blob": "8735ca3b87f7ce3658011ab106c745a3495368d7",
@@ -98,7 +91,8 @@
     "working_directory": "repository root",
     "runtime": "Python standard library with the original JSON inputs; hosted publication has a separate credential and runtime contract.",
     "lookup": "Repository and owner-wide indexed searches found the updated published commands and historical ledger and audit references. TensorPapers contains historical path observations. Untracked external invocations of the removed paths remain unverified.",
-    "output_paths": "The CHT renderer retains --artifacts and --out. The gas-layer renderer retains both positional paths and its original default report destination."
+    "output_paths": "The CHT renderer retains --artifacts and --out. The gas-layer renderer retains both positional paths and its original default report destination.",
+    "historical_publisher": "The checksummed m5759 publisher retains its historical recipe and references. Use the pinned old revision if reproducing that wording and recipe together."
   },
   "verification": {
     "cli_receipts": [
@@ -158,7 +152,7 @@
       }
     ],
     "comparison": "The six exit codes and stdout values match. Successful help and parser rejection include full stderr; missing inputs compare the final exception after normalizing the isolated checkout path. Neither invocation wrote output or contacted the service.",
-    "reversible_changes": "Reversing command path substitutions in the two published Markdown documents and the three CHT references restores the exact input bytes."
+    "reversible_changes": "Reversing command path substitutions in the two published Markdown documents and the two updated CHT references restores the exact input bytes."
   },
   "missing_original_outputs": {
     "benchmarks/cross_validation/in49_w3_n04_cht_ladder_history/benchmark_case.json": [
@@ -182,5 +176,11 @@
     ]
   },
   "scientific_replay": "not_run",
-  "current_scientific_acceptance": "not_evaluated"
+  "current_scientific_acceptance": "not_evaluated",
+  "frozen_historical_publisher": {
+    "path": "development/audit/m5759/cht_publish_report.py",
+    "original_git_mode": "100644",
+    "original_git_blob": "564437b442a766dcdf8394576f15d8b7b468643d",
+    "original_sha256": "e73b0e2bd3a1093ac041ece9b0e093b09fa69290a4622bac3b273ad7e3eff4e2"
+  }
 }
