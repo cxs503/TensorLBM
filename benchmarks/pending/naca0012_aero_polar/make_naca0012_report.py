@@ -515,8 +515,8 @@ def build_bench_readme(s: dict) -> str:
             "## 运行方式",
             "",
             "```",
-            "python scripts/run_naca0012_campaign.py        # 三条网格 + Re 支撑 + 判据",
-            "python scripts/analyze_naca0012_polar.py --dir artifacts/naca0012_polar",
+            "python benchmarks/pending/naca0012_aero_polar/run_naca0012_campaign.py        # 三条网格 + Re 支撑 + 判据",
+            "python benchmarks/pending/naca0012_aero_polar/analyze_naca0012_polar.py --dir artifacts/naca0012_polar",
             "```",
             "",
             f"<!-- PROVENANCE: artifacts/naca0012_polar/polar_summary.json "
