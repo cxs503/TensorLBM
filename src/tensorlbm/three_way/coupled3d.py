@@ -39,7 +39,7 @@ structure (no 3-D shell FEM), body-force-driven periodic box (no free surface).
 Entry points
 ------------
 ``run_coupled3d(cfg)``            staged run, returns a JSON-serialisable dict
-``scripts/three_way_coupled3d_run.py``  scripted entry (artefacts under ``runs/``)
+``development/verification/three_way_coupling/three_way_coupled3d_run.py``  scripted entry (artefacts under ``runs/``)
 ``tensorlbm.cases.ice_coupling3d``      solver case-registry entry
 ``tensorlbm.ice_chain3d.chain``         production ice-chain caller (criterion C7)
 """

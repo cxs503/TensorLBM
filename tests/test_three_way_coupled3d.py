@@ -12,7 +12,7 @@ These are fast unit-level assertions on the *implemented* chain in
 * the staged run wires all three together and produces the gate block.
 
 The quantitative / convergence study lives in
-``scripts/three_way_coupled3d_run.py`` (artefacts under ``runs/three_way_coupled3d/``).
+``development/verification/three_way_coupling/three_way_coupled3d_run.py`` (artefacts under ``runs/three_way_coupled3d/``).
 
 Run::
 

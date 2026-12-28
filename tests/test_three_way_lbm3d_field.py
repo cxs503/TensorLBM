@@ -3,7 +3,7 @@
 The field itself is a tiny D=6, 8-step run — this file tests the hand-off chain
 (per-link ledger -> facet traction -> Q1 hex nodes) plus the added-mass guard and
 the driven-response ledger, not the field accuracy (that is gated in
-``scripts/three_way_g507_field_gates.py``).
+``development/verification/three_way_coupling/three_way_g507_field_gates.py``).
 """
 
 from __future__ import annotations

@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "observed_main": "a277042406e4dceb7b4ea6cfc574b65aafa4fd23",
+  "observed_main_tree": "4e632ac0fa6ff1398b5aab9d4314bd2c09aa743d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 149,
+  "scripts_tracked_files_after": 145,
+  "file_moves": [
+    {
+      "old_path": "scripts/three_way_coupled3d_run.py",
+      "new_path": "development/verification/three_way_coupling/three_way_coupled3d_run.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "9940afecbd16919cefeb74520de52476f7b0065c",
+      "original_sha256": "cf6029219c90d75438c81b20883d78303fba921c477c9bcce3e2d70d4fbffa05",
+      "candidate_sha256": "4168ecd27771db2aa098a3551cdd7aeed1e41817004c957cb4e06b6469ae78f0",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/a277042406e4dceb7b4ea6cfc574b65aafa4fd23/scripts/three_way_coupled3d_run.py"
+    },
+    {
+      "old_path": "scripts/three_way_coupled3d_scan.sh",
+      "new_path": "development/verification/three_way_coupling/three_way_coupled3d_scan.sh",
+      "original_git_mode": "100644",
+      "original_git_blob": "ee548873aefba43d4537b046a7ce412b3083d833",
+      "original_sha256": "bfdf9c80dafee9ca87ca0c8810f31185a6101a81e496eae1d948e961f3bebec1",
+      "candidate_sha256": "aa044b38768afac2b2c1c24fc5ab966840e0d19607c166c54bc8f3fe06aa52ee",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/a277042406e4dceb7b4ea6cfc574b65aafa4fd23/scripts/three_way_coupled3d_scan.sh"
+    },
+    {
+      "old_path": "scripts/three_way_g507_field_gates.py",
+      "new_path": "development/verification/three_way_coupling/three_way_g507_field_gates.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "a9c248bde991cb2eebe0d84597c0fb97cb68715e",
+      "original_sha256": "d0445d31649ad6f2b0c3aa5b45a041e7e7cc38df4425083c42bb02fe978b81eb",
+      "candidate_sha256": "01bacf34e2ec041b55ae0cd2fac062d6ffd75356198eb166c15232d9995a715d",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/a277042406e4dceb7b4ea6cfc574b65aafa4fd23/scripts/three_way_g507_field_gates.py"
+    },
+    {
+      "old_path": "scripts/three_way_gates.py",
+      "new_path": "development/verification/three_way_coupling/three_way_gates.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "48863f53e072bb29496e2262d41cc86f8f3da17d",
+      "original_sha256": "357e995379299ebf8cb2b6441b4e2915858fc5464e7ff0abd70a93641f8a7dee",
+      "candidate_sha256": "ef6127543ea7509dc6e557c2e1fc73537315a789874c6b573563b393d60e8837",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/a277042406e4dceb7b4ea6cfc574b65aafa4fd23/scripts/three_way_gates.py"
+    }
+  ],
+  "consumer_updates": [
+    {
+      "path": "docs/THREE_WAY_LBM_DEM_FSI.md",
+      "original_sha256": "32316ad45770df7c3b0b03b04b35d9ef4e4fbb5f32b16a9e0d9ef2b2d044e6a2",
+      "candidate_sha256": "8f30b7e5c4c6d59bcc35acfd47c9d19d458380c30e31407f53e3588ddcc61c5f"
+    },
+    {
+      "path": "docs/GAP-LBM-T5-ICE-COUPLING_round2_G507_field_driven.md",
+      "original_sha256": "29cbd9e8bcb3f9ebf33a17fe8a5daec9c1b68d7c6384c73a7a3a913471fadde6",
+      "candidate_sha256": "3031e790637f9eccbd0c360018df0f91e7cc594819f08f4c06c6da3b8aa9af74"
+    },
+    {
+      "path": "src/tensorlbm/three_way/coupled3d.py",
+      "original_sha256": "ddc078eee21fc65b68cabe8dcf3aad72ad93c331e804359e86ad5f9c8485edee",
+      "candidate_sha256": "0241a3213b58df9fb4a24b6ba0e94b9058e1f01409c360e21dcbc21c282a395a"
+    },
+    {
+      "path": "tests/test_three_way_coupled3d.py",
+      "original_sha256": "21ca14163ccd81fc1e07944ced816bc23f34b557dfc18c29244dbcb380a3c99d",
+      "candidate_sha256": "2720f64351a297bc6dce0f7b427fcefa8383bd10640f6986550d48d313aeb633"
+    },
+    {
+      "path": "tests/test_three_way_gates.py",
+      "original_sha256": "4273e798d906920a064f5d4947a69cbb5372ba3b58c2aad6f9889f2f2ebc2106",
+      "candidate_sha256": "087db2fdb47676ecefb6e225245b406e4a5760e81563cd5729c06c5f52696faa"
+    },
+    {
+      "path": "tests/test_three_way_lbm3d_field.py",
+      "original_sha256": "a60b318ca4c0603498398c2183fc2f830502c69bce469e750912292db465c5be",
+      "candidate_sha256": "5115a07ca49267c04dc55a93d4c16df1ba122879627d4259094f6d331dfbb737"
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/three_way/",
+    "PyTorch",
+    "Matplotlib for figure output",
+    "benchmarks/verified/sphere_re100/validation_status.json for the field-gate reference"
+  ],
+  "existing_output_locations": [
+    "runs/three_way/",
+    "runs/three_way_coupled3d/",
+    "artifacts/three_way_coupled3d/",
+    "artifacts/three_way_g507/"
+  ],
+  "verification": {
+    "cli_help_parity": [
+      {
+        "command": "three_way_coupled3d_run.py",
+        "exit_code": 0,
+        "stdout_sha256": "7a4e397fe69ce54d673c97e8ea9ca48d23023634f9125d4896b54213644ddc46",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "three_way_g507_field_gates.py",
+        "exit_code": 0,
+        "stdout_sha256": "7fc075714bc112bfda4bef16a1e1a0369e159e995c169401759e694b1104173a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "three_way_gates.py",
+        "exit_code": 0,
+        "stdout_sha256": "16024fe78cec8aa0d0a454add2730648647ba2e9c4bf14c2487db2d099f143a6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "shell_syntax": "bash -n passed for both launchers",
+    "path_edits": "Reversing only the documented path substitutions restores every edited file exactly.",
+    "canonical_module_and_tests": "ASTs are identical after removing only docstrings."
+  },
+  "compatibility": {
+    "commands": "Run Python launchers from checkout root and use the new relative paths. The shell launcher resolves the checkout root and invokes the colocated driver.",
+    "external": "The former scan command was published for cluster submission. External jobs using the unpinned old paths remain unverified.",
+    "replays": "No full-resolution coupling, field-gate or confinement sweep ran in this migration."
+  },
+  "historical_reports": "Original report URLs remain. Active path text was updated in the two maintained reports. Historical audits, generated gate tables and their pinned ledger citations retain their recorded text.",
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated",
+  "published_figure_assets": [
+    {
+      "path": "docs/assets/three-way-ice-floe-coupling/three_way_floe.png",
+      "git_blob": "3538c5f7c3cca12d1e6ff7a1da748b940eea33fa",
+      "sha256": "09961d344b2f94f4d345244b6cc92d32198c3f672950085c347c606d463c9b59"
+    },
+    {
+      "path": "docs/assets/three-way-ice-floe-coupling/three_way_gate_a.png",
+      "git_blob": "0808a77b9070d39254c4119ac182ebf9f012d4f0",
+      "sha256": "5763b200fc172e534ddab784882f6e3bc093a8ba56c8f47cee894b97ae997d9d"
+    },
+    {
+      "path": "docs/assets/three-way-ice-floe-coupling/three_way_ledger.png",
+      "git_blob": "8be63837caba6e05a768dca7522bb9b8066b5368",
+      "sha256": "26b7752ea928f6e0c4eaf635454f9c0dd3cf952f3c0f36ff4af661a55a6eda03"
+    },
+    {
+      "path": "docs/assets/three-way-ice-floe-coupling/three_way_whipping.png",
+      "git_blob": "42980964cd44ca028f256a9278f557e493ca7a8e",
+      "sha256": "80922fa42989dfcc0ebc58d5368c8d6828c311f8323ea42f270b79bc6f3171ab"
+    }
+  ],
+  "original_output_paths_missing_from_observed_tree": [
+    "runs/three_way/gates.json",
+    "runs/three_way/scenario.json",
+    "runs/three_way_coupled3d/results.json",
+    "artifacts/three_way_g507/gates_D20.json"
+  ]
+}

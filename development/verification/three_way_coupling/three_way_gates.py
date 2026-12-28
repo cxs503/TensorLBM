@@ -3,7 +3,7 @@
 
 Usage::
 
-    python scripts/three_way_gates.py [--quick]
+    python development/verification/three_way_coupling/three_way_gates.py [--quick]
 
 Writes ``runs/three_way/gates.json``, ``runs/three_way/scenario.json`` and
 ``docs/assets/three-way-ice-floe-coupling/three_way_*.png``.
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.three_way import gates  # noqa: E402

@@ -27,6 +27,11 @@ and [CT pore-scale simulation](../../development/verification/ct_pore_scale_inta
 are preserved under development. Invoke these paths from the repository root
 with `PYTHONPATH=src`; the CT runner accepts an explicit `--output-dir`.
 
+The [three-way coupling launcher ledger](migrations/three-way-coupling-launchers-2026-12-28.json)
+places the four ice–fluid–structure verification entry points under development. The published
+reports retain their URLs and point to the relocated commands. The ledger records the original
+objects, runtime dependencies, CLI checks and scientific replay limits.
+
 The [workflow forwarder retirement ledger](migrations/workflow-tool-forwarder-retirement-2026-12-28.json)
 records the existing platform documentation check and model-matrix integration commands under
 tools/. The ledger pins the former launchers for historical reports that recorded their original

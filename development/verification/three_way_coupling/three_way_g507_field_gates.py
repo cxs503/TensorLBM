@@ -26,7 +26,7 @@ G7    a 1-DOF structural response driven by the measured drag history, with the
 
 Usage
 -----
-    OMP_NUM_THREADS=1 PYTHONPATH=src python scripts/three_way_g507_field_gates.py \
+    OMP_NUM_THREADS=1 PYTHONPATH=src python development/verification/three_way_coupling/three_way_g507_field_gates.py \
         --D 20 --steps 2500 --out artifacts/three_way_g507
 
 The run is single-threaded so that the numbers are reproducible; on a 128-core
@@ -46,7 +46,7 @@ import time
 
 import torch
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../..")), "src"))
 
 from tensorlbm.three_way.interface3d import (  # noqa: E402
     DTYPE,
