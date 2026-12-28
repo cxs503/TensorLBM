@@ -3,7 +3,7 @@
 Produces a machine-checkable JSON report plus publication figures. Results are
 written incrementally so a partially completed run is still auditable.
 
-Usage (see also ``scripts/run_cross_solver_verification.py``)::
+Usage (see also ``benchmarks/cross_validation/p78_n01_cross_solver/run_cross_solver_verification.py``)::
 
     python -m tensorlbm.cross_solver_verification.runner --stage smoke \
         --out artifacts/cross_solver_verification/cross_solver_verification_report.json

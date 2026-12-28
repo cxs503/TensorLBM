@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "base_main": "10f6f02e4a3d3ea2adc99f413494fd68f72b66a7",
+  "base_main_tree": "04210976236b3d4ae58a4a249f46bd35e020cd52",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 121,
+  "tracked_scripts_after": 119,
+  "entries": [
+    {
+      "original_git_blob": "158a4f6786ac01eef85b034c4ab5ba50d9476521",
+      "original_git_mode": "100644",
+      "original_sha256": "9b42e759cfbe0cc938299acb5c9ba391ad7e6ac492f85dad0821f41e81d7d466",
+      "original_bytes": 376,
+      "candidate_sha256": "7da88086a463b277c9d2ae5af469c4771bc55702860f4b572e9713817596831f",
+      "old_path": "scripts/run_cross_solver_verification.py",
+      "new_path": "benchmarks/cross_validation/p78_n01_cross_solver/run_cross_solver_verification.py",
+      "canonical_source": "src/tensorlbm/cross_solver_verification/",
+      "dependencies": [
+        "NumPy",
+        "SciPy",
+        "TensorLBM runtime"
+      ],
+      "command": "python benchmarks/cross_validation/p78_n01_cross_solver/run_cross_solver_verification.py",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/10f6f02e4a3d3ea2adc99f413494fd68f72b66a7/scripts/run_cross_solver_verification.py",
+      "real_cli_probes": [
+        {
+          "args": [
+            "--help"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "7732885d0cb84a063489c26326bdeda7c223058a3170441b9c1f7271910bfb16",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "args": [
+            "--stage",
+            "invalid"
+          ],
+          "exit_code": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "5893ac1134162c039096df57c878d45ab2fa6576113da2fc11c7c9c63d9e35b0"
+        }
+      ]
+    },
+    {
+      "original_git_blob": "af6c1982099257a71793a8585353980b3ff9c60c",
+      "original_git_mode": "100644",
+      "original_sha256": "b89c0c01c28da3aaeff17d0b97082aa8428a1463084c0076a5b04c4b9cf26826",
+      "original_bytes": 6041,
+      "candidate_sha256": "5bf46b2506bc59a8d8dba4a4c735cfb5669f6a879e1cfb40f2149b1128fbb0c8",
+      "old_path": "scripts/run_flettner_validation.py",
+      "new_path": "development/verification/in23_n03_flettner/run_flettner_validation.py",
+      "canonical_source": "src/tensorlbm/rotor_sail/",
+      "dependencies": [
+        "NumPy",
+        "PyTorch",
+        "TensorLBM runtime"
+      ],
+      "command": "python development/verification/in23_n03_flettner/run_flettner_validation.py",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/10f6f02e4a3d3ea2adc99f413494fd68f72b66a7/scripts/run_flettner_validation.py",
+      "real_cli_probes": [
+        {
+          "args": [
+            "--help"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "39a3323b81bc33d69d8a592484d2d8d3de3f8b1fad35b7366beffc389f57f547",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "args": [
+            "case",
+            "--help"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "a8ddcfad6c0086f56bbca104b259e58b9a82751bcd85ffa196e813c6aae0df93",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "args": [
+            "voyage",
+            "--help"
+          ],
+          "exit_code": 0,
+          "stdout_sha256": "1fcbf4bb73c33059b5c94420681985accbeb5594a9bfc567c554b87e85fdcf79",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "args": [
+            "invalid"
+          ],
+          "exit_code": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "ee48725f7cdd7b94a4c6f61c09bebddf8db0a3855818ab5410ac4ac4c5134490"
+        }
+      ]
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "docs/P78_N01_cross_solver_verification.md",
+      "original_git_blob": "3ebde9421879676e8c68f530bfef1d8a1cbb468b",
+      "original_git_mode": "100644",
+      "original_sha256": "794e609ee3cd00cb449bc01ba56e1a29305b011b18f35e9d68191b9086ba98f0",
+      "original_bytes": 11276,
+      "candidate_sha256": "9eed71f58b582fe4e9562f48244b67e790e1fba6f562c278ca7dae4aed74beba",
+      "update": "published command path only"
+    },
+    {
+      "path": "docs/FLETTNER_ROTOR_SAIL_IN23_N03.md",
+      "original_git_blob": "f7f6064232519c7c10ecbf0a21acb700e547a0af",
+      "original_git_mode": "100644",
+      "original_sha256": "2cec372e488bcd9c093d079a64a5e76d8980e5d22307664e237d6f7a0259dc30",
+      "original_bytes": 6187,
+      "candidate_sha256": "5f82ee04eb7a1030144784ae548ac9778d164ab1ace85b868da4f86cfa333a4e",
+      "update": "published command path only"
+    },
+    {
+      "path": "src/tensorlbm/cross_solver_verification/runner.py",
+      "original_git_blob": "ac93bc7fa7cae74534567aa43208ac28830ed1c3",
+      "original_git_mode": "100644",
+      "original_sha256": "063e7ef588085736caee32e2f9ee1459162d997d5a5fa7f94ab0e8e0a86a125a",
+      "original_bytes": 32253,
+      "candidate_sha256": "19e200d011c64d21d19b1cf9d305c564761b8a389ad7906b6f0e3fa23daa274b",
+      "update": "docstring only"
+    },
+    {
+      "path": "tests/test_cross_solver_verification.py",
+      "original_git_blob": "d907cbb5f97306eff496960ab0e9b87081e0245e",
+      "original_git_mode": "100644",
+      "original_sha256": "e68711cc8f276039df36017ff229156c925cc609361181bfb1a81ae1da919b9b",
+      "original_bytes": 8646,
+      "candidate_sha256": "2fe486255e468fc75ce2666ea6238c23041c689b73be1687a02099371a132a4a",
+      "update": "docstring only"
+    }
+  ],
+  "compatibility": {
+    "root_resolution": "Both launchers still resolve the checkout's src directory. Help and argument rejection were executed from outside the checkout with PYTHONPATH unset.",
+    "numerical_bodies": "Executable ASTs match after restoring the checkout-depth expression; source and test edits are docstrings only.",
+    "legacy_external_paths": "Unpinned external references were not observable. The original launchers are retrievable by their immutable URLs.",
+    "report_paths": "Both published report paths and their numerical claims are unchanged."
+  },
+  "historical_evidence_gaps": {
+    "p78_n01": [
+      "artifacts/cross_solver_verification/cross_solver_verification_report.json",
+      "artifacts/cross_solver_verification/run_p78n01/results/",
+      "artifacts/cross_solver_verification/fields/"
+    ],
+    "in23_n03": [
+      "artifacts/flettner_rotor/lam_D20_a2.json"
+    ]
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated"
+}

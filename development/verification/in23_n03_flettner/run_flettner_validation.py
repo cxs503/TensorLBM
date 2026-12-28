@@ -8,7 +8,7 @@ Subcommands
 
 Examples
 --------
-    python scripts/run_flettner_validation.py case --re 200 --diameter-cells 24 \
+    python development/verification/in23_n03_flettner/run_flettner_validation.py case --re 200 --diameter-cells 24 \
         --alpha 2.0 --steps 12000 --warmup 6000 --out artifacts/x.json
 
 The runner is deliberately thin: all physics lives in
@@ -24,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 

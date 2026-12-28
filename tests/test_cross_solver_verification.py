@@ -1,6 +1,6 @@
 """Tests for the cross-solver verification bench (node P78-N01).
 
-Fast checks only (the full benchmark is :mod:`scripts.run_cross_solver_verification`):
+Fast checks only (the full benchmark is ``benchmarks/cross_validation/p78_n01_cross_solver/run_cross_solver_verification.py``):
 
 * the manufactured solution really satisfies the incompressible Navier-Stokes
   equations and its analytic ``curl`` matches finite differences;
