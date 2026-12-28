@@ -1,0 +1,41 @@
+{
+  "scope": "Historical IN49-W3-N04 conjugate heat transfer verification ladder with the published report and archived reporting tools.",
+  "criteria": {
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/audit/m5759/cht_report_md.py",
+    "development/audit/m5759/cht_publish_report.py",
+    "development/audit/m5759/generate_cht_figures.py",
+    "src/tensorlbm/cht_ladder.py",
+    "src/tensorlbm/cht_verification.py",
+    "src/tensorlbm/cht_transient.py",
+    "src/tensorlbm/graetz.py",
+    "tests/test_cht.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/CHT_VERIFICATION_LADDER.md",
+    "development/audit/m5759/README.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/m5759-cht-renderer-2026-12-10.json",
+    "docs/architecture/migrations/historical-cht-and-compressible-timing-tools-2026-12-14.json",
+    "docs/architecture/migrations/cht-and-gas-report-entrypoints-2026-12-28.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The published report is tracked. The original JSON inputs and six figure files are absent from the observed Git tree.",
+    "missing_original_results": [
+      "artifacts/cht/result.json",
+      "artifacts/cht/gates_verified.json",
+      "artifacts/cht/figures/fig1_conduction_1d_3d.png",
+      "artifacts/cht/figures/fig2_annulus_2d.png",
+      "artifacts/cht/figures/fig3_interface_and_negative_control.png",
+      "artifacts/cht/figures/fig4_erf_penetration.png",
+      "artifacts/cht/figures/fig5_graetz.png",
+      "artifacts/cht/figures/fig6_lumped_capacitance.png"
+    ]
+  }
+}

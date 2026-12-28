@@ -1298,6 +1298,11 @@ puts the multiphase survey toolchain beside its original work card. The public
 report and documented probe command retain their paths. The original run tables
 and figures remain absent from Git.
 
+The [CHT and gas-layer report entry-point ledger](migrations/cht-and-gas-report-entrypoints-2026-12-28.json)
+retires two report-only forwarders after checking the direct commands. Both
+published report URLs remain stable. The Benchmark records identify the
+original JSON and figures still required for a complete historical replay.
+
 The [IN39-N06 gas-layer ledger](migrations/in39-n06-gas-layer-tools-2026-12-12.json)
 places the runner and renderer with the case and archives the original publisher.
 The published report and renderer command stay accessible. The registry records
