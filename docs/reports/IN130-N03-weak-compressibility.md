@@ -21,7 +21,7 @@ LBM 用 `p = ρ c_s²`（`c_s = 1/√3`）代替压力泊松方程，因此它�
 3. **误差度量**：形状归一化误差 `δu = max|u_num − u_exact·s|/u_max`，`s` 把解析解缩放到实测最大速度，从而把“质量流偏差”和“形状偏差”分开。
 4. **幂律拟合**：三参数拟合 `δu = v0 + C·Ma^p`（`v0≥0` 为格点滑移造成的Ma 无关离散偏移），对固定 `p` 解线性最小二乘、再细化 `p`。**不做 log 空间偏移扫描**（`v0→min(v)` 时残差取对数发散，会把 p 拖到 0——本节点复现并记录了该失败模式）。同时报原始 log-log 斜率以便看出偏移引起的偏差。
 5. **调度**：所有重算外协方 所双节点流群（loong64）上分片执行，每个 Ma 一个作业，作业内把 BLAS 线程固定为 1（见 ⑤）。
-6. **可复现**：`scripts/run_weak_compressibility_campaign.py --task all`；本轮 Python 3.11.6 (main, May  9 2024, 00:00:00) [GCC 12.3.0 20230508 (Anolis OS 12.3.0-2)]，NumPy 2.4.6，平台 Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38；原始分片 sha256 全部登记在 provenance。
+6. **可复现**：`development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py --task all`；本轮 Python 3.11.6 (main, May  9 2024, 00:00:00) [GCC 12.3.0 20230508 (Anolis OS 12.3.0-2)]，NumPy 2.4.6，平台 Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38；原始分片 sha256 全部登记在 provenance。
 
 ## ③ 计算结果
 
@@ -72,7 +72,7 @@ LBM 用 `p = ρ c_s²`（`c_s = 1/√3`）代替压力泊松方程，因此它�
 
 - 逐条证据（本地线程固定复现）：`Ma=0.05`（τ=0.5173）BGK 第 100 步发散、TRT 第 1300 步、regularised 第 1300 步；`Ma=0.01`（τ=0.5035）BGK/TRT 均在 ~10³ 步内发散。把进出口换成非平衡外推（`bc="extrap"`）后虽能推进到 ~20 个对流时间，但 `Ma=0.2` 在 40 个对流时间后密度波动从 0.042（≈1.05 Ma²，物理）涨到 0.50（非物理），说明存在**慢增长的不稳定模态**；同窗口内 `C_D≈3.0`，比 D=10 阻塞比 12.5% 的文献值（≈1.5）高约 1 倍，也必须在网格/阻塞比研究后才可信。
 - 因此判据 2、5 **不作 PASS 申报**：St/C_D/C_L 的 Ma 独立性在本求解器当前的分辨率-边界条件组合下**无法测量**。这不是“精度差 3%”的问题，而是“测不出来”，必须在满足 `τ≥0.55` 的分辨率（`D ≳ 2.9/Ma` 格，`Ma=0.1` 时约 D≈29、`Ma=0.01` 时约 D≈290）或实现真正的低马赫预条件/正则化边界之后再回归本子面。
-- 可复现：`scripts/run_weak_compressibility_campaign.py --task cylinder --machs <Ma>`。
+- 可复现：`development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py --task cylinder --machs <Ma>`。
 
 ### 3.4 声学滤波（判据 4）
 
@@ -137,6 +137,6 @@ LBM 用 `p = ρ c_s²`（`c_s = 1/√3`）代替压力泊松方程，因此它�
 | 圆柱 Ma=0.01 @Re=100（固定分辨率） | n/a | 可解 | — | 否 —— 需 D∝1/Ma 的分辨率或预条件（未实现） | NOT_SUPPORTED（诚实登记） |
 | 总 δρ/ρ₀（滤波器后，逐字口径） | 1.68e-04 | ≤1e-5 | — | 否 —— 承载物理压力场，见 3.4 | FAIL（条件性缺口，诚实登记） |
 
-**审计链**：全部数字来自 `artifacts/IN130-N03/verification.json`，其 `provenance.raw_files` 给出每个分片 JSON 的 sha256；生成命令 `scripts/run_weak_compressibility_campaign.py --task all` → `development/verification/in130-n03-weak-compressibility/plot_weak_compressibility.py` → 本报告。
+**审计链**：全部数字来自 `artifacts/IN130-N03/verification.json`，其 `provenance.raw_files` 给出每个分片 JSON 的 sha256；生成命令 `development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py --task all` → `development/verification/in130-n03-weak-compressibility/plot_weak_compressibility.py` → 本报告。
 
 *生成时间：2026-11-10T01:19:59*

@@ -671,6 +671,10 @@ The [P35-N3 wave probe study driver ledger](migrations/p35-n3-wave-probe-study-d
 
 The [IN130-N03 report-tool ledger](migrations/in130-report-renderers-2026-12-02.json) archives the two offline renderers, updates the historical local launcher, and records the original artifacts needed for a complete replay.
 
+The [IN130-N03 launcher ledger](migrations/in130-n03-launcher-placement-2026-12-28.json)
+places both shell launchers and the campaign driver beside those renderers. The published report URL
+is stable, and the historical Benchmark record identifies the missing aggregate and source shards.
+
 The [historical import restoration ledger](migrations/restore-historical-import-contracts-2026-12-02.json) fingerprints the recovered mission sources, restores the original test contracts, and separates the m18324 Shan–Chen driver from later evidence.
 
 The [concurrent XVAL evidence ledger](migrations/concurrent-xval-evidence-2026-12-02.json) archives the exact earlier NEBB and wetting evidence, registers the later evidence at its existing paths, and records the fresh CPU cavity baseline failure.

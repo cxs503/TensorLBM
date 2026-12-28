@@ -8,4 +8,14 @@ python development/verification/in130-n03-weak-compressibility/build_weak_compre
   --artifacts "$artifact_dir" --docs-out outputs/in130/report.md --payload-out outputs/in130/report.json
 ```
 
-The recorded `artifacts/IN130-N03/verification.json` and original `raw/` inputs were not recovered from the tracked tree. Keep the published report at its existing URL. The historical launchers and the campaign driver remain in `scripts/` pending complete replay verification.
+The recorded `artifacts/IN130-N03/verification.json` and original `raw/` inputs were not recovered from the tracked tree. Keep the published report at its existing URL.
+
+Run the relocated campaign tools from the repository root.
+
+~~~bash
+PYTHONPATH=src python development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py --help
+bash development/verification/in130-n03-weak-compressibility/run_weak_compressibility_local.sh
+bash development/verification/in130-n03-weak-compressibility/run_weak_compressibility_fixed_re.sh
+~~~
+
+The fixed-Re launcher uses the campaign log directory under logs/in130n03/. The original shards remain unavailable for a full historical replay. The [migration ledger](../../../docs/architecture/migrations/in130-n03-launcher-placement-2026-12-28.json) records the pinned legacy paths and compatibility probes.

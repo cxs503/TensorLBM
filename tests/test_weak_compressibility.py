@@ -2,7 +2,7 @@
 
 All tests run on deliberately tiny grids so that the file stays inside the
 fast CI budget; the *campaign* numbers are produced by
-``scripts/run_weak_compressibility_campaign.py`` on the cluster.
+``development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py`` on the cluster.
 """
 
 from __future__ import annotations

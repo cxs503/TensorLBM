@@ -5,7 +5,7 @@ set -u
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src
 OUT=artifacts/IN130-N03
 mkdir -p "$OUT/raw"
-C="python scripts/run_weak_compressibility_campaign.py"
+C="python development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py"
 LOG=logs/in130n03
 mkdir -p "$LOG"
 

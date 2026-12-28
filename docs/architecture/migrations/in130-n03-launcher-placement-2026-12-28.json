@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "observed_main": "8ef79c21c18854dcf759f81860b2150a142951d1",
+  "observed_main_tree": "21d95cff8fcad22aa6333bf9720869fd4e34ccfd",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 143,
+  "scripts_tracked_files_after": 140,
+  "previous_renderer_placement": "docs/architecture/migrations/in130-report-renderers-2026-12-02.json",
+  "historical_case_manifest": "benchmarks/cross_validation/in130_n03_weak_compressibility_history/benchmark_case.json",
+  "file_moves": [
+    {
+      "old_path": "scripts/run_weak_compressibility_campaign.py",
+      "new_path": "development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "6ed81bbeb29d1aaee174e2ee5f4150dc885e5167",
+      "original_sha256": "c50cee9a976ac22114226a751b0dbbdfa672f16c8c09ddaa478077fd9620a29c",
+      "candidate_sha256": "6acec860c0e01642c5208ef8708932ef8057e51a7d03ef629cd037fa88fbfacc",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/8ef79c21c18854dcf759f81860b2150a142951d1/scripts/run_weak_compressibility_campaign.py"
+    },
+    {
+      "old_path": "scripts/run_weak_compressibility_fixed_re.sh",
+      "new_path": "development/verification/in130-n03-weak-compressibility/run_weak_compressibility_fixed_re.sh",
+      "original_git_mode": "100755",
+      "original_git_blob": "c863937dafd625135cc5da70b4325c2d1334d953",
+      "original_sha256": "169b41125ab1516c7e2d92ad1196743ecfb43b914b2d7e7a084a226b08645280",
+      "candidate_sha256": "0e6bbed2807b474a16caec2085f73bb0b228115c21c276a0f5709ca2732b0731",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/8ef79c21c18854dcf759f81860b2150a142951d1/scripts/run_weak_compressibility_fixed_re.sh"
+    },
+    {
+      "old_path": "scripts/run_weak_compressibility_local.sh",
+      "new_path": "development/verification/in130-n03-weak-compressibility/run_weak_compressibility_local.sh",
+      "original_git_mode": "100644",
+      "original_git_blob": "8167c3040ec531794a95b83a5ad68f7a10b81fe9",
+      "original_sha256": "96d835b3260830ec7889f3133c07f23def5542491ff40e202bffc24331c1a5e3",
+      "candidate_sha256": "4c4258627b856e5055912d234a4cb8906bcd49eba7acd9ce2b9768876b5bdbba",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/8ef79c21c18854dcf759f81860b2150a142951d1/scripts/run_weak_compressibility_local.sh"
+    }
+  ],
+  "consumer_updates": [
+    {
+      "path": "docs/reports/IN130-N03-weak-compressibility.md",
+      "original_sha256": "0d7bf963b5cbc7ffe9b52a73cec5d1bbb02c5703fee0675670b535a4fc16edff",
+      "candidate_sha256": "53d0c38923f30a4cedc6aef304d789d1f4e61bed41044d920bd1a8d623f3b4d1"
+    },
+    {
+      "path": "development/verification/in130-n03-weak-compressibility/build_weak_compressibility_report.py",
+      "original_sha256": "8211cfdc736e1ae9373086a5636703a36c2627984d5728f9a0e37783b3c0b239",
+      "candidate_sha256": "81905923cf0a24673797814dd30fb72a3608c6b8ba7ffeb28eb368dd22043902"
+    },
+    {
+      "path": "tests/test_weak_compressibility.py",
+      "original_sha256": "0d9dec0e5be13c7fe0fe1dc446e0f121ddef8a6fc10c5567977787304983a520",
+      "candidate_sha256": "2b611752e15fca99b04b8a5f6e41fa2fe90e738039a0a4296376218f5bbf7cbc"
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/weak_compressibility.py",
+    "NumPy",
+    "Python",
+    "Bash",
+    "existing offline renderers and logs/in130n03/ for fixed-Re reporting"
+  ],
+  "compatibility": {
+    "working_directory": "repository root",
+    "shell_commands": [
+      "bash development/verification/in130-n03-weak-compressibility/run_weak_compressibility_local.sh",
+      "bash development/verification/in130-n03-weak-compressibility/run_weak_compressibility_fixed_re.sh"
+    ],
+    "python_command": "PYTHONPATH=src python development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py",
+    "external_legacy_path": "External use of the old unpinned cluster command paths remains unverified.",
+    "published_report": "docs/reports/IN130-N03-weak-compressibility.md"
+  },
+  "verification": {
+    "cli_parity": [
+      {
+        "command": "--help",
+        "exit_code": 0,
+        "normalized_stdout_sha256": "714277316fae44e508fb5513875fc21488e05f75c893f88d4e7264215e0c5d7c",
+        "normalization": "Ignore wrapping and the relocated command path in the examples."
+      },
+      {
+        "command": "--task aggregate with original shards absent",
+        "exit_code": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "663fd67fb771c106d671fdc02b3adecf37af5b73e2e7fbc34644dbfdf2780def"
+      }
+    ],
+    "shell_syntax": "bash -n passed on both old and new pairs",
+    "reversible_edits": "Reversing the path substitutions restores original program bytes, shell controls and report text."
+  },
+  "missing_original_outputs": [
+    "artifacts/IN130-N03/verification.json",
+    "artifacts/IN130-N03/raw/"
+  ],
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

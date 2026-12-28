@@ -1,0 +1,32 @@
+{
+  "scope": "Historical IN130-N03 weak-compressibility verification campaign, with its published report, launchers and offline renderers.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py",
+    "development/verification/in130-n03-weak-compressibility/run_weak_compressibility_fixed_re.sh",
+    "development/verification/in130-n03-weak-compressibility/run_weak_compressibility_local.sh",
+    "development/verification/in130-n03-weak-compressibility/build_weak_compressibility_report.py",
+    "development/verification/in130-n03-weak-compressibility/plot_weak_compressibility.py",
+    "src/tensorlbm/weak_compressibility.py",
+    "tests/test_weak_compressibility.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/reports/IN130-N03-weak-compressibility.md",
+    "development/verification/in130-n03-weak-compressibility/README.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/in130-report-renderers-2026-12-02.json",
+    "docs/architecture/migrations/in130-n03-launcher-placement-2026-12-28.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original aggregate JSON and per-Mach raw shards are absent from the observed tracked tree.",
+    "missing_original_results": [
+      "artifacts/IN130-N03/verification.json"
+    ]
+  }
+}

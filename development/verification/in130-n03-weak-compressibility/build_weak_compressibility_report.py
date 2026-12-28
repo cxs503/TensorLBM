@@ -137,7 +137,7 @@ def build_markdown(rec: dict, fig_captions: dict[str, str],
         "同时报原始 log-log 斜率以便看出偏移引起的偏差。\n"
         "5. **调度**：所有重算外协方 所双节点流群（loong64）上分片执行，每个 Ma 一个作业，"
         "作业内把 BLAS 线程固定为 1（见 ⑤）。\n"
-        "6. **可复现**：`scripts/run_weak_compressibility_campaign.py --task all`；"
+        "6. **可复现**：`development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py --task all`；"
         f"本轮 Python {prov.get('python', 'n/a')}，NumPy {prov.get('numpy', 'n/a')}，"
         f"平台 {prov.get('platform', 'n/a')}；原始分片 sha256 全部登记在 provenance。\n"
     )
@@ -263,7 +263,7 @@ def build_markdown(rec: dict, fig_captions: dict[str, str],
             "边界条件组合下**无法测量**。这不是“精度差 3%”的问题，而是“测不出来”，"
             "必须在满足 `τ≥0.55` 的分辨率（`D ≳ 2.9/Ma` 格，`Ma=0.1` 时约 D≈29、`Ma=0.01` 时约 D≈290）"
             "或实现真正的低马赫预条件/正则化边界之后再回归本子面。\n"
-            "- 可复现：`scripts/run_weak_compressibility_campaign.py --task cylinder --machs <Ma>`。\n"
+            "- 可复现：`development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py --task cylinder --machs <Ma>`。\n"
         )
 
     md.append("### 3.4 声学滤波（判据 4）\n")
@@ -370,7 +370,7 @@ def build_markdown(rec: dict, fig_captions: dict[str, str],
     md.append("")
     md.append("**审计链**：全部数字来自 `artifacts/IN130-N03/verification.json`，"
               "其 `provenance.raw_files` 给出每个分片 JSON 的 sha256；"
-              "生成命令 `scripts/run_weak_compressibility_campaign.py --task all` "
+              "生成命令 `development/verification/in130-n03-weak-compressibility/run_weak_compressibility_campaign.py --task all` "
               "→ `development/verification/in130-n03-weak-compressibility/plot_weak_compressibility.py` → 本报告。\n")
     md.append(f"*生成时间：{prov.get('generated_at', time.strftime('%Y-%m-%dT%H:%M:%S'))}*\n")
     return "\n".join(md)
