@@ -44,7 +44,7 @@ python derived_stats.py && python plot_figures.py && python gen_tutorial.py && p
 ## 5. 验证记录
 
 - `python -m pytest -q tests -k "docs or tutorial"` → 7 passed, 1 skipped。
-- `python scripts/check_platform_docs_consistency.py` → `[docs-consistency] OK`。
+- `python tools/check_platform_docs_consistency.py` → `[docs-consistency] OK`。
 - 图件可重生成性：重跑 `plot_figures.py` 后五张 PNG 的 md5 与入库版本逐位一致。
 
 ## [待办]（留给后续班次）

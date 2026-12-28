@@ -14,7 +14,6 @@ on:
     paths:
       - "src/tensorlbm/model_matrix/**"
       - "src/tensorlbm/lbm_step_correct.py"
-      - "scripts/model_matrix_integration.py"
       - "tools/model_matrix_integration.py"
       - "tests/test_model_matrix.py"
       - ".github/workflows/model-matrix-ci.yml"
@@ -23,7 +22,6 @@ on:
     paths:
       - "src/tensorlbm/model_matrix/**"
       - "src/tensorlbm/lbm_step_correct.py"
-      - "scripts/model_matrix_integration.py"
       - "tools/model_matrix_integration.py"
       - "tests/test_model_matrix.py"
       - ".github/workflows/model-matrix-ci.yml"

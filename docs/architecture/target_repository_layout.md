@@ -27,6 +27,11 @@ and [CT pore-scale simulation](../../development/verification/ct_pore_scale_inta
 are preserved under development. Invoke these paths from the repository root
 with `PYTHONPATH=src`; the CT runner accepts an explicit `--output-dir`.
 
+The [workflow forwarder retirement ledger](migrations/workflow-tool-forwarder-retirement-2026-12-28.json)
+records the existing platform documentation check and model-matrix integration commands under
+tools/. The ledger pins the former launchers for historical reports that recorded their original
+invocation and records the updated reproduction commands.
+
 The [Taylor dispersion study ledger](migrations/taylor-dispersion-study-placement-2026-12-28.json)
 places the original periodic-shear research driver under development and indexes its original
 result and figures. The published report path stays stable, and its two driver links now resolve
