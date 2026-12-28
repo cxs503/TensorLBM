@@ -42,6 +42,12 @@ places the original periodic-shear research driver under development and indexes
 result and figures. The published report path stays stable, and its two driver links now resolve
 to the archived command.
 
+The [IN421-W2-N03 transonic launcher ledger](migrations/in421-w2-n03-transonic-placement-2026-12-28.json)
+places the historical runner under development and indexes the original report
+and six figures. The original machine-readable outputs are still missing.
+The campaign uses the KFVS Euler solver and retains its recorded failed and
+withheld comparisons.
+
 The [P219-N03 report-tool ledger](migrations/p219-n03-report-tools-2026-12-27.json)
 places the historical renderer and publisher under development. The report and
 four published images retain their paths and bytes. The archived payload can

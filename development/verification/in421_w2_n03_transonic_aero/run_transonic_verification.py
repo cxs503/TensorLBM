@@ -25,7 +25,7 @@ docs/figures/in421_w2_n03_*.png
 
 Usage
 -----
-    PYTHONPATH=src python scripts/run_transonic_verification.py [--workers 12] [--quick]
+    PYTHONPATH=src python development/verification/in421_w2_n03_transonic_aero/run_transonic_verification.py [--workers 12] [--quick]
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
 
 import matplotlib  # noqa: E402

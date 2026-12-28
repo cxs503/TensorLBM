@@ -2,7 +2,7 @@
 
 **节点**：IN421-W2-N03（物理域，TensorLBM） **判据**：机器可算 6 项（a–f）
 **新增模块**：`src/tensorlbm/compressible/transonic_aero.py`（判据库）
-**新增脚本**：`scripts/run_transonic_verification.py`（V1–V8 全矩阵）
+**历史复现脚本**：[IN421-W2-N03 验证入口](../development/verification/in421_w2_n03_transonic_aero/run_transonic_verification.py)（V1–V8 全矩阵）
 **改造模块**：`src/tensorlbm/compressible/kinetic_flux.py`（网格/壁面缺陷修复）
 **单测**：`tests/test_compressible_transonic_aero.py`（21 项，全绿）
 **产物**：`artifacts/compressible_aero/in421_w2_n03/results.json`、`lift_sweep.csv`、
@@ -309,9 +309,9 @@ Ma=0.85 算例的 C_D 在 6000→14000 步内仍缓慢下降（0.0525→0.0484�
 
 ```bash
 # 全矩阵（25 算例 + 2 楔形，14 进程，约 20 min）
-PYTHONPATH=src python scripts/run_transonic_verification.py --workers 14
+PYTHONPATH=src python development/verification/in421_w2_n03_transonic_aero/run_transonic_verification.py --workers 14
 # 快速冒烟（1200 步、单网格）
-PYTHONPATH=src python scripts/run_transonic_verification.py --quick
+PYTHONPATH=src python development/verification/in421_w2_n03_transonic_aero/run_transonic_verification.py --quick
 # 单测（21 项）
 PYTHONPATH=src python -m pytest tests/test_compressible_transonic_aero.py -q
 # 既有 KFVS 回归（24 项）

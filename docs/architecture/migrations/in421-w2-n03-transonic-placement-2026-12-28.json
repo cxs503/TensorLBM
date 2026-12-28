@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "observed_main": "8ef79c21c18854dcf759f81860b2150a142951d1",
+  "observed_main_tree": "21d95cff8fcad22aa6333bf9720869fd4e34ccfd",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 143,
+  "scripts_tracked_files_after": 142,
+  "historical_case_manifest": "benchmarks/cross_validation/in421_w2_n03_transonic_aero/benchmark_case.json",
+  "file_moves": [
+    {
+      "old_path": "scripts/run_transonic_verification.py",
+      "new_path": "development/verification/in421_w2_n03_transonic_aero/run_transonic_verification.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "c588878ea3b95e4e73a67dd01915c24d0ddd36d3",
+      "original_sha256": "b006b454cad6cad5de65842f181aa922ba6ae8a6cc70ea53e85ff5dd8e52d644",
+      "candidate_sha256": "25b085c5afe4d5829894af8d26224f7803b2a98f315794e4389ab727d16197c5",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/8ef79c21c18854dcf759f81860b2150a142951d1/scripts/run_transonic_verification.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/IN421_W2_N03_TRANSONIC_AERO.md",
+    "original_git_mode": "100644",
+    "original_git_blob": "3c31524dba7a678bd3151c8c4369fd7259fe9eac",
+    "original_sha256": "26ce0f536784595b3e983d8166f43a5d0091d3edaa04b2ce854c2caca3b3afe0",
+    "candidate_sha256": "8db0e72da0b5592b544a4e0b05f0e7a82d558e67d54d33457db1a781f551942a"
+  },
+  "published_figures": {
+    "docs/figures/in421_w2_n03_boom.png": {
+      "original_git_mode": "100644",
+      "original_git_blob": "e8284075d66665b3a76eb07d55718b929ad76573",
+      "original_sha256": "134b7a2152095944f652b077becefd432b97c5e3274fefdadcc36786a224dca8"
+    },
+    "docs/figures/in421_w2_n03_cp.png": {
+      "original_git_mode": "100644",
+      "original_git_blob": "0b3876695111509f6a7af415af96b66c74690ec9",
+      "original_sha256": "9660607377b25906cc49f246753d7813eafd44475b1dfa22a1e9b59204c0ad62"
+    },
+    "docs/figures/in421_w2_n03_dragrise.png": {
+      "original_git_mode": "100644",
+      "original_git_blob": "dcc59bbe61cc965fe5ad59ccf028a7386b5d490e",
+      "original_sha256": "f6948db9c13025e8bd450ce55e40ada8d46bf1dbc6e1d4d21324ec67bd3859b0"
+    },
+    "docs/figures/in421_w2_n03_entropy.png": {
+      "original_git_mode": "100644",
+      "original_git_blob": "da96cfe812e6b6d36ef3734f9f4e99433c93354c",
+      "original_sha256": "e66c63dac2d85183f40f5e327b73d39e128c2291a2d4e3d2ad0226572e9c1142"
+    },
+    "docs/figures/in421_w2_n03_gci.png": {
+      "original_git_mode": "100644",
+      "original_git_blob": "b98cddc5564f88a606b297faa0e07a31489f8619",
+      "original_sha256": "8b245e6a34b8688d467db4558966f6364110f7a6e311a68557af4b79d815a517"
+    },
+    "docs/figures/in421_w2_n03_lift.png": {
+      "original_git_mode": "100644",
+      "original_git_blob": "86cbb2769d231ecb3d47f804202b1ea5b51daa01",
+      "original_sha256": "ef9a5045def92089db8e80b4424588e085ef81218590b420002f7753e80fd5ea"
+    }
+  },
+  "dependencies": [
+    "Python",
+    "NumPy",
+    "Matplotlib (Agg)",
+    "src/tensorlbm/compressible/transonic_aero.py",
+    "src/tensorlbm/compressible/kinetic_flux.py"
+  ],
+  "compatibility": {
+    "working_directory": "repository root",
+    "command": "PYTHONPATH=src python development/verification/in421_w2_n03_transonic_aero/run_transonic_verification.py",
+    "arguments": [
+      "--workers",
+      "--quick",
+      "--skip-fields"
+    ],
+    "artifact_directory": "artifacts/compressible_aero/in421_w2_n03",
+    "figure_directory": "docs/figures",
+    "tracked_callers": "The tracked report now links to the relocated command. The owner-wide GitHub code search found only the original launcher and the report.",
+    "external_legacy_path": "Untracked external uses of the unpinned original command are unverified. The original command is preserved at the pinned Git revision."
+  },
+  "verification": {
+    "cli_parity": [
+      {
+        "arguments": [
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "c7c90a58945d433de0973aa8ebe56f486544a8aad27e855ef807f77eca4a2ad1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "arguments": [
+          "--workers",
+          "bad"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "31f1e5d8f8c316acf6c25cf9c670f22f0952446e8a2f8d843bd10d3e5ac7b6bf"
+      }
+    ],
+    "output_directories": "Both paths created their original repository-relative output directories in isolated checkouts. Neither test emitted JSON, CSV or figures.",
+    "reversible_edits": "Reversing the usage path and the repository-parent lookup restores every original runner byte."
+  },
+  "missing_original_outputs": [
+    "artifacts/compressible_aero/in421_w2_n03/results.json",
+    "artifacts/compressible_aero/in421_w2_n03/lift_sweep.csv",
+    "artifacts/compressible_aero/in421_w2_n03/shock_and_boom.csv"
+  ],
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}
