@@ -94,7 +94,7 @@ invalid point; plotting it would misrepresent the result.
 
 - **Primary sticking point — BGK instability at the physical Re.** The
   physical Reynolds number at Fr = 0.2 is Re = 5.025e6, which gives a lattice
-  kinematic viscosity `nu = u_in*L/Re = 7.2e-4` (lattice units) and
+  kinematic viscosity `nu = u_in*L/Re = 7.2e-7` (lattice units) and
   `tau = 0.5 + 3*nu = 0.500002`. The BGK collision at `tau = 0.500002` is at
   the stability limit; the L=60 run diverges to NaN at step ~1500. This is a
   **solver-stability** failure, not a convergence failure: the field is finite
@@ -106,10 +106,14 @@ invalid point; plotting it would misrepresent the result.
   cites Re ~ 1e7; the model-scale Fr = 0.2 speed gives Re = 5.025e6). The
   laminar boundary layer at this Re is ~ L/sqrt(Re) = 0.027 lattice units
   (L = 60), far below one cell, so the grid cannot resolve it. The task brief
-  notes the prior in-repo L=60 laminar result (at the stable default Re = 1000)
-  was ~1.9x the experimental value; that overprediction is the laminar-vs-
-  turbulent + under-resolved-boundary-layer gap, and it is the motivation for
-  the follow-on turbulence-closure agenda item.
+  cites a prior in-repo L=60 laminar result (at the stable default Re = 1000)
+  of ~1.9x the experimental value. **No in-repo artifact backs that figure**
+  (the cross-model review, PR #3952, found none: the in-repo Re=1000 family
+  and the smooth-boundary arms do not give 1.9x the experimental
+  Ct = 0.00315); it is an unsourced estimate from the task brief and is
+  **not used as a conclusion** here. The qualitative laminar-vs-turbulent +
+  under-resolved-boundary-layer gap remains the motivation for the follow-on
+  turbulence-closure agenda item.
 - **Tier choice.** L = 120 (the suggested second tier) cannot converge in the
   CPU budget (~0.3 flow-throughs in 15 min); L = 80 was chosen instead (same
   resolution). This is a deviation from the task's suggested tiers, documented
@@ -118,6 +122,22 @@ invalid point; plotting it would misrepresent the result.
 - **Compute-lane note.** The platform compute gate (owner 2026-11-13) requires
   heavy compute to be queued on a lane node; the CPU tier ran on a lane node
   (16 cores), not in the agent container, as the gate mandates.
+- **Documentation alignment (W1-AG-11-FIX, this revision).** Per the
+  cross-model review (PR #3952): (a) the case README's "Reproduction" section
+  claimed a second-process reproduction that was never run; it now says so
+  and points to the review's two bit-for-bit identical re-runs. (b) The ~1.9x
+  overprediction figure (task brief, prior L=60 laminar result at Re = 1000)
+  has no in-repo artifact behind it; both occurrences are now marked as an
+  unsourced estimate, not a conclusion. (c) The intermediate value
+  `nu = 7.2e-4` in the first bullet of this section was a typo for
+  `7.2e-7` (0.5 + 3*7.2e-4 would be 0.50216, not the solver's
+  tau = 0.500002); the committed data (tau, fx history) are unchanged.
+  (d) `run.py --route` still carries the stale default tiers
+  (L=60/4500 + L=120/560) while `run.sh` and this report use L=60/4000 +
+  L=80/7000; the code is out of scope for this documentation fix.
+  (e) `docs/suboff_smooth_boundary.md` §8 repeats the unsourced ~1.9x
+  figure; that file is outside this task's scope and is flagged for a
+  follow-up.
 
 ## ⑥ 误差判定 (error verdict)
 
@@ -130,8 +150,9 @@ attribution is clear:
    Re = 5.025e6 (`tau = 0.500002`); the field diverges to NaN.
 2. **Physics gap**: even if stable, the route is laminar while the reference is
    turbulent at Re ~ 5e6; the boundary layer is under-resolved on the
-   available grids. The prior in-repo L=60 laminar result (stable Re = 1000)
-   overpredicted the experimental Ct by ~1.9x, consistent with this gap.
+   available grids. (The task brief's ~1.9x overprediction figure for the
+   prior in-repo L=60 laminar result at Re = 1000 has no in-repo artifact
+   behind it and is not used as a conclusion; see ⑤.)
 
 **Not done** (honest scope): the L=80 second tier, the two-tier mesh trend,
 and the second-process reproduction were not run (tier 1 diverged; the same
