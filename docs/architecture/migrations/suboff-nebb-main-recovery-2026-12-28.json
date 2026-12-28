@@ -112,5 +112,13 @@
     "path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared.json",
     "scope": "The new case cites the existing steady-follow-up artifact without adding a second ownership claim.",
     "regression_check": "test_remaining_xval_rounds_preserve_protocols_and_shared_bundle"
+  },
+  "next_main_snapshot": {
+    "previous_candidate": "e17133069ca6462949d9be16be51dfaf4b9d26e3",
+    "commit": "ec6ad372c913a484dded9e8de7f334b9d59f1680",
+    "tree": "c6f201859862d1ff7b0f49ec6a27cfef6940fd37",
+    "pr": 3952,
+    "repository_governance_run": 52333987400,
+    "review_ownership_ledger": "docs/architecture/migrations/suboff-fr02-evidence-ownership-2026-12-28.json"
   }
 }

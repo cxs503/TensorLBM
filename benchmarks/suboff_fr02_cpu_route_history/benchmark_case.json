@@ -8,8 +8,13 @@
     "relative_tolerance_pct": 15,
     "Ct_comparison": "not_evaluable_no_finite_tail",
     "L80_second_tier": "not_run",
-    "independent_repeat": "not_run",
-    "current_scientific_acceptance": "not_evaluated"
+    "current_scientific_acceptance": "not_evaluated",
+    "original_4000_step_repeat": "not_run",
+    "review_1600_step_repeats": {
+      "processes_reported": 2,
+      "outcome": "reported_non_finite_force_at_1600",
+      "raw_review_traces": "not_tracked"
+    }
   },
   "source": [
     "examples/suboff_fr02_solver_route/run.py",
@@ -19,13 +24,15 @@
   "config": [],
   "documentation": [
     "docs/research/REPORT_W1P-AG-11.md",
-    "examples/suboff_fr02_solver_route/README.md"
+    "examples/suboff_fr02_solver_route/README.md",
+    "docs/research/REVIEW_W1-AG-11.md"
   ],
   "reference_files": [],
   "results": [
     "docs/evidence/w1p11/L60_Re5.025e6_fx_history.txt"
   ],
   "evidence": [
-    "docs/architecture/migrations/suboff-fr02-evidence-ownership-2026-12-28.json"
+    "docs/architecture/migrations/suboff-fr02-evidence-ownership-2026-12-28.json",
+    "docs/research/review_w1_ag11.json"
   ]
 }

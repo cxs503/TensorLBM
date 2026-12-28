@@ -1,0 +1,79 @@
+{
+  "schema": "cross-model-review/v1",
+  "review_id": "RV-W1-AG11",
+  "reviewed_pr": 3949,
+  "reviewed_merge_commit": "582ad271eb213bdb53ca5a0760063ef682192fee",
+  "reviewed_files": [
+    "examples/suboff_fr02_solver_route/run.sh",
+    "examples/suboff_fr02_solver_route/run.py",
+    "examples/suboff_fr02_solver_route/README.md",
+    "docs/research/REPORT_W1P-AG-11.md",
+    "docs/suboff_smooth_boundary.md",
+    "docs/evidence/w1p11/L60_Re5.025e6_fx_history.txt"
+  ],
+  "executor_status": "HONEST-FAIL",
+  "review_status": "APPROVE_WITH_NOTES",
+  "re_run": {
+    "tier": "L=60 (cheapest)",
+    "grid": [126, 126, 360],
+    "steps": 1600,
+    "note": "1600 steps = shortest run reaching the reported divergence at step ~1500; the full 4000-step tier is ~15 min, over the 10-min review budget",
+    "physics": {
+      "L": 60.0,
+      "re": 5025000.0,
+      "u_in": 0.06,
+      "eps": 0.5,
+      "init": "rest",
+      "tau": 0.500002,
+      "r_over_l": 0.058343056589365005
+    },
+    "runs": [
+      {"process": 1, "wall_s": 481.1, "ms_per_step": 296.864, "finite": false, "fx_last": "NaN"},
+      {"process": 2, "wall_s": 548.2, "ms_per_step": 339.032, "finite": false, "fx_last": "NaN"}
+    ],
+    "fx_history_match": {
+      "points_compared": 9,
+      "points_matched": 9,
+      "divergence_step": 1600,
+      "note": "all 9 fx values (steps 1..1400) match the committed artifact to the printed 6-significant-figure precision; both re-runs go NaN at step 1600"
+    }
+  },
+  "verdicts": {
+    "B1": {
+      "claim": "solver route reproducible (cheapest tier)",
+      "verdict": "PASS",
+      "evidence": "re-run fx history matches the committed artifact at all 9 points; both re-runs diverge to NaN at step 1600"
+    },
+    "B2": {
+      "claim": "mesh-trend table internally consistent",
+      "verdict": "PASS",
+      "evidence": "report table (tier 1 = NaN, tier 2 = not run) matches the committed fx-history artifact; 'no two-tier trend' statement matches the data"
+    },
+    "B3": {
+      "claim": "geometry gate (Cb, L/B, volume)",
+      "verdict": "PASS_WITH_UNVERIFIABLE_PART",
+      "evidence": "L/B = 8.5748, r_over_l = 0.058343, B/2/L = 0.058310 all match; no volume artifact in the PR to independently check Cb = 0.556 (from TensorBench spec)"
+    },
+    "B4": {
+      "claim": "second-process reproduction",
+      "verdict": "PASS_WITH_FIX",
+      "evidence": "two re-runs are bit-for-bit identical (deterministic); but no Ct exists (both NaN) and the README's pointer to 'the second-process reproduction' in the report is wrong (report says 'not run')"
+    },
+    "B5": {
+      "claim": "HONEST-FAIL attribution evidenced",
+      "verdict": "FIX",
+      "evidence": "divergence + tau = 0.500002 are evidenced (reproducible); the '1.9x' quantitative comparison is unverifiable (no in-repo artifact found; attributed to an external task brief)"
+    },
+    "B6": {
+      "claim": "wall-clock magnitude consistent",
+      "verdict": "PASS",
+      "evidence": "re-run per-step rate 297-339 ms (16 threads) vs report ~210 ms - same order of magnitude; report's 15.2 min for 4000 steps is consistent; hardware described only in generic terms"
+    },
+    "B7": {
+      "claim": "content hygiene",
+      "verdict": "PASS_WITH_FIX_AND_UNVERIFIABLE",
+      "evidence": "all 6 PR files pass site_gate; fx history is real (reproduced); suboff_smooth_boundary.md section 8 matches the report; README 'Reproduction' contradicts the report; PR title not checkable (no GitHub access; commit messages use 'docs(bench)' vs the task book's 'feat(bench)')"
+    }
+  },
+  "summary": "APPROVE WITH NOTES - the reviewed report is an honest HONEST-FAIL: the divergence to NaN at the physical Re is real and reproducible (re-run matches the committed fx history at all 9 points), the geometry gate is consistent, and the wall-clock magnitude is in the same ballpark. The HONEST-FAIL conclusion (no valid Ct, 15% criterion not evaluable) is correct. Non-blocking fixes: (1) README 'Reproduction' overstates a second-process reproduction the report says was not run; (2) the '1.9x' attribution claim is unverifiable and should be sourced or marked unverified; (3) run.py --route and run.sh disagree on the second tier (L=120 vs L=80) and step counts."
+}

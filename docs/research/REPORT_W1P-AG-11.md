@@ -1,8 +1,8 @@
 # [锚点=W1P-AG-11] SUBOFF Fr=0.2 resistance case — solver route, mesh trend, wall clock
 
 Status: **HONEST-FAIL** — the solver route is built and pinned, but the
-physical-Re run diverges; no valid Ct, no two-tier trend, no second-process
-reproduction. Attribution is clear (laminar BGK unstable at Re = 5.025e6; the
+original physical-Re run diverged. It produced no valid Ct, no two-tier
+trend and no full 4000-step repeat. Attribution is clear (laminar BGK unstable at Re = 5.025e6; the
 real flow is turbulent).
 
 ## ① 案例介绍 (case)
@@ -105,11 +105,8 @@ invalid point; plotting it would misrepresent the result.
   experimental reference is a **turbulent** flow at Re ~ 5e6 (the task brief
   cites Re ~ 1e7; the model-scale Fr = 0.2 speed gives Re = 5.025e6). The
   laminar boundary layer at this Re is ~ L/sqrt(Re) = 0.027 lattice units
-  (L = 60), far below one cell, so the grid cannot resolve it. The task brief
-  notes the prior in-repo L=60 laminar result (at the stable default Re = 1000)
-  was ~1.9x the experimental value; that overprediction is the laminar-vs-
-  turbulent + under-resolved-boundary-layer gap, and it is the motivation for
-  the follow-on turbulence-closure agenda item.
+  (L = 60), far below one cell, so the grid cannot resolve it. A turbulence
+  closure remains a follow-on investigation.
 - **Tier choice.** L = 120 (the suggested second tier) cannot converge in the
   CPU budget (~0.3 flow-throughs in 15 min); L = 80 was chosen instead (same
   resolution). This is a deviation from the task's suggested tiers, documented
@@ -130,12 +127,14 @@ attribution is clear:
    Re = 5.025e6 (`tau = 0.500002`); the field diverges to NaN.
 2. **Physics gap**: even if stable, the route is laminar while the reference is
    turbulent at Re ~ 5e6; the boundary layer is under-resolved on the
-   available grids. The prior in-repo L=60 laminar result (stable Re = 1000)
-   overpredicted the experimental Ct by ~1.9x, consistent with this gap.
+   available grids. The task brief cited an approximately 1.9x comparison at
+   Re = 1000. Its underlying artifact was unavailable to the independent review.
 
-**Not done** (honest scope): the L=80 second tier, the two-tier mesh trend,
-and the second-process reproduction were not run (tier 1 diverged; the same
-instability would affect tier 2). The solver route files
+**Original run scope.** The L=80 second tier, two-tier mesh trend and full
+4000-step repeat were not run. The [subsequent review](REVIEW_W1-AG-11.md)
+reports two independent L=60 runs truncated at 1600 steps. Both reported
+non-finite force at the final sample. The review JSON records those summaries.
+The per-process raw traces are unavailable in the tracked delivery. The solver route files
 (`examples/suboff_fr02_solver_route/{run.py,run.sh,README.md}`) are committed
 and pinned; a follow-on task should (a) add a turbulence closure or a
 higher-order / implicit collision to stabilise the physical-Re run, and (b)

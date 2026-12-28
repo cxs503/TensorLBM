@@ -75,5 +75,7 @@ The two-tier `trend.json` collects both tiers for the mesh refinement trend.
 
 The shell launcher uses L=60/L=80. The Python `--route` preset uses
 L=60/L=120 with a different step budget. Use explicit single-tier arguments
-when matching a recorded run. The second-process reproduction was not run.
-See the [recorded result and pinned revision](../../docs/research/REPORT_W1P-AG-11.md).
+when matching a recorded run. The full 4000-step tier was not repeated.
+The [subsequent review](../../docs/research/REVIEW_W1-AG-11.md) reports two
+1600-step runs at L=60 that reproduced the non-finite force sample. See
+the [recorded result and pinned revision](../../docs/research/REPORT_W1P-AG-11.md).

@@ -55,25 +55,25 @@
       "path": "docs/research/REPORT_W1P-AG-11.md",
       "original_git_blob": "259adf2a69dbafacfa2ebbb7aca69d2d1b182aec",
       "original_sha256": "a4a1898bf9038411a43ddb3c0b382892910150dcc0020310b9909f3ac67505bd",
-      "candidate_sha256": "3de827387a79dacd649e5e361e8049b46f4d6913ede35969284c41f7b7586bc2"
+      "candidate_sha256": "5f82f27e871fb8946953864977163df37f1d73c492957d2e2678621380f09227"
     },
     {
       "path": "examples/suboff_fr02_solver_route/README.md",
       "original_git_blob": "12c2f7f172221e27f11c1e7ad8963c04127f50f0",
       "original_sha256": "56b6fa485032dd0c38a78ecf28dd890c20fe0b0232f72c444e3f87e914703364",
-      "candidate_sha256": "75ecefc8bea96343e9373b6e8af025c7ec002fdfedb96f20cbe5715d5b0372d4"
+      "candidate_sha256": "872b483890385b85d04fc983aa431e79bb2850a9400c2b2c5b7532db829cdcf1"
     },
     {
       "path": "docs/suboff_smooth_boundary.md",
       "original_git_blob": "a129e7fddf92a5932544af34332579df465a134a",
       "original_sha256": "7ada3b7b90fe7f091bf5903626f5702ae66d92f661b83fbdc6c20e7c816beff4",
-      "candidate_sha256": "ec41f32e70a0a9cc28c283d80b0bed33240974db0dfb14848d7e45a82924eb24"
+      "candidate_sha256": "086330a14ddecf852dfda63d315e338f8c91105925a4952f24932ea8bdbdf4dd"
     },
     {
       "path": "docs/architecture/target_repository_layout.md",
       "original_git_blob": "849c40f7a7a93832a57c8625a0d91249c8c05e4e",
       "original_sha256": "9610eb1719799b25ae6dd939e95876d0d2ff3fa225cebb666b971ed4176b048e",
-      "candidate_sha256": "a617b91c4070264c834ccaa693fdf0b234c3ef1d892db8dd6d47db27eb1ae12f"
+      "candidate_sha256": "aae1ca6349a2e18e4dcffe5e5106fac83abc42c293948e493f6987bfa612a33a"
     }
   ],
   "runtime_and_compatibility": {
@@ -85,7 +85,7 @@
     "historical_missing_runs": [
       "L80 second tier",
       "two-tier mesh trend",
-      "second-process repeat"
+      "full 4000-step repeat"
     ],
     "retained_roots": "scripts/ still contains cluster entry points. models/ still needs original SUBOFF inference-input compatibility verification."
   },
@@ -110,5 +110,28 @@
     "exact_head_full_ci_observed": "in_progress"
   },
   "scientific_replay": "not_run",
-  "current_scientific_acceptance": "not_evaluated"
+  "current_scientific_acceptance": "not_evaluated",
+  "subsequent_review": {
+    "pr": 3952,
+    "merged_main": "ec6ad372c913a484dded9e8de7f334b9d59f1680",
+    "observed_main_tree": "c6f201859862d1ff7b0f49ec6a27cfef6940fd37",
+    "source_artifacts": [
+      {
+        "path": "docs/research/REVIEW_W1-AG-11.md",
+        "git_blob": "ebedbe9ca3735a2162d5c25b678b689e51e545c1",
+        "sha256": "22ab657b2cdc01cf895aa8cd90476419a6af7677709b720b31f267ec22e50627"
+      },
+      {
+        "path": "docs/research/review_w1_ag11.json",
+        "git_blob": "109f223c67b6e0239d5c1c13a180722a05ce864f",
+        "sha256": "437973034cbc155aada4c7f2d87b3ca19be34f2ccce6b36e077c3e0d83fee4b4"
+      }
+    ],
+    "reported_processes": 2,
+    "steps_per_process": 1600,
+    "first_non_finite_sample_step": 1600,
+    "original_history_scope": "The nine compared rows comprise eight finite samples and the first non-finite sample.",
+    "available_evidence": "Tracked report and JSON summaries. No per-process raw traces or original 4000-step repeat tracked.",
+    "receipt_role": "Review evidence only. The original failed force history remains the case result."
+  }
 }
