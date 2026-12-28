@@ -1,0 +1,30 @@
+{
+  "code": "LBM-CYL-ADDED-MASS",
+  "title": "2D cylinder added mass in inviscid potential flow: C_a vs the exact doublet result C_a=1",
+  "physics": "A 2D circular cylinder is impulsively started from rest to a constant velocity U_0 in the x-direction in an inviscid fluid. The added-mass coefficient C_a = m_added / (rho * pi * R^2) is measured from the force-impulse integral during the acceleration phase and compared to the exact potential-flow (doublet) value C_a = 1. This probes whether the LBM captures the virtual mass of a curved body.",
+  "params": {
+    "R": 8,
+    "tau": 10.0,
+    "L_box": 128,
+    "force": "Ladd (1994) momentum-exchange force with moving-wall correction",
+    "metric": "C_a = |impulse_x| / (rho * pi * R^2 * U_0)",
+    "lattice": "D2Q9",
+    "n_steps": 2000,
+    "collision": "BGK (large tau, inviscid limit)",
+    "U_0": 0.001,
+    "acc_steps": 50,
+    "boundary": "bounce-back (stationary) / bounce_back_moving_wall (moving cylinder)",
+    "streaming": "periodic"
+  },
+  "ref": {
+    "C_a": 1.0,
+    "source": "Exact inviscid potential flow (doublet) around a 2D cylinder in an UNBOUNDED fluid: added mass per unit length = rho * pi * R^2 = displaced mass, so C_a = 1",
+    "locator": "Lamb, Hydrodynamics, art.92; Landau & Lifshitz, Fluid Mechanics, §11 (added mass of a cylinder)",
+    "quantity": "C_a (added-mass coefficient, 2D cylinder, free-space limit)"
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "C_a vs exact doublet value 1.0"
+  },
+  "notes": "Geometry corrected from R=8, L=16 (singular: cylinder diameter = box size) to R=8, L=128 (R/L=0.0625, approaching free-space limit). The free-space doublet reference C_a=1 assumes an unbounded domain; periodic confinement corrections decay as (R/L)^2."
+}

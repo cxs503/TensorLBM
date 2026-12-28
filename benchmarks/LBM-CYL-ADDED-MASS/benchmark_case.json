@@ -1,0 +1,29 @@
+{
+  "scope": "Historical competing cylinder added-mass R3 records, differing runner objects and reference contracts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-CYL-ADDED-MASS/run.py",
+    "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/run.py.txt"
+  ],
+  "config": [
+    "benchmarks/LBM-CYL-ADDED-MASS/case.json",
+    "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-CYL-ADDED-MASS/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-CYL-ADDED-MASS/results.json",
+    "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/results.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-CYL-ADDED-MASS/audit.json",
+    "benchmarks/LBM-CYL-ADDED-MASS/verdict.json",
+    "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/audit.json",
+    "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/verdict.json",
+    "docs/architecture/migrations/cylinder-added-mass-r3-competing-reviews-2026-12-28.json"
+  ]
+}

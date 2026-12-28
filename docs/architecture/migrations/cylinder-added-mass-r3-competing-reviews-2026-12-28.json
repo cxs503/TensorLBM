@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "main_commit": "cfeeb9707165320e93cc566f2c02a5727f76edac",
+  "main_tree": "9870d27382cc0fc74a67945f625a098ccc9a8a63",
+  "main_pr": 3927,
+  "archived_review_pr": 3925,
+  "archived_review_head": "2da23c9efaf69ad5a98b6b1e27201028b3747106",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_files_before": 157,
+  "scripts_files_after": 157,
+  "shared_parameters": {
+    "R": 8,
+    "L_box": 128,
+    "tau": 10.0,
+    "steps": 2000,
+    "U_0": 0.001,
+    "acc_steps": 50
+  },
+  "main_reported": {
+    "added_mass_C_a": 3.6209104114974364,
+    "reference_C_a": 3.6209,
+    "reference_origin": "same LBM sweep"
+  },
+  "archived_reported": {
+    "added_mass_C_a": 1.136397031993855,
+    "reference_C_a": 1.0,
+    "reference_origin": "unbounded inviscid doublet reference"
+  },
+  "missing_from_archived_review_tree": [
+    "benchmarks/LBM-CYL-ADDED-MASS/force_history.png"
+  ],
+  "entries": [
+    {
+      "source_commit": "cfeeb9707165320e93cc566f2c02a5727f76edac",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/audit.json",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/audit.json",
+      "git_blob": "6886dec8f2b9ade9994c0c913a15430dc40f6b0c",
+      "mode": "100644",
+      "sha256": "5446a36575ca894887b3069a4fc8ee470894533ee6ff218795da3f559a109ea8",
+      "length_bytes": 1440,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/cfeeb9707165320e93cc566f2c02a5727f76edac/benchmarks/LBM-CYL-ADDED-MASS/audit.json"
+    },
+    {
+      "source_commit": "cfeeb9707165320e93cc566f2c02a5727f76edac",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/case.json",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/case.json",
+      "git_blob": "2248a38d632aba8a5bc3c9745ce6f91981717bc4",
+      "mode": "100644",
+      "sha256": "5d6b4219676fc9a0d6861389ee5ec49de3f33e8855e645d163c197d04cfcc416",
+      "length_bytes": 1238,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/cfeeb9707165320e93cc566f2c02a5727f76edac/benchmarks/LBM-CYL-ADDED-MASS/case.json"
+    },
+    {
+      "source_commit": "cfeeb9707165320e93cc566f2c02a5727f76edac",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/results.json",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/results.json",
+      "git_blob": "f1687ac3a522b3fb2455d23946c9269ececd56de",
+      "mode": "100644",
+      "sha256": "a3bbc22d452371afd0421003f40d4d300901835aa68efc0bc9b9ce41417fec20",
+      "length_bytes": 110341,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/cfeeb9707165320e93cc566f2c02a5727f76edac/benchmarks/LBM-CYL-ADDED-MASS/results.json"
+    },
+    {
+      "source_commit": "cfeeb9707165320e93cc566f2c02a5727f76edac",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/run.py",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/run.py",
+      "git_blob": "428a062b57fbf75da86f1e194ca66261b4845c41",
+      "mode": "100644",
+      "sha256": "b279ce26f158503104c8771ea8fabe8977bb9abda5b96c6e4fe058e603aba740",
+      "length_bytes": 9335,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/cfeeb9707165320e93cc566f2c02a5727f76edac/benchmarks/LBM-CYL-ADDED-MASS/run.py"
+    },
+    {
+      "source_commit": "cfeeb9707165320e93cc566f2c02a5727f76edac",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/verdict.json",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/verdict.json",
+      "git_blob": "0e4be869c838dd4fcbd1b02e68ed638f86439fb3",
+      "mode": "100644",
+      "sha256": "3f9cb9fee55f50e0a92e6db5cda5a161493e9c3441d3a747a993d2406c5e2f58",
+      "length_bytes": 2975,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/cfeeb9707165320e93cc566f2c02a5727f76edac/benchmarks/LBM-CYL-ADDED-MASS/verdict.json"
+    },
+    {
+      "source_commit": "2da23c9efaf69ad5a98b6b1e27201028b3747106",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/audit.json",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/audit.json",
+      "git_blob": "531c6ad550ecc6c26cc8378f510f0962300751b2",
+      "mode": "100644",
+      "sha256": "5e7e73afc30bb9c93ccdbf26ee36e87eaf0e9af1179ca7ccde9518618b6553d6",
+      "length_bytes": 5215,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/2da23c9efaf69ad5a98b6b1e27201028b3747106/benchmarks/LBM-CYL-ADDED-MASS/audit.json"
+    },
+    {
+      "source_commit": "2da23c9efaf69ad5a98b6b1e27201028b3747106",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/case.json",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/case.json",
+      "git_blob": "040575aea1f375184b4a163d5427746964cec081",
+      "mode": "100644",
+      "sha256": "8f87f275ace2aae6a5448d6096094db73097372f952e140bf1ed49f07b2b61f6",
+      "length_bytes": 1764,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/2da23c9efaf69ad5a98b6b1e27201028b3747106/benchmarks/LBM-CYL-ADDED-MASS/case.json"
+    },
+    {
+      "source_commit": "2da23c9efaf69ad5a98b6b1e27201028b3747106",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/results.json",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/results.json",
+      "git_blob": "164d823779b003b5f5eca7cb9717fb52f2c27d48",
+      "mode": "100644",
+      "sha256": "3f30a552383d9a007fbbad714f9bbc2a28d3fb3b61e6679fc3f4c9528876addb",
+      "length_bytes": 97389,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/2da23c9efaf69ad5a98b6b1e27201028b3747106/benchmarks/LBM-CYL-ADDED-MASS/results.json"
+    },
+    {
+      "source_commit": "2da23c9efaf69ad5a98b6b1e27201028b3747106",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/run.py",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/run.py.txt",
+      "git_blob": "abec1d47fd87e16a86e22bef2e688fefd49f0b8e",
+      "mode": "100644",
+      "sha256": "19ae86f6fd4dd07a76c0eea2411f870f216b72e7856a33a493f13e7802881b0e",
+      "length_bytes": 8862,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/2da23c9efaf69ad5a98b6b1e27201028b3747106/benchmarks/LBM-CYL-ADDED-MASS/run.py"
+    },
+    {
+      "source_commit": "2da23c9efaf69ad5a98b6b1e27201028b3747106",
+      "original_path": "benchmarks/LBM-CYL-ADDED-MASS/verdict.json",
+      "retained_path": "benchmarks/LBM-CYL-ADDED-MASS/archive/m35706/verdict.json",
+      "git_blob": "60e9a696147a5849985e828a1443e4e75d4c9fd4",
+      "mode": "100644",
+      "sha256": "2fcd772193837ec5a4ced7531cd79b12a705cc90ba024e53b60f4a26ae4764ed",
+      "length_bytes": 3017,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/2da23c9efaf69ad5a98b6b1e27201028b3747106/benchmarks/LBM-CYL-ADDED-MASS/verdict.json"
+    }
+  ],
+  "scientific_replay": false,
+  "current_acceptance": "not_evaluated"
+}
