@@ -44,7 +44,7 @@ with B/2 / L = 0.254 / 4.356 = 0.05831. **Geometry gate: PASS.**
   two equivalent-resolution tiers L = 60 and L = 80 (cells-per-hull-length
   identical). L = 120 was the suggested second tier but reaches only ~0.3
   flow-throughs in the 15-min 16-thread CPU budget and cannot converge; L = 80
-  keeps the resolution and converges (see ⑤).
+  keeps the resolution. It was selected as the proposed second tier and was not run (see ⑤).
 - **Sampling**: `Ct = fx / (0.5 rho u_in^2 S_wetted)` with the in-repo
   `drag_coefficient` normalisation (`S_wetted = pi D L`, `D = 2 r_over_l L`);
   `fx` is the tail-mean drag force from the solver's `SRES` summary.
@@ -64,7 +64,7 @@ with B/2 / L = 0.254 / 4.356 = 0.05831. **Geometry gate: PASS.**
 | 1 | 60 | 126x126x360 | 4000 | 5.025e6 | **NaN (diverged at step ~1500)** | n/a | ~210 (pre-divergence) | 15.2 min | not run |
 | 2 | 80 | 168x168x480 | 7000 | 5.025e6 | **not run** (tier 1 diverged) | n/a | n/a | n/a | not run |
 
-**Raw evidence (tier 1, fx history, from the compute-lane job):**
+**Raw evidence (tier 1, fx history, from the compute-lane job).** See the [tracked force history](../evidence/w1p11/L60_Re5.025e6_fx_history.txt).
 
 ```
 # step fx fy fz
@@ -80,9 +80,9 @@ with B/2 / L = 0.254 / 4.356 = 0.05831. **Geometry gate: PASS.**
 ...   nan nan nan   (steps 1600..4000 all NaN)
 ```
 
-The drag force decays from 75.7 (step 1) to ~1.98 (step 1400), then the field
-goes NaN at step ~1500 and stays NaN for the rest of the run. The `SRES`
-summary reports `finite: false` for the tail.
+The force history records 0.19838715 at the last finite sample, step 1400.
+The first non-finite sample is step 1600. The `SRES` summary reports
+`finite: false` for the tail.
 
 ## ④ 结果图 (figure)
 
@@ -135,9 +135,8 @@ invalid point; plotting it would misrepresent the result.
   (d) `run.py --route` still carries the stale default tiers
   (L=60/4500 + L=120/560) while `run.sh` and this report use L=60/4000 +
   L=80/7000; the code is out of scope for this documentation fix.
-  (e) `docs/suboff_smooth_boundary.md` §8 repeats the unsourced ~1.9x
-  figure; that file is outside this task's scope and is flagged for a
-  follow-up.
+  (e) [The smooth-boundary documentation](../suboff_smooth_boundary.md) §8
+  now follows the tracked history and the review scope.
 
 ## ⑥ 误差判定 (error verdict)
 
@@ -154,9 +153,11 @@ attribution is clear:
    prior in-repo L=60 laminar result at Re = 1000 has no in-repo artifact
    behind it and is not used as a conclusion; see ⑤.)
 
-**Not done** (honest scope): the L=80 second tier, the two-tier mesh trend,
-and the second-process reproduction were not run (tier 1 diverged; the same
-instability would affect tier 2). The solver route files
+**Original run scope.** The L=80 tier, the two-tier mesh trend and the full
+4000-step repeat were not run. The [subsequent review](REVIEW_W1-AG-11.md)
+reports two L=60 repeats truncated at 1600 steps. Both reported a non-finite
+final sample. The review includes tabulated summaries, with per-process raw
+traces unavailable in the tracked delivery. See the [documentation follow-up](REPORT_W1-AG-11-FIX.md). The solver route files
 (`examples/suboff_fr02_solver_route/{run.py,run.sh,README.md}`) are committed
 and pinned; a follow-on task should (a) add a turbulence closure or a
 higher-order / implicit collision to stabilise the physical-Re run, and (b)

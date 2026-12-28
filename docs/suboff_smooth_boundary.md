@@ -151,14 +151,14 @@ One-click solver route for the TensorBench `suboff` resistance case
 
 **Result: HONEST-FAIL.** The L=60 tier at the physical Re = 5.025e6
 (`tau = 0.500002`) diverged to NaN at step ~1500 (drag decaying smoothly to
-~1.98 at step 1400, then NaN for the rest of the 4000-step run). The laminar
-BGK fast path is unstable at this Re; the L=80 tier and the second-process
-reproduction were not run (the same instability would affect them). Error
-attribution: (a) BGK instability at the physical Re, (b) laminar route vs the
-turbulent experimental reference (Re ~ 5e6), (c) under-resolved boundary layer
-(~0.027 lattice units at L=60). The prior in-repo L=60 laminar result (stable
-default Re = 1000) overpredicted the experimental Ct by ~1.9x, consistent with
-the laminar-vs-turbulent gap. See `docs/research/REPORT_W1P-AG-11.md` for the
-full six-section report, the pinned commit and the raw fx history.
+0.19838715 at the last finite sample (step 1400). The first sampled NaN is at
+step 1600 and the history stays non-finite through step 4000). The laminar
+BGK fast path was unstable in this run. The L=80 tier and full 4000-step
+repeat were not run. The [subsequent review](research/REVIEW_W1-AG-11.md)
+reports two L=60 runs truncated at 1600 steps, both non-finite at the final
+sample. The case uses a laminar route and the available grids leave the
+estimated boundary layer under-resolved (~0.027 lattice units at L=60).
+See the [original report](research/REPORT_W1P-AG-11.md) for the pinned commit
+and the raw fx history.
 
 Route files: `examples/suboff_fr02_solver_route/{run.py, run.sh, README.md}`.

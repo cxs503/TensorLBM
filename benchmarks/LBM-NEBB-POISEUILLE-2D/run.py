@@ -36,7 +36,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -129,7 +128,6 @@ def run_arm_a(ny: int, gx: float, nu: float, nx: int, max_steps: int) -> dict:
 # Arm B: D3Q19 main solver, Guo forcing + half-way BB (tensorlbm.gpu_core_path)
 # --------------------------------------------------------------------------- #
 def run_arm_b(ny: int, gx: float, nu: float, nx: int, nz: int, max_steps: int) -> dict:
-    import torch
 
     from tensorlbm.gpu_core_path import (
         GPUCorePathConfig,
@@ -208,7 +206,7 @@ def make_figures(arms: dict, out: Path) -> list[str]:
     figs = []
 
     # 1) steady profiles at the core case (ny=18 if present, else largest ny)
-    core_ny = 18 if any(f"A_ny18" == k for k in arms) else max(a["ny"] for a in arms.values())
+    core_ny = 18 if any("A_ny18" == k for k in arms) else max(a["ny"] for a in arms.values())
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     for ax, arm in zip(axes, ("A", "B")):
         a = arms[f"{arm}_ny{core_ny}"]
@@ -283,15 +281,19 @@ def main(argv: list[str] | None = None) -> int:
         if "nebb" in arm_names:
             a = run_arm_a(ny, args.gx, args.nu, args.nx, args.max_steps)
             arms[f"A_ny{ny}"] = a
-            print(f"[A_ny{ny}] umax={a['umax_got']:.8f} ref={a['umax_ref']:.8f} "
-                  f"max_rel_global={a['max_rel_global']:.3e} steps={a['steps_to_steady']}",
-                  flush=True)
+            print(
+                f"[A_ny{ny}] umax={a['umax_got']:.8f} ref={a['umax_ref']:.8f} "
+                f"max_rel_global={a['max_rel_global']:.3e} steps={a['steps_to_steady']}",
+                flush=True,
+            )
         if "d3q19" in arm_names:
             b = run_arm_b(ny, args.gx, args.nu, args.nx, args.nz, args.max_steps)
             arms[f"B_ny{ny}"] = b
-            print(f"[B_ny{ny}] umax={b['umax_got']:.8f} ref={b['umax_ref']:.8f} "
-                  f"max_rel_global={b['max_rel_global']:.3e} steps={b['steps_to_steady']}",
-                  flush=True)
+            print(
+                f"[B_ny{ny}] umax={b['umax_got']:.8f} ref={b['umax_ref']:.8f} "
+                f"max_rel_global={b['max_rel_global']:.3e} steps={b['steps_to_steady']}",
+                flush=True,
+            )
 
     # verdict: PASS iff every arm/ny is within the owner tolerance
     worst = max(a["max_rel_global"] for a in arms.values())
@@ -310,8 +312,13 @@ def main(argv: list[str] | None = None) -> int:
         "mission_id": MISSION_ID,
         "round": ROUND,
         "params": {
-            "gx": args.gx, "nu": args.nu, "nx": args.nx, "nz": args.nz,
-            "ny": nys, "arms": arm_names, "max_steps": args.max_steps,
+            "gx": args.gx,
+            "nu": args.nu,
+            "nx": args.nx,
+            "nz": args.nz,
+            "ny": nys,
+            "arms": arm_names,
+            "max_steps": args.max_steps,
         },
         "reference": {
             "formula": "u(y)=Gx/(2 nu) y (H-y); u_max=Gx H^2/(8 nu)",
@@ -343,9 +350,7 @@ def main(argv: list[str] | None = None) -> int:
     core = arms.get("A_ny18")
     spec_ref = 0.180625
     core_got = core["umax_got"] if core else None
-    core_vs_spec = (
-        abs(core_got - spec_ref) / spec_ref if core_got is not None else None
-    )
+    core_vs_spec = abs(core_got - spec_ref) / spec_ref if core_got is not None else None
     verdict_doc = {
         "mission_id": MISSION_ID,
         "round": ROUND,
@@ -354,10 +359,8 @@ def main(argv: list[str] | None = None) -> int:
             "spec_umax_core": spec_ref,
             "spec_umax_core_formula": "Gx*H^2/(8*nu), H=17 (continuous parabola maximum, y=H/2)",
             "discrete_umax_core_armA": core["umax_ref"] if core else None,
-            "discrete_umax_core_armB": args.gx * 16.0 ** 2 / (8.0 * args.nu),
-            "per_arm_ny": {
-                k: {"umax": a["umax_ref"], "H": a["H"]} for k, a in arms.items()
-            },
+            "discrete_umax_core_armB": args.gx * 16.0**2 / (8.0 * args.nu),
+            "per_arm_ny": {k: {"umax": a["umax_ref"], "H": a["H"]} for k, a in arms.items()},
         },
         "got": {
             k: {

@@ -2,7 +2,7 @@
 
 One-click solver route that backs the TensorBench `suboff` resistance case
 (reference `Ct = 0.00315`, Huang et al. DTRC-92/001) with a real TensorLBM
-solver run, a mesh refinement trend and per-run wall clocks.
+solver entry point and a historical failed-run record. The L=60 run diverged, so it yielded no valid resistance coefficient or mesh trend.
 
 ## What it runs
 
@@ -38,7 +38,7 @@ Both tiers use the in-repo grid `nx = 6L, ny = nz = 2.1L` (hull centred at
 
 A flow-through is `L / u_in` steps (`u_in = 0.06`). Tier 2 is L=80 (not L=120)
 because L=120 on a 16-thread CPU budget reaches only ~0.3 flow-throughs in
-15 min and cannot converge; L=80 keeps the same resolution and converges.
+15 min and cannot converge. L=80 was selected as the second tier and remains unrun.
 
 ## Files
 
@@ -73,11 +73,10 @@ The two-tier `trend.json` collects both tiers for the mesh refinement trend.
 
 ## Reproduction
 
-The route is deterministic for a fixed (L, steps, threads, seed-free BGK).
-The second-process reproduction was **not run** for this case: the only
-physical-Re run diverged to NaN, so there is no valid `Ct` to reproduce
-(`docs/research/REPORT_W1P-AG-11.md`, results table, "2nd-process delta:
-not run"). The cross-model review (PR #3952) re-ran the L=60 tier twice in
-independent processes; the two re-runs are bit-for-bit identical, which
-confirms the determinism of the route (and of the divergence). See the same
-report for the pinned commit and the geometry gate.
+The shell launcher uses L=60/L=80. The Python `--route` preset uses
+L=60/L=120 with a different step budget. Use explicit single-tier arguments
+when matching a recorded run. The full 4000-step tier was not repeated.
+The [subsequent review](../../docs/research/REVIEW_W1-AG-11.md) reports two
+1600-step runs at L=60 with non-finite final samples. See the
+[original report](../../docs/research/REPORT_W1P-AG-11.md) and the
+[documentation follow-up](../../docs/research/REPORT_W1-AG-11-FIX.md).

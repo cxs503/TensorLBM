@@ -6,6 +6,15 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [SUBOFF Fr=0.2 evidence ledger](migrations/suboff-fr02-evidence-ownership-2026-12-28.json)
+registers the original failed force history with its own Benchmark case.
+It records the exact governance failure and distinguishes the recorded
+L=60 divergence, the reported 1600-step review repeats and the unrun L=80 tier.
+
+The [SUBOFF and NEBB main recovery ledger](migrations/suboff-nebb-main-recovery-2026-12-28.json)
+records the concurrent merge, case ownership, available original results and
+unavailable figures. The NEBB driver retains its numerical configuration.
+
 The [historical campaign forwarder ledger](migrations/historical-campaign-forwarders-2026-12-28.json)
 records the original wave-tank, airfoil and curved-wall CLI forwarders.
 The three existing campaign drivers are the current reproduction commands.
