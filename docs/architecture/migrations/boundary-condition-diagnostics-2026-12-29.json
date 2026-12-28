@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "base_main": "3691c2cf41586f7fa5289701f5efef9524e15e14",
+  "base_main_tree": "24ce75a338d8fe39a4d8f3d28111d3c82051d1f7",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 125,
+  "tracked_scripts_after": 123,
+  "entries": [
+    {
+      "old_path": "scripts/run_curved_boundary_calibration.py",
+      "new_path": "development/verification/boundary-condition-diagnostics/run_curved_boundary_calibration.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "58175146fbfd2d29da789a711085ca834659a7b4",
+      "original_sha256": "e61ad39ca7d6cf3170718edfdff42e04b11e29a067b737624cb164a574cad540",
+      "original_bytes": 12079,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3691c2cf41586f7fa5289701f5efef9524e15e14/scripts/run_curved_boundary_calibration.py",
+      "candidate_sha256": "1f46857e2f5850c06e2af2a350e630d0060f469fc5e2fd89f8605aa13484506f",
+      "command_from_checkout": "python development/verification/boundary-condition-diagnostics/run_curved_boundary_calibration.py",
+      "path_and_docstring_edits": [
+        {
+          "before": "Path(__file__).resolve().parents[1]",
+          "after": "Path(__file__).resolve().parents[3]",
+          "count": 1
+        },
+        {
+          "before": "    python scripts/run_curved_boundary_calibration.py --evaluate\n",
+          "after": "",
+          "count": 1
+        },
+        {
+          "before": "scripts/run_curved_boundary_calibration.py",
+          "after": "development/verification/boundary-condition-diagnostics/run_curved_boundary_calibration.py",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/run_farfield_vs_channel_comparison.py",
+      "new_path": "development/verification/boundary-condition-diagnostics/run_farfield_vs_channel_comparison.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "12821cade200e687851ec25a00f545750d318057",
+      "original_sha256": "8849f86752e95d5c61cfa8632c8e231772956e019c5b73a2caeeb4c368bcac5c",
+      "original_bytes": 8467,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3691c2cf41586f7fa5289701f5efef9524e15e14/scripts/run_farfield_vs_channel_comparison.py",
+      "candidate_sha256": "447df44a0e352a4376f3a4f3412a48c1a66425dcf31222daa54685674f1f2d13",
+      "command_from_checkout": "PYTHONPATH=src python development/verification/boundary-condition-diagnostics/run_farfield_vs_channel_comparison.py",
+      "path_and_docstring_edits": [
+        {
+          "before": "python scripts/run_farfield_vs_channel_comparison.py",
+          "after": "PYTHONPATH=src python development/verification/boundary-condition-diagnostics/run_farfield_vs_channel_comparison.py",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "run_curved_boundary_calibration.py": [
+      "PyTorch",
+      "src/tensorlbm/curved_boundary_calibration.py"
+    ],
+    "run_farfield_vs_channel_comparison.py": [
+      "TensorLBM runtime dependencies",
+      "src/tensorlbm/cylinder_bfl_control_volume.py",
+      "src/tensorlbm/cylinder_cross_validation.py",
+      "src/tensorlbm/sphere_cross_validation.py"
+    ]
+  },
+  "outputs": {
+    "run_curved_boundary_calibration.py": "Checkout-relative ignored artifacts/curved_boundary_calibration/ unless --out is supplied.",
+    "run_farfield_vs_channel_comparison.py": "Working-directory-relative ignored artifacts/farfield_vs_channel_cd_comparison.json."
+  },
+  "compatibility": {
+    "tracked_consumers": "The base tree referenced the old driver paths only from their own usage docstrings.",
+    "published_entry_points": "The owning archive README records the two current commands and immutable GitHub links.",
+    "external_legacy_paths": "Unpinned external references were not observable.",
+    "python": "3.12.16",
+    "verification": "Normalized ASTs match after removing docstrings and restoring checkout-root depth. Real import probes and CLI help/rejection ran from outside the checkout on both paths.",
+    "runtime_receipts": [
+      {
+        "script": "run_curved_boundary_calibration.py",
+        "args": [
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "71c1f9729c209ba1c174ca940df0a3bff4ae08c666a3657c34fa44c9dc04918b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "script": "run_curved_boundary_calibration.py",
+        "args": [
+          "--group",
+          "invalid"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "874182b0782a21fb238bc72980f26fe9ec8695ef04271251d2fc9e3f3828372f"
+      },
+      {
+        "script": "run_curved_boundary_calibration.py",
+        "args": [
+          "--evaluate"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "70949938dee2c05582544ed75847dd6cf53cec39cad93b2c97194c6301745acf"
+      },
+      {
+        "script": "run_curved_boundary_calibration.py",
+        "import_parity": {
+          "OUT": "artifacts/curved_boundary_calibration",
+          "run_annulus_couette": {
+            "module": "tensorlbm.curved_boundary_calibration",
+            "path": "src/tensorlbm/curved_boundary_calibration.py"
+          },
+          "run_body_drag": {
+            "module": "tensorlbm.curved_boundary_calibration",
+            "path": "src/tensorlbm/curved_boundary_calibration.py"
+          },
+          "run_plane_couette": {
+            "module": "tensorlbm.curved_boundary_calibration",
+            "path": "src/tensorlbm/curved_boundary_calibration.py"
+          },
+          "run_stokes_second": {
+            "module": "tensorlbm.curved_boundary_calibration",
+            "path": "src/tensorlbm/curved_boundary_calibration.py"
+          }
+        }
+      },
+      {
+        "script": "run_farfield_vs_channel_comparison.py",
+        "import_parity": {
+          "CYLINDER_REF_CD": 1.3499999277745802,
+          "SPHERE_REF_CD": 1.0917310910948732,
+          "run_cylinder": {
+            "module": "tensorlbm.cylinder_cross_validation",
+            "path": "src/tensorlbm/cylinder_cross_validation.py"
+          },
+          "run_sphere_single": {
+            "module": "tensorlbm.sphere_cross_validation",
+            "path": "src/tensorlbm/sphere_cross_validation.py"
+          }
+        }
+      }
+    ]
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated"
+}

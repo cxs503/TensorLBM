@@ -7,7 +7,7 @@ machine-readable JSON comparison artifact.
 * Cylinder: D2Q9 BGK / MRT, Re=100
 
 Usage:
-    python scripts/run_farfield_vs_channel_comparison.py
+    PYTHONPATH=src python development/verification/boundary-condition-diagnostics/run_farfield_vs_channel_comparison.py
 """
 from __future__ import annotations
 
