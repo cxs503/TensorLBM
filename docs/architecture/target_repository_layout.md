@@ -27,6 +27,10 @@ and [CT pore-scale simulation](../../development/verification/ct_pore_scale_inta
 are preserved under development. Invoke these paths from the repository root
 with `PYTHONPATH=src`; the CT runner accepts an explicit `--output-dir`.
 
+The [P153W1-N05 runner placement ledger](migrations/p153w1-n05-runner-placement-2026-12-28.json)
+places both historical compressible-flow runners beside their archived renderer. The report URL and
+six original figures are preserved. The Benchmark entry records the missing original JSON outputs.
+
 The [workflow forwarder retirement ledger](migrations/workflow-tool-forwarder-retirement-2026-12-28.json)
 records the existing platform documentation check and model-matrix integration commands under
 tools/. The ledger pins the former launchers for historical reports that recorded their original

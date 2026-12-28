@@ -9,7 +9,7 @@ Runs the two campaign anchors on the body-fitted O-grid:
 
 Outputs artifacts/compressible_aero/p153w1_n05/naca0012_2d.json and figures.
 
-Usage: python scripts/run_naca0012_kinetic_flux.py [--n-iter N] [--points P]
+Usage: python development/verification/p153w1_n05_compressible_aero/run_naca0012_kinetic_flux.py [--n-iter N] [--points P]
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
 
 import matplotlib
