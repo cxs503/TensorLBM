@@ -18,3 +18,7 @@ SDAA case sweep drivers are cataloged with the [historical hardware
 reports](../docs/sdaa_sweep/README.md).
 
 The archived [octree sphere diagnostics](../development/verification/octree-sphere-diagnostics/README.md) list relocated scripts and the four retained compatibility blockers.
+
+The [archived boundary-condition diagnostics](../development/verification/boundary-condition-diagnostics/README.md)
+provide the current commands for the P48-N01 curved-wall calibration and Re = 100
+channel versus far-field comparison.

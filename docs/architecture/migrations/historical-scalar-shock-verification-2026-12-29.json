@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "base_main": "3691c2cf41586f7fa5289701f5efef9524e15e14",
+  "base_main_tree": "24ce75a338d8fe39a4d8f3d28111d3c82051d1f7",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 125,
+  "tracked_scripts_after": 123,
+  "entries": [
+    {
+      "old_path": "scripts/run_c3_fixed.py",
+      "new_path": "development/verification/p96w3_n05_scalar_transport/run_c3_fixed.py",
+      "path_edits": [
+        {
+          "before": "Path(__file__).resolve().parent.parent",
+          "after": "Path(__file__).resolve().parents[3]",
+          "count": 2
+        }
+      ],
+      "default_output": "artifacts/p96w3_n05/c3_results_fixed.json",
+      "dependencies": [
+        "PyTorch",
+        "src/tensorlbm/scalar.py"
+      ],
+      "original_git_blob": "3020066ec13343ad0268cfd095cb9f70f8d9111f",
+      "original_git_mode": "100644",
+      "original_sha256": "607ad1fd9a38ac44fa656195b0e5237cfaabbea2a156e729f418a2d2410f26e7",
+      "original_bytes": 3520,
+      "candidate_sha256": "2415afc97da7c323bb6051dad11d0d926592222fbad3eae7827d0286931a3115",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3691c2cf41586f7fa5289701f5efef9524e15e14/scripts/run_c3_fixed.py",
+      "command_from_checkout": "mkdir -p artifacts/p96w3_n05 && python development/verification/p96w3_n05_scalar_transport/run_c3_fixed.py",
+      "real_import_probe": {
+        "ARTIFACTS_DIR": "artifacts/p96w3_n05",
+        "fit_diffusivity": "tensorlbm.scalar",
+        "run_c3_fixed": "<run_path>",
+        "scalar_stream": "tensorlbm.scalar"
+      },
+      "output_precondition": "Create the ignored output directory before invoking the unchanged driver."
+    },
+    {
+      "old_path": "scripts/run_compressible_verification.py",
+      "new_path": "development/verification/m5249_compressible_shock/run_compressible_verification.py",
+      "path_edits": [
+        {
+          "before": "sys.path.insert(0, str(Path(__file__).parent.parent.parent / \"src\"))",
+          "after": "sys.path.insert(0, str(Path(__file__).resolve().parents[3] / \"src\"))",
+          "count": 1
+        },
+        {
+          "before": "Path(__file__).parent.parent / \"runs\"",
+          "after": "Path(__file__).resolve().parents[3] / \"runs\"",
+          "count": 1
+        }
+      ],
+      "default_output": "runs/m5249/compressible_verification",
+      "dependencies": [
+        "NumPy",
+        "Matplotlib",
+        "src/tensorlbm/compressible/solver.py"
+      ],
+      "original_git_blob": "f29fd5f24ba07692d8becf493ab5f2c59011e2d1",
+      "original_git_mode": "100644",
+      "original_sha256": "62d6d2cb3536f477a3a318254ee0bd94606e811fe48199ed78a649345fd2d9c2",
+      "original_bytes": 8322,
+      "candidate_sha256": "faa4f2648749cb36808064d7ad5bb550c7098a4e451717291848c97a24fd8613",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3691c2cf41586f7fa5289701f5efef9524e15e14/scripts/run_compressible_verification.py",
+      "command_from_checkout": "python development/verification/m5249_compressible_shock/run_compressible_verification.py",
+      "real_import_probe": {
+        "GodunovSolver1D": "tensorlbm.compressible.solver",
+        "normal_shock_relations": "tensorlbm.compressible.solver",
+        "oblique_shock_relations": "tensorlbm.compressible.solver"
+      }
+    }
+  ],
+  "compatibility": {
+    "tracked_consumers": "The old script filenames have no tracked references outside their own files in the base tree.",
+    "external_legacy_paths": "Unpinned external command references were not observable.",
+    "checks": "Reversing the checkout path changes restores the original bytes. Real imports used the same canonical modules outside the checkout. The historical compressible script was given PYTHONPATH=src because its embedded source path pointed one directory above the checkout. Both migrated scripts resolved canonical source without PYTHONPATH.",
+    "output_scope": "Generated paths remain checkout-relative and ignored."
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated"
+}

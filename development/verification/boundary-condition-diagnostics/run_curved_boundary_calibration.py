@@ -7,9 +7,8 @@ Groups
     sphere    sphere drag vs Schiller-Naumann / experimental anchor (C2)
 
 Usage
-    python scripts/run_curved_boundary_calibration.py --group cheap --threads 8
-    python scripts/run_curved_boundary_calibration.py --group sphere --diameters 12 16
-    python scripts/run_curved_boundary_calibration.py --evaluate
+    python development/verification/boundary-condition-diagnostics/run_curved_boundary_calibration.py --group cheap --threads 8
+    python development/verification/boundary-condition-diagnostics/run_curved_boundary_calibration.py --group sphere --diameters 12 16
 """
 
 from __future__ import annotations
@@ -24,7 +23,7 @@ from typing import Any
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
