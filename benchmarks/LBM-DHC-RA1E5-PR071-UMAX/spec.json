@@ -1,0 +1,98 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.lbm.dhc_ra1e5_umax",
+    "name": "Side-heated square-cavity natural convection Ra=1e5 Pr=0.71: u_max (vertical-centre-line) vs de Vahl Davis 1983",
+    "domain": "lattice_boltzmann_thermal",
+    "version": "1.0.0",
+    "owner": "TensorLBM",
+    "description": "Boussinesq natural convection in a unit square cavity (hot/cold vertical walls, adiabatic top/bottom) at Ra=g*beta*d^3/(nu*alpha)=1e5, Pr=0.71. The primary (gating) metric is the maximum horizontal velocity on the vertical centre-line, u_max (diffusion-scaled u*H/alpha), compared against the de Vahl Davis (1983) Table 1 p.257 benchmark value 34.72 at a 15% relative-error gate. This is the standalone u_max-component refinement of LBM-DHC-RA1E5-PR071-NUMEAN (m31357): identical physics and verified driver, with u_max replacing Nu_mean as the gating quantity so that a centre-line velocity error cannot be masked by wall-averaging.",
+    "status": "verified"
+  },
+  "workload": {
+    "workload_id": "dhc_ra1e5_umax",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/run.py"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "result.json"
+    },
+    "configuration": {
+      "case": "side-heated square cavity, Ra=1e5, Pr=0.71",
+      "Ra": 100000,
+      "Pr": 0.71,
+      "tau": 0.6,
+      "tau_T": 0.6408450704225352,
+      "grid": "N=64 (primary) + N=128 (convergence check)",
+      "steps": "300000 (N=64) / 600000 (N=128)",
+      "steady_state": "|dNu/dt| < 1e-4 per 1000 steps over 3 concurrent windows, then verification segment max(10000, 10%*t_stop)",
+      "lattice": "D2Q9 hydraulic + D2Q5 thermal",
+      "boundary": "no-slip isothermal vertical walls (half-way), adiabatic top/bottom",
+      "forcing": "Boussinesq buoyancy via Guo source (zero on conductive base state)",
+      "precision": "fp64"
+    },
+    "primary_metric": "u_max"
+  },
+  "metrics": [
+    {
+      "name": "u_max",
+      "unit": "u*H/alpha (dimensionless)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Maximum horizontal velocity on the vertical centre-line, diffusion-scaled u*H/alpha (de Vahl Davis 1983 convention). Gating metric."
+    },
+    {
+      "name": "nu",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Mean Nusselt number on the hot wall (secondary, recorded for context; reference 4.519)."
+    },
+    {
+      "name": "v_max",
+      "unit": "v*H/alpha (dimensionless)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "description": "Maximum vertical velocity on the horizontal centre-line (secondary, recorded for context; reference 68.60)."
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "u_max_rel_err_15pct",
+        "metric": "u_max",
+        "comparator": "<=",
+        "threshold": 0.15,
+        "unit": "relative",
+        "rationale": "u_max (max horizontal velocity on the vertical centre-line, diffusion-scaled u*H/alpha) must be within 15% of the de Vahl Davis (1983) Table 1 p.257 benchmark value 34.72 (Ra=1e5, Pr=0.71). The 15% gate is the platform benchmark policy for literature-reference comparisons; the reference value was 4-way cross-checked (primary literature, in-repo report docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md line 25, in-repo audit docs/audit_m15466_ra1e5.md line 20, and a literature re-tabulation 34.73 at 0.03% WITHHELD grade) and adopted unchanged. u_max is the gating quantity because it is a single-point centre-line velocity comparison that cannot be masked by Nu_mean wall-averaging."
+      }
+    ],
+    "reference": {
+      "source": "de Vahl Davis, G. (1983) 'Natural convection of air in a square cavity: a bench mark numerical solution', Int. J. Numer. Methods Fluids 3(3):249-264, Table 1 p.257 (Ra=1e5, Pr=0.71)",
+      "u_max": 34.72,
+      "u_max_unit": "u*H/alpha (dimensionless)",
+      "nu": 4.519,
+      "v_max": 68.60,
+      "tolerance_pct": 15
+    }
+  },
+  "execution": {
+    "timeout_seconds": 3600,
+    "env": {
+      "PYTHONPATH": "src"
+    }
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0,
+    "grids": [
+      "N=64 (primary)",
+      "N=128 (convergence check)"
+    ]
+  }
+}

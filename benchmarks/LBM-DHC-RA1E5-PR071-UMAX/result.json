@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "dhc_ra1e5_umax-83debefcbe0d31049082af364d75e5ef40cee533",
+  "benchmark": {
+    "benchmark_id": "tensorbench.lbm.dhc_ra1e5_umax",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorLBM",
+    "revision": "83debefcbe0d31049082af364d75e5ef40cee533",
+    "dirty": false
+  },
+  "workload": {
+    "workload_id": "dhc_ra1e5_umax",
+    "version": "1.0.0"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-15T22:55:50.133876+00:00",
+    "ended_at": "2026-12-15T22:55:50.133876+00:00",
+    "duration_seconds": 109.0,
+    "command": "PYTHONPATH=src python3 benchmarks/LBM-DHC-RA1E5-PR071-UMAX/run.py",
+    "notes": "N=64 (primary, 16 threads, correct_mass on) + N=128 (convergence check, 4 threads, correct_mass off); steady-state criterion |dNu/dt|<1e-4 per 1000 steps x3 windows, then verification segment max(10000, 10%*t_stop)."
+  },
+  "metrics": [
+    {
+      "name": "u_max",
+      "value": 35.62030283685736,
+      "unit": "u*H/alpha (dimensionless)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target",
+      "method": "max of horizontal velocity on the vertical centre-line (linear interpolation at x=H/2), diffusion-scaled u*H/alpha"
+    },
+    {
+      "name": "u_max_rel_err",
+      "value": 0.025930381245891816,
+      "unit": "relative",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "abs(got - ref)/abs(ref), ref=34.72 (de Vahl Davis 1983 Table 1 p.257)"
+    },
+    {
+      "name": "nu",
+      "value": 3.9958071688691934,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target"
+    },
+    {
+      "name": "v_max",
+      "value": 64.98134732672986,
+      "unit": "v*H/alpha (dimensionless)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "target"
+    }
+  ],
+  "validation": {
+    "schema": "passed",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "passed",
+    "comparability": "passed",
+    "details": "u_max within 15% gate on both grids (N=64 rel_err 2.593%, N=128 rel_err 0.278%); N=128 brackets the reference (34.6233 < 34.72 < 35.6203), consistent with grid convergence; bit-identical to the m31357 NUMEAN run (deterministic fp64, same driver/params); independent audit m32561 PASS (cluster job cj12050 bit-identical reproduction)."
+  },
+  "acceptance": {
+    "status": "passed",
+    "criteria": [
+      {
+        "criterion_id": "u_max_rel_err_15pct",
+        "metric": "u_max",
+        "comparator": "<=",
+        "threshold": 0.15,
+        "unit": "relative",
+        "rationale": "u_max (max horizontal velocity on the vertical centre-line, diffusion-scaled u*H/alpha) within 15% of de Vahl Davis (1983) Table 1 p.257 value 34.72 (Ra=1e5, Pr=0.71); 4-way cross-checked reference (primary literature + in-repo report/audit + re-tabulation 34.73 at 0.03% WITHHELD grade).",
+        "value": 0.025930381245891816,
+        "passed": true,
+        "state": "passed"
+      }
+    ],
+    "criteria_total": 1,
+    "criteria_passed": 1,
+    "reference": {
+      "source": "de Vahl Davis, G. (1983) Int. J. Numer. Methods Fluids 3(3):249-264, Table 1 p.257",
+      "u_max": 34.72
+    },
+    "method": "max relative error of u_max over both grids vs 34.72"
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 1.0,
+    "status": "passed",
+    "criteria_total": 1,
+    "criteria_passed": 1,
+    "primary_metric": {
+      "name": "u_max",
+      "value": 35.62030283685736,
+      "unit": "u*H/alpha (dimensionless)",
+      "better": "target"
+    }
+  },
+  "provenance": {
+    "repetitions": [
+      {
+        "grid": "N=64",
+        "steps_run": 33000,
+        "t_stop": 23000,
+        "steady_triggered": true,
+        "last_drift": 7.974026412504998e-07
+      },
+      {
+        "grid": "N=128",
+        "steps_run": 74000,
+        "t_stop": 64000,
+        "steady_triggered": true,
+        "last_drift": 2.0447813019686123e-05
+      }
+    ]
+  }
+}

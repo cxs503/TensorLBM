@@ -1,0 +1,52 @@
+{
+  "anchor": "BENCH-LBM-OSC-CYL-ADDED-MASS-CA2",
+  "code": "LBM-OSC-CYL-ADDED-MASS-CA2",
+  "compute_estimate": "~9 min CPU (three resolutions x 4.5 periods, D2Q9, 4 threads)",
+  "mission_id": 32751,
+  "no_post_hoc_tuning": "geometry convention (D_halfway headline, D_area reported), fit window, regime and thresholds are declared before the R3 run; the regime change from R2 (u0 0.04 -> 0.02, beta 100 -> 400) follows the analytic bias budget recorded in verdict.json::bias_budget, not the measured outcome",
+  "params": {
+    "D_ladder": [
+      16,
+      24,
+      32
+    ],
+    "KC": 1.0,
+    "beta": 400.0,
+    "u0": 0.02,
+    "box": "doubly-periodic, box = 8D (low blockage; the ideal-fluid C_a=1 reference assumes unbounded flow, periodic-image correction O((R/L)^2); the same-mask potential value used in the bias budget carries the same box)",
+    "force_read": "E2 = Ladd momentum exchange (primary, per spec; reported area-weighted D_area and D_halfway) + E1 = fluid momentum budget F=sum_fluid a(t)-dP/dt (independent cross-check)",
+    "force_scheme": "Guo 2nd-order harmonic body force (tensorlbm.boussinesq.apply_guo_forcing)",
+    "lattice": "D2Q9 BGK",
+    "pass_rule": "|C_a(E2, D_halfway)-1.00|/1.00 <= 15% at finest resolution AND >= 2 of 3 resolutions pass",
+    "periods": "4.5 total (1.5 transient discarded + 3.0 measured, integer periods for orthogonal harmonics) for Morison least-squares decomposition",
+    "precision": "float64",
+    "wall": "halfway bounce-back",
+    "regime_rationale": "The mission spec fixes KC=1.0, the lattice and the 15% band but not u0 (Mach) or beta. Both bias a comparison against the inviscid C_a=1: (1) finite Ma: the weakly-compressible lattice adds the acoustic factor K(z)=1+pi z^2..., z=omega R/c_s=pi Ma/KC; R2 ran u0=0.04 (Ma=0.069, z=0.218, K=1.0753, +7.5%) and the measured Ma scaling at D=32/KC=1/beta=100 was C_a(D_area)=1.3739/1.2717/1.2573 for u0=0.04/0.02/0.01; R3 runs u0=0.02 (z=0.109, K=1.0276); (2) finite beta: exact unsteady-Stokes Re Gamma(100)=1.1596 (+15.96%, outside the band alone) vs Re Gamma(400)=1.0798 (+7.98%)."
+  },
+  "physics": "Fixed circular cylinder in a doubly-periodic D2Q9 box driven by a uniform harmonic body force (Guo 2nd-order source); the added-mass coefficient C_a from the Morison least-squares force decomposition is compared with the exact inviscid potential-flow value C_a=1 (m_a=rho*pi*D^2/4 per unit length). In this body-force-driven configuration the ambient pressure gradient is ZERO, so the Froude-Krylov term is ABSENT and the in-phase (inertial) Morison coefficient IS the added-mass coefficient C_a (not C_M=1+C_a); this is the corrected reference relative to LBM-OSC-CYL-ADDED-MASS-CA1 (which used C_M=2 and was adjudicated a reference-semantics mismatch in its R2 review).",
+  "ref": [
+    {
+      "locator": "Lamb art. 92; Landau-Lifshitz Sec.11 (classic inviscid potential-flow result, no numerical transcription)",
+      "quantity": "C_a (added-mass coefficient, circular cylinder, ideal fluid, per unit length)",
+      "source": "Lamb, H. (1932) Hydrodynamics, 6th ed., Cambridge University Press, art. 92 (added mass of a circular cylinder = mass of displaced fluid, m_a=rho*pi*D^2/4); Landau, L. D. & Lifshitz, E. M. (1959) Fluid Mechanics, Sec.11. C_a = m_a/(rho*pi*D^2/4) = 1 exactly for inviscid potential flow",
+      "unit": "dimensionless",
+      "value": 1.0
+    },
+    {
+      "locator": "Morison 1950; Sarpkaya 1986 (secondary metric, cross-check)",
+      "quantity": "C_M (Morison inertia coefficient = 1 + C_a, circular cylinder, ideal fluid)",
+      "source": "Morison, J. R., O'Brien, M. P., Johnson, J. W. & Schaaf, S. A. (1950) U.S. Navy Hydrodynamics Laboratory Report 1105; Sarpkaya, T. (1986) J. Fluids Struct. 1(1):1-25. C_M = 1 + C_a = 2 for a circular cylinder",
+      "unit": "dimensionless",
+      "value": 2.0
+    }
+  ],
+  "reuse": "src/tensorlbm/oscillatory_cylinder_inertia.py (run_arm, ArmCase, stokes_cylinder_coefficients, compressible_added_mass_correction, potential_reference); Morison LS post-processing on the E2 Ladd momentum-exchange trace with measured box-mean U(t)",
+  "round": 3,
+  "stability_rule": "a run that produces a non-finite force/momentum or |C_a| > 10 is declared failed and excluded, not tuned",
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/run.py --D 16,24,32 --box 8 --kc 1.0 --u0 0.02 --beta 400 --out runs/osc_cyl_added_mass_ca2_r3",
+  "title": "Circular cylinder added-mass coefficient C_a in harmonic oscillatory flow vs exact ideal-fluid value C_a=1 (doubly-periodic box, D2Q9)",
+  "tolerance": {
+    "quantity": "C_a (E2, D_halfway, finest resolution)",
+    "rel_tol": 0.15
+  }
+}
