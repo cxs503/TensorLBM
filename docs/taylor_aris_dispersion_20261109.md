@@ -92,7 +92,7 @@ Brenner 1980 的宏观输运理论把三种几何统一成同一个 cell problem
 | 周期剪切 U=0.05, H=64 | 1.39483 | 1.39691 | 0.15% |
 | 平面槽 h=4, ū=0.05, dy=0.02 | — | 0.107619 | 见 `tests/test_taylor_dispersion.py`（<2%） |
 
-图（`docs/assets/taylor_dispersion/`，均由 `scripts/taylor_dispersion_study.py` 程序化生成，零手抄）：
+图（`docs/assets/taylor_dispersion/`，均由 [`development/verification/taylor_dispersion_20261109/taylor_dispersion_study.py`](../development/verification/taylor_dispersion_20261109/taylor_dispersion_study.py) 程序化生成，零手抄）：
 
 * `dispersion_vs_pe.png`：`D_eff/D` vs Pe，理论曲线 `1+Pe²/8π²` + 5 档实测点 + 负控点；
 * `mode_decay.png`：`log|A|` vs t（半对数），实测点 + 拟合直线（斜率 = −k²D_eff），注明拟合窗口。
@@ -163,5 +163,5 @@ Brenner 1980 的宏观输运理论把三种几何统一成同一个 cell problem
 * 实现：`src/tensorlbm/taylor_dispersion.py`（闭式 + 通用积分 + 模态测量台 + `main()` CLI）
 * 测试：`tests/test_taylor_dispersion.py`（13 条：解析恒等式 6、LBM 实测 3、D2Q5 壁面 4）
 * 修复：`src/tensorlbm/passive_scalar.py`（`bounce_back_scalar` 新增 + 3 处 API 修复）
-* 复算脚本 + 图 + `results.json`：`scripts/taylor_dispersion_study.py`、`docs/assets/taylor_dispersion/`
+* 复算脚本 + 图 + `results.json`：[`development/verification/taylor_dispersion_20261109/taylor_dispersion_study.py`](../development/verification/taylor_dispersion_20261109/taylor_dispersion_study.py)、`docs/assets/taylor_dispersion/`
 * 运行：`PYTHONPATH=src python3 -m pytest tests/test_taylor_dispersion.py -q`（本机 load15≈40/128，单线程 fp64，约数秒）

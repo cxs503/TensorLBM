@@ -1,0 +1,25 @@
+{
+  "scope": "Historical 2026-11-09 periodic-shear D2Q5 Taylor–Aris dispersion study and its uniform-flow control. The five Pe arms and the published results remain distinct from the maintained Taylor–Aris and KH extrapolation cases.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/taylor_dispersion_20261109/taylor_dispersion_study.py",
+    "src/tensorlbm/taylor_dispersion.py",
+    "src/tensorlbm/passive_scalar.py",
+    "tests/test_taylor_dispersion.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/taylor_aris_dispersion_20261109.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/assets/taylor_dispersion/results.json"
+  ],
+  "evidence": [
+    "docs/assets/taylor_dispersion/dispersion_vs_pe.png",
+    "docs/assets/taylor_dispersion/mode_decay.png",
+    "docs/architecture/migrations/taylor-dispersion-study-placement-2026-12-28.json"
+  ]
+}
