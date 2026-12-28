@@ -1,12 +1,13 @@
 {
-  "scope": "Historical cross-PR AD/GEMM review RV-AD1, including an offline recomputation and the blocked remote L120 re-measurement.",
+  "scope": "Historical cross-PR AD/GEMM review RV-AD1, including offline recomputation, the blocked original remote L120 attempt and the later coordinator's recorded sdf64 re-measurement.",
   "criteria": {
     "current_acceptance": "not_evaluated",
-    "remote_L120_remeasurement": "not_completed",
-    "scope": "Archived table recomputation and software evidence support the original review only. The two remote claims and the node-hour accounting discrepancy remain open."
+    "remote_L120_remeasurement": "recorded_sdf64_single_run_pending_independent_review",
+    "scope": "The recorded coordinator run covers one sdf64 baseline and one 16-rank arm. Independent re-review, repeated measurements, the sdf32 arm and the prior node-hour accounting discrepancy remain open."
   },
   "source": [
-    "development/audit/review_rvad1/review_rvad1.py"
+    "development/audit/review_rvad1/review_rvad1.py",
+    "development/audit/review_rvad1/remote_remeasure.py"
   ],
   "config": [],
   "documentation": [
@@ -14,12 +15,34 @@
   ],
   "reference_files": [],
   "results": [
-    "docs/evidence/review_rvad1/recompute.json"
+    "docs/evidence/review_rvad1/recompute.json",
+    "docs/evidence/review_rvad1/remote_L120.json",
+    "docs/evidence/review_rvad1/remote_recompute.json"
   ],
   "evidence": [
-    "docs/evidence/review_rvad1/remote_L120.json",
     "docs/evidence/review_rvad1/scan_titles.json",
     "docs/evidence/review_rvad1/tests.json",
-    "docs/architecture/migrations/rvad1-evidence-ownership-2026-12-28.json"
+    "docs/architecture/migrations/rvad1-evidence-ownership-2026-12-28.json",
+    "docs/evidence/review_rvad1/node_before.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_base_t148_w1/rank0.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_base_t148_w1/summary.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank0.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank1.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank10.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank11.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank12.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank13.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank14.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank15.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank2.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank3.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank4.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank5.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank6.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank7.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank8.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank9.json",
+    "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/summary.json",
+    "docs/architecture/migrations/rvad1-remote-evidence-intake-2026-12-28.json"
   ]
 }
