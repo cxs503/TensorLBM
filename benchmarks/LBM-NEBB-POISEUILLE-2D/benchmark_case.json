@@ -15,9 +15,7 @@
   "documentation": [
     "docs/m35818/audit_report.md"
   ],
-  "reference_files": [
-    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared.json"
-  ],
+  "reference_files": [],
   "results": [
     "benchmarks/LBM-NEBB-POISEUILLE-2D/results.json",
     "benchmarks/LBM-NEBB-POISEUILLE-2D/verdict.json"
@@ -25,5 +23,11 @@
   "evidence": [
     "benchmarks/LBM-NEBB-POISEUILLE-2D/audit.json",
     "docs/architecture/migrations/suboff-nebb-main-recovery-2026-12-28.json"
+  ],
+  "references": [
+    {
+      "title": "Original predeclared reference owned by the NEBB steady follow-up archive",
+      "source": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared.json"
+    }
   ]
 }

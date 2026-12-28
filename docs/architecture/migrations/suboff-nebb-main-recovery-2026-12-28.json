@@ -107,5 +107,10 @@
     "models": "Original SUBOFF inference inputs and runtime compatibility remain uncertified."
   },
   "scientific_replay": "not_run",
-  "current_scientific_acceptance": "not_evaluated"
+  "current_scientific_acceptance": "not_evaluated",
+  "reference_contract": {
+    "path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared.json",
+    "scope": "The new case cites the existing steady-follow-up artifact without adding a second ownership claim.",
+    "regression_check": "test_remaining_xval_rounds_preserve_protocols_and_shared_bundle"
+  }
 }
