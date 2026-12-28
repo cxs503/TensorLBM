@@ -2,7 +2,7 @@
 
 **战役节点** IN61-N06 · 仓 `TensorLBM` · 分支 `agent/m6975` · 模块
 `src/tensorlbm/turbulence/wall_model_usability.py` · 算例驱动
-`scripts/verify_wall_model_usability.py` · 记录
+`development/audit/m6975/verify_wall_model_usability.py` · 记录
 `artifacts/in61_n06_wall_model_usability/wall_model_usability.json`。
 
 本节点回答一个具体问题：**在船舶上层建筑这类粗网格（Δx = 2.0–4.0 m，壁面第一格
@@ -235,7 +235,7 @@ van Driest 常数标定（在 Re_tau = 587.19 上做，取 $u_+$ 均方偏差最
 ## ⑦ 审计链
 
 - 模块：`src/tensorlbm/turbulence/wall_model_usability.py`
-- 算例驱动：`scripts/verify_wall_model_usability.py`（本文所有数字由它从 JSON 渲染）
+- 算例驱动：`development/audit/m6975/verify_wall_model_usability.py`（本文所有数字由它从 JSON 渲染）
 - 记录：`artifacts/in61_n06_wall_model_usability/wall_model_usability.json`
 - 图：`fig1_inversion_error.png` … `fig4_negative_controls.png`
 - DNS 逐字来源 + sha256：`benchmarks/pending/channel_turb_3d/dns_ref/provenance.json`

@@ -17,7 +17,7 @@
     PYTHONPATH=src python tests/test_lbm_verification.py --json artifacts/lbm_verification_ladder/metrics.json
     PYTHONPATH=src TENSORLBM_TEST_DTYPE=float32 python tests/test_lbm_verification.py \
         --json artifacts/lbm_verification_ladder/f32/metrics.json
-    PYTHONPATH=src python scripts/lbm_verification_report.py
+    PYTHONPATH=src python development/verification/operator_ladder/lbm_verification_report.py
 
 设计约定：本脚本只读 JSON、只写 artifacts，不重跑求解器——报告里的每个数字都能
 追到一次具体的梯子运行，避免文档与代码漂移。
@@ -30,7 +30,7 @@ import math
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "artifacts" / "lbm_verification_ladder"
 
 #: 每个 Step 的关键量（表格"数值解 vs 解析解"两列的取数字段）
@@ -301,7 +301,7 @@ def main() -> int:
     md = [
         "# LBM 解析解验证梯 Step A–E：实测结果",
         "",
-        "> 本文件由 `scripts/lbm_verification_report.py` 从 `artifacts/lbm_verification_ladder/`",
+        "> 本文件由 `development/verification/operator_ladder/lbm_verification_report.py` 从 `artifacts/lbm_verification_ladder/`",
         "> 的 metrics JSON 程序化生成，数字无手抄。",
         "",
         "## 1. 主判据（" + meta["dtype"] + "，判据 < " + f"{meta['tol_pct']:g}%" + "）",
@@ -350,7 +350,7 @@ def main() -> int:
         + "）",
         "- 复现：`PYTHONPATH=src python tests/test_lbm_verification.py --refine --json "
         "artifacts/lbm_verification_ladder/metrics.json && "
-        "PYTHONPATH=src python scripts/lbm_verification_report.py`",
+        "PYTHONPATH=src python development/verification/operator_ladder/lbm_verification_report.py`",
     ]
     (OUT / "tables.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 

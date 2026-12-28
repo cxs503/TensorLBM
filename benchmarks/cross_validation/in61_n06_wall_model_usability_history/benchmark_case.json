@@ -1,0 +1,37 @@
+{
+  "scope": "Historical IN61-N06 wall-model usability audit. Its grid-ladder convergence is distinct from the withheld absolute wind-load accuracy. The audit JSON and figures are absent.",
+  "criteria": {
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/audit/m6975/verify_wall_model_usability.py",
+    "src/tensorlbm/turbulence/wall_model_usability.py",
+    "tests/test_wall_model_usability.py",
+    "development/audit/m6975/publish_in61_report.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/wall_model_usability_in61_n06.md",
+    "development/audit/m6975/README.md"
+  ],
+  "reference_files": [
+    "benchmarks/pending/channel_turb_3d/dns_ref/mkm180.csv",
+    "benchmarks/pending/channel_turb_3d/dns_ref/mkm180.means",
+    "benchmarks/pending/channel_turb_3d/dns_ref/mkm590.means",
+    "benchmarks/pending/channel_turb_3d/dns_ref/provenance.json"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/analytic-and-wall-verification-entrypoints-2026-12-28.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The submitted reports remain tracked. The named original generated evidence was not present in the inspected main tree.",
+    "missing_original_results": [
+      "artifacts/in61_n06_wall_model_usability/wall_model_usability.json",
+      "artifacts/in61_n06_wall_model_usability/fig1_inversion_error.png",
+      "artifacts/in61_n06_wall_model_usability/fig2_channel_profiles.png",
+      "artifacts/in61_n06_wall_model_usability/fig3_cx_ladder.png",
+      "artifacts/in61_n06_wall_model_usability/fig4_negative_controls.png"
+    ]
+  }
+}

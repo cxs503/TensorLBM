@@ -3,7 +3,7 @@
 > 文件名沿用 `_r2`（同一份文档的增量修订，避免外部链接/图引用漂移）；r3 的新增内容是
 > **Step E（3D 方管 Poiseuille，Boussinesq 级数解）**，A–D 的结论与数字保持原样。
 >
-> 本文件的全部数字由 `scripts/lbm_verification_report.py` 从
+> 本文件的全部数字由 `development/verification/operator_ladder/lbm_verification_report.py` 从
 > `artifacts/lbm_verification_ladder/metrics.json`（`tests/test_lbm_verification.py --refine --json`
 > 的产物）程序化生成，无手抄；改动求解器后重跑两条命令即可刷新。
 
@@ -33,7 +33,7 @@ PR#703 因交付形态被关闭，r2 从当前 main 重新切枝。r2 相对 mai
 2. **dtype 成为被判据约束的事实**：dtype 由 `TENSORLBM_TEST_DTYPE` 解析（缺省 float64），
    并有 `test_step_c_poiseuille_float32_error_is_not_rounding_bound`：float32 误差必须仍 <1%
    且与 float64 同量级（比值落在 [0.3, 3]），否则说明判据已贴到单精度舍入地板、失去鉴别力。
-3. **报告生成器**：`scripts/lbm_verification_report.py` 只读 JSON、只写 `artifacts/`，
+3. **报告生成器**：`development/verification/operator_ladder/lbm_verification_report.py` 只读 JSON、只写 `artifacts/`，
    产出数字表与对照图（数值 vs 解析解；float64 vs float32）。
 
 **r3（本单）补的是覆盖面**：A–D 全是"单方向受限 + 另一方向周期"的通道流，也就是**二维几何**。
@@ -183,7 +183,7 @@ PYTHONPATH=src python tests/test_lbm_verification.py --refine \
 PYTHONPATH=src TENSORLBM_TEST_DTYPE=float32 python tests/test_lbm_verification.py \
     --json artifacts/lbm_verification_ladder/f32/metrics.json
 # 表格 + 图
-PYTHONPATH=src python scripts/lbm_verification_report.py
+PYTHONPATH=src python development/verification/operator_ladder/lbm_verification_report.py
 # pytest 门（CI 跑的就是这条）
 PYTHONPATH=src pytest -q tests/test_lbm_verification.py
 ```
@@ -198,7 +198,7 @@ fig_ladder.png, fig_dtype_error.png}`。`fig_ladder.png` = A 衰减曲线 + B/C 
 | 文件 | 变更 |
 |---|---|
 | `tests/test_lbm_verification.py` | **r3**：加 Step E（`duct_series` / `duct_profile_exact` / `duct_poiseuille_case` + 3 条用例：级数基准自检、方管剖面 1% 判据、离散误差归因）；`collect_metrics(..., refine=True)` 导出网格/步数敏感性；r2：`--json` 指标导出、`resolve_dtype()`、设备不可用 skip、Step A 衰减历史、Step B/C 的 y 坐标、float32 守卫用例 |
-| `scripts/lbm_verification_report.py` | **r3**：`STEPS` 扩到 A–E、Step E 的两块新图（对角剖面 + 截面云图叠加解析等值线）、`refinement_table()` 离散误差归因表；**修 bug**：图函数用了 `np` 却没导入，matplotlib 可用时直接 `NameError`（原脚本在无 matplotlib 的机器上"看起来正常"） |
+| `development/verification/operator_ladder/lbm_verification_report.py` | **r3**：`STEPS` 扩到 A–E、Step E 的两块新图（对角剖面 + 截面云图叠加解析等值线）、`refinement_table()` 离散误差归因表；**修 bug**：图函数用了 `np` 却没导入，matplotlib 可用时直接 `NameError`（原脚本在无 matplotlib 的机器上"看起来正常"） |
 | `docs/lbm_verification_ladder_r2.md` | 本文件（r3：覆盖面 + 口径说明 + 变更清单） |
 | `artifacts/lbm_verification_ladder/*` | 重新生成的实测 metrics / 表 / 图（含 E 与 refinement 段） |
 | `tests/ci_quarantine.txt` | 无需改动：五个案例的 quarantine 行已在 2026-11-03 修复中删除（`grep lbm_verification` 为空） |

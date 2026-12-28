@@ -21,8 +21,8 @@ Produces, for the master report and JSON record under
 
 Usage::
 
-    python scripts/verify_wall_model_usability.py            # asserts the gate
-    python scripts/verify_wall_model_usability.py --no-assert  # audit only
+    python development/audit/m6975/verify_wall_model_usability.py            # asserts the gate
+    python development/audit/m6975/verify_wall_model_usability.py --no-assert  # audit only
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ import json
 import sys
 from pathlib import Path
 
-WORK = Path(__file__).resolve().parents[1]
+WORK = Path(__file__).resolve().parents[3]
 SRC = WORK / "src"
 sys.path.insert(0, str(SRC))
 

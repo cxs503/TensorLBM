@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "observed_main": "fb02d68305eb8d877ec5bfafa2ad9ce580327c9d",
+  "observed_main_tree": "ecddd35507ecb458837062e59024912ad1c59ed3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 132,
+  "scripts_tracked_files_after": 130,
+  "entries": [
+    {
+      "old_path": "scripts/lbm_verification_report.py",
+      "new_path": "development/verification/operator_ladder/lbm_verification_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "618a301eee09888260c373bc0f5297a11761e6a0",
+      "original_sha256": "dfe508eb47cd158b4589b4ea6f7b8ba3b44ee4f2135ea64d0d605bd9d0b34f6a",
+      "candidate_sha256": "9f65c945a7c3bb88b0cc5ab600ec96ee79e834fb502ba52fa73c1f5591a86928",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/fb02d68305eb8d877ec5bfafa2ad9ce580327c9d/scripts/lbm_verification_report.py",
+      "command": "PYTHONPATH=src python development/verification/operator_ladder/lbm_verification_report.py"
+    },
+    {
+      "old_path": "scripts/verify_wall_model_usability.py",
+      "new_path": "development/audit/m6975/verify_wall_model_usability.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "64de932605a02fc2db7db1213b8b47118001917f",
+      "original_sha256": "b46ef567bbc254f27bd7be5546ba88e55fd0c770e090c2a8d83b7742e210dd9c",
+      "candidate_sha256": "12489f14e978b015f987373e5a131c1d7d5122d206106db03168c24791c34b8a",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/fb02d68305eb8d877ec5bfafa2ad9ce580327c9d/scripts/verify_wall_model_usability.py",
+      "command": "PYTHONPATH=src python development/audit/m6975/verify_wall_model_usability.py"
+    }
+  ],
+  "updated_command_references": [
+    {
+      "path": "docs/lbm_verification_ladder_r2.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "ed958cb78e22c7b5667bf9dc4238dc6c78fe7d63",
+      "original_sha256": "85f947081b9f86cdf7651261fbc1609df5eeae4f17ad80402f871e79c11632c4",
+      "candidate_sha256": "e8466b87c869c276a0f329bcb7a227b537498adfcca222bc5fc9947a0ca15a43"
+    },
+    {
+      "path": "docs/wall_model_usability_in61_n06.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "7ded6782afcee126b046f0f40d5991dd29feef1f",
+      "original_sha256": "ee62e30d5fcf586e1d1aa66942f75e8071723e6b0a0400c4bf6e68dfa7f5c7a8",
+      "candidate_sha256": "6439dcc762f908c5cfa94919b1d254076a45f85e95df1abc3b0676752849ee3d"
+    },
+    {
+      "path": "tests/test_lbm_verification.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "24264387b48582cc810c4375c43bd77d52ed6292",
+      "original_sha256": "7717f6938467926935d11814abc8f8d4e56f820d7872955faa97dade6e3190b1",
+      "candidate_sha256": "f9469c18c86b2f969ebb030efba29280ea090930fcaa8672f790a72c387bc662"
+    }
+  ],
+  "benchmark_manifests": [
+    "benchmarks/cross_validation/lbm_analytic_ladder_r3_history/benchmark_case.json",
+    "benchmarks/cross_validation/in61_n06_wall_model_usability_history/benchmark_case.json"
+  ],
+  "frozen_historical_references": [
+    {
+      "path": "development/audit/m6975/publish_in61_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "5cb2d2d0b29471eeedd800c412b506bb55bfffbf",
+      "original_sha256": "31ee92e3dbe72f5eb2fc9acc431714b06d8f4caf1e2900f7d81d3a4400801749"
+    },
+    {
+      "path": "development/verification/operator_ladder/gen_operator_ladder_doc.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "eeb4fe2a50bae8764db17516f915305e4410ff83",
+      "original_sha256": "8e51e355f979a81743d5cc9a5cb6c86d6964d5023cafaa1b4de902d79cb07c78"
+    },
+    {
+      "path": "docs/report_m2510.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "a6ee79d6c01994bb5bcbbe196a93b527e177ef21",
+      "original_sha256": "b13b763e52068ad01201fbe90ec3218e67782413537ef653526c0f250c19b08e"
+    }
+  ],
+  "compatibility": {
+    "working_directory": "Checkout root; wall-model driver resolves and checks the canonical src tree.",
+    "inputs": "Existing real MKM profile and provenance files for the wall-model audit. Historical analytic ladder JSON is required by its report renderer.",
+    "output_paths": "artifacts/lbm_verification_ladder/ and artifacts/in61_n06_wall_model_usability/ stay at the same checkout-relative locations.",
+    "external": "Indexed external hits are historical TensorPapers records. Untracked outside callers of the old unpinned paths remain unverified.",
+    "preserved_publish_contract": "The archived m6975 publisher retains its original historical wording and is not invoked."
+  },
+  "verification": {
+    "ladder_missing_metrics": {
+      "exit_code": 1,
+      "stdout_sha256": "72adbbfad1aa503c64b3ffe397e35c6fc96ea7888d03d46e0177f88c2d9cc843",
+      "same_before_after": true
+    },
+    "wall_help": {
+      "exit_code": 0,
+      "stdout_sha256": "944e223e73dc64d0bfb03a6dedffbc13bdc80a9989ee55055fc5eaa6b3b86975",
+      "same_before_after": true
+    },
+    "wall_invalid_option": {
+      "exit_code": 2,
+      "stderr_sha256": "d791824e7f18e8e29db493b26fde84a6efcfc43651cd31cd185015b1db7deadf",
+      "same_before_after": true
+    },
+    "numerical_code": "Reversing path substitutions restores the two scripts' original bytes. The only test edit is a docstring reference; its remaining AST matches main."
+  },
+  "missing_original_outputs": {
+    "benchmarks/cross_validation/lbm_analytic_ladder_r3_history/benchmark_case.json": [
+      "artifacts/lbm_verification_ladder/metrics.json",
+      "artifacts/lbm_verification_ladder/f32/metrics.json",
+      "artifacts/lbm_verification_ladder/tables.md",
+      "artifacts/lbm_verification_ladder/fig_ladder.png",
+      "artifacts/lbm_verification_ladder/fig_dtype_error.png"
+    ],
+    "benchmarks/cross_validation/in61_n06_wall_model_usability_history/benchmark_case.json": [
+      "artifacts/in61_n06_wall_model_usability/wall_model_usability.json",
+      "artifacts/in61_n06_wall_model_usability/fig1_inversion_error.png",
+      "artifacts/in61_n06_wall_model_usability/fig2_channel_profiles.png",
+      "artifacts/in61_n06_wall_model_usability/fig3_cx_ladder.png",
+      "artifacts/in61_n06_wall_model_usability/fig4_negative_controls.png"
+    ]
+  },
+  "observed_external_main_merges": {
+    "previous_observed_main": "e5a7da4643f8f5166d738695fbd49f0ede331460",
+    "previous_scripts_tracked_files": 140,
+    "verified_current_scripts_tracked_files": 132,
+    "entries": [
+      {
+        "pr": 3941,
+        "head": "51b6b6f70a62cf6f1cf0c457ad409ca5d1a4f712",
+        "merge": "402b364546618519bcf9ab8ad797b88150d05997",
+        "merged_at": "2026-12-28T11:26:42Z",
+        "coverage_run": 52252248458,
+        "coverage_observed": "failure",
+        "ledger": "docs/architecture/migrations/in421-w2-n03-transonic-placement-2026-12-28.json",
+        "files_verified_against_ledger": 1
+      },
+      {
+        "pr": 3942,
+        "head": "5921f5ff63ace804e538e54bf0fb1b19175ff8dd",
+        "merge": "794da6793f563cc8cc7be689ff2175ad552b3656",
+        "merged_at": "2026-12-28T11:28:03Z",
+        "coverage_run": 52261206311,
+        "coverage_observed": "failure",
+        "ledger": "docs/architecture/migrations/icebow-campaign-entrypoints-2026-12-28.json",
+        "files_verified_against_ledger": 5
+      },
+      {
+        "pr": 3944,
+        "head": "0d3ba2aeed3d1654ac5a9189da293b8801cd8247",
+        "merge": "1bbb91a266fc9558ab8302f3fc6be8309f4c75d1",
+        "merged_at": "2026-12-28T11:28:42Z",
+        "coverage_run": 52270758186,
+        "coverage_observed": "in_progress",
+        "ledger": "docs/architecture/migrations/dec28-benchmark-pack-intake-2026-12-28.json",
+        "files_verified_against_ledger": 33
+      },
+      {
+        "pr": 3945,
+        "head": "e8f011fdfd666d3e6531b59ea33f0aacb9a0f95d",
+        "merge": "fb02d68305eb8d877ec5bfafa2ad9ce580327c9d",
+        "merged_at": "2026-12-28T11:30:16Z",
+        "coverage_run": 52280246037,
+        "coverage_observed": "in_progress",
+        "ledger": "docs/architecture/migrations/cht-and-gas-report-entrypoints-2026-12-28.json",
+        "files_verified_against_ledger": 2
+      }
+    ],
+    "icebow_full_ci_comparison": {
+      "compared_with_pr": 3940,
+      "job": 161615235750,
+      "failed": 187,
+      "errors": 14,
+      "passed": 20616,
+      "common_nonpassing_pytest_node_ids": 201,
+      "new_nonpassing_pytest_node_ids": []
+    }
+  },
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}
