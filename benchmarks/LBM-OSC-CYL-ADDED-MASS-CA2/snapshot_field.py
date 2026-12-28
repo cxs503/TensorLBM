@@ -20,13 +20,19 @@ sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.boundary.boundaries import bounce_back_cells  # noqa: E402
 from tensorlbm.boussinesq import apply_guo_forcing  # noqa: E402
-from tensorlbm.d2q9 import C, equilibrium, macroscopic  # noqa: E402
-from tensorlbm.oscillatory_cylinder_inertia import ArmCase, _interior_nodes, circle_mask  # noqa: E402
+from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
+from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
+    ArmCase,
+    _interior_nodes,
+    circle_mask,
+)
 from tensorlbm.solver import stream  # noqa: E402
 
 
 def main() -> int:
-    case = ArmCase(name="field", D=16, kc=1.0, beta=400.0, u0=0.02, box=8.0, transient=1.5, measure=0.25)
+    case = ArmCase(
+        name="field", D=16, kc=1.0, beta=400.0, u0=0.02, box=8.0, transient=1.5, measure=0.25
+    )
     torch.set_num_threads(4)
     dtype = torch.float64
     D = case.D
@@ -60,7 +66,12 @@ def main() -> int:
         f[:, interior] = 0.0
 
     rho, ux, uy = macroscopic(f)
-    out = Path(__file__).resolve().parents[2] / "runs" / "osc_cyl_added_mass_ca2_r3" / "field_snapshot_D16.npz"
+    out = (
+        Path(__file__).resolve().parents[2]
+        / "runs"
+        / "osc_cyl_added_mass_ca2_r3"
+        / "field_snapshot_D16.npz"
+    )
     out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         out,
@@ -76,7 +87,9 @@ def main() -> int:
         nx=nx,
         ny=ny,
     )
-    print(f"saved {out} at t={n_steps} (T={T:.1f}), |u|max={float((ux**2+uy**2).sqrt().max()):.5f}")
+    print(
+        f"saved {out} at t={n_steps} (T={T:.1f}), |u|max={float((ux**2 + uy**2).sqrt().max()):.5f}"
+    )
     return 0
 
 

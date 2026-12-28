@@ -1,0 +1,40 @@
+{
+  "scope": "Archived CA2 R3 circular-cylinder added mass ladder, distinct from the earlier CA1 and R2 references. Current replay is blocked at import and the original per-resolution run files are absent.",
+  "criteria": {
+    "historical_campaign_mission": 32770,
+    "historical_audit_mission": 32780,
+    "historical_recorded_verdict": "PASS",
+    "historical_relative_tolerance": 0.15,
+    "historical_quantity": "C_a (E2, D_halfway, finest resolution)",
+    "current_scientific_acceptance": "not_evaluated",
+    "current_replay_blocker": "Canonical tensorlbm.oscillatory_cylinder_inertia does not export compressible_added_mass_correction."
+  },
+  "source": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/build_readme.py",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/build_report.py",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/gen_figs.py",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/run.py",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/snapshot_field.py",
+    "src/tensorlbm/oscillatory_cylinder_inertia.py"
+  ],
+  "config": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/case.json",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/spec.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/results.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/audit.json",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/fig_convergence.png",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/fig_field.png",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/fig_force_trace.png",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/fig_regime.png",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/verdict.json",
+    "docs/architecture/migrations/dec28-benchmark-pack-intake-2026-12-28.json"
+  ]
+}

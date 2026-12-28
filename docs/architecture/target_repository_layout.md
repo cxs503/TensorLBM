@@ -1409,6 +1409,13 @@ the maintained interface-layer files from #3685 and the channel validation
 test from #3686. Assertions, thresholds and numerical expressions are
 unchanged; no scientific rerun or verdict is claimed.
 
+The [December benchmark pack intake ledger](migrations/dec28-benchmark-pack-intake-2026-12-28.json)
+registers the two #3943 case deliveries, preserves the submitted evidence, and
+records the format and import cleanup. It identifies the current CA2 import
+blocker and lists the original per-resolution artifacts still missing. Its
+coverage comparison records the failed #3939 and #3940 runs separately from
+the directory and evidence checks.
+
 The [m35532/m35587/m35594/m35603 intake ledger](migrations/m35532-m35587-m35594-m35603-intake-2026-12-27.json)
 archives the DFG audit SQL under development and records its original object
 and relocated path. It registers the incomplete oscillating-cylinder round,

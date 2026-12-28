@@ -37,6 +37,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "benchmarks" / "verified" / "thermal_cavity"))
 
 import driver  # noqa: E402
+
 from tensorlbm.solver import correct_mass  # noqa: E402
 
 # de Vahl Davis 1983, Table 1, page 257: Ra=10^5, Pr=0.71
@@ -182,9 +183,7 @@ def _build_rows(r64: dict, r128: dict) -> dict:
         }
         rows[key] = {
             "got": got,
-            "rel_error": {
-                k: abs(got[k] - REF[k]) / abs(REF[k]) for k in ("u_max", "nu", "v_max")
-            },
+            "rel_error": {k: abs(got[k] - REF[k]) / abs(REF[k]) for k in ("u_max", "nu", "v_max")},
             "steps_run": r["steps_run"],
             "t_stop": r["t_stop"],
             "steady_triggered": r["steady_triggered"],
@@ -199,9 +198,11 @@ def _build_rows(r64: dict, r128: dict) -> dict:
 
 def _git_revision() -> str:
     try:
-        return _sp.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, stderr=_sp.DEVNULL
-        ).decode().strip()
+        return (
+            _sp.check_output(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, stderr=_sp.DEVNULL)
+            .decode()
+            .strip()
+        )
     except Exception:
         return "unknown"
 
@@ -415,11 +416,17 @@ def main() -> None:
     # N=128 (verified config: 4 threads, correct_mass off — m31357 found
     # 8 threads + correct_mass crashed with glibc free() corruption on cluster)
     torch.set_num_threads(16)
-    r64 = run_case(64, 300_000, device, str(HERE / "out" / "dhc_ra1e5_umax_N64.json"),
-                   correct_mass_flag=True)
+    r64 = run_case(
+        64, 300_000, device, str(HERE / "out" / "dhc_ra1e5_umax_N64.json"), correct_mass_flag=True
+    )
     torch.set_num_threads(4)
-    r128 = run_case(128, 600_000, device, str(HERE / "out" / "dhc_ra1e5_umax_N128.json"),
-                    correct_mass_flag=False)
+    r128 = run_case(
+        128,
+        600_000,
+        device,
+        str(HERE / "out" / "dhc_ra1e5_umax_N128.json"),
+        correct_mass_flag=False,
+    )
     write_results(r64, r128)
     write_schema_result(r64, r128)
 

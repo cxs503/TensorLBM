@@ -1,0 +1,43 @@
+{
+  "scope": "Archived Rayleigh 100000, Prandtl 0.71 cavity u_max case, with both retained grids and the original audit.",
+  "criteria": {
+    "historical_campaign_mission": 32547,
+    "historical_audit_mission": 32561,
+    "historical_recorded_verdict": "PASS",
+    "historical_relative_tolerance": 0.15,
+    "historical_quantity": "u_max (max relative error vs 34.72)",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/gen_figures.py",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/run.py",
+    "benchmarks/verified/thermal_cavity/driver.py",
+    "src/tensorlbm/solver.py"
+  ],
+  "config": [
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/case.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/spec.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/README.md",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/audit_report.md",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/report.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N128.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N128.npz",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N64.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N64.npz",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/result.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/results.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/audit.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/figures/fig1_temperature_field.png",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/figures/fig2_centerline_umax.png",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/figures/fig3_convergence.png",
+    "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/verdict.json",
+    "docs/architecture/migrations/dec28-benchmark-pack-intake-2026-12-28.json"
+  ]
+}

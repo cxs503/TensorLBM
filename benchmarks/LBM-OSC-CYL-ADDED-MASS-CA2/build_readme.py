@@ -76,7 +76,7 @@ e1e2_diff = abs(finest["ca_e1_h"] - finest["ca_e2_h"]) / max(abs(finest["ca_e2_h
 md = f"""# LBM-OSC-CYL-ADDED-MASS-CA2 — Circular-cylinder added-mass coefficient C_a vs exact ideal-fluid C_a=1
 
 **Anchor**: `BENCH-LBM-OSC-CYL-ADDED-MASS-CA2` · **Code**: `LBM-OSC-CYL-ADDED-MASS-CA2` ·
-**Verdict**: `{ver['verdict']}` (round {ver['round']}, mission {ver['mission_id']}) ·
+**Verdict**: `{ver["verdict"]}` (round {ver["round"]}, mission {ver["mission_id"]}) ·
 **Status**: verified (independent review R3, mission 32780)
 
 ## ① Problem
@@ -105,12 +105,12 @@ added mass of a circular cylinder = mass of displaced fluid, `m_a = ρ·π·D²/
 |---|---|
 | Lattice / collision / precision | D2Q9 BGK, float64 |
 | Drive / boundary | Guo 2nd-order harmonic body force / halfway bounce-back |
-| KC (Keulegan–Carpenter, spec-fixed) | {case['params']['KC']} |
-| u0 (nominal velocity amplitude, R3) | {case['params']['u0']} (Ma = {case['params']['u0']*3**0.5:.4f}) |
-| β = D²/(νT) (Stokes number, R3) | {case['params']['beta']} |
-| Box | {case['params']['box']} |
-| Resolution ladder | D = {', '.join(str(d) for d in case['params']['D_ladder'])} lattice cells |
-| Periods | {case['params']['periods']} |
+| KC (Keulegan–Carpenter, spec-fixed) | {case["params"]["KC"]} |
+| u0 (nominal velocity amplitude, R3) | {case["params"]["u0"]} (Ma = {case["params"]["u0"] * 3**0.5:.4f}) |
+| β = D²/(νT) (Stokes number, R3) | {case["params"]["beta"]} |
+| Box | {case["params"]["box"]} |
+| Resolution ladder | D = {", ".join(str(d) for d in case["params"]["D_ladder"])} lattice cells |
+| Periods | {case["params"]["periods"]} |
 | Force read | E2 = Ladd momentum exchange (primary) + E1 = fluid momentum budget (cross-check) |
 | Pass rule (predeclared) | `{pass_rule}` |
 
@@ -137,7 +137,7 @@ added mass of a circular cylinder = mass of displaced fluid, `m_a = ρ·π·D²/
 | Quantity | Value | Unit | Source |
 |---|---|---|---|
 | C_a (added-mass coefficient, circular cylinder, ideal fluid) | {ref} | dimensionless | Lamb (1932) *Hydrodynamics* art. 92; Landau-Lifshitz (1959) *Fluid Mechanics* §11 — exact inviscid potential-flow result, `m_a=ρ·π·D²/4` per unit length |
-| C_M (Morison inertia coefficient = 1 + C_a) | {results['reference']['C_M_morison']} | dimensionless | Morison et al. (1950) U.S. Navy Hydrodynamics Laboratory Report 1105; Sarpkaya (1986) *J. Fluids Struct.* 1(1):1–25 — secondary cross-check |
+| C_M (Morison inertia coefficient = 1 + C_a) | {results["reference"]["C_M_morison"]} | dimensionless | Morison et al. (1950) U.S. Navy Hydrodynamics Laboratory Report 1105; Sarpkaya (1986) *J. Fluids Struct.* 1(1):1–25 — secondary cross-check |
 
 **Tolerance**: `rel_tol = {rel_tol}` on `|C_a(E2, D_halfway) − 1| / 1` at the finest
 resolution (predeclared, unchanged across rounds).
@@ -146,26 +146,26 @@ resolution (predeclared, unchanged across rounds).
 
 | Resolution | C_a (E2, D_halfway) | C_a (E1, D_halfway) | C_a (E2, D_area) | rel err E2/D_halfway | ≤15%? |
 |---|---|---|---|---|---|
-| {rows[0]['res']} | {rows[0]['ca_e2_h']:.4f} | {rows[0]['ca_e1_h']:.4f} | {rows[0]['ca_e2_a']:.4f} | {rows[0]['err_e2_h']:+.2f}% | {'✓' if rows[0]['pass'] else '✗'} |
-| {rows[1]['res']} | {rows[1]['ca_e2_h']:.4f} | {rows[1]['ca_e1_h']:.4f} | {rows[1]['ca_e2_a']:.4f} | {rows[1]['err_e2_h']:+.2f}% | {'✓' if rows[1]['pass'] else '✗'} |
-| {rows[2]['res']} | {rows[2]['ca_e2_h']:.4f} | {rows[2]['ca_e1_h']:.4f} | {rows[2]['ca_e2_a']:.4f} | {rows[2]['err_e2_h']:+.2f}% | {'✓' if rows[2]['pass'] else '✗'} |
+| {rows[0]["res"]} | {rows[0]["ca_e2_h"]:.4f} | {rows[0]["ca_e1_h"]:.4f} | {rows[0]["ca_e2_a"]:.4f} | {rows[0]["err_e2_h"]:+.2f}% | {"✓" if rows[0]["pass"] else "✗"} |
+| {rows[1]["res"]} | {rows[1]["ca_e2_h"]:.4f} | {rows[1]["ca_e1_h"]:.4f} | {rows[1]["ca_e2_a"]:.4f} | {rows[1]["err_e2_h"]:+.2f}% | {"✓" if rows[1]["pass"] else "✗"} |
+| {rows[2]["res"]} | {rows[2]["ca_e2_h"]:.4f} | {rows[2]["ca_e1_h"]:.4f} | {rows[2]["ca_e2_a"]:.4f} | {rows[2]["err_e2_h"]:+.2f}% | {"✓" if rows[2]["pass"] else "✗"} |
 
-**Finest (D=32)**: `C_a(E2, D_halfway) = {finest['ca_e2_h']:.4f}` vs ref `{ref}` →
-`{finest['err_e2_h']:+.2f}%` (≤ {rel_tol*100:.0f}% band, **PASS**).
-E1/E2 in-phase agreement: `{e1e2_diff*100:.2f}%` (≤ 1% consistency gate).
-Finest auxiliary: `C_D(E2, D_halfway) = {cas['res32']['CD_E2_halfway']:.4f}`,
-`U_amp = {ver['got']['res32']['U_amp_box_mean']:.5f}`, `a0/nominal = {ver['got']['res32']['a0_over_nominal']:.4f}`,
-`τ = {res['res32']['numerics']['tau']:.4f}`, `ν = {res['res32']['numerics']['nu']:.6f}`.
+**Finest (D=32)**: `C_a(E2, D_halfway) = {finest["ca_e2_h"]:.4f}` vs ref `{ref}` →
+`{finest["err_e2_h"]:+.2f}%` (≤ {rel_tol * 100:.0f}% band, **PASS**).
+E1/E2 in-phase agreement: `{e1e2_diff * 100:.2f}%` (≤ 1% consistency gate).
+Finest auxiliary: `C_D(E2, D_halfway) = {cas["res32"]["CD_E2_halfway"]:.4f}`,
+`U_amp = {ver["got"]["res32"]["U_amp_box_mean"]:.5f}`, `a0/nominal = {ver["got"]["res32"]["a0_over_nominal"]:.4f}`,
+`τ = {res["res32"]["numerics"]["tau"]:.4f}`, `ν = {res["res32"]["numerics"]["nu"]:.6f}`.
 
 ### Predeclared analytic bias budget (before the R3 run)
 
 | Term | Bias | Basis |
 |---|---|---|
-| Same-mask potential geometry offset (D_halfway) | {geom_off*100:+.2f}% | `potential_reference` → C_a = {pot_hw:.4f} |
-| Exact unsteady-Stokes viscous correction (β={stokes_beta:.0f}) | {visc_off*100:+.2f}% | Re Γ(β) = {stokes_ci:.4f} |
-| Finite-Ma acoustic compressibility K(z)−1 | {acou_off*100:+.2f}% | z = {z:.4f} → K = {kac:.4f} |
+| Same-mask potential geometry offset (D_halfway) | {geom_off * 100:+.2f}% | `potential_reference` → C_a = {pot_hw:.4f} |
+| Exact unsteady-Stokes viscous correction (β={stokes_beta:.0f}) | {visc_off * 100:+.2f}% | Re Γ(β) = {stokes_ci:.4f} |
+| Finite-Ma acoustic compressibility K(z)−1 | {acou_off * 100:+.2f}% | z = {z:.4f} → K = {kac:.4f} |
 | **Predicted total in-phase** | **{pred:.4f}** | product of the three |
-| **Measured (finest, E2/D_halfway)** | **{finest['ca_e2_h']:.4f}** | {finest['err_e2_h']:+.2f}% |
+| **Measured (finest, E2/D_halfway)** | **{finest["ca_e2_h"]:.4f}** | {finest["err_e2_h"]:+.2f}% |
 
 ## ⑤ Reproduction
 
@@ -173,9 +173,9 @@ Finest auxiliary: `C_D(E2, D_halfway) = {cas['res32']['CD_E2_halfway']:.4f}`,
 {repro}
 ```
 
-Runtime: {rows[0]['wall_s']:.0f}s (D=16) / {rows[1]['wall_s']:.0f}s (D=24) /
-{rows[2]['wall_s']:.0f}s (D=32) on the cluster node (4 threads, float64);
-full ladder ≈ {sum(r['wall_s'] for r in rows)/60:.1f} min.  Deterministic:
+Runtime: {rows[0]["wall_s"]:.0f}s (D=16) / {rows[1]["wall_s"]:.0f}s (D=24) /
+{rows[2]["wall_s"]:.0f}s (D=32) on the cluster node (4 threads, float64);
+full ladder ≈ {sum(r["wall_s"] for r in rows) / 60:.1f} min.  Deterministic:
 two independent cluster submissions (cj12402 / cj12407) were bit-equivalent.
 
 ## ⑥ Figures
@@ -189,9 +189,9 @@ two independent cluster submissions (cj12402 / cj12407) were bit-equivalent.
 ## ⑦ Limitations
 
 1. **D_halfway is the predeclared headline**; the area-equivalent D_area reading
-   (`{finest['ca_e2_a']:.4f}`, `{finest['err_e2_a']:+.2f}%`) is **outside** the 15% band
+   (`{finest["ca_e2_a"]:.4f}`, `{finest["err_e2_a"]:+.2f}%`) is **outside** the 15% band
    at D=32 — same measured force, different geometric diameter convention.
-2. **Residual +{finest['err_e2_h'] - (pred-1)*100:.1f}%** vs the analytic budget
+2. **Residual +{finest["err_e2_h"] - (pred - 1) * 100:.1f}%** vs the analytic budget
    ({pred:.4f}): not separately isolated; consistent with the staircase viscous
    layer being under-resolved (Stokes layer δ/D = 0.056 → 1.8 cells at D=32).
 3. **KC=1 nonlinearity** is small (KC-scan: −1.3% in-phase at KC=2 vs KC=1), so the
