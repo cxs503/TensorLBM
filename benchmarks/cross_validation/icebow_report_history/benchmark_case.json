@@ -7,8 +7,8 @@
     "current_scientific_acceptance": "not_evaluated"
   },
   "source": [
-    "scripts/run_icebow_family.py",
-    "scripts/run_icebow_lbm_campaign.py",
+    "development/verification/icebow_report_tools/run_icebow_family.py",
+    "development/verification/icebow_report_tools/run_icebow_lbm_campaign.py",
     "src/tensorlbm/icebow_cad.py",
     "src/tensorlbm/icebow_lbm.py",
     "development/verification/icebow_report_tools/icebow_lbm_report.py",
@@ -24,7 +24,8 @@
   "reference_files": [],
   "results": [],
   "evidence": [
-    "docs/architecture/migrations/icebow-report-tools-and-audit-snapshot-2026-12-11.json"
+    "docs/architecture/migrations/icebow-report-tools-and-audit-snapshot-2026-12-11.json",
+    "docs/architecture/migrations/icebow-campaign-entrypoints-2026-12-28.json"
   ],
   "historical_evidence_gap": {
     "reason": "The tracked reports contain historical findings. Original campaign JSON and the seven figures linked from the R2 report are absent from the inspected main tree.",
@@ -37,7 +38,14 @@
       "artifacts/icebow_lbm_r2/report.json",
       "artifacts/icebow_lbm_r2/figures.json",
       "artifacts/icebow_lbm_r2/sphere_validation.json",
-      "artifacts/icebow_lbm_r2/sphere_resolution.json"
+      "artifacts/icebow_lbm_r2/sphere_resolution.json",
+      "docs/figures/fig1_drag_history.png",
+      "docs/figures/fig2_ct_vs_alpha.png",
+      "docs/figures/fig3_grid_ladder.png",
+      "docs/figures/fig4_sensitivity_split.png",
+      "docs/figures/fig5_sdf_consistency.png",
+      "docs/figures/fig6_reynolds.png",
+      "docs/figures/fig7_field_slices.png"
     ]
   }
 }

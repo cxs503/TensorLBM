@@ -54,6 +54,12 @@ four published images retain their paths and bytes. The archived payload can
 be reproduced offline, and the existing benchmark is discoverable with the
 original case, result and gate files. Scientific replay remains open.
 
+The [icebow campaign entry-point ledger](migrations/icebow-campaign-entrypoints-2026-12-28.json)
+groups both historical campaign drivers with the existing report tools. It
+records the retired forwarders, original Git objects and the current commands.
+The report URLs stay stable. The seven missing R2 figure paths and the raw
+campaign output gaps are individually listed in the Benchmark case.
+
 The [P219-N10 audit launcher ledger](migrations/p219-n10-rarefied-audit-launchers-2026-12-28.json)
 places the audit and reference generator beside the existing P219-N10 reference tables.
 The ledger records both original command paths, the regenerated CSV checks and scope.

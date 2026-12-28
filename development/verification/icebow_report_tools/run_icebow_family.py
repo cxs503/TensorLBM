@@ -8,7 +8,7 @@ manifest and the machine-readable acceptance JSON.
 
 Usage::
 
-    PYTHONPATH=src python scripts/run_icebow_family.py --out artifacts/icebow_family_r1
+    PYTHONPATH=src python development/verification/icebow_report_tools/run_icebow_family.py --out artifacts/icebow_family_r1
 
 Everything is deterministic; re-running reproduces byte-identical STL files.
 """

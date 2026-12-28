@@ -1,9 +1,9 @@
 # 破冰艏部船型族：几何先验证面 + SDF 体素化一致性 + 艏角-阻力敏感度
 
 **战役节点** IN13-W2-N01 · 仓 TensorLBM · 模块 `src/tensorlbm/icebow_cad.py` ·
-测试 `tests/test_icebow_cad.py` · 运行器 `scripts/run_icebow_family.py` ·
+测试 `tests/test_icebow_cad.py` · 运行器 `development/verification/icebow_report_tools/run_icebow_family.py` ·
 产物目录 `artifacts/icebow_family_r1/` （SHA-256 清单见 `manifest.json`）
-自动生成（`scripts/icebow_report_assets.py`），文中所有数字均直接读自运行产物，无手抄。
+自动生成（`development/verification/icebow_report_tools/icebow_report_assets.py`），文中所有数字均直接读自运行产物，无手抄。
 
 ---
 
@@ -234,9 +234,9 @@ Michell PASS / hybrid PASS。
 ## 7. 复现
 
 ```bash
-PYTHONPATH=src python scripts/run_icebow_family.py --out artifacts/icebow_family_r1
+PYTHONPATH=src python development/verification/icebow_report_tools/run_icebow_family.py --out artifacts/icebow_family_r1
 PYTHONPATH=src python -m pytest tests/test_icebow_cad.py -q
-PYTHONPATH=src python scripts/icebow_report_assets.py --root artifacts/icebow_family_r1
+PYTHONPATH=src python development/verification/icebow_report_tools/icebow_report_assets.py --root artifacts/icebow_family_r1
 ```
 
 `manifest.json` 记录每个产物文件的 SHA-256、git HEAD、numpy/python 版本与全部参数。
