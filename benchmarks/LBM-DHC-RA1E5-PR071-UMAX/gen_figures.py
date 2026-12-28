@@ -69,18 +69,24 @@ def fig1_temperature_field(case64: dict, out: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
     im = axes[0].imshow(T.T, origin="lower", cmap="hot", extent=[0, 1, 0, 1])
     axes[0].set_title(f"Temperature field T (N={nx}, Ra=1e5, Pr=0.71)")
-    axes[0].set_xlabel("x/H"); axes[0].set_ylabel("y/H")
+    axes[0].set_xlabel("x/H")
+    axes[0].set_ylabel("y/H")
     fig.colorbar(im, ax=axes[0], label="T")
 
     stride = max(1, nx // 16)
     y, x = np.mgrid[0:nx:stride, 0:nx:stride]
     axes[1].quiver(
-        x / H, y / H,
-        ux[y, x] * H / alpha, uy[y, x] * H / alpha,
-        us[y, x], cmap="viridis", scale=60,
+        x / H,
+        y / H,
+        ux[y, x] * H / alpha,
+        uy[y, x] * H / alpha,
+        us[y, x],
+        cmap="viridis",
+        scale=60,
     )
     axes[1].set_title("Velocity field (diffusion-scaled)")
-    axes[1].set_xlabel("x/H"); axes[1].set_ylabel("y/H")
+    axes[1].set_xlabel("x/H")
+    axes[1].set_ylabel("y/H")
     axes[1].set_aspect("equal")
     fig.tight_layout()
     fig.savefig(out, dpi=150)
@@ -94,8 +100,9 @@ def fig2_centerline(case64: dict, case128: dict, out: Path) -> None:
     fig, ax = plt.subplots(figsize=(7, 5))
     ax.plot(u64, y64, "o-", ms=3, lw=1, label=f"N=64 (u_max={u64.max():.2f})")
     ax.plot(u128, y128, "s-", ms=3, lw=1, label=f"N=128 (u_max={u128.max():.2f})")
-    ax.axvline(REF["u_max"], color="k", ls="--", lw=1.5,
-               label=f"de Vahl Davis 1983: {REF['u_max']}")
+    ax.axvline(
+        REF["u_max"], color="k", ls="--", lw=1.5, label=f"de Vahl Davis 1983: {REF['u_max']}"
+    )
     ax.set_xlabel(r"$u_{max}$ profile, $u\,y$-line at $x/H=0.5$  ($uH/\alpha$)")
     ax.set_ylabel("y/H")
     ax.set_title("Vertical-centre-line horizontal velocity (Ra=1e5, Pr=0.71)")
@@ -110,12 +117,19 @@ def fig3_convergence(case64: dict, case128: dict, out: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
     # (a) u_max vs grid
-    axes[0].plot([64, 128], [case64["obs"]["u_max_nd"], case128["obs"]["u_max_nd"]],
-                 "o-", lw=1.5, label="TensorLBM (this work)")
-    axes[0].axhline(REF["u_max"], color="k", ls="--", lw=1.5,
-                    label=f"de Vahl Davis 1983: {REF['u_max']}")
-    axes[0].axhspan(REF["u_max"] * 0.85, REF["u_max"] * 1.15, color="g", alpha=0.12,
-                    label="15% gate")
+    axes[0].plot(
+        [64, 128],
+        [case64["obs"]["u_max_nd"], case128["obs"]["u_max_nd"]],
+        "o-",
+        lw=1.5,
+        label="TensorLBM (this work)",
+    )
+    axes[0].axhline(
+        REF["u_max"], color="k", ls="--", lw=1.5, label=f"de Vahl Davis 1983: {REF['u_max']}"
+    )
+    axes[0].axhspan(
+        REF["u_max"] * 0.85, REF["u_max"] * 1.15, color="g", alpha=0.12, label="15% gate"
+    )
     axes[0].set_xscale("log")
     axes[0].set_xlabel("grid N (log)")
     axes[0].set_ylabel(r"$u_{max}$ ($uH/\alpha$)")

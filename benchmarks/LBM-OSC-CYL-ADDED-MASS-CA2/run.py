@@ -75,11 +75,11 @@ MISSION_ID = 32751
 ROUND = 3
 
 # ---- predeclared regime (mission 32751, R3) -------------------------------- #
-KC = 1.0        # Keulegan-Carpenter number (fixed by the mission spec)
-U0 = 0.02       # nominal velocity amplitude -> Ma = u0 sqrt(3) = 0.0346
-BETA = 400.0    # Stokes number D^2/(nu T); Re Gamma(beta) - 1 = +7.98 %
+KC = 1.0  # Keulegan-Carpenter number (fixed by the mission spec)
+U0 = 0.02  # nominal velocity amplitude -> Ma = u0 sqrt(3) = 0.0346
+BETA = 400.0  # Stokes number D^2/(nu T); Re Gamma(beta) - 1 = +7.98 %
 TRANSIENT = 1.5  # periods discarded before the measurement window
-MEASURE = 3.0    # periods fitted (total 4.5 >= 4 periods required by the spec)
+MEASURE = 3.0  # periods fitted (total 4.5 >= 4 periods required by the spec)
 
 
 def harmonic_fit(y: np.ndarray, omega: float, t: np.ndarray, nh: int = 2) -> np.ndarray:
@@ -260,7 +260,9 @@ def build_schema_result(v: dict, rows: list[dict], args, out_root: Path) -> dict
             "unit": "dimensionless",
             "value": rel_finest,
             "passed": bool(ok_rows and rel_finest is not None and rel_finest <= REL_TOL),
-            "state": "passed" if (ok_rows and rel_finest is not None and rel_finest <= REL_TOL) else "failed",
+            "state": "passed"
+            if (ok_rows and rel_finest is not None and rel_finest <= REL_TOL)
+            else "failed",
             "rationale": "|C_a(E2, D_halfway) - 1.00| / 1.00 <= 15% at the finest resolution; reference C_a=1 (Lamb 1932 art. 92, Landau-Lifshitz Sec. 11)",
         },
         {
@@ -282,7 +284,9 @@ def build_schema_result(v: dict, rows: list[dict], args, out_root: Path) -> dict
             "unit": "dimensionless",
             "value": e1e2_diff,
             "passed": bool(ok_rows and e1e2_diff is not None and e1e2_diff <= 0.01),
-            "state": "passed" if (ok_rows and e1e2_diff is not None and e1e2_diff <= 0.01) else "not_measured",
+            "state": "passed"
+            if (ok_rows and e1e2_diff is not None and e1e2_diff <= 0.01)
+            else "not_measured",
             "rationale": "E1 fluid-momentum-budget and E2 Ladd in-phase estimators must agree within 1%",
         },
     ]
@@ -366,7 +370,9 @@ def build_schema_result(v: dict, rows: list[dict], args, out_root: Path) -> dict
         "provenance": {
             "spec_sha256": sha(CASE_DIR / "spec.json"),
             "configuration_sha256": sha(CASE_DIR / "case.json"),
-            "criteria_sha256": sha(CASE_DIR / "spec.json") if (CASE_DIR / "spec.json").exists() else None,
+            "criteria_sha256": sha(CASE_DIR / "spec.json")
+            if (CASE_DIR / "spec.json").exists()
+            else None,
         },
     }
 

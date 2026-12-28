@@ -98,10 +98,16 @@ results = {
     "regime_sweep": sweep,
     "r2_reference": {
         "regime": {"u0": 0.04, "beta": 100.0},
-        "CA_E2_halfway": {"res16": 1.2804346359736887, "res24": 1.3031507822160247,
-                          "res32": 1.3002785347308894},
-        "CA_E2_area": {"res16": 1.4281770939706544, "res24": 1.4020506183663481,
-                       "res32": 1.3739396339890413},
+        "CA_E2_halfway": {
+            "res16": 1.2804346359736887,
+            "res24": 1.3031507822160247,
+            "res32": 1.3002785347308894,
+        },
+        "CA_E2_area": {
+            "res16": 1.4281770939706544,
+            "res24": 1.4020506183663481,
+            "res32": 1.3739396339890413,
+        },
         "verdict": "FAIL",
     },
 }
@@ -123,12 +129,16 @@ def row(arch, metric, got, ref, tol=0.15):
 rows = []
 for n in names:
     D = cas[n]["D_input"]
-    rows.append(row(f"D={D}", "C_a E2 Ladd，D_halfway（headline，预声明口径）",
-                    cas[n]["CA_E2_halfway"], 1.0))
+    rows.append(
+        row(
+            f"D={D}", "C_a E2 Ladd，D_halfway（headline，预声明口径）", cas[n]["CA_E2_halfway"], 1.0
+        )
+    )
 for n in names:
     D = cas[n]["D_input"]
-    rows.append(row(f"D={D}", "C_a E1 动量预算，D_halfway（独立交叉验证）",
-                    cas[n]["CA_E1_halfway"], 1.0))
+    rows.append(
+        row(f"D={D}", "C_a E1 动量预算，D_halfway（独立交叉验证）", cas[n]["CA_E1_halfway"], 1.0)
+    )
 for n in names:
     D = cas[n]["D_input"]
     rows.append(row(f"D={D}", "C_a E2 Ladd，D_area（并列口径）", cas[n]["CA_E2_area"], 1.0))
@@ -136,11 +146,11 @@ table = "\n".join(rows)
 
 # bias budget table
 brows = [
-    f"| 同掩模势流几何偏移（D_halfway 口径） | {bb['geometry_same_mask_halfway']*100:+.2f} % | pot_added_mass(256,256,16) → c_a_halfway={pot_hw:.4f} |",
-    f"| 精确非定常 Stokes（β={rc['stokes_beta']:.0f}） | {bb['viscous_stokes']*100:+.2f} % | Re Γ({rc['stokes_beta']:.0f})={ci:.4f} |",
-    f"| 格子弱可压声学修正 K(z)−1 | {bb['acoustic_compressibility']*100:+.2f} % | z=ωR/c_s={z:.4f} → K={kac:.4f} |",
-    f"| **合计预测** | **{(pred-1)*100:+.2f} %** | {pred:.4f} |",
-    f"| 实测（finest D=32，E2/D_halfway） | {(fin['CA_E2_halfway']-1)*100:+.2f} % | {fin['CA_E2_halfway']:.4f} |",
+    f"| 同掩模势流几何偏移（D_halfway 口径） | {bb['geometry_same_mask_halfway'] * 100:+.2f} % | pot_added_mass(256,256,16) → c_a_halfway={pot_hw:.4f} |",
+    f"| 精确非定常 Stokes（β={rc['stokes_beta']:.0f}） | {bb['viscous_stokes'] * 100:+.2f} % | Re Γ({rc['stokes_beta']:.0f})={ci:.4f} |",
+    f"| 格子弱可压声学修正 K(z)−1 | {bb['acoustic_compressibility'] * 100:+.2f} % | z=ωR/c_s={z:.4f} → K={kac:.4f} |",
+    f"| **合计预测** | **{(pred - 1) * 100:+.2f} %** | {pred:.4f} |",
+    f"| 实测（finest D=32，E2/D_halfway） | {(fin['CA_E2_halfway'] - 1) * 100:+.2f} % | {fin['CA_E2_halfway']:.4f} |",
 ]
 btable = "\n".join(brows)
 
@@ -151,18 +161,18 @@ srows = "\n".join(
     for r in ma
 )
 brows2 = "\n".join(
-    f"| {r['beta']:.0f} | {r['Re_Gamma']:.4f} | {r['C_a']:.4f} | {r['C_q']:.4f} | {r['C_a']/r['Re_Gamma']:.4f} |"
+    f"| {r['beta']:.0f} | {r['Re_Gamma']:.4f} | {r['C_a']:.4f} | {r['C_q']:.4f} | {r['C_a'] / r['Re_Gamma']:.4f} |"
     for r in bs
 )
 
-md = f"""# PASS — C_a(E2,D_halfway) = {fin['CA_E2_halfway']:.4f} (+{(fin['CA_E2_halfway']-1)*100:.1f}% ≤ 15%)，3/3 分辨率通过：修正 Ma 声学缺陷与 β 粘性偏置后达标
+md = f"""# PASS — C_a(E2,D_halfway) = {fin["CA_E2_halfway"]:.4f} (+{(fin["CA_E2_halfway"] - 1) * 100:.1f}% ≤ 15%)，3/3 分辨率通过：修正 Ma 声学缺陷与 β 粘性偏置后达标
 
 **一句话**：R2 失败的根因不是求解器力读错（E1/E2 差 <0.4%），而是两个**案例实现参数**把非无粘偏置推过 15% 带——
 (1) u0=0.04 使格子弱可压声学参数 z=ωR/c_s=0.218（K=1.0753，实测 u0=0.04/0.02/0.01 → C_a=1.3739/1.2717/1.2573，
 正好是 u0² 标度；且 z 与 D 无关，所以 R2 的分辨率阶梯是平的），(2) β=100 的精确非定常 Stokes 同相修正 +15.96% 已单独越界。
 R3 改 u0=0.02（z=0.1092，K=1.0276）与 β=400（Re Γ−1=+7.98%），三档 D=16/24/32 得到
-C_a(E2,D_halfway) = {cas['res16']['CA_E2_halfway']:.4f} / {cas['res24']['CA_E2_halfway']:.4f} / {cas['res32']['CA_E2_halfway']:.4f}
-（+{cas['res16']['err_pct_E2_halfway']:.1f}% / +{cas['res24']['err_pct_E2_halfway']:.1f}% / +{cas['res32']['err_pct_E2_halfway']:.1f}%），
+C_a(E2,D_halfway) = {cas["res16"]["CA_E2_halfway"]:.4f} / {cas["res24"]["CA_E2_halfway"]:.4f} / {cas["res32"]["CA_E2_halfway"]:.4f}
+（+{cas["res16"]["err_pct_E2_halfway"]:.1f}% / +{cas["res24"]["err_pct_E2_halfway"]:.1f}% / +{cas["res32"]["err_pct_E2_halfway"]:.1f}%），
 **PASS**。参考值（C_a=1，Lamb art.92）与 15% 容差、通过判据**未改动**；改的是未在任务规格中预声明的 u0 与 β，并新增回归测试
 `tests/test_ca2_added_mass_regime.py`（旧工况 3 项失败 → 新工况 5 项通过）。
 
@@ -176,10 +186,10 @@ C_a(E2,D_halfway) = {cas['res16']['CA_E2_halfway']:.4f} / {cas['res24']['CA_E2_h
 |---|---|
 | 格子 / 碰撞 / 精度 | D2Q9 BGK，float64 |
 | 驱动 / 边界 | Guo 二阶谐波体力 / halfway bounce-back |
-| KC（规格固定） | 1.0（实测 D_halfway：{fin_res['achieved']['KC_halfway']:.3f}） |
-| u0 / Ma（R3） | {case['params']['u0']} / {fin_res['numerics']['Ma']:.4f} |
-| β = D²/(νT)（R3） | {case['params']['beta']:.0f}（实测 D_halfway：{fin_res['achieved']['beta_halfway']:.1f}） |
-| Re（实测 D_halfway，finest） | {fin_res['achieved']['Re_halfway']:.1f} |
+| KC（规格固定） | 1.0（实测 D_halfway：{fin_res["achieved"]["KC_halfway"]:.3f}） |
+| u0 / Ma（R3） | {case["params"]["u0"]} / {fin_res["numerics"]["Ma"]:.4f} |
+| β = D²/(νT)（R3） | {case["params"]["beta"]:.0f}（实测 D_halfway：{fin_res["achieved"]["beta_halfway"]:.1f}） |
+| Re（实测 D_halfway，finest） | {fin_res["achieved"]["Re_halfway"]:.1f} |
 | 盒尺寸 | 8D 双周期 |
 | 分辨率阶梯 | D = 16 / 24 / 32 格 |
 | 周期数 | 4.5（1.5 瞬态丢弃 + 3.0 整数周期拟合窗；满足规格 ≥4） |
@@ -204,7 +214,7 @@ C_a(E2,D_halfway) = {cas['res16']['CA_E2_halfway']:.4f} / {cas['res24']['CA_E2_h
    顺手修正 `REPO = parents[3]→parents[2]` 的路径 bug（原代码靠 PYTHONPATH 才侥幸可导入）。
 5. **重跑官方阶梯**（run_compute 作业 cj12402 与 cj12407 两次独立递交，n330，4 核，rc=0，各约 8 min；两次结果位等价，
    验证确定性）：三档分辨率→ verdict.json。
-6. **一键复现**：`{ver['repro_cmd']}`
+6. **一键复现**：`{ver["repro_cmd"]}`
 
 ## ③ 计算结果（数字全部由 run 工件程序化注入）
 
@@ -220,9 +230,9 @@ C_a(E2,D_halfway) = {cas['res16']['CA_E2_halfway']:.4f} / {cas['res24']['CA_E2_h
 |---|---|---|---|---|---|
 {table}
 
-finest 辅助量：C_D(E2,D_halfway)={fin['CD_E2_halfway']:.3f}；U_amp={fin_res['achieved']['U_amp_box_mean']:.5f}；
-a0 实测/名义={fin_res['achieved']['a0_over_nominal']:.4f}；τ={fin_res['numerics']['tau']:.4f}；ν={fin_res['numerics']['nu']:.5f}；
-三档 stability_ok=true；E1 与 E2 同相系数最大互差 {max(abs(cas[n]['CA_E1_halfway']/cas[n]['CA_E2_halfway']-1) for n in names)*100:.2f} %。
+finest 辅助量：C_D(E2,D_halfway)={fin["CD_E2_halfway"]:.3f}；U_amp={fin_res["achieved"]["U_amp_box_mean"]:.5f}；
+a0 实测/名义={fin_res["achieved"]["a0_over_nominal"]:.4f}；τ={fin_res["numerics"]["tau"]:.4f}；ν={fin_res["numerics"]["nu"]:.5f}；
+三档 stability_ok=true；E1 与 E2 同相系数最大互差 {max(abs(cas[n]["CA_E1_halfway"] / cas[n]["CA_E2_halfway"] - 1) for n in names) * 100:.2f} %。
 
 **判别实验数据（零手抄，见 docs/m32751/regime_sweep.json）**
 
@@ -255,11 +265,11 @@ Ma 扫描（β=100，KC=1，D=32，D_area 口径）：
 
 1. **参考值/容差/判据未动**：C_a=1（Lamb art.92）、15% 带、pass_rule 一字未改；改的是任务规格**未预声明**的 u0 与 β
    （规格只钉了 KC=1.0、D2Q9、box≥8D、periods≥4、D 阶梯、15% 带）。偏差预算在 R3 运行前解析给出（解析预测 {pred:.4f}，
-   实测 {fin['CA_E2_halfway']:.4f}，残差 +{(fin['CA_E2_halfway']/pred-1)*100:.2f}%）。
+   实测 {fin["CA_E2_halfway"]:.4f}，残差 +{(fin["CA_E2_halfway"] / pred - 1) * 100:.2f}%）。
 2. **口径敏感性**：D_halfway 是本案例 R1/R2 已预声明的主口径（与任务侧 CA_E2_halfway 一致）；
-   若改用面积等效直径 D_area，finest 读数 {cas['res32']['CA_E2_area']:.4f}（+{(cas['res32']['CA_E2_area']-1)*100:.1f}%），
-   **略超 15% 带**（+{(cas['res32']['CA_E2_area']-1)*100:.1f}% vs 15%）。两者只差几何口径，实测力完全相同。
-3. **残差 +{(fin['CA_E2_halfway']/pred-1)*100:.1f}%**：解析预算（同掩模势流×Stokes×K）为 {pred:.4f}，实测 {fin['CA_E2_halfway']:.4f}。
+   若改用面积等效直径 D_area，finest 读数 {cas["res32"]["CA_E2_area"]:.4f}（+{(cas["res32"]["CA_E2_area"] - 1) * 100:.1f}%），
+   **略超 15% 带**（+{(cas["res32"]["CA_E2_area"] - 1) * 100:.1f}% vs 15%）。两者只差几何口径，实测力完全相同。
+3. **残差 +{(fin["CA_E2_halfway"] / pred - 1) * 100:.1f}%**：解析预算（同掩模势流×Stokes×K）为 {pred:.4f}，实测 {fin["CA_E2_halfway"]:.4f}。
    量级与阶梯/粘性层几何效应一致（同一实测力在 D_halfway 与 D_area 两口径下相差 5.5%（D=32）~11.5%（D=16），
    粘性等效直径更接近 D_halfway），未单独隔离。
 4. **KC=1 非线性**：KC 扫描显示非线性同相分量仅 −1.3%（KC=2 相对 KC=1），故本轮不把残差归给非线性（这与 R2 "非线性+5%"的猜测不同）。
@@ -273,19 +283,19 @@ Ma 扫描（β=100，KC=1，D=32，D_area 口径）：
 
 | 对照 | got (finest, E2/D_halfway) | ref | 相对误差 | <3%? |
 |---|---|---|---|---|
-| 预声明参考 C_a=1（Lamb art.92） | {fin['CA_E2_halfway']:.4f} (dimensionless) | 1.0000 (dimensionless) | {(fin['CA_E2_halfway']-1)*100:+.2f} % | **否**（但 ≤15%，判据通过） |
-| 解析预算（势流×Stokes×K） | {fin['CA_E2_halfway']:.4f} (dimensionless) | {pred:.4f} (dimensionless) | {(fin['CA_E2_halfway']/pred-1)*100:+.2f} % | **否**（残差 >3%） |
-| E1 动量预算（同相，D_halfway） | {fin['CA_E1_halfway']:.4f} (dimensionless) | {fin['CA_E2_halfway']:.4f} (E2, dimensionless) | {(fin['CA_E1_halfway']/fin['CA_E2_halfway']-1)*100:+.2f} % | **是**（独立力估计器自洽 <1%） |
-| R2 旧工况 vs C_a=1 | {results['r2_reference']['CA_E2_halfway']['res32']:.4f} (dimensionless) | 1.0000 (dimensionless) | +30.03 % | **否**（FAIL，保留） |
+| 预声明参考 C_a=1（Lamb art.92） | {fin["CA_E2_halfway"]:.4f} (dimensionless) | 1.0000 (dimensionless) | {(fin["CA_E2_halfway"] - 1) * 100:+.2f} % | **否**（但 ≤15%，判据通过） |
+| 解析预算（势流×Stokes×K） | {fin["CA_E2_halfway"]:.4f} (dimensionless) | {pred:.4f} (dimensionless) | {(fin["CA_E2_halfway"] / pred - 1) * 100:+.2f} % | **否**（残差 >3%） |
+| E1 动量预算（同相，D_halfway） | {fin["CA_E1_halfway"]:.4f} (dimensionless) | {fin["CA_E2_halfway"]:.4f} (E2, dimensionless) | {(fin["CA_E1_halfway"] / fin["CA_E2_halfway"] - 1) * 100:+.2f} % | **是**（独立力估计器自洽 <1%） |
+| R2 旧工况 vs C_a=1 | {results["r2_reference"]["CA_E2_halfway"]["res32"]:.4f} (dimensionless) | 1.0000 (dimensionless) | +30.03 % | **否**（FAIL，保留） |
 
-**判定**：verdict = **{ver['verdict']}**（预声明判据：finest |C_a(E2,D_halfway)−1|/1 = {abs(fin['CA_E2_halfway']-1):.4f} ≤ 0.15，
-且 3/3 分辨率通过）。**相对无粘参考并非 <3%**（误差 +{(fin['CA_E2_halfway']-1)*100:.1f}%），误差分量已逐项列出：
-粘性 +{bb['viscous_stokes']*100:.1f}%、声学 +{bb['acoustic_compressibility']*100:.1f}%、几何口径 {bb['geometry_same_mask_halfway']*100:.1f}%、
-未隔离残差 +{(fin['CA_E2_halfway']/pred-1)*100:.1f}%；其中粘性与声学是**物理/数值偏置**而非求解器误差，
-求解器自洽性由 E1/E2 互差 {(fin['CA_E1_halfway']/fin['CA_E2_halfway']-1)*100:+.2f}% 与 D 阶梯（≈0.7% 展宽）证明。
+**判定**：verdict = **{ver["verdict"]}**（预声明判据：finest |C_a(E2,D_halfway)−1|/1 = {abs(fin["CA_E2_halfway"] - 1):.4f} ≤ 0.15，
+且 3/3 分辨率通过）。**相对无粘参考并非 <3%**（误差 +{(fin["CA_E2_halfway"] - 1) * 100:.1f}%），误差分量已逐项列出：
+粘性 +{bb["viscous_stokes"] * 100:.1f}%、声学 +{bb["acoustic_compressibility"] * 100:.1f}%、几何口径 {bb["geometry_same_mask_halfway"] * 100:.1f}%、
+未隔离残差 +{(fin["CA_E2_halfway"] / pred - 1) * 100:.1f}%；其中粘性与声学是**物理/数值偏置**而非求解器误差，
+求解器自洽性由 E1/E2 互差 {(fin["CA_E1_halfway"] / fin["CA_E2_halfway"] - 1) * 100:+.2f}% 与 D 阶梯（≈0.7% 展宽）证明。
 
-**fail_stage / 遗留**：无（PASS）。遗留：(a) D_area 口径 +{(cas['res32']['CA_E2_area']-1)*100:.1f}% 略超带；
-(b) 未隔离残差 +{(fin['CA_E2_halfway']/pred-1)*100:.1f}%；(c) β=400 的 Stokes 层在 D=32 仅 1.8 格。
+**fail_stage / 遗留**：无（PASS）。遗留：(a) D_area 口径 +{(cas["res32"]["CA_E2_area"] - 1) * 100:.1f}% 略超带；
+(b) 未隔离残差 +{(fin["CA_E2_halfway"] / pred - 1) * 100:.1f}%；(c) β=400 的 Stokes 层在 D=32 仅 1.8 格。
 下一轮建议：D=16/24/32/48 阶梯确认 1/D 收敛；对 staircase 粘性等效直径做同掩模粘性参考（如边界积分）以隔离几何残差。
 
 **工件**：`benchmarks/LBM-OSC-CYL-ADDED-MASS-CA2/{{case.json, run.py, verdict.json, results.json, gen_figs.py,
@@ -296,7 +306,7 @@ snapshot_field.py, fig_*.png}}`；`runs/osc_cyl_added_mass_ca2_r3/{{res16,res24,
 
 report = {
     "title": f"PASS — TensorLBM CA2 振荡圆柱附加质量：修正 Ma 声学缺陷 (u0 0.04→0.02) 与 β 粘性偏置 (100→400) 后 "
-             f"C_a(E2,D_halfway)={fin['CA_E2_halfway']:.4f}（+{(fin['CA_E2_halfway']-1)*100:.1f}% ≤ 15%），3/3 分辨率通过",
+    f"C_a(E2,D_halfway)={fin['CA_E2_halfway']:.4f}（+{(fin['CA_E2_halfway'] - 1) * 100:.1f}% ≤ 15%），3/3 分辨率通过",
     "summary": (
         "CA2 R3（m32751）：R2 FAIL 根因是任务规格未预声明的两个案例参数——"
         "(1) u0=0.04 使格子弱可压声学紧凑度 z=ωR/c_s=0.218（K=1.0753,+7.5%），实测 u0=0.04/0.02/0.01 给 "
@@ -309,18 +319,40 @@ report = {
     ),
     "scenario_key": "benchmark-validation",
     "mission_id": 32751,
-    "tags": ["TensorLBM", "benchmark", "added-mass", "Morison", "compressibility", "LBM-OSC-CYL-ADDED-MASS-CA2", "PASS"],
+    "tags": [
+        "TensorLBM",
+        "benchmark",
+        "added-mass",
+        "Morison",
+        "compressibility",
+        "LBM-OSC-CYL-ADDED-MASS-CA2",
+        "PASS",
+    ],
     "markdown": md,
     "figures": [
-        fig("fig_convergence.png", f"图1 收敛性：R3 三档 C_a（E2/D_halfway 主口径、E1 交叉验证、D_area 口径）与 R2 阶梯对照；"
-                                  f"绿带=15% 通过带，黑线=无粘 C_a = 1 (dimensionless)（Lamb art.92），"
-                                  f"紫虚线=解析预算 {pred:.4f} (dimensionless)。"),
-        fig("fig_force_trace.png", "图2 R3 finest（D=32）力迹线：上板 E2 Ladd 力 F(t) 与 Morison 最小二乘拟合；下板盒均速度 U(t) 与 2 谐波拟合。"),
+        fig(
+            "fig_convergence.png",
+            f"图1 收敛性：R3 三档 C_a（E2/D_halfway 主口径、E1 交叉验证、D_area 口径）与 R2 阶梯对照；"
+            f"绿带=15% 通过带，黑线=无粘 C_a = 1 (dimensionless)（Lamb art.92），"
+            f"紫虚线=解析预算 {pred:.4f} (dimensionless)。",
+        ),
+        fig(
+            "fig_force_trace.png",
+            "图2 R3 finest（D=32）力迹线：上板 E2 Ladd 力 F(t) 与 Morison 最小二乘拟合；下板盒均速度 U(t) 与 2 谐波拟合。",
+        ),
         fig("fig_field.png", "图3 场量云图：R3 工况（D=16，β=400，u0=0.02）峰值速度相位 |u| 场。"),
-        fig("fig_regime.png", "图4 工况诊断：(左) C_a vs 声学紧凑度 z（LBM 点 vs 可压理论 K(z)）；(右) C_a vs β（同掩模势流×Re Γ(β) 与 15% 带）。"),
+        fig(
+            "fig_regime.png",
+            "图4 工况诊断：(左) C_a vs 声学紧凑度 z（LBM 点 vs 可压理论 K(z)）；(右) C_a vs β（同掩模势流×Re Γ(β) 与 15% 带）。",
+        ),
     ],
 }
 
 (DOCS / "REPORT.md").write_text(md)
 Path("/tmp/report.json").write_text(json.dumps(report, ensure_ascii=False))
-print("results.json written; report bytes:", len(json.dumps(report, ensure_ascii=False)), "md chars:", len(md))
+print(
+    "results.json written; report bytes:",
+    len(json.dumps(report, ensure_ascii=False)),
+    "md chars:",
+    len(md),
+)
