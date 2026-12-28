@@ -1,0 +1,68 @@
+{
+  "code": "LBM-NEBB-POISEUILLE-2D",
+  "title": "Force-corrected NEBB body-force-driven 2D Poiseuille vs closed-form profile (no-slip planes on the wall rows)",
+  "mission_id": 35806,
+  "round": 1,
+  "physics": "A 2D channel driven by a uniform body force with the force-corrected NEBB (shear-reconstruction) wall closure; the steady velocity profile must match the closed-form Poiseuille solution with no-slip planes on the wall rows (H=ny-1).",
+  "reference": {
+    "quantity": "u_max = Gx*H^2/(8*nu) at ny=18 (H=17), Gx=0.001, nu=0.2",
+    "value": 0.180625,
+    "unit": "lattice units",
+    "source": "closed-form steady plane Poiseuille u_x(y)=Gx/(2*nu)*y*(H-y), H=ny-1 (no-slip planes on the wall rows); u_max at y=H/2",
+    "locator": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared.json",
+    "verified": "independently re-derived in run.py (step 0): u(y)=Gx/(2 nu) y (H-y), max at y=H/2 gives Gx H^2/(8 nu) = 0.001*289/1.6 = 0.180625; spec value confirmed, no correction"
+  },
+  "params": {
+    "H": "ny-1 (no-slip planes on the wall rows)",
+    "Gx": 0.001,
+    "nu": 0.2,
+    "ny": [10, 18, 26],
+    "nx": 8,
+    "arms": [
+      "A: D2Q9 NEBB (target machine precision)",
+      "B: D3Q19 main solver Guo + half-way BB (stretch <3%)"
+    ],
+    "wall": "force-corrected NEBB (tensorlbm.nebb_bodyforce.BodyForceChannel) + body-force driver",
+    "lattice": "D2Q9",
+    "core_case": "ny=18 (H=17)"
+  },
+  "arms": {
+    "A": {
+      "name": "nebb",
+      "solver": "tensorlbm.nebb_bodyforce.BodyForceChannel (D2Q9, NumPy float64)",
+      "config": {
+        "scheme": "guo",
+        "wall": "force_corrected_nebb",
+        "init": "force_shifted",
+        "steady_tol": 1e-13,
+        "check_every": 200,
+        "max_steps": 200000
+      },
+      "reference_convention": "H = ny-1 (no-slip planes on the wall rows); ref profile analytic_poiseuille(ny, Gx, nu, wall_offset=0)"
+    },
+    "B": {
+      "name": "d3q19",
+      "solver": "tensorlbm.gpu_core_path.GPUCorePathSolver (D3Q19, torch float64, eager backend)",
+      "config": {
+        "wall_bc": "halfway",
+        "tau": 1.1,
+        "nz": 4,
+        "precision": "FP64FP64",
+        "init": "rest",
+        "steady_tol": 1e-12,
+        "check_every": 200,
+        "max_steps": 200000
+      },
+      "driving": "u_max_target = Gx*(ny-2)^2/(8*nu) so that the solver's derived body_force equals the spec Gx=0.001 (same body force as arm A)",
+      "reference_convention": "H = ny-2 (half-way BB no-slip planes half a cell outside the wall rows); ref profile channel_analytic_velocity(cfg), fluid rows 1..ny-2"
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "stretch": "arm A (NEBB) targets machine precision <1e-12; arm B (D3Q19) stretch <3%",
+    "quantity": "max|got-ref|/max|ref|"
+  },
+  "pass_rule": "PASS iff max_rel_global <= 0.15 for every arm and every ny; stretch: arm A < 1e-12, arm B < 0.03",
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-NEBB-POISEUILLE-2D/run.py --ny 10,18,26 --arms nebb,d3q19",
+  "compute_estimate": "~5 min CPU (3 ny x 2 arms, 2D steady)"
+}

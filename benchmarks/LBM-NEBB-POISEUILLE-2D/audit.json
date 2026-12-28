@@ -1,0 +1,45 @@
+{
+  "mission_id": 35818,
+  "verdict": "PASS",
+  "rerun_got": {
+    "A_ny10": {
+      "umax": 0.05000000,
+      "max_rel_global": 3.206e-14
+    },
+    "B_ny10": {
+      "umax": 0.03994999,
+      "max_rel_global": 1.460e-02
+    },
+    "A_ny18": {
+      "umax": 0.18000000,
+      "max_rel_global": 1.144e-13
+    },
+    "B_ny18": {
+      "umax": 0.15994986,
+      "max_rel_global": 3.608e-03
+    },
+    "A_ny26": {
+      "umax": 0.39000000,
+      "max_rel_global": 1.701e-13
+    },
+    "B_ny26": {
+      "umax": 0.35994937,
+      "max_rel_global": 1.600e-03
+    }
+  },
+  "rel_error": {
+    "A_ny10": 3.206e-14,
+    "B_ny10": 1.460e-02,
+    "A_ny18": 1.144e-13,
+    "B_ny18": 3.608e-03,
+    "A_ny26": 1.701e-13,
+    "B_ny26": 1.600e-03
+  },
+  "ref_check": "Reference u_max(ny=18)=0.180625 derived from closed-form u(y)=Gx/(2*nu)*y*(H-y) with H=ny-1. Independent re-derivation in run.py confirms spec value. No-slip planes on wall rows (Arm A) vs half-way BB (Arm B) conventions correctly handled.",
+  "tamper_check": "git diff main...HEAD shows only new files (additions). No modifications to case.json, run.py, or reference values. Tolerances unchanged. Honest PASS.",
+  "evidence": [
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/run.py (rerun output)",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/verdict.json (original)",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/audit.json (this file)"
+  ]
+}

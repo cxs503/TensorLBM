@@ -1,0 +1,119 @@
+{
+  "mission_id": 35806,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "spec_umax_core": 0.180625,
+    "spec_umax_core_formula": "Gx*H^2/(8*nu), H=17 (continuous parabola maximum, y=H/2)",
+    "discrete_umax_core_armA": 0.18,
+    "discrete_umax_core_armB": 0.16,
+    "per_arm_ny": {
+      "A_ny10": {
+        "umax": 0.05,
+        "H": 9
+      },
+      "B_ny10": {
+        "umax": 0.03937500000000001,
+        "H": 8
+      },
+      "A_ny18": {
+        "umax": 0.18,
+        "H": 17
+      },
+      "B_ny18": {
+        "umax": 0.15937500000000002,
+        "H": 16
+      },
+      "A_ny26": {
+        "umax": 0.39,
+        "H": 25
+      },
+      "B_ny26": {
+        "umax": 0.359375,
+        "H": 24
+      }
+    }
+  },
+  "got": {
+    "A_ny10": {
+      "umax": 0.050000000000001606,
+      "max_rel_global": 3.2057689836051395e-14,
+      "steps_to_steady": 1401,
+      "steady_residual": 1.033895191682177e-14
+    },
+    "B_ny10": {
+      "umax": 0.039949990874355974,
+      "max_rel_global": 0.014603127413388725,
+      "steps_to_steady": 1000,
+      "steady_residual": 9.026529523836757e-13
+    },
+    "A_ny18": {
+      "umax": 0.1800000000000206,
+      "max_rel_global": 1.1441465059331475e-13,
+      "steps_to_steady": 4401,
+      "steady_residual": 5.1431081615760377e-14
+    },
+    "B_ny18": {
+      "umax": 0.15994985900446734,
+      "max_rel_global": 0.0036077536696590153,
+      "steps_to_steady": 3600,
+      "steady_residual": 5.520028878436278e-13
+    },
+    "A_ny26": {
+      "umax": 0.39000000000006635,
+      "max_rel_global": 1.700918608239823e-13,
+      "steps_to_steady": 9201,
+      "steady_residual": 9.059419880941277e-14
+    },
+    "B_ny26": {
+      "umax": 0.35994936777126074,
+      "max_rel_global": 0.0015998780204582936,
+      "steps_to_steady": 7800,
+      "steady_residual": 9.1354701581281e-13
+    }
+  },
+  "rel_error": {
+    "core_armA_umax_vs_spec_ref": 0.0034602076123428083,
+    "A_ny10": {
+      "umax_rel_err": 3.2057689836051395e-14,
+      "max_rel_global": 3.2057689836051395e-14
+    },
+    "B_ny10": {
+      "umax_rel_err": 0.014602942840786462,
+      "max_rel_global": 0.014603127413388725
+    },
+    "A_ny18": {
+      "umax_rel_err": 1.1441465059331475e-13,
+      "max_rel_global": 1.1441465059331475e-13
+    },
+    "B_ny18": {
+      "umax_rel_err": 0.0036069584594028313,
+      "max_rel_global": 0.0036077536696590153
+    },
+    "A_ny26": {
+      "umax_rel_err": 1.700918608239823e-13,
+      "max_rel_global": 1.700918608239823e-13
+    },
+    "B_ny26": {
+      "umax_rel_err": 0.0015982407548124995,
+      "max_rel_global": 0.0015998780204582936
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "max|got-ref|/max|ref|",
+    "stretch": "arm A < 1e-12; arm B < 3%",
+    "stretch_armA_met": true,
+    "stretch_armB_met": true
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-NEBB-POISEUILLE-2D/run.py --ny 10,18,26 --arms nebb,d3q19",
+  "artifacts": [
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/case.json",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/run.py",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/results.json",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/verdict.json",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/fig_profile.png",
+    "benchmarks/LBM-NEBB-POISEUILLE-2D/fig_convergence.png"
+  ],
+  "notes": "Step 0 reference check: u_max=Gx*H^2/(8*nu), H=ny-1, ny=18 -> 0.001*289/1.6=0.180625, spec value confirmed (no correction). Arm A (D2Q9 force-corrected NEBB, Guo) is compared against the closed form with H=ny-1 (no-slip planes on the wall rows). Arm B (D3Q19 main solver, Guo + half-way BB) is driven with the same body force Gx=0.001 (u_max_target=Gx*(ny-2)^2/(8*nu)) and compared against the closed form with H=ny-2 (half-way convention). Worst max_rel_global=1.460e-02 vs owner tol 0.15. Stretch: arm A <1e-12 met=True, arm B <3% met=True. Core-case nuance: the spec ref 0.180625 is the CONTINUOUS parabola maximum; with H=17 (odd) the peak falls between grid nodes, so the discrete closed-form max is Gx*(H^2-1)/(8*nu)=0.18. The solver reproduces the discrete closed-form profile to machine precision (max_rel_global ~1e-13); the 0.35% gap between discrete and continuous u_max is a grid effect, not a solver error, and is far below both the 15% owner tolerance and the 3% stretch."
+}
