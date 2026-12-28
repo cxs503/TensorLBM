@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.compressible.solver import (
     GodunovSolver1D,
@@ -185,7 +185,7 @@ def generate_profile_plot(M1, nx, output_dir):
 
 
 def main():
-    output_dir = Path(__file__).parent.parent / "runs" / "m5249" / "compressible_verification"
+    output_dir = Path(__file__).resolve().parents[3] / "runs" / "m5249" / "compressible_verification"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     print("=" * 60)
