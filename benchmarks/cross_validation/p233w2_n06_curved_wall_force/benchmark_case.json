@@ -9,7 +9,6 @@
     "development/verification/p233w2_n06_curved_wall_force/make_spherical_force_report.py",
     "development/verification/p233w2_n06_curved_wall_force/publish_spherical_force_report.py",
     "development/verification/p233w2_n06_curved_wall_force/run_spherical_force_campaign.py",
-    "scripts/run_spherical_force_campaign.py",
     "src/tensorlbm/spherical_force_method.py",
     "tests/test_spherical_force_method.py"
   ],
@@ -23,7 +22,9 @@
   "results": [],
   "evidence": [
     "docs/P233W2_N06_SPHERICAL_FORCE_METHOD.md",
-    "docs/architecture/migrations/p233w2-n06-curved-wall-force-tools-2026-12-12.json"
+    "docs/architecture/migrations/p233w2-n06-curved-wall-force-tools-2026-12-12.json",
+    "development/verification/historical-campaign-forwarders/run_spherical_force_campaign.py.txt",
+    "docs/architecture/migrations/historical-campaign-forwarders-2026-12-28.json"
   ],
   "historical_evidence_gap": {
     "reason": "The tracked report and toolchain survived. No original cluster-run JSON or planar figure is tracked at the recorded paths.",

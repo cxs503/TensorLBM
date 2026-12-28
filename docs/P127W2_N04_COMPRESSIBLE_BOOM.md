@@ -4,7 +4,7 @@
 **新增/改动**：
 * `src/tensorlbm/compressible/boom.py`（新建，声爆/线性超声速验证面）
 * `src/tensorlbm/compressible/solver.py`（**缺陷修复**：θ-β-M 反解）
-* `scripts/run_p127w2_n04_airfoil_boom.py`（新建，全流程可复现 runner）
+* `benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py`（新建，全流程可复现 runner）
 * `tests/test_compressible_boom_n04.py`（新建，29 通过 / 1 跳过）
 * 证据：`artifacts/p127w2_n04/{case_*.json, summary.json, field_*.npz}`；
   图：`docs/figures/p127w2_n04_*.png`
@@ -221,8 +221,8 @@ Ma=2 的**完整误差谱**，从而**证明**判据 (d) 在 θ=10° 处自相�
 ## 7. 复现
 
 ```bash
-PYTHONPATH=src python scripts/run_p127w2_n04_airfoil_boom.py --jobs 6          # 全流程（含 13 个 2D 算例）
-PYTHONPATH=src python scripts/run_p127w2_n04_airfoil_boom.py --reuse           # 复用 case_*.json，仅重算汇总/图
+PYTHONPATH=src python benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py --jobs 6          # 全流程（含 13 个 2D 算例）
+PYTHONPATH=src python benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py --reuse           # 复用 case_*.json，仅重算汇总/图
 PYTHONPATH=src python -m pytest tests/test_compressible_boom_n04.py -q         # 29 passed, 1 skipped
 PYTHONPATH=src python -m pytest tests/test_compressible_flow.py tests/test_compressible_verification.py -q  # 41 passed（回归）
 ```

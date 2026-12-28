@@ -1,6 +1,6 @@
 # P233W2-N06 — Spherical (curved-wall) force method in D2Q9 LBM
 **Node**: P233W2-N06 · **Repo**: TensorLBM · **Module**: `src/tensorlbm/spherical_force_method.py`
-**Campaign runner**: `scripts/run_spherical_force_campaign.py` · **Tests**: `tests/test_spherical_force_method.py`
+**Campaign runner**: `development/verification/p233w2_n06_curved_wall_force/run_spherical_force_campaign.py` · **Tests**: `tests/test_spherical_force_method.py`
 ## 1. Case introduction (physics background, geometry, parameters)
 The curved-wall ("spherical") force method is the classical way to obtain the
 hydrodynamic force on a body represented by an interpolated bounce-back boundary

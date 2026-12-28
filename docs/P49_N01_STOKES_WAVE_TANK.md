@@ -1,7 +1,7 @@
 # P49-N01 — Stokes second-order wave tank: wavemaker, sponge and five-layer verification
 
 **Repository** TensorLBM · **Module** `src/tensorlbm/wave_tank2d/` ·
-**Driver** `scripts/p49n01_wave_tank.py` · **Artefacts** `artifacts/P49_N01/`
+**Driver** `development/audit/m5391/p49n01_wave_tank.py` · **Artefacts** `artifacts/P49_N01/`
 
 ---
 
@@ -88,7 +88,7 @@ limits are recovered.
 ## 4. Results
 
 All numbers below are injected programmatically (no hand copying) by
-`python scripts/p49n01_wave_tank.py report` → `artifacts/P49_N01/summary.json`
+`python development/audit/m5391/p49n01_wave_tank.py report` → `artifacts/P49_N01/summary.json`
 and `artifacts/P49_N01/tables.md`; the tables below are that file verbatim.
 
 ### Table 1 — dispersion relation (closed form c^2 = (g/k)tanh(kh))

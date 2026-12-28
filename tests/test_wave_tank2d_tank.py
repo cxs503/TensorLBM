@@ -1,6 +1,6 @@
 """Smoke / structural tests for the relaxation-zone wave tank and the periodic rig.
 
-The physics campaigns live in ``scripts/p49n01_wave_tank.py`` (they need minutes
+The physics campaigns live in ``development/audit/m5391/p49n01_wave_tank.py`` (they need minutes
 of compute); these tests only pin the *mechanics* so a regression in the tank
 plumbing is caught in seconds:
 

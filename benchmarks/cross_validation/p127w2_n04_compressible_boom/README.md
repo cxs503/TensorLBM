@@ -12,8 +12,7 @@ Run from the repository root with the development dependencies installed.
 python benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py --jobs 6
 ```
 
-The published `scripts/run_p127w2_n04_airfoil_boom.py` command still accepts
-the original arguments. The `--reuse` option reads the per-case JSON from
+The case runner accepts the original arguments. The `--reuse` option reads the per-case JSON from
 `artifacts/p127w2_n04/` when the complete cached set is present. Otherwise
 the driver starts the campaign. New plots are written to
 `runs/p127w2_n04/figures/`. The six published figures remain under
