@@ -3,8 +3,8 @@
 **任务**：把 TensorLBM 从低马赫不可压推进到亚声速–跨声速可压缩，使激波/声爆预报从经验公式
 升到物理可证伪。**仓**：TensorLBM（域求解器库，LBM 方法学 + 求解器本域验证）。
 **模块**：`src/tensorlbm/compressible/kinetic_flux.py`（本次新建）。
-**验证脚本**：`scripts/run_compressible_aero_verification.py`（V1/V2/V5/V7）、
-`scripts/run_naca0012_kinetic_flux.py`（NACA0012 亚/跨声速）。
+**验证脚本**：`development/verification/p153w1_n05_compressible_aero/run_compressible_aero_verification.py`（V1/V2/V5/V7）、
+`development/verification/p153w1_n05_compressible_aero/run_naca0012_kinetic_flux.py`（NACA0012 亚/跨声速）。
 
 ---
 
@@ -226,8 +226,8 @@ AGARD 实验对标、声爆 N 波三项**未达标**，根因是壁面 ghost-cel
 ## 7. 复现
 
 ```bash
-PYTHONPATH=src python scripts/run_compressible_aero_verification.py          # V1/V2/V5/V7
-PYTHONPATH=src python scripts/run_naca0012_kinetic_flux.py --n-iter 3200 \
+PYTHONPATH=src python development/verification/p153w1_n05_compressible_aero/run_compressible_aero_verification.py          # V1/V2/V5/V7
+PYTHONPATH=src python development/verification/p153w1_n05_compressible_aero/run_naca0012_kinetic_flux.py --n-iter 3200 \
         --points 160 --nj 64                                                # NACA 亚/跨声速
 PYTHONPATH=src python development/verification/p153w1_n05_compressible_aero/render_report.py                          # 生成本报告表格
 PYTHONPATH=src python -m pytest tests/test_compressible_kinetic_flux.py -q   # 24 项单测

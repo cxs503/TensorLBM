@@ -1041,6 +1041,10 @@ places the historical renderers under development and keeps the published
 reports at their stable paths. It records the current commands and the
 three missing original JSON inputs.
 
+The [P153W1-N05 runner placement ledger](migrations/p153w1-n05-runner-placement-2026-12-28.json)
+places both historical compressible-flow runners beside their archived renderer. The report URL and
+six original figures are preserved. The Benchmark entry records the missing original JSON outputs.
+
 The [IN62-N04 renderer ledger](migrations/in62-n04-report-renderer-2026-12-15.json)
 archives the microbubble campaign renderer, preserves the published report and
 records the absent original JSON inputs.

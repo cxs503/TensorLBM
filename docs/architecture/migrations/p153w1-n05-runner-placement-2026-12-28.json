@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "observed_main": "a277042406e4dceb7b4ea6cfc574b65aafa4fd23",
+  "observed_main_tree": "4e632ac0fa6ff1398b5aab9d4314bd2c09aa743d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 149,
+  "scripts_tracked_files_after": 147,
+  "previous_renderer_handoff": "docs/architecture/migrations/historical-report-renderers-in57-p153-2026-12-27.json",
+  "file_moves": [
+    {
+      "old_path": "scripts/run_compressible_aero_verification.py",
+      "new_path": "development/verification/p153w1_n05_compressible_aero/run_compressible_aero_verification.py",
+      "original_git_blob": "b36b6fa43220e715d9ea29bee8b47a9884c7ee76",
+      "original_git_mode": "100644",
+      "original_sha256": "1b7b2805660f13da2886c22695d51fee129bdf5a78cd9ef580964fb50afef218",
+      "candidate_sha256": "dd7e13413b09972b912403f54274c9c452e75ed03480360a4fea354759c785ee",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/a277042406e4dceb7b4ea6cfc574b65aafa4fd23/scripts/run_compressible_aero_verification.py",
+      "command": "python development/verification/p153w1_n05_compressible_aero/run_compressible_aero_verification.py"
+    },
+    {
+      "old_path": "scripts/run_naca0012_kinetic_flux.py",
+      "new_path": "development/verification/p153w1_n05_compressible_aero/run_naca0012_kinetic_flux.py",
+      "original_git_blob": "3903ce59a602b15fb95c2eb0445d3b6759414bfd",
+      "original_git_mode": "100644",
+      "original_sha256": "79216f09e1bfd1e7f5104b0cc817c790b4e37fcc1504806b1a052367d11eb632",
+      "candidate_sha256": "20dc541ca6a87c17e29a2beaad8d3748662bed0be4d847d130f03af004245a9d",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/a277042406e4dceb7b4ea6cfc574b65aafa4fd23/scripts/run_naca0012_kinetic_flux.py",
+      "command": "python development/verification/p153w1_n05_compressible_aero/run_naca0012_kinetic_flux.py"
+    }
+  ],
+  "consumer_updates": [
+    {
+      "path": "docs/P153W1_N05_COMPRESSIBLE_AERO.md",
+      "original_git_blob": "b0575fff5d28e6cd74f9d7164dc4bc61dd234b91",
+      "original_sha256": "bce0c5d23aed36db598ed65909b84109b0eede6c825ae225515c2b1d6589a25f",
+      "candidate_sha256": "78e82ff57e8508715272c77e7cdc69bfc9db46bbce0f16239943cab08bdf4416"
+    },
+    {
+      "path": "development/verification/p153w1_n05_compressible_aero/render_report.py",
+      "original_git_blob": "2def25dca971c5a208ca1195770c3acf368ce377",
+      "original_sha256": "5a14a7354178f024eeff47a432cf1aa1d3aec496d6a618b4d1dd848b6d656cca",
+      "candidate_sha256": "2043f019759c62bd8e4ccf8d74ad52c6b4bac74ac36e81e05b61cc31b0a4e317"
+    }
+  ],
+  "published_report_url_unchanged": "docs/P153W1_N05_COMPRESSIBLE_AERO.md",
+  "published_figure_assets": [
+    {
+      "path": "docs/figures/p153w1_n05_2d_stability.png",
+      "git_blob": "01f65a9913f234c7774facf8ace8468f4924d8df",
+      "sha256": "826fef5c9765217946db9ca863735b80ff9fb487eb734464de0bf1ae9dc50d39"
+    },
+    {
+      "path": "docs/figures/p153w1_n05_av_sensitivity.png",
+      "git_blob": "aff9c127b925fb4c3c89311ca8748ee30f563b2e",
+      "sha256": "98bce68e6e909eeb4638376df1597486b4b7a3daab9d2390e17b57fc88ed66d9"
+    },
+    {
+      "path": "docs/figures/p153w1_n05_convergence.png",
+      "git_blob": "67e61ee6f64a2228f6a8c595491de1c2876bb253",
+      "sha256": "21f46bbf3369e1b7a660ec1b79cd90d4be4b2c9ac788cfe8642ee424a5c29538"
+    },
+    {
+      "path": "docs/figures/p153w1_n05_naca_cp.png",
+      "git_blob": "f8ab09c8bf5ef515e5babd9238c5714d888d50f4",
+      "sha256": "ed48ac9d6d7515e58795a99d68a805b63719b0a85dd560de09714c95722d7cd6"
+    },
+    {
+      "path": "docs/figures/p153w1_n05_naca_fields.png",
+      "git_blob": "dab4a0a18adc9bd0e11e37b537b49593dda3c50d",
+      "sha256": "6265215e157f99ce958803b6c1a070d8deec1da3fe148c8ee18494e6a9a9cdab"
+    },
+    {
+      "path": "docs/figures/p153w1_n05_shock_tube.png",
+      "git_blob": "e99c41cd27a6d0b392060d8b5fbd68ad7fe31b8a",
+      "sha256": "c40fde46516ad060ef79d2a3af33746feae3f9fe53f0ff9384bf326665ef3723"
+    }
+  ],
+  "historical_case_manifest": "benchmarks/cross_validation/p153w1_n05_compressible_aero_history/benchmark_case.json",
+  "missing_original_outputs": [
+    "artifacts/compressible_aero/p153w1_n05/results.json",
+    "artifacts/compressible_aero/p153w1_n05/naca0012_2d.json"
+  ],
+  "dependencies": [
+    "NumPy",
+    "Matplotlib",
+    "src/tensorlbm/compressible/kinetic_flux.py"
+  ],
+  "verification": {
+    "real_help": [
+      {
+        "path": "development/verification/p153w1_n05_compressible_aero/run_compressible_aero_verification.py",
+        "exit_code": 0,
+        "stdout_sha256": "3c09fd683bf42458f9e8434496cf5fadc52caa89f7adef9f68e583f899c58c4a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "development/verification/p153w1_n05_compressible_aero/run_naca0012_kinetic_flux.py",
+        "exit_code": 0,
+        "stdout_sha256": "17bd6a24abe1e8f44d604d7755dc46cefcd2571b80b53505b79fb17233d14f93",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "cwd": "outside checkout",
+    "PYTHONPATH": "unset",
+    "output_paths": "The unmodified mkdir defaults resolved inside their own isolated checkout.",
+    "equivalence": "Reversing the path edits recovers each original runner, renderer and report byte for byte."
+  },
+  "compatibility": "Historical references stay pinned in the previous ledger. External uses of the unpinned script paths remain unverified.",
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

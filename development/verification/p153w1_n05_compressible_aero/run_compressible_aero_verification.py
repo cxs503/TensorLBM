@@ -21,7 +21,7 @@ artifacts/compressible_aero/p153w1_n05/results.json
 artifacts/compressible_aero/p153w1_n05/*.csv
 docs/figures/p153w1_n05_*.png
 
-Usage: python scripts/run_compressible_aero_verification.py [--quick]
+Usage: python development/verification/p153w1_n05_compressible_aero/run_compressible_aero_verification.py [--quick]
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
 
 import matplotlib
@@ -284,7 +284,7 @@ def v6_naca():
         "grid": grid, "rows": out_rows,
         "criteria": {"C1": "Cp vs AGARD experiment <= 5% (Ma=0.63, a=2)",
                      "C2": "shock position/strength vs experiment <= 8% (Ma=0.85, a=1)"},
-        "verdict": "see scripts/run_naca0012_kinetic_flux.py + naca0012_2d.json "
+        "verdict": "see development/verification/p153w1_n05_compressible_aero/run_naca0012_kinetic_flux.py + naca0012_2d.json "
                    "(probe grid above is deliberately coarse)",
         "note": "the probe grid (160 x 59 cells, r0 = 0.02) is stable only for a "
                 "few thousand iterations; the production grid used by "
