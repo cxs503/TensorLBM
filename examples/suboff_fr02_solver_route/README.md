@@ -73,7 +73,11 @@ The two-tier `trend.json` collects both tiers for the mesh refinement trend.
 
 ## Reproduction
 
-The route is deterministic for a fixed (L, steps, threads, seed-free BGK); a
-second process run with the same parameters reproduces `Ct` to solver
-round-off. See `docs/research/REPORT_W1P-AG-11.md` for the pinned commit,
-geometry gate and the second-process reproduction.
+The route is deterministic for a fixed (L, steps, threads, seed-free BGK).
+The second-process reproduction was **not run** for this case: the only
+physical-Re run diverged to NaN, so there is no valid `Ct` to reproduce
+(`docs/research/REPORT_W1P-AG-11.md`, results table, "2nd-process delta:
+not run"). The cross-model review (PR #3952) re-ran the L=60 tier twice in
+independent processes; the two re-runs are bit-for-bit identical, which
+confirms the determinism of the route (and of the divergence). See the same
+report for the pinned commit and the geometry gate.
