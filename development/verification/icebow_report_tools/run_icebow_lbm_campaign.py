@@ -15,8 +15,8 @@ Stages (each writes one JSON under ``--out`` and is safe to re-run):
 
 Examples::
 
-    PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage gate --out artifacts/icebow_lbm_r2
-    PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage ladder --grids 64 96 144
+    PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage gate --out artifacts/icebow_lbm_r2
+    PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage ladder --grids 64 96 144
 """
 
 from __future__ import annotations

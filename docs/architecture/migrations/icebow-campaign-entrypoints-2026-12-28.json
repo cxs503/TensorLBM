@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "observed_main": "bdcf514a1ea4746f20eae1f320b301462f85e9a7",
+  "observed_main_tree": "8f61b5e3acb890aca8bb267b8661ff904d86eee6",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 140,
+  "scripts_tracked_files_after": 135,
+  "previous_placement": "docs/architecture/migrations/icebow-report-tools-and-audit-snapshot-2026-12-11.json",
+  "historical_case_manifest": "benchmarks/cross_validation/icebow_report_history/benchmark_case.json",
+  "entries": [
+    {
+      "old_path": "scripts/run_icebow_family.py",
+      "new_path": "development/verification/icebow_report_tools/run_icebow_family.py",
+      "operation": "relocate_driver",
+      "original_git_mode": "100644",
+      "original_git_blob": "e107403e47395689a92c224538fdfce6173a53d7",
+      "original_sha256": "a64866194ec5780be7fdadbb3cd4a165bb2298cea79cddab1c6da3f1ce24b7f1",
+      "candidate_sha256": "9dcc2e1192296087339fd29e1c867ff8a53c2fbf0106cb6456258a39c320d420",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/bdcf514a1ea4746f20eae1f320b301462f85e9a7/scripts/run_icebow_family.py"
+    },
+    {
+      "old_path": "scripts/run_icebow_lbm_campaign.py",
+      "new_path": "development/verification/icebow_report_tools/run_icebow_lbm_campaign.py",
+      "operation": "relocate_driver",
+      "original_git_mode": "100644",
+      "original_git_blob": "f5fd2e115dc56eeb16b81160a5230befb5d7b213",
+      "original_sha256": "e2932ffbef80d461631d913eaad4c0446cf7a5bbbc633e2f784c52d61f7cf40f",
+      "candidate_sha256": "8c0c9d83bfe94064f8c2b1f3a630c7f4ed302cf7cc14546377bcf6bc9fa4170b",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/bdcf514a1ea4746f20eae1f320b301462f85e9a7/scripts/run_icebow_lbm_campaign.py"
+    },
+    {
+      "old_path": "scripts/icebow_lbm_report.py",
+      "new_path": "development/verification/icebow_report_tools/icebow_lbm_report.py",
+      "operation": "retire_forwarder",
+      "original_git_mode": "100644",
+      "original_git_blob": "10bc0f5bb48ad2c7683db827a37e93039812bc33",
+      "original_sha256": "72b2694ba49b7a0b55ef48362dfcae5e542e549881f02c252b2feb45f8f219fd",
+      "candidate_sha256": "68d0f43c4fb2cb2200dc04a037c4eb4740dbe9a2eedbfc964645bf844fdf3be7",
+      "original_delegated_renderer": {
+        "original_git_mode": "100644",
+        "original_git_blob": "d4ec31146acee614971904d50613b982abd49008",
+        "original_sha256": "2e7bdbe1baeae4784d45c08d73cfe815b361ae0cad10170062a3bb08cb545350"
+      },
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/bdcf514a1ea4746f20eae1f320b301462f85e9a7/scripts/icebow_lbm_report.py"
+    },
+    {
+      "old_path": "scripts/icebow_report_assets.py",
+      "new_path": "development/verification/icebow_report_tools/icebow_report_assets.py",
+      "operation": "retire_forwarder",
+      "original_git_mode": "100644",
+      "original_git_blob": "10bc0f5bb48ad2c7683db827a37e93039812bc33",
+      "original_sha256": "72b2694ba49b7a0b55ef48362dfcae5e542e549881f02c252b2feb45f8f219fd",
+      "candidate_sha256": "9f358b61ad1d0e13596ef7cc3ec7c5840d97c3b9c57328c7fd2fb8344c438724",
+      "original_delegated_renderer": {
+        "original_git_mode": "100644",
+        "original_git_blob": "08a22cb368f4c386901583dc59f397dad35edafc",
+        "original_sha256": "a898af9b57b75329abc5e38ecc71dd2acb417e3b0174e079779d71ebb3635301"
+      },
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/bdcf514a1ea4746f20eae1f320b301462f85e9a7/scripts/icebow_report_assets.py"
+    },
+    {
+      "old_path": "scripts/publish_icebow_report.py",
+      "new_path": "development/verification/icebow_report_tools/publish_icebow_report.py",
+      "operation": "retire_forwarder",
+      "original_git_mode": "100644",
+      "original_git_blob": "10bc0f5bb48ad2c7683db827a37e93039812bc33",
+      "original_sha256": "72b2694ba49b7a0b55ef48362dfcae5e542e549881f02c252b2feb45f8f219fd",
+      "candidate_sha256": "e0868f0d78019953c9f7fc78c6a615cef9c08ca80c920e4d368b21101c79c080",
+      "original_delegated_renderer": {
+        "original_git_mode": "100644",
+        "original_git_blob": "8978d144b6ecfed3193f2cad9a307104d1c4b42c",
+        "original_sha256": "98253d75be0df06ec4dcf376e162a7e6ead99cb85c79d1653e17b862f420c604"
+      },
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/bdcf514a1ea4746f20eae1f320b301462f85e9a7/scripts/publish_icebow_report.py"
+    }
+  ],
+  "published_reports": [
+    {
+      "path": "docs/icebow_family_geometry_gate.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "86f33ca2f2ebc036594d694ebf7e67dd995a6544",
+      "original_sha256": "0f448d5f91912a783bf527fa6ddd8b18bba99db24ee9bb630e3260566c86c657",
+      "candidate_sha256": "9eb3597b26982b471a0725334ec713ba0c88c79863c7405b3ba894c82bb8ac16"
+    },
+    {
+      "path": "docs/icebow_bow_resistance_lbm.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "887d4c45de7f07b3c91d5a961f4947ae9a304a82",
+      "original_sha256": "fc38f0b58c994f186269da5c1d0925b3e9ea796470793c4db81eac5f938df655",
+      "candidate_sha256": "b681c160987d45bcd85157094ce4ea6d3947a3032ac87490a8c00bb2d38409e5"
+    }
+  ],
+  "dependencies": [
+    "Python and NumPy for R1 geometry",
+    "PyTorch for R2 and Matplotlib for offline report generation",
+    "src/tensorlbm/icebow_cad.py",
+    "src/tensorlbm/icebow_lbm.py",
+    "Authorized platform credentials for live publication"
+  ],
+  "compatibility": {
+    "working_directory": "repository root",
+    "commands": {
+      "run_icebow_family.py": "PYTHONPATH=src python development/verification/icebow_report_tools/run_icebow_family.py",
+      "run_icebow_lbm_campaign.py": "PYTHONPATH=src python development/verification/icebow_report_tools/run_icebow_lbm_campaign.py",
+      "icebow_lbm_report.py": "PYTHONPATH=src python development/verification/icebow_report_tools/icebow_lbm_report.py",
+      "icebow_report_assets.py": "PYTHONPATH=src python development/verification/icebow_report_tools/icebow_report_assets.py",
+      "publish_icebow_report.py": "PYTHONPATH=src python development/verification/icebow_report_tools/publish_icebow_report.py"
+    },
+    "runtime_paths": "R1 still reads or writes artifacts/icebow_family_r1, R2 uses artifacts/icebow_lbm_r2, and the published Markdown paths remain stable.",
+    "reference_scan": "Live TensorLBM report, renderer and Benchmark manifest references were updated. Owner-wide indexed references outside TensorLBM were static TensorPapers observations, which retain original Git paths. The archived cj12454 manifest retains the original snapshot references.",
+    "external_legacy_paths": "External untracked callers of unpinned commands remain unverified. The pre-migration commands are accessible at their pinned revision."
+  },
+  "verification": {
+    "reversible_edits": "Reverse path substitutions restore both original campaign drivers, all three delegated report tools and both stable reports byte for byte.",
+    "cli_parity": [
+      {
+        "command": "run_icebow_family.py",
+        "arguments": [
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "d10000c804c85c32cb1e57d9f32189f4c821c97e5655c573788eb06ab219c9c3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "run_icebow_family.py",
+        "arguments": [
+          "--invalid-governance-probe"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2bda164f4115589062e0d12fbe1f81e77df007772056f822bb046452f695bca4"
+      },
+      {
+        "command": "run_icebow_lbm_campaign.py",
+        "arguments": [
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "b05267ff6bdbd0eb99e2de43e0bfe5e4d2dc0efe11db120ef28d2611a4f39d9b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "run_icebow_lbm_campaign.py",
+        "arguments": [
+          "--invalid-governance-probe"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "6eb1e8b18ce30ae6fde929314d715c1acd2da0f09f3a892918827c69c364f74d"
+      },
+      {
+        "command": "icebow_lbm_report.py",
+        "arguments": [
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "a082323c740c9fb622d4c23c30e88ae3328f8661a5b785f3fb31dd1b332da479",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "icebow_lbm_report.py",
+        "arguments": [
+          "--invalid-governance-probe"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "6cbc515fbe65d663295b3000adfbfbc0680e75ede3a918bdd2fa23118cf0983b"
+      },
+      {
+        "command": "icebow_report_assets.py",
+        "arguments": [
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "fae219f122a0ee929a672d2c821d05b6b09d0990dbada810234ae64e3dafefc7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "icebow_report_assets.py",
+        "arguments": [
+          "--invalid-governance-probe"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "b4b5c6bb8e0626101ec6b8a630394f7fd3d8fb716516c25c31a55b9e502f8cd3"
+      },
+      {
+        "command": "publish_icebow_report.py",
+        "arguments": [
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "b4a841bb2985c22abc91dcfdbcd06d2d2e100066496d85d690c092d66c412a22",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "publish_icebow_report.py",
+        "arguments": [
+          "--invalid-governance-probe"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9147f79b477f95357d17b9965bf4397fb214c42045db83aae0c7e0e403264fd1"
+      },
+      {
+        "command": "publish_icebow_report.py",
+        "arguments": [
+          "--dry-run",
+          "--dir",
+          "artifacts/icebow_lbm_r2"
+        ],
+        "exit_code": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "a7dff0a18c83e6ea6c8c0f22b5a9658c8d3d35d23f22654d2043a04989206878"
+      }
+    ],
+    "normalization": "Only the isolated checkout root in stderr was replaced. No campaign artifacts or report files were written and no platform request was sent."
+  },
+  "missing_original_outputs": [
+    "artifacts/icebow_family_r1/acceptance.json",
+    "artifacts/icebow_family_r1/members.json",
+    "artifacts/icebow_family_r1/voxel_study.json",
+    "artifacts/icebow_family_r1/resistance_sensitivity.json",
+    "artifacts/icebow_family_r1/manifest.json",
+    "artifacts/icebow_lbm_r2/report.json",
+    "artifacts/icebow_lbm_r2/figures.json",
+    "artifacts/icebow_lbm_r2/sphere_validation.json",
+    "artifacts/icebow_lbm_r2/sphere_resolution.json",
+    "docs/figures/fig1_drag_history.png",
+    "docs/figures/fig2_ct_vs_alpha.png",
+    "docs/figures/fig3_grid_ladder.png",
+    "docs/figures/fig4_sensitivity_split.png",
+    "docs/figures/fig5_sdf_consistency.png",
+    "docs/figures/fig6_reynolds.png",
+    "docs/figures/fig7_field_slices.png"
+  ],
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

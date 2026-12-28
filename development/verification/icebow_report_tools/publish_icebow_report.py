@@ -7,7 +7,7 @@ the node's mission id.  Kept in the repo so the publication step is auditable
 and repeatable instead of a one-off shell command.
 
     TENSOR_API_BASE=... TENSOR_AGENT_USER=... TENSOR_AGENT_PASS=... \\
-        python3 scripts/publish_icebow_report.py --dir artifacts/icebow_lbm_r2
+        python3 development/verification/icebow_report_tools/publish_icebow_report.py --dir artifacts/icebow_lbm_r2
 """
 
 from __future__ import annotations

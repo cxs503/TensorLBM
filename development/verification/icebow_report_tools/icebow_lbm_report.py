@@ -5,7 +5,7 @@ Every number in the generated markdown is read from the campaign JSON files
 (``artifacts/icebow_lbm_r2/*.json``); nothing is typed by hand.  Figures are
 written next to the artifacts as PNG.
 
-    PYTHONPATH=src python3 scripts/icebow_lbm_report.py --dir artifacts/icebow_lbm_r2
+    PYTHONPATH=src python3 development/verification/icebow_report_tools/icebow_lbm_report.py --dir artifacts/icebow_lbm_r2
 """
 
 from __future__ import annotations
@@ -389,9 +389,9 @@ def render_markdown(gate, vox, ladder, angles, sphere, re_stage, hybrid, figures
     A("")
     A("**战役节点** IN13W2-N06 · 仓 TensorLBM · 模块 `src/tensorlbm/icebow_lbm.py`（求解腿）/ "
       "`src/tensorlbm/icebow_cad.py`（几何源） · 用例 `tests/test_icebow_lbm.py` · "
-      "运行器 `scripts/run_icebow_lbm_campaign.py` · 报告生成 `scripts/icebow_lbm_report.py`")
+      "运行器 `development/verification/icebow_report_tools/run_icebow_lbm_campaign.py` · 报告生成 `development/verification/icebow_report_tools/icebow_lbm_report.py`")
     A("")
-    A("> 本文由 `scripts/icebow_lbm_report.py` 从 `artifacts/icebow_lbm_r2/*.json` 程序化生成，"
+    A("> 本文由 `development/verification/icebow_report_tools/icebow_lbm_report.py` 从 `artifacts/icebow_lbm_r2/*.json` 程序化生成，"
       "文中数字零手抄（每个数字由 JSON 表项读出；图由同一批 JSON/npz 绘制）。")
     A("")
     A("## 1. 案例介绍")
@@ -689,15 +689,15 @@ def render_markdown(gate, vox, ladder, angles, sphere, re_stage, hybrid, figures
     A("## 7. 复现")
     A("")
     A("```bash")
-    A("PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage gate --out artifacts/icebow_lbm_r2")
-    A("PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage sdf  --out artifacts/icebow_lbm_r2")
-    A("PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage ladder --out artifacts/icebow_lbm_r2")
-    A("PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage angles --out artifacts/icebow_lbm_r2")
-    A("PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage sphere --out artifacts/icebow_lbm_r2")
-    A("PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage re --out artifacts/icebow_lbm_r2")
-    A("PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage field --out artifacts/icebow_lbm_r2")
-    A("PYTHONPATH=src python3 scripts/run_icebow_lbm_campaign.py --stage hybrid --out artifacts/icebow_lbm_r2")
-    A("PYTHONPATH=src python3 scripts/icebow_lbm_report.py --dir artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage gate --out artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage sdf  --out artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage ladder --out artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage angles --out artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage sphere --out artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage re --out artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage field --out artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/run_icebow_lbm_campaign.py --stage hybrid --out artifacts/icebow_lbm_r2")
+    A("PYTHONPATH=src python3 development/verification/icebow_report_tools/icebow_lbm_report.py --dir artifacts/icebow_lbm_r2")
     A("python3 -m pytest tests/test_icebow_lbm.py -q")
     A("```")
     return "\n".join(L)
