@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "observed_main": "3a211de995244af5d6db506d3b1e72011344cf84",
+  "observed_main_tree": "a6a8900ef4890fdba96aff27971a3ee5245b9147",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 154,
+  "scripts_tracked_files_after": 153,
+  "file_moves": [
+    {
+      "old_path": "scripts/taylor_dispersion_study.py",
+      "new_path": "development/verification/taylor_dispersion_20261109/taylor_dispersion_study.py",
+      "original_git_blob": "139d0a6d57e0fe44969e2bd8c4844b659d1bbd8c",
+      "original_git_mode": "100644",
+      "original_sha256": "8a7972669ccea8e498b2718799a15b569ece769358ed0aa78b97d576074e7b32",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/3a211de995244af5d6db506d3b1e72011344cf84/scripts/taylor_dispersion_study.py",
+      "canonical_command_from_checkout_root": "PYTHONPATH=src python development/verification/taylor_dispersion_20261109/taylor_dispersion_study.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/taylor_aris_dispersion_20261109.md",
+    "git_blob": "9ecc03198cfcb46b525921920ef545661c2ef90e",
+    "git_mode": "100644",
+    "bytes": 11119,
+    "sha256": "08c16ff0af45e99adcd862086d2fa44648ed58ff0033b343be9229f397dd539e",
+    "new_sha256": "c04d71520d9e25dd02c3ca70eebbda1d37e3d6bf77747e539499ae9f34828d55",
+    "path_updates": 2,
+    "scope": "Both changes are links to the relocated driver."
+  },
+  "preserved_results": [
+    {
+      "path": "docs/assets/taylor_dispersion/results.json",
+      "git_blob": "3ff3fb0a1f11b4c1643a99b08668464521712805",
+      "git_mode": "100644",
+      "bytes": 2747,
+      "sha256": "ca23a4d249f60198896ee5af5a1f1e826e38f13d14170c1aa691f8450c99d39f"
+    },
+    {
+      "path": "docs/assets/taylor_dispersion/dispersion_vs_pe.png",
+      "git_blob": "e301a3b539139a4bb712b82219385a5d7742f141",
+      "git_mode": "100644",
+      "bytes": 56548,
+      "sha256": "0335d7202ed7c3a1e282d43efee7c885ebfa7217241587bc544a85435915aac5"
+    },
+    {
+      "path": "docs/assets/taylor_dispersion/mode_decay.png",
+      "git_blob": "e686ad41af6474efdcea5ae3ecfc576c9943903b",
+      "git_mode": "100644",
+      "bytes": 49795,
+      "sha256": "cce7b5004cc69bc2d37480faaeceffb75b9d9f929b9a791fc8bd05cc9b447370"
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/taylor_dispersion.py",
+    "src/tensorlbm/passive_scalar.py",
+    "PyTorch and Matplotlib"
+  ],
+  "existing_output_directory": "docs/assets/taylor_dispersion",
+  "historical_case_manifest": "benchmarks/taylor_dispersion_20261109/benchmark_case.json",
+  "external_legacy_path": "Exact tracked scan found only the two report pointers outside histories. External callers of the unpinned old path remain unverified.",
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

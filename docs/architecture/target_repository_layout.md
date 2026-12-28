@@ -27,6 +27,11 @@ and [CT pore-scale simulation](../../development/verification/ct_pore_scale_inta
 are preserved under development. Invoke these paths from the repository root
 with `PYTHONPATH=src`; the CT runner accepts an explicit `--output-dir`.
 
+The [Taylor dispersion study ledger](migrations/taylor-dispersion-study-placement-2026-12-28.json)
+places the original periodic-shear research driver under development and indexes its original
+result and figures. The published report path stays stable, and its two driver links now resolve
+to the archived command.
+
 The [P219-N03 report-tool ledger](migrations/p219-n03-report-tools-2026-12-27.json)
 places the historical renderer and publisher under development. The report and
 four published images retain their paths and bytes. The archived payload can
