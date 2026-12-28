@@ -7,7 +7,7 @@ Historical CHT campaign publication helper. CLI help is compatible; original art
 - [Path/checksum ledger](../../../docs/architecture/migrations/historical-publication-script-handoff-2026-11-28.json)
 
 The [Markdown renderer](cht_report_md.py) is also part of this campaign. Run
-`python scripts/cht_report_md.py --help` from the checkout to see the published
+`python development/audit/m5759/cht_report_md.py --help` from the checkout to see the published
 command's options. It reads `result.json` and `gates_verified.json` from the
 artifact directory and writes to the report path supplied with `--out`. The
 [renderer handoff ledger](../../../docs/architecture/migrations/m5759-cht-renderer-2026-12-10.json)

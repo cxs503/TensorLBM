@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "observed_main": "e5a7da4643f8f5166d738695fbd49f0ede331460",
+  "observed_main_tree": "15419c88f38bad24f0581b12946b2097f49c4ab2",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 140,
+  "scripts_tracked_files_after": 138,
+  "entries": [
+    {
+      "old_path": "scripts/cht_report_md.py",
+      "new_path": "development/audit/m5759/cht_report_md.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "d8e7f65bfcb1e78a6239d9b10dc5308392ccd29c",
+      "original_sha256": "7b7fa138a033524cdba6e177fa668cd0a0ac28e7b27bd7e2c67d33f8a3f6e21a",
+      "candidate_sha256": "4934cb1a4517d5b0188221bcbf94027be3e0c8981b2b64a3bc7787b655e484b4",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/e5a7da4643f8f5166d738695fbd49f0ede331460/scripts/cht_report_md.py",
+      "command": "PYTHONPATH=src python development/audit/m5759/cht_report_md.py"
+    },
+    {
+      "old_path": "scripts/render_gas_layer_in39_n06_doc.py",
+      "new_path": "benchmarks/cross_validation/in39_n06_gas_layer/render_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "e24924965d4e45c3b7b3c8e911b1e9c33b4e571d",
+      "original_sha256": "c29e5b54e07142cd4c2c30cdbfbb72bdafd5396e3af7eb1ff4ac8c3a81d27e5a",
+      "candidate_sha256": "ba52a728042fdf1b6f64df18154b0d7870e691b600271a8e746e217e0c1ddb28",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/e5a7da4643f8f5166d738695fbd49f0ede331460/scripts/render_gas_layer_in39_n06_doc.py",
+      "command": "PYTHONPATH=src python benchmarks/cross_validation/in39_n06_gas_layer/render_report.py"
+    }
+  ],
+  "updated_command_references": [
+    {
+      "path": "docs/CHT_VERIFICATION_LADDER.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "a012b68e1112715698f93580e39584f889958e24",
+      "original_sha256": "03a989acbb482e9d3e8de5568684bdace6e307e936d19efbcbf54e411d6ca552",
+      "candidate_sha256": "61e3e406a7b9a4d87c10ffe1532b9154030bafe5528bca7f2998d7618418d0d0"
+    },
+    {
+      "path": "docs/IN39_N06_GAS_LAYER_DR.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "00e37b2ee1d07a7a6d8892046d7c37a2002f1626",
+      "original_sha256": "2145e40c2a9fac68137b28621f6719ac566f417054add0ed3c9c0aba853dc69c",
+      "candidate_sha256": "77799973694dfc6c531e3b39f5ec13cf108bec6332f78d1ffeb5b8894139c08f"
+    },
+    {
+      "path": "development/audit/m5759/cht_report_md.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "65a0d6ba57af9b5ab309361444bc6dd9e95e7a1c",
+      "original_sha256": "f5b813f34aad7912c0596ac5ec5cf9dcd18276b794e76ac34af77361573fa5f6",
+      "candidate_sha256": "4934cb1a4517d5b0188221bcbf94027be3e0c8981b2b64a3bc7787b655e484b4"
+    },
+    {
+      "path": "development/audit/m5759/cht_publish_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "564437b442a766dcdf8394576f15d8b7b468643d",
+      "original_sha256": "e73b0e2bd3a1093ac041ece9b0e093b09fa69290a4622bac3b273ad7e3eff4e2",
+      "candidate_sha256": "c95badd5d0be5a8936cb27857e267d0596d1919b8ddc2fd3586e1db96f41ec5e"
+    },
+    {
+      "path": "development/audit/m5759/README.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "8735ca3b87f7ce3658011ab106c745a3495368d7",
+      "original_sha256": "ce0868b6a79f151a33fefb130c14954a8da054c6d9957d1a522f58dfbe4e22b1",
+      "candidate_sha256": "21dc64eb5321e949007dbe4666b21b38aead6f89e522d375405e7362530dbe37"
+    }
+  ],
+  "benchmark_manifests": [
+    "benchmarks/cross_validation/in49_w3_n04_cht_ladder_history/benchmark_case.json",
+    "benchmarks/cross_validation/in39_n06_gas_layer/benchmark_case.json"
+  ],
+  "compatibility": {
+    "working_directory": "repository root",
+    "runtime": "Python standard library with the original JSON inputs; hosted publication has a separate credential and runtime contract.",
+    "lookup": "Repository and owner-wide indexed searches found the updated published commands and historical ledger and audit references. TensorPapers contains historical path observations. Untracked external invocations of the removed paths remain unverified.",
+    "output_paths": "The CHT renderer retains --artifacts and --out. The gas-layer renderer retains both positional paths and its original default report destination."
+  },
+  "verification": {
+    "cli_receipts": [
+      {
+        "old_path": "scripts/cht_report_md.py",
+        "arguments": [
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "6e7e096c31103d3cf0057d71eb88eedfc78091f60465b41c163afa4133a19091",
+        "terminal_error_or_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "old_path": "scripts/cht_report_md.py",
+        "arguments": [
+          "--invalid-governance-probe"
+        ],
+        "exit_code": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "terminal_error_or_stderr_sha256": "fdd10f3f074a538345a3e206cf64b319086cf5f7b90eb0a7ffb01ca4254dcc1e"
+      },
+      {
+        "old_path": "scripts/cht_report_md.py",
+        "arguments": [],
+        "exit_code": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "terminal_error_or_stderr_sha256": "0e68aade81070f20bb9b060926a67b810508fe8dad412c7e8269c8974db84cf5"
+      },
+      {
+        "old_path": "scripts/cht_report_md.py",
+        "arguments": [
+          "--artifacts",
+          "artifacts/cht-original",
+          "--out",
+          "outputs/cht.md"
+        ],
+        "exit_code": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "terminal_error_or_stderr_sha256": "e9f6195cefa9e475fbb56bb14e71902ad0177ebd372e8c2244647f1b5695df8c"
+      },
+      {
+        "old_path": "scripts/render_gas_layer_in39_n06_doc.py",
+        "arguments": [],
+        "exit_code": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "terminal_error_or_stderr_sha256": "86d1473269f655eaa22a76a264bbe5d56727d0428df8e7b45b34e09ee24e8781"
+      },
+      {
+        "old_path": "scripts/render_gas_layer_in39_n06_doc.py",
+        "arguments": [
+          "artifacts/gas-original/campaign.json",
+          "outputs/gas.md"
+        ],
+        "exit_code": 1,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "terminal_error_or_stderr_sha256": "35b7cfabbc3a9c19812c3c22c1327e2f6fcc72c80ec3a246872f9df664d73d17"
+      }
+    ],
+    "comparison": "The six exit codes and stdout values match. Successful help and parser rejection include full stderr; missing inputs compare the final exception after normalizing the isolated checkout path. Neither invocation wrote output or contacted the service.",
+    "reversible_changes": "Reversing command path substitutions in the two published Markdown documents and the three CHT references restores the exact input bytes."
+  },
+  "missing_original_outputs": {
+    "benchmarks/cross_validation/in49_w3_n04_cht_ladder_history/benchmark_case.json": [
+      "artifacts/cht/result.json",
+      "artifacts/cht/gates_verified.json",
+      "artifacts/cht/figures/fig1_conduction_1d_3d.png",
+      "artifacts/cht/figures/fig2_annulus_2d.png",
+      "artifacts/cht/figures/fig3_interface_and_negative_control.png",
+      "artifacts/cht/figures/fig4_erf_penetration.png",
+      "artifacts/cht/figures/fig5_graetz.png",
+      "artifacts/cht/figures/fig6_lumped_capacitance.png"
+    ],
+    "benchmarks/cross_validation/in39_n06_gas_layer/benchmark_case.json": [
+      "artifacts/gas_layer_in39_n06/campaign.json",
+      "artifacts/gas_layer_in39_n06/fig1_single_phase_profile.png",
+      "artifacts/gas_layer_in39_n06/fig2_laplace.png",
+      "artifacts/gas_layer_in39_n06/fig3_dr_vs_theta.png",
+      "artifacts/gas_layer_in39_n06/fig4_dr_vs_cq.png",
+      "artifacts/gas_layer_in39_n06/fig5_net_power_domain.png",
+      "artifacts/gas_layer_in39_n06/fig6_field_snapshot.png"
+    ]
+  },
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

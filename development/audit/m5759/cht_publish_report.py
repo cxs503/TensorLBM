@@ -139,7 +139,7 @@ erf 半无限大固体 α={c['erf_penetration']['meta']['alpha']}, t={c['erf_pen
 * **锚③**：三条独立路径 —— (a) **解析级数**：RK4 打靶解 Graetz 特征问题 `(ρR')'+(β/2)ρ(1-ρ²)R=0, R'(0)=0, R(1)=0`，`Θ=ΣC_n R_n e^{{-β_n x*}}`、`Nu=-2(∂Θ/∂ρ)|_1/Θ_m`（无查表常数）；
   (b) **轴向推进**：守恒径向 FV + Crank–Nicolson 沿 x* 推进；(c) **D2Q5 点阵 BGK advection-diffusion**（`tensorlbm.thermal` 权重/平衡态/碰撞的 NumPy 镜像，有等价性单测对拍），Cartesian (x,r) + Poiseuille 速度 + 轴对称径向源项。
 * **负控**：界面热导置 0，两板外侧绝热，检查界面法向梯度与热流。
-* 工具链：`python -m tensorlbm.cht_ladder --out artifacts/cht` → `pytest tests/test_cht.py`（27 项）→ `scripts/cht_report_md.py` 生成文档。
+* 工具链：`python -m tensorlbm.cht_ladder --out artifacts/cht` → `pytest tests/test_cht.py`（27 项）→ `development/audit/m5759/cht_report_md.py` 生成文档。
   阶梯总运行 {_f(result['metrics']['ladder_total_runtime_s'],1)} s（CPU，128 线程共享机）。
 
 ## ③ 计算结果（判据数字，程序化注入）
@@ -171,7 +171,7 @@ erf 半无限大固体 α={c['erf_penetration']['meta']['alpha']}, t={c['erf_pen
 
 ## ④ 结果图
 
-图见附件（6 张，matplotlib，均由 `scripts/cht_report_md.py` 同一数据源生成）：
+图见附件（6 张，matplotlib，均由 `development/audit/m5759/cht_report_md.py` 同一数据源生成）：
 ① 1D 复合壁温度剖面 vs 解析 + 3D 球壳 1/r 剖面；② 2D 圆环温度场、数值−解析差场、θ=0 径向剖面；
 ③ 界面热流不连续度（调和/共享面/算术负控/绝热）+ 负控温度剖面；④ erf 剖面与逐点误差；
 ⑤ Graetz Nu(x*)：级数 vs D2Q5 LBM vs 轴向推进 + 相对误差与 3% 门线；⑥ 集总参数降温曲线（对数）+ τ 误差随 Bi 的线性修正。
@@ -202,7 +202,7 @@ erf 半无限大固体 α={c['erf_penetration']['meta']['alpha']}, t={c['erf_pen
 
 **无 honest-FAIL 项；未覆盖项已在⑤中显式声明。**
 产物：`tests/test_cht.py`、`src/tensorlbm/{{cht_verification,cht_transient,graetz,cht_ladder}}.py`、
-`artifacts/cht/{{result.json,gates_verified.json,figures/}}`、`docs/CHT_VERIFICATION_LADDER.md`、`scripts/cht_report_md.py`。
+`artifacts/cht/{{result.json,gates_verified.json,figures/}}`、`docs/CHT_VERIFICATION_LADDER.md`、`development/audit/m5759/cht_report_md.py`。
 """
 
     figs, total_b64 = _encode_figures(result["figures"])

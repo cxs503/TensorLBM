@@ -175,7 +175,7 @@ Exact stratified-sandwich theory evaluated on the *measured* void profile at the
 
 ```bash
 PYTHONPATH=src python -c "from tensorlbm.gas_layer.campaign import run_campaign; run_campaign('artifacts/gas_layer_in39_n06')"
-PYTHONPATH=src python scripts/render_gas_layer_in39_n06_doc.py
+PYTHONPATH=src python benchmarks/cross_validation/in39_n06_gas_layer/render_report.py
 PYTHONPATH=src python -m pytest tests/test_gas_layer.py -q
 ```
 

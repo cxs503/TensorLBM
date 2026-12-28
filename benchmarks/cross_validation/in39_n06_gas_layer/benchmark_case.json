@@ -12,7 +12,6 @@
     "benchmarks/cross_validation/in39_n06_gas_layer/run_campaign.py",
     "benchmarks/cross_validation/in39_n06_gas_layer/render_report.py",
     "development/audit/in39_n06_gas_layer/publish_gas_layer_in39_n06_report.py",
-    "scripts/render_gas_layer_in39_n06_doc.py",
     "src/tensorlbm/gas_layer/campaign.py",
     "tests/test_gas_layer.py"
   ],
@@ -26,7 +25,8 @@
   "results": [],
   "evidence": [
     "docs/IN39_N06_GAS_LAYER_DR.md",
-    "docs/architecture/migrations/in39-n06-gas-layer-tools-2026-12-12.json"
+    "docs/architecture/migrations/in39-n06-gas-layer-tools-2026-12-12.json",
+    "docs/architecture/migrations/cht-and-gas-report-entrypoints-2026-12-28.json"
   ],
   "historical_evidence_gap": {
     "reason": "The report contains a historical gate summary. Original campaign JSON and six figures were not tracked at the published paths.",

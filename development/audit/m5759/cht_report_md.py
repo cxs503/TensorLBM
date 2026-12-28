@@ -5,7 +5,7 @@ All numbers in the markdown are injected programmatically from
 ``artifacts/cht/{result.json,gates_verified.json}`` - nothing is hand-copied,
 so the document cannot drift from the computed evidence.
 
-    python scripts/cht_report_md.py [--artifacts artifacts/cht] [--out docs/CHT_VERIFICATION_LADDER.md]
+    python development/audit/m5759/cht_report_md.py [--artifacts artifacts/cht] [--out docs/CHT_VERIFICATION_LADDER.md]
 """
 
 from __future__ import annotations
@@ -101,7 +101,7 @@ def main() -> None:
 > 战役节点 **IN49-W3-N04** · 仓库 `TensorLBM` · 分支 `agent/m5759`
 > 产物：`tests/test_cht.py`（27 项 pytest 判据）、`artifacts/cht/{{result.json,gates_verified.json,figures/}}`、
 > 模块 `src/tensorlbm/{{cht_verification,cht_transient,graetz,cht_ladder}}.py`
-> 本文档由 `scripts/cht_report_md.py` 从 `artifacts/cht/*.json` **程序化注入**生成，无手抄数字。
+> 本文档由 `development/audit/m5759/cht_report_md.py` 从 `artifacts/cht/*.json` **程序化注入**生成，无手抄数字。
 
 ## 1. 案例介绍
 
@@ -171,7 +171,7 @@ TensorLBM 的生产 CHT 时间循环（`tensorlbm.conjugate_ht`）用双分布�
 ```bash
 python -m tensorlbm.cht_ladder --out artifacts/cht    # 全部锚 + 图 + JSON（约 30 s）
 pytest tests/test_cht.py -v                           # 27 项判据
-python scripts/cht_report_md.py                        # 生成本文档
+python development/audit/m5759/cht_report_md.py                        # 生成本文档
 ```
 
 阶梯总运行时间 **{_f(result['metrics']['ladder_total_runtime_s'],2)} s**（CPU，无 GPU）。
