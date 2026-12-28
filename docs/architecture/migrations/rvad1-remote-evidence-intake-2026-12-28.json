@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "source_pr": 3933,
+  "observed_main": "3a211de995244af5d6db506d3b1e72011344cf84",
+  "observed_main_tree": "a6a8900ef4890fdba96aff27971a3ee5245b9147",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 154,
+  "scripts_tracked_files_after": 154,
+  "benchmark_manifest": "benchmarks/review_rvad1/benchmark_case.json",
+  "recomputed_from": [
+    "docs/evidence/review_rvad1/remote_L120.json",
+    "docs/evidence/review_rvad1/node_before.json",
+    "docs/evidence/ad_shard1/runs_p1s.json"
+  ],
+  "compatibility_command": "python development/audit/review_rvad1/remote_remeasure.py --check",
+  "report": "docs/reviews/2026-12-ad-gemm-batch-independent-review.md",
+  "verification_scope": "Existing result registration and offline recomputation.",
+  "current_scientific_acceptance": "not_evaluated",
+  "scientific_remeasurement": "not_run",
+  "evidence_owners": [
+    {
+      "old_path": "development/audit/review_rvad1/remote_remeasure.py",
+      "new_path": "development/audit/review_rvad1/remote_remeasure.py",
+      "role": "source",
+      "git_mode": "100644",
+      "git_blob": "21ee3ca2226041834d63669302d979dca8759928",
+      "original_sha256": "eb122e3d1040c9eb59d24c82497336a2fae8e8d2e6e39ae4728a4992cf386eb0",
+      "bytes": 15905
+    },
+    {
+      "old_path": "docs/reviews/2026-12-ad-gemm-batch-independent-review.md",
+      "new_path": "docs/reviews/2026-12-ad-gemm-batch-independent-review.md",
+      "role": "documentation",
+      "git_mode": "100644",
+      "git_blob": "fd0851c8048fb5244c8e0c8aa7a0f068bad050f7",
+      "original_sha256": "e4ed0b4543f547bad5a723972c9a0c48acc77fb0fb22a690370c9992700c02c9",
+      "bytes": 18293
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/remote_L120.json",
+      "new_path": "docs/evidence/review_rvad1/remote_L120.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "4d24f10b96e3a087466012e9d81562adbe502ec3",
+      "original_sha256": "d2923beb45d11e18261d2d640221d4f5bd16fa15147b06886d137441d6c0d4d3",
+      "bytes": 6791
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/remote_recompute.json",
+      "new_path": "docs/evidence/review_rvad1/remote_recompute.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "25bde3ec97847d67ae19e8122492df844186b57b",
+      "original_sha256": "ee19dc6dd87f6b7c0f8f5ee3272cf61dbc821c57da9b7def4b06f5fc91a7f06d",
+      "bytes": 3062
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_base_t148_w1/rank0.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_base_t148_w1/rank0.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "511fc6810a32a1d26e399bb68ff523207f5b6bcf",
+      "original_sha256": "6a00a54d1301179df96d73f80b657306449e907b06a0487b60f44064bbb4e51d",
+      "bytes": 832
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_base_t148_w1/summary.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_base_t148_w1/summary.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "f606637b476ecefd95494bc2addb6cce6fb0cc82",
+      "original_sha256": "5f345c7bcecf30873a1fe522b41cfaf48f1ef2f23061965a1d365d9774cceca6",
+      "bytes": 899
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank0.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank0.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "37b27beac45facb850325439f4d1c4be731d2274",
+      "original_sha256": "045632437afad8645c15c8191c052f728baa041ef281bec73959a987d1307703",
+      "bytes": 879
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank1.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank1.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "52303458f4a784b90b948666f7d5b66786c2705c",
+      "original_sha256": "be0e7ce8b988a00f44700f1cc820f72baa2c419314821df5c8a73ee4f86a3a91",
+      "bytes": 881
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank10.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank10.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "3062153570ecf0b0f126277ad51d3c52110c05f9",
+      "original_sha256": "f1deb9ad8f1c2542b57c5b17c4c24b511ae775871e02f7a95117dd49d842b178",
+      "bytes": 881
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank11.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank11.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "b93653bcd44b9ffe71137a8be4c41daf19ef1696",
+      "original_sha256": "de4748faa838c4507e210b015a82b090b95cda554fb6813afb7ef027ee9d9e54",
+      "bytes": 881
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank12.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank12.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "1a506e60de737bb552ef50d921468b19a9d32584",
+      "original_sha256": "bae1edd0be1138c4b19a25fd97d257dcedbc70dc74440815b61c65e90ccade68",
+      "bytes": 884
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank13.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank13.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "5869e547f6b440c27acbd15f2e6b24f54833d8a4",
+      "original_sha256": "8998e0e1a194bccb60b7912ea4dcaf73c8fd5afd8ebc03321a089e0bdcf9935f",
+      "bytes": 885
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank14.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank14.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "82db8a91bd53b8d3b6d23695a47f0ea13dceca99",
+      "original_sha256": "d235642d517410a9d3d1e6544758bd65688c28cfce60bb35a993ed21add7ec7e",
+      "bytes": 881
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank15.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank15.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "686ae4b61cfeb9482bc6314dc9a2cd3659f8564b",
+      "original_sha256": "c2ccb4a0f1871d252e706f41c2205266237082ee51a459002366231b5b57d0c7",
+      "bytes": 884
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank2.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank2.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "7ca3018b7966b3b8725d9757f5df5369db094e9a",
+      "original_sha256": "aa8e0be42e725159d9339889477b95721b6a61b03908032de5670407ed166056",
+      "bytes": 879
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank3.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank3.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "85047a60d833d94a48999ca2fbe3fb0b4d3f73cc",
+      "original_sha256": "d156d3467ae9aa55a4dc5a676f64e7608d301d205c03e6bc34423db5047d64e4",
+      "bytes": 881
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank4.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank4.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "b4928c2beb596300851dbad02989d15b0b252a75",
+      "original_sha256": "cf0f0cb76c118b5da64d8aa5d699c6a6fa046d10671d84f02c971ba7bf126338",
+      "bytes": 879
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank5.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank5.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "d4b731b5be3b8614874e0bed293af2f0278ab96c",
+      "original_sha256": "8773df6a5ccf1bcbbafcc7f351671ae2b042c34fe7fb0e1c1ab4fd7d79767ffe",
+      "bytes": 879
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank6.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank6.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "4f8edc524c108cd8850d77369b4bc79a055cd8c4",
+      "original_sha256": "92a3f648b1f778aa58afad189a978f5960e27282284d4d9a348d34103d1e6145",
+      "bytes": 880
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank7.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank7.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "41ba16add4586bf47e162e1b024f440ee5111d35",
+      "original_sha256": "6e05177ca5f332bdedeb1546af6c0df81d99148bb8dc1f54945ab241dbae9cbf",
+      "bytes": 880
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank8.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank8.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "20897586305639f2fe135cd75b64ea493a0bc701",
+      "original_sha256": "4cb2a22436ad8c8fc7bfd3bcea811a43d2a83575ad15345910917fd6573b084f",
+      "bytes": 880
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank9.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/rank9.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "cd87d01d809f370e4dd7ebc24bcc20da284c9fab",
+      "original_sha256": "478f0ede34bc2b7d3d6f70f3c5a19ce109d596c3e9cc81ea8d6f3261d9291eb8",
+      "bytes": 881
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/summary.json",
+      "new_path": "docs/evidence/review_rvad1/W4P_sdf64_t24_w16/summary.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "4518f787dbe9b1a63179a9b891191472e2a7ca70",
+      "original_sha256": "2407c7676de576e36a4188e302ce4c7ebef6e28212f990dd4a89baa55d61244c",
+      "bytes": 948
+    },
+    {
+      "old_path": "docs/evidence/review_rvad1/node_before.json",
+      "new_path": "docs/evidence/review_rvad1/node_before.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "13d262636ed73ebbec5ec58e03b48343808825a2",
+      "original_sha256": "7cfc920ad061cd5108c4627a57a1829aabb26a65f4f7c8fb21daad97d63e3ad1",
+      "bytes": 517
+    }
+  ]
+}
