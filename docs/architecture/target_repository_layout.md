@@ -1426,6 +1426,11 @@ the maintained interface-layer files from #3685 and the channel validation
 test from #3686. Assertions, thresholds and numerical expressions are
 unchanged; no scientific rerun or verdict is claimed.
 
+The [free-surface tension runner ledger](migrations/free-surface-tension-runners-2026-12-28.json)
+places the original single-fluid and two-fluid verification drivers together.
+Their published reports retain stable URLs, and the Benchmark index records
+which original summaries, figures and case inputs remain unavailable.
+
 The [analytic and wall-model verification entry-point ledger]
 (migrations/analytic-and-wall-verification-entrypoints-2026-12-28.json)
 places two historical verification commands with their archives. It records

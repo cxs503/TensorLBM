@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "observed_main": "77f1a190645d79e33dcacaf3e88a89508bd4fb10",
+  "observed_main_tree": "bfda37bb7cc36a8b19c28d204cebfe97810f4c61",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 130,
+  "scripts_tracked_files_after": 128,
+  "entries": [
+    {
+      "old_path": "scripts/run_free_surface_tension_verification.py",
+      "new_path": "development/verification/free-surface-tension/run_free_surface_tension_verification.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "caa99b8fa66785819d077ed9522139999b350fc0",
+      "original_sha256": "e5db7698397b07a0196e571731abc620db272fb0ff8db105b89514bd02422c03",
+      "candidate_sha256": "0f79f44f943f148cccb7323dc820f06f8a8e2b37ef235bdf565436295b7791f0",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/77f1a190645d79e33dcacaf3e88a89508bd4fb10/scripts/run_free_surface_tension_verification.py",
+      "command": "PYTHONPATH=src python development/verification/free-surface-tension/run_free_surface_tension_verification.py",
+      "help_stdout_sha256": "ade2d954ecb991c230e097b86970b607a27539288946ee35f215481aba95f341"
+    },
+    {
+      "old_path": "scripts/run_p284w3_n02_surface_tension_v2.py",
+      "new_path": "development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "c5a498e9a3c189a66ad1d8f2a4659ade678791fc",
+      "original_sha256": "33bbb04c3afca4ede8258782066a831eeeadf228abb5cdca34361714e6fd77dc",
+      "candidate_sha256": "8bf01f4d983268d712fe9aa00b2bf99e2ac9610dc7e4d723ec42947ad9bf685e",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/77f1a190645d79e33dcacaf3e88a89508bd4fb10/scripts/run_p284w3_n02_surface_tension_v2.py",
+      "command": "PYTHONPATH=src python development/verification/free-surface-tension/run_p284w3_n02_surface_tension_v2.py",
+      "help_stdout_sha256": "0fd64c87f102492673097f7f8ae7a944a598258d49c93ed02a0e306025bb7b4c"
+    }
+  ],
+  "updated_command_references": [
+    {
+      "old_path": "docs/FREE_SURFACE_SURFACE_TENSION_CSF.md",
+      "new_path": "docs/FREE_SURFACE_SURFACE_TENSION_CSF.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "40e725c280cfa53a0bc00b3f55226135d063409f",
+      "original_sha256": "ebf2cc1e3a51742a4bcc1b0a5a0aba0bfb854c2a0f0d36096f9d43b296425272",
+      "candidate_sha256": "6db62f4f59fd8d3576f5c325d19593ea38e2c7ae342f3db10e3e6bf6a658b83b"
+    },
+    {
+      "old_path": "docs/P284W3_N02_SURFACE_TENSION_V2.md",
+      "new_path": "docs/P284W3_N02_SURFACE_TENSION_V2.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "c4f36af53a2f40f97dbc2e812a68981681139196",
+      "original_sha256": "0566572146e2973b11f903530c5037949ddc4fc2e6d7944300cd0c74d61cd0d0",
+      "candidate_sha256": "a8e4f7a9bb4940e613a77c3c9df90ee06d480528ba555b3066c392c7be3ec79a"
+    },
+    {
+      "old_path": "tests/test_free_surface_surface_tension.py",
+      "new_path": "tests/test_free_surface_surface_tension.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "6a1ba3a02ccd318c7d2d7cb450394cff7340b6b8",
+      "original_sha256": "3d6ae85c3a5e3e4674134cf8438c485e304421f5e52502ecd8f045422b937107",
+      "candidate_sha256": "4768f2e98f5909ff15d0c36a2ee417bd859393a019a01fefeb2603f2cc2fd22a"
+    },
+    {
+      "old_path": "tests/test_surface_tension_two_fluid_anchors.py",
+      "new_path": "tests/test_surface_tension_two_fluid_anchors.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "728763386779d7bb87463203d69f8d4175be604c",
+      "original_sha256": "15def6f32fbc8c310fc92af8b127dec8dbf551ccfca6c7d1dd18e035250a8dce",
+      "candidate_sha256": "ffc87757e1dde63d313e254cec2268ae4fda2efb92ab33af88fa6abea1df1e07"
+    },
+    {
+      "old_path": "docs/architecture/target_repository_layout.md",
+      "new_path": "docs/architecture/target_repository_layout.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "cf8d43428c4b94c877efb828acf70d17591614c1",
+      "original_sha256": "eb2fb87bd71c4ff7cdbba72fa3984f5014bc852c0f50aef7507db5a528915b7b",
+      "candidate_sha256": "72081d224c8493b4e9e79533da81aa05fb1f1450a823f0665588490945402d10"
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "formal_source": "src/tensorlbm/free_surface_tension",
+    "runtime": [
+      "PyTorch",
+      "NumPy (two-fluid driver)",
+      "Matplotlib (aggregation)"
+    ],
+    "stable_reports": [
+      "docs/FREE_SURFACE_SURFACE_TENSION_CSF.md",
+      "docs/P284W3_N02_SURFACE_TENSION_V2.md"
+    ],
+    "checkout_root": "Both drivers resolve src from the relocated file. The two-fluid driver resolves its own shard entry point via __file__.",
+    "output_roots": [
+      "artifacts/free_surface_tension",
+      "artifacts/p284w3_n02_v2"
+    ],
+    "historical_publisher": {
+      "old_path": "development/audit/historical_platform_publication/publish_p284w3_n02_report.py",
+      "new_path": "development/audit/historical_platform_publication/publish_p284w3_n02_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "b8e01b4354d4707a745e1c759f37e7773de76982",
+      "original_sha256": "de0c1f45c18a887160b4b3261697e0294a6b7bbc6a4506f0eee641a0719b023e",
+      "candidate_sha256": "de0c1f45c18a887160b4b3261697e0294a6b7bbc6a4506f0eee641a0719b023e"
+    },
+    "old_checkout_paths": "Commit-pinned links preserve the original files. External or untracked launchers using scripts/ paths need to switch to the commands listed above.",
+    "remaining_roots": "scripts/ retains active workflow and cluster entry points. models/ retains the official SUBOFF checkpoint pending original inference-input compatibility verification."
+  },
+  "historical_benchmark_discovery": [
+    {
+      "registry_id": "xval:free_surface_csf_history",
+      "manifest": "benchmarks/cross_validation/free_surface_csf_history/benchmark_case.json",
+      "original_results_absent": 9
+    },
+    {
+      "registry_id": "xval:p284w3_n02_surface_tension_v2_history",
+      "manifest": "benchmarks/cross_validation/p284w3_n02_surface_tension_v2_history/benchmark_case.json",
+      "original_results_absent": 7
+    }
+  ],
+  "local_migration_verification": {
+    "commands": "Both commands exited zero with --help before and after relocation and produced byte-identical stdout.",
+    "runner_source": "Reversing the command references and checkout depth restores both original blobs byte for byte.",
+    "test_source": "Both tests have identical Python ASTs after omitting their updated module docstrings."
+  },
+  "observed_external_main_merge": {
+    "pr": 3946,
+    "head": "d08b30eadb911174754b044851218f79a044e932",
+    "merge": "77f1a190645d79e33dcacaf3e88a89508bd4fb10",
+    "ledger": "docs/architecture/migrations/analytic-and-wall-verification-entrypoints-2026-12-28.json",
+    "files_verified_against_ledger": 2,
+    "scripts_tracked_files_before": 132,
+    "scripts_tracked_files_after": 130,
+    "governance_run": 52289574811,
+    "full_ci_run": 52289574895
+  },
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}

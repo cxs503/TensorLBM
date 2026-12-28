@@ -1,7 +1,7 @@
 # 自由面表面张力（CSF）模型 — 实现与物理锚点验证报告
 
 > 模块：`src/tensorlbm/free_surface_tension/`（新增）
-> 驱动：`scripts/run_free_surface_tension_verification.py`（分片 + 聚合）
+> 驱动：`development/verification/free-surface-tension/run_free_surface_tension_verification.py`（分片 + 聚合）
 > 测试：`tests/test_free_surface_surface_tension.py`（25 个用例）
 > 工件：`artifacts/free_surface_tension/*.json` + `artifacts/free_surface_tension/figures/*.png`
 > 节点：`p284w3-n02-lbm-surface-tension`
@@ -80,7 +80,7 @@ D2Q9 / D3Q19 **LBGK + Guo forcing**：`f_i ← f_i - (f_i-f_i^eq)/τ + F_i`，
 纯动力学收敛到平衡），寄生流判据用 `init_laplace=True`（隔离稳态残差）。
 
 ### 2.4 工具链
-`scripts/run_free_surface_tension_verification.py --case <case> --index i --total n` 分片跑 →
+`development/verification/free-surface-tension/run_free_surface_tension_verification.py --case <case> --index i --total n` 分片跑 →
 `artifacts/free_surface_tension/<case>__<i>.json`；`--case aggregate` 汇总判据、出图
 （matplotlib → `artifacts/free_surface_tension/figures/*.png`）。报告里所有数字均由该 JSON 注入。
 
@@ -251,5 +251,5 @@ float32、3500 步、D3Q19；`umax ≤ 8.9e-4`。误差随 R 单调下降，与 
 * 图：`artifacts/free_surface_tension/figures/*.png`
 * 测试：`tests/test_free_surface_surface_tension.py`（25 例，含与 `free_surface_common`
   的逐点一致性守卫）
-* 复现：`python scripts/run_free_surface_tension_verification.py --case <case> --all-shards`
+* 复现：`python development/verification/free-surface-tension/run_free_surface_tension_verification.py --case <case> --all-shards`
   → `--case aggregate`

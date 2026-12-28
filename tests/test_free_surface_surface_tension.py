@@ -9,7 +9,7 @@ Physics anchors (all with their analytic reference):
 * the interface transport conserves ``sum(phi)``.
 
 The long-running acceptance sweeps (3 radii, 4 grids, 5 Ma) live in
-``scripts/run_free_surface_tension_verification.py``; the tests below use the
+``development/verification/free-surface-tension/run_free_surface_tension_verification.py``; the tests below use the
 smallest grid that still exercises the physics.
 """
 

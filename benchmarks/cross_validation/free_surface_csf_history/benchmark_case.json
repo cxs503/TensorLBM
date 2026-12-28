@@ -1,0 +1,34 @@
+{
+  "scope": "Historical single-fluid free-surface CSF verification, including the original Young\u2013Laplace, oscillation, Marangoni and mass-conservation report.",
+  "criteria": {
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/free-surface-tension/run_free_surface_tension_verification.py",
+    "tests/test_free_surface_surface_tension.py",
+    "src/tensorlbm/free_surface_tension/verification.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/FREE_SURFACE_SURFACE_TENSION_CSF.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/free-surface-tension-runners-2026-12-28.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original summary and named figures are absent from the observed Git tree. Raw per-case and shard JSON is also unavailable at the documented output root.",
+    "missing_original_results": [
+      "artifacts/free_surface_tension/summary.json",
+      "artifacts/free_surface_tension/figures/fig1_young_laplace.png",
+      "artifacts/free_surface_tension/figures/fig2_oscillation.png",
+      "artifacts/free_surface_tension/figures/fig2b_oscillation_width.png",
+      "artifacts/free_surface_tension/figures/fig3_marangoni.png",
+      "artifacts/free_surface_tension/figures/fig4_spurious.png",
+      "artifacts/free_surface_tension/figures/fig4b_spurious_fixedwidth.png",
+      "artifacts/free_surface_tension/figures/fig5_laplace_consistency.png",
+      "artifacts/free_surface_tension/figures/fig6_mass_conservation.png"
+    ]
+  }
+}
