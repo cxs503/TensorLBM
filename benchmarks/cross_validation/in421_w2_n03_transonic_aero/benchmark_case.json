@@ -1,0 +1,36 @@
+{
+  "scope": "Historical IN421-W2-N03 NACA0012 transonic and diamond-wedge sonic-boom verification using the two-dimensional KFVS Euler solver.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/in421_w2_n03_transonic_aero/run_transonic_verification.py",
+    "src/tensorlbm/compressible/transonic_aero.py",
+    "src/tensorlbm/compressible/kinetic_flux.py",
+    "tests/test_compressible_transonic_aero.py",
+    "tests/test_compressible_kinetic_flux.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/IN421_W2_N03_TRANSONIC_AERO.md"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/figures/in421_w2_n03_boom.png",
+    "docs/figures/in421_w2_n03_cp.png",
+    "docs/figures/in421_w2_n03_dragrise.png",
+    "docs/figures/in421_w2_n03_entropy.png",
+    "docs/figures/in421_w2_n03_gci.png",
+    "docs/figures/in421_w2_n03_lift.png",
+    "docs/architecture/migrations/in421-w2-n03-transonic-placement-2026-12-28.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original JSON and CSV outputs are absent from the inspected main tree. The report withheld the AGARD and Bailey comparisons because no provenance-checked digitized data were available.",
+    "missing_original_results": [
+      "artifacts/compressible_aero/in421_w2_n03/results.json",
+      "artifacts/compressible_aero/in421_w2_n03/lift_sweep.csv",
+      "artifacts/compressible_aero/in421_w2_n03/shock_and_boom.csv"
+    ]
+  }
+}
