@@ -139,7 +139,7 @@
 ```
 src/tensorlbm/cross_solver_verification/{__init__,mms,lbm,fvm,fem,ledger,runner}.py   # 新包（~2000 行）
 tests/test_cross_solver_verification.py            # 12 passed / 51 s
-scripts/run_cross_solver_verification.py           # CLI（smoke / full）
+benchmarks/cross_validation/p78_n01_cross_solver/run_cross_solver_verification.py           # CLI（smoke / full）
 artifacts/cross_solver_verification/run_p78n01/{case,assemble}.py          # 分例执行 + 汇总（归档副本，可直接重跑复现本报告）
 artifacts/cross_solver_verification/run_p78n01/results/*.json              # 逐例原始结果（零手抄来源）
 artifacts/cross_solver_verification/run_p78n01/fields/*.npy                # 三求解器速度场（跨求解器比对输入）

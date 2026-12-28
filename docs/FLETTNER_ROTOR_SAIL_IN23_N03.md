@@ -11,7 +11,7 @@ New sub-package `src/tensorlbm/rotor_sail/`:
 | `lbm2d.py` | D2Q9 solver: Bouzidi–Firdaouss–Lallemand (BFL) interpolated **moving-wall bounce-back** (Ladd momentum injection), optional **Smagorinsky LES**, prescribed inlet profiles, zero-gradient outlet, **two independent force estimators**: wall momentum exchange and control-volume momentum balance with the exact LBM momentum-flux tensor `Π_ij = Σ_q f_q c_qi c_qj` |
 | `aero.py` | coefficient table/interpolation, deck boundary-layer + propeller-race inflow models, spanwise (strip) thrust integration vs the area-mean engineering formula, apparent-wind decomposition |
 | `voyage.py` | Weibull wind statistics → apparent wind per heading → annual thrust assist → main-engine load reduction → fuel/CO₂ (HFO 3.114 t CO₂/t) |
-| `scripts/run_flettner_validation.py` | thin CLI runner (`case`, `voyage`) |
+| `development/verification/in23_n03_flettner/run_flettner_validation.py` | thin CLI runner (`case`, `voyage`) |
 | `tests/test_flettner_rotor_sail.py` | 13 fast unit tests + LBM smoke tests + artifact-level acceptance regression |
 
 ## 2. Physical setup (computed case)
@@ -98,7 +98,7 @@ reproduces correctly in sign.
 ## 7. Reproduce
 
 ```
-python scripts/run_flettner_validation.py case --re 200 --u-in 0.10 --diameter-cells 20 \
+python development/verification/in23_n03_flettner/run_flettner_validation.py case --re 200 --u-in 0.10 --diameter-cells 20 \
   --alpha 2.0 --steps 6000 --warmup 3000 --upstream-d 6 --downstream-d 12 --height-d 8 \
   --save-fields --out artifacts/flettner_rotor/lam_D20_a2.json
 python -m pytest tests/test_flettner_rotor_sail.py -q

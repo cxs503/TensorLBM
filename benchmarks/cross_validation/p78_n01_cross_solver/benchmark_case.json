@@ -1,0 +1,31 @@
+{
+  "scope": "P78-N01 cavity and manufactured-solution comparison across the canonical LBM, FVM and FEM reference implementations. Historical results are reported in the published document. No current scientific verdict.",
+  "criteria": {
+    "source": "docs/P78_N01_cross_solver_verification.md",
+    "historical_outcome": "C5-C7 passed; C1-C4 missed their criteria.",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/cross_validation/p78_n01_cross_solver/run_cross_solver_verification.py",
+    "src/tensorlbm/cross_solver_verification/runner.py",
+    "tests/test_cross_solver_verification.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/p78_n01_cross_solver/README.md",
+    "docs/P78_N01_cross_solver_verification.md"
+  ],
+  "reference_files": [
+    "src/tensorlbm/lid_driven_cavity.py"
+  ],
+  "results": [],
+  "historical_evidence_gap": {
+    "reason": "The report still cites its original raw result and field paths. Those outputs are absent from the tracked tree.",
+    "missing_original_results": [
+      "artifacts/cross_solver_verification/cross_solver_verification_report.json"
+    ]
+  },
+  "evidence": [
+    "docs/architecture/migrations/cross-solver-and-flettner-launchers-2026-12-29.json"
+  ]
+}
