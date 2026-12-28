@@ -266,7 +266,7 @@ def test_momentum_exchange_sign():
 def test_cd_acceptance_from_artifacts(artifact):
     p = ART / artifact
     if not p.exists():
-        pytest.skip(f"{p} not produced yet (run scripts/run_spherical_force_campaign.py)")
+        pytest.skip(f"{p} not produced yet (run development/verification/p233w2_n06_curved_wall_force/run_spherical_force_campaign.py)")
     s = json.loads(p.read_text())
     ac = s.get("acceptance", {})
     if ac.get("AC2", {}).get("pass") is not None:

@@ -4,3 +4,4 @@ The historical report covers a related existing benchmark; its external or untra
 
 - [Archived historical script and limitations](../../../../../development/audit/m5391/README.md)
 - [P49-N01 historical campaign driver](../../../../../development/audit/m5391/p49n01_wave_tank.py)
+- [Retired launcher and current command](../../../../../docs/architecture/migrations/historical-campaign-forwarders-2026-12-28.json)

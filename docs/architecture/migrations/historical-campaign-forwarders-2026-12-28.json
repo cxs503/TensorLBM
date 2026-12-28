@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "observed_main": "fe6875e4b574bf1a1be10d3fbe3e2ae9e22cc99e",
+  "observed_main_tree": "f13d64c205fb1a677dadb0939b3eb6bde2a50f6f",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 128,
+  "scripts_tracked_files_after": 125,
+  "entries": [
+    {
+      "old_path": "scripts/p49n01_wave_tank.py",
+      "new_path": "development/verification/historical-campaign-forwarders/p49n01_wave_tank.py.txt",
+      "original_git_mode": "100644",
+      "original_git_blob": "bb52d7ac3f1ae0d9b72b5d9ee6b1de9def262c62",
+      "original_sha256": "3723c313e3fad7c004654fe8d5810be202f7ad8755234d476fe45bbc4d156b7e",
+      "original_size_bytes": 321,
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/fe6875e4b574bf1a1be10d3fbe3e2ae9e22cc99e/scripts/p49n01_wave_tank.py",
+      "current_entry": "development/audit/m5391/p49n01_wave_tank.py",
+      "current_entry_sha256": "a9824e2cdf2ae7e11e39d2a8f275b15c670ea0bc71aa8acdc28f57cb62548288",
+      "current_command": "PYTHONPATH=src python development/audit/m5391/p49n01_wave_tank.py",
+      "stable_report": "docs/P49_N01_STOKES_WAVE_TANK.md",
+      "historical_outputs": "artifacts/P49_N01",
+      "runtime_dependencies": [
+        "NumPy",
+        "Matplotlib (report)"
+      ],
+      "previous_handoff": "docs/architecture/migrations/p49-n01-wave-tank-driver-handoff-2026-12-09.json",
+      "help_stdout_sha256": "b25950543e6e50f70aa195aee3485f0af5d68b5a08cf247cc4319a9819e5dd1b"
+    },
+    {
+      "old_path": "scripts/run_p127w2_n04_airfoil_boom.py",
+      "new_path": "development/verification/historical-campaign-forwarders/run_p127w2_n04_airfoil_boom.py.txt",
+      "original_git_mode": "100644",
+      "original_git_blob": "809031425a8142e5a746da9b3dcfe38a3b3363a4",
+      "original_sha256": "d71b8a9b1a49c7f5b0300935fe7d2b80ae1e558ce6cd6fa5d4d7e47bc2606188",
+      "original_size_bytes": 385,
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/fe6875e4b574bf1a1be10d3fbe3e2ae9e22cc99e/scripts/run_p127w2_n04_airfoil_boom.py",
+      "current_entry": "benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py",
+      "current_entry_sha256": "f87e3dc4d71b4015b5693ff14bf2505fa08de72c9dbbe93b083c0a12f691528a",
+      "current_command": "PYTHONPATH=src python benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py",
+      "stable_report": "docs/P127W2_N04_COMPRESSIBLE_BOOM.md",
+      "historical_outputs": "artifacts/p127w2_n04",
+      "runtime_dependencies": [
+        "NumPy",
+        "SciPy",
+        "Matplotlib"
+      ],
+      "previous_handoff": "docs/architecture/migrations/p127w2-n04-compressible-boom-toolchain-2026-12-11.json",
+      "help_stdout_sha256": "924820c04b7a613e0ea408f708818703c8c2db4783041a1b899212efce8951ac"
+    },
+    {
+      "old_path": "scripts/run_spherical_force_campaign.py",
+      "new_path": "development/verification/historical-campaign-forwarders/run_spherical_force_campaign.py.txt",
+      "original_git_mode": "100644",
+      "original_git_blob": "cdd9f1c90519565db7939b00d145e7229f084317",
+      "original_sha256": "b380e6b7484e6c80967813df20539c632d1f9fca3f5f57ff4d67cf230bb0714b",
+      "original_size_bytes": 397,
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/fe6875e4b574bf1a1be10d3fbe3e2ae9e22cc99e/scripts/run_spherical_force_campaign.py",
+      "current_entry": "development/verification/p233w2_n06_curved_wall_force/run_spherical_force_campaign.py",
+      "current_entry_sha256": "df91392c7c348bf0277af160c25717e557b8da6bae3111835ff2e7b9bde70ae8",
+      "current_command": "PYTHONPATH=src python development/verification/p233w2_n06_curved_wall_force/run_spherical_force_campaign.py",
+      "stable_report": "docs/P233W2_N06_SPHERICAL_FORCE_METHOD.md",
+      "historical_outputs": "artifacts/spherical_force_method",
+      "runtime_dependencies": [
+        "PyTorch",
+        "NumPy"
+      ],
+      "previous_handoff": "docs/architecture/migrations/p233w2-n06-curved-wall-force-tools-2026-12-12.json",
+      "help_stdout_sha256": "dc32c1bc661eff35c5fa76b00e41c8f7bcc733c541c7833b6f1423315de77986"
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "docs/P49_N01_STOKES_WAVE_TANK.md",
+      "original_git_blob": "7381b6cd28cbdd3f7ed6295ad40ec8bcf9f59f39",
+      "original_sha256": "e07f4dbd3ba6b14782e2e559271a53fe1923295b614ec970aa61036a0e394397",
+      "candidate_sha256": "b29c09b439d59a3010046526ecf22f137ad877d2082f4ea30a4e5c835abda6c7"
+    },
+    {
+      "path": "docs/P127W2_N04_COMPRESSIBLE_BOOM.md",
+      "original_git_blob": "c5ee29a45f7f688652fa61fdeabc65573ebd8d73",
+      "original_sha256": "277cf45c54d4496c0a55ed0e24c9553d24e1ecb73d84ea3025d679dd5dc4719c",
+      "candidate_sha256": "4adfbdc32e77cf3f8f31e45260f42b0ec62f58d8637d2454ef06e921ec4eb0e0"
+    },
+    {
+      "path": "docs/P233W2_N06_SPHERICAL_FORCE_METHOD.md",
+      "original_git_blob": "312a3c6fafec7af87cf72f8bf63f3f13d8adcfe4",
+      "original_sha256": "61d0d82cfb9eda1be2ce1c239955096bef211c27f279808ad9048f0e4487780b",
+      "candidate_sha256": "b47942327240e7875a65d9e00add290cce052196c8ad8036e7d91a93944c13f5"
+    },
+    {
+      "path": "benchmarks/cross_validation/p127w2_n04_compressible_boom/benchmark_case.json",
+      "original_git_blob": "a70fb290ecccdcc63296ae8fbab678ab263add6a",
+      "original_sha256": "a22c5725f5487b2fe7e1cdcf335c3acf276114c9b168698d751caa4ce862767b",
+      "candidate_sha256": "e29ce056783e22a7e9f4458ab69964d905efa59ad1b3bfbcd5644dd670b15237"
+    },
+    {
+      "path": "benchmarks/cross_validation/p233w2_n06_curved_wall_force/benchmark_case.json",
+      "original_git_blob": "2aa3f50e8ddefd2e3389bb687862d81473093ae4",
+      "original_sha256": "7d562ce3d8f74dc89e7aaed3aec7b3b156e0ab32fe62ab7c571d9b56553ff448",
+      "candidate_sha256": "fb8d56044c57811309cb8f4a854035a9b3d251f5a61fdefa37c16dd141c489ba"
+    },
+    {
+      "path": "benchmarks/cross_validation/p127w2_n04_compressible_boom/README.md",
+      "original_git_blob": "a1e8e0567942a5108ee8f2f4afe19c4f819ffbce",
+      "original_sha256": "7d42748c8555c25c18b9c7936ae5fbb23b542f048803cdb6343fbf99e032d2a8",
+      "candidate_sha256": "1e49ae06d88c7d03313da9d047f83199018349f06cd00ab3a57aeda9cd9fa51d"
+    },
+    {
+      "path": "development/audit/m5391/README.md",
+      "original_git_blob": "5f57e470f686eacd08df280d7a71fac2ee43dc53",
+      "original_sha256": "d74d26c0bb266013098bfcdfedba63cd7090f7555e23e8e0f6752431568a4ca3",
+      "candidate_sha256": "2fbf5dc266434cc2b0dc7c213932b189964ae79e5efd721aa87032d8fcd5c2e2"
+    },
+    {
+      "path": "benchmarks/verified/wave_tank/evidence/m5391/README.md",
+      "original_git_blob": "152b87f5621a74c8c640eb54aa5f9146fdea7788",
+      "original_sha256": "5af8326c2e97f123115bb12e06d6d51c67b09967b075f8b2d17247c67f0abb82",
+      "candidate_sha256": "2cfad6df87d51408613cf1fa3d477eb721f29e942668091c62f68cc07817bae9"
+    },
+    {
+      "path": ".gitignore",
+      "original_git_blob": "60e51678f22413f15a2fb46bcbcbfe22a102272f",
+      "original_sha256": "8ddee5ba23bdb6f9bec30e7970f07f5b894b8980fe6059341aa66bd4862a1626",
+      "candidate_sha256": "6aee5ba4eae336f7aff7371f457a7f266d2f3bf4891bae8d857a7be06f26d314"
+    },
+    {
+      "path": "tests/test_wave_tank2d_tank.py",
+      "original_git_blob": "e752c433a490028cfca0c30b0813143d0917cd0e",
+      "original_sha256": "22b25680abd8792c0809797d39d3e0d17bd3017f517348f1d0f91878e2a04bfc",
+      "candidate_sha256": "cb175332490671ac03654153b3c2430f4d1bc6346c1dc3a6d0cd53ea528f9f8f"
+    },
+    {
+      "path": "tests/test_spherical_force_method.py",
+      "original_git_blob": "d516a4b9fd9d9c991863c1b3179d5d1baaeddb08",
+      "original_sha256": "4ff18ac51eeaf5c4b0454dd3b08f2c76d0c7b1ce30b43b5217d3d95f49421755",
+      "candidate_sha256": "4ca21c314779e0c2278c81c46466935df48ad8360618d94d322f4108fb00deb4"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "original_git_blob": "549043da18bbe493236915a866584baa342413f0",
+      "original_sha256": "72081d224c8493b4e9e79533da81aa05fb1f1450a823f0665588490945402d10",
+      "candidate_sha256": "9610eb1719799b25ae6dd939e95876d0d2ff3fa225cebb666b971ed4176b048e"
+    }
+  ],
+  "compatibility": {
+    "help": "All six original and direct commands exited zero. Each pair had byte-identical stdout from the checkout.",
+    "historical_literals": "Original report publishers, driver docstrings and earlier migration ledgers preserve the original entry point citations.",
+    "archive": "Each original launcher is preserved byte-for-byte as non-executable Python text and linked by its original commit.",
+    "external_callers": "Untracked callers need to adopt the listed direct command. No external platform publisher or cluster command was executed.",
+    "remaining_roots": "scripts/ retains active cluster workflows. models/ still requires original SUBOFF inference-input compatibility verification."
+  },
+  "main_ci_observation": {
+    "pr": 3945,
+    "workflow_run": 52280246037,
+    "test_job": 161678550823,
+    "passed": 20614,
+    "failed": 189,
+    "errors": 14,
+    "comparison_pr": 3942,
+    "common_nonpassing_node_ids": 201,
+    "additional_failures": [
+      "tests/test_kbc_channel.py::test_kernel_matches_reference[2.0]",
+      "tests/test_lint_ratchet.py::test_repository_respects_its_baseline"
+    ],
+    "lint_on_current_main": "Exact-head #3946 and #3947 lint jobs passed. The #3947 head tree matches the current main tree.",
+    "scope": "Historical PR comparison. Acceptance of main requires its own applicable checks.",
+    "kbc_isolated_diagnostic": {
+      "runner_failure_alpha_delta": 1.9068702172830854e-10,
+      "threshold": 1e-12,
+      "runner_versions": [
+        "Python 3.12.16",
+        "NumPy 2.5.5",
+        "GCC 13.3.0"
+      ],
+      "local_versions": [
+        "Python 3.12.16",
+        "NumPy 2.3.5",
+        "GCC 14.2.0"
+      ],
+      "local_result": "Unmodified assertion body passed with a newly compiled native kernel. No equivalent runner-environment reproduction."
+    }
+  },
+  "current_scientific_acceptance": "not_evaluated",
+  "scientific_replay": "not_run",
+  "previous_main_migration": {
+    "pr": 3947,
+    "base": "77f1a190645d79e33dcacaf3e88a89508bd4fb10",
+    "merge": "fe6875e4b574bf1a1be10d3fbe3e2ae9e22cc99e",
+    "main_tree": "f13d64c205fb1a677dadb0939b3eb6bde2a50f6f",
+    "scripts_before": 130,
+    "scripts_after": 128,
+    "exact_head": "0badf88769139115725651b6941cdd4ef664b489",
+    "exact_head_ci": 52299394216,
+    "exact_head_ci_observed_after_merge": "in_progress"
+  }
+}

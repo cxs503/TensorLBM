@@ -17,7 +17,6 @@
   },
   "source": [
     "benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py",
-    "scripts/run_p127w2_n04_airfoil_boom.py",
     "development/verification/p127w2_n04_compressible_boom/publish_p127w2_n04_report.py",
     "src/tensorlbm/compressible/boom.py",
     "src/tensorlbm/compressible/kinetic_flux.py",
@@ -37,7 +36,9 @@
     "docs/figures/p127w2_n04_grid_convergence.png",
     "docs/figures/p127w2_n04_lift_curve.png",
     "docs/figures/p127w2_n04_transonic_field.png",
-    "docs/figures/p127w2_n04_wedge_signature.png"
+    "docs/figures/p127w2_n04_wedge_signature.png",
+    "development/verification/historical-campaign-forwarders/run_p127w2_n04_airfoil_boom.py.txt",
+    "docs/architecture/migrations/historical-campaign-forwarders-2026-12-28.json"
   ],
   "historical_evidence_gap": {
     "reason": "The original summary, per-case JSON and transonic field NPZ files are absent from the inspected main tree.",

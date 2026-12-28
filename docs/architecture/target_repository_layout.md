@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [historical campaign forwarder ledger](migrations/historical-campaign-forwarders-2026-12-28.json)
+records the original wave-tank, airfoil and curved-wall CLI forwarders.
+The three existing campaign drivers are the current reproduction commands.
+Their published report URLs and Benchmark ownership remain stable.
+
 The [post-merge CI recovery ledger](migrations/concurrent-core-typing-2026-12-26.json)
 verifies the four retired roots and all 72 original assets on GitHub main.
 It records the exact-head check results for PRs #3844, #3845, and #3847.
