@@ -67,9 +67,18 @@
       "original_git_blob": "a668a3c62b8422bd5172e3e3ae6721fe46aa9d00",
       "original_sha256": "e71abf8d1b7de10dd39207e5355cf84a41163c8a0976504893ffd8b34c4d9888",
       "original_bytes": 14617,
-      "candidate_git_blob": "e76b76ea22ba5dc3d8e7577d3483bf351a77b597",
-      "candidate_sha256": "296aa33dc3adca24ab0d5c15782c1c950e749b52583ba2b0b5b3b5ff6be762ce",
-      "candidate_bytes": 14517
+      "candidate_git_blob": "dfcf5a54dbf926c963c9120c5f1589a209b1148e",
+      "candidate_sha256": "4d7309f7c8676aae527d56266fe1c1a19668a527a191c485f3a8608e7bd3fcb0",
+      "candidate_bytes": 14613,
+      "lint_environment_follow_up": {
+        "previous_head": "4105855022b42e312365ce870e839c934d96d6fc",
+        "previous_workflow": {
+          "git_blob": "e76b76ea22ba5dc3d8e7577d3483bf351a77b597",
+          "sha256": "296aa33dc3adca24ab0d5c15782c1c950e749b52583ba2b0b5b3b5ff6be762ce",
+          "bytes": 14517
+        },
+        "scope": "Pin NumPy in the lint job. Preserve the main test job and canonical cross-validation assertions."
+      }
     },
     {
       "path": ".github/workflows/loongarch-native.yml",
