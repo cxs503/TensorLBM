@@ -1,8 +1,8 @@
 # [锚点=W1P-AG-11] SUBOFF Fr=0.2 resistance case — solver route, mesh trend, wall clock
 
 Status: **HONEST-FAIL** — the solver route is built and pinned, but the
-original physical-Re run diverged. It produced no valid Ct, no two-tier
-trend and no full 4000-step repeat. Attribution is clear (laminar BGK unstable at Re = 5.025e6; the
+physical-Re run diverges; no valid Ct, no two-tier trend, no second-process
+reproduction. Attribution is clear (laminar BGK unstable at Re = 5.025e6; the
 real flow is turbulent).
 
 ## ① 案例介绍 (case)
@@ -44,7 +44,7 @@ with B/2 / L = 0.254 / 4.356 = 0.05831. **Geometry gate: PASS.**
   two equivalent-resolution tiers L = 60 and L = 80 (cells-per-hull-length
   identical). L = 120 was the suggested second tier but reaches only ~0.3
   flow-throughs in the 15-min 16-thread CPU budget and cannot converge; L = 80
-  was selected as the proposed second tier. It was not run (see ⑤).
+  keeps the resolution. It was selected as the proposed second tier and was not run (see ⑤).
 - **Sampling**: `Ct = fx / (0.5 rho u_in^2 S_wetted)` with the in-repo
   `drag_coefficient` normalisation (`S_wetted = pi D L`, `D = 2 r_over_l L`);
   `fx` is the tail-mean drag force from the solver's `SRES` summary.
@@ -80,9 +80,9 @@ with B/2 / L = 0.254 / 4.356 = 0.05831. **Geometry gate: PASS.**
 ...   nan nan nan   (steps 1600..4000 all NaN)
 ```
 
-The drag force decays from 75.7 (step 1) to 0.19838715 at the last finite sample (step 1400).
-The first recorded non-finite sample is step 1600. The run stays non-finite through step 4000. The `SRES`
-summary reports `finite: false` for the tail.
+The force history records 0.19838715 at the last finite sample, step 1400.
+The first non-finite sample is step 1600. The `SRES` summary reports
+`finite: false` for the tail.
 
 ## ④ 结果图 (figure)
 
@@ -94,7 +94,7 @@ invalid point; plotting it would misrepresent the result.
 
 - **Primary sticking point — BGK instability at the physical Re.** The
   physical Reynolds number at Fr = 0.2 is Re = 5.025e6, which gives a lattice
-  kinematic viscosity `nu = u_in*L/Re ≈ 7.16e-7` (lattice units) and
+  kinematic viscosity `nu = u_in*L/Re = 7.2e-7` (lattice units) and
   `tau = 0.5 + 3*nu = 0.500002`. The BGK collision at `tau = 0.500002` is at
   the stability limit; the L=60 run diverges to NaN at step ~1500. This is a
   **solver-stability** failure, not a convergence failure: the field is finite
@@ -105,8 +105,15 @@ invalid point; plotting it would misrepresent the result.
   experimental reference is a **turbulent** flow at Re ~ 5e6 (the task brief
   cites Re ~ 1e7; the model-scale Fr = 0.2 speed gives Re = 5.025e6). The
   laminar boundary layer at this Re is ~ L/sqrt(Re) = 0.027 lattice units
-  (L = 60), far below one cell, so the grid cannot resolve it. A turbulence
-  closure remains a follow-on investigation.
+  (L = 60), far below one cell, so the grid cannot resolve it. The task brief
+  cites a prior in-repo L=60 laminar result (at the stable default Re = 1000)
+  of ~1.9x the experimental value. **No in-repo artifact backs that figure**
+  (the cross-model review, PR #3952, found none: the in-repo Re=1000 family
+  and the smooth-boundary arms do not give 1.9x the experimental
+  Ct = 0.00315); it is an unsourced estimate from the task brief and is
+  **not used as a conclusion** here. The qualitative laminar-vs-turbulent +
+  under-resolved-boundary-layer gap remains the motivation for the follow-on
+  turbulence-closure agenda item.
 - **Tier choice.** L = 120 (the suggested second tier) cannot converge in the
   CPU budget (~0.3 flow-throughs in 15 min); L = 80 was chosen instead (same
   resolution). This is a deviation from the task's suggested tiers, documented
@@ -115,6 +122,21 @@ invalid point; plotting it would misrepresent the result.
 - **Compute-lane note.** The platform compute gate (owner 2026-11-13) requires
   heavy compute to be queued on a lane node; the CPU tier ran on a lane node
   (16 cores), not in the agent container, as the gate mandates.
+- **Documentation alignment (W1-AG-11-FIX, this revision).** Per the
+  cross-model review (PR #3952): (a) the case README's "Reproduction" section
+  claimed a second-process reproduction that was never run; it now says so
+  and points to the review's two bit-for-bit identical re-runs. (b) The ~1.9x
+  overprediction figure (task brief, prior L=60 laminar result at Re = 1000)
+  has no in-repo artifact behind it; both occurrences are now marked as an
+  unsourced estimate, not a conclusion. (c) The intermediate value
+  `nu = 7.2e-4` in the first bullet of this section was a typo for
+  `7.2e-7` (0.5 + 3*7.2e-4 would be 0.50216, not the solver's
+  tau = 0.500002); the committed data (tau, fx history) are unchanged.
+  (d) `run.py --route` still carries the stale default tiers
+  (L=60/4500 + L=120/560) while `run.sh` and this report use L=60/4000 +
+  L=80/7000; the code is out of scope for this documentation fix.
+  (e) [The smooth-boundary documentation](../suboff_smooth_boundary.md) §8
+  now follows the tracked history and the review scope.
 
 ## ⑥ 误差判定 (error verdict)
 
@@ -127,14 +149,15 @@ attribution is clear:
    Re = 5.025e6 (`tau = 0.500002`); the field diverges to NaN.
 2. **Physics gap**: even if stable, the route is laminar while the reference is
    turbulent at Re ~ 5e6; the boundary layer is under-resolved on the
-   available grids. The task brief cited an approximately 1.9x comparison at
-   Re = 1000. Its underlying artifact was unavailable to the independent review.
+   available grids. (The task brief's ~1.9x overprediction figure for the
+   prior in-repo L=60 laminar result at Re = 1000 has no in-repo artifact
+   behind it and is not used as a conclusion; see ⑤.)
 
-**Original run scope.** The L=80 second tier, two-tier mesh trend and full
+**Original run scope.** The L=80 tier, the two-tier mesh trend and the full
 4000-step repeat were not run. The [subsequent review](REVIEW_W1-AG-11.md)
-reports two independent L=60 runs truncated at 1600 steps. Both reported
-non-finite force at the final sample. The review JSON records those summaries.
-The per-process raw traces are unavailable in the tracked delivery. The solver route files
+reports two L=60 repeats truncated at 1600 steps. Both reported a non-finite
+final sample. The review includes tabulated summaries, with per-process raw
+traces unavailable in the tracked delivery. See the [documentation follow-up](REPORT_W1-AG-11-FIX.md). The solver route files
 (`examples/suboff_fr02_solver_route/{run.py,run.sh,README.md}`) are committed
 and pinned; a follow-on task should (a) add a turbulence closure or a
 higher-order / implicit collision to stabilise the physical-Re run, and (b)

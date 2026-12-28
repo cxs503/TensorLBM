@@ -38,7 +38,7 @@ Both tiers use the in-repo grid `nx = 6L, ny = nz = 2.1L` (hull centred at
 
 A flow-through is `L / u_in` steps (`u_in = 0.06`). Tier 2 is L=80 (not L=120)
 because L=120 on a 16-thread CPU budget reaches only ~0.3 flow-throughs in
-15 min and cannot converge; L=80 was selected as the second tier and remains unrun.
+15 min and cannot converge. L=80 was selected as the second tier and remains unrun.
 
 ## Files
 
@@ -77,5 +77,6 @@ The shell launcher uses L=60/L=80. The Python `--route` preset uses
 L=60/L=120 with a different step budget. Use explicit single-tier arguments
 when matching a recorded run. The full 4000-step tier was not repeated.
 The [subsequent review](../../docs/research/REVIEW_W1-AG-11.md) reports two
-1600-step runs at L=60 that reproduced the non-finite force sample. See
-the [recorded result and pinned revision](../../docs/research/REPORT_W1P-AG-11.md).
+1600-step runs at L=60 with non-finite final samples. See the
+[original report](../../docs/research/REPORT_W1P-AG-11.md) and the
+[documentation follow-up](../../docs/research/REPORT_W1-AG-11-FIX.md).

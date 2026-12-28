@@ -120,5 +120,17 @@
     "pr": 3952,
     "repository_governance_run": 52333987400,
     "review_ownership_ledger": "docs/architecture/migrations/suboff-fr02-evidence-ownership-2026-12-28.json"
+  },
+  "latest_main_snapshot": {
+    "commit": "3691c2cf41586f7fa5289701f5efef9524e15e14",
+    "tree": "24ce75a338d8fe39a4d8f3d28111d3c82051d1f7",
+    "pr": 3953,
+    "repository_governance_run": 52348388277,
+    "ownership_and_lint_failures": "The unowned SUBOFF result and existing Ruff debt still fail before this repair.",
+    "overlapping_docs": [
+      "docs/research/REPORT_W1P-AG-11.md",
+      "examples/suboff_fr02_solver_route/README.md"
+    ],
+    "original_followup_report": "docs/research/REPORT_W1-AG-11-FIX.md"
   }
 }
