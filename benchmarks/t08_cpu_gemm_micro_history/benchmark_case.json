@@ -6,23 +6,29 @@
   },
   "source": [
     "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
-    "tests/test_theme_siteadapt_t08_micro.py"
+    "tests/test_theme_siteadapt_t08_micro.py",
+    "tools/theme_siteadapt_1229_1733_34_t08_audit.py",
+    "tests/test_theme_siteadapt_1229_1733_34_t08_audit.py"
   ],
   "documentation": [
     "docs/evidence/theme_siteadapt_t08/summary.md",
-    "benchmarks/t08_cpu_gemm_micro_history/README.md"
+    "benchmarks/t08_cpu_gemm_micro_history/README.md",
+    "docs/theme-siteadapt-1229-1733-34_t08_audit.md"
   ],
   "config": [
     "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.schema.json"
   ],
   "reference_files": [],
   "results": [
-    "docs/evidence/theme_siteadapt_t08/micro.json"
+    "docs/evidence/theme_siteadapt_t08/micro.json",
+    "docs/theme-siteadapt-1229-1733-34_t08_audit.json"
   ],
   "evidence": [
     "docs/evidence/theme_siteadapt_t08/pytest.txt",
     "docs/evidence/theme_siteadapt_t08/pytest_related.txt",
     "docs/evidence/theme_siteadapt_t08/site_gate.json",
-    "docs/evidence/theme_siteadapt_t08/validation.txt"
+    "docs/evidence/theme_siteadapt_t08/validation.txt",
+    "docs/theme-siteadapt-1229-1733-34_t08_baseline.json",
+    "docs/theme-siteadapt-1229-1733-34_t08_pytest.txt"
   ]
 }

@@ -910,5 +910,50 @@
         }
       ]
     }
+  },
+  "t08_independent_audit_followup": {
+    "pr": 4041,
+    "main_commit": "d3e269e9edd2c51aaadc3627de9aa77665195a8d",
+    "main_tree": "758f1d337437da58651aa3dee8b60393b0b5865c",
+    "assets": [
+      {
+        "old_path": "docs/theme-siteadapt-1229-1733-34_t08_audit.md",
+        "new_path": "docs/theme-siteadapt-1229-1733-34_t08_audit.md",
+        "original_git_blob": "aaa59f47fc761027e68c2fd63281ce50400efcaf",
+        "original_sha256": "07d87e8296e744d96d724696e5276a2ebc3a0de34474131022babe972adc8bfe",
+        "candidate_sha256": "07d87e8296e744d96d724696e5276a2ebc3a0de34474131022babe972adc8bfe",
+        "case": "campaign:t08_cpu_gemm_micro_history"
+      },
+      {
+        "old_path": "docs/theme-siteadapt-1229-1733-34_t08_audit.json",
+        "new_path": "docs/theme-siteadapt-1229-1733-34_t08_audit.json",
+        "original_git_blob": "e3692d9417442d94f47d31d326e96d009d6cd8df",
+        "original_sha256": "8056c63343606e5dd68006d0005b9fda1a20c31a28b45410d3692d8a90ae166f",
+        "candidate_sha256": "8056c63343606e5dd68006d0005b9fda1a20c31a28b45410d3692d8a90ae166f",
+        "case": "campaign:t08_cpu_gemm_micro_history"
+      },
+      {
+        "old_path": "docs/theme-siteadapt-1229-1733-34_t08_baseline.json",
+        "new_path": "docs/theme-siteadapt-1229-1733-34_t08_baseline.json",
+        "original_git_blob": "3e0198188c3b2e1b0d28336c6ccff409c63b1ca5",
+        "original_sha256": "4f2f0b0fc6bdc3cf034bc3a615ff46e02f8503e8f48e70d7dc08286a97bb8cd8",
+        "candidate_sha256": "4f2f0b0fc6bdc3cf034bc3a615ff46e02f8503e8f48e70d7dc08286a97bb8cd8",
+        "case": "campaign:t08_cpu_gemm_micro_history"
+      },
+      {
+        "old_path": "docs/theme-siteadapt-1229-1733-34_t08_pytest.txt",
+        "new_path": "docs/theme-siteadapt-1229-1733-34_t08_pytest.txt",
+        "original_git_blob": "85e57fe56363e14ff3aaff874175303470264e48",
+        "original_sha256": "b744b3dab159a196e47c5a4a758df408ad79f3e3945316d9002f314704c1d17f",
+        "candidate_sha256": "b744b3dab159a196e47c5a4a758df408ad79f3e3945316d9002f314704c1d17f",
+        "case": "campaign:t08_cpu_gemm_micro_history"
+      }
+    ],
+    "test_caller": {
+      "path": "tests/test_theme_siteadapt_1229_1733_34_t08_audit.py",
+      "original_sha256": "dfbd3a91000fb0b06b5f257dc11b42e834ffdd540a73c6cc420a0f46488367f9",
+      "candidate_sha256": "765106efe07e2910c6b69f25e3a86336c6d553c4c241dc00ce5e3eb83c1da749"
+    },
+    "scope": "Update the independent audit test to the case-owned T08 runner and retain its original archive. Test checks report validity and does not evaluate a new physical result."
   }
 }
