@@ -1,0 +1,130 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "--nodes",
+        "2",
+        "--procs-per-node",
+        "1",
+        "--threads",
+        "1",
+        "--registry",
+        "/tmp/launcher_contract_ud61fttv/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_ud61fttv/child.py",
+        "/tmp/launcher_contract_ud61fttv/children.jsonl",
+        "{}"
+      ],
+      "children": [
+        {
+          "local_rank": 0,
+          "nnodes": 2,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 0,
+          "world_size": 2
+        }
+      ],
+      "launcher_called": false,
+      "name": "multinode_without_launcher",
+      "returncode": 0,
+      "stderr": "/tmp/theme_siteadapt_1229_2051_87_baseline_launch.sh: line 52: hostname: command not found\nlaunch_fullnode(inner): rank=0 local=0 node=0 threads=1\n",
+      "stdout": "launch_fullnode: nodes=2 procs_per_node=1 threads=1 total=2 registry=/tmp/launcher_contract_ud61fttv/registry\nlaunch_fullnode: load=62.30 59.18 58.51 nproc=128\nlaunch_fullnode: no --launcher given; starting 1 local processes\nlaunch_fullnode: rc=0\n"
+    },
+    {
+      "argv": [
+        "--nodes",
+        "1",
+        "--procs-per-node",
+        "2",
+        "--threads",
+        "1",
+        "--registry",
+        "/tmp/launcher_contract_rb65kv01/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_rb65kv01/child.py",
+        "/tmp/launcher_contract_rb65kv01/children.jsonl",
+        "{\"0\": 7, \"1\": 9}"
+      ],
+      "children": [
+        {
+          "local_rank": 0,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 0,
+          "world_size": 2
+        },
+        {
+          "local_rank": 1,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 1,
+          "world_size": 2
+        }
+      ],
+      "launcher_called": false,
+      "name": "dual_child_failure",
+      "returncode": 9,
+      "stderr": "/tmp/theme_siteadapt_1229_2051_87_baseline_launch.sh: line 52: hostname: command not found\n/tmp/theme_siteadapt_1229_2051_87_baseline_launch.sh: line 52: hostname: command not found\nlaunch_fullnode(inner): rank=0 local=0 node=0 threads=1\nlaunch_fullnode(inner): rank=1 local=1 node=0 threads=1\n",
+      "stdout": "launch_fullnode: nodes=1 procs_per_node=2 threads=1 total=2 registry=/tmp/launcher_contract_rb65kv01/registry\nlaunch_fullnode: load=62.30 59.18 58.51 nproc=128\nlaunch_fullnode: no --launcher given; starting 2 local processes\nlaunch_fullnode: rc=9\n"
+    },
+    {
+      "argv": [
+        "--nodes",
+        "1",
+        "--procs-per-node",
+        "2",
+        "--threads",
+        "1",
+        "--registry",
+        "/tmp/launcher_contract_d1w8z3ys/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_d1w8z3ys/child.py",
+        "/tmp/launcher_contract_d1w8z3ys/children.jsonl",
+        "{}"
+      ],
+      "children": [
+        {
+          "local_rank": 0,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 0,
+          "world_size": 2
+        },
+        {
+          "local_rank": 1,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 1,
+          "world_size": 2
+        }
+      ],
+      "launcher_called": false,
+      "name": "valid_local",
+      "returncode": 0,
+      "stderr": "/tmp/theme_siteadapt_1229_2051_87_baseline_launch.sh: line 52: hostname: command not found\n/tmp/theme_siteadapt_1229_2051_87_baseline_launch.sh: line 52: hostname: command not found\nlaunch_fullnode(inner): rank=0 local=0 node=0 threads=1\nlaunch_fullnode(inner): rank=1 local=1 node=0 threads=1\n",
+      "stdout": "launch_fullnode: nodes=1 procs_per_node=2 threads=1 total=2 registry=/tmp/launcher_contract_d1w8z3ys/registry\nlaunch_fullnode: load=62.30 59.18 58.51 nproc=128\nlaunch_fullnode: no --launcher given; starting 2 local processes\nlaunch_fullnode: rc=0\n"
+    }
+  ],
+  "schema": "tensorlbm.siteadapt.launcher-contract-probe/v1",
+  "script_sha256": "338ad9d073ff0c568f0b30848594afc0206bdca3560435f60af09373738b05a2",
+  "suite": "baseline",
+  "summary": {
+    "contract_passed": false,
+    "failed": null,
+    "passed": 0,
+    "total": 3
+  }
+}

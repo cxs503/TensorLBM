@@ -1,0 +1,512 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "--nodes",
+        "2",
+        "--procs-per-node",
+        "1",
+        "--threads",
+        "1",
+        "--registry",
+        "/tmp/launcher_contract_d9ad65a2/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_d9ad65a2/child.py",
+        "/tmp/launcher_contract_d9ad65a2/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "multinode_without_launcher",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --nodes > 1 requires --launcher; local mode supports one node only\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--nodes",
+        "1",
+        "--procs-per-node",
+        "2",
+        "--threads",
+        "1",
+        "--registry",
+        "/tmp/launcher_contract_80zawwkj/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_80zawwkj/child.py",
+        "/tmp/launcher_contract_80zawwkj/children.jsonl",
+        "{}"
+      ],
+      "children": [
+        {
+          "local_rank": 1,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 1,
+          "world_size": 2
+        },
+        {
+          "local_rank": 0,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 0,
+          "world_size": 2
+        }
+      ],
+      "failures": [],
+      "launcher_called": false,
+      "name": "valid_local",
+      "passed": true,
+      "returncode": 0,
+      "stderr": "/root/tp-agent/work/m36239/examples/suboff_multinode_fast/launch_fullnode.sh: line 72: hostname: command not found\n/root/tp-agent/work/m36239/examples/suboff_multinode_fast/launch_fullnode.sh: line 72: hostname: command not found\nlaunch_fullnode(inner): rank=0 local=0 node=0 threads=1\nlaunch_fullnode(inner): rank=1 local=1 node=0 threads=1\n",
+      "stdout": "launch_fullnode: nodes=1 procs_per_node=2 threads=1 total=2 registry=/tmp/launcher_contract_80zawwkj/registry\nlaunch_fullnode: load=87.20 81.53 68.58 nproc=128\nlaunch_fullnode: no --launcher given; starting 2 local processes\nlaunch_fullnode: rc=0\n"
+    },
+    {
+      "argv": [
+        "--nodes",
+        "1",
+        "--procs-per-node",
+        "2",
+        "--threads",
+        "1",
+        "--registry",
+        "/tmp/launcher_contract_1i66kvck/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_1i66kvck/child.py",
+        "/tmp/launcher_contract_1i66kvck/children.jsonl",
+        "{\"1\": 9}"
+      ],
+      "children": [
+        {
+          "local_rank": 1,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 1,
+          "world_size": 2
+        },
+        {
+          "local_rank": 0,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 0,
+          "world_size": 2
+        }
+      ],
+      "failures": [],
+      "launcher_called": false,
+      "name": "single_child_failure",
+      "passed": true,
+      "returncode": 9,
+      "stderr": "/root/tp-agent/work/m36239/examples/suboff_multinode_fast/launch_fullnode.sh: line 72: hostname: command not found\n/root/tp-agent/work/m36239/examples/suboff_multinode_fast/launch_fullnode.sh: line 72: hostname: command not found\nlaunch_fullnode(inner): rank=1 local=1 node=0 threads=1\nlaunch_fullnode(inner): rank=0 local=0 node=0 threads=1\n",
+      "stdout": "launch_fullnode: nodes=1 procs_per_node=2 threads=1 total=2 registry=/tmp/launcher_contract_1i66kvck/registry\nlaunch_fullnode: load=87.20 81.53 68.58 nproc=128\nlaunch_fullnode: no --launcher given; starting 2 local processes\nlaunch_fullnode: rc=9\n"
+    },
+    {
+      "argv": [
+        "--nodes",
+        "1",
+        "--procs-per-node",
+        "2",
+        "--threads",
+        "1",
+        "--registry",
+        "/tmp/launcher_contract_18g4j9nr/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_18g4j9nr/child.py",
+        "/tmp/launcher_contract_18g4j9nr/children.jsonl",
+        "{\"0\": 7, \"1\": 9}"
+      ],
+      "children": [
+        {
+          "local_rank": 1,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 1,
+          "world_size": 2
+        },
+        {
+          "local_rank": 0,
+          "nnodes": 1,
+          "node_rank": 0,
+          "omp_num_threads": "1",
+          "openblas_num_threads": "1",
+          "rank": 0,
+          "world_size": 2
+        }
+      ],
+      "failures": [],
+      "launcher_called": false,
+      "name": "dual_child_failure",
+      "passed": true,
+      "returncode": 7,
+      "stderr": "/root/tp-agent/work/m36239/examples/suboff_multinode_fast/launch_fullnode.sh: line 72: hostname: command not found\n/root/tp-agent/work/m36239/examples/suboff_multinode_fast/launch_fullnode.sh: line 72: hostname: command not found\nlaunch_fullnode(inner): rank=0 local=0 node=0 threads=1\nlaunch_fullnode(inner): rank=1 local=1 node=0 threads=1\n",
+      "stdout": "launch_fullnode: nodes=1 procs_per_node=2 threads=1 total=2 registry=/tmp/launcher_contract_18g4j9nr/registry\nlaunch_fullnode: load=87.20 81.53 68.58 nproc=128\nlaunch_fullnode: no --launcher given; starting 2 local processes\nlaunch_fullnode: rc=7\n"
+    },
+    {
+      "argv": [
+        "--nodes",
+        "2",
+        "--procs-per-node",
+        "2",
+        "--threads",
+        "1",
+        "--launcher",
+        "/usr/bin/python3 /tmp/launcher_contract_0vj0gxlp/fake_launcher.py /tmp/launcher_contract_0vj0gxlp/launcher.txt",
+        "--registry",
+        "/tmp/launcher_contract_0vj0gxlp/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_0vj0gxlp/child.py",
+        "/tmp/launcher_contract_0vj0gxlp/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": true,
+      "name": "launcher_mode",
+      "passed": true,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "launch_fullnode: nodes=2 procs_per_node=2 threads=1 total=4 registry=/tmp/launcher_contract_0vj0gxlp/registry\nlaunch_fullnode: load=87.20 81.53 68.58 nproc=128\nlaunch_fullnode: launcher=/usr/bin/python3 /tmp/launcher_contract_0vj0gxlp/fake_launcher.py /tmp/launcher_contract_0vj0gxlp/launcher.txt\nlaunch_fullnode: rc=0\n"
+    },
+    {
+      "argv": [
+        "--nodes",
+        "0",
+        "--registry",
+        "/tmp/launcher_contract_9dsxayml/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_9dsxayml/child.py",
+        "/tmp/launcher_contract_9dsxayml/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_nodes_0",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --nodes must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--nodes",
+        "-1",
+        "--registry",
+        "/tmp/launcher_contract_elyn8g77/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_elyn8g77/child.py",
+        "/tmp/launcher_contract_elyn8g77/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_nodes_1",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --nodes must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--nodes",
+        "not-an-int",
+        "--registry",
+        "/tmp/launcher_contract_z4t0y2_2/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_z4t0y2_2/child.py",
+        "/tmp/launcher_contract_z4t0y2_2/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_nodes_2",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --nodes must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--nodes",
+        "1.5",
+        "--registry",
+        "/tmp/launcher_contract_ywfbfzr2/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_ywfbfzr2/child.py",
+        "/tmp/launcher_contract_ywfbfzr2/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_nodes_3",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --nodes must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--nodes",
+        "",
+        "--registry",
+        "/tmp/launcher_contract_8ohkj6g_/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_8ohkj6g_/child.py",
+        "/tmp/launcher_contract_8ohkj6g_/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_nodes_4",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --nodes must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--procs-per-node",
+        "0",
+        "--registry",
+        "/tmp/launcher_contract_u7t7w7jj/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_u7t7w7jj/child.py",
+        "/tmp/launcher_contract_u7t7w7jj/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_procs_per_node_5",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --procs-per-node must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--procs-per-node",
+        "-1",
+        "--registry",
+        "/tmp/launcher_contract_aztqh8ew/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_aztqh8ew/child.py",
+        "/tmp/launcher_contract_aztqh8ew/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_procs_per_node_6",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --procs-per-node must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--procs-per-node",
+        "not-an-int",
+        "--registry",
+        "/tmp/launcher_contract_y2ji60vo/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_y2ji60vo/child.py",
+        "/tmp/launcher_contract_y2ji60vo/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_procs_per_node_7",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --procs-per-node must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--procs-per-node",
+        "1.5",
+        "--registry",
+        "/tmp/launcher_contract_jcomp52d/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_jcomp52d/child.py",
+        "/tmp/launcher_contract_jcomp52d/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_procs_per_node_8",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --procs-per-node must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--procs-per-node",
+        "",
+        "--registry",
+        "/tmp/launcher_contract_za1mp_o2/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_za1mp_o2/child.py",
+        "/tmp/launcher_contract_za1mp_o2/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_procs_per_node_9",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --procs-per-node must be a positive integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--threads",
+        "-1",
+        "--registry",
+        "/tmp/launcher_contract__9_gdg7n/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract__9_gdg7n/child.py",
+        "/tmp/launcher_contract__9_gdg7n/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_threads_10",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --threads must be a non-negative integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--threads",
+        "not-an-int",
+        "--registry",
+        "/tmp/launcher_contract_jgdgdq1v/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_jgdgdq1v/child.py",
+        "/tmp/launcher_contract_jgdgdq1v/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_threads_11",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --threads must be a non-negative integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--threads",
+        "1.5",
+        "--registry",
+        "/tmp/launcher_contract_y4jppmux/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_y4jppmux/child.py",
+        "/tmp/launcher_contract_y4jppmux/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_threads_12",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --threads must be a non-negative integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--threads",
+        "1e2",
+        "--registry",
+        "/tmp/launcher_contract_bb83rxjl/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_bb83rxjl/child.py",
+        "/tmp/launcher_contract_bb83rxjl/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_threads_13",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --threads must be a non-negative integer\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "--threads",
+        "",
+        "--registry",
+        "/tmp/launcher_contract_n8bhfid1/registry",
+        "--",
+        "/usr/bin/python3",
+        "/tmp/launcher_contract_n8bhfid1/child.py",
+        "/tmp/launcher_contract_n8bhfid1/children.jsonl",
+        "{}"
+      ],
+      "children": [],
+      "failures": [],
+      "launcher_called": false,
+      "name": "invalid_threads_14",
+      "passed": true,
+      "returncode": 2,
+      "stderr": "launch_fullnode: --threads must be a non-negative integer\n",
+      "stdout": ""
+    }
+  ],
+  "schema": "tensorlbm.siteadapt.launcher-contract-probe/v1",
+  "script_sha256": "b6b557be91e0d22dbc6b6b74b818e3bc37863929ef2c55e725310ed84b2b4954",
+  "suite": "fixed",
+  "summary": {
+    "contract_passed": true,
+    "failed": 0,
+    "passed": 20,
+    "total": 20
+  }
+}
