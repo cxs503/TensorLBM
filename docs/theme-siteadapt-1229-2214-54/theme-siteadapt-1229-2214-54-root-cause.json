@@ -1,0 +1,17 @@
+{
+  "case": "d2q9_import_time_inverse",
+  "fixed_call": "tensorlbm.solver._invert_d2q9",
+  "fixed_passed": true,
+  "fixed_two_sided_residual_max": 3.3306690738754696e-16,
+  "legacy_call": "numpy.linalg.inv",
+  "legacy_error": {
+    "message": "LAPACK entry point disabled: numpy.linalg.inv",
+    "type": "LapackDisabled"
+  },
+  "runtime_calls": {
+    "numpy.linalg.inv": 2,
+    "torch.linalg.inv": 1
+  },
+  "schema_version": "1.0",
+  "tolerance": 1e-12
+}
