@@ -1,0 +1,3 @@
+command: PYTHONPATH=src pytest -q tests/test_theme_adapp_1229_1717_22_shape_sensitivity.py
+exit_code: 0
+summary: 10 passed, 1 warning in 6.37s
