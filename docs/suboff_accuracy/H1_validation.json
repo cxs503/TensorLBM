@@ -1,0 +1,26 @@
+{
+  "schema": "tensorlbm-suboff-h1-validation-v1",
+  "checks": {
+    "site_gate:tools/suboff_accuracy/h1_claim.py": [],
+    "site_gate:tools/suboff_accuracy/h1_report.py": [],
+    "site_gate:docs/suboff_accuracy/H1_cell_budget.json": [],
+    "site_gate:docs/suboff_accuracy/H1_prereg.json": [],
+    "site_gate:docs/suboff_accuracy/H1_ledger.json": [],
+    "site_gate:docs/suboff_accuracy/H1_receipts.json": [],
+    "site_gate:docs/suboff_accuracy/H1_results.json": [],
+    "site_gate:docs/suboff_accuracy/H1_nested_amr_claim.md": [],
+    "git_diff_check": 0,
+    "cell_budget_cases_reproducible": true,
+    "cell_budget_derived_reproducible": true,
+    "all_extent_verifications_pass": true,
+    "ledger_rows_have_schema_keys": true,
+    "gpu_job_budget_at_most_10": true,
+    "gpu_job_count": 10,
+    "report_has_no_fabricated_valid_runs": true,
+    "report_cell_claim_falsified": true,
+    "report_status": "not_run_gpu_ladder_blocked_by_startup_failure",
+    "report_markdown_headline": true,
+    "all_files_under_5mb": true
+  },
+  "all_pass": true
+}

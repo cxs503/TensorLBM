@@ -1,0 +1,117 @@
+{
+  "hypothesis": "Under the repository 2:1 nested block-AMR rules, an eight-refinement-level SUBOFF bare-hull calculation cannot fit in about 1e7 allocated cells at L=120; at L=60 the largest depth below 1e7 is three. A single 40 GB GPU may run the L=60 depth-1/2/3 ladder, but the deepest point will not satisfy the frozen 5% C_T gate at Re=1.1647e7 within the planned stationary window.",
+  "predicted_sign": "Allocated cells grow by roughly 8x per added refinement level once the hull fills the block. C_T may move toward the reference with depth, but the L=60 depth-3 point is expected to remain more than 5% from C_T=0.003142 or fail stationarity.",
+  "predicted_magnitude": "Minimum-margin lower bounds at L=60: depth 3 about 3.83e6 cells and depth 4 about 1.88e7 cells; at L=120: depth 1 about 9.04e6 cells and depth 8 about 4.55e11 cells. Predicted depth-3 relative C_T error >5% or non-stationary.",
+  "distinguishing_experiment": "Compute exact planner cell counts with the repository geometry and minimum legal margins, then run a fixed-L=60, fixed-Re=1.1647e7 GPU depth-1/2/3 ladder with identical numerics and apply the frozen stationarity and 5% gates. Deeper depths are declared unreachable only when the planner lower bound exceeds 1e7 cells.",
+  "falsification_condition": "The claim is supported only if an eight-level plan fits in about 1e7 cells under the repository rules and the deepest stationary C_T is within 5% of 0.003142 with monotonic convergence. A counterexample to either condition falsifies the combined claim.",
+  "planned_runs": [
+    "sah1_plan_cpu",
+    "sah1_l60_d1",
+    "sah1_l60_d2",
+    "sah1_l60_d3"
+  ],
+  "created_at": "2026-12-29T15:06:30.768467+00:00",
+  "updates": [
+    {
+      "at": "2026-12-29T15:24:01.755203+00:00",
+      "note": "Code inspection before any remote run shows the existing frontend always constructs outer+inner refinement, so its minimum refinement depth is 2. The planned depth-1 GPU point is replaced by depth 2; depth 3 remains the deepest production-frontend point below 1e7 cells at L=60.",
+      "planned_runs": [
+        "sah1_plan_cpu",
+        "sah1_l60_d2",
+        "sah1_l60_d3"
+      ]
+    },
+    {
+      "at": "2026-12-29T15:25:32.330858+00:00",
+      "note": "Before remote execution, the fixed L=60 numerics are frozen: production-like margins 4/50, 4/6, 3/7; natural-KBC collision; regularized restriction; trilinear ghost interpolation; transfer positivity; Musker wall law; CV margins 3 with auxiliaries 2 and 4; 10000 steps, 4000 warmup, 6000 sampled, Re ramp 1e5 to 1.1647e7 over 3000 steps. C_T uses the case.json experimental WSA 5.998 m2; CAD area is reported separately.",
+      "planned_runs": [
+        "sah1_l60_d2",
+        "sah1_l60_d3"
+      ]
+    },
+    {
+      "at": "2026-12-29T15:29:53.579198+00:00",
+      "note": "Level-count convention clarification: the claim says eight layers and ratio 128, so the primary claim is eight total hierarchy levels (root plus seven 2:1 refinements). The exact L=120 minimum-margin count for that convention is 57,317,611,392 cells and the one-cell shell is 74,497,761.28 cells. Refinement depth 8 (nine total levels, ratio 256) remains tabulated as a conservative ambiguity check.",
+      "planned_runs": [
+        "sah1_l60_d2",
+        "sah1_l60_d3"
+      ]
+    },
+    {
+      "at": "2026-12-29T15:57:34.778877+00:00",
+      "note": "Contingency declared before remote execution: if the main-Re frontend fails stability or produces no stationary deepest point, run same-setting L=60 depth-2/3 diagnostics at Re=1e6 (and Re=1e5 only if 1e6 also fails). These are stability/mechanism diagnostics only because Table 14 has no matching low-Re experimental C_T; they cannot replace the main anchor.",
+      "contingency_runs": [
+        "sah1_l60_d2_re1e6",
+        "sah1_l60_d3_re1e6",
+        "sah1_l60_d3_re1e5"
+      ]
+    },
+    {
+      "at": "2026-12-29T16:03:16.880317+00:00",
+      "note": "Terminology correction before remote execution: L=60 margins 4/50, 4/6, 3/7 are budget-oriented adaptations for this probe, not an existing scripted grid-convergence sequence. The minimum-margin lower bound and all run settings are unchanged.",
+      "planned_runs": [
+        "sah1_l60_d2",
+        "sah1_l60_d3"
+      ]
+    },
+    {
+      "at": "2026-12-29T16:56:58.779816+00:00",
+      "note": "Controlled diagnostic after the step-10 startup failure: one GPU job will run 100-step L=60 depth-2 probes at Re=1e5 with (A) the predeclared natural-KBC/regularized/trilinear/positivity settings and (B) the repository v3-default cumulant-Smagorinsky/injection/no-regularization/no-transfer-positivity settings. If A starts, the same job will probe Re=1e6 and main Re with A. These are stability diagnostics only; no C_T accuracy judgment. A full ladder will use one fixed configuration across depths only after an explicit update.",
+      "diagnostic_runs": [
+        "sah1_probe_re1e5_A",
+        "sah1_probe_re1e5_B",
+        "sah1_probe_re1e6_A",
+        "sah1_probe_main_A"
+      ]
+    },
+    {
+      "at": "2026-12-29T17:05:24.297484+00:00",
+      "note": "Follow-up controlled diagnostic after v3: the v3 Re=1e5 natural-KBC probe failed, while the cumulant probe completed but diverged with wall ramp disabled. V4 holds Re=1e5 and uses 500 steps with a 3000-step wall ramp for A (natural-KBC) and B (cumulant v3 defaults), plus B with wall stress disabled and B with sponge disabled to isolate the instability. If B remains bounded (abs C_T < 1), a 500-step main-Re B ramp probe follows. All remain diagnostic-only.",
+      "diagnostic_runs": [
+        "sah1_probe_v4_re1e5_A",
+        "sah1_probe_v4_re1e5_B",
+        "sah1_probe_v4_re1e5_B_no_wall",
+        "sah1_probe_v4_re1e5_B_no_sponge",
+        "sah1_probe_v4_main_B"
+      ]
+    },
+    {
+      "at": "2026-12-29T17:13:41.926766+00:00",
+      "note": "V5 isolation diagnostic after v4: at Re=1e5, 500 steps, cumulant v3 defaults and 3000-step wall ramp, run B with wall stress disabled, with sponge disabled, and with both disabled. A variant is called bounded only if finite=true and abs C_T < 1. If exactly the first bounded variant is found, run a 500-step main-Re ramp probe with that same variant. All probes are diagnostic-only and cannot replace the physical wall-stress acceptance run.",
+      "diagnostic_runs": [
+        "sah1_probe_v5_re1e5_no_wall",
+        "sah1_probe_v5_re1e5_no_sponge",
+        "sah1_probe_v5_re1e5_no_wall_no_sponge",
+        "sah1_probe_v5_main_no_wall",
+        "sah1_probe_v5_main_no_sponge",
+        "sah1_probe_v5_main_no_wall_no_sponge"
+      ]
+    },
+    {
+      "at": "2026-12-29T17:22:02.302398+00:00",
+      "note": "Configuration audit found that all prior GPU probes inherited the frontend default center-x fraction 0.35, while the production nested scripts explicitly use 0.30. V6 sets center-x=0.30 and repeats 500-step Re=1e5 A/B probes. If a fixed configuration is bounded, the full depth-2/3 ladder will use that same configuration and center-x=0.30. Prior failures are retained and are not interpreted as high-Re evidence.",
+      "diagnostic_runs": [
+        "sah1_probe_v6_re1e5_A",
+        "sah1_probe_v6_re1e5_B"
+      ]
+    },
+    {
+      "at": "2026-12-29T17:27:01.420306+00:00",
+      "note": "V6 showed center-x=0.30 does not resolve the Re=1e5 startup failure. One final scale-bracketing diagnostic will run L=20/30/40/50/60 with the cumulant v3 defaults, wall stress and sponge disabled, 500 steps, and fixed lattice viscosity (resolved Re = 1e5 * L/60). This holds nu_lu constant while changing physical Re and geometry scale. It is diagnostic-only; no further full ladder will be launched unless the L=60 chain is bounded.",
+      "diagnostic_runs": [
+        "sah1_probe_v7_L20",
+        "sah1_probe_v7_L30",
+        "sah1_probe_v7_L40",
+        "sah1_probe_v7_L50",
+        "sah1_probe_v7_L60"
+      ]
+    },
+    {
+      "at": "2026-12-29T17:33:21.790059+00:00",
+      "note": "Final diagnostic after v7: all nested scales L=20/30/40/50/60 failed at fixed lattice viscosity, even with wall stress and sponge disabled. The last allowed GPU job runs the existing single-level static-AMR SUBOFF runner at L=60, Re=1e5, 500 steps, center-x=0.30, Smagorinsky, and sponge disabled. This is a mechanism diagnostic only: success would localize the blocker to the nested frontend/engine; failure would indicate a broader SUBOFF startup issue. No full ladder will follow.",
+      "diagnostic_runs": [
+        "sah1_probe_single_level_L60"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,849 @@
+{
+  "schema": "tensorlbm-suboff-h1-cell-budget-v1",
+  "generated_at_utc": "2026-12-29T16:03:16.007167+00:00",
+  "claim_under_test": "eight total nested hierarchy levels (root plus seven 2:1 refinements, ratio 128) and about 1e7 total cells",
+  "rules": {
+    "refinement_ratio": 2,
+    "ghost_cells": 1,
+    "minimum_legal_wall_margin_parent_cells": 2,
+    "minimum_legal_wake_cells": 0,
+    "planner": "tensorlbm.suboff_static_amr.plan_suboff_static_amr/plan_nested_suboff_static_amr",
+    "geometry": "tensorlbm.suboff_cad.build_suboff_mask with SuboffConfig defaults",
+    "budget_oriented_L60_margin_note": "Margins 4/50, 4/6, 3/7 are a budget-oriented L=60 adaptation of the existing nested scripts, not a pre-existing grid-convergence sequence.",
+    "margin_rule_sources": [
+      "scripts/run_suboff_nested_v12_four_level_l90.sh",
+      "scripts/run_suboff_nested_v3_equivalent_level.sh"
+    ],
+    "deep_extent_method": "Exact nonzero extents are computed from the same float32 axial-profile and radial-disk predicates as the CAD mask without materialising the 3-D array; the first three levels are checked against exact mask regeneration."
+  },
+  "reference": {
+    "hull": "SUBOFF bare hull AFF-1",
+    "model_length_m": 4.356,
+    "Re": 11647000.0,
+    "Re_recomputed_from_repository_conventions": 11647265.09120281,
+    "C_T_exp": 0.003142,
+    "C_T_exp_recomputed_from_table14_force": 0.0031420662705313055,
+    "C_T_definition": "R_T / (0.5 * rho * V^2 * S_wetted)",
+    "rho_kg_m3": 1000.0,
+    "nu_m2_s": 1.139e-06,
+    "speed_kn": 5.92,
+    "source": "repository Table 14 transcription and frozen H1 protocol"
+  },
+  "cases": {
+    "minimum_legal_margin_L60": {
+      "hull_length_cells": 60,
+      "root_shape_zyx": [
+        60,
+        60,
+        300
+      ],
+      "root_allocated_cells": 1080000,
+      "margins_parent_cells_and_wake": [
+        [
+          2,
+          0
+        ]
+      ],
+      "records": [
+        {
+          "refinement_depth": 1,
+          "hierarchy_levels_including_root": 2,
+          "cumulative_refinement_ratio": 2,
+          "finest_hull_length_cells": 120.0,
+          "level_allocated_cells": 76032,
+          "cumulative_allocated_cells": 1156032,
+          "fine_physical_shape_zyx": [
+            22,
+            22,
+            130
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.03333333333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 2.76,
+          "finest_cell_over_delta": 0.3623188405797102,
+          "wetted_area_lu2": 4546.98,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 4546.98,
+          "buffer_shell_cells_upper_estimate": 18187.92,
+          "estimated_peak_gib_at_943_bytes_per_cell": 1.0152702927589417,
+          "geometry_wetted_area_lu2": 4546.98
+        },
+        {
+          "refinement_depth": 2,
+          "hierarchy_levels_including_root": 3,
+          "cumulative_refinement_ratio": 4,
+          "finest_hull_length_cells": 240.0,
+          "level_allocated_cells": 403200,
+          "cumulative_allocated_cells": 1559232,
+          "fine_physical_shape_zyx": [
+            38,
+            38,
+            250
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.016666666666666666,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 5.52,
+          "finest_cell_over_delta": 0.1811594202898551,
+          "wetted_area_lu2": 18187.92,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 18187.92,
+          "buffer_shell_cells_upper_estimate": 72751.68,
+          "estimated_peak_gib_at_943_bytes_per_cell": 1.3693755269050598,
+          "geometry_wetted_area_lu2": 18187.93
+        },
+        {
+          "refinement_depth": 3,
+          "hierarchy_levels_including_root": 4,
+          "cumulative_refinement_ratio": 8,
+          "finest_hull_length_cells": 480.0,
+          "level_allocated_cells": 2275008,
+          "cumulative_allocated_cells": 3834240,
+          "fine_physical_shape_zyx": [
+            66,
+            66,
+            490
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.008333333333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 11.04,
+          "finest_cell_over_delta": 0.09057971014492755,
+          "wetted_area_lu2": 72751.68,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 72751.68,
+          "buffer_shell_cells_upper_estimate": 291006.72,
+          "estimated_peak_gib_at_943_bytes_per_cell": 3.367372155189514,
+          "geometry_wetted_area_lu2": 72751.7
+        },
+        {
+          "refinement_depth": 4,
+          "hierarchy_levels_including_root": 5,
+          "cumulative_refinement_ratio": 16,
+          "finest_hull_length_cells": 960.0,
+          "level_allocated_cells": 14945472,
+          "cumulative_allocated_cells": 18779712,
+          "fine_physical_shape_zyx": [
+            122,
+            122,
+            970
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.004166666666666667,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 22.08,
+          "finest_cell_over_delta": 0.045289855072463775,
+          "wetted_area_lu2": 291006.72,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 291006.72,
+          "buffer_shell_cells_upper_estimate": 1164026.88,
+          "estimated_peak_gib_at_943_bytes_per_cell": 16.493041455745697,
+          "geometry_wetted_area_lu2": 291006.72
+        },
+        {
+          "refinement_depth": 5,
+          "hierarchy_levels_including_root": 6,
+          "cumulative_refinement_ratio": 32,
+          "finest_hull_length_cells": 1920.0,
+          "level_allocated_cells": 107604672,
+          "cumulative_allocated_cells": 126384384,
+          "fine_physical_shape_zyx": [
+            234,
+            234,
+            1930
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.0020833333333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 44.16,
+          "finest_cell_over_delta": 0.022644927536231887,
+          "wetted_area_lu2": 1164026.88,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 1164026.88,
+          "buffer_shell_cells_upper_estimate": 4656107.52,
+          "estimated_peak_gib_at_943_bytes_per_cell": 110.99546599388123,
+          "geometry_wetted_area_lu2": 1164026.88
+        },
+        {
+          "refinement_depth": 6,
+          "hierarchy_levels_including_root": 7,
+          "cumulative_refinement_ratio": 64,
+          "finest_hull_length_cells": 3840.0,
+          "level_allocated_cells": 815083200,
+          "cumulative_allocated_cells": 941467584,
+          "fine_physical_shape_zyx": [
+            458,
+            458,
+            3850
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.0010416666666666667,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 88.32,
+          "finest_cell_over_delta": 0.011322463768115944,
+          "wetted_area_lu2": 4656107.52,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 4656107.52,
+          "buffer_shell_cells_upper_estimate": 18624430.08,
+          "estimated_peak_gib_at_943_bytes_per_cell": 826.8318434357643,
+          "geometry_wetted_area_lu2": 4656107.52
+        },
+        {
+          "refinement_depth": 7,
+          "hierarchy_levels_including_root": 8,
+          "cumulative_refinement_ratio": 128,
+          "finest_hull_length_cells": 7680.0,
+          "level_allocated_cells": 6341777088,
+          "cumulative_allocated_cells": 7283244672,
+          "fine_physical_shape_zyx": [
+            906,
+            906,
+            7690
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.0005208333333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 176.64,
+          "finest_cell_over_delta": 0.005661231884057972,
+          "wetted_area_lu2": 18624430.08,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 18624430.08,
+          "buffer_shell_cells_upper_estimate": 74497720.32,
+          "estimated_peak_gib_at_943_bytes_per_cell": 6396.4163192510605,
+          "geometry_wetted_area_lu2": 18624430.08
+        },
+        {
+          "refinement_depth": 8,
+          "hierarchy_levels_including_root": 9,
+          "cumulative_refinement_ratio": 256,
+          "finest_hull_length_cells": 15360.0,
+          "level_allocated_cells": 50026882752,
+          "cumulative_allocated_cells": 57310127424,
+          "fine_physical_shape_zyx": [
+            1802,
+            1802,
+            15370
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.00026041666666666666,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 353.28,
+          "finest_cell_over_delta": 0.002830615942028986,
+          "wetted_area_lu2": 74497720.32,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 74497720.32,
+          "buffer_shell_cells_upper_estimate": 297990881.28,
+          "estimated_peak_gib_at_943_bytes_per_cell": 50331.885144889355,
+          "geometry_wetted_area_lu2": 74497720.32
+        }
+      ],
+      "extent_verification": [
+        {
+          "refinement_depth": 1,
+          "exact_mask_built": true,
+          "extent_match": true
+        },
+        {
+          "refinement_depth": 2,
+          "exact_mask_built": true,
+          "extent_match": true,
+          "exact_total_allocated_cells": 1559232
+        },
+        {
+          "refinement_depth": 3,
+          "exact_mask_built": true,
+          "extent_match": true,
+          "exact_total_allocated_cells": 3834240
+        }
+      ]
+    },
+    "minimum_legal_margin_L90": {
+      "hull_length_cells": 90,
+      "root_shape_zyx": [
+        90,
+        90,
+        450
+      ],
+      "root_allocated_cells": 3645000,
+      "margins_parent_cells_and_wake": [
+        [
+          2,
+          0
+        ]
+      ],
+      "records": [
+        {
+          "refinement_depth": 1,
+          "hierarchy_levels_including_root": 2,
+          "cumulative_refinement_ratio": 2,
+          "finest_hull_length_cells": 180.0,
+          "level_allocated_cells": 196608,
+          "cumulative_allocated_cells": 3841608,
+          "fine_physical_shape_zyx": [
+            30,
+            30,
+            190
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.022222222222222223,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 4.14,
+          "finest_cell_over_delta": 0.24154589371980678,
+          "wetted_area_lu2": 10230.71,
+          "wetted_area_m2": 5.9915130044,
+          "one_finest_cell_shell_cells": 10230.71,
+          "buffer_shell_cells_upper_estimate": 40922.84,
+          "estimated_peak_gib_at_943_bytes_per_cell": 3.3738430067896843,
+          "geometry_wetted_area_lu2": 10230.71
+        },
+        {
+          "refinement_depth": 2,
+          "hierarchy_levels_including_root": 3,
+          "cumulative_refinement_ratio": 4,
+          "finest_hull_length_cells": 360.0,
+          "level_allocated_cells": 1005888,
+          "cumulative_allocated_cells": 4847496,
+          "fine_physical_shape_zyx": [
+            50,
+            50,
+            370
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.011111111111111112,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 8.28,
+          "finest_cell_over_delta": 0.12077294685990339,
+          "wetted_area_lu2": 40922.84,
+          "wetted_area_m2": 5.9915130044,
+          "one_finest_cell_shell_cells": 40922.84,
+          "buffer_shell_cells_upper_estimate": 163691.36,
+          "estimated_peak_gib_at_943_bytes_per_cell": 4.257251255214214,
+          "geometry_wetted_area_lu2": 40922.83
+        },
+        {
+          "refinement_depth": 3,
+          "hierarchy_levels_including_root": 4,
+          "cumulative_refinement_ratio": 8,
+          "finest_hull_length_cells": 720.0,
+          "level_allocated_cells": 6746112,
+          "cumulative_allocated_cells": 11593608,
+          "fine_physical_shape_zyx": [
+            94,
+            94,
+            730
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.005555555555555556,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 16.56,
+          "finest_cell_over_delta": 0.060386473429951695,
+          "wetted_area_lu2": 163691.36,
+          "wetted_area_m2": 5.9915130044,
+          "one_finest_cell_shell_cells": 163691.36,
+          "buffer_shell_cells_upper_estimate": 654765.44,
+          "estimated_peak_gib_at_943_bytes_per_cell": 10.18193768709898,
+          "geometry_wetted_area_lu2": 163691.33
+        },
+        {
+          "refinement_depth": 4,
+          "hierarchy_levels_including_root": 5,
+          "cumulative_refinement_ratio": 16,
+          "finest_hull_length_cells": 1440.0,
+          "level_allocated_cells": 47044800,
+          "cumulative_allocated_cells": 58638408,
+          "fine_physical_shape_zyx": [
+            178,
+            178,
+            1450
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.002777777777777778,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 33.12,
+          "finest_cell_over_delta": 0.030193236714975848,
+          "wetted_area_lu2": 654765.44,
+          "wetted_area_m2": 5.9915130044,
+          "one_finest_cell_shell_cells": 654765.44,
+          "buffer_shell_cells_upper_estimate": 2619061.76,
+          "estimated_peak_gib_at_943_bytes_per_cell": 51.49843054264784,
+          "geometry_wetted_area_lu2": 654765.44
+        },
+        {
+          "refinement_depth": 5,
+          "hierarchy_levels_including_root": 6,
+          "cumulative_refinement_ratio": 32,
+          "finest_hull_length_cells": 2880.0,
+          "level_allocated_cells": 350232768,
+          "cumulative_allocated_cells": 408871176,
+          "fine_physical_shape_zyx": [
+            346,
+            346,
+            2890
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.001388888888888889,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 66.24,
+          "finest_cell_over_delta": 0.015096618357487924,
+          "wetted_area_lu2": 2619061.76,
+          "wetted_area_m2": 5.9915130044,
+          "one_finest_cell_shell_cells": 2619061.76,
+          "buffer_shell_cells_upper_estimate": 10476247.04,
+          "estimated_peak_gib_at_943_bytes_per_cell": 359.0858718082309,
+          "geometry_wetted_area_lu2": 2619061.76
+        },
+        {
+          "refinement_depth": 6,
+          "hierarchy_levels_including_root": 7,
+          "cumulative_refinement_ratio": 64,
+          "finest_hull_length_cells": 5760.0,
+          "level_allocated_cells": 2700464832,
+          "cumulative_allocated_cells": 3109336008,
+          "fine_physical_shape_zyx": [
+            682,
+            682,
+            5770
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.0006944444444444445,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 132.48,
+          "finest_cell_over_delta": 0.007548309178743962,
+          "wetted_area_lu2": 10476247.04,
+          "wetted_area_m2": 5.9915130044,
+          "one_finest_cell_shell_cells": 10476247.04,
+          "buffer_shell_cells_upper_estimate": 41904988.16,
+          "estimated_peak_gib_at_943_bytes_per_cell": 2730.734511785209,
+          "geometry_wetted_area_lu2": 10476247.04
+        },
+        {
+          "refinement_depth": 7,
+          "hierarchy_levels_including_root": 8,
+          "cumulative_refinement_ratio": 128,
+          "finest_hull_length_cells": 11520.0,
+          "level_allocated_cells": 21204303552,
+          "cumulative_allocated_cells": 24313639560,
+          "fine_physical_shape_zyx": [
+            1354,
+            1354,
+            11530
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.00034722222222222224,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 264.96,
+          "finest_cell_over_delta": 0.003774154589371981,
+          "wetted_area_lu2": 41904988.16,
+          "wetted_area_m2": 5.9915130044,
+          "one_finest_cell_shell_cells": 41904988.16,
+          "buffer_shell_cells_upper_estimate": 167619952.64,
+          "estimated_peak_gib_at_943_bytes_per_cell": 21353.14243387431,
+          "geometry_wetted_area_lu2": 41904988.16
+        },
+        {
+          "refinement_depth": 8,
+          "hierarchy_levels_including_root": 9,
+          "cumulative_refinement_ratio": 256,
+          "finest_hull_length_cells": 23040.0,
+          "level_allocated_cells": 168049080000,
+          "cumulative_allocated_cells": 192362719560,
+          "fine_physical_shape_zyx": [
+            2698,
+            2698,
+            23050
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.00017361111111111112,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 529.92,
+          "finest_cell_over_delta": 0.0018870772946859905,
+          "wetted_area_lu2": 167619952.64,
+          "wetted_area_m2": 5.9915130044,
+          "one_finest_cell_shell_cells": 167619952.64,
+          "buffer_shell_cells_upper_estimate": 670479810.56,
+          "estimated_peak_gib_at_943_bytes_per_cell": 168940.09387593716,
+          "geometry_wetted_area_lu2": 167619952.64
+        }
+      ],
+      "extent_verification": [
+        {
+          "refinement_depth": 1,
+          "exact_mask_built": true,
+          "extent_match": true
+        },
+        {
+          "refinement_depth": 2,
+          "exact_mask_built": true,
+          "extent_match": true,
+          "exact_total_allocated_cells": 4847496
+        },
+        {
+          "refinement_depth": 3,
+          "exact_mask_built": true,
+          "extent_match": true,
+          "exact_total_allocated_cells": 11593608
+        }
+      ]
+    },
+    "minimum_legal_margin_L120": {
+      "hull_length_cells": 120,
+      "root_shape_zyx": [
+        120,
+        120,
+        600
+      ],
+      "root_allocated_cells": 8640000,
+      "margins_parent_cells_and_wake": [
+        [
+          2,
+          0
+        ]
+      ],
+      "records": [
+        {
+          "refinement_depth": 1,
+          "hierarchy_levels_including_root": 2,
+          "cumulative_refinement_ratio": 2,
+          "finest_hull_length_cells": 240.0,
+          "level_allocated_cells": 403200,
+          "cumulative_allocated_cells": 9043200,
+          "fine_physical_shape_zyx": [
+            38,
+            38,
+            250
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.016666666666666666,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 5.52,
+          "finest_cell_over_delta": 0.1811594202898551,
+          "wetted_area_lu2": 18187.93,
+          "wetted_area_m2": 5.991513370424999,
+          "one_finest_cell_shell_cells": 18187.93,
+          "buffer_shell_cells_upper_estimate": 72751.72,
+          "estimated_peak_gib_at_943_bytes_per_cell": 7.942074537277222,
+          "geometry_wetted_area_lu2": 18187.93
+        },
+        {
+          "refinement_depth": 2,
+          "hierarchy_levels_including_root": 3,
+          "cumulative_refinement_ratio": 4,
+          "finest_hull_length_cells": 480.0,
+          "level_allocated_cells": 2275008,
+          "cumulative_allocated_cells": 11318208,
+          "fine_physical_shape_zyx": [
+            66,
+            66,
+            490
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.008333333333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 11.04,
+          "finest_cell_over_delta": 0.09057971014492755,
+          "wetted_area_lu2": 72751.72,
+          "wetted_area_m2": 5.991513370424999,
+          "one_finest_cell_shell_cells": 72751.72,
+          "buffer_shell_cells_upper_estimate": 291006.88,
+          "estimated_peak_gib_at_943_bytes_per_cell": 9.940071165561676,
+          "geometry_wetted_area_lu2": 72751.7
+        },
+        {
+          "refinement_depth": 3,
+          "hierarchy_levels_including_root": 4,
+          "cumulative_refinement_ratio": 8,
+          "finest_hull_length_cells": 960.0,
+          "level_allocated_cells": 14945472,
+          "cumulative_allocated_cells": 26263680,
+          "fine_physical_shape_zyx": [
+            122,
+            122,
+            970
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.004166666666666667,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 22.08,
+          "finest_cell_over_delta": 0.045289855072463775,
+          "wetted_area_lu2": 291006.88,
+          "wetted_area_m2": 5.991513370424999,
+          "one_finest_cell_shell_cells": 291006.88,
+          "buffer_shell_cells_upper_estimate": 1164027.52,
+          "estimated_peak_gib_at_943_bytes_per_cell": 23.06574046611786,
+          "geometry_wetted_area_lu2": 291006.81
+        },
+        {
+          "refinement_depth": 4,
+          "hierarchy_levels_including_root": 5,
+          "cumulative_refinement_ratio": 16,
+          "finest_hull_length_cells": 1920.0,
+          "level_allocated_cells": 107604672,
+          "cumulative_allocated_cells": 133868352,
+          "fine_physical_shape_zyx": [
+            234,
+            234,
+            1930
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.0020833333333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 44.16,
+          "finest_cell_over_delta": 0.022644927536231887,
+          "wetted_area_lu2": 1164027.52,
+          "wetted_area_m2": 5.991513370424999,
+          "one_finest_cell_shell_cells": 1164027.52,
+          "buffer_shell_cells_upper_estimate": 4656110.08,
+          "estimated_peak_gib_at_943_bytes_per_cell": 117.56816500425339,
+          "geometry_wetted_area_lu2": 1164027.52
+        },
+        {
+          "refinement_depth": 5,
+          "hierarchy_levels_including_root": 6,
+          "cumulative_refinement_ratio": 32,
+          "finest_hull_length_cells": 3840.0,
+          "level_allocated_cells": 815083200,
+          "cumulative_allocated_cells": 948951552,
+          "fine_physical_shape_zyx": [
+            458,
+            458,
+            3850
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.0010416666666666667,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 88.32,
+          "finest_cell_over_delta": 0.011322463768115944,
+          "wetted_area_lu2": 4656110.08,
+          "wetted_area_m2": 5.991513370424999,
+          "one_finest_cell_shell_cells": 4656110.08,
+          "buffer_shell_cells_upper_estimate": 18624440.32,
+          "estimated_peak_gib_at_943_bytes_per_cell": 833.4045424461365,
+          "geometry_wetted_area_lu2": 4656110.08
+        },
+        {
+          "refinement_depth": 6,
+          "hierarchy_levels_including_root": 7,
+          "cumulative_refinement_ratio": 64,
+          "finest_hull_length_cells": 7680.0,
+          "level_allocated_cells": 6341777088,
+          "cumulative_allocated_cells": 7290728640,
+          "fine_physical_shape_zyx": [
+            906,
+            906,
+            7690
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.0005208333333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 176.64,
+          "finest_cell_over_delta": 0.005661231884057972,
+          "wetted_area_lu2": 18624440.32,
+          "wetted_area_m2": 5.991513370424999,
+          "one_finest_cell_shell_cells": 18624440.32,
+          "buffer_shell_cells_upper_estimate": 74497761.28,
+          "estimated_peak_gib_at_943_bytes_per_cell": 6402.989018261433,
+          "geometry_wetted_area_lu2": 18624440.32
+        },
+        {
+          "refinement_depth": 7,
+          "hierarchy_levels_including_root": 8,
+          "cumulative_refinement_ratio": 128,
+          "finest_hull_length_cells": 15360.0,
+          "level_allocated_cells": 50026882752,
+          "cumulative_allocated_cells": 57317611392,
+          "fine_physical_shape_zyx": [
+            1802,
+            1802,
+            15370
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.00026041666666666666,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 353.28,
+          "finest_cell_over_delta": 0.002830615942028986,
+          "wetted_area_lu2": 74497761.28,
+          "wetted_area_m2": 5.991513370424999,
+          "one_finest_cell_shell_cells": 74497761.28,
+          "buffer_shell_cells_upper_estimate": 297991045.12,
+          "estimated_peak_gib_at_943_bytes_per_cell": 50338.45784389973,
+          "geometry_wetted_area_lu2": 74497761.28
+        },
+        {
+          "refinement_depth": 8,
+          "hierarchy_levels_including_root": 9,
+          "cumulative_refinement_ratio": 256,
+          "finest_hull_length_cells": 30720.0,
+          "level_allocated_cells": 397402130112,
+          "cumulative_allocated_cells": 454719741504,
+          "fine_physical_shape_zyx": [
+            3594,
+            3594,
+            30730
+          ],
+          "wall_buffer_finest_cells": 4,
+          "shell_thickness_over_L": 0.00013020833333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 706.56,
+          "finest_cell_over_delta": 0.001415307971014493,
+          "wetted_area_lu2": 297991045.12,
+          "wetted_area_m2": 5.991513370424999,
+          "one_finest_cell_shell_cells": 297991045.12,
+          "buffer_shell_cells_upper_estimate": 1191964180.48,
+          "estimated_peak_gib_at_943_bytes_per_cell": 399351.7870439887,
+          "geometry_wetted_area_lu2": 297991045.12
+        }
+      ],
+      "extent_verification": [
+        {
+          "refinement_depth": 1,
+          "exact_mask_built": true,
+          "extent_match": true
+        },
+        {
+          "refinement_depth": 2,
+          "exact_mask_built": true,
+          "extent_match": true,
+          "exact_total_allocated_cells": 11318208
+        },
+        {
+          "refinement_depth": 3,
+          "exact_mask_built": true,
+          "extent_match": true,
+          "exact_total_allocated_cells": 26263680
+        }
+      ]
+    },
+    "production_like_L60": {
+      "hull_length_cells": 60,
+      "root_shape_zyx": [
+        60,
+        60,
+        300
+      ],
+      "root_allocated_cells": 1080000,
+      "margins_parent_cells_and_wake": [
+        [
+          4,
+          50
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "records": [
+        {
+          "refinement_depth": 1,
+          "hierarchy_levels_including_root": 2,
+          "cumulative_refinement_ratio": 2,
+          "finest_hull_length_cells": 120.0,
+          "level_allocated_cells": 245760,
+          "cumulative_allocated_cells": 1325760,
+          "fine_physical_shape_zyx": [
+            30,
+            30,
+            238
+          ],
+          "wall_buffer_finest_cells": 8,
+          "shell_thickness_over_L": 0.06666666666666667,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 2.76,
+          "finest_cell_over_delta": 0.3623188405797102,
+          "wetted_area_lu2": 4546.98,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 4546.98,
+          "buffer_shell_cells_upper_estimate": 36375.84,
+          "estimated_peak_gib_at_943_bytes_per_cell": 1.1643317341804504,
+          "geometry_wetted_area_lu2": 4546.98
+        },
+        {
+          "refinement_depth": 2,
+          "hierarchy_levels_including_root": 3,
+          "cumulative_refinement_ratio": 4,
+          "finest_hull_length_cells": 240.0,
+          "level_allocated_cells": 626688,
+          "cumulative_allocated_cells": 1952448,
+          "fine_physical_shape_zyx": [
+            46,
+            46,
+            270
+          ],
+          "wall_buffer_finest_cells": 8,
+          "shell_thickness_over_L": 0.03333333333333333,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 5.52,
+          "finest_cell_over_delta": 0.1811594202898551,
+          "wetted_area_lu2": 18187.92,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 18187.92,
+          "buffer_shell_cells_upper_estimate": 145503.36,
+          "estimated_peak_gib_at_943_bytes_per_cell": 1.7147124409675598,
+          "geometry_wetted_area_lu2": 18187.93
+        },
+        {
+          "refinement_depth": 3,
+          "hierarchy_levels_including_root": 4,
+          "cumulative_refinement_ratio": 8,
+          "finest_hull_length_cells": 480.0,
+          "level_allocated_cells": 2643840,
+          "cumulative_allocated_cells": 4596288,
+          "fine_physical_shape_zyx": [
+            70,
+            70,
+            508
+          ],
+          "wall_buffer_finest_cells": 6,
+          "shell_thickness_over_L": 0.0125,
+          "delta_over_L": 0.023,
+          "delta_over_finest_cell": 11.04,
+          "finest_cell_over_delta": 0.09057971014492755,
+          "wetted_area_lu2": 72751.68,
+          "wetted_area_m2": 5.991510076199999,
+          "one_finest_cell_shell_cells": 72751.68,
+          "buffer_shell_cells_upper_estimate": 436510.07999999996,
+          "estimated_peak_gib_at_943_bytes_per_cell": 4.0366310477256775,
+          "geometry_wetted_area_lu2": 72751.7
+        }
+      ],
+      "extent_verification": [
+        {
+          "refinement_depth": 1,
+          "exact_mask_built": true,
+          "extent_match": true
+        },
+        {
+          "refinement_depth": 2,
+          "exact_mask_built": true,
+          "extent_match": true,
+          "exact_total_allocated_cells": 1952448
+        },
+        {
+          "refinement_depth": 3,
+          "exact_mask_built": true,
+          "extent_match": true,
+          "exact_total_allocated_cells": 4596288
+        }
+      ]
+    }
+  },
+  "derived_findings": {
+    "minimum_margin_max_depth_below_1e7": {
+      "minimum_legal_margin_L60": 3,
+      "minimum_legal_margin_L90": 2,
+      "minimum_legal_margin_L120": 1
+    },
+    "claim_total_levels": 8,
+    "claim_refinement_depth": 7,
+    "claim_cumulative_ratio": 128,
+    "L120_eight_total_levels_cells_minimum_margin": 57317611392,
+    "one_cell_shell_at_L120_eight_total_levels": 74497761.28,
+    "L120_depth8_cells_minimum_margin": 454719741504,
+    "L60_depth4_cells_minimum_margin": 18779712,
+    "one_cell_shell_at_L120_depth8": 297991045.12
+  }
+}
