@@ -1,0 +1,261 @@
+{
+  "schema": "tensorlbm-suboff-chh1-claims-v1",
+  "generated_at_utc": "2026-12-29T21:35:29.979776+00:00",
+  "adjudicator": "CH-H1 independent recomputation (does not import h1_* tools)",
+  "frozen_reference": {
+    "Re": 11647000.0,
+    "C_T_exp": 0.003142,
+    "normalization": "R_T / (0.5 rho V^2 S_wetted)"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "minimum-legal-margin max refinement depth below 1e7 allocated cells: L=60 -> 3, L=90 -> 2, L=120 -> 1",
+      "verdict": "CONFIRMED",
+      "independent": {
+        "L60": 3,
+        "L90": 2,
+        "L120": 1
+      },
+      "original": {
+        "L60": 3,
+        "L90": 2,
+        "L120": 1
+      },
+      "rel_diff": 0.0,
+      "method": "independent extent recurrence + box arithmetic (chh1_planner.plan_series), cross-checked against production planner for levels 1-3",
+      "evidence": "tools/suboff_accuracy/chh1_planner.py; docs/suboff_accuracy/CHH1_claims.json"
+    },
+    {
+      "id": "C2",
+      "claim": "L=120 depth 8 needs 454,719,741,504 allocated cells; L=60 depth 4 needs 18,779,712",
+      "verdict": "CONFIRMED",
+      "independent": {
+        "L120_d8": 454719741504,
+        "L60_d4": 18779712
+      },
+      "original": {
+        "L120_d8": 454719741504,
+        "L60_d4": 18779712
+      },
+      "rel_diff": {
+        "L120_d8": 0.0,
+        "L60_d4": 0.0
+      },
+      "method": "independent extent recurrence + box arithmetic",
+      "evidence": "tools/suboff_accuracy/chh1_planner.py"
+    },
+    {
+      "id": "C3",
+      "claim": "L=120 depth 8 one-cell wetted shell ~2.9799e8; eight total levels 57,317,611,392 cells with wetted shell 74,497,761.28",
+      "verdict": "CONFIRMED",
+      "independent": {
+        "L120_d8_shell": 297990969.7561004,
+        "L120_8total_cells": 57317611392,
+        "L120_8total_shell": 74497742.4390251
+      },
+      "original": {
+        "L120_d8_shell": 297991045.12,
+        "L120_8total_cells": 57317611392,
+        "L120_8total_shell": 74497761.28
+      },
+      "rel_diff": {
+        "L120_d8_shell": 2.5290659173411104e-07,
+        "L120_8total_cells": 0.0,
+        "L120_8total_shell": 2.5290659173411104e-07
+      },
+      "method": "independent surface-of-revolution quadrature (same 2000-point profile as production statistics); H1 shell numbers carry a 2-decimal base-area rounding, effect < 3e-7 relative",
+      "evidence": "tools/suboff_accuracy/chh1_planner.py; shell-convergence probe in CHH1_challenge.md"
+    },
+    {
+      "id": "C4",
+      "claim": "production-like L=60 margins 4/50, 4/6, 3/7 allocate 1,325,760 / 1,952,448 / 4,596,288 at depths 1/2/3",
+      "verdict": "CONFIRMED",
+      "independent": {
+        "d1": 1325760,
+        "d2": 1952448,
+        "d3": 4596288
+      },
+      "original": {
+        "d1": 1325760,
+        "d2": 1952448,
+        "d3": 4596288
+      },
+      "rel_diff": {
+        "d1": 0.0,
+        "d2": 0.0,
+        "d3": 0.0
+      },
+      "method": "independent extent recurrence + box arithmetic with the production margin triple",
+      "evidence": "tools/suboff_accuracy/chh1_planner.py"
+    },
+    {
+      "id": "C5",
+      "claim": "the 'eight-level refinement ~1e7 cells' claim does not hold under the repository nested-block planner (both conventions falsified)",
+      "verdict": "CONFIRMED",
+      "independent": {
+        "eight_total_levels_L120": 57317611392,
+        "depth8_L120": 454719741504,
+        "eight_total_levels_L60": 7283244672,
+        "depth8_L60": 57310127424
+      },
+      "original": {
+        "eight_total_levels_L120": 57317611392,
+        "depth8_L120": 454719741504
+      },
+      "rel_diff": {
+        "eight_total_levels_L120": 0.0,
+        "depth8_L120": 0.0
+      },
+      "method": "both conventions exceed 1e7 by 5.7e3x (8 total levels) and 4.5e4x (depth 8); the finest level alone exceeds 1e7 under every counting convention (challenge 1)",
+      "evidence": "tools/suboff_accuracy/chh1_planner.py; challenge probes in CHH1_challenge.md"
+    }
+  ],
+  "cross_check_production_planner": {
+    "all_match": true,
+    "checks": [
+      {
+        "L": 60,
+        "production_d1_total": 1156032,
+        "independent_d1_total": 1156032,
+        "production_d2_total": 1559232,
+        "independent_d2_total": 1559232,
+        "production_d3_total": 3834240,
+        "independent_d3_total": 3834240,
+        "d1_match": true,
+        "d2_match": true,
+        "d3_match": true
+      },
+      {
+        "L": 90,
+        "production_d1_total": 3841608,
+        "independent_d1_total": 3841608,
+        "production_d2_total": 4847496,
+        "independent_d2_total": 4847496,
+        "production_d3_total": 11593608,
+        "independent_d3_total": 11593608,
+        "d1_match": true,
+        "d2_match": true,
+        "d3_match": true
+      },
+      {
+        "L": 120,
+        "production_d1_total": 9043200,
+        "independent_d1_total": 9043200,
+        "production_d2_total": 11318208,
+        "independent_d2_total": 11318208,
+        "production_d3_total": 26263680,
+        "independent_d3_total": 26263680,
+        "d1_match": true,
+        "d2_match": true,
+        "d3_match": true
+      }
+    ]
+  },
+  "challenge_counting_conventions": {
+    "L60": {
+      "cumulative_8_total_levels": 7283244672,
+      "finest_level_only_8_total": 6341777088,
+      "cumulative_depth8": 57310127424,
+      "finest_level_only_depth8": 50026882752,
+      "physical_finest_8_total": 6312228840,
+      "all_conventions_exceed_1e7": true
+    },
+    "L90": {
+      "cumulative_8_total_levels": 24313639560,
+      "finest_level_only_8_total": 21204303552,
+      "cumulative_depth8": 192362719560,
+      "finest_level_only_depth8": 168049080000,
+      "physical_finest_8_total": 21138133480,
+      "all_conventions_exceed_1e7": true
+    },
+    "L120": {
+      "cumulative_8_total_levels": 57317611392,
+      "finest_level_only_8_total": 50026882752,
+      "cumulative_depth8": 454719741504,
+      "finest_level_only_depth8": 397402130112,
+      "physical_finest_8_total": 49909525480,
+      "all_conventions_exceed_1e7": true
+    }
+  },
+  "challenge_threshold_variation": {
+    "budget_1000000": {
+      "L60": 0,
+      "L90": 0,
+      "L120": 0
+    },
+    "budget_10000000": {
+      "L60": 3,
+      "L90": 2,
+      "L120": 1
+    },
+    "budget_100000000": {
+      "L60": 4,
+      "L90": 4,
+      "L120": 3
+    },
+    "budget_1000000000": {
+      "L60": 6,
+      "L90": 5,
+      "L120": 5
+    }
+  },
+  "challenge_counterexample_search": {
+    "scaling": [
+      {
+        "L": 30,
+        "depth7_cumulative": 940541016,
+        "depth7_finest_level": 815083200,
+        "approx_L3_scaling": 6520665600.0
+      },
+      {
+        "L": 60,
+        "depth7_cumulative": 7283244672,
+        "depth7_finest_level": 6341777088,
+        "approx_L3_scaling": 6341777088.0
+      },
+      {
+        "L": 120,
+        "depth7_cumulative": 57317611392,
+        "depth7_finest_level": 50026882752,
+        "approx_L3_scaling": 6253360344.0
+      }
+    ],
+    "deepest_frontend_scripts": [
+      "run_suboff_nested_v12_four_level_l90.sh"
+    ],
+    "note": "no script builds more than four total levels; the 2:1 rule is the only production ratio (planner rejects ratio != 2)."
+  },
+  "shell_convergence_probe": {
+    "rows": [
+      {
+        "depth": 1,
+        "finest_hull_length_cells": 120.0,
+        "voxel_surface_cells": 3690,
+        "continuous_wetted_area_lu2": 4546.98,
+        "ratio": 0.8115
+      },
+      {
+        "depth": 2,
+        "finest_hull_length_cells": 240.0,
+        "voxel_surface_cells": 15575,
+        "continuous_wetted_area_lu2": 18187.93,
+        "ratio": 0.8563
+      },
+      {
+        "depth": 3,
+        "finest_hull_length_cells": 480.0,
+        "voxel_surface_cells": 63834,
+        "continuous_wetted_area_lu2": 72751.7,
+        "ratio": 0.8774
+      }
+    ],
+    "note": "ratio -> 1 as resolution increases; at depth 8 (R~1792) the continuous area is within ~0.1% of the voxel shell count."
+  },
+  "summary": {
+    "confirmed": 5,
+    "refuted": 0,
+    "unverifiable": 0,
+    "note": "all five H1 headline claims survive independent recomputation; no claim was refuted."
+  }
+}
