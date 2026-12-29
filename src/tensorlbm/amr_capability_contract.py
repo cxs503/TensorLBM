@@ -15,7 +15,7 @@ from typing import Literal, Mapping
 LatticeName = Literal["D2Q9", "D3Q19", "D3Q27"]
 PhysicsName = Literal["single_phase", "turbulence", "multiphase", "ibm", "curved_wall"]
 RefinementPath = Literal[
-    "adaptive_dynamic", "multigrid_static", "surface_shell", "multipatch_static", "common_module"
+    "adaptive_dynamic", "multigrid_static", "surface_shell", "multipatch_static", "common_module", "nested_shell"
 ]
 
 REQUIRED_FRONTEND_METADATA = (
@@ -41,6 +41,7 @@ _AUDITED_PATHS: tuple[RefinementPath, ...] = (
     "surface_shell",
     "multipatch_static",
     "common_module",
+    "nested_shell",
 )
 _AUDITED_LATTICES: tuple[LatticeName, ...] = ("D2Q9", "D3Q19", "D3Q27")
 _AUDITED_PHYSICS: tuple[PhysicsName, ...] = (
@@ -84,6 +85,12 @@ def _capability_for(
     # exchange for D3Q19 and D3Q27 via tensorlbm.amr_common.
     if path == "common_module":
         return _common_module_capability(lattice, physics)
+
+    # The nested_shell path is the 3-level nested body-fitted shell AMR
+    # (static_block_amr + sphere_amr_common); runtime certification lives in
+    # tensorlbm.amr_shell_contract and is fail-closed.
+    if path == "nested_shell":
+        return _nested_shell_capability(lattice, physics)
 
     # Paths other than common_module do not have D3Q27 mechanics.
     if lattice == "D3Q27":
@@ -199,6 +206,57 @@ def _common_module_capability(
     )
 
 
+def _nested_shell_capability(
+    lattice: LatticeName, physics: PhysicsName
+) -> LocalRefinementCapability:
+    """Capability for the 3-level nested body-fitted shell AMR path.
+
+    Mechanics exist for D3Q19/D3Q27 (``tensorlbm.static_block_amr``
+    ``NestedStaticBlockAMR3D`` with reflux-corrected 2:1 block exchange,
+    assembled by ``tensorlbm.sphere_amr_common``).  Like every other path the
+    static matrix stays withheld: certification requires the runtime to emit
+    the complete coupling metadata, one conservation check per refinement
+    interface, and checkpoint/resume bit-identity evidence
+    (``tensorlbm.amr_shell_contract.certify_shell_amr``).
+    """
+    if lattice not in ("D3Q19", "D3Q27"):
+        return LocalRefinementCapability(
+            "NO_IMPLEMENTATION",
+            WITHHELD_NO_IMPLEMENTATION_FOR_LATTICE,
+            None,
+            None,
+            f"nested_shell has no audited {lattice} implementation. "
+            "Supported lattices: D3Q19, D3Q27.",
+        )
+    mechanics_status = "AVAILABLE_MECHANICS_ONLY"
+    entrypoint = "tensorlbm.amr_shell_contract"
+    exchange_scheme = (
+        "reflux-corrected 2:1 nested block exchange (static_block_amr) with "
+        "runtime per-interface conservation ledger"
+    )
+    if physics != "single_phase":
+        return LocalRefinementCapability(
+            mechanics_status,
+            WITHHELD_NO_COUPLED_AMR_PHYSICS_CONTRACT,
+            entrypoint,
+            exchange_scheme,
+            "Nested shell mechanics exist, but no audited coupling, "
+            "geometry-update, exchange, or conservation/evidence contract "
+            "exists for this physics combination.",
+        )
+    return LocalRefinementCapability(
+        mechanics_status,
+        WITHHELD_REQUIRED_METADATA_NOT_EMITTED,
+        entrypoint,
+        exchange_scheme,
+        "Nested shell mechanics exist for "
+        f"{lattice}, but certification is fail-closed: the run must emit all "
+        "required frontend metadata, one conservation check per refinement "
+        "interface, and checkpoint/resume bit-identity evidence "
+        "(tensorlbm.amr_shell_contract.certify_shell_amr).",
+    )
+
+
 def local_refinement_capability_matrix() -> dict[
     RefinementPath, dict[LatticeName, dict[PhysicsName, LocalRefinementCapability]]
 ]:
@@ -251,8 +309,26 @@ def require_local_refinement_capability(
     return capability
 
 
+def require_nested_shell_capability(
+    evidence: object,
+) -> object:
+    """Fail-closed runtime certification for the nested shell path.
+
+    Unlike the static matrix (withheld for every path), the nested shell
+    frontend can be certified when the run itself emits the complete
+    metadata, per-interface conservation evidence and checkpoint
+    bit-identity.  Delegates to
+    ``tensorlbm.amr_shell_contract.certify_shell_amr``; any withheld gate
+    raises ``ShellAMRWithheldError``.
+    """
+    from .amr_shell_contract import certify_shell_amr
+
+    return certify_shell_amr(evidence)
+
+
 __all__ = [
     "LocalRefinementCapability",
+    "require_nested_shell_capability",
     "LocalRefinementWithheldError",
     "REQUIRED_FRONTEND_METADATA",
     "WITHHELD_REQUIRED_METADATA_NOT_EMITTED",
