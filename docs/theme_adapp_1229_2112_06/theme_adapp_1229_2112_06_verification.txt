@@ -1,0 +1,26 @@
+Verification record
+
+Code commit before evidence generation: 33b778024681ebb031ab0f0a4672486f2d31eb09
+
+1. Probe command (exit 1, expected because the predeclared accumulation gate failed):
+PYTHONPATH=src:. python3 tools/theme_adapp_1229_2112_06_bf16_long_horizon.py --output docs/theme_adapp_1229_2112_06/theme_adapp_1229_2112_06_results.json --markdown docs/theme_adapp_1229_2112_06/README.md
+
+2. Test command (exit 0):
+PYTHONPATH=src:. pytest -q tests/test_theme_adapp_1229_2112_06_bf16_long_horizon.py
+Result: 23 passed, 1 third-party deprecation warning. The tests assert the held-out failure rather than relaxing the threshold.
+
+3. Site gate (exit 0):
+Every added source, test, JSON, Markdown, and log file returned [].
+
+4. Key values injected from theme_adapp_1229_2112_06_results.json:
+cases=18
+all_pass=False
+failed_cases=[(8202, 320)]
+single_bf16_first_control_failure_step=40
+split_bf16_first_envelope_failure_step=None
+triple_bf16_first_limit_failure_step=None
+accumulation_first_limit_failure_step=320
+max_split_bf16_fp64_relative_l2=0.00099997430005760554
+max_split_bf16_fp32_relative_l2=0.00071933415101455543
+max_accumulation_delta_relative_l2=0.00065128298929383998
+max_triple_bf16_fp64_relative_l2=2.3179836304745085e-06
