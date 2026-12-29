@@ -32,6 +32,8 @@ order, ``f_col + s (f - f_col)`` for ``w f_col + s f``): ~1e-7 relative per step
 from __future__ import annotations
 
 import functools
+import math
+import numbers
 import os
 from dataclasses import dataclass, fields
 
@@ -182,13 +184,39 @@ def build_mats(tau: float, dtype=np.float32) -> tuple[np.ndarray, np.ndarray]:
     return P.astype(dtype), M.astype(dtype)
 
 
+def _validate_tau(tau: float | torch.Tensor) -> None:
+    """Reject relaxation times outside the physical, finite scalar contract.
+
+    Validation reads a detached value only; the original tensor is returned to the
+    caller unchanged so a valid 0-dim ``tau`` keeps its autograd connection.
+    """
+    if isinstance(tau, torch.Tensor):
+        if tau.ndim != 0:
+            raise ValueError("tau must be a scalar or 0-dim tensor")
+        if tau.dtype == torch.bool or tau.is_complex():
+            raise ValueError("tau must be real-valued")
+        value = tau.detach()
+        if not bool(torch.isfinite(value)) or not bool(value > 0.5):
+            raise ValueError("tau must be finite and greater than 0.5")
+        return
+    if isinstance(tau, bool) or not isinstance(tau, numbers.Real):
+        raise ValueError("tau must be a real scalar or 0-dim tensor")
+    value = float(tau)
+    if not math.isfinite(value) or value <= 0.5:
+        raise ValueError("tau must be finite and greater than 0.5")
+
+
 def moment_matrices(
     tau: float | torch.Tensor,
     *,
     dtype: torch.dtype = torch.float32,
     device: str | torch.device = "cpu",
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """``(P, M)`` on *device* / *dtype*; a 0-dim tensor *tau* keeps ``M`` (hence the step) graph-connected."""
+    """``(P, M)`` on *device* / *dtype*; a 0-dim tensor *tau* keeps ``M`` (hence the step) graph-connected.
+
+    ``tau`` must be a finite real scalar strictly greater than 0.5.
+    """
+    _validate_tau(tau)
     np_dtype = np.float64 if dtype == torch.float64 else np.float32
     P_np, M_np = build_mats(1.0, np_dtype)
     P = torch.from_numpy(P_np).to(dtype=dtype, device=device)
@@ -257,6 +285,7 @@ class GemmKernels:
 
 @functools.lru_cache(maxsize=64)
 def _kernels_cached(tau: float, dtype: torch.dtype, device: torch.device) -> GemmKernels:
+    _validate_tau(tau)
     P, M = build_mats(tau, np.float64 if dtype == torch.float64 else np.float32)
     return GemmKernels(
         P=torch.from_numpy(P).to(dtype=dtype, device=device),
@@ -279,8 +308,9 @@ def kernels(
     dtype: torch.dtype = torch.float32,
     device: str | torch.device = "cpu",
 ) -> GemmKernels:
-    """Constants for *tau*; a tensor *tau* yields a graph-connected ``M`` (no caching)."""
+    """Constants for finite *tau* > 0.5; a tensor *tau* yields a graph-connected ``M`` (no caching)."""
     if not isinstance(tau, torch.Tensor):
+        _validate_tau(tau)
         return _kernels_cached(float(tau), dtype, torch.device(device))
     P, M = moment_matrices(tau, dtype=dtype, device=device)
     base = _kernels_cached(1.0, dtype, torch.device(device))
@@ -813,6 +843,8 @@ def differentiable_step_gemm(
 
     Same phase order and the same three soft operators as the production chain (collide → soft
     NoDynamics mix → periodic streaming → walls → inlet → outlet → probe → soft bounce-back).
+    ``tau`` must be a finite real scalar strictly greater than 0.5; a 0-dim tensor keeps its
+    autograd connection.
     The solid is given either as a boolean *mask* (hard, ``s = mask``) or by its fluid weight
     ``w(x)``: ``weight`` directly (evaluate the SDF once per window and let the steps share it; a
     weight that requires grad keeps its gradient) or as a :class:`SoftGeometry` whose
