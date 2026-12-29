@@ -3540,6 +3540,12 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             ).split()[:2]
             self.assertEqual(mode, row["git_mode"])
             original = destination.read_bytes()
+            for follow_up in reversed(row.get("follow_up_path_only_edits", [])):
+                self.assertEqual(original.count(follow_up["new"].encode()), 1)
+                self.assertTrue((REPO / follow_up["ledger"]).is_file())
+                original = original.replace(follow_up["new"].encode(), follow_up["old"].encode())
+                self.assertEqual(len(original), follow_up["previous_size_bytes"])
+                self.assertEqual(hashlib.sha256(original).hexdigest(), follow_up["previous_sha256"])
             if row["byte_identical"]:
                 self.assertEqual(blob, row["original_git_blob"])
             else:

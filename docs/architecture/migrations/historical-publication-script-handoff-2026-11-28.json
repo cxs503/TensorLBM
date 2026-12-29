@@ -102,13 +102,22 @@
       "original_git_blob": "d8eadb3874071c11bf292d118af60fca16468699",
       "original_sha256": "ed6baaef0029ba034a0c34675316d42c8ab1ade3d66e9286aba00cfb948ad97b",
       "size_bytes": 3843,
-      "current_sha256": "ab15f7757994f52fb7433cbe3cbda5e13b97b43302a9b3764baa57f82d6af4c3",
-      "current_size_bytes": 4073,
+      "current_sha256": "3c03131cff435302d4ff3aee941dc77c1d5a3f117e334173cc2d5aa92e12da6b",
+      "current_size_bytes": 4115,
       "byte_identical": false,
       "path_only_edit": {
         "old": "# CASE-COUETTE-2D 第2轮·调研结合 — 交付总结（m18637）\n",
         "new": "# CASE-COUETTE-2D 第2轮·调研结合 — 交付总结（m18637）\n\n> Repository layout note (2026-11-28): [current historical report helper and input limitations](../development/audit/m18637/README.md). The original report below is retained. No fresh scientific acceptance or remote publication.\n"
-      }
+      },
+      "follow_up_path_only_edits": [
+        {
+          "old": "scripts/register_oss_solution_couette_2d.py",
+          "new": "development/audit/historical_platform_publication/register_oss_solution_couette_2d.py",
+          "previous_sha256": "ab15f7757994f52fb7433cbe3cbda5e13b97b43302a9b3764baa57f82d6af4c3",
+          "previous_size_bytes": 4073,
+          "ledger": "docs/architecture/migrations/historical-oss-registrars-2026-12-29.json"
+        }
+      ]
     }
   ],
   "unchanged_related_assets_at_migration": [
