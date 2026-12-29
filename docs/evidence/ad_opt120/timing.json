@@ -1,0 +1,85 @@
+{
+ "ad": {
+  "L": 120.0,
+  "ad_bwd_s": 17.080017579020932,
+  "ad_fwd_s": 21.343669146008324,
+  "ad_s": 38.423686725029256,
+  "ad_step_s": 1.921184336251463,
+  "peak_rss_mb_max": 18631.43359375,
+  "peak_rss_mb_min": 8356.484375,
+  "threads": 37,
+  "window": 20,
+  "world_size": 16
+ },
+ "batch": {
+  "affinity_cpus": 592,
+  "batch": "fast",
+  "mem_total_gb_decimal": 525.337152,
+  "mem_total_kb": 525337152,
+  "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+ },
+ "fast": {
+  "L": 120.0,
+  "P": 16,
+  "bbox_cells": 67952,
+  "cpus": [
+   37
+  ],
+  "eps": 0.5,
+  "finite": true,
+  "fx_last": 1.6951904296875,
+  "fx_max_tail": 1.6951904296875,
+  "fx_mean_tail": 1.6951904296875,
+  "fx_min_tail": 1.6951904296875,
+  "grid": [
+   252,
+   252,
+   720
+  ],
+  "init": "rest",
+  "mlups": 104.583,
+  "ms_min": 258.273,
+  "ms_per_step": 437.192,
+  "n_cells": 45722880,
+  "nzl": [
+   15,
+   16
+  ],
+  "pin": "numa",
+  "r_over_l": 0.058343056589365005,
+  "re": 1000.0,
+  "setup_s_max": 3.2,
+  "steps": 200,
+  "stream": "slice",
+  "tag": "opt120_time_baseline_r1",
+  "tau": 0.5216,
+  "threads": [
+   37
+  ],
+  "torch": "2.9.1+cpu",
+  "u_in": 0.06,
+  "wall_s": 101.6,
+  "warm": 0
+ },
+ "fast_stability": {
+  "criterion": {
+   "blocks": 4,
+   "max_adjacent_block_change_rel": 0.01,
+   "max_linear_r2": 0.25,
+   "tail_fraction": 0.2
+  },
+  "last_fx": 1.6951904,
+  "mean_cd": null,
+  "mean_fx": 30.263799227272727,
+  "reason": "fewer than 16 samples in the last 20% of steps",
+  "stable": null,
+  "status": "not_assessed",
+  "window": {
+   "first_step": 60,
+   "last_step": 200,
+   "n_samples": 8,
+   "start_step_exclusive": 40.0
+  }
+ },
+ "schema": "tensorlbm-suboff-opt120-evidence/1"
+}
