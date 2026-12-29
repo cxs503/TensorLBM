@@ -1,0 +1,390 @@
+{
+  "schema": "suboff-accuracy-x88-inverse-form-factor/v1",
+  "generated_utc": "2026-12-29T19:52:13.965330+00:00",
+  "status": "mathematical_uncertainty_audit",
+  "physical_validation": false,
+  "cfd_validation": false,
+  "stationarity": "not_applicable_no_solver_run",
+  "ct_normalization": "coefficient-only inverse conversion; no force or area normalization performed",
+  "provenance": {
+    "tool": {
+      "path": "tools/suboff_accuracy/x88_inverse_form_factor.py",
+      "sha256": "4c9d83e73d1506c27fc0d36b53b81aa362f0757c35293f2eb9647b09e68f9ea3"
+    },
+    "x56_baseline": {
+      "path": "tools/suboff_accuracy/x56_ittc_adversarial.py",
+      "sha256": "cb0dd398f2b48cab35d8baf272ebff5a28cb6211303decb06323f44d8180d710"
+    }
+  },
+  "design": {
+    "decision": "Whether first-order covariance propagation is adequate for inverse ITTC form-factor uncertainty at the frozen AFF-1 anchor.",
+    "alternative": "The exact inverse function evaluated by fixed-seed Monte Carlo is the reference for nonlinearity and interval coverage.",
+    "input_distribution": "Gaussian-copula lognormal with equal arithmetic coefficients of variation for Re and C_T",
+    "cv_grid": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "correlation_grid": [
+      -0.5,
+      0.0,
+      0.5
+    ],
+    "samples_per_case": 200000,
+    "seed": 20261229,
+    "sample_evaluations": 1800000,
+    "std_relative_tolerance": 0.02,
+    "coverage_band_pct": [
+      94.5,
+      95.5
+    ],
+    "gradient_tolerance": 1e-10,
+    "roundtrip_tolerance": 1e-12,
+    "stopping_rule": "Fixed nine-case, 200000-sample design; no threshold changes after results."
+  },
+  "anchor": {
+    "Re_exact_from_case": 11647265.09120281,
+    "Re_frozen": 11647000.0,
+    "C_T_ref": 0.003142,
+    "sources": [
+      {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414"
+      },
+      {
+        "path": "docs/suboff_accuracy/SP0_analysis.json",
+        "sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723"
+      }
+    ],
+    "C_F": 0.0029220940438586395,
+    "form_factor": 1.075256289784217,
+    "gradient": {
+      "C_F": 0.0029220940438586395,
+      "form_factor": 1.075256289784217,
+      "dform_dRe": 1.5828096375911295e-08,
+      "dform_dCT": 342.2203341133727,
+      "dform_dRe_richardson": 1.582809637561673e-08,
+      "dform_dCT_richardson": 342.220334113374,
+      "decimal": {
+        "C_F": "0.00292209404385863975016258637206725221151311302734280004350493",
+        "dC_F_dRe": "-4.30141042513247080499677427924631658073045514846902286777274E-11",
+        "form_factor": "1.07525628978421692628864790258709679523497168695974222301498",
+        "dform_dRe": "1.58280963759112953426216108992205267044019812248781497709771E-8",
+        "dform_dCT": "342.220334113372687853748463725708093593948630846794505011379"
+      },
+      "relative_errors": {
+        "form_factor_decimal": 1.2099877804034462e-16,
+        "dform_dRe_decimal": 2.12242493072849e-17,
+        "dform_dCT_decimal": 3.786745258830741e-17,
+        "dform_dRe_richardson": 1.8610300732268196e-11,
+        "dform_dCT_richardson": 3.820341760771766e-15
+      },
+      "max_relative_error": 1.8610300732268196e-11,
+      "pass": true
+    },
+    "x56_baseline": {
+      "x56_implied_form_factor": 1.075256289784217,
+      "x56_roundtrip_CT": 0.003142,
+      "form_factor_relative_difference": 0.0,
+      "roundtrip_relative_error": 0.0,
+      "pass": true
+    }
+  },
+  "cases": [
+    {
+      "cv": 0.01,
+      "correlation": -0.5,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 116470.0,
+        "sigma_CT": 3.142e-05,
+        "correlation": -0.5,
+        "variance": 9.919376283145635e-05,
+        "std": 0.009959606560073362,
+        "std_relative_pct": 0.9262542014120243,
+        "ci95_low": 1.0557358196262845,
+        "ci95_high": 1.0947767599421496
+      },
+      "monte_carlo": {
+        "mean": 1.0752009559992068,
+        "std": 0.009973709184392035,
+        "std_relative_difference": 0.001415982070537682,
+        "q025": 1.055761976413398,
+        "q975": 1.094889373373718,
+        "min": 1.0313365442904203,
+        "max": 1.1215424197602248,
+        "covered": 189909,
+        "coverage_pct": 94.9545,
+        "max_roundtrip_relative_error": 1.440307105176114e-16
+      },
+      "pass": true
+    },
+    {
+      "cv": 0.01,
+      "correlation": 0.0,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 116470.0,
+        "sigma_CT": 3.142e-05,
+        "correlation": 0.0,
+        "variance": 0.00011901609516718973,
+        "std": 0.010909449810471183,
+        "std_relative_pct": 1.0145906528629092,
+        "ci95_low": 1.0538741610645461,
+        "ci95_high": 1.096638418503888
+      },
+      "monte_carlo": {
+        "mean": 1.0751906637713775,
+        "std": 0.010908796744411893,
+        "std_relative_difference": 5.986241933694192e-05,
+        "q025": 1.053915772821558,
+        "q975": 1.0967940750378562,
+        "min": 1.0270276026725857,
+        "max": 1.1252066725730934,
+        "covered": 189883,
+        "coverage_pct": 94.9415,
+        "max_roundtrip_relative_error": 1.4342536228475952e-16
+      },
+      "pass": true
+    },
+    {
+      "cv": 0.01,
+      "correlation": 0.5,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 116470.0,
+        "sigma_CT": 3.142e-05,
+        "correlation": 0.5,
+        "variance": 0.00013883842750292313,
+        "std": 0.011782971929989613,
+        "std_relative_pct": 1.0958291564473641,
+        "ci95_low": 1.052162089170591,
+        "ci95_high": 1.0983504903978432
+      },
+      "monte_carlo": {
+        "mean": 1.0751946036941118,
+        "std": 0.011773356490808021,
+        "std_relative_difference": 0.0008160453269958599,
+        "q025": 1.052373576878139,
+        "q975": 1.098536589596904,
+        "min": 1.0226273572512032,
+        "max": 1.1265832041338326,
+        "covered": 189999,
+        "coverage_pct": 94.9995,
+        "max_roundtrip_relative_error": 1.4366001225485684e-16
+      },
+      "pass": true
+    },
+    {
+      "cv": 0.05,
+      "correlation": -0.5,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 582350.0,
+        "sigma_CT": 0.0001571,
+        "correlation": -0.5,
+        "variance": 0.002479844070786408,
+        "std": 0.04979803280036681,
+        "std_relative_pct": 4.631271007060121,
+        "ci95_low": 0.9776539389945538,
+        "ci95_high": 1.1728586405738803
+      },
+      "monte_carlo": {
+        "mean": 1.0746302068927458,
+        "std": 0.0498388205469692,
+        "std_relative_difference": 0.0008190634109163254,
+        "q025": 0.9801280971976053,
+        "q975": 1.1756052785164532,
+        "min": 0.8719476378281794,
+        "max": 1.3256408615320565,
+        "covered": 190025,
+        "coverage_pct": 95.0125,
+        "max_roundtrip_relative_error": 1.5241287988466148e-16
+      },
+      "pass": true
+    },
+    {
+      "cv": 0.05,
+      "correlation": 0.0,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 582350.0,
+        "sigma_CT": 0.0001571,
+        "correlation": 0.0,
+        "variance": 0.002975402379179743,
+        "std": 0.05454724905235591,
+        "std_relative_pct": 5.072953264314545,
+        "ci95_low": 0.9683456461858628,
+        "ci95_high": 1.1821669333825713
+      },
+      "monte_carlo": {
+        "mean": 1.074760138253599,
+        "std": 0.05452686334123523,
+        "std_relative_difference": 0.00037372574189972784,
+        "q025": 0.9716226227554186,
+        "q975": 1.185866588287166,
+        "min": 0.8538625341167165,
+        "max": 1.3475478351473749,
+        "covered": 190011,
+        "coverage_pct": 95.0055,
+        "max_roundtrip_relative_error": 1.5163842096974984e-16
+      },
+      "pass": true
+    },
+    {
+      "cv": 0.05,
+      "correlation": 0.5,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 582350.0,
+        "sigma_CT": 0.0001571,
+        "correlation": 0.5,
+        "variance": 0.003470960687573078,
+        "std": 0.05891485964994806,
+        "std_relative_pct": 5.479145782236821,
+        "ci95_low": 0.9597852867160868,
+        "ci95_high": 1.1907272928523474
+      },
+      "monte_carlo": {
+        "mean": 1.0749619877555043,
+        "std": 0.05887315504201267,
+        "std_relative_difference": 0.0007078792715995176,
+        "q025": 0.9645216163173428,
+        "q975": 1.1953052616407853,
+        "min": 0.8357377091027048,
+        "max": 1.355615560632256,
+        "covered": 190089,
+        "coverage_pct": 95.0445,
+        "max_roundtrip_relative_error": 1.5044626974986637e-16
+      },
+      "pass": true
+    },
+    {
+      "cv": 0.1,
+      "correlation": -0.5,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 1164700.0,
+        "sigma_CT": 0.0003142,
+        "correlation": -0.5,
+        "variance": 0.009919376283145633,
+        "std": 0.09959606560073361,
+        "std_relative_pct": 9.262542014120243,
+        "ci95_low": 0.8800515882048906,
+        "ci95_high": 1.2704609913635436
+      },
+      "monte_carlo": {
+        "mean": 1.0731381569608944,
+        "std": 0.09951339939175365,
+        "std_relative_difference": 0.0008300148051165431,
+        "q025": 0.8910862453202284,
+        "q975": 1.2810311301482946,
+        "min": 0.7055409057855786,
+        "max": 1.6279036510289258,
+        "covered": 190281,
+        "coverage_pct": 95.1405,
+        "max_roundtrip_relative_error": 1.5676977774193836e-16
+      },
+      "pass": true
+    },
+    {
+      "cv": 0.1,
+      "correlation": 0.0,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 1164700.0,
+        "sigma_CT": 0.0003142,
+        "correlation": 0.0,
+        "variance": 0.011901609516718972,
+        "std": 0.10909449810471182,
+        "std_relative_pct": 10.14590652862909,
+        "ci95_low": 0.8614350025875087,
+        "ci95_high": 1.2890775769809255
+      },
+      "monte_carlo": {
+        "mean": 1.0738481719704691,
+        "std": 0.10897953236150319,
+        "std_relative_difference": 0.0010538179762125215,
+        "q025": 0.8757342158276438,
+        "q975": 1.3035005838148475,
+        "min": 0.6765576626308119,
+        "max": 1.6824537653508855,
+        "covered": 190257,
+        "coverage_pct": 95.1285,
+        "max_roundtrip_relative_error": 1.565304820824713e-16
+      },
+      "pass": true
+    },
+    {
+      "cv": 0.1,
+      "correlation": 0.5,
+      "delta": {
+        "form_factor": 1.075256289784217,
+        "dform_dRe": 1.5828096375911295e-08,
+        "dform_dCT": 342.2203341133727,
+        "sigma_Re": 1164700.0,
+        "sigma_CT": 0.0003142,
+        "correlation": 0.5,
+        "variance": 0.013883842750292311,
+        "std": 0.11782971929989612,
+        "std_relative_pct": 10.958291564473642,
+        "ci95_low": 0.8443142836479566,
+        "ci95_high": 1.3061982959204776
+      },
+      "monte_carlo": {
+        "mean": 1.0747044471651626,
+        "std": 0.11779235250019368,
+        "std_relative_difference": 0.00031712542408197957,
+        "q025": 0.8629480332005129,
+        "q975": 1.3243045182464788,
+        "min": 0.6481919407790384,
+        "max": 1.702051652789387,
+        "covered": 190288,
+        "coverage_pct": 95.144,
+        "max_roundtrip_relative_error": 1.537323976753468e-16
+      },
+      "pass": true
+    }
+  ],
+  "checks": {
+    "gradient": true,
+    "x56_baseline_roundtrip": true,
+    "monte_carlo_std": true,
+    "delta_interval_coverage": true,
+    "sample_roundtrip": true,
+    "correlation_sign": true
+  },
+  "summary": {
+    "case_count": 9,
+    "passed_cases": 9,
+    "max_gradient_relative_error": 1.8610300732268196e-11,
+    "max_monte_carlo_std_relative_difference": 0.001415982070537682,
+    "coverage_min_pct": 94.9415,
+    "coverage_max_pct": 95.144,
+    "max_sample_roundtrip_relative_error": 1.5676977774193836e-16,
+    "correlation_monotonic": true,
+    "overall_pass": true
+  },
+  "interpretation_limits": [
+    "The CV/correlation grid is a declared mathematical uncertainty scenario, not a measurement of experimental input uncertainty.",
+    "The Monte Carlo reference shares the exact inverse formula; it tests propagation nonlinearity, not the ITTC correlation itself.",
+    "No solver, force history, stationarity analysis, grid study, or physical C_T accuracy assessment is performed.",
+    "The experimental reference remains an in-repository transcription and is not independently re-transcribed here."
+  ]
+}

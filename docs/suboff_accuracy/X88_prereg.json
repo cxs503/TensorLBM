@@ -1,0 +1,59 @@
+{
+  "lane": "X88",
+  "hypothesis": {
+    "H1_reproduction_gate": "X82 --check can return pass=true while reproduction.pass=false because check_evidence compares stable payloads but does not require reproduction success.",
+    "H2_source_semantics": "X82 binds the source file by a recorded hash but does not enforce run identity, design counts, normalization metadata, or stationarity/scope consistency.",
+    "H3_group_semantics": "X82 summarize_groups trusts derived booleans/probabilities and group multiplicity, so positive u_in, inconsistent CI flags, inconsistent rank probabilities, or duplicate/missing group keys can preserve hypothesis passes.",
+    "H4_report_semantics": "X82 --check ignores the Markdown report and the JSON parser accepts duplicate keys, allowing report tampering or ambiguous evidence to pass."
+  },
+  "predicted_sign": {
+    "H1": "false-accept: X82 pass=true with reproduction.pass=false",
+    "H2": "false-accept: regenerated X82 evidence remains pass=true after source metadata drift",
+    "H3": "false-accept: X82 hypothesis flags remain true after semantic group mutation",
+    "H4": "false-accept: X82 pass=true after Markdown tamper or duplicate-key insertion"
+  },
+  "predicted_magnitude": {
+    "mutation_classes": 14,
+    "x82_false_pass_classes_min": 10,
+    "x88_reject_classes": 14,
+    "x88_unexpected_crashes": 0,
+    "baseline_elasticity_rows": 126,
+    "baseline_bootstrap_groups": 36,
+    "baseline_hypothesis_checks": 5,
+    "pytest_min": 30
+  },
+  "distinguishing_experiment": "Apply 14 predeclared single-defect mutations to isolated copies of the real X82 source/evidence/group/report objects. For each, execute the actual X82 build_evidence/check_evidence or summarize_groups path and record its boolean outcome; then run the independent X88 strict validator on the same mutated object. No solver step or remote job is used.",
+  "falsification_condition": {
+    "H1": "No reproduced case has X82 pass=true with reproduction.pass=false.",
+    "H2": "Fewer than three source-metadata mutations preserve X82 pass=true after regeneration.",
+    "H3": "Fewer than four group-semantic mutations preserve the relevant X82 hypothesis pass.",
+    "H4": "X82 detects the Markdown tamper or duplicate key, or X88 accepts any predeclared mutation.",
+    "overall": "X82 false-pass classes <6, X88 rejects <14/14, or X88 has any unexpected crash."
+  },
+  "planned_runs": [
+    {
+      "run_id": "x88_local_contract_audit_v1",
+      "kind": "container-only deterministic JSON/pytest audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "mutations": 14
+    }
+  ],
+  "created_at": "2026-12-29T19:48:42.419900+00:00",
+  "updates": [
+    {
+      "timestamp": "2026-12-29T19:53:11.015393+00:00",
+      "run_id": "x88_inverse_local_v1",
+      "outcome": "confirmed_for_scoped_mathematical_audit",
+      "passed_cases": 9,
+      "case_count": 9,
+      "max_gradient_relative_error": 1.8610300732268196e-11,
+      "max_monte_carlo_std_relative_difference": 0.001415982070537682,
+      "coverage_min_pct": 94.9415,
+      "coverage_max_pct": 95.144,
+      "max_sample_roundtrip_relative_error": 1.5676977774193836e-16,
+      "note": "All predeclared mathematical gates passed; no solver, stationarity, physical-validation, or remote-compute claim."
+    }
+  ]
+}
