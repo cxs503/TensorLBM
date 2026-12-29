@@ -42,8 +42,8 @@ from ._lattice3d_primitives import _copy_pieces, stream_permute, stream_shift_pi
 from .autograd_path import InletSpec, OutletSpec, WallSpec, apply_boundaries
 from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
-from .soft_geometry import SoftGeometry
 from .mixed_ad import mixed_mm
+from .soft_geometry import SoftGeometry
 
 
 def _smallk_mm(a, x, mode="float64"):
@@ -72,6 +72,7 @@ def _mm(a, x, mode="float64"):
             f"unknown TENSORLBM_GEMM_MM backend {backend!r} (expected one of {sorted(_MM_BACKENDS)})"
         ) from None
     return fn(a, x, mode)
+
 
 __all__ = [
     "C",
@@ -264,7 +265,12 @@ def kernels(
 # collision
 # --------------------------------------------------------------------------- #
 def collide_gemm(
-    f: torch.Tensor, P: torch.Tensor, M: torch.Tensor, *, split: bool = False, backward_precision: str = "float64"
+    f: torch.Tensor,
+    P: torch.Tensor,
+    M: torch.Tensor,
+    *,
+    split: bool = False,
+    backward_precision: str = "float64",
 ) -> torch.Tensor:
     """BGK collision of ``(19, nz, ny, nx)`` populations as GEMMs (functional, autograd-clean).
 
@@ -280,7 +286,11 @@ def collide_gemm(
     jx, jy, jz = rho_j[1], rho_j[2], rho_j[3]
     k = torch.stack([jx * jx, jy * jy, jz * jz, jx * jy, jx * jz, jy * jz]) / rho_j[0]
     if split:
-        f_col = f2 * M[0, 0] + _mm(M[:, 19:23], rho_j, backward_precision) + _mm(M[:, 23:], k, backward_precision)
+        f_col = (
+            f2 * M[0, 0]
+            + _mm(M[:, 19:23], rho_j, backward_precision)
+            + _mm(M[:, 23:], k, backward_precision)
+        )
     else:
         f_col = _mm(M, torch.cat([f2, rho_j, k]), backward_precision)
     return f_col.reshape(f.shape)
@@ -607,7 +617,12 @@ class _SoftStreamStep(torch.autograd.Function):
                 for q in range(19):
                     out[q][spec.dst[q]] += s_shift[q] * d[q]
         out = apply_boundaries_(
-            out, inlet=spec.inlet, outlet=spec.outlet, walls=spec.walls, k=spec.k, close_z=spec.close_z
+            out,
+            inlet=spec.inlet,
+            outlet=spec.outlet,
+            walls=spec.walls,
+            k=spec.k,
+            close_z=spec.close_z,
         )
         # the probe is saved as well: the box values enter the weight gradients, and a saved
         # output keeps its history, so double backward sees that dependence
@@ -689,9 +704,62 @@ class _SoftStreamStep(torch.autograd.Function):
                 gs = (gnb * po).sum(dim=0)
         return gf, gcol, gw, gs, gss, g_inlet, gw_full, None
 
+
 # --------------------------------------------------------------------------- #
 # the differentiable GEMM step
 # --------------------------------------------------------------------------- #
+_MRT_RATE_KEYS = ("s_e", "s_eps", "s_q", "s_pi")
+_CUMULANT_RATE_KEYS = ("omega_b", "omega_odd", "omega_even")
+
+
+def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
+    """Validate ``collision_rates`` for the MRT / cumulant collision options."""
+    if rates is None:
+        return {}
+    if not isinstance(rates, dict):
+        raise ValueError("collision_rates must be a dict")
+    unknown = set(rates) - set(allowed)
+    if unknown:
+        raise ValueError(f"unknown {collision} collision_rates keys: {sorted(unknown)}")
+    out = {}
+    for key, value in rates.items():
+        if isinstance(value, torch.Tensor):
+            if value.ndim != 0:
+                raise ValueError(f"{key} must be a scalar tensor or float")
+            if not bool(torch.isfinite(value.detach()).all()):
+                raise ValueError(f"{key} must be finite")
+        elif isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"{key} must be a scalar tensor or float")
+        elif not (value == value and abs(value) != float("inf")):
+            raise ValueError(f"{key} must be finite")
+        out[key] = value
+    return out
+
+
+def _collide_step(
+    f: torch.Tensor,
+    tau,
+    k,
+    *,
+    collision: str,
+    rates: dict,
+    form: str,
+    backward_precision: str,
+) -> torch.Tensor:
+    """Collision of :func:`differentiable_step_gemm` for the selected format."""
+    if collision == "bgk":
+        return collide_gemm(
+            f, k.P, k.M, split=form == "split", backward_precision=backward_precision
+        )
+    if collision == "mrt":
+        from .solver3d import collide_mrt3d_fused
+
+        return collide_mrt3d_fused(f, tau, **rates)
+    from .cumulant import collide_cumulant_d3q19
+
+    return collide_cumulant_d3q19(f, tau, **rates)
+
+
 def _post_stream_mix(
     out: torch.Tensor, f: torch.Tensor, f_col: torch.Tensor, plan: BandPlan
 ) -> None:
@@ -726,6 +794,8 @@ def differentiable_step_gemm(
     band: BandPlan | str = "auto",
     form: str = "split",
     backward_precision: str = "float64",
+    collision: str = "bgk",
+    collision_rates: dict[str, float | torch.Tensor] | None = None,
 ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
     """One autograd-clean D3Q19 BGK step in GEMM form — drop-in for :func:`tensorlbm.autograd_path.differentiable_step`.
 
@@ -742,18 +812,50 @@ def differentiable_step_gemm(
     (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of a backward at the ten
     moments per cell, ``"packed"`` is the single-GEMM form of the forward executor.
 
+    ``collision`` selects the collision operator: ``"bgk"`` (default, unchanged GEMM path),
+    ``"mrt"`` (:func:`tensorlbm.solver3d.collide_mrt3d_fused`, the single-GEMM relaxation matrix
+    ``R = M^-1 diag(s) M``) or ``"cumulant"`` (:func:`tensorlbm.cumulant.collide_cumulant_d3q19`).
+    The streaming, band / soft-solid and boundary phases are shared, so ``tau`` and any 0-dim tensor
+    rate in ``collision_rates`` (MRT: ``s_e``, ``s_eps``, ``s_q``, ``s_pi``; cumulant: ``omega_b``,
+    ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients.  ``form`` applies to
+    the BGK collision only (``"packed"`` with a non-BGK collision raises).
+
     Returns the stepped distribution; with ``return_probe=True`` the pair ``(f_new, f_probe)`` where
     the probe is the post-stream / post-boundary / pre-bounce-back state — the sampling point for
     :func:`soft_force` (or :func:`tensorlbm.autograd_path.obstacle_force` with ``1 - w``, same value).
     """
     if collide is not None:
-        raise ValueError("the GEMM step is BGK; pass collide=None")
+        raise ValueError("pass collide=None; select the built-in operator with collision=")
     if mask is not None and (soft is not None or weight is not None):
         raise ValueError("pass either mask (hard solid) or a soft solid weight, not both")
     if form not in ("split", "packed"):
         raise ValueError(f"form must be 'split' or 'packed', got {form!r}")
+    if collision not in ("bgk", "mrt", "cumulant"):
+        raise ValueError(f"collision must be 'bgk', 'mrt' or 'cumulant', got {collision!r}")
+    if collision == "bgk":
+        if collision_rates is not None:
+            raise ValueError(
+                "collision_rates is only accepted for the 'mrt' and 'cumulant' collisions"
+            )
+        rates: dict = {}
+    elif collision == "mrt":
+        rates = _collision_rates(collision_rates, _MRT_RATE_KEYS, "MRT")
+    else:
+        rates = _collision_rates(collision_rates, _CUMULANT_RATE_KEYS, "cumulant")
+    if collision != "bgk" and form == "packed":
+        raise ValueError(
+            "form='packed' selects the BGK GEMM form; use form='split' with collision="
+        )
     k = kernels(tau, dtype=f.dtype, device=f.device)
-    f_col = collide_gemm(f, k.P, k.M, split=form == "split", backward_precision=backward_precision)
+    f_col = _collide_step(
+        f,
+        tau,
+        k,
+        collision=collision,
+        rates=rates,
+        form=form,
+        backward_precision=backward_precision,
+    )
     w = None
     if weight is not None:
         w = weight.to(dtype=f.dtype, device=f.device)

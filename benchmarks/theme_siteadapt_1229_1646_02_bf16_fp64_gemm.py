@@ -1,0 +1,232 @@
+"""Reproducible equivalence and microbenchmark for BF16 GEMM with FP64 accumulation."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import statistics
+import time
+from pathlib import Path
+
+import torch
+
+from tensorlbm.kernels import theme_siteadapt_1229_1646_02_bf16_fp64_gemm as op
+
+SCHEMA = "tensorlbm.bf16_fp64_equivalence.v1"
+SHAPES = [
+    (1, 1, 1),
+    (3, 7, 5),
+    (7, 19, 11),
+    (19, 31, 13),
+    (31, 128, 17),
+    (33, 19, 7),
+    (5, 129, 3),
+    (8, 257, 4),
+    (19, 19, 19),
+    (2, 31, 1),
+    (4, 128, 9),
+    (6, 63, 8),
+]
+
+
+def _inputs(shape: tuple[int, int, int]) -> tuple[torch.Tensor, torch.Tensor, int]:
+    M, K, N = shape
+    seed = 7 + 1000 * M + 31 * K + N
+    torch.manual_seed(seed)
+    A = torch.randn(M, K, dtype=torch.float64)
+    X = torch.randn(K, N, dtype=torch.float64)
+    return A, X, seed
+
+
+def _measure(A: torch.Tensor, X: torch.Tensor, k_chunk: int, repeats: int) -> list[float]:
+    op.bf16_forward_fp64_mm(A, X, k_chunk=k_chunk)
+    samples: list[float] = []
+    for _ in range(repeats):
+        start = time.perf_counter()
+        op.bf16_forward_fp64_mm(A, X, k_chunk=k_chunk)
+        samples.append((time.perf_counter() - start) * 1000.0)
+    return samples
+
+
+def run_benchmark(
+    out_path: Path,
+    *,
+    threads: int = 1,
+    repeats: int = 5,
+    k_chunk: int = 17,
+) -> dict[str, object]:
+    if repeats < 1:
+        raise ValueError("repeats must be positive")
+    torch.set_num_threads(threads)
+    rows: list[dict[str, object]] = []
+    for shape in SHAPES:
+        A64, X64, seed = _inputs(shape)
+        A = A64.to(torch.bfloat16)
+        X = X64.to(torch.bfloat16)
+        got = op.bf16_forward_fp64_mm(A64, X64, k_chunk=k_chunk)
+        ref_accumulation = op.fsum_reference(A, X)
+        ref_forward = torch.mm(A64, X64)
+        error = op.relative_max_error(got, ref_accumulation)
+        forward_error = op.relative_max_error(got, ref_forward)
+        max_abs_error = float((got - ref_accumulation).abs().max())
+        reference_max_abs = float(ref_accumulation.abs().max())
+        samples_ms = _measure(A64, X64, k_chunk, repeats)
+        rows.append(
+            {
+                "shape": list(shape),
+                "seed": seed,
+                "relative_max_error": error,
+                "bf16_forward_relative_max_error": forward_error,
+                "max_abs_error": max_abs_error,
+                "reference_max_abs": reference_max_abs,
+                "median_ms": statistics.median(samples_ms),
+                "samples_ms": samples_ms,
+                "passed": (error <= op.FP64_REL_TOL and forward_error <= op.BF16_FORWARD_REL_TOL),
+            }
+        )
+    report: dict[str, object] = {
+        "schema": SCHEMA,
+        "operator": "bf16_forward_fp64_mm",
+        "timed_operator": "bf16_forward_fp64_mm",
+        "torch_version": str(torch.__version__),
+        "threads": threads,
+        "repeats": repeats,
+        "k_chunk": k_chunk,
+        "relative_tolerance": op.FP64_REL_TOL,
+        "bf16_forward_relative_tolerance": op.BF16_FORWARD_REL_TOL,
+        "shape_count": len(rows),
+        "max_relative_max_error": max(float(row["relative_max_error"]) for row in rows),
+        "max_bf16_forward_relative_max_error": max(
+            float(row["bf16_forward_relative_max_error"]) for row in rows
+        ),
+        "passed": all(bool(row["passed"]) for row in rows),
+        "rows": rows,
+    }
+    validate_report(report, expected_repeats=repeats)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, indent=1, allow_nan=False) + "\n", encoding="utf-8")
+    return report
+
+
+def validate_report(report: dict[str, object], *, expected_repeats: int = 5) -> None:
+    """Fail closed on missing rows, inconsistent summaries, or relaxed gates."""
+
+    if report.get("schema") != SCHEMA:
+        raise ValueError("unexpected report schema")
+    if report.get("operator") != "bf16_forward_fp64_mm":
+        raise ValueError("unexpected operator")
+    if report.get("timed_operator") != "bf16_forward_fp64_mm":
+        raise ValueError("unexpected timed operator")
+    for key in ("threads", "repeats", "k_chunk"):
+        value = report.get(key)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            raise ValueError(f"{key} must be a positive integer")
+    if report.get("repeats") != expected_repeats:
+        raise ValueError("report repeats does not match expected_repeats")
+    if report.get("relative_tolerance") != op.FP64_REL_TOL:
+        raise ValueError("relative tolerance was changed")
+    if report.get("bf16_forward_relative_tolerance") != op.BF16_FORWARD_REL_TOL:
+        raise ValueError("BF16 forward tolerance was changed")
+    rows = report.get("rows")
+    if not isinstance(rows, list) or len(rows) != len(SHAPES):
+        raise ValueError("report must contain every declared shape")
+    if report.get("shape_count") != len(SHAPES):
+        raise ValueError("shape_count does not match rows")
+    errors: list[float] = []
+    for expected_shape, row in zip(SHAPES, rows):
+        if not isinstance(row, dict) or row.get("shape") != list(expected_shape):
+            raise ValueError("shape order or values do not match the declared grid")
+        error = row.get("relative_max_error")
+        forward_error = row.get("bf16_forward_relative_max_error")
+        max_abs_error = row.get("max_abs_error")
+        reference_max_abs = row.get("reference_max_abs")
+        samples = row.get("samples_ms")
+        if not isinstance(error, (int, float)) or not math.isfinite(float(error)):
+            raise ValueError("relative_max_error must be finite")
+        if not isinstance(forward_error, (int, float)) or not math.isfinite(float(forward_error)):
+            raise ValueError("bf16_forward_relative_max_error must be finite")
+        if not isinstance(max_abs_error, (int, float)) or not math.isfinite(float(max_abs_error)):
+            raise ValueError("max_abs_error must be finite")
+        if not isinstance(reference_max_abs, (int, float)) or not math.isfinite(
+            float(reference_max_abs)
+        ):
+            raise ValueError("reference_max_abs must be finite")
+        if float(reference_max_abs) <= 0.0:
+            raise ValueError("reference_max_abs must be positive")
+        if not math.isclose(
+            float(error),
+            float(max_abs_error) / float(reference_max_abs),
+            rel_tol=1e-12,
+            abs_tol=0.0,
+        ):
+            raise ValueError("relative error is inconsistent with raw maxima")
+        if not isinstance(samples, list) or len(samples) != expected_repeats:
+            raise ValueError("timing sample count does not match repeats")
+        if any(
+            not isinstance(value, (int, float)) or not math.isfinite(float(value))
+            for value in samples
+        ):
+            raise ValueError("timing samples must be finite")
+        median = row.get("median_ms")
+        if not isinstance(median, (int, float)) or not math.isclose(
+            float(median),
+            statistics.median(float(value) for value in samples),
+            rel_tol=0.0,
+            abs_tol=0.0,
+        ):
+            raise ValueError("median timing does not match raw samples")
+        if float(error) > op.FP64_REL_TOL:
+            raise ValueError("a shape failed the FP64 accumulation gate")
+        if float(forward_error) > op.BF16_FORWARD_REL_TOL:
+            raise ValueError("a shape failed the BF16 forward gate")
+        if row.get("passed") is not True:
+            raise ValueError("a shape failed the predeclared error gate")
+        errors.append(float(error))
+    summary = report.get("max_relative_max_error")
+    if not isinstance(summary, (int, float)) or not math.isclose(
+        float(summary), max(errors), rel_tol=0.0, abs_tol=0.0
+    ):
+        raise ValueError("summary error does not match row errors")
+    forward_summary = report.get("max_bf16_forward_relative_max_error")
+    forward_errors = [float(row["bf16_forward_relative_max_error"]) for row in rows]
+    if not isinstance(forward_summary, (int, float)) or not math.isclose(
+        float(forward_summary), max(forward_errors), rel_tol=0.0, abs_tol=0.0
+    ):
+        raise ValueError("BF16 forward summary does not match row errors")
+    if report.get("passed") is not True:
+        raise ValueError("overall passed flag is not true")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument("--k-chunk", type=int, default=17)
+    args = parser.parse_args()
+    report = run_benchmark(
+        args.out,
+        threads=args.threads,
+        repeats=args.repeats,
+        k_chunk=args.k_chunk,
+    )
+    print(
+        json.dumps(
+            {
+                "out": str(args.out),
+                "shape_count": report["shape_count"],
+                "max_relative_max_error": report["max_relative_max_error"],
+                "max_bf16_forward_relative_max_error": report[
+                    "max_bf16_forward_relative_max_error"
+                ],
+                "passed": report["passed"],
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

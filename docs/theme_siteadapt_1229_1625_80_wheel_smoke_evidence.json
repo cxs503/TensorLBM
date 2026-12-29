@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "duration_s": 4.257288940250874,
+      "metrics": {
+        "numpy_version": "2.4.6",
+        "public_api_ok": true,
+        "public_api_symbols": [
+          "equilibrium",
+          "macroscopic",
+          "collide_bgk",
+          "stream"
+        ],
+        "python_version": "3.11.6",
+        "tensorlbm_version": "0.3.0",
+        "torch_num_threads": 1,
+        "torch_version": "2.7.1"
+      },
+      "name": "import",
+      "status": "PASS"
+    },
+    {
+      "duration_s": 0.0037745684385299683,
+      "metrics": {
+        "inverse_residual_max": 4.440892098500626e-16,
+        "matrix_size": 8,
+        "numpy_linalg_inv_available": true,
+        "rank": 8,
+        "tolerance": 1e-12,
+        "torch_linalg_inv_available": true
+      },
+      "name": "linalg",
+      "status": "PASS"
+    },
+    {
+      "duration_s": 0.0013302229344844818,
+      "metrics": {
+        "absolute_max_error": 1.3322676295501878e-15,
+        "dtype": "float64",
+        "finite": true,
+        "relative_max_error": 1.7935364305017586e-16,
+        "shape": [
+          16,
+          19,
+          13
+        ],
+        "tolerance": 1e-12
+      },
+      "name": "gemm",
+      "status": "PASS"
+    },
+    {
+      "duration_s": 0.00257008895277977,
+      "metrics": {
+        "finite": true,
+        "grid": [
+          16,
+          16
+        ],
+        "mass_after": 255.69393143822828,
+        "mass_before": 255.69393143822833,
+        "mass_relative_drift": 2.2231039485792604e-16,
+        "min_population": 0.02355551282146607,
+        "reference_max_abs_error": 0.0,
+        "tau": 0.8,
+        "tolerance": 1e-12
+      },
+      "name": "single_step",
+      "status": "PASS"
+    }
+  ],
+  "duration_s": 4.265030108392239,
+  "environment": {
+    "numpy_version": "2.4.6",
+    "python_version": "3.11.6",
+    "tensorlbm_version": "0.3.0",
+    "torch_num_threads": 1,
+    "torch_version": "2.7.1"
+  },
+  "finished_at": "2026-12-29T16:32:14.365689+00:00",
+  "schema_version": "1.0",
+  "started_at": "2026-12-29T16:32:10.100658+00:00",
+  "suite": "tensorlbm.torch_wheel_smoke",
+  "summary": {
+    "failed": 0,
+    "overall": "PASS",
+    "passed": 4,
+    "skipped": 0,
+    "total": 4
+  }
+}

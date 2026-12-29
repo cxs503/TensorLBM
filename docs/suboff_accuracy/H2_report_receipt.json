@@ -1,0 +1,14 @@
+{
+  "mission_id": 35947,
+  "report_id": 39583,
+  "status": "published",
+  "created_at": "2026-12-29T17:24:00Z",
+  "title": "[锚点=LBM-SUBOFF-BENCH] suboff-acc H2: wall treatment and viscosity-floor sensitivity at Re=1.2e7 - resolve the 19x Ct swing",
+  "full_task_title_preserved_in": "summary and markdown",
+  "figures": [
+    "H2_fig_archived_window.png",
+    "H2_fig_archived_force_closure.png"
+  ],
+  "note": "Final corrected BLOCKED report published after >2h queue allocation failure; no production solver run returned. Caption corrected to near-cancellation (total 18.6x, tangential 1.88x).",
+  "progress_report_id": 39505
+}

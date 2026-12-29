@@ -1,0 +1,36 @@
+{
+  "scope": "H2 wall and viscosity-floor campaign, archived reanalysis and CH-H8 independent claim audit. The production H2 jobs were queue-blocked, and the mechanism remains inconclusive.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "recorded_production_status": "queue_blocked",
+    "recorded_mechanism": "inconclusive"
+  },
+  "source": [
+    "tools/suboff_accuracy/h2_analyze.py",
+    "tools/suboff_accuracy/h2_run_case.py",
+    "tools/suboff_accuracy/h2_make_report.py",
+    "tools/suboff_accuracy/chh8_recompute.py",
+    "tools/suboff_accuracy/chh8_build_claims.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_accuracy/CHH8_challenge.md",
+    "docs/suboff_accuracy/H2_execution_status.md",
+    "docs/suboff_accuracy/H2_force_closure_audit.md",
+    "docs/suboff_accuracy/H2_prereg.md",
+    "docs/suboff_accuracy/H2_review.md",
+    "docs/suboff_accuracy/H2_wall_nu_floor.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/suboff_accuracy/H2_results.json",
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "docs/suboff_accuracy/H2_force_closure_audit.json",
+    "docs/suboff_accuracy/CHH8_claims.json"
+  ],
+  "evidence": [
+    "docs/suboff_accuracy/H2_prereg.json",
+    "docs/suboff_accuracy/H2_report_receipt.json",
+    "docs/suboff_accuracy/H2_run_manifest.json"
+  ]
+}

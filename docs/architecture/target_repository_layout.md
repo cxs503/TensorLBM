@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [later December 30 evidence ledger](migrations/concurrent-benchmark-evidence-wave-2026-12-30.json)
+indexes the original SUBOFF audits, CPU diagnostics and queue-blocked H2 campaign.
+
 The [concurrent Benchmark ledger](migrations/concurrent-benchmark-assets-2026-12-30.json)
 indexes the December 30 deliveries, retaining their original evidence and validation scope.
 

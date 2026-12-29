@@ -1,0 +1,19 @@
+{
+  "scope": "Archived SUBOFF AD evidence recomputation and invalid-launch audit.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme_adapp_1229_1630_86_evidence_audit.py",
+    "tests/test_theme_adapp_1229_1630_86_evidence_audit.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1630_86/report.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme_adapp_1229_1630_86/results.json"
+  ],
+  "evidence": []
+}

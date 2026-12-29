@@ -1,0 +1,22 @@
+{
+  "scope": "Archived CPU gloo AD equivalence diagnostics at 8 and 16 ranks.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tests/test_theme_adapp_1229_1538_41_shard16.py",
+    "src/tensorlbm/suboff_ad_shard.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1538_41_shard16.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_adapp_1229_1538_41/equivalence_w16.json",
+    "docs/evidence/theme_adapp_1229_1538_41/equivalence_w8.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1229_1538_41/report_payload.json"
+  ]
+}

@@ -1,0 +1,3953 @@
+{
+  "checks": [
+    {
+      "actual": 1,
+      "expected": 1,
+      "id": "audit.window_count",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/audit_summary/rows",
+      "source": "docs/evidence/ad_opt120/audit.json"
+    },
+    {
+      "actual": {
+        "length": 1,
+        "sha256": "49e165525ebdb26f765e7bbab7689c4772a55771dd3ce3b1786d75188895cf03"
+      },
+      "expected": {
+        "length": 1,
+        "sha256": "49e165525ebdb26f765e7bbab7689c4772a55771dd3ce3b1786d75188895cf03"
+      },
+      "id": "audit.summary_windows",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/audit_summary/windows",
+      "source": "docs/evidence/ad_opt120/audit.json"
+    },
+    {
+      "actual": 0.10296057909727097,
+      "expected": 0.10296057909727097,
+      "id": "audit.summary.0.J",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit_summary/rows/0/J",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.10296057909727097,
+      "expected": 0.10296057909727097,
+      "id": "audit.summary.0.cs",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit_summary/rows/0/cs",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 36.067367663024925,
+      "expected": 36.067367663024925,
+      "id": "audit.summary.0.ad_s",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit_summary/rows/0/ad_s",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 17776.65625,
+      "expected": 17776.65625,
+      "id": "audit.summary.0.peak_rss_mb_max",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit_summary/rows/0/peak_rss_mb_max",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "826c3cd6b92f51001ed918496aa9f520d878015c889d59275a5ed68e76fc33c6"
+      },
+      "expected": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "826c3cd6b92f51001ed918496aa9f520d878015c889d59275a5ed68e76fc33c6"
+      },
+      "id": "audit.summary.0.grads",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/audit_summary/rows/0/grads",
+      "source": "docs/evidence/ad_opt120/audit.json"
+    },
+    {
+      "actual": 36.067367663024925,
+      "expected": 36.067367663024925,
+      "id": "audit.0.ad_time_sum",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/ad_s",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.4887409376007258,
+      "expected": 0.4887409376007258,
+      "id": "audit.0.halo_fraction",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/halo_fraction",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd_ad.fin_scale",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/fin_scale",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd.fin_scale.0.001.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/fin_scale/0.001/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd.fin_scale.0.001.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/fin_scale/0.001/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.001,
+      "expected": 0.001,
+      "id": "audit.0.fd.fin_scale.0.001.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/fin_scale/0.001/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": -0.7838021340662195,
+      "expected": -0.7838021340662195,
+      "id": "audit.0.fd_ad.l_over_d_mult",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/l_over_d_mult",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": -0.7849298417568207,
+      "expected": -0.7849298417568207,
+      "id": "audit.0.fd.l_over_d_mult.0.001.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/l_over_d_mult/0.001/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0014387657823166202,
+      "expected": 0.0014387657823166202,
+      "id": "audit.0.fd.l_over_d_mult.0.001.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/l_over_d_mult/0.001/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.001,
+      "expected": 0.001,
+      "id": "audit.0.fd.l_over_d_mult.0.001.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/l_over_d_mult/0.001/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": -0.7847733795642853,
+      "expected": -0.7847733795642853,
+      "id": "audit.0.fd.l_over_d_mult.0.01.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/l_over_d_mult/0.01/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0012391462792110295,
+      "expected": 0.0012391462792110295,
+      "id": "audit.0.fd.l_over_d_mult.0.01.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/l_over_d_mult/0.01/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.01,
+      "expected": 0.01,
+      "id": "audit.0.fd.l_over_d_mult.0.01.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/l_over_d_mult/0.01/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": -0.09350563736983657,
+      "expected": -0.09350563736983657,
+      "id": "audit.0.fd_ad.nose_len_mult",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/nose_len_mult",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": -0.08865818381309509,
+      "expected": -0.08865818381309509,
+      "id": "audit.0.fd.nose_len_mult.0.001.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/nose_len_mult/0.001/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.051841297413637924,
+      "expected": 0.051841297413637924,
+      "id": "audit.0.fd.nose_len_mult.0.001.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/nose_len_mult/0.001/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.001,
+      "expected": 0.001,
+      "id": "audit.0.fd.nose_len_mult.0.001.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/nose_len_mult/0.001/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 15.675952416862009,
+      "expected": 15.675952416862009,
+      "id": "audit.0.fd_ad.r_over_l",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/r_over_l",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 15.702738016843796,
+      "expected": 15.702738016843796,
+      "id": "audit.0.fd.r_over_l.0.001.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/r_over_l/0.001/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.001708706384753693,
+      "expected": 0.001708706384753693,
+      "id": "audit.0.fd.r_over_l.0.001.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/r_over_l/0.001/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.001,
+      "expected": 0.001,
+      "id": "audit.0.fd.r_over_l.0.001.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/r_over_l/0.001/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 15.689916640520094,
+      "expected": 15.689916640520094,
+      "id": "audit.0.fd.r_over_l.0.01.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/r_over_l/0.01/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0008908054379563378,
+      "expected": 0.0008908054379563378,
+      "id": "audit.0.fd.r_over_l.0.01.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/r_over_l/0.01/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.01,
+      "expected": 0.01,
+      "id": "audit.0.fd.r_over_l.0.01.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/r_over_l/0.01/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd_ad.sail_scale",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/sail_scale",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd.sail_scale.0.001.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/sail_scale/0.001/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd.sail_scale.0.001.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/sail_scale/0.001/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.001,
+      "expected": 0.001,
+      "id": "audit.0.fd.sail_scale.0.001.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/sail_scale/0.001/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd_ad.sail_x_mult",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/sail_x_mult",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd.sail_x_mult.0.001.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/sail_x_mult/0.001/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "audit.0.fd.sail_x_mult.0.001.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/sail_x_mult/0.001/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.001,
+      "expected": 0.001,
+      "id": "audit.0.fd.sail_x_mult.0.001.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/sail_x_mult/0.001/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": -0.04145353631466764,
+      "expected": -0.04145353631466764,
+      "id": "audit.0.fd_ad.stern_len_mult",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/stern_len_mult",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": -0.04236400127410889,
+      "expected": -0.04236400127410889,
+      "id": "audit.0.fd.stern_len_mult.0.001.gradient",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/stern_len_mult/0.001/g_fd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.021963505176736772,
+      "expected": 0.021963505176736772,
+      "id": "audit.0.fd.stern_len_mult.0.001.relative",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/stern_len_mult/0.001/rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.001,
+      "expected": 0.001,
+      "id": "audit.0.fd.stern_len_mult.0.001.step",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit/audit/windows/0/fd/stern_len_mult/0.001/rel_step",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.051841297413637924,
+      "expected": 0.051841297413637924,
+      "id": "audit.summary.0.fd_max",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/audit_summary/rows/0/fd_max_rel_err",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/audit.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 9,
+      "expected": 9,
+      "id": "loop.history_count",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.10296057909727097,
+      "expected": 0.10296057909727097,
+      "id": "loop.summary.0.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "armijo",
+      "expected": "armijo",
+      "id": "loop.summary.0.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 36.76698956801556,
+      "expected": 36.76698956801556,
+      "id": "loop.summary.0.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.02,
+      "expected": 0.02,
+      "id": "loop.summary.0.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.10296057909727097,
+      "expected": 0.10296057909727097,
+      "id": "loop.summary.0.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "steepest",
+      "expected": "steepest",
+      "id": "loop.summary.0.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "loop.summary.0.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.2088298174143373,
+      "expected": 1.2088298174143373,
+      "id": "loop.summary.0.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.06942872174592757,
+      "expected": 0.06942872174592757,
+      "id": "loop.summary.0.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "id": "loop.summary.0.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 15356.92578125,
+      "expected": 15356.92578125,
+      "id": "loop.summary.0.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 119.24590332404478,
+      "expected": 119.24590332404478,
+      "id": "loop.summary.0.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/0/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09867920726537704,
+      "expected": 0.09867920726537704,
+      "id": "loop.summary.1.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "armijo",
+      "expected": "armijo",
+      "id": "loop.summary.1.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 33.15680114598945,
+      "expected": 33.15680114598945,
+      "id": "loop.summary.1.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.02,
+      "expected": 0.02,
+      "id": "loop.summary.1.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09858710318803787,
+      "expected": 0.09858710318803787,
+      "id": "loop.summary.1.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "reduced",
+      "expected": "reduced",
+      "id": "loop.summary.1.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": -0.009458065964281559,
+      "expected": -0.009458065964281559,
+      "id": "loop.summary.1.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.1008966087549525,
+      "expected": 1.1008966087549525,
+      "id": "loop.summary.1.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.0666739295417197,
+      "expected": 0.0666739295417197,
+      "id": "loop.summary.1.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "id": "loop.summary.1.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 19300.85546875,
+      "expected": 19300.85546875,
+      "id": "loop.summary.1.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 112.71031565696467,
+      "expected": 112.71031565696467,
+      "id": "loop.summary.1.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/1/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09738724678754807,
+      "expected": 0.09738724678754807,
+      "id": "loop.summary.2.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "armijo",
+      "expected": "armijo",
+      "id": "loop.summary.2.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 32.59501580696087,
+      "expected": 32.59501580696087,
+      "id": "loop.summary.2.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.02,
+      "expected": 0.02,
+      "id": "loop.summary.2.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09729514271020889,
+      "expected": 0.09729514271020889,
+      "id": "loop.summary.2.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "reduced",
+      "expected": "reduced",
+      "id": "loop.summary.2.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": -0.00945819728076458,
+      "expected": -0.00945819728076458,
+      "id": "loop.summary.2.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.0896749439856162,
+      "expected": 1.0896749439856162,
+      "id": "loop.summary.2.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.0627251564433888,
+      "expected": 0.0627251564433888,
+      "id": "loop.summary.2.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "id": "loop.summary.2.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 18768.18359375,
+      "expected": 18768.18359375,
+      "id": "loop.summary.2.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 111.73405015096068,
+      "expected": 111.73405015096068,
+      "id": "loop.summary.2.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/2/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09616845846176147,
+      "expected": 0.09616845846176147,
+      "id": "loop.summary.3.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "armijo",
+      "expected": "armijo",
+      "id": "loop.summary.3.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 33.10186710197013,
+      "expected": 33.10186710197013,
+      "id": "loop.summary.3.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.02,
+      "expected": 0.02,
+      "id": "loop.summary.3.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.0960763543844223,
+      "expected": 0.0960763543844223,
+      "id": "loop.summary.3.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "reduced",
+      "expected": "reduced",
+      "id": "loop.summary.3.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": -0.00945819728076458,
+      "expected": -0.00945819728076458,
+      "id": "loop.summary.3.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.0793609814957577,
+      "expected": 1.0793609814957577,
+      "id": "loop.summary.3.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.05889967419059708,
+      "expected": 0.05889967419059708,
+      "id": "loop.summary.3.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "id": "loop.summary.3.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 18551.9375,
+      "expected": 18551.9375,
+      "id": "loop.summary.3.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 114.24762455804739,
+      "expected": 114.24762455804739,
+      "id": "loop.summary.3.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/3/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09501946717500687,
+      "expected": 0.09501946717500687,
+      "id": "loop.summary.4.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "armijo",
+      "expected": "armijo",
+      "id": "loop.summary.4.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 33.35963890096173,
+      "expected": 33.35963890096173,
+      "id": "loop.summary.4.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.02,
+      "expected": 0.02,
+      "id": "loop.summary.4.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.0949273630976677,
+      "expected": 0.0949273630976677,
+      "id": "loop.summary.4.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "reduced",
+      "expected": "reduced",
+      "id": "loop.summary.4.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": -0.009458065964281559,
+      "expected": -0.009458065964281559,
+      "id": "loop.summary.4.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.0699746399933758,
+      "expected": 1.0699746399933758,
+      "id": "loop.summary.4.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.05519541571958505,
+      "expected": 0.05519541571958505,
+      "id": "loop.summary.4.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "id": "loop.summary.4.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 19855.48828125,
+      "expected": 19855.48828125,
+      "id": "loop.summary.4.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 114.27490749402205,
+      "expected": 114.27490749402205,
+      "id": "loop.summary.4.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/4/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09396287053823471,
+      "expected": 0.09396287053823471,
+      "id": "loop.summary.5.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "armijo",
+      "expected": "armijo",
+      "id": "loop.summary.5.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 33.77963765099412,
+      "expected": 33.77963765099412,
+      "id": "loop.summary.5.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.02,
+      "expected": 0.02,
+      "id": "loop.summary.5.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09387075901031494,
+      "expected": 0.09387075901031494,
+      "id": "loop.summary.5.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "reduced",
+      "expected": "reduced",
+      "id": "loop.summary.5.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": -0.009458327665925026,
+      "expected": -0.009458327665925026,
+      "id": "loop.summary.5.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.0615257626474421,
+      "expected": 1.0615257626474421,
+      "id": "loop.summary.5.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.05161129033536372,
+      "expected": 0.05161129033536372,
+      "id": "loop.summary.5.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "id": "loop.summary.5.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 19064.71484375,
+      "expected": 19064.71484375,
+      "id": "loop.summary.5.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 115.23047216900159,
+      "expected": 115.23047216900159,
+      "id": "loop.summary.5.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/5/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09296859055757523,
+      "expected": 0.09296859055757523,
+      "id": "loop.summary.6.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "armijo",
+      "expected": "armijo",
+      "id": "loop.summary.6.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 32.78906627203105,
+      "expected": 32.78906627203105,
+      "id": "loop.summary.6.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.02,
+      "expected": 0.02,
+      "id": "loop.summary.6.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09287650138139725,
+      "expected": 0.09287650138139725,
+      "id": "loop.summary.6.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "reduced",
+      "expected": "reduced",
+      "id": "loop.summary.6.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": -0.009457346983253956,
+      "expected": -0.009457346983253956,
+      "id": "loop.summary.6.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.0540376340700477,
+      "expected": 1.0540376340700477,
+      "id": "loop.summary.6.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.048150139836419206,
+      "expected": 0.048150139836419206,
+      "id": "loop.summary.6.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 6,
+      "expected": 6,
+      "id": "loop.summary.6.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 19360.73828125,
+      "expected": 19360.73828125,
+      "id": "loop.summary.6.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 114.73293184296926,
+      "expected": 114.73293184296926,
+      "id": "loop.summary.6.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/6/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09204435348510742,
+      "expected": 0.09204435348510742,
+      "id": "loop.summary.7.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "armijo",
+      "expected": "armijo",
+      "id": "loop.summary.7.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 32.59513804898597,
+      "expected": 32.59513804898597,
+      "id": "loop.summary.7.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.02,
+      "expected": 0.02,
+      "id": "loop.summary.7.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09195279330015182,
+      "expected": 0.09195279330015182,
+      "id": "loop.summary.7.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "steepest",
+      "expected": "steepest",
+      "id": "loop.summary.7.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": -0.009430160745978355,
+      "expected": -0.009430160745978355,
+      "id": "loop.summary.7.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.047799130294201,
+      "expected": 1.047799130294201,
+      "id": "loop.summary.7.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.04481937765979918,
+      "expected": 0.04481937765979918,
+      "id": "loop.summary.7.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 7,
+      "expected": 7,
+      "id": "loop.summary.7.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 19478.21484375,
+      "expected": 19478.21484375,
+      "id": "loop.summary.7.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 114.71451043902198,
+      "expected": 114.71451043902198,
+      "id": "loop.summary.7.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/7/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09202888607978821,
+      "expected": 0.09202888607978821,
+      "id": "loop.summary.8.J",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "final evaluation",
+      "expected": "final evaluation",
+      "id": "loop.summary.8.accepted",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/accepted",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 32.82230261596851,
+      "expected": 32.82230261596851,
+      "id": "loop.summary.8.ad_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/ad_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "loop.summary.8.alpha",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/alpha",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 0.09193786233663559,
+      "expected": 0.09193786233663559,
+      "id": "loop.summary.8.cs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/cs",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "loop.summary.8.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/direction",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": -0.009402516297996044,
+      "expected": -0.009402516297996044,
+      "id": "loop.summary.8.dv",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/dv",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 1.047921225783317,
+      "expected": 1.047921225783317,
+      "id": "loop.summary.8.grad_norm",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/grad_norm",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "loop.summary.8.grad_norm_reduced",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/grad_norm_reduced",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "id": "loop.summary.8.iter",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 19966.1328125,
+      "expected": 19966.1328125,
+      "id": "loop.summary.8.peak_rss_mb_max",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/peak_rss_mb_max",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "loop.summary.8.wall_s",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop_summary/history/8/wall_s",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "active",
+          "alpha0",
+          "backtracks",
+          "bound",
+          "c1",
+          "iters",
+          "lam",
+          "lam_rel",
+          "margin",
+          "tol_volume",
+          "window",
+          "x_start"
+        ],
+        "sha256": "795bfd3dafff1e730bb9f373fef09a0e7fb4004d850fa56ac83ebb48a4638668"
+      },
+      "expected": {
+        "keys": [
+          "active",
+          "alpha0",
+          "backtracks",
+          "bound",
+          "c1",
+          "iters",
+          "lam",
+          "lam_rel",
+          "margin",
+          "tol_volume",
+          "window",
+          "x_start"
+        ],
+        "sha256": "795bfd3dafff1e730bb9f373fef09a0e7fb4004d850fa56ac83ebb48a4638668"
+      },
+      "id": "loop.options",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop/options",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": "",
+      "expected": "",
+      "id": "loop.stop",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop/stop",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "77b1b222072ef378acacee2d44e308819b5746ce3c8c0dd95aecedc236b55f2e"
+      },
+      "expected": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "77b1b222072ef378acacee2d44e308819b5746ce3c8c0dd95aecedc236b55f2e"
+      },
+      "id": "loop.x_final",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/x_final",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "897ca56d3a9e5518289dc78b3b330c4c07355adb68ff46a831f465e7702d53b4"
+      },
+      "expected": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "897ca56d3a9e5518289dc78b3b330c4c07355adb68ff46a831f465e7702d53b4"
+      },
+      "id": "loop.theta_final",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/theta_final",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "77b1b222072ef378acacee2d44e308819b5746ce3c8c0dd95aecedc236b55f2e"
+      },
+      "expected": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "77b1b222072ef378acacee2d44e308819b5746ce3c8c0dd95aecedc236b55f2e"
+      },
+      "id": "loop.loop_x_final",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop/x_final",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "897ca56d3a9e5518289dc78b3b330c4c07355adb68ff46a831f465e7702d53b4"
+      },
+      "expected": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "897ca56d3a9e5518289dc78b3b330c4c07355adb68ff46a831f465e7702d53b4"
+      },
+      "id": "loop.loop_theta_final",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop/theta_final",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": {
+        "length": 9,
+        "sha256": "5cfc4211e4918b07c75c1ec51a90d9f5423607c3fb588a14a3bd8d0d415f8886"
+      },
+      "expected": {
+        "length": 9,
+        "sha256": "5cfc4211e4918b07c75c1ec51a90d9f5423607c3fb588a14a3bd8d0d415f8886"
+      },
+      "id": "loop.iterations",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/loop/history/iter",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "detail": [
+        0.10296057909727097,
+        0.09867920726537704,
+        0.09738724678754807,
+        0.09616845846176147,
+        0.09501946717500687,
+        0.09396287053823471,
+        0.09296859055757523,
+        0.09204435348510742,
+        0.09202888607978821
+      ],
+      "id": "loop.monotone_objective",
+      "kind": "invariant",
+      "pass": true,
+      "pointer": "/loop/history/J",
+      "source": "docs/evidence/ad_opt120/loop.json"
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "id": "eval120.part_count",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "4e7c41663b1cc55dfffb4bbd4bd1f70e67b6bec70cda3f2db4e3f4403b9f0187"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "4e7c41663b1cc55dfffb4bbd4bd1f70e67b6bec70cda3f2db4e3f4403b9f0187"
+      },
+      "id": "eval120.case_repeats",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "blocks",
+          "max_adjacent_block_change_rel",
+          "max_linear_r2",
+          "tail_fraction"
+        ],
+        "sha256": "3190db8f9454e29f7ec8594140caccc7ed0dcf85a46c11ed0ef9efe44378828b"
+      },
+      "expected": {
+        "keys": [
+          "blocks",
+          "max_adjacent_block_change_rel",
+          "max_linear_r2",
+          "tail_fraction"
+        ],
+        "sha256": "3190db8f9454e29f7ec8594140caccc7ed0dcf85a46c11ed0ef9efe44378828b"
+      },
+      "id": "eval120.0.stability.criterion",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/stability/criterion",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "eval120.0.stability.stable",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/stability/stable",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": "stable",
+      "expected": "stable",
+      "id": "eval120.0.stability.status",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/stability/status",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 3200.0,
+      "expected": 3200.0,
+      "id": "eval120.0.stability.window.start_step_exclusive",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/0/stability/window/start_step_exclusive",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 3220,
+      "expected": 3220,
+      "id": "eval120.0.stability.window.first_step",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/stability/window/first_step",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 4000,
+      "expected": 4000,
+      "id": "eval120.0.stability.window.last_step",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/stability/window/last_step",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 40,
+      "expected": 40,
+      "id": "eval120.0.stability.window.n_samples",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/stability/window/n_samples",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "40ed5a24e910094ded7652a182d0b707197567558f922335d953c84a86d49383"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "40ed5a24e910094ded7652a182d0b707197567558f922335d953c84a86d49383"
+      },
+      "id": "eval120.0.stability.window.block_mean_fx",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/stability/window/block_mean_fx",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "bdced30f89cae5feb36030eae0103a817626258d67d722aec5d8ba2c33a23e0e"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "bdced30f89cae5feb36030eae0103a817626258d67d722aec5d8ba2c33a23e0e"
+      },
+      "id": "eval120.0.stability.window.block_mean_cd",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/stability/window/block_mean_cd",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 0.002939318468240434,
+      "expected": 0.002939318468240434,
+      "id": "eval120.0.stability.window.max_adjacent_block_change_rel",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/0/stability/window/max_adjacent_block_change_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.020252309600918728,
+      "expected": 0.020252309600918728,
+      "id": "eval120.0.stability.window.linear_r2",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/0/stability/window/linear_r2",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 2.5332614131343285,
+      "expected": 2.5332614131343285,
+      "id": "eval120.0.stability.mean_fx",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/0/stability/mean_fx",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.8024292,
+      "expected": 0.8024292,
+      "id": "eval120.0.stability.last_fx",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/0/stability/last_fx",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.30986770326711227,
+      "expected": 0.30986770326711227,
+      "id": "eval120.0.stability.mean_cd",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/0/stability/mean_cd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.30986770326711227,
+      "expected": 0.30986770326711227,
+      "id": "eval120.0.cd",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/0/cd/mean",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": {
+        "keys": [
+          "blocks",
+          "max_adjacent_block_change_rel",
+          "max_linear_r2",
+          "tail_fraction"
+        ],
+        "sha256": "3190db8f9454e29f7ec8594140caccc7ed0dcf85a46c11ed0ef9efe44378828b"
+      },
+      "expected": {
+        "keys": [
+          "blocks",
+          "max_adjacent_block_change_rel",
+          "max_linear_r2",
+          "tail_fraction"
+        ],
+        "sha256": "3190db8f9454e29f7ec8594140caccc7ed0dcf85a46c11ed0ef9efe44378828b"
+      },
+      "id": "eval120.1.stability.criterion",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/stability/criterion",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "eval120.1.stability.stable",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/stability/stable",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": "stable",
+      "expected": "stable",
+      "id": "eval120.1.stability.status",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/stability/status",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 3200.0,
+      "expected": 3200.0,
+      "id": "eval120.1.stability.window.start_step_exclusive",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/1/stability/window/start_step_exclusive",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 3220,
+      "expected": 3220,
+      "id": "eval120.1.stability.window.first_step",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/stability/window/first_step",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 4000,
+      "expected": 4000,
+      "id": "eval120.1.stability.window.last_step",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/stability/window/last_step",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 40,
+      "expected": 40,
+      "id": "eval120.1.stability.window.n_samples",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/stability/window/n_samples",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "40ed5a24e910094ded7652a182d0b707197567558f922335d953c84a86d49383"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "40ed5a24e910094ded7652a182d0b707197567558f922335d953c84a86d49383"
+      },
+      "id": "eval120.1.stability.window.block_mean_fx",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/stability/window/block_mean_fx",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "bdced30f89cae5feb36030eae0103a817626258d67d722aec5d8ba2c33a23e0e"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "bdced30f89cae5feb36030eae0103a817626258d67d722aec5d8ba2c33a23e0e"
+      },
+      "id": "eval120.1.stability.window.block_mean_cd",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/stability/window/block_mean_cd",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 0.002939318468240434,
+      "expected": 0.002939318468240434,
+      "id": "eval120.1.stability.window.max_adjacent_block_change_rel",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/1/stability/window/max_adjacent_block_change_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.020252309600918728,
+      "expected": 0.020252309600918728,
+      "id": "eval120.1.stability.window.linear_r2",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/1/stability/window/linear_r2",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 2.5332614131343285,
+      "expected": 2.5332614131343285,
+      "id": "eval120.1.stability.mean_fx",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/1/stability/mean_fx",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.8024292,
+      "expected": 0.8024292,
+      "id": "eval120.1.stability.last_fx",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/1/stability/last_fx",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.30986770326711227,
+      "expected": 0.30986770326711227,
+      "id": "eval120.1.stability.mean_cd",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/1/stability/mean_cd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.30986770326711227,
+      "expected": 0.30986770326711227,
+      "id": "eval120.1.cd",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/1/cd/mean",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": {
+        "keys": [
+          "blocks",
+          "max_adjacent_block_change_rel",
+          "max_linear_r2",
+          "tail_fraction"
+        ],
+        "sha256": "3190db8f9454e29f7ec8594140caccc7ed0dcf85a46c11ed0ef9efe44378828b"
+      },
+      "expected": {
+        "keys": [
+          "blocks",
+          "max_adjacent_block_change_rel",
+          "max_linear_r2",
+          "tail_fraction"
+        ],
+        "sha256": "3190db8f9454e29f7ec8594140caccc7ed0dcf85a46c11ed0ef9efe44378828b"
+      },
+      "id": "eval120.2.stability.criterion",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/2/stability/criterion",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "eval120.2.stability.stable",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/2/stability/stable",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": "stable",
+      "expected": "stable",
+      "id": "eval120.2.stability.status",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/2/stability/status",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 3200.0,
+      "expected": 3200.0,
+      "id": "eval120.2.stability.window.start_step_exclusive",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/2/stability/window/start_step_exclusive",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 3220,
+      "expected": 3220,
+      "id": "eval120.2.stability.window.first_step",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/2/stability/window/first_step",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 4000,
+      "expected": 4000,
+      "id": "eval120.2.stability.window.last_step",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/2/stability/window/last_step",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 40,
+      "expected": 40,
+      "id": "eval120.2.stability.window.n_samples",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/2/stability/window/n_samples",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "16390a394787c61592c30113f10c344c29e777e07a7b000ddc0c73cb0e722526"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "16390a394787c61592c30113f10c344c29e777e07a7b000ddc0c73cb0e722526"
+      },
+      "id": "eval120.2.stability.window.block_mean_fx",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/2/stability/window/block_mean_fx",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "54b0ecb0c23ce34cba0f2b4d9d76f8ed532e0f9890b7c45bc6f3592e695167b4"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "54b0ecb0c23ce34cba0f2b4d9d76f8ed532e0f9890b7c45bc6f3592e695167b4"
+      },
+      "id": "eval120.2.stability.window.block_mean_cd",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/2/stability/window/block_mean_cd",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 0.0026256489809851334,
+      "expected": 0.0026256489809851334,
+      "id": "eval120.2.stability.window.max_adjacent_block_change_rel",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/2/stability/window/max_adjacent_block_change_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.019719509794756562,
+      "expected": 0.01971950979475623,
+      "id": "eval120.2.stability.window.linear_r2",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/2/stability/window/linear_r2",
+      "relative_difference": 1.689022246770606e-14,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 2.5254607556716415,
+      "expected": 2.5254607556716415,
+      "id": "eval120.2.stability.mean_fx",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/2/stability/mean_fx",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.81048584,
+      "expected": 0.81048584,
+      "id": "eval120.2.stability.last_fx",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/2/stability/last_fx",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.3089135294106741,
+      "expected": 0.3089135294106741,
+      "id": "eval120.2.stability.mean_cd",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/2/stability/mean_cd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.3089135294106741,
+      "expected": 0.3089135294106741,
+      "id": "eval120.2.cd",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/2/cd/mean",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": {
+        "keys": [
+          "blocks",
+          "max_adjacent_block_change_rel",
+          "max_linear_r2",
+          "tail_fraction"
+        ],
+        "sha256": "3190db8f9454e29f7ec8594140caccc7ed0dcf85a46c11ed0ef9efe44378828b"
+      },
+      "expected": {
+        "keys": [
+          "blocks",
+          "max_adjacent_block_change_rel",
+          "max_linear_r2",
+          "tail_fraction"
+        ],
+        "sha256": "3190db8f9454e29f7ec8594140caccc7ed0dcf85a46c11ed0ef9efe44378828b"
+      },
+      "id": "eval120.3.stability.criterion",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/3/stability/criterion",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "eval120.3.stability.stable",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/3/stability/stable",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": "stable",
+      "expected": "stable",
+      "id": "eval120.3.stability.status",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/3/stability/status",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 3200.0,
+      "expected": 3200.0,
+      "id": "eval120.3.stability.window.start_step_exclusive",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/3/stability/window/start_step_exclusive",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 3220,
+      "expected": 3220,
+      "id": "eval120.3.stability.window.first_step",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/3/stability/window/first_step",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 4000,
+      "expected": 4000,
+      "id": "eval120.3.stability.window.last_step",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/3/stability/window/last_step",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 40,
+      "expected": 40,
+      "id": "eval120.3.stability.window.n_samples",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/3/stability/window/n_samples",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "16390a394787c61592c30113f10c344c29e777e07a7b000ddc0c73cb0e722526"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "16390a394787c61592c30113f10c344c29e777e07a7b000ddc0c73cb0e722526"
+      },
+      "id": "eval120.3.stability.window.block_mean_fx",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/3/stability/window/block_mean_fx",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 4,
+        "sha256": "54b0ecb0c23ce34cba0f2b4d9d76f8ed532e0f9890b7c45bc6f3592e695167b4"
+      },
+      "expected": {
+        "length": 4,
+        "sha256": "54b0ecb0c23ce34cba0f2b4d9d76f8ed532e0f9890b7c45bc6f3592e695167b4"
+      },
+      "id": "eval120.3.stability.window.block_mean_cd",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/3/stability/window/block_mean_cd",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 0.0026256489809851334,
+      "expected": 0.0026256489809851334,
+      "id": "eval120.3.stability.window.max_adjacent_block_change_rel",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/3/stability/window/max_adjacent_block_change_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.019719509794756562,
+      "expected": 0.01971950979475623,
+      "id": "eval120.3.stability.window.linear_r2",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/3/stability/window/linear_r2",
+      "relative_difference": 1.689022246770606e-14,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 2.5254607556716415,
+      "expected": 2.5254607556716415,
+      "id": "eval120.3.stability.mean_fx",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/3/stability/mean_fx",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.81048584,
+      "expected": 0.81048584,
+      "id": "eval120.3.stability.last_fx",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/3/stability/last_fx",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.3089135294106741,
+      "expected": 0.3089135294106741,
+      "id": "eval120.3.stability.mean_cd",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/3/stability/mean_cd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.3089135294106741,
+      "expected": 0.3089135294106741,
+      "id": "eval120.3.cd",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/3/cd/mean",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": {
+        "length": 2,
+        "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684"
+      },
+      "expected": {
+        "length": 2,
+        "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684"
+      },
+      "id": "eval120.baseline.runs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/groups/baseline/runs",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 0.30986770326711227,
+      "expected": 0.30986770326711227,
+      "id": "eval120.baseline.mean",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/groups/baseline/mean_cd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "eval120.baseline.spread",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/groups/baseline/spread_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.002939318468240434,
+      "expected": 0.002939318468240434,
+      "id": "eval120.baseline.block_change",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/groups/baseline/max_abs_block_change_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.020252309600918728,
+      "expected": 0.020252309600918728,
+      "id": "eval120.baseline.r2",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/groups/baseline/max_linear_r2",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "eval120.baseline.stable",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/groups/baseline/all_stable",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 201,
+        "sha256": "79f175e21e323b9b91742dda59031e3cc2db531087e0ac4effe6e3819db18357"
+      },
+      "expected": {
+        "length": 201,
+        "sha256": "79f175e21e323b9b91742dda59031e3cc2db531087e0ac4effe6e3819db18357"
+      },
+      "id": "eval120.baseline.repeat_numeric.fx",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/baseline/fx",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "definition",
+          "mean",
+          "q",
+          "s_ref"
+        ],
+        "sha256": "a7c1f82cb2f4ffc7cafbf74cabd867f45c67a486dca61c6368a3b77ef448729f"
+      },
+      "expected": {
+        "keys": [
+          "definition",
+          "mean",
+          "q",
+          "s_ref"
+        ],
+        "sha256": "a7c1f82cb2f4ffc7cafbf74cabd867f45c67a486dca61c6368a3b77ef448729f"
+      },
+      "id": "eval120.baseline.repeat_numeric.cd",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/baseline/cd",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "criterion",
+          "last_fx",
+          "mean_cd",
+          "mean_fx",
+          "stable",
+          "status",
+          "window"
+        ],
+        "sha256": "779eb670d4f09939dc4a9ee3d547ecb23726321107b3e79248049eff5d7aac4e"
+      },
+      "expected": {
+        "keys": [
+          "criterion",
+          "last_fx",
+          "mean_cd",
+          "mean_fx",
+          "stable",
+          "status",
+          "window"
+        ],
+        "sha256": "779eb670d4f09939dc4a9ee3d547ecb23726321107b3e79248049eff5d7aac4e"
+      },
+      "id": "eval120.baseline.repeat_numeric.stability",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/baseline/stability",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "L",
+          "grid",
+          "volume_grid",
+          "volume_rel",
+          "volume_revolved",
+          "wetted_area_grid",
+          "wetted_area_rel",
+          "wetted_area_revolved"
+        ],
+        "sha256": "96abf8f022ed11fba7dcbc7952dfc8046ca33afcd7c09c5368ecdf54e224ebc8"
+      },
+      "expected": {
+        "keys": [
+          "L",
+          "grid",
+          "volume_grid",
+          "volume_rel",
+          "volume_revolved",
+          "wetted_area_grid",
+          "wetted_area_rel",
+          "wetted_area_revolved"
+        ],
+        "sha256": "96abf8f022ed11fba7dcbc7952dfc8046ca33afcd7c09c5368ecdf54e224ebc8"
+      },
+      "id": "eval120.baseline.repeat_numeric.geometry",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/baseline/geometry",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [],
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "expected": {
+        "keys": [],
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "id": "eval120.baseline.repeat_numeric.mults",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/baseline/mults",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "detail": [
+        1843.5,
+        1832.7
+      ],
+      "id": "eval120.baseline.repeat_timing_distinct",
+      "kind": "invariant",
+      "pass": true,
+      "pointer": "/parts/baseline/fast/wall_s",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 2,
+        "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684"
+      },
+      "expected": {
+        "length": 2,
+        "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684"
+      },
+      "id": "eval120.optimized.runs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/groups/optimized/runs",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 0.3089135294106741,
+      "expected": 0.3089135294106741,
+      "id": "eval120.optimized.mean",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/groups/optimized/mean_cd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "id": "eval120.optimized.spread",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/groups/optimized/spread_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0026256489809851334,
+      "expected": 0.0026256489809851334,
+      "id": "eval120.optimized.block_change",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/groups/optimized/max_abs_block_change_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.019719509794756562,
+      "expected": 0.019719509794756562,
+      "id": "eval120.optimized.r2",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/groups/optimized/max_linear_r2",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "eval120.optimized.stable",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/groups/optimized/all_stable",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "length": 201,
+        "sha256": "d6f5dde0140062a94cc2766c9efb64df84a5b0a1bb79eed880ac3192df8d69b4"
+      },
+      "expected": {
+        "length": 201,
+        "sha256": "d6f5dde0140062a94cc2766c9efb64df84a5b0a1bb79eed880ac3192df8d69b4"
+      },
+      "id": "eval120.optimized.repeat_numeric.fx",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/optimized/fx",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "definition",
+          "mean",
+          "q",
+          "s_ref"
+        ],
+        "sha256": "d3b85b96c7363825376526f148705e9db6c23b362f74ca215bb71b73ee512afc"
+      },
+      "expected": {
+        "keys": [
+          "definition",
+          "mean",
+          "q",
+          "s_ref"
+        ],
+        "sha256": "d3b85b96c7363825376526f148705e9db6c23b362f74ca215bb71b73ee512afc"
+      },
+      "id": "eval120.optimized.repeat_numeric.cd",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/optimized/cd",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "criterion",
+          "last_fx",
+          "mean_cd",
+          "mean_fx",
+          "stable",
+          "status",
+          "window"
+        ],
+        "sha256": "55bbb5ad05f1359950b6d02dc189798e9085097e3f4e3ea3d8d42d499dac0f03"
+      },
+      "expected": {
+        "keys": [
+          "criterion",
+          "last_fx",
+          "mean_cd",
+          "mean_fx",
+          "stable",
+          "status",
+          "window"
+        ],
+        "sha256": "55bbb5ad05f1359950b6d02dc189798e9085097e3f4e3ea3d8d42d499dac0f03"
+      },
+      "id": "eval120.optimized.repeat_numeric.stability",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/optimized/stability",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "L",
+          "grid",
+          "volume_grid",
+          "volume_rel",
+          "volume_revolved",
+          "wetted_area_grid",
+          "wetted_area_rel",
+          "wetted_area_revolved"
+        ],
+        "sha256": "96abf8f022ed11fba7dcbc7952dfc8046ca33afcd7c09c5368ecdf54e224ebc8"
+      },
+      "expected": {
+        "keys": [
+          "L",
+          "grid",
+          "volume_grid",
+          "volume_rel",
+          "volume_revolved",
+          "wetted_area_grid",
+          "wetted_area_rel",
+          "wetted_area_revolved"
+        ],
+        "sha256": "96abf8f022ed11fba7dcbc7952dfc8046ca33afcd7c09c5368ecdf54e224ebc8"
+      },
+      "id": "eval120.optimized.repeat_numeric.geometry",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/optimized/geometry",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "897ca56d3a9e5518289dc78b3b330c4c07355adb68ff46a831f465e7702d53b4"
+      },
+      "expected": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "897ca56d3a9e5518289dc78b3b330c4c07355adb68ff46a831f465e7702d53b4"
+      },
+      "id": "eval120.optimized.repeat_numeric.mults",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/optimized/mults",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "detail": [
+        1880.5,
+        1869.6
+      ],
+      "id": "eval120.optimized.repeat_timing_distinct",
+      "kind": "invariant",
+      "pass": true,
+      "pointer": "/parts/optimized/fast/wall_s",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": 0.0009541738564381452,
+      "expected": 0.0009541738564381452,
+      "id": "eval120.delta",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/delta_cd",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0030792943129527377,
+      "expected": 0.0030792943129527377,
+      "id": "eval120.improvement",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/improvement_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": "decrease",
+      "expected": "decrease",
+      "id": "eval120.direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/direction",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "eval120.all_stable",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/all_stable",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "897ca56d3a9e5518289dc78b3b330c4c07355adb68ff46a831f465e7702d53b4"
+      },
+      "expected": {
+        "keys": [
+          "fin_scale",
+          "l_over_d_mult",
+          "nose_len_mult",
+          "r_over_l",
+          "sail_scale",
+          "sail_x_mult",
+          "stern_len_mult"
+        ],
+        "sha256": "897ca56d3a9e5518289dc78b3b330c4c07355adb68ff46a831f465e7702d53b4"
+      },
+      "id": "eval120.loop_theta",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/optimized/mults",
+      "source": "docs/evidence/ad_opt120/eval_L120.json"
+    },
+    {
+      "actual": -0.009402516297996044,
+      "expected": -0.009402516297996044,
+      "id": "eval120.loop_volume",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/parts/optimized/volume_rel",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/eval_L120.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": "blocked",
+      "expected": "blocked",
+      "id": "eval240.status",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/status",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "id": "eval240.baseline_count",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/completed_baseline_repeats",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "id": "eval240.optimized_count",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/completed_optimized_repeats",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "eval240.no_delta",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/delta_cd",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "eval240.no_direction",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/direction",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "eval240.no_improvement",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/improvement_rel",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "eval240.optimized_group",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/groups/optimized",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "eval240.all_stable",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/all_stable",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "detail": [
+        1540,
+        4000
+      ],
+      "id": "eval240.0.partial",
+      "kind": "invariant",
+      "pass": true,
+      "pointer": "/parts/0/completed_steps",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": "diagnostic_only_not_conclusion",
+      "expected": "diagnostic_only_not_conclusion",
+      "id": "eval240.0.diagnostic_only",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/0/evidence_use",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "detail": [
+        1480,
+        4000
+      ],
+      "id": "eval240.1.partial",
+      "kind": "invariant",
+      "pass": true,
+      "pointer": "/parts/1/completed_steps",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": "diagnostic_only_not_conclusion",
+      "expected": "diagnostic_only_not_conclusion",
+      "id": "eval240.1.diagnostic_only",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/parts/1/evidence_use",
+      "source": "docs/evidence/ad_opt120/eval_L240.json"
+    },
+    {
+      "actual": 0.691159,
+      "expected": 0.691159,
+      "id": "optjobs.0.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/0/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.004109,
+      "expected": 0.004109,
+      "id": "optjobs.1.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/1/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.007823,
+      "expected": 0.007823,
+      "id": "optjobs.2.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/2/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.540207,
+      "expected": 0.540207,
+      "id": "optjobs.3.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/3/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.536067,
+      "expected": 0.536067,
+      "id": "optjobs.4.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/4/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.558141,
+      "expected": 0.558141,
+      "id": "optjobs.5.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/5/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.558394,
+      "expected": 0.558394,
+      "id": "optjobs.6.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/6/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.007933,
+      "expected": 0.007933,
+      "id": "optjobs.7.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/7/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.003751,
+      "expected": 0.003751,
+      "id": "optjobs.8.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/8/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.005791,
+      "expected": 0.005791,
+      "id": "optjobs.9.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/9/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.20288,
+      "expected": 0.20288,
+      "id": "optjobs.10.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/10/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.12055,
+      "expected": 0.12055,
+      "id": "optjobs.11.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/11/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 1.505402,
+      "expected": 1.505402,
+      "id": "optjobs.12.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/12/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.007316,
+      "expected": 0.007316,
+      "id": "optjobs.13.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/13/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.011726,
+      "expected": 0.011726,
+      "id": "optjobs.14.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/14/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.10586,
+      "expected": 0.10586,
+      "id": "optjobs.15.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/15/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 1.505236,
+      "expected": 1.505236,
+      "id": "optjobs.16.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/16/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 1.25,
+      "expected": 1.25,
+      "id": "optjobs.17.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/17/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 1.25,
+      "expected": 1.25,
+      "id": "optjobs.18.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/18/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.864997,
+      "expected": 0.864997,
+      "id": "optjobs.19.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/19/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.069026,
+      "expected": 0.069026,
+      "id": "optjobs.20.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/20/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.095196,
+      "expected": 0.095196,
+      "id": "optjobs.21.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/jobs/21/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 9.901564,
+      "expected": 9.901563999999999,
+      "id": "optjobs.total",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/run_node_hours",
+      "relative_difference": 1.7940164194265172e-16,
+      "source": "docs/evidence/ad_opt120/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "optjobs.within_budget",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/within_budget",
+      "source": "docs/evidence/ad_opt120/jobs.json"
+    },
+    {
+      "actual": {
+        "length": 2,
+        "sha256": "f25ed8cd5464710aff6e5d655a575ac273cb9c19d696e53fa13de05db97454ca"
+      },
+      "expected": {
+        "length": 2,
+        "sha256": "f25ed8cd5464710aff6e5d655a575ac273cb9c19d696e53fa13de05db97454ca"
+      },
+      "id": "shard_eq.rows",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/rows",
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json"
+    },
+    {
+      "detail": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          25
+        ]
+      ],
+      "id": "shard_eq.0.slabs",
+      "kind": "invariant",
+      "pass": true,
+      "pointer": "/rows/0/slabs",
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json"
+    },
+    {
+      "actual": 1.2629929034427686e-15,
+      "expected": 1.2629929034427686e-15,
+      "id": "shard_eq.0.fx_max",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/0/rel_fx_max",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 5.398215662277063e-16,
+      "expected": 5.398215662277063e-16,
+      "id": "shard_eq.0.grad_max",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/0/rel_grad_max",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "shard_eq.0.pass",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/rows/0/pass",
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json"
+    },
+    {
+      "actual": 0.04936264328411926,
+      "expected": 0.04936264328411926,
+      "id": "shard_eq.0.halo",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/0/halo_fraction",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "tolerance": 1e-12
+    },
+    {
+      "detail": [
+        [
+          0,
+          6
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          25
+        ]
+      ],
+      "id": "shard_eq.1.slabs",
+      "kind": "invariant",
+      "pass": true,
+      "pointer": "/rows/1/slabs",
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json"
+    },
+    {
+      "actual": 1.0825653458080874e-15,
+      "expected": 1.0825653458080874e-15,
+      "id": "shard_eq.1.fx_max",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/1/rel_fx_max",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 3.598810441518042e-16,
+      "expected": 3.598810441518042e-16,
+      "id": "shard_eq.1.grad_max",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/1/rel_grad_max",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "shard_eq.1.pass",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/rows/1/pass",
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json"
+    },
+    {
+      "actual": 0.18106002777782113,
+      "expected": 0.18106002777782113,
+      "id": "shard_eq.1.halo",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/1/halo_fraction",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.014444444444444444,
+      "expected": 0.014444444444444444,
+      "id": "shardjobs.0.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/0/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.014888888888888896,
+      "expected": 0.014888888888888896,
+      "id": "shardjobs.1.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/1/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.014666666666666654,
+      "expected": 0.014666666666666654,
+      "id": "shardjobs.2.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/2/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.014666666666666668,
+      "expected": 0.014666666666666668,
+      "id": "shardjobs.3.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/3/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.010138888888888887,
+      "expected": 0.010138888888888887,
+      "id": "shardjobs.4.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/4/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.009833333333333331,
+      "expected": 0.009833333333333331,
+      "id": "shardjobs.5.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/5/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.0067777777777777775,
+      "expected": 0.0067777777777777775,
+      "id": "shardjobs.6.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/6/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.023055555555555555,
+      "expected": 0.023055555555555555,
+      "id": "shardjobs.7.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/7/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.023527777777777783,
+      "expected": 0.023527777777777783,
+      "id": "shardjobs.8.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/8/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.015944444444444445,
+      "expected": 0.015944444444444445,
+      "id": "shardjobs.12.node_hours",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/rows/12/node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 0.14794444444444443,
+      "expected": 0.14794444444444443,
+      "id": "shardjobs.known_total",
+      "kind": "numeric",
+      "pass": true,
+      "pointer": "/known_node_hours",
+      "relative_difference": 0.0,
+      "source": "docs/evidence/ad_shard_dist/jobs.json",
+      "tolerance": 1e-12
+    },
+    {
+      "actual": 7,
+      "expected": 7,
+      "id": "shardjobs.unknown_count",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/unknown_runtime_jobs",
+      "source": "docs/evidence/ad_shard_dist/jobs.json"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "shardjobs.within_budget",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/within_known_budget",
+      "source": "docs/evidence/ad_shard_dist/jobs.json"
+    },
+    {
+      "actual": "blocked",
+      "expected": "blocked",
+      "id": "shard_remote.status",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/status",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "shard_remote.measurement.remote_equivalence",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/measurements/remote_equivalence",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "shard_remote.measurement.scaling_n1_n2_n4",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/measurements/scaling_n1_n2_n4",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "shard_remote.measurement.l240_multinode_ad",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/measurements/l240_multinode_ad",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "id": "shard_remote.job_count",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "shard_remote.0.started",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/0/started",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "id": "shard_remote.0.outputs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/0/output_files",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "shard_remote.0.rc",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/0/rc",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": "queue_timeout",
+      "expected": "queue_timeout",
+      "id": "shard_remote.0.ledger_state",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/0/job_id",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "shard_remote.0.ledger_runtime",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/0/job_id",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "id": "shard_remote.1.started",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/1/started",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "id": "shard_remote.1.outputs",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/1/output_files",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "shard_remote.1.rc",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/1/rc",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": "queue_timeout",
+      "expected": "queue_timeout",
+      "id": "shard_remote.1.ledger_state",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/1/job_id",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "id": "shard_remote.1.ledger_runtime",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/jobs/1/job_id",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "shard_remote.container_completed",
+      "kind": "exact",
+      "pass": true,
+      "pointer": "/container_equivalence/completed",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    },
+    {
+      "detail": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "id": "shard_remote.container_file",
+      "kind": "invariant",
+      "pass": true,
+      "pointer": "/container_equivalence/evidence",
+      "source": "docs/evidence/ad_shard_dist/remote_status.json"
+    }
+  ],
+  "derived": {
+    "audit": {
+      "fd_checks": 9,
+      "fd_max_rel_err": 0.051841297413637924,
+      "windows": 1
+    },
+    "eval_L120": {
+      "baseline_mean_cd": 0.30986770326711227,
+      "delta_cd": 0.0009541738564381452,
+      "improvement_rel": 0.0030792943129527377,
+      "optimized_mean_cd": 0.3089135294106741,
+      "repeat_numeric_identical": true,
+      "repeat_timing_distinct": true
+    },
+    "eval_L240": {
+      "completed_baseline_repeats": 2,
+      "completed_optimized_repeats": 0,
+      "parts": 2,
+      "reason": "Both 4000-step baseline runs hit the 5400 s limit at 1540/1480 steps; optimized runs were cancelled after the 8 node-hour budget was exhausted. No L=240 comparison is claimed.",
+      "status": "blocked"
+    },
+    "loop": {
+      "accepted": {
+        "armijo": 8,
+        "final evaluation": 1
+      },
+      "final_J": 0.09202888607978821,
+      "final_dv": -0.009402516297996044,
+      "history_rows": 9,
+      "initial_J": 0.10296057909727097
+    },
+    "opt120_jobs": {
+      "budget_node_hours": 8.0,
+      "cancelled_estimated_node_hours": 2.5,
+      "invalid_empty_command_zero_rc": 6,
+      "jobs": 22,
+      "noncancelled_node_hours": 7.401563999999999,
+      "outcomes": {
+        "cancelled_budget": 2,
+        "invalid_empty_command": 6,
+        "oom_full_grid_geometry": 3,
+        "scratch_capacity_failure": 1,
+        "success": 8,
+        "timeout_partial": 2
+      },
+      "raw_runtime_node_hours": 9.901562222222221,
+      "rounding_delta_node_hours": 1.777777777434153e-06,
+      "run_node_hours": 9.901563999999999
+    },
+    "shard_equivalence": {
+      "max_rel_fx": 1.2629929034427686e-15,
+      "max_rel_grad": 5.398215662277063e-16,
+      "max_rel_loss": 5.465505457648123e-16,
+      "rows": 2,
+      "world_sizes": [
+        2,
+        4
+      ]
+    },
+    "shard_jobs": {
+      "known_node_hours": 0.14794444444444443,
+      "rows": 17,
+      "states": {
+        "cancelled": 5,
+        "completed": 10,
+        "queue_timeout": 2
+      },
+      "unknown_runtime_jobs": 7
+    },
+    "shard_remote": {
+      "container_equivalence": {
+        "completed": true,
+        "evidence": "docs/evidence/ad_shard_dist/equivalence_container.json"
+      },
+      "measurements": {
+        "l240_multinode_ad": false,
+        "remote_equivalence": false,
+        "scaling_n1_n2_n4": false
+      },
+      "remote_jobs": 2,
+      "status": "blocked"
+    }
+  },
+  "findings": [
+    {
+      "evidence": {
+        "completed_baseline_repeats": 2,
+        "completed_optimized_repeats": 0,
+        "status": "blocked"
+      },
+      "id": "F1",
+      "impact": "No L=240 direction, improvement, or validation error can be claimed from this bundle.",
+      "remediation": "Keep the L=240 conclusion explicitly blocked until both cases complete the requested window.",
+      "severity": "high",
+      "title": "The L=240 shape comparison remains unmeasured"
+    },
+    {
+      "evidence": {
+        "l240_multinode_ad": false,
+        "remote_equivalence": false,
+        "scaling_n1_n2_n4": false
+      },
+      "id": "F2",
+      "impact": "The bundle supports container equivalence only; it does not support remote equivalence, scaling, or the first multi-node L=240 window.",
+      "remediation": "Do not promote the container result to a remote or scaling claim.",
+      "severity": "high",
+      "title": "The cross-node remote AD claims remain unmeasured"
+    },
+    {
+      "evidence": {
+        "baseline_mean_cd": 0.30986770326711227,
+        "optimized_mean_cd": 0.3089135294106741,
+        "repeat_numeric_identical": true,
+        "repeat_timing_distinct": true
+      },
+      "id": "F3",
+      "impact": "The two repeats have identical force, C_D, and stability payloads while their timing records differ. A 0% spread must not be interpreted as statistical repeatability.",
+      "remediation": "Label the result as bitwise deterministic repetition; use independent seeds or perturbation studies for uncertainty.",
+      "severity": "medium",
+      "title": "Zero repeat spread is deterministic reproducibility, not independent uncertainty"
+    },
+    {
+      "evidence": {
+        "budget_node_hours": 8.0,
+        "cancelled_estimated_node_hours": 2.5,
+        "noncancelled_node_hours": 7.401563999999999,
+        "run_node_hours": 9.901563999999999
+      },
+      "id": "F4",
+      "impact": "The archived total exceeds the budget, but the subtotal excluding cancelled estimates is below it. Both numbers are needed to interpret the overrun.",
+      "remediation": "Report measured/non-cancelled and estimated/cancelled node-hours separately in future headlines.",
+      "severity": "medium",
+      "title": "The node-hour verdict is sensitive to cancelled-runtime estimates"
+    },
+    {
+      "evidence": {
+        "invalid_empty_command_zero_rc": 6
+      },
+      "id": "F5",
+      "impact": "Automation that trusts only the exit code can misclassify failed launches as successful runs.",
+      "remediation": "Gate on the explicit outcome field and return a nonzero exit code for invalid commands.",
+      "severity": "medium",
+      "title": "Six invalid-command records carry exit code zero"
+    },
+    {
+      "evidence": {
+        "below_15_percent": true,
+        "below_3_percent": false,
+        "fd_max_rel_err": 0.051841297413637924
+      },
+      "id": "F6",
+      "impact": "The gradient passes the historical 15% gate but does not meet a 3% accuracy claim.",
+      "remediation": "Retain the explicit 5.1841% value and avoid describing this audit as a <3% validation.",
+      "severity": "low",
+      "title": "The largest audited gradient error is above 3% but below 15%"
+    },
+    {
+      "evidence": {
+        "final_J": 0.09202888607978821,
+        "history_rows": 9,
+        "initial_J": 0.10296057909727097
+      },
+      "id": "F7",
+      "impact": "The stored trajectory is internally consistent; this is not an independent convergence proof.",
+      "remediation": "No action required beyond independent review.",
+      "severity": "info",
+      "title": "The optimisation objective decreases monotonically over the recorded loop"
+    }
+  ],
+  "recommended_disposition": "approve_with_notes",
+  "review_status": "pending_independent_review",
+  "schema": "theme-adapp-evidence-audit/1",
+  "sources": [
+    {
+      "bytes": 26453,
+      "path": "docs/evidence/ad_opt120/audit.json",
+      "sha256": "aa2f3628517515d103593e7caeba09905a7e86cb67baf5d3bc45749c7a6bb377"
+    },
+    {
+      "bytes": 65531,
+      "path": "docs/evidence/ad_opt120/loop.json",
+      "sha256": "611932acf7921e56881a6b8ac42bfc5ea96da9377f6cfca8cf9b7d2eec6a073d"
+    },
+    {
+      "bytes": 95454,
+      "path": "docs/evidence/ad_opt120/eval_L120.json",
+      "sha256": "a5ef94c0abe3bb9887fc4d0e5a0f0d95c14fe6d8c17d899ccbfa6875155f0e4f"
+    },
+    {
+      "bytes": 19848,
+      "path": "docs/evidence/ad_opt120/eval_L240.json",
+      "sha256": "c29f78e81b53d20baac405fd84869cc3aa930e3f9811570a34f3b36808c14c24"
+    },
+    {
+      "bytes": 7608,
+      "path": "docs/evidence/ad_opt120/jobs.json",
+      "sha256": "9ebce726e18f7f54fb69bd00f7f6994c7fbd2d5ac11daeebe3f40ea927fc0d62"
+    },
+    {
+      "bytes": 1740,
+      "path": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "sha256": "f23a84a28ab97773cb76ab4163dfe80b9a9ddfa430a4c614f98eb5c54d5ab8e8"
+    },
+    {
+      "bytes": 5506,
+      "path": "docs/evidence/ad_shard_dist/jobs.json",
+      "sha256": "e4f279dae9f8e40ee9253ba09b6a2fb1c298578eacf6be9c40c818bb8031f9fc"
+    },
+    {
+      "bytes": 1084,
+      "path": "docs/evidence/ad_shard_dist/remote_status.json",
+      "sha256": "1c3ddb6ea887e133cbeee4ae43f6cdc015907d885deba386999711b099b81410"
+    }
+  ],
+  "summary": {
+    "all_checks_pass": true,
+    "checks": 330,
+    "failed": 0,
+    "max_relative_difference": 1.689022246770606e-14,
+    "passed": 330,
+    "source_files": 8
+  },
+  "tolerance": 1e-12
+}

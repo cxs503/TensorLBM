@@ -1,0 +1,1068 @@
+{
+  "checks": [
+    {
+      "detail": "case/results/verdict identity fields agree",
+      "evidence": {
+        "fields": [
+          "case_id",
+          "mission_id",
+          "anchor_slug"
+        ],
+        "mismatches": {}
+      },
+      "id": "artifact_identity",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "results.n_solver_runs matches solver_runs length",
+      "evidence": {
+        "observed": 4,
+        "reported": 4
+      },
+      "id": "solver_run_count",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw series has contiguous finite steps and a valid post-warmup boundary",
+      "evidence": {
+        "contiguous": true,
+        "finite": true,
+        "first_step": 1,
+        "last_step": 1200,
+        "n_samples": 1200,
+        "steps_meta": 1200,
+        "steps_reported": 1200,
+        "window_start_steps": 600
+      },
+      "id": "S0-A1:series_integrity",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw post-warmup mean reproduces both published post-warmup and primary C_T",
+      "evidence": {
+        "published_post_warmup": 0.08798992992151564,
+        "published_primary": 0.08798992992151564,
+        "recomputed": 0.08798992992151565,
+        "rel_diff_post": 1.5772018252762588e-16,
+        "rel_diff_primary": 1.5772018252762588e-16
+      },
+      "id": "S0-A1:post_warmup_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw post-warmup mean reproduces stationarity_post_warmup.mean",
+      "evidence": {
+        "published": 0.08798992992151565,
+        "recomputed": 0.08798992992151565,
+        "rel_diff": 0.0
+      },
+      "id": "S0-A1:stationarity_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ct_sim_cv reproduces the mean of the last stationarity.sample_count raw samples",
+      "evidence": {
+        "published": 0.07815020425913304,
+        "recomputed": 0.07815020425913297,
+        "rel_diff": 8.87891972860239e-16,
+        "sample_count": 300
+      },
+      "id": "S0-A1:runner_window_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "published runner stationarity mean reproduces the mean of its raw block means; no equality with Ct_sim_cv is assumed",
+      "evidence": {
+        "block_mean_recomputed": 0.08001983764131022,
+        "published_ct_sim_cv": 0.07815020425913304,
+        "published_stationarity_mean": 0.08001983764131024,
+        "rel_diff": 1.7342934223413182e-16,
+        "stationarity_minus_ct_sim_cv": 0.001869633382177202
+      },
+      "id": "S0-A1:runner_stationarity_mean",
+      "severity": "info",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ct_sim_cv is a trailing-window mean, but averaging_window describes it as covering the whole series",
+      "evidence": {
+        "claim": "whole series (documented as post-warmup - defect)",
+        "full_series_mean": 0.107665883929329,
+        "full_series_rel_diff": 0.37767885509712684,
+        "published_ct_sim_cv": 0.07815020425913304,
+        "trailing_window_mean": 0.07815020425913297,
+        "trailing_window_n": 300
+      },
+      "id": "S0-A1:runner_window_metadata",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "averaging-window and stationarity sample counts match the raw series",
+      "evidence": {
+        "observed_post": 600,
+        "observed_total": 1200,
+        "post": 600,
+        "pre": 600,
+        "stationarity_post": 600,
+        "total": 1200
+      },
+      "id": "S0-A1:sample_counts",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "AFF-1 reference C_T recomputes from force, speed, density, and wetted area",
+      "evidence": {
+        "published": 0.0031420662705313055,
+        "recomputed": 0.0031420662705313055,
+        "rel_diff": 0.0
+      },
+      "id": "S0-A1:reference_ct",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "A1 transcribed reference agrees with the frozen 0.003142 anchor within 0.01%",
+      "evidence": {
+        "frozen": 0.003142,
+        "published": 0.0031420662705313055,
+        "rel_diff": 2.1091830460103607e-05
+      },
+      "id": "S0-A1:frozen_anchor",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "M1 percentage error recomputes from the raw post-warmup C_T and AFF-1 reference",
+      "evidence": {
+        "published_pct": 2700.3842804574915,
+        "recomputed_pct": 2700.384280457492,
+        "rel_diff": 1.6840097691926353e-16
+      },
+      "id": "S0-A1:error_pct",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "M1 gate flags match the predeclared thresholds",
+      "evidence": {
+        "expected": {
+          "M1_hard_gate_15pct": false,
+          "M1_pass_5pct": false,
+          "M1_strict_3pct": false
+        },
+        "published": {
+          "M1_hard_gate_15pct": false,
+          "M1_pass_5pct": false,
+          "M1_strict_3pct": false
+        }
+      },
+      "id": "S0-A1:gate_flags",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "warmup_steps conflicts with the window_start_steps used for the post-warmup mean",
+      "evidence": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      },
+      "id": "S0-A1:warmup_provenance",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "raw runner AFF-8 reference is present but not used as the published AFF-1 reference",
+      "evidence": {
+        "published_aff1_reference": 0.0031420662705313055,
+        "quarantined": true,
+        "raw_runner_reference": 0.003667,
+        "recognized_aff8_reference": 0.003667
+      },
+      "id": "S0-A1:aff8_reference_quarantine",
+      "severity": "info",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw series has contiguous finite steps and a valid post-warmup boundary",
+      "evidence": {
+        "contiguous": true,
+        "finite": true,
+        "first_step": 1,
+        "last_step": 1200,
+        "n_samples": 1200,
+        "steps_meta": 1200,
+        "steps_reported": 1200,
+        "window_start_steps": 600
+      },
+      "id": "S0-A3:series_integrity",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw post-warmup mean reproduces both published post-warmup and primary C_T",
+      "evidence": {
+        "published_post_warmup": 0.08563190567904623,
+        "published_primary": 0.08563190567904623,
+        "recomputed": 0.08563190567904631,
+        "rel_diff_post": 9.723797010774894e-16,
+        "rel_diff_primary": 9.723797010774894e-16
+      },
+      "id": "S0-A3:post_warmup_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw post-warmup mean reproduces stationarity_post_warmup.mean",
+      "evidence": {
+        "published": 0.08563190567904631,
+        "recomputed": 0.08563190567904631,
+        "rel_diff": 0.0
+      },
+      "id": "S0-A3:stationarity_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ct_sim_cv reproduces the mean of the last stationarity.sample_count raw samples",
+      "evidence": {
+        "published": 0.07492496150260548,
+        "recomputed": 0.07492496150260543,
+        "rel_diff": 7.408899533345433e-16,
+        "sample_count": 300
+      },
+      "id": "S0-A3:runner_window_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "published runner stationarity mean reproduces the mean of its raw block means; no equality with Ct_sim_cv is assumed",
+      "evidence": {
+        "block_mean_recomputed": 0.07637430598114317,
+        "published_ct_sim_cv": 0.07492496150260548,
+        "published_stationarity_mean": 0.07637430598114316,
+        "rel_diff": 1.8170754718531764e-16,
+        "stationarity_minus_ct_sim_cv": 0.001449344478537673
+      },
+      "id": "S0-A3:runner_stationarity_mean",
+      "severity": "info",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ct_sim_cv is a trailing-window mean, but averaging_window describes it as covering the whole series",
+      "evidence": {
+        "claim": "whole series (documented as post-warmup - defect)",
+        "full_series_mean": 0.10644512577637508,
+        "full_series_rel_diff": 0.4206897626857438,
+        "published_ct_sim_cv": 0.07492496150260548,
+        "trailing_window_mean": 0.07492496150260543,
+        "trailing_window_n": 300
+      },
+      "id": "S0-A3:runner_window_metadata",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "averaging-window and stationarity sample counts match the raw series",
+      "evidence": {
+        "observed_post": 600,
+        "observed_total": 1200,
+        "post": 600,
+        "pre": 600,
+        "stationarity_post": 600,
+        "total": 1200
+      },
+      "id": "S0-A3:sample_counts",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "AFF-1 reference C_T recomputes from force, speed, density, and wetted area",
+      "evidence": {
+        "published": 0.002991973287928694,
+        "recomputed": 0.002991973287928694,
+        "rel_diff": 0.0
+      },
+      "id": "S0-A3:reference_ct",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "M1 percentage error recomputes from the raw post-warmup C_T and AFF-1 reference",
+      "evidence": {
+        "published_pct": 2762.0544850628708,
+        "recomputed_pct": 2762.054485062874,
+        "rel_diff": 1.1524868439127808e-15
+      },
+      "id": "S0-A3:error_pct",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "M1 gate flags match the predeclared thresholds",
+      "evidence": {
+        "expected": {
+          "M1_hard_gate_15pct": false,
+          "M1_pass_5pct": false,
+          "M1_strict_3pct": false
+        },
+        "published": {
+          "M1_hard_gate_15pct": false,
+          "M1_pass_5pct": false,
+          "M1_strict_3pct": false
+        }
+      },
+      "id": "S0-A3:gate_flags",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "warmup_steps conflicts with the window_start_steps used for the post-warmup mean",
+      "evidence": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      },
+      "id": "S0-A3:warmup_provenance",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "raw runner AFF-8 reference is present but not used as the published AFF-1 reference",
+      "evidence": {
+        "published_aff1_reference": 0.002991973287928694,
+        "quarantined": true,
+        "raw_runner_reference": 0.003667,
+        "recognized_aff8_reference": 0.003667
+      },
+      "id": "S0-A3:aff8_reference_quarantine",
+      "severity": "info",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw series has contiguous finite steps and a valid post-warmup boundary",
+      "evidence": {
+        "contiguous": true,
+        "finite": true,
+        "first_step": 1,
+        "last_step": 1200,
+        "n_samples": 1200,
+        "steps_meta": 1200,
+        "steps_reported": 1200,
+        "window_start_steps": 600
+      },
+      "id": "S0-A5:series_integrity",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw post-warmup mean reproduces both published post-warmup and primary C_T",
+      "evidence": {
+        "published_post_warmup": 0.0657192001533202,
+        "published_primary": 0.0657192001533202,
+        "recomputed": 0.06571920015332022,
+        "rel_diff_post": 4.223358706569206e-16,
+        "rel_diff_primary": 4.223358706569206e-16
+      },
+      "id": "S0-A5:post_warmup_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw post-warmup mean reproduces stationarity_post_warmup.mean",
+      "evidence": {
+        "published": 0.06571920015332022,
+        "recomputed": 0.06571920015332022,
+        "rel_diff": 0.0
+      },
+      "id": "S0-A5:stationarity_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ct_sim_cv reproduces the mean of the last stationarity.sample_count raw samples",
+      "evidence": {
+        "published": 0.035875263147258175,
+        "recomputed": 0.035875263147258155,
+        "rel_diff": 5.802516800023147e-16,
+        "sample_count": 300
+      },
+      "id": "S0-A5:runner_window_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "published runner stationarity mean reproduces the mean of its raw block means; no equality with Ct_sim_cv is assumed",
+      "evidence": {
+        "block_mean_recomputed": 0.0954845846493111,
+        "published_ct_sim_cv": 0.035875263147258175,
+        "published_stationarity_mean": 0.09548458464931109,
+        "rel_diff": 1.453406103067191e-16,
+        "stationarity_minus_ct_sim_cv": 0.05960932150205291
+      },
+      "id": "S0-A5:runner_stationarity_mean",
+      "severity": "info",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ct_sim_cv is a trailing-window mean, but averaging_window describes it as covering the whole series",
+      "evidence": {
+        "claim": "whole series (documented as post-warmup - defect)",
+        "full_series_mean": 0.09648005418363084,
+        "full_series_rel_diff": 1.689319762968888,
+        "published_ct_sim_cv": 0.035875263147258175,
+        "trailing_window_mean": 0.035875263147258155,
+        "trailing_window_n": 300
+      },
+      "id": "S0-A5:runner_window_metadata",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "averaging-window and stationarity sample counts match the raw series",
+      "evidence": {
+        "observed_post": 600,
+        "observed_total": 1200,
+        "post": 600,
+        "pre": 600,
+        "stationarity_post": 600,
+        "total": 1200
+      },
+      "id": "S0-A5:sample_counts",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "AFF-1 reference C_T recomputes from force, speed, density, and wetted area",
+      "evidence": {
+        "published": 0.002839277854784622,
+        "recomputed": 0.002839277854784622,
+        "rel_diff": 0.0
+      },
+      "id": "S0-A5:reference_ct",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "M1 percentage error recomputes from the raw post-warmup C_T and AFF-1 reference",
+      "evidence": {
+        "published_pct": 2214.6449031951274,
+        "recomputed_pct": 2214.6449031951283,
+        "rel_diff": 4.106729256960228e-16
+      },
+      "id": "S0-A5:error_pct",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "M1 gate flags match the predeclared thresholds",
+      "evidence": {
+        "expected": {
+          "M1_hard_gate_15pct": false,
+          "M1_pass_5pct": false,
+          "M1_strict_3pct": false
+        },
+        "published": {
+          "M1_hard_gate_15pct": false,
+          "M1_pass_5pct": false,
+          "M1_strict_3pct": false
+        }
+      },
+      "id": "S0-A5:gate_flags",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "warmup_steps conflicts with the window_start_steps used for the post-warmup mean",
+      "evidence": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      },
+      "id": "S0-A5:warmup_provenance",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "raw runner AFF-8 reference is present but not used as the published AFF-1 reference",
+      "evidence": {
+        "published_aff1_reference": 0.002839277854784622,
+        "quarantined": true,
+        "raw_runner_reference": 0.003667,
+        "recognized_aff8_reference": 0.003667
+      },
+      "id": "S0-A5:aff8_reference_quarantine",
+      "severity": "info",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw series has contiguous finite steps and a valid post-warmup boundary",
+      "evidence": {
+        "contiguous": true,
+        "finite": true,
+        "first_step": 1,
+        "last_step": 1200,
+        "n_samples": 1200,
+        "steps_meta": 1200,
+        "steps_reported": 1200,
+        "window_start_steps": 600
+      },
+      "id": "S0-A1-G0:series_integrity",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw post-warmup mean reproduces both published post-warmup and primary C_T",
+      "evidence": {
+        "published_post_warmup": 0.09302989085006451,
+        "published_primary": 0.09302989085006451,
+        "recomputed": 0.09302989085006456,
+        "rel_diff_post": 5.967023149658929e-16,
+        "rel_diff_primary": 5.967023149658929e-16
+      },
+      "id": "S0-A1-G0:post_warmup_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "raw post-warmup mean reproduces stationarity_post_warmup.mean",
+      "evidence": {
+        "published": 0.09302989085006458,
+        "recomputed": 0.09302989085006456,
+        "rel_diff": 1.491755787414731e-16
+      },
+      "id": "S0-A1-G0:stationarity_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ct_sim_cv reproduces the mean of the last stationarity.sample_count raw samples",
+      "evidence": {
+        "published": 0.11180782894106057,
+        "recomputed": 0.11180782894106053,
+        "rel_diff": 3.7236536848766082e-16,
+        "sample_count": 400
+      },
+      "id": "S0-A1-G0:runner_window_mean",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "published runner stationarity mean reproduces the mean of its raw block means; no equality with Ct_sim_cv is assumed",
+      "evidence": {
+        "block_mean_recomputed": 0.11180782894106055,
+        "published_ct_sim_cv": 0.11180782894106057,
+        "published_stationarity_mean": 0.11180782894106053,
+        "rel_diff": 1.24121789495887e-16,
+        "stationarity_minus_ct_sim_cv": -4.163336342344337e-17
+      },
+      "id": "S0-A1-G0:runner_stationarity_mean",
+      "severity": "info",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ct_sim_cv is a trailing-window mean, but averaging_window describes it as covering the whole series",
+      "evidence": {
+        "claim": "whole series (documented as post-warmup - defect)",
+        "full_series_mean": 0.07814599793050915,
+        "full_series_rel_diff": 0.3010686400886671,
+        "published_ct_sim_cv": 0.11180782894106057,
+        "trailing_window_mean": 0.11180782894106053,
+        "trailing_window_n": 400
+      },
+      "id": "S0-A1-G0:runner_window_metadata",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "averaging-window and stationarity sample counts match the raw series",
+      "evidence": {
+        "observed_post": 600,
+        "observed_total": 1200,
+        "post": 600,
+        "pre": 600,
+        "stationarity_post": 600,
+        "total": 1200
+      },
+      "id": "S0-A1-G0:sample_counts",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "AFF-1 reference C_T recomputes from force, speed, density, and wetted area",
+      "evidence": {
+        "published": 0.0031420662705313055,
+        "recomputed": 0.0031420662705313055,
+        "rel_diff": 0.0
+      },
+      "id": "S0-A1-G0:reference_ct",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "A1 transcribed reference agrees with the frozen 0.003142 anchor within 0.01%",
+      "evidence": {
+        "frozen": 0.003142,
+        "published": 0.0031420662705313055,
+        "rel_diff": 2.1091830460103607e-05
+      },
+      "id": "S0-A1-G0:frozen_anchor",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "M1 percentage error recomputes from the raw post-warmup C_T and AFF-1 reference",
+      "evidence": {
+        "published_pct": 2860.787037580009,
+        "recomputed_pct": 2860.7870375800107,
+        "rel_diff": 6.358353067359297e-16
+      },
+      "id": "S0-A1-G0:error_pct",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "M1 gate flags match the predeclared thresholds",
+      "evidence": {
+        "expected": {
+          "M1_hard_gate_15pct": false,
+          "M1_pass_5pct": false,
+          "M1_strict_3pct": false
+        },
+        "published": {
+          "M1_hard_gate_15pct": false,
+          "M1_pass_5pct": false,
+          "M1_strict_3pct": false
+        }
+      },
+      "id": "S0-A1-G0:gate_flags",
+      "severity": "blocking",
+      "status": "PASS"
+    },
+    {
+      "detail": "warmup_steps conflicts with the window_start_steps used for the post-warmup mean",
+      "evidence": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      },
+      "id": "S0-A1-G0:warmup_provenance",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "raw runner AFF-8 reference is present but not used as the published AFF-1 reference",
+      "evidence": {
+        "published_aff1_reference": 0.0031420662705313055,
+        "quarantined": true,
+        "raw_runner_reference": 0.003667,
+        "recognized_aff8_reference": 0.003667
+      },
+      "id": "S0-A1-G0:aff8_reference_quarantine",
+      "severity": "info",
+      "status": "PASS"
+    },
+    {
+      "detail": "verdict primary-anchor rows match results field by field",
+      "evidence": {
+        "mismatches": [],
+        "n_primary": 3,
+        "n_verdict_rows": 3
+      },
+      "id": "verdict_primary_rows",
+      "severity": "blocking",
+      "status": "PASS"
+    }
+  ],
+  "findings": [
+    {
+      "detail": "Ct_sim_cv is a trailing-window mean, but averaging_window describes it as covering the whole series",
+      "evidence": {
+        "claim": "whole series (documented as post-warmup - defect)",
+        "full_series_mean": 0.107665883929329,
+        "full_series_rel_diff": 0.37767885509712684,
+        "published_ct_sim_cv": 0.07815020425913304,
+        "trailing_window_mean": 0.07815020425913297,
+        "trailing_window_n": 300
+      },
+      "id": "S0-A1:runner_window_metadata",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "warmup_steps conflicts with the window_start_steps used for the post-warmup mean",
+      "evidence": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      },
+      "id": "S0-A1:warmup_provenance",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "Ct_sim_cv is a trailing-window mean, but averaging_window describes it as covering the whole series",
+      "evidence": {
+        "claim": "whole series (documented as post-warmup - defect)",
+        "full_series_mean": 0.10644512577637508,
+        "full_series_rel_diff": 0.4206897626857438,
+        "published_ct_sim_cv": 0.07492496150260548,
+        "trailing_window_mean": 0.07492496150260543,
+        "trailing_window_n": 300
+      },
+      "id": "S0-A3:runner_window_metadata",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "warmup_steps conflicts with the window_start_steps used for the post-warmup mean",
+      "evidence": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      },
+      "id": "S0-A3:warmup_provenance",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "Ct_sim_cv is a trailing-window mean, but averaging_window describes it as covering the whole series",
+      "evidence": {
+        "claim": "whole series (documented as post-warmup - defect)",
+        "full_series_mean": 0.09648005418363084,
+        "full_series_rel_diff": 1.689319762968888,
+        "published_ct_sim_cv": 0.035875263147258175,
+        "trailing_window_mean": 0.035875263147258155,
+        "trailing_window_n": 300
+      },
+      "id": "S0-A5:runner_window_metadata",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "warmup_steps conflicts with the window_start_steps used for the post-warmup mean",
+      "evidence": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      },
+      "id": "S0-A5:warmup_provenance",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "Ct_sim_cv is a trailing-window mean, but averaging_window describes it as covering the whole series",
+      "evidence": {
+        "claim": "whole series (documented as post-warmup - defect)",
+        "full_series_mean": 0.07814599793050915,
+        "full_series_rel_diff": 0.3010686400886671,
+        "published_ct_sim_cv": 0.11180782894106057,
+        "trailing_window_mean": 0.11180782894106053,
+        "trailing_window_n": 400
+      },
+      "id": "S0-A1-G0:runner_window_metadata",
+      "severity": "major",
+      "status": "FAIL"
+    },
+    {
+      "detail": "warmup_steps conflicts with the window_start_steps used for the post-warmup mean",
+      "evidence": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      },
+      "id": "S0-A1-G0:warmup_provenance",
+      "severity": "major",
+      "status": "FAIL"
+    }
+  ],
+  "generated_utc": "2026-12-29T16:20:00Z",
+  "inputs": [
+    {
+      "bytes": 17702,
+      "path": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+      "sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414"
+    },
+    {
+      "bytes": 39794,
+      "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+      "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+    },
+    {
+      "bytes": 345118,
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19"
+    },
+    {
+      "bytes": 388500,
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70"
+    },
+    {
+      "bytes": 389093,
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191"
+    },
+    {
+      "bytes": 390072,
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63"
+    },
+    {
+      "bytes": 4201,
+      "path": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+      "sha256": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f"
+    }
+  ],
+  "lane": "X47",
+  "limitations": [
+    "Static consistency audit only; no solver step is executed and no stationarity claim is made.",
+    "The audit verifies internal reproducibility against in-repository artifacts, not primary-source transcription or physical accuracy.",
+    "A passing numerical check does not override the separate protocol stationarity requirements."
+  ],
+  "runs": [
+    {
+      "error": {
+        "published_pct": 2700.3842804574915,
+        "recomputed_pct": 2700.384280457492,
+        "rel_diff": 1.6840097691926353e-16
+      },
+      "reference": {
+        "density_kg_m3": 1000.0,
+        "force_N": 87.4,
+        "formula": "C_T_ref = R_T / (0.5 * rho * V^2 * S_wetted)",
+        "published": 0.0031420662705313055,
+        "recomputed": 0.0031420662705313055,
+        "rel_diff": 0.0,
+        "speed_m_s": 3.04550848,
+        "wetted_area_m2": 5.998
+      },
+      "run_id": "S0-A1",
+      "series": {
+        "full_mean": 0.107665883929329,
+        "full_mean_rel_diff": 0.37767885509712684,
+        "n_post_warmup": 600,
+        "n_samples": 1200,
+        "post_warmup_mean": 0.08798992992151565,
+        "post_warmup_rel_diff": 1.5772018252762588e-16,
+        "primary_rel_diff": 1.5772018252762588e-16,
+        "published_full_mean": 0.07815020425913304,
+        "published_post_warmup_mean": 0.08798992992151564,
+        "published_primary": 0.08798992992151564,
+        "published_runner_mean": 0.07815020425913304,
+        "runner_window_claim": "whole series (documented as post-warmup - defect)",
+        "runner_window_mean": 0.07815020425913297,
+        "runner_window_n": 300,
+        "runner_window_rel_diff": 8.87891972860239e-16,
+        "stationarity_mean_rel_diff": 0.0,
+        "steps_meta": 1200,
+        "steps_reported": 1200,
+        "window_start_steps": 600
+      },
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "source_sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "warmup": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "consistent": false,
+        "effective_boundary_used_for_mean": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      }
+    },
+    {
+      "error": {
+        "published_pct": 2762.0544850628708,
+        "recomputed_pct": 2762.054485062874,
+        "rel_diff": 1.1524868439127808e-15
+      },
+      "reference": {
+        "density_kg_m3": 1000.0,
+        "force_N": 332.9,
+        "formula": "C_T_ref = R_T / (0.5 * rho * V^2 * S_wetted)",
+        "published": 0.002991973287928694,
+        "recomputed": 0.002991973287928694,
+        "rel_diff": 0.0,
+        "speed_m_s": 6.09101696,
+        "wetted_area_m2": 5.998
+      },
+      "run_id": "S0-A3",
+      "series": {
+        "full_mean": 0.10644512577637508,
+        "full_mean_rel_diff": 0.4206897626857438,
+        "n_post_warmup": 600,
+        "n_samples": 1200,
+        "post_warmup_mean": 0.08563190567904631,
+        "post_warmup_rel_diff": 9.723797010774894e-16,
+        "primary_rel_diff": 9.723797010774894e-16,
+        "published_full_mean": 0.07492496150260548,
+        "published_post_warmup_mean": 0.08563190567904623,
+        "published_primary": 0.08563190567904623,
+        "published_runner_mean": 0.07492496150260548,
+        "runner_window_claim": "whole series (documented as post-warmup - defect)",
+        "runner_window_mean": 0.07492496150260543,
+        "runner_window_n": 300,
+        "runner_window_rel_diff": 7.408899533345433e-16,
+        "stationarity_mean_rel_diff": 0.0,
+        "steps_meta": 1200,
+        "steps_reported": 1200,
+        "window_start_steps": 600
+      },
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "source_sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "warmup": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "consistent": false,
+        "effective_boundary_used_for_mean": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      }
+    },
+    {
+      "error": {
+        "published_pct": 2214.6449031951274,
+        "recomputed_pct": 2214.6449031951283,
+        "rel_diff": 4.106729256960228e-16
+      },
+      "reference": {
+        "density_kg_m3": 1000.0,
+        "force_N": 576.9,
+        "formula": "C_T_ref = R_T / (0.5 * rho * V^2 * S_wetted)",
+        "published": 0.002839277854784622,
+        "recomputed": 0.002839277854784622,
+        "rel_diff": 0.0,
+        "speed_m_s": 8.231104,
+        "wetted_area_m2": 5.998
+      },
+      "run_id": "S0-A5",
+      "series": {
+        "full_mean": 0.09648005418363084,
+        "full_mean_rel_diff": 1.689319762968888,
+        "n_post_warmup": 600,
+        "n_samples": 1200,
+        "post_warmup_mean": 0.06571920015332022,
+        "post_warmup_rel_diff": 4.223358706569206e-16,
+        "primary_rel_diff": 4.223358706569206e-16,
+        "published_full_mean": 0.035875263147258175,
+        "published_post_warmup_mean": 0.0657192001533202,
+        "published_primary": 0.0657192001533202,
+        "published_runner_mean": 0.035875263147258175,
+        "runner_window_claim": "whole series (documented as post-warmup - defect)",
+        "runner_window_mean": 0.035875263147258155,
+        "runner_window_n": 300,
+        "runner_window_rel_diff": 5.802516800023147e-16,
+        "stationarity_mean_rel_diff": 0.0,
+        "steps_meta": 1200,
+        "steps_reported": 1200,
+        "window_start_steps": 600
+      },
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "source_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "warmup": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "consistent": false,
+        "effective_boundary_used_for_mean": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      }
+    },
+    {
+      "error": {
+        "published_pct": 2860.787037580009,
+        "recomputed_pct": 2860.7870375800107,
+        "rel_diff": 6.358353067359297e-16
+      },
+      "reference": {
+        "density_kg_m3": 1000.0,
+        "force_N": 87.4,
+        "formula": "C_T_ref = R_T / (0.5 * rho * V^2 * S_wetted)",
+        "published": 0.0031420662705313055,
+        "recomputed": 0.0031420662705313055,
+        "rel_diff": 0.0,
+        "speed_m_s": 3.04550848,
+        "wetted_area_m2": 5.998
+      },
+      "run_id": "S0-A1-G0",
+      "series": {
+        "full_mean": 0.07814599793050915,
+        "full_mean_rel_diff": 0.3010686400886671,
+        "n_post_warmup": 600,
+        "n_samples": 1200,
+        "post_warmup_mean": 0.09302989085006456,
+        "post_warmup_rel_diff": 5.967023149658929e-16,
+        "primary_rel_diff": 5.967023149658929e-16,
+        "published_full_mean": 0.11180782894106057,
+        "published_post_warmup_mean": 0.09302989085006451,
+        "published_primary": 0.09302989085006451,
+        "published_runner_mean": 0.11180782894106057,
+        "runner_window_claim": "whole series (documented as post-warmup - defect)",
+        "runner_window_mean": 0.11180782894106053,
+        "runner_window_n": 400,
+        "runner_window_rel_diff": 3.7236536848766082e-16,
+        "stationarity_mean_rel_diff": 1.491755787414731e-16,
+        "steps_meta": 1200,
+        "steps_reported": 1200,
+        "window_start_steps": 600
+      },
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "source_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "warmup": {
+        "averaging_window_warmup_steps": 600,
+        "averaging_window_window_start_steps": 600,
+        "consistent": false,
+        "effective_boundary_used_for_mean": 600,
+        "raw_meta_warmup_steps": 0,
+        "raw_meta_window_start_steps": 600,
+        "top_level_warmup_steps": 0
+      }
+    }
+  ],
+  "schema": "suboff-accuracy-x47-bench-consistency/v1",
+  "summary": {
+    "metadata_consistency": false,
+    "n_blocking_fail": 0,
+    "n_checks": 53,
+    "n_fail": 8,
+    "n_info": 8,
+    "n_major_fail": 8,
+    "n_pass": 45,
+    "n_primary_runs": 3,
+    "n_runs": 4,
+    "numerical_consistency": true,
+    "overall": "FAIL"
+  },
+  "thresholds": {
+    "absolute": 1e-15,
+    "frozen_anchor_relative": 0.0001,
+    "relative": 1e-12
+  }
+}

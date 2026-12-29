@@ -1,0 +1,59 @@
+{
+  "scope": "Historical SUBOFF throughput, geometry coefficients, reference isolation, force-history, initialization, precision and stationarity audits. Individual archived verdicts and failure evidence remain in the original reports.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "scope": "separate archived audits; main-anchor production drag acceptance pending"
+  },
+  "source": [
+    "tools/suboff_accuracy/x07_throughput_ledger.py",
+    "tools/suboff_accuracy/x19_variant_sensitivity.py",
+    "tools/suboff_accuracy/x21_implied_re_audit.py",
+    "tools/suboff_accuracy/x47_bench_consistency.py",
+    "tools/suboff_accuracy/x48_fast_force_ct.py",
+    "tools/suboff_accuracy/x49_bench_update.py",
+    "tools/suboff_accuracy/x50_initial_field.py",
+    "tools/suboff_accuracy/x51_fp64_reference.py",
+    "tools/suboff_accuracy/x52_reference_isolation.py",
+    "tools/suboff_accuracy/x53_stationarity_audit.py",
+    "tools/suboff_accuracy/x06_stationarity_tool.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_accuracy/X07_review.md",
+    "docs/suboff_accuracy/X07_throughput_table.md",
+    "docs/suboff_accuracy/X19_review.md",
+    "docs/suboff_accuracy/X19_variant_sensitivity.md",
+    "docs/suboff_accuracy/X21_implied_re_audit.md",
+    "docs/suboff_accuracy/X47_bench_consistency.md",
+    "docs/suboff_accuracy/X48_fast_force_ct.md",
+    "docs/suboff_accuracy/X49_experiment_plan.md",
+    "docs/suboff_accuracy/X49_review.md",
+    "docs/suboff_accuracy/X49_stationarity_aware.md",
+    "docs/suboff_accuracy/X50_initial_field.md",
+    "docs/suboff_accuracy/X50_review.md",
+    "docs/suboff_accuracy/X51_fp64_reference_crosscheck.md",
+    "docs/suboff_accuracy/X52_reference_isolation.md",
+    "docs/suboff_accuracy/X53_review.md",
+    "docs/suboff_accuracy/X53_stationarity_audit.md",
+    "docs/suboff_accuracy/X06_stationarity_tool.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/suboff_accuracy/X07_throughput_table.json",
+    "docs/suboff_accuracy/X19_variant_sensitivity.json",
+    "docs/suboff_accuracy/X21_implied_re_audit.json",
+    "docs/suboff_accuracy/X47_bench_consistency.json",
+    "docs/suboff_accuracy/X48_fast_force_ct.json",
+    "docs/suboff_accuracy/X49_stationarity_aware_audit.json",
+    "docs/suboff_accuracy/X49_stationarity_aware_results.json",
+    "docs/suboff_accuracy/X49_stationarity_aware_verdict.json",
+    "docs/suboff_accuracy/X50_initial_field.json",
+    "docs/suboff_accuracy/X51_evidence.json",
+    "docs/suboff_accuracy/X52_reference_isolation.json",
+    "docs/suboff_accuracy/X53_stationarity_audit.json"
+  ],
+  "evidence": [
+    "docs/suboff_accuracy/X07_validation.txt",
+    "docs/suboff_accuracy/X19_x12_raw_extract.json"
+  ]
+}

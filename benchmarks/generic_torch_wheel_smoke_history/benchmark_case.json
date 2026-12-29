@@ -1,0 +1,21 @@
+{
+  "scope": "Archived wheel/runtime interoperability smoke and unit-test receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py",
+    "tests/test_theme_siteadapt_1229_1625_80_wheel_smoke.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_siteadapt_1229_1625_80_wheel_smoke.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme_siteadapt_1229_1625_80_wheel_smoke_evidence.json"
+  ],
+  "evidence": [
+    "docs/theme_siteadapt_1229_1625_80_wheel_smoke_test_evidence.json"
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "schema": "suboff-accuracy/x53/stationarity-audit/v1",
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "synthetic_cases": 6,
+    "benchmark_series": 4,
+    "x06_source_sha256": "ff905f950256cf91712af4708441446190bcc8ada7524b29fff3147fdbd774eb",
+    "x46_source_sha256": "232a0124e56d829d70c241b1b89f2831c423101352ea41c79f310373f5f6ce6f"
+  },
+  "protocol": {
+    "warmup_min_ftt": 2.0,
+    "window_min_fraction": 0.2,
+    "half_window_diff_max_pct": 2.0,
+    "trend_max_pct": 1.0,
+    "ftt_blocks_min": 8,
+    "ci95_max_pct": 1.0,
+    "ci_method": "Student-t interval of complete flow-through block means",
+    "normalization": "absolute post-warm-up window mean, matching X46"
+  },
+  "synthetic_cases": [
+    {
+      "name": "zero_ftt_blocks_equal_block_fallback",
+      "defect": "X06 replaces zero FTT blocks with eight equal blocks",
+      "expected_stationary": false,
+      "x06": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0014,
+        "ci95_pct": 0.003,
+        "flow_through": 2.8,
+        "warmup_steps": 200,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      },
+      "x53": {
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "flow_through_steps": 100.0,
+        "warmup_steps": 200,
+        "warmup_ftt": 2.0,
+        "window_fraction": 0.2857142857142857,
+        "n_post_warmup_samples": 80,
+        "ftt_block_size_steps": 100,
+        "n_ftt_blocks": 0,
+        "half_mean_drift_pct": 0.00138910364818369,
+        "trend_pct": 0.005190019588491749,
+        "ci95_pct_ftt_blocks": null,
+        "post_warmup_mean": 0.0031419816829683827,
+        "precondition_warmup_ge_2ftt": true,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct_and_trend_le_1pct": true,
+        "item3_ci95_ftt_le_1pct": false,
+        "reasons": [
+          "fewer_than_8_ftt_blocks"
+        ]
+      },
+      "x06_correct": false,
+      "x53_correct": true
+    },
+    {
+      "name": "sample_window_below_20pct",
+      "defect": "X06 never checks the 20% sampling-window precondition",
+      "expected_stationary": false,
+      "x06": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0006,
+        "ci95_pct": 0.0015,
+        "flow_through": 10.0,
+        "warmup_steps": 850,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      },
+      "x53": {
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "flow_through_steps": 100.0,
+        "warmup_steps": 850,
+        "warmup_ftt": 8.5,
+        "window_fraction": 0.15,
+        "n_post_warmup_samples": 150,
+        "ftt_block_size_steps": 100,
+        "n_ftt_blocks": 1,
+        "half_mean_drift_pct": 0.0006192802666332082,
+        "trend_pct": 0.002656458527504949,
+        "ci95_pct_ftt_blocks": null,
+        "post_warmup_mean": 0.0031419911137575566,
+        "precondition_warmup_ge_2ftt": true,
+        "precondition_window_ge_20pct": false,
+        "item2_split_half_le_2pct_and_trend_le_1pct": true,
+        "item3_ci95_ftt_le_1pct": false,
+        "reasons": [
+          "window_lt_20pct",
+          "fewer_than_8_ftt_blocks"
+        ]
+      },
+      "x06_correct": false,
+      "x53_correct": true
+    },
+    {
+      "name": "nonunit_dt_ftt_block_aliasing",
+      "defect": "X06 divides step count by seconds instead of steps per FTT",
+      "expected_stationary": false,
+      "x06": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0,
+        "ci95_pct": 0.0,
+        "flow_through": 18.0,
+        "warmup_steps": 10,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      },
+      "x53": {
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "flow_through_steps": 5.0,
+        "warmup_steps": 10,
+        "warmup_ftt": 2.0,
+        "window_fraction": 0.8888888888888888,
+        "n_post_warmup_samples": 80,
+        "ftt_block_size_steps": 5,
+        "n_ftt_blocks": 16,
+        "half_mean_drift_pct": 0.0,
+        "trend_pct": 0.0,
+        "ci95_pct_ftt_blocks": 2.751109170256007,
+        "post_warmup_mean": 0.0031420000000000024,
+        "precondition_warmup_ge_2ftt": true,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct_and_trend_le_1pct": true,
+        "item3_ci95_ftt_le_1pct": false,
+        "reasons": [
+          "ci95_exceeds_1pct"
+        ]
+      },
+      "x06_correct": false,
+      "x53_correct": true
+    },
+    {
+      "name": "stationary_positive_control",
+      "defect": null,
+      "expected_stationary": true,
+      "x06": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0009,
+        "ci95_pct": 0.0013,
+        "flow_through": 20.0,
+        "warmup_steps": 200,
+        "n_blocks": 18,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      },
+      "x53": {
+        "stationary": true,
+        "stationarity_verdict": "stationary",
+        "flow_through_steps": 100.0,
+        "warmup_steps": 200,
+        "warmup_ftt": 2.0,
+        "window_fraction": 0.9,
+        "n_post_warmup_samples": 1800,
+        "ftt_block_size_steps": 100,
+        "n_ftt_blocks": 18,
+        "half_mean_drift_pct": 0.0009252680629961033,
+        "trend_pct": 0.00154666101645467,
+        "ci95_pct_ftt_blocks": 0.0012928674524502128,
+        "post_warmup_mean": 0.0031419944836432816,
+        "precondition_warmup_ge_2ftt": true,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct_and_trend_le_1pct": true,
+        "item3_ci95_ftt_le_1pct": true,
+        "reasons": []
+      },
+      "x06_correct": true,
+      "x53_correct": true
+    },
+    {
+      "name": "nonstationary_ramp",
+      "defect": null,
+      "expected_stationary": false,
+      "x06": {
+        "stationary": false,
+        "half_window_diff_pct": 60.028,
+        "ci95_pct": 17.7069,
+        "flow_through": 20.0,
+        "warmup_steps": 200,
+        "n_blocks": 18,
+        "trend_slope": 3e-06,
+        "note": "Half-window diff 60.03% > 2.0%; Trend 46.17% > 1.0%; CI95 17.71% > 1.0%"
+      },
+      "x53": {
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "flow_through_steps": 100.0,
+        "warmup_steps": 200,
+        "warmup_ftt": 2.0,
+        "window_fraction": 0.9,
+        "n_post_warmup_samples": 1800,
+        "ftt_block_size_steps": 100,
+        "n_ftt_blocks": 18,
+        "half_mean_drift_pct": 60.02801307276725,
+        "trend_pct": 60.02801307276724,
+        "ci95_pct_ftt_blocks": 17.70843133286787,
+        "post_warmup_mean": 0.0037501250625312666,
+        "precondition_warmup_ge_2ftt": true,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "reasons": [
+          "split_or_trend_exceeds_threshold",
+          "ci95_exceeds_1pct"
+        ]
+      },
+      "x06_correct": true,
+      "x53_correct": true
+    },
+    {
+      "name": "nonstationary_oscillation",
+      "defect": null,
+      "expected_stationary": false,
+      "x06": {
+        "stationary": false,
+        "half_window_diff_pct": 0.7664,
+        "ci95_pct": 1.8131,
+        "flow_through": 20.0,
+        "warmup_steps": 200,
+        "n_blocks": 18,
+        "trend_slope": 0.0,
+        "note": "CI95 1.81% > 1.0%"
+      },
+      "x53": {
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "flow_through_steps": 100.0,
+        "warmup_steps": 200,
+        "warmup_ftt": 2.0,
+        "window_fraction": 0.9,
+        "n_post_warmup_samples": 1800,
+        "ftt_block_size_steps": 100,
+        "n_ftt_blocks": 18,
+        "half_mean_drift_pct": 0.7664431351792147,
+        "trend_pct": 0.37009524831080526,
+        "ci95_pct_ftt_blocks": 1.813276377466752,
+        "post_warmup_mean": 0.003143627386127093,
+        "precondition_warmup_ge_2ftt": true,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct_and_trend_le_1pct": true,
+        "item3_ci95_ftt_le_1pct": false,
+        "reasons": [
+          "ci95_exceeds_1pct"
+        ]
+      },
+      "x06_correct": true,
+      "x53_correct": true
+    }
+  ],
+  "benchmark_crosscheck": [
+    {
+      "run_id": "S0-A1-G0",
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "source_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "flow_through_steps": 1000.0,
+      "comparisons": {
+        "stationary": {
+          "x46": false,
+          "x53": false,
+          "rel_diff": 0.0
+        },
+        "half_mean_drift_pct": {
+          "x46": 18.5359875122834,
+          "x53": 18.5359875122834,
+          "rel_diff": 0.0
+        },
+        "trend_pct": {
+          "x46": 80.69394971060922,
+          "x53": 80.69394971060922,
+          "rel_diff": 0.0
+        },
+        "ci95_pct_ftt_blocks": {
+          "x46": null,
+          "x53": null,
+          "rel_diff": 0.0
+        },
+        "post_warmup_mean": {
+          "x46": 0.09302989085006451,
+          "x53": 0.09302989085006451,
+          "rel_diff": 0.0
+        },
+        "window_fraction": {
+          "x46": 0.5,
+          "x53": 0.5,
+          "rel_diff": 0.0
+        },
+        "warmup_ftt": {
+          "x46": 0.6,
+          "x53": 0.6,
+          "rel_diff": 0.0
+        },
+        "n_ftt_blocks": {
+          "x46": 0,
+          "x53": 0,
+          "rel_diff": 0.0
+        }
+      },
+      "stationary_agree": true,
+      "max_numeric_rel_diff": 0.0
+    },
+    {
+      "run_id": "S0-A1",
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "source_sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "flow_through_steps": 1333.3333333333335,
+      "comparisons": {
+        "stationary": {
+          "x46": false,
+          "x53": false,
+          "rel_diff": 0.0
+        },
+        "half_mean_drift_pct": {
+          "x46": 22.365572222092627,
+          "x53": 22.365572222092627,
+          "rel_diff": 0.0
+        },
+        "trend_pct": {
+          "x46": 15.392834359669902,
+          "x53": 15.392834359669902,
+          "rel_diff": 0.0
+        },
+        "ci95_pct_ftt_blocks": {
+          "x46": null,
+          "x53": null,
+          "rel_diff": 0.0
+        },
+        "post_warmup_mean": {
+          "x46": 0.08798992992151564,
+          "x53": 0.08798992992151564,
+          "rel_diff": 0.0
+        },
+        "window_fraction": {
+          "x46": 0.5,
+          "x53": 0.5,
+          "rel_diff": 0.0
+        },
+        "warmup_ftt": {
+          "x46": 0.44999999999999996,
+          "x53": 0.44999999999999996,
+          "rel_diff": 0.0
+        },
+        "n_ftt_blocks": {
+          "x46": 0,
+          "x53": 0,
+          "rel_diff": 0.0
+        }
+      },
+      "stationary_agree": true,
+      "max_numeric_rel_diff": 0.0
+    },
+    {
+      "run_id": "S0-A3",
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "source_sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "flow_through_steps": 1333.3333333333335,
+      "comparisons": {
+        "stationary": {
+          "x46": false,
+          "x53": false,
+          "rel_diff": 0.0
+        },
+        "half_mean_drift_pct": {
+          "x46": 25.00690389063893,
+          "x53": 25.00690389063893,
+          "rel_diff": 0.0
+        },
+        "trend_pct": {
+          "x46": 183.18300627338363,
+          "x53": 183.18300627338363,
+          "rel_diff": 0.0
+        },
+        "ci95_pct_ftt_blocks": {
+          "x46": null,
+          "x53": null,
+          "rel_diff": 0.0
+        },
+        "post_warmup_mean": {
+          "x46": 0.08563190567904623,
+          "x53": 0.08563190567904623,
+          "rel_diff": 0.0
+        },
+        "window_fraction": {
+          "x46": 0.5,
+          "x53": 0.5,
+          "rel_diff": 0.0
+        },
+        "warmup_ftt": {
+          "x46": 0.44999999999999996,
+          "x53": 0.44999999999999996,
+          "rel_diff": 0.0
+        },
+        "n_ftt_blocks": {
+          "x46": 0,
+          "x53": 0,
+          "rel_diff": 0.0
+        }
+      },
+      "stationary_agree": true,
+      "max_numeric_rel_diff": 0.0
+    },
+    {
+      "run_id": "S0-A5",
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "source_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "flow_through_steps": 1333.3333333333335,
+      "comparisons": {
+        "stationary": {
+          "x46": false,
+          "x53": false,
+          "rel_diff": 0.0
+        },
+        "half_mean_drift_pct": {
+          "x46": 90.82258133524857,
+          "x53": 90.82258133524857,
+          "rel_diff": 0.0
+        },
+        "trend_pct": {
+          "x46": 261.4326310056628,
+          "x53": 261.4326310056628,
+          "rel_diff": 0.0
+        },
+        "ci95_pct_ftt_blocks": {
+          "x46": null,
+          "x53": null,
+          "rel_diff": 0.0
+        },
+        "post_warmup_mean": {
+          "x46": 0.0657192001533202,
+          "x53": 0.0657192001533202,
+          "rel_diff": 0.0
+        },
+        "window_fraction": {
+          "x46": 0.5,
+          "x53": 0.5,
+          "rel_diff": 0.0
+        },
+        "warmup_ftt": {
+          "x46": 0.44999999999999996,
+          "x53": 0.44999999999999996,
+          "rel_diff": 0.0
+        },
+        "n_ftt_blocks": {
+          "x46": 0,
+          "x53": 0,
+          "rel_diff": 0.0
+        }
+      },
+      "stationary_agree": true,
+      "max_numeric_rel_diff": 0.0
+    }
+  ],
+  "summary": {
+    "n_x06_misclassified": 3,
+    "n_x53_misclassified": 0,
+    "n_x06_false_positives": 3,
+    "n_benchmark_stationary_agree": 4,
+    "n_benchmark_runs": 4,
+    "max_benchmark_numeric_rel_diff": 0.0
+  }
+}

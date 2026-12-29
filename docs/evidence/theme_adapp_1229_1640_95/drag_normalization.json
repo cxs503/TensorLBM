@@ -1,0 +1,37 @@
+{
+  "acceptance": {
+    "fixed_relative_error_le_1e-5": true,
+    "forward_bitwise_equal": true,
+    "legacy_relative_error_gt_1": true,
+    "sharded_relative_error_le_1e_9": true
+  },
+  "parameters": {
+    "L": 12.0,
+    "dtype": "float64",
+    "fd_step": 1e-05,
+    "form": "split",
+    "solver": "gemm",
+    "steps": 2,
+    "threads": 2
+  },
+  "schema": "theme-adapp-1229-1640-95-drag-normalization/v1",
+  "sharded": {
+    "gradient_r_over_l": -318.531515366381,
+    "loss": 34.20466692916387,
+    "relative_error_vs_single": 1.427636918009214e-15,
+    "world_size": 2
+  },
+  "single_process": {
+    "forward_bitwise_equal": true,
+    "gradient_fd_total": -318.5315251116094,
+    "gradient_fixed": -318.5315153663805,
+    "gradient_legacy": 267.7364757994877,
+    "legacy_loss": 34.20466692916385,
+    "loss": 34.20466692916385,
+    "mean_force": 3.250045295792728,
+    "normalization_term": -586.2679911658684,
+    "r_over_l": 0.058343057176196034,
+    "relative_error_fixed": 3.0594236802376336e-08,
+    "relative_error_legacy": 1.8405336825159653
+  }
+}
