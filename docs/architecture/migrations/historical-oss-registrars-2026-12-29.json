@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "base_main": "e4f164148ed228dd6fd937bd6821beeea87ec9f9",
+  "base_main_tree": "5f7fbbed9976fb77ddaa163d08ba0659d7e8621b",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 119,
+  "tracked_scripts_after": 117,
+  "entries": [
+    {
+      "old_path": "scripts/register_oss_solution.py",
+      "new_path": "development/audit/historical_platform_publication/register_oss_solution.py",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/scripts/register_oss_solution.py",
+      "compatibility_command": "python development/audit/historical_platform_publication/register_oss_solution.py --dry-run",
+      "original_git_blob": "3f79fb79bccec60516ed5dcb2cd2dcc283a91e0f",
+      "original_git_mode": "100644",
+      "original_bytes": 5687,
+      "original_sha256": "31a1507529c35fcf309a2f3d96b57eeebe77aa393cba0548f2a85e7f72b2a76f",
+      "candidate_sha256": "1ce1a25e9c8bf66c6c29090974e4575fe7e5b6d3b6f5bbc8039a7b49f4c93403",
+      "cli_checks": [
+        {
+          "flag": "--help",
+          "exit_code": 0,
+          "stdout_sha256": "6efe8db6c6f76a1025d511a474f096c7a00411fc80c7c5925c98cd7d6c7cd56f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "flag": "--dry-run",
+          "exit_code": 0,
+          "stdout_sha256": "1d86b09d3e1f93e5dea2223a41fb32eb7d98df6e61cb12ab21b4b968fd8a5342",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "flag": "--invalid",
+          "exit_code": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "24e7eb3662172ea55b4b21182396f63a7da75d84809bd072bf8f7bf67a389aa9"
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/register_oss_solution_couette_2d.py",
+      "new_path": "development/audit/historical_platform_publication/register_oss_solution_couette_2d.py",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e4f164148ed228dd6fd937bd6821beeea87ec9f9/scripts/register_oss_solution_couette_2d.py",
+      "compatibility_command": "python development/audit/historical_platform_publication/register_oss_solution_couette_2d.py --dry-run",
+      "original_git_blob": "2797f54c0e9e324181b3b4f8e803cdf2f7424e55",
+      "original_git_mode": "100644",
+      "original_bytes": 6631,
+      "original_sha256": "6fb5a6c0b7e5cefd3db7c15c75640799851006219d621e48f4e1c2ea97f84e03",
+      "candidate_sha256": "38aec04e69ba2f946e0e73ac0867ab3caa54d1c4c74b37b545016d51d5f4ef5a",
+      "cli_checks": [
+        {
+          "flag": "--help",
+          "exit_code": 0,
+          "stdout_sha256": "11e0ed462511133417c0987c0af539d3af9864f622543027ea23bb41e71a7988",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "flag": "--dry-run",
+          "exit_code": 0,
+          "stdout_sha256": "a0345d0e4914d1d97bc69331c640755d147e967a1fbe19e00e2b812fdabaa4c5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "flag": "--invalid",
+          "exit_code": 2,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b74e0d50e891c449124b3adf7496867818e848c2a519951ff44eb835b0479b8f"
+        }
+      ]
+    }
+  ],
+  "published_report": {
+    "path": "docs/couette_2d_round2_20261113.md",
+    "original_git_blob": "adf124caecffcdfd33923840b12da962e79d11d5",
+    "original_git_mode": "100644",
+    "original_bytes": 4073,
+    "original_sha256": "ab15f7757994f52fb7433cbe3cbda5e13b97b43302a9b3764baa57f82d6af4c3",
+    "candidate_sha256": "3c03131cff435302d4ff3aee941dc77c1d5a3f117e334173cc2d5aa92e12da6b"
+  },
+  "runtime_dependencies": [
+    "Python",
+    "psycopg",
+    "PostgreSQL and an authorized oss_solutions schema for live publication"
+  ],
+  "verification": {
+    "python": "3.12.16",
+    "psycopg": "3.3.11",
+    "cwd": "outside the checkout",
+    "scope": "Six old/new checks matched exit code and exact output. Dry-run returned before connecting to PostgreSQL. No live publisher invocation.",
+    "unchanged_behavior": "The original file bytes are recovered by reversing the usage path update. The SQL, payloads, transaction and argument handling are unchanged.",
+    "external_legacy_paths": "Unpinned external command consumers were not observable. Original files are available at immutable Git URLs."
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated"
+}

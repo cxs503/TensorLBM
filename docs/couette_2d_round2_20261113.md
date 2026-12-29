@@ -10,7 +10,7 @@
 | 交付 | 位置 | 状态 |
 |---|---|---|
 | 选型沉淀（oss_solutions） | `oss_solutions` 表 id=435（feature_slug='CASE-COUETTE-2D'） | ✅ 已注册 |
-| 注册脚本 | `scripts/register_oss_solution_couette_2d.py` | ✅ 已入库 |
+| 注册脚本 | `development/audit/historical_platform_publication/register_oss_solution_couette_2d.py` | ✅ 已入库 |
 | 报告发布脚本 | `scripts/publish_couette_2d_r2_report.py` | ✅ 已入库 |
 | 论文级报告 | `tensor_reports` id=17407 | ✅ 已发布 |
 | 算例池验证 | `benchmarks/case_pool/couette_2d/`（既有，main 已含） | ✅ 4/4 测试通过 |

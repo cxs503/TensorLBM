@@ -5,7 +5,7 @@ feature_slug = CASE-LBM-STOKES-FIRST-PROBLEM (case pool anchor).  Round-2 duty:
 what was measured to be worse) goes here so later rounds/missions do not re-derive it.
 
 Idempotent: deletes the previous row with the same feature_slug + tag before insert.
-Run:  python scripts/register_oss_solution.py [--dry-run]
+Run:  python development/audit/historical_platform_publication/register_oss_solution.py [--dry-run]
 """
 from __future__ import annotations
 
