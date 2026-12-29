@@ -1,0 +1,51 @@
+{
+  "schema": "suboff-accuracy-x111-verification/v1",
+  "generated_utc": "2026-12-29T22:40:12.610812+00:00",
+  "source_commits": {
+    "tool_and_evidence": "a1ac00002",
+    "tests": "0a3b07c7863f484b14a7eaba9875c7c06a8c1e6f"
+  },
+  "commands": [
+    {
+      "name": "targeted_pytest",
+      "command": "pytest -q tools/suboff_accuracy/x111_test_ma_gate_hardening.py",
+      "exit_code": 0,
+      "stdout_tail": ".................................................................        [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n65 passed, 1 warning in 9.18s\n",
+      "stderr_tail": "",
+      "passed": 65
+    },
+    {
+      "name": "related_pytest",
+      "command": "pytest -q tests/test_m35961_ma_sweep.py tools/suboff_accuracy/x98_test_ma_gate_audit.py tools/suboff_accuracy/x111_test_ma_gate_hardening.py",
+      "exit_code": 0,
+      "stdout_tail": "........................................................................ [ 65%]\n......................................                                   [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n110 passed, 1 warning in 18.00s\n",
+      "stderr_tail": "",
+      "passed": 110
+    },
+    {
+      "name": "evidence_check",
+      "command": "python3 tools/suboff_accuracy/x111_ma_gate_hardening.py --check",
+      "exit_code": 0,
+      "stdout_tail": "{\"pass\": true, \"errors\": [], \"n_mutations\": 20, \"mutation_rejections\": 20, \"micro_slope\": 1.0003451178837433, \"micro_doubling_ratios\": [4.0007980930361935, 4.003030613879516], \"zero_ma_rel_fluct\": 0.0}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "diff_check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  ],
+  "strict_content_scans": {
+    "tools/suboff_accuracy/x111_ma_gate_hardening.py": [],
+    "tools/suboff_accuracy/x111_test_ma_gate_hardening.py": [],
+    "docs/suboff_accuracy/X111_ma_gate_hardening.json": []
+  },
+  "summary": {
+    "all_commands_exit_zero": true,
+    "targeted_passed": 65,
+    "related_passed": 110,
+    "all_scans_empty": true
+  }
+}

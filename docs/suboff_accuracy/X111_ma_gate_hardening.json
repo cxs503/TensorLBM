@@ -1,0 +1,1053 @@
+{
+  "schema": "suboff-accuracy-x111-ma-gate-hardening/v1",
+  "generated_utc": "2026-12-29T22:37:12.550836+00:00",
+  "source": {
+    "x98_tool": "tools/suboff_accuracy/x98_ma_gate_audit.py",
+    "x98_sha256": "333517d6bc7b2caeb52b163b6ef02f59b67b85316c42bc56017f4c18beaad805"
+  },
+  "thresholds": {
+    "slope_band": [
+      0.95,
+      1.05
+    ],
+    "r2_min": 0.95,
+    "doubling_abs_tol": 0.1,
+    "amplitude_cv_max": 0.02,
+    "zero_ma_rel_max": 1e-12
+  },
+  "micro": {
+    "config": {
+      "nx": 20,
+      "steps": 200,
+      "warmup": 50,
+      "tau": 0.6,
+      "grid": [
+        20,
+        20,
+        20
+      ],
+      "ma_values": [
+        0.0,
+        0.025,
+        0.05,
+        0.1
+      ],
+      "threads": 1
+    },
+    "started_at_utc": "2026-12-29T22:37:00.820298+00:00",
+    "wall_s": 11.729011781513691,
+    "s_per_step": 0.014661264726892114,
+    "shift_contract": {
+      "order": "sz_sy_sx",
+      "first_nonrest": [
+        0,
+        0,
+        1
+      ],
+      "production_order": true
+    },
+    "field": {
+      "name": "solenoidal_2d_taylor_green_extended_in_z",
+      "divergence": {
+        "continuous_max_abs_div_over_u_amp": 0.0,
+        "discrete_max_abs_div_over_u_amp": 1.6653345369377348e-16
+      }
+    },
+    "points": [
+      {
+        "ma": 0.0,
+        "ma_sq": 0.0,
+        "mean_rho_ref": 1.0,
+        "mean_spatial_std": 0.0,
+        "rel_fluct": 0.0,
+        "n_samples": 150,
+        "finite": true,
+        "mass_relative_drift_max": 2.2737367544323206e-16,
+        "rho_min": 1.0000000000000002,
+        "rho_max": 1.0000000000000002
+      },
+      {
+        "ma": 0.025,
+        "ma_sq": 0.0006250000000000001,
+        "mean_rho_ref": 1.0,
+        "mean_spatial_std": 3.308867409745414e-05,
+        "rel_fluct": 3.308867409745414e-05,
+        "n_samples": 150,
+        "finite": true,
+        "mass_relative_drift_max": 1.8189894035458565e-14,
+        "rho_min": 0.9999624705399354,
+        "rho_max": 1.0000368135866131
+      },
+      {
+        "ma": 0.05,
+        "ma_sq": 0.0025000000000000005,
+        "mean_rho_ref": 1.0,
+        "mean_spatial_std": 0.0001323811042301906,
+        "rel_fluct": 0.0001323811042301906,
+        "n_samples": 150,
+        "finite": true,
+        "mass_relative_drift_max": 1.8758328224066646e-14,
+        "rho_min": 0.9998499069072021,
+        "rho_max": 1.0001472426495739
+      },
+      {
+        "ma": 0.1,
+        "ma_sq": 0.010000000000000002,
+        "mean_rho_ref": 1.0,
+        "mean_spatial_std": 0.000529925612932628,
+        "rel_fluct": 0.000529925612932628,
+        "n_samples": 150,
+        "finite": true,
+        "mass_relative_drift_max": 1.864464138634503e-14,
+        "rho_min": 0.9994000892110585,
+        "rho_max": 1.0005885111471624
+      }
+    ],
+    "x111": {
+      "valid": true,
+      "pass": true,
+      "fit": {
+        "slope": 1.0003451178837433,
+        "intercept": -2.9361073788552634,
+        "r2": 0.999999986514607,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          3.308867409745414e-05,
+          0.0001323811042301906,
+          0.000529925612932628
+        ]
+      },
+      "zero_ma": {
+        "rel_fluct": 0.0,
+        "limit": 1e-12,
+        "ok": true
+      },
+      "slope_ok": true,
+      "r2_ok": true,
+      "doubling": [
+        {
+          "ma_left": 0.025,
+          "ma_right": 0.05,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.0007980930361935,
+          "abs_error": 0.0007980930361934924,
+          "ok": true
+        },
+        {
+          "ma_left": 0.05,
+          "ma_right": 0.1,
+          "expected_ratio": 4.0,
+          "observed_ratio": 4.003030613879516,
+          "abs_error": 0.0030306138795159754,
+          "ok": true
+        }
+      ],
+      "ratios_ok": true,
+      "amplitude": {
+        "coefficients": [
+          0.05294187855592661,
+          0.05295244169207623,
+          0.052992561293262797
+        ],
+        "mean": 0.05296229384708854,
+        "std": 2.1832448095472532e-05,
+        "cv": 0.00041222625588133795,
+        "max_relative_deviation": 0.0005714904694582579,
+        "cv_limit": 0.02,
+        "ok": true
+      },
+      "x98_positive_subset": {
+        "slope": 1.0003451178837433,
+        "intercept": -2.9361073788552634,
+        "r2": 0.999999986514607,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          3.308867409745414e-05,
+          0.0001323811042301906,
+          0.000529925612932628
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": true,
+        "r2_ok": true
+      }
+    }
+  },
+  "counterexamples": {
+    "exact_ma_squared": {
+      "points": [
+        {
+          "ma": 0.0,
+          "ma_sq": 0.0,
+          "rel_fluct": 0.0,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 2.5e-06,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 1e-05,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 4e-05,
+          "n_samples": 150
+        }
+      ],
+      "x111": {
+        "valid": true,
+        "pass": true,
+        "fit": {
+          "slope": 1.0,
+          "intercept": -5.521460917862247,
+          "r2": 1.0,
+          "n_points": 3,
+          "ma_values": [
+            0.025,
+            0.05,
+            0.1
+          ],
+          "rel_fluct": [
+            2.5e-06,
+            1e-05,
+            4e-05
+          ]
+        },
+        "zero_ma": {
+          "rel_fluct": 0.0,
+          "limit": 1e-12,
+          "ok": true
+        },
+        "slope_ok": true,
+        "r2_ok": true,
+        "doubling": [
+          {
+            "ma_left": 0.025,
+            "ma_right": 0.05,
+            "expected_ratio": 4.0,
+            "observed_ratio": 4.0,
+            "abs_error": 0.0,
+            "ok": true
+          },
+          {
+            "ma_left": 0.05,
+            "ma_right": 0.1,
+            "expected_ratio": 4.0,
+            "observed_ratio": 4.0,
+            "abs_error": 0.0,
+            "ok": true
+          }
+        ],
+        "ratios_ok": true,
+        "amplitude": {
+          "coefficients": [
+            0.003999999999999999,
+            0.003999999999999999,
+            0.003999999999999999
+          ],
+          "mean": 0.003999999999999999,
+          "std": 0.0,
+          "cv": 0.0,
+          "max_relative_deviation": 0.0,
+          "cv_limit": 0.02,
+          "ok": true
+        },
+        "x98_positive_subset": {
+          "slope": 1.0,
+          "intercept": -5.521460917862247,
+          "r2": 1.0,
+          "n_points": 3,
+          "ma_values": [
+            0.025,
+            0.05,
+            0.1
+          ],
+          "rel_fluct": [
+            2.5e-06,
+            1e-05,
+            4e-05
+          ],
+          "valid": true,
+          "r2_min": 0.95,
+          "pass": true,
+          "strict": true,
+          "slope_band": [
+            0.95,
+            1.05
+          ],
+          "slope_ok": true,
+          "r2_ok": true
+        }
+      }
+    },
+    "nonzero_intercept": {
+      "points": [
+        {
+          "ma": 0.0,
+          "ma_sq": 0.0,
+          "rel_fluct": 1e-08,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 2.51e-06,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 1.001e-05,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 4.0010000000000005e-05,
+          "n_samples": 150
+        }
+      ],
+      "x111": {
+        "valid": true,
+        "pass": false,
+        "fit": {
+          "slope": 0.9986503398487077,
+          "intercept": -5.5278001953567495,
+          "r2": 0.9999997812564462,
+          "n_points": 3,
+          "ma_values": [
+            0.025,
+            0.05,
+            0.1
+          ],
+          "rel_fluct": [
+            2.51e-06,
+            1.001e-05,
+            4.0010000000000005e-05
+          ]
+        },
+        "zero_ma": {
+          "rel_fluct": 1e-08,
+          "limit": 1e-12,
+          "ok": false
+        },
+        "slope_ok": true,
+        "r2_ok": true,
+        "doubling": [
+          {
+            "ma_left": 0.025,
+            "ma_right": 0.05,
+            "expected_ratio": 4.0,
+            "observed_ratio": 3.9880478087649402,
+            "abs_error": 0.01195219123505975,
+            "ok": true
+          },
+          {
+            "ma_left": 0.05,
+            "ma_right": 0.1,
+            "expected_ratio": 4.0,
+            "observed_ratio": 3.997002997002997,
+            "abs_error": 0.0029970029970027845,
+            "ok": true
+          }
+        ],
+        "ratios_ok": true,
+        "amplitude": {
+          "coefficients": [
+            0.004016,
+            0.004004,
+            0.004000999999999999
+          ],
+          "mean": 0.004006999999999999,
+          "std": 6.480740698407917e-06,
+          "cv": 0.0016173548036955124,
+          "max_relative_deviation": 0.002246069378587512,
+          "cv_limit": 0.02,
+          "ok": true
+        },
+        "x98_positive_subset": {
+          "slope": 0.9986503398487077,
+          "intercept": -5.5278001953567495,
+          "r2": 0.9999997812564462,
+          "n_points": 3,
+          "ma_values": [
+            0.025,
+            0.05,
+            0.1
+          ],
+          "rel_fluct": [
+            2.51e-06,
+            1.001e-05,
+            4.0010000000000005e-05
+          ],
+          "valid": true,
+          "r2_min": 0.95,
+          "pass": true,
+          "strict": true,
+          "slope_band": [
+            0.95,
+            1.05
+          ],
+          "slope_ok": true,
+          "r2_ok": true
+        }
+      }
+    },
+    "local_power_drift": {
+      "points": [
+        {
+          "ma": 0.0,
+          "ma_sq": 0.0,
+          "rel_fluct": 0.0,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 2.631172224784558e-06,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 1.0000000000000003e-05,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 3.874333909920442e-05,
+          "n_samples": 150
+        }
+      ],
+      "x111": {
+        "valid": true,
+        "pass": false,
+        "fit": {
+          "slope": 0.9700426772644596,
+          "intercept": -5.694543114772932,
+          "r2": 0.9999829807431424,
+          "n_points": 3,
+          "ma_values": [
+            0.025,
+            0.05,
+            0.1
+          ],
+          "rel_fluct": [
+            2.631172224784558e-06,
+            1.0000000000000003e-05,
+            3.874333909920442e-05
+          ]
+        },
+        "zero_ma": {
+          "rel_fluct": 0.0,
+          "limit": 1e-12,
+          "ok": true
+        },
+        "slope_ok": true,
+        "r2_ok": true,
+        "doubling": [
+          {
+            "ma_left": 0.025,
+            "ma_right": 0.05,
+            "expected_ratio": 4.0,
+            "observed_ratio": 3.800587398196182,
+            "abs_error": 0.19941260180381803,
+            "ok": false
+          },
+          {
+            "ma_left": 0.05,
+            "ma_right": 0.1,
+            "expected_ratio": 4.0,
+            "observed_ratio": 3.8743339099204412,
+            "abs_error": 0.12566609007955876,
+            "ok": false
+          }
+        ],
+        "ratios_ok": false,
+        "amplitude": {
+          "coefficients": [
+            0.004209875559655292,
+            0.004,
+            0.0038743339099204417
+          ],
+          "mean": 0.004028069823191912,
+          "std": 0.0001384148014898577,
+          "cv": 0.03436256260825574,
+          "max_relative_deviation": 0.04513470333027003,
+          "cv_limit": 0.02,
+          "ok": false
+        },
+        "x98_positive_subset": {
+          "slope": 0.9700426772644596,
+          "intercept": -5.694543114772932,
+          "r2": 0.9999829807431424,
+          "n_points": 3,
+          "ma_values": [
+            0.025,
+            0.05,
+            0.1
+          ],
+          "rel_fluct": [
+            2.631172224784558e-06,
+            1.0000000000000003e-05,
+            3.874333909920442e-05
+          ],
+          "valid": true,
+          "r2_min": 0.95,
+          "pass": true,
+          "strict": true,
+          "slope_band": [
+            0.95,
+            1.05
+          ],
+          "slope_ok": true,
+          "r2_ok": true
+        }
+      }
+    },
+    "single_point_outlier": {
+      "points": [
+        {
+          "ma": 0.0,
+          "ma_sq": 0.0,
+          "rel_fluct": 0.0,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 2.1875000000000002e-06,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 1e-05,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 4e-05,
+          "n_samples": 150
+        }
+      ],
+      "x111": {
+        "valid": true,
+        "pass": false,
+        "fit": {
+          "slope": 1.048161269485599,
+          "intercept": -5.277414843403742,
+          "r2": 0.9992967449590753,
+          "n_points": 3,
+          "ma_values": [
+            0.025,
+            0.05,
+            0.1
+          ],
+          "rel_fluct": [
+            2.1875000000000002e-06,
+            1e-05,
+            4e-05
+          ]
+        },
+        "zero_ma": {
+          "rel_fluct": 0.0,
+          "limit": 1e-12,
+          "ok": true
+        },
+        "slope_ok": true,
+        "r2_ok": true,
+        "doubling": [
+          {
+            "ma_left": 0.025,
+            "ma_right": 0.05,
+            "expected_ratio": 4.0,
+            "observed_ratio": 4.571428571428571,
+            "abs_error": 0.5714285714285712,
+            "ok": false
+          },
+          {
+            "ma_left": 0.05,
+            "ma_right": 0.1,
+            "expected_ratio": 4.0,
+            "observed_ratio": 4.0,
+            "abs_error": 0.0,
+            "ok": true
+          }
+        ],
+        "ratios_ok": false,
+        "amplitude": {
+          "coefficients": [
+            0.0034999999999999996,
+            0.003999999999999999,
+            0.003999999999999999
+          ],
+          "mean": 0.0038333333333333327,
+          "std": 0.00023570226039551563,
+          "cv": 0.06148754619013452,
+          "max_relative_deviation": 0.08695652173913038,
+          "cv_limit": 0.02,
+          "ok": false
+        },
+        "x98_positive_subset": {
+          "slope": 1.048161269485599,
+          "intercept": -5.277414843403742,
+          "r2": 0.9992967449590753,
+          "n_points": 3,
+          "ma_values": [
+            0.025,
+            0.05,
+            0.1
+          ],
+          "rel_fluct": [
+            2.1875000000000002e-06,
+            1e-05,
+            4e-05
+          ],
+          "valid": true,
+          "r2_min": 0.95,
+          "pass": true,
+          "strict": true,
+          "slope_band": [
+            0.95,
+            1.05
+          ],
+          "slope_ok": true,
+          "r2_ok": true
+        }
+      }
+    }
+  },
+  "summary": {
+    "x98_false_accepts": 3,
+    "x111_false_accepts": 0,
+    "mutation_cases": 20,
+    "mutation_rejections": 20,
+    "micro_pass": true
+  },
+  "mutations": [
+    {
+      "name": "zero_ma_nonzero",
+      "path": [
+        "micro",
+        "points",
+        0,
+        "rel_fluct"
+      ],
+      "value": 1e-06,
+      "rejected": true,
+      "n_errors": 7,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored pass does not recompute",
+        "X98 false-accept count mismatch"
+      ]
+    },
+    {
+      "name": "missing_zero",
+      "path": [
+        "micro",
+        "points"
+      ],
+      "value": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 2.5e-06,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 1e-05,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 4e-05,
+          "n_samples": 150
+        }
+      ],
+      "rejected": true,
+      "n_errors": 10,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "duplicate_ma",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "ma"
+      ],
+      "value": 0.0,
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "negative_rel",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "rel_fluct"
+      ],
+      "value": -1.0,
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "nan_rel",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "rel_fluct"
+      ],
+      "value": null,
+      "special_value": "nan",
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "inf_rel",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "rel_fluct"
+      ],
+      "value": null,
+      "special_value": "inf",
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "bool_ma",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "ma"
+      ],
+      "value": true,
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "bool_rel",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "rel_fluct"
+      ],
+      "value": true,
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "ma_sq_mismatch",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "ma_sq"
+      ],
+      "value": 1.0,
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "zero_samples",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "n_samples"
+      ],
+      "value": 0,
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "truncated_points",
+      "path": [
+        "micro",
+        "points"
+      ],
+      "value": [
+        {
+          "ma": 0.0,
+          "ma_sq": 0.0,
+          "rel_fluct": 0.0,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 2.5e-06,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 1e-05,
+          "n_samples": 150
+        }
+      ],
+      "rejected": true,
+      "n_errors": 10,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "extra_zero",
+      "path": [
+        "micro",
+        "points"
+      ],
+      "value": [
+        {
+          "ma": 0.0,
+          "ma_sq": 0.0,
+          "rel_fluct": 0.0,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.0,
+          "ma_sq": 0.0,
+          "rel_fluct": 0.0,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 2.5e-06,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 1e-05,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 4e-05,
+          "n_samples": 150
+        }
+      ],
+      "rejected": true,
+      "n_errors": 10,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "outlier_rel",
+      "path": [
+        "micro",
+        "points",
+        1,
+        "rel_fluct"
+      ],
+      "value": 2.8125e-06,
+      "rejected": true,
+      "n_errors": 9,
+      "errors": [
+        "micro sweep does not pass X111",
+        "micro stored slope does not recompute",
+        "micro stored r2 does not recompute"
+      ]
+    },
+    {
+      "name": "stored_slope",
+      "path": [
+        "micro",
+        "x111",
+        "fit",
+        "slope"
+      ],
+      "value": 1.0,
+      "rejected": true,
+      "n_errors": 6,
+      "errors": [
+        "micro stored slope does not recompute",
+        "X98 false-accept count mismatch",
+        "X111 false-accept count mismatch"
+      ]
+    },
+    {
+      "name": "stored_pass",
+      "path": [
+        "micro",
+        "x111",
+        "pass"
+      ],
+      "value": false,
+      "rejected": true,
+      "n_errors": 6,
+      "errors": [
+        "micro stored pass does not recompute",
+        "X98 false-accept count mismatch",
+        "X111 false-accept count mismatch"
+      ]
+    },
+    {
+      "name": "summary_false_accepts",
+      "path": [
+        "summary",
+        "x98_false_accepts"
+      ],
+      "value": 0,
+      "rejected": true,
+      "n_errors": 5,
+      "errors": [
+        "X98 false-accept count mismatch",
+        "X111 false-accept count mismatch",
+        "fewer than sixteen mutation cases"
+      ]
+    },
+    {
+      "name": "source_hash",
+      "path": [
+        "source",
+        "x98_sha256"
+      ],
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rejected": true,
+      "n_errors": 6,
+      "errors": [
+        "X98 source hash mismatch",
+        "X98 false-accept count mismatch",
+        "X111 false-accept count mismatch"
+      ]
+    },
+    {
+      "name": "threshold_zero",
+      "path": [
+        "thresholds",
+        "zero_ma_rel_max"
+      ],
+      "value": 1.0,
+      "rejected": true,
+      "n_errors": 6,
+      "errors": [
+        "thresholds mismatch",
+        "X98 false-accept count mismatch",
+        "X111 false-accept count mismatch"
+      ]
+    },
+    {
+      "name": "counterexample_points",
+      "path": [
+        "counterexamples",
+        "local_power_drift",
+        "points",
+        2,
+        "rel_fluct"
+      ],
+      "value": 1e-05,
+      "rejected": true,
+      "n_errors": 5,
+      "errors": [
+        "X98 false-accept count mismatch",
+        "X111 false-accept count mismatch",
+        "fewer than sixteen mutation cases"
+      ]
+    },
+    {
+      "name": "micro_config",
+      "path": [
+        "micro",
+        "config",
+        "steps"
+      ],
+      "value": 201,
+      "rejected": true,
+      "n_errors": 6,
+      "errors": [
+        "micro configuration mismatch",
+        "X98 false-accept count mismatch",
+        "X111 false-accept count mismatch"
+      ]
+    }
+  ]
+}
