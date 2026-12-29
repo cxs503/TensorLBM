@@ -49,9 +49,9 @@ Conventions used here
   ``mu``-diffusion equilibrium for ``g``; Guo forcing for ``mu grad(psi) + rho G``.
 
 The module is deliberately small and pure-``torch``: it is the kernel the tests
-in ``tests/test_soy_two_phase_poiseuille.py`` grade, and the runner
-``scripts/xval_phasefield_mcmp_poiseuille_r2.py`` drives it to produce the
-report numbers.
+in ``tests/test_soy_two_phase_poiseuille.py`` grade. The runner in
+``benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/``
+drives it to produce the report numbers.
 """
 
 from __future__ import annotations

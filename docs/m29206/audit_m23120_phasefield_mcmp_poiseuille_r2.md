@@ -92,3 +92,5 @@ PYTHONPATH=src python development/audit/m29206/audit_m29206_r2wall_probe.py
 New output goes to the ignored `runs/audit_m29206_*/` directories. The three tracked cluster receipts are the independent m29206 audit results. The original m23120 full payload is unavailable.
 
 See the [Round 1 case](../../benchmarks/phasefield_mcmp_poiseuille/README.md) for the original comparison.
+
+Use the [current Round 2 Benchmark commands](../../benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/README.md) to launch the campaign or render its report. The command in the audit table records the historical invocation.
