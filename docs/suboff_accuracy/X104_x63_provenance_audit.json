@@ -1,0 +1,664 @@
+{
+  "schema": "suboff-x104-x63-provenance-audit/v1",
+  "generated_at": "2026-12-29T21:53:38.500724+00:00",
+  "scope": {
+    "configuration": "AFF-1 / S0 bare hull",
+    "n_points": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "ct_normalization": "C_T = R_T / (0.5 rho V^2 S_wetted), WSA from results.conventions",
+    "reviewed_x63_commit": "74b8c0d86"
+  },
+  "sources": {
+    "sha256": {
+      "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+      "benchmarks/LBM-SUBOFF-BENCH/results.json": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+      "docs/suboff_accuracy/X63_x10_prereg_snapshot.json": "b5859e29c395cb6d677c10ec10df4254462ac839b5b8d3391767a6a706f8691c",
+      "docs/suboff_accuracy/X63_intermediate_anchor_audit.json": "1325a7ffb87573253d9f8261b65f1ee384de685f8edfbb0fed9a3a40b9cf5b13",
+      "tools/suboff_accuracy/x63_intermediate_anchor_audit.py": "272a9a8f795b5717441b75a9bd31beda745851bf53c420a527463f5bdc5651e7"
+    },
+    "original_prereg_sha256": "0c5779d2bd1553fa474ecf44bd6146d4d12ee246c3b32cd54427541f6eab7f0c",
+    "prereg_canonical_sha256": "054c7a1bbde19077820044699bd52064e5e4ace668b04bdc09f9008f5ff98e53"
+  },
+  "snapshot_contract": {
+    "status": "PASS",
+    "source_lane": "X10",
+    "source_sha256": "0c5779d2bd1553fa474ecf44bd6146d4d12ee246c3b32cd54427541f6eab7f0c",
+    "snapshot_created_at": "2026-12-29T18:37:13.996417+00:00",
+    "prereg_created_at": "2026-12-29T16:30:00Z"
+  },
+  "independent_recomputation": {
+    "precision_digits": 60,
+    "ct_normalization": "C_T = R_T / (0.5 rho V^2 S_wetted), WSA from results.conventions",
+    "rows": [
+      {
+        "speed_kn": "5.92",
+        "stored": {
+          "V_ms": "3.04550848",
+          "RT_N": "87.4",
+          "Re": "11647265.09120281",
+          "CT": "0.0031420662705313055"
+        },
+        "recomputed": {
+          "V_ms": "3.04550848",
+          "Re": "11647265.0912028094820017559263",
+          "CT": "0.00314206627053130536656770158577"
+        },
+        "reproduction_rel_error": {
+          "V_ms": "0",
+          "Re": "4.44738090888815994344209939739e-17",
+          "CT": "4.24664176136779223705164185390e-17"
+        },
+        "p1_p2_rel_error": {
+          "V_ms": "0",
+          "RT_N": "0",
+          "Re": "0",
+          "CT": "0"
+        },
+        "ITTC1957_CF": "0.00292208264136113992834508965678",
+        "ITTC1957_CT_1p075": "0.00314123883946322542297097138104",
+        "CT_minus_CF_pct_of_CT": "7.00124091058612820501447163390",
+        "CT_minus_CF_pct_of_CF": "7.52831648415305085474646034950",
+        "CT_vs_ITTC_CT_pct": "0.0263409154912100974385677669725",
+        "reproduced": true
+      },
+      {
+        "speed_kn": "10.00",
+        "stored": {
+          "V_ms": "5.14444",
+          "RT_N": "242.2",
+          "Re": "19674434.275680423",
+          "CT": "0.0030515568154928377"
+        },
+        "recomputed": {
+          "V_ms": "5.14444000",
+          "Re": "19674434.2756804214223002633889",
+          "CT": "0.00305155681549283844903985394718"
+        },
+        "reproduction_rel_error": {
+          "V_ms": "0.000",
+          "Re": "8.01903482714752151642231643932e-17",
+          "CT": "2.45461546101415089153104718543e-16"
+        },
+        "p1_p2_rel_error": {
+          "V_ms": "0",
+          "RT_N": "0",
+          "Re": "0",
+          "CT": "0"
+        },
+        "ITTC1957_CF": "0.00267614368183460717791838788229",
+        "ITTC1957_CT_1p075": "0.00287685445797220271626226697346",
+        "CT_minus_CF_pct_of_CT": "12.3023478295487647341235580181",
+        "CT_minus_CF_pct_of_CF": "14.0281381828074825956846958509",
+        "CT_vs_ITTC_CT_pct": "6.07268668168137915877646125662",
+        "reproduced": true
+      },
+      {
+        "speed_kn": "11.84",
+        "stored": {
+          "V_ms": "6.09101696",
+          "RT_N": "332.9",
+          "Re": "23294530.18240562",
+          "CT": "0.002991973287928694"
+        },
+        "recomputed": {
+          "V_ms": "6.09101696",
+          "Re": "23294530.1824056189640035118525",
+          "CT": "0.00299197328792869438366815748828"
+        },
+        "reproduction_rel_error": {
+          "V_ms": "0",
+          "Re": "4.44738090888815994344209939739e-17",
+          "CT": "1.28232480896875044591361286736e-16"
+        },
+        "p1_p2_rel_error": {
+          "V_ms": "0",
+          "RT_N": "0",
+          "Re": "0",
+          "CT": "0"
+        },
+        "ITTC1957_CF": "0.00260349635442912558076452454807",
+        "ITTC1957_CT_1p075": "0.00279875858101130999932186388918",
+        "CT_minus_CF_pct_of_CT": "12.9839706479634442961548347058",
+        "CT_minus_CF_pct_of_CF": "14.9213550016570166445748111752",
+        "CT_vs_ITTC_CT_pct": "6.90358604805303873913935923270",
+        "reproduced": true
+      },
+      {
+        "speed_kn": "13.92",
+        "stored": {
+          "V_ms": "7.16106048",
+          "RT_N": "451.5",
+          "Re": "27386812.511747144",
+          "CT": "0.002935800942613005"
+        },
+        "recomputed": {
+          "V_ms": "7.16106048",
+          "Re": "27386812.5117471466198419666374",
+          "CT": "0.00293580094261300491110204023384"
+        },
+        "reproduction_rel_error": {
+          "V_ms": "0",
+          "Re": "9.56607113556446584541805568839e-17",
+          "CT": "3.02806496434443659668031874035e-17"
+        },
+        "p1_p2_rel_error": {
+          "V_ms": "0",
+          "RT_N": "0",
+          "Re": "0",
+          "CT": "0"
+        },
+        "ITTC1957_CF": "0.00253662399360479579431222662809",
+        "ITTC1957_CT_1p075": "0.00272687079312515547888564362520",
+        "CT_minus_CF_pct_of_CT": "13.5968669814828246365463078710",
+        "CT_minus_CF_pct_of_CF": "15.7365439266755074743607764256",
+        "CT_vs_ITTC_CT_pct": "7.66190132714000695289374551219",
+        "reproduced": true
+      },
+      {
+        "speed_kn": "16.00",
+        "stored": {
+          "V_ms": "8.231104",
+          "RT_N": "576.9",
+          "Re": "31479094.841088675",
+          "CT": "0.002839277854784622"
+        },
+        "recomputed": {
+          "V_ms": "8.23110400",
+          "Re": "31479094.8410886742756804214223",
+          "CT": "0.00283927785478462160219326057708"
+        },
+        "reproduction_rel_error": {
+          "V_ms": "0.00",
+          "Re": "2.30095427531883195233016122399e-17",
+          "CT": "1.40108421848376558632760652378e-16"
+        },
+        "p1_p2_rel_error": {
+          "V_ms": "0",
+          "RT_N": "0",
+          "Re": "0",
+          "CT": "0"
+        },
+        "ITTC1957_CF": "0.00248112291323174109983064654043",
+        "ITTC1957_CT_1p075": "0.00266720713172412168231794503097",
+        "CT_minus_CF_pct_of_CT": "12.6142970103941912646798796953",
+        "CT_minus_CF_pct_of_CF": "14.4351954368263342663890352100",
+        "CT_vs_ITTC_CT_pct": "6.45134459239659001524561414883",
+        "reproduced": true
+      },
+      {
+        "speed_kn": "17.99",
+        "stored": {
+          "V_ms": "9.25484756",
+          "RT_N": "697.0",
+          "Re": "35394307.26194908",
+          "CT": "0.0027134246929704847"
+        },
+        "recomputed": {
+          "V_ms": "9.25484756",
+          "Re": "35394307.2619490781387181738367",
+          "CT": "0.00271342469297048478788269726248"
+        },
+        "reproduction_rel_error": {
+          "V_ms": "0",
+          "Re": "5.25870392769146344026571700650e-17",
+          "CT": "3.23881099372892669742694357547e-17"
+        },
+        "p1_p2_rel_error": {
+          "V_ms": "0",
+          "RT_N": "0",
+          "Re": "0",
+          "CT": "0"
+        },
+        "ITTC1957_CF": "0.00243580342137022819883379805100",
+        "ITTC1957_CT_1p075": "0.00261848867797299531374633290483",
+        "CT_minus_CF_pct_of_CT": "10.2313976989843929636285022757",
+        "CT_minus_CF_pct_of_CF": "11.3975236738966569731522940187",
+        "CT_vs_ITTC_CT_pct": "3.62560341757828555642073862207",
+        "reproduced": true
+      }
+    ],
+    "all_reproduced": true,
+    "max_reproduction_rel_error": "2.45461546101415089153104718543e-16",
+    "max_p1_p2_rel_error": "0"
+  },
+  "prediction_adjudication": {
+    "statuses": {
+      "X10-P1": "PASS",
+      "X10-P2": "FAIL",
+      "X10-P3": "PASS",
+      "X10-P4": "FAIL",
+      "X10-P5": "FAIL",
+      "X10-P6": "FAIL"
+    },
+    "pass_count": 2,
+    "fail_count": 4,
+    "pressure_share_pct": [
+      7.001240910586128,
+      12.302347829548765,
+      12.983970647963444,
+      13.596866981482824,
+      12.614297010394191,
+      10.231397698984393
+    ],
+    "pressure_share_monotonic_decreasing": false,
+    "pressure_share_monotonic_increasing": false,
+    "x10_re_estimates": {
+      "5.92": 2700000.0,
+      "17.99": 8199999.999999999
+    },
+    "x10_re_estimate_abs_rel_error_pct": {
+      "5.92": 76.81859235745125,
+      "17.99": 76.83243257365437
+    }
+  },
+  "snapshot_mutation_campaign": {
+    "legal_control": {
+      "x63_accepted": true,
+      "x63_problems": [],
+      "x104_rejected": false,
+      "x104_problems": []
+    },
+    "records": [
+      {
+        "id": "M01",
+        "target": "prereg.hypothesis",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M02",
+        "target": "prereg.predicted_sign",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M03",
+        "target": "prereg.distinguishing_experiment",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M04",
+        "target": "prereg.falsification_condition",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M05",
+        "target": "prereg.planned_runs",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M06",
+        "target": "prereg.created_at",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch",
+          "prereg creation is after snapshot creation"
+        ]
+      },
+      {
+        "id": "M07",
+        "target": "prereg.updates[0].note",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M08",
+        "target": "prereg.updates append",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M09",
+        "target": "snapshot.source_sha256",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "original prereg source hash mismatch"
+        ]
+      },
+      {
+        "id": "M10",
+        "target": "snapshot.schema",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "snapshot schema mismatch"
+        ]
+      },
+      {
+        "id": "M11",
+        "target": "snapshot.snapshot_created_at",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "snapshot creation timestamp mismatch"
+        ]
+      },
+      {
+        "id": "M12",
+        "target": "snapshot.note",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "snapshot note mismatch"
+        ]
+      },
+      {
+        "id": "M13",
+        "target": "snapshot.source_sha256 removed",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "snapshot keys differ: ['source_sha256']",
+          "original prereg source hash mismatch"
+        ]
+      },
+      {
+        "id": "M14",
+        "target": "prereg.created_at removed",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch",
+          "prereg.created_at must be an ISO timestamp string"
+        ]
+      },
+      {
+        "id": "M15",
+        "target": "prereg extra field",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M16",
+        "target": "prereg.lane",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M17",
+        "target": "prereg.lane removed",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M18",
+        "target": "prereg.predicted_magnitude prefix",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M19",
+        "target": "snapshot extra field",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "snapshot keys differ: ['extra']"
+        ]
+      },
+      {
+        "id": "M20",
+        "target": "prereg.updates wrong type",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "prereg semantic content hash mismatch"
+        ]
+      },
+      {
+        "id": "M21",
+        "target": "prereg non-finite extra field",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "non-finite JSON number: NaN"
+        ]
+      },
+      {
+        "id": "M22",
+        "target": "duplicate prereg.hypothesis JSON key",
+        "x63_accepted_after_regeneration": true,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "duplicate JSON key: hypothesis"
+        ]
+      }
+    ],
+    "mutation_count": 22,
+    "x63_accepted_count": 22,
+    "x104_rejected_count": 22
+  },
+  "x63_evidence_mutation_controls": {
+    "records": [
+      {
+        "id": "E01_summary_count",
+        "x63_rejected": true,
+        "x63_problems": [
+          "evidence drift in summary"
+        ],
+        "x104_rejected": true,
+        "x104_problems": [
+          "X63 evidence differs from rebuilt audit"
+        ]
+      },
+      {
+        "id": "E02_prediction_status",
+        "x63_rejected": true,
+        "x63_problems": [
+          "evidence drift in predictions"
+        ],
+        "x104_rejected": true,
+        "x104_problems": [
+          "X63 evidence differs from rebuilt audit"
+        ]
+      },
+      {
+        "id": "E03_row_ct",
+        "x63_rejected": true,
+        "x63_problems": [
+          "evidence drift in rows"
+        ],
+        "x104_rejected": true,
+        "x104_problems": [
+          "X63 evidence differs from rebuilt audit"
+        ]
+      },
+      {
+        "id": "E04_source_hash",
+        "x63_rejected": true,
+        "x63_problems": [
+          "evidence drift in sources"
+        ],
+        "x104_rejected": true,
+        "x104_problems": [
+          "X63 evidence differs from rebuilt audit"
+        ]
+      },
+      {
+        "id": "E05_generated_at_invalid",
+        "x63_rejected": false,
+        "x63_problems": [],
+        "x104_rejected": true,
+        "x104_problems": [
+          "X63 generated_at is not a valid ISO timestamp"
+        ]
+      },
+      {
+        "id": "E06_extra_field",
+        "x63_rejected": true,
+        "x63_problems": [
+          "evidence drift in extra"
+        ],
+        "x104_rejected": true,
+        "x104_problems": [
+          "X63 evidence differs from rebuilt audit"
+        ]
+      },
+      {
+        "id": "E07_remove_scope",
+        "x63_rejected": true,
+        "x63_problems": [
+          "evidence drift in scope"
+        ],
+        "x104_rejected": true,
+        "x104_problems": [
+          "X63 evidence differs from rebuilt audit"
+        ]
+      },
+      {
+        "id": "E08_schema",
+        "x63_rejected": true,
+        "x63_problems": [
+          "schema mismatch",
+          "evidence drift in schema"
+        ],
+        "x104_rejected": true,
+        "x104_problems": [
+          "X63 evidence schema mismatch",
+          "X63 evidence differs from rebuilt audit"
+        ]
+      }
+    ],
+    "mutation_count": 8,
+    "x63_rejected_count": 7,
+    "x104_rejected_count": 8
+  },
+  "findings": [
+    {
+      "severity": "HIGH",
+      "id": "X104-F1",
+      "statement": "X63 regenerate-plus-check accepts post-hoc changes to preregistration semantics.",
+      "evidence": {
+        "x63_accepted": 22,
+        "mutations": 22
+      }
+    },
+    {
+      "severity": "HIGH",
+      "id": "X104-F2",
+      "statement": "X63 does not validate the original prereg source hash or snapshot schema/timestamps.",
+      "evidence": {
+        "mutations": [
+          "M06",
+          "M09",
+          "M10",
+          "M11",
+          "M13",
+          "M14"
+        ]
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "id": "X104-F3",
+      "statement": "X63 JSON loading accepts duplicate keys and non-finite values in unused fields.",
+      "evidence": {
+        "mutations": [
+          "M21",
+          "M22"
+        ]
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "id": "X104-F4",
+      "statement": "X63 evidence checking ignores generated_at, accepting an invalid timestamp.",
+      "evidence": {
+        "mutation": "E05_generated_at_invalid",
+        "x63_rejected": false
+      }
+    },
+    {
+      "severity": "INFO",
+      "id": "X104-F5",
+      "statement": "Independent Decimal arithmetic reproduces all six anchors and the 2/6 PASS, 4/6 FAIL adjudication.",
+      "evidence": {
+        "all_reproduced": true,
+        "max_reproduction_rel_error": "2.45461546101415089153104718543e-16",
+        "pass_count": 2,
+        "fail_count": 4
+      }
+    }
+  ],
+  "independence_limitations": [
+    "The audit is implemented and executed by the same agent that registered the task.",
+    "No second model or external reviewer has reproduced the result.",
+    "The original preregistration is represented by its preserved raw SHA256 and canonical semantic hash; the shared original is not read at check time."
+  ],
+  "checks_not_run": [
+    "Primary-source re-transcription of Table 14",
+    "Any flow-solver run or stationarity analysis",
+    "Independent external review"
+  ],
+  "overstated_claims": [
+    "X63 self-consistency is not proof that the preserved preregistration is semantically unchanged.",
+    "Decimal reproduction of stored anchors is not physical CFD validation.",
+    "No <3% physical-accuracy claim is made."
+  ],
+  "remediation": [
+    "Pin the original preregistration hash and canonical semantic hash in X63 or its checker.",
+    "Reject duplicate JSON keys and non-finite numbers at the X63 evidence boundary.",
+    "Validate generated_at and all provenance timestamps instead of ignoring them."
+  ],
+  "disposition": "request changes to X63 evidence contract; X63 arithmetic remains reproduced"
+}

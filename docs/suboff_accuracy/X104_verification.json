@@ -1,0 +1,79 @@
+{
+  "schema": "suboff-x104-verification/v1",
+  "generated_at": "2026-12-29T21:53:51.887049+00:00",
+  "checks": [
+    {
+      "name": "related_pytest",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x63_test_intermediate_anchor_audit.py",
+        "tools/suboff_accuracy/x104_test_x63_provenance_audit.py"
+      ],
+      "exit_code": 0,
+      "wall_s": 2.5763123370707035,
+      "stdout_tail": "........................................................................ [ 92%]\n......                                                                   [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n78 passed, 1 warning in 1.68s\n",
+      "stderr_tail": "",
+      "passed": 78
+    },
+    {
+      "name": "evidence_check",
+      "command": [
+        "/usr/bin/python3",
+        "tools/suboff_accuracy/x104_x63_provenance_audit.py",
+        "--repo-root",
+        ".",
+        "--check",
+        "docs/suboff_accuracy/X104_x63_provenance_audit.json"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.2311449982225895,
+      "stdout_tail": "{\"status\": \"PASS\", \"problems\": []}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "git_diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.044827140867710114,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  ],
+  "site_scans": [
+    {
+      "path": "tools/suboff_accuracy/x104_x63_provenance_audit.py",
+      "exit_code": 0,
+      "output": "[]",
+      "sha256": "c255e3a30dec995828fe3e2a4e5ef5f01462599426fc59821564ad92891e2695"
+    },
+    {
+      "path": "tools/suboff_accuracy/x104_test_x63_provenance_audit.py",
+      "exit_code": 0,
+      "output": "[]",
+      "sha256": "842f48189a7378e6c2917ed1fadb51649d9094398ef678689bfef270ba58fe0b"
+    },
+    {
+      "path": "docs/suboff_accuracy/X104_x63_provenance_audit.json",
+      "exit_code": 0,
+      "output": "[]",
+      "sha256": "66851468dcdd0d87efab7c62dd9c4c80bd56623588cbfa9d65b7d841dfc611f1"
+    },
+    {
+      "path": "docs/suboff_accuracy/X104_x63_provenance_audit.md",
+      "exit_code": 0,
+      "output": "[]",
+      "sha256": "924e099d71eeafec7a40dd1b83dc306f4c5e6a2aa5eb38af0b2285114fd549ef"
+    }
+  ],
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "node_hours": 0.0,
+  "status": "PASS"
+}
