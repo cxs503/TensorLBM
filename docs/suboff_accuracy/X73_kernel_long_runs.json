@@ -1,0 +1,2931 @@
+{
+  "schema": "x73-kernel-long-runs-v1",
+  "runs": {
+    "nested_finest_stationary_150": {
+      "label": "nested_finest_stationary_150",
+      "status": "completed",
+      "failure_step": null,
+      "steps_requested": 150,
+      "steps_completed": 150,
+      "mode": "stationary",
+      "activation": 1.0,
+      "apply_wall_stress": false,
+      "q_mode": "suboff",
+      "wall_velocity_feedback": "local",
+      "u": 0.06,
+      "nu": 0.000288,
+      "tau": 0.500864,
+      "reynolds": 33333.33333333333,
+      "collision": "cumulant",
+      "cs_smag": 0.0,
+      "dtype": "float32",
+      "hull_length": 160.0,
+      "grid": [
+        32,
+        32,
+        192
+      ],
+      "solid_cells": 34997,
+      "boundary_links": 46314,
+      "minimum_bfl_q": 0.00732421875,
+      "maximum_bfl_q": 0.99951171875,
+      "first_call_measured_source": 0.0599999874830246,
+      "first_call_predicted_source": 0.059999999999999984,
+      "first_call_ratio": 0.9999997913837435,
+      "peak_speed_growth_per_step": 1.0023955133307114,
+      "final_peak_speed": 0.08569967251826403,
+      "final_minimum_population": 0.01950250379741192,
+      "wall_s": 60.176069509238005,
+      "records": [
+        {
+          "step": 1,
+          "rho_min": 0.9600000306963921,
+          "rho_max": 1.0599999874830246,
+          "peak_speed": 0.0599999874830246,
+          "peak_zyx": [
+            8,
+            14,
+            45
+          ],
+          "minimum_population": 0.02307777851819992,
+          "raw_minimum_population": 0.02307777851819992,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 2,
+          "rho_min": 0.9599599689245224,
+          "rho_max": 1.116881174966693,
+          "peak_speed": 0.06663424270862683,
+          "peak_zyx": [
+            9,
+            9,
+            43
+          ],
+          "minimum_population": 0.019511982798576355,
+          "raw_minimum_population": 0.019511982798576355,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 3,
+          "rho_min": 0.9600839670747519,
+          "rho_max": 1.1003434415906668,
+          "peak_speed": 0.0666398783046137,
+          "peak_zyx": [
+            6,
+            16,
+            39
+          ],
+          "minimum_population": 0.02101842872798443,
+          "raw_minimum_population": 0.02101842872798443,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 4,
+          "rho_min": 0.9621632471680641,
+          "rho_max": 1.0865832213312387,
+          "peak_speed": 0.06832889494789228,
+          "peak_zyx": [
+            6,
+            19,
+            43
+          ],
+          "minimum_population": 0.01983928121626377,
+          "raw_minimum_population": 0.01983928121626377,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 5,
+          "rho_min": 0.9662800878286362,
+          "rho_max": 1.0736137013882399,
+          "peak_speed": 0.06918329069895188,
+          "peak_zyx": [
+            6,
+            16,
+            146
+          ],
+          "minimum_population": 0.020883262157440186,
+          "raw_minimum_population": 0.020883262157440186,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 6,
+          "rho_min": 0.9647101331502199,
+          "rho_max": 1.0632469970732927,
+          "peak_speed": 0.07040944929990221,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019851965829730034,
+          "raw_minimum_population": 0.019851965829730034,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 7,
+          "rho_min": 0.959521934390068,
+          "rho_max": 1.0578688979148865,
+          "peak_speed": 0.07065977704023041,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.02085566520690918,
+          "raw_minimum_population": 0.02085566520690918,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 8,
+          "rho_min": 0.9644336439669132,
+          "rho_max": 1.0488856118172407,
+          "peak_speed": 0.07097824151664957,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020075662061572075,
+          "raw_minimum_population": 0.020075662061572075,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 9,
+          "rho_min": 0.9526604898273945,
+          "rho_max": 1.0462476909160614,
+          "peak_speed": 0.07076812442817434,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020700275897979736,
+          "raw_minimum_population": 0.020700275897979736,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 10,
+          "rho_min": 0.9532058127224445,
+          "rho_max": 1.0410251095890999,
+          "peak_speed": 0.07091609082785659,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020112864673137665,
+          "raw_minimum_population": 0.020112864673137665,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 11,
+          "rho_min": 0.9632680304348469,
+          "rho_max": 1.0378109887242317,
+          "peak_speed": 0.07102021536811146,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.02066616900265217,
+          "raw_minimum_population": 0.02066616900265217,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 12,
+          "rho_min": 0.9534059017896652,
+          "rho_max": 1.0355974286794662,
+          "peak_speed": 0.07147144365327385,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020139731466770172,
+          "raw_minimum_population": 0.020139731466770172,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 13,
+          "rho_min": 0.9605076387524605,
+          "rho_max": 1.0328064821660519,
+          "peak_speed": 0.07192139794056993,
+          "peak_zyx": [
+            16,
+            6,
+            146
+          ],
+          "minimum_population": 0.020629212260246277,
+          "raw_minimum_population": 0.020629212260246277,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 14,
+          "rho_min": 0.9582716375589371,
+          "rho_max": 1.0317272692918777,
+          "peak_speed": 0.0723863967798244,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020236270502209663,
+          "raw_minimum_population": 0.020236270502209663,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 15,
+          "rho_min": 0.967847740277648,
+          "rho_max": 1.0290663484483957,
+          "peak_speed": 0.07269156207688988,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020573977380990982,
+          "raw_minimum_population": 0.020573977380990982,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 16,
+          "rho_min": 0.9602675382047892,
+          "rho_max": 1.0295537430793047,
+          "peak_speed": 0.07306857678892843,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020276565104722977,
+          "raw_minimum_population": 0.020276565104722977,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 17,
+          "rho_min": 0.9678695239126682,
+          "rho_max": 1.02823406457901,
+          "peak_speed": 0.0731516095584764,
+          "peak_zyx": [
+            5,
+            16,
+            140
+          ],
+          "minimum_population": 0.020549742504954338,
+          "raw_minimum_population": 0.020549742504954338,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 18,
+          "rho_min": 0.9613205324858427,
+          "rho_max": 1.0281044635921717,
+          "peak_speed": 0.0733743870290526,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020264355465769768,
+          "raw_minimum_population": 0.020264355465769768,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 19,
+          "rho_min": 0.9683021195232868,
+          "rho_max": 1.027557797729969,
+          "peak_speed": 0.07332954645529172,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020589252933859825,
+          "raw_minimum_population": 0.020589252933859825,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 20,
+          "rho_min": 0.9627437964081764,
+          "rho_max": 1.0272935591638088,
+          "peak_speed": 0.07355186213084605,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.02025652304291725,
+          "raw_minimum_population": 0.02025652304291725,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 21,
+          "rho_min": 0.9693294931203127,
+          "rho_max": 1.0269342623651028,
+          "peak_speed": 0.07352289653337155,
+          "peak_zyx": [
+            5,
+            16,
+            140
+          ],
+          "minimum_population": 0.020659314468503,
+          "raw_minimum_population": 0.020659314468503,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 22,
+          "rho_min": 0.9642721097916365,
+          "rho_max": 1.0271979086101055,
+          "peak_speed": 0.0738390712223041,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.02026488073170185,
+          "raw_minimum_population": 0.02026488073170185,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 23,
+          "rho_min": 0.9703944474458694,
+          "rho_max": 1.0273963306099176,
+          "peak_speed": 0.07404312479419936,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.020697232335805893,
+          "raw_minimum_population": 0.020697232335805893,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 24,
+          "rho_min": 0.9655860215425491,
+          "rho_max": 1.0272127073258162,
+          "peak_speed": 0.07438000145766988,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.020281853154301643,
+          "raw_minimum_population": 0.020281853154301643,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 25,
+          "rho_min": 0.9713199008256197,
+          "rho_max": 1.0267383474856615,
+          "peak_speed": 0.07457335037856434,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.020726477727293968,
+          "raw_minimum_population": 0.020726477727293968,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 26,
+          "rho_min": 0.9691441059112549,
+          "rho_max": 1.0261465106159449,
+          "peak_speed": 0.07488869308950442,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.020287469029426575,
+          "raw_minimum_population": 0.020287469029426575,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 27,
+          "rho_min": 0.972665399312973,
+          "rho_max": 1.025478782132268,
+          "peak_speed": 0.07506586558135601,
+          "peak_zyx": [
+            27,
+            16,
+            141
+          ],
+          "minimum_population": 0.02081214264035225,
+          "raw_minimum_population": 0.02081214264035225,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 28,
+          "rho_min": 0.971015090122819,
+          "rho_max": 1.0247918702661991,
+          "peak_speed": 0.07536791932572667,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.020274732261896133,
+          "raw_minimum_population": 0.020274732261896133,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 29,
+          "rho_min": 0.9679397102445364,
+          "rho_max": 1.0263598840683699,
+          "peak_speed": 0.07554041713928965,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.020757989957928658,
+          "raw_minimum_population": 0.020757989957928658,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 30,
+          "rho_min": 0.9652774315327406,
+          "rho_max": 1.0297268573194742,
+          "peak_speed": 0.07583240737982345,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.02025180496275425,
+          "raw_minimum_population": 0.02025180496275425,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 31,
+          "rho_min": 0.9631084408611059,
+          "rho_max": 1.0325715728104115,
+          "peak_speed": 0.07599291473325281,
+          "peak_zyx": [
+            27,
+            16,
+            141
+          ],
+          "minimum_population": 0.020702974870800972,
+          "raw_minimum_population": 0.020702974870800972,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 32,
+          "rho_min": 0.9614896383136511,
+          "rho_max": 1.0347146037966013,
+          "peak_speed": 0.07625776100599639,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.02022508718073368,
+          "raw_minimum_population": 0.02022508718073368,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 33,
+          "rho_min": 0.9603089895099401,
+          "rho_max": 1.0360787194222212,
+          "peak_speed": 0.0763817385584349,
+          "peak_zyx": [
+            16,
+            5,
+            141
+          ],
+          "minimum_population": 0.020646991208195686,
+          "raw_minimum_population": 0.020646991208195686,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 34,
+          "rho_min": 0.9595906659960747,
+          "rho_max": 1.0367014575749636,
+          "peak_speed": 0.07663806986051958,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.020193396136164665,
+          "raw_minimum_population": 0.020193396136164665,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 35,
+          "rho_min": 0.9593942705541849,
+          "rho_max": 1.0368319898843765,
+          "peak_speed": 0.07666678986305168,
+          "peak_zyx": [
+            16,
+            27,
+            141
+          ],
+          "minimum_population": 0.020586129277944565,
+          "raw_minimum_population": 0.020586129277944565,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 36,
+          "rho_min": 0.9597128629684448,
+          "rho_max": 1.0365229565650225,
+          "peak_speed": 0.07710108609440824,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.020155157893896103,
+          "raw_minimum_population": 0.020155157893896103,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 37,
+          "rho_min": 0.9604886025190353,
+          "rho_max": 1.0360485799610615,
+          "peak_speed": 0.07704581506144387,
+          "peak_zyx": [
+            12,
+            6,
+            140
+          ],
+          "minimum_population": 0.020521944388747215,
+          "raw_minimum_population": 0.020521944388747215,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 38,
+          "rho_min": 0.9616176690906286,
+          "rho_max": 1.0353677328675985,
+          "peak_speed": 0.07752580787831213,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.020113840699195862,
+          "raw_minimum_population": 0.020113840699195862,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 39,
+          "rho_min": 0.9630657099187374,
+          "rho_max": 1.0346870869398117,
+          "peak_speed": 0.07745496486504161,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.020462283864617348,
+          "raw_minimum_population": 0.020462283864617348,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "rho_min": 0.9647531751543283,
+          "rho_max": 1.0339762084186077,
+          "peak_speed": 0.07789776159430506,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.020076770335435867,
+          "raw_minimum_population": 0.020076770335435867,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 41,
+          "rho_min": 0.9666220527142286,
+          "rho_max": 1.0332347620278597,
+          "peak_speed": 0.07780865207796434,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.02041517198085785,
+          "raw_minimum_population": 0.02041517198085785,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 42,
+          "rho_min": 0.9686079416424036,
+          "rho_max": 1.0324896685779095,
+          "peak_speed": 0.07821691287776382,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.020050108432769775,
+          "raw_minimum_population": 0.020050108432769775,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 43,
+          "rho_min": 0.9706261530518532,
+          "rho_max": 1.0317494440823793,
+          "peak_speed": 0.07811743369610567,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.020382463932037354,
+          "raw_minimum_population": 0.020382463932037354,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 44,
+          "rho_min": 0.9725767467170954,
+          "rho_max": 1.030995324254036,
+          "peak_speed": 0.07850232487501635,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.020034242421388626,
+          "raw_minimum_population": 0.020034242421388626,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 45,
+          "rho_min": 0.9743653275072575,
+          "rho_max": 1.0301690865308046,
+          "peak_speed": 0.07840402840561524,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.020359009504318237,
+          "raw_minimum_population": 0.020359009504318237,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 46,
+          "rho_min": 0.9726707190275192,
+          "rho_max": 1.029185302555561,
+          "peak_speed": 0.07877492549854338,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.02002362534403801,
+          "raw_minimum_population": 0.02002362534403801,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 47,
+          "rho_min": 0.975004306063056,
+          "rho_max": 1.0280948150902987,
+          "peak_speed": 0.07868329908499667,
+          "peak_zyx": [
+            12,
+            6,
+            140
+          ],
+          "minimum_population": 0.020337525755167007,
+          "raw_minimum_population": 0.020337525755167007,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 48,
+          "rho_min": 0.9727010019123554,
+          "rho_max": 1.027000380679965,
+          "peak_speed": 0.0790412500930763,
+          "peak_zyx": [
+            12,
+            6,
+            140
+          ],
+          "minimum_population": 0.020011546090245247,
+          "raw_minimum_population": 0.020011546090245247,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 49,
+          "rho_min": 0.9751222059130669,
+          "rho_max": 1.0268286131322384,
+          "peak_speed": 0.07895398774331105,
+          "peak_zyx": [
+            12,
+            6,
+            140
+          ],
+          "minimum_population": 0.0203140489757061,
+          "raw_minimum_population": 0.0203140489757061,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 50,
+          "rho_min": 0.9729272313416004,
+          "rho_max": 1.029204959049821,
+          "peak_speed": 0.07929475883389023,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.019995270296931267,
+          "raw_minimum_population": 0.019995270296931267,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 51,
+          "rho_min": 0.9752111174166203,
+          "rho_max": 1.031008280813694,
+          "peak_speed": 0.07920782701835379,
+          "peak_zyx": [
+            12,
+            6,
+            140
+          ],
+          "minimum_population": 0.020289575681090355,
+          "raw_minimum_population": 0.020289575681090355,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 52,
+          "rho_min": 0.973320422694087,
+          "rho_max": 1.0321392174810171,
+          "peak_speed": 0.07952836044423217,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.019977383315563202,
+          "raw_minimum_population": 0.019977383315563202,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 53,
+          "rho_min": 0.9730376619845629,
+          "rho_max": 1.0325840935111046,
+          "peak_speed": 0.07944031102917834,
+          "peak_zyx": [
+            12,
+            6,
+            140
+          ],
+          "minimum_population": 0.0202679131180048,
+          "raw_minimum_population": 0.0202679131180048,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 54,
+          "rho_min": 0.9720738548785448,
+          "rho_max": 1.0324589125812054,
+          "peak_speed": 0.07974021430324339,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.019962774589657784,
+          "raw_minimum_population": 0.019962774589657784,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 55,
+          "rho_min": 0.9712936114519835,
+          "rho_max": 1.0316798109561205,
+          "peak_speed": 0.07965099389347023,
+          "peak_zyx": [
+            26,
+            20,
+            140
+          ],
+          "minimum_population": 0.02025024965405464,
+          "raw_minimum_population": 0.02025024965405464,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 56,
+          "rho_min": 0.9707821123301983,
+          "rho_max": 1.0306255426257849,
+          "peak_speed": 0.07992991310946836,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.019954916089773178,
+          "raw_minimum_population": 0.019954916089773178,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 57,
+          "rho_min": 0.9705224800854921,
+          "rho_max": 1.0299714971333742,
+          "peak_speed": 0.07983736882114958,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.02020830102264881,
+          "raw_minimum_population": 0.02020830102264881,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 58,
+          "rho_min": 0.9705344829708338,
+          "rho_max": 1.0297946408390999,
+          "peak_speed": 0.08009243216521168,
+          "peak_zyx": [
+            12,
+            26,
+            140
+          ],
+          "minimum_population": 0.019951242953538895,
+          "raw_minimum_population": 0.019951242953538895,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 59,
+          "rho_min": 0.9708011224865913,
+          "rho_max": 1.0292738284915686,
+          "peak_speed": 0.07999204353250104,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.020170114934444427,
+          "raw_minimum_population": 0.020170114934444427,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 60,
+          "rho_min": 0.9713473618030548,
+          "rho_max": 1.028458485379815,
+          "peak_speed": 0.08021893881412859,
+          "peak_zyx": [
+            26,
+            12,
+            140
+          ],
+          "minimum_population": 0.019926803186535835,
+          "raw_minimum_population": 0.019926803186535835,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 61,
+          "rho_min": 0.9720882456749678,
+          "rho_max": 1.0276076328009367,
+          "peak_speed": 0.08010569743874033,
+          "peak_zyx": [
+            26,
+            20,
+            140
+          ],
+          "minimum_population": 0.02012764848768711,
+          "raw_minimum_population": 0.02012764848768711,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 62,
+          "rho_min": 0.9730078410357237,
+          "rho_max": 1.0267554502934217,
+          "peak_speed": 0.08030131997887134,
+          "peak_zyx": [
+            26,
+            12,
+            140
+          ],
+          "minimum_population": 0.019909553229808807,
+          "raw_minimum_population": 0.019909553229808807,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 63,
+          "rho_min": 0.9740698207169771,
+          "rho_max": 1.0256621334701777,
+          "peak_speed": 0.0801727009186162,
+          "peak_zyx": [
+            26,
+            20,
+            140
+          ],
+          "minimum_population": 0.020092787221074104,
+          "raw_minimum_population": 0.020092787221074104,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 64,
+          "rho_min": 0.9749290179461241,
+          "rho_max": 1.0244246162474155,
+          "peak_speed": 0.08033708283953325,
+          "peak_zyx": [
+            20,
+            26,
+            140
+          ],
+          "minimum_population": 0.01989687979221344,
+          "raw_minimum_population": 0.01989687979221344,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 65,
+          "rho_min": 0.9765935782343149,
+          "rho_max": 1.0230492670089006,
+          "peak_speed": 0.08023572214602481,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.02006559818983078,
+          "raw_minimum_population": 0.02006559818983078,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 66,
+          "rho_min": 0.9746070709079504,
+          "rho_max": 1.024350130930543,
+          "peak_speed": 0.08032948155477021,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.019879469648003578,
+          "raw_minimum_population": 0.019879469648003578,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 67,
+          "rho_min": 0.9762881938368082,
+          "rho_max": 1.023357730358839,
+          "peak_speed": 0.08024358625918956,
+          "peak_zyx": [
+            16,
+            5,
+            140
+          ],
+          "minimum_population": 0.020046014338731766,
+          "raw_minimum_population": 0.020046014338731766,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 68,
+          "rho_min": 0.974535871297121,
+          "rho_max": 1.0247156135737896,
+          "peak_speed": 0.08028454287804083,
+          "peak_zyx": [
+            12,
+            6,
+            140
+          ],
+          "minimum_population": 0.019869068637490273,
+          "raw_minimum_population": 0.019869068637490273,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 69,
+          "rho_min": 0.9762788694351912,
+          "rho_max": 1.0228688083589077,
+          "peak_speed": 0.08020405991918095,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.02003374509513378,
+          "raw_minimum_population": 0.02003374509513378,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 70,
+          "rho_min": 0.9747580494731665,
+          "rho_max": 1.0245469808578491,
+          "peak_speed": 0.0802080253507801,
+          "peak_zyx": [
+            6,
+            12,
+            140
+          ],
+          "minimum_population": 0.01986534893512726,
+          "raw_minimum_population": 0.01986534893512726,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 71,
+          "rho_min": 0.9765463955700397,
+          "rho_max": 1.0227886103093624,
+          "peak_speed": 0.08012793453034382,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.020014457404613495,
+          "raw_minimum_population": 0.020014457404613495,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 72,
+          "rho_min": 0.9752043634653091,
+          "rho_max": 1.0239004418253899,
+          "peak_speed": 0.08010433906503406,
+          "peak_zyx": [
+            20,
+            6,
+            140
+          ],
+          "minimum_population": 0.019861195236444473,
+          "raw_minimum_population": 0.019861195236444473,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 73,
+          "rho_min": 0.976986775174737,
+          "rho_max": 1.0240949057042599,
+          "peak_speed": 0.08002650594222807,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.020000599324703217,
+          "raw_minimum_population": 0.020000599324703217,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 74,
+          "rho_min": 0.9757579229772091,
+          "rho_max": 1.0245016627013683,
+          "peak_speed": 0.07998271760897477,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019856177270412445,
+          "raw_minimum_population": 0.019856177270412445,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 75,
+          "rho_min": 0.9774891082197428,
+          "rho_max": 1.0245441012084484,
+          "peak_speed": 0.07990863432748029,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01999177411198616,
+          "raw_minimum_population": 0.01999177411198616,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 76,
+          "rho_min": 0.9762760978192091,
+          "rho_max": 1.0244161281734705,
+          "peak_speed": 0.0798578484348125,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019855674356222153,
+          "raw_minimum_population": 0.019855674356222153,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 77,
+          "rho_min": 0.97469980455935,
+          "rho_max": 1.02391866594553,
+          "peak_speed": 0.07978008413536611,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019986851140856743,
+          "raw_minimum_population": 0.019986851140856743,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 78,
+          "rho_min": 0.973311323672533,
+          "rho_max": 1.0246910899877548,
+          "peak_speed": 0.07972504808404259,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019857166334986687,
+          "raw_minimum_population": 0.019857166334986687,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 79,
+          "rho_min": 0.9721524976193905,
+          "rho_max": 1.025873901322484,
+          "peak_speed": 0.07964565991876285,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01997533068060875,
+          "raw_minimum_population": 0.01997533068060875,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "rho_min": 0.9713107980787754,
+          "rho_max": 1.0267591960728168,
+          "peak_speed": 0.07958916717438198,
+          "peak_zyx": [
+            16,
+            27,
+            140
+          ],
+          "minimum_population": 0.019854169338941574,
+          "raw_minimum_population": 0.019854169338941574,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 81,
+          "rho_min": 0.9709421545267105,
+          "rho_max": 1.027266476303339,
+          "peak_speed": 0.07951077509024697,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019968342036008835,
+          "raw_minimum_population": 0.019968342036008835,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 82,
+          "rho_min": 0.9711139276623726,
+          "rho_max": 1.0274732895195484,
+          "peak_speed": 0.07945625930931241,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019855665042996407,
+          "raw_minimum_population": 0.019855665042996407,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 83,
+          "rho_min": 0.971788614988327,
+          "rho_max": 1.027369663119316,
+          "peak_speed": 0.07938201532215249,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01996619813144207,
+          "raw_minimum_population": 0.01996619813144207,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 84,
+          "rho_min": 0.9728322885930538,
+          "rho_max": 1.0268839243799448,
+          "peak_speed": 0.07933297846342781,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01986200362443924,
+          "raw_minimum_population": 0.01986200362443924,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 85,
+          "rho_min": 0.9741199631243944,
+          "rho_max": 1.0260575953871012,
+          "peak_speed": 0.0792657716621661,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019963586702942848,
+          "raw_minimum_population": 0.019963586702942848,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 86,
+          "rho_min": 0.9745754301548004,
+          "rho_max": 1.0249527283012867,
+          "peak_speed": 0.07922515829903537,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019864311441779137,
+          "raw_minimum_population": 0.019864311441779137,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 87,
+          "rho_min": 0.9737033080309629,
+          "rho_max": 1.0236203465610743,
+          "peak_speed": 0.07916717547641744,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01996261067688465,
+          "raw_minimum_population": 0.01996261067688465,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 88,
+          "rho_min": 0.9734041653573513,
+          "rho_max": 1.022195914760232,
+          "peak_speed": 0.07913696734859155,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019871370866894722,
+          "raw_minimum_population": 0.019871370866894722,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 89,
+          "rho_min": 0.9737422000616789,
+          "rho_max": 1.022017776966095,
+          "peak_speed": 0.07908973381713398,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019966648891568184,
+          "raw_minimum_population": 0.019966648891568184,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 90,
+          "rho_min": 0.9748217966407537,
+          "rho_max": 1.0216929633170366,
+          "peak_speed": 0.07907069752938391,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019880155101418495,
+          "raw_minimum_population": 0.019880155101418495,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 91,
+          "rho_min": 0.9765587747097015,
+          "rho_max": 1.0224288385361433,
+          "peak_speed": 0.07903494925954115,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019968733191490173,
+          "raw_minimum_population": 0.019968733191490173,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 92,
+          "rho_min": 0.9776114616543055,
+          "rho_max": 1.0226718317717314,
+          "peak_speed": 0.07902706687845784,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01988724246621132,
+          "raw_minimum_population": 0.01988724246621132,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 93,
+          "rho_min": 0.9776638094335794,
+          "rho_max": 1.0232585687190294,
+          "peak_speed": 0.07900319197045379,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019972197711467743,
+          "raw_minimum_population": 0.019972197711467743,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 94,
+          "rho_min": 0.9777831807732582,
+          "rho_max": 1.0233908705413342,
+          "peak_speed": 0.07900578066392333,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019897742196917534,
+          "raw_minimum_population": 0.019897742196917534,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 95,
+          "rho_min": 0.9782457668334246,
+          "rho_max": 1.0238712076097727,
+          "peak_speed": 0.07899415210315071,
+          "peak_zyx": [
+            16,
+            27,
+            140
+          ],
+          "minimum_population": 0.019977325573563576,
+          "raw_minimum_population": 0.019977325573563576,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 96,
+          "rho_min": 0.9779319316148758,
+          "rho_max": 1.0239115059375763,
+          "peak_speed": 0.07900625705719333,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019905544817447662,
+          "raw_minimum_population": 0.019905544817447662,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 97,
+          "rho_min": 0.9768970925360918,
+          "rho_max": 1.0242733974009752,
+          "peak_speed": 0.07900708823437425,
+          "peak_zyx": [
+            16,
+            27,
+            140
+          ],
+          "minimum_population": 0.019978608936071396,
+          "raw_minimum_population": 0.019978608936071396,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 98,
+          "rho_min": 0.9765805266797543,
+          "rho_max": 1.0241800900548697,
+          "peak_speed": 0.07902727150296009,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01991286873817444,
+          "raw_minimum_population": 0.01991286873817444,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 99,
+          "rho_min": 0.977209035307169,
+          "rho_max": 1.0243580993264914,
+          "peak_speed": 0.07904017658078334,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019979560747742653,
+          "raw_minimum_population": 0.019979560747742653,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 100,
+          "rho_min": 0.9770054016262293,
+          "rho_max": 1.0240535493940115,
+          "peak_speed": 0.07906604697342016,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019920259714126587,
+          "raw_minimum_population": 0.019920259714126587,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 101,
+          "rho_min": 0.9763749409466982,
+          "rho_max": 1.0239698495715857,
+          "peak_speed": 0.0790894591044837,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01997913047671318,
+          "raw_minimum_population": 0.01997913047671318,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 102,
+          "rho_min": 0.9745229557156563,
+          "rho_max": 1.023388560861349,
+          "peak_speed": 0.0791173029476422,
+          "peak_zyx": [
+            5,
+            16,
+            140
+          ],
+          "minimum_population": 0.01992630586028099,
+          "raw_minimum_population": 0.01992630586028099,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 103,
+          "rho_min": 0.9744232054799795,
+          "rho_max": 1.0230002291500568,
+          "peak_speed": 0.07914786555182728,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01997668668627739,
+          "raw_minimum_population": 0.01997668668627739,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 104,
+          "rho_min": 0.9749105777591467,
+          "rho_max": 1.0221289452165365,
+          "peak_speed": 0.07917265161622977,
+          "peak_zyx": [
+            5,
+            16,
+            140
+          ],
+          "minimum_population": 0.019929049536585808,
+          "raw_minimum_population": 0.019929049536585808,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 105,
+          "rho_min": 0.9728326201438904,
+          "rho_max": 1.0214540865272284,
+          "peak_speed": 0.07920576956311211,
+          "peak_zyx": [
+            16,
+            27,
+            140
+          ],
+          "minimum_population": 0.01997247338294983,
+          "raw_minimum_population": 0.01997247338294983,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 106,
+          "rho_min": 0.9738853983581066,
+          "rho_max": 1.0203408375382423,
+          "peak_speed": 0.07922176136818515,
+          "peak_zyx": [
+            16,
+            27,
+            140
+          ],
+          "minimum_population": 0.019930720329284668,
+          "raw_minimum_population": 0.019930720329284668,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 107,
+          "rho_min": 0.9715170450508595,
+          "rho_max": 1.0211975704878569,
+          "peak_speed": 0.07925254389348414,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019967414438724518,
+          "raw_minimum_population": 0.019967414438724518,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 108,
+          "rho_min": 0.9711671434342861,
+          "rho_max": 1.0201030801981688,
+          "peak_speed": 0.07925439669391719,
+          "peak_zyx": [
+            5,
+            16,
+            140
+          ],
+          "minimum_population": 0.019931452348828316,
+          "raw_minimum_population": 0.019931452348828316,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 109,
+          "rho_min": 0.9725199788808823,
+          "rho_max": 1.0212356746196747,
+          "peak_speed": 0.07927851418258097,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019962720572948456,
+          "raw_minimum_population": 0.019962720572948456,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 110,
+          "rho_min": 0.9721779003739357,
+          "rho_max": 1.0223935339599848,
+          "peak_speed": 0.07926187187239887,
+          "peak_zyx": [
+            5,
+            16,
+            140
+          ],
+          "minimum_population": 0.019931867718696594,
+          "raw_minimum_population": 0.019931867718696594,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 111,
+          "rho_min": 0.9710292927920818,
+          "rho_max": 1.0250618923455477,
+          "peak_speed": 0.07927592617249914,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019957780838012695,
+          "raw_minimum_population": 0.019957780838012695,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 112,
+          "rho_min": 0.9689154420047998,
+          "rho_max": 1.0254196766763926,
+          "peak_speed": 0.07923739814064944,
+          "peak_zyx": [
+            16,
+            27,
+            140
+          ],
+          "minimum_population": 0.019928671419620514,
+          "raw_minimum_population": 0.019928671419620514,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 113,
+          "rho_min": 0.9709559977054596,
+          "rho_max": 1.023027854040265,
+          "peak_speed": 0.0792384308009405,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019952764734625816,
+          "raw_minimum_population": 0.019952764734625816,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 114,
+          "rho_min": 0.9687381070107222,
+          "rho_max": 1.0232795365154743,
+          "peak_speed": 0.07917468551171966,
+          "peak_zyx": [
+            5,
+            16,
+            140
+          ],
+          "minimum_population": 0.019916148856282234,
+          "raw_minimum_population": 0.019916148856282234,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 115,
+          "rho_min": 0.9664875734597445,
+          "rho_max": 1.0227917470037937,
+          "peak_speed": 0.07915940453287068,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.019935287535190582,
+          "raw_minimum_population": 0.019935287535190582,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 116,
+          "rho_min": 0.9655121546238661,
+          "rho_max": 1.0223412569612265,
+          "peak_speed": 0.07906649686303477,
+          "peak_zyx": [
+            16,
+            27,
+            140
+          ],
+          "minimum_population": 0.019897697493433952,
+          "raw_minimum_population": 0.019897697493433952,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 117,
+          "rho_min": 0.967968612909317,
+          "rho_max": 1.0232744254171848,
+          "peak_speed": 0.07903054033800075,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01991065964102745,
+          "raw_minimum_population": 0.01991065964102745,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 118,
+          "rho_min": 0.9670991059392691,
+          "rho_max": 1.0222607497125864,
+          "peak_speed": 0.07890332339498646,
+          "peak_zyx": [
+            16,
+            27,
+            140
+          ],
+          "minimum_population": 0.01987713761627674,
+          "raw_minimum_population": 0.01987713761627674,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 119,
+          "rho_min": 0.967902947217226,
+          "rho_max": 1.022675447165966,
+          "peak_speed": 0.07884075839000496,
+          "peak_zyx": [
+            27,
+            16,
+            140
+          ],
+          "minimum_population": 0.01988442800939083,
+          "raw_minimum_population": 0.01988442800939083,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "rho_min": 0.9671274553984404,
+          "rho_max": 1.0212450698018074,
+          "peak_speed": 0.07883105762326939,
+          "peak_zyx": [
+            26,
+            20,
+            105
+          ],
+          "minimum_population": 0.019855279475450516,
+          "raw_minimum_population": 0.019855279475450516,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 121,
+          "rho_min": 0.9679683800786734,
+          "rho_max": 1.0224013719707727,
+          "peak_speed": 0.07911449121596631,
+          "peak_zyx": [
+            6,
+            12,
+            104
+          ],
+          "minimum_population": 0.01985776051878929,
+          "raw_minimum_population": 0.01985776051878929,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 122,
+          "rho_min": 0.9675144720822573,
+          "rho_max": 1.0208380036056042,
+          "peak_speed": 0.07942012005351859,
+          "peak_zyx": [
+            6,
+            12,
+            103
+          ],
+          "minimum_population": 0.019832467660307884,
+          "raw_minimum_population": 0.019832467660307884,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 123,
+          "rho_min": 0.9688253216445446,
+          "rho_max": 1.0220281593501568,
+          "peak_speed": 0.07976652940160626,
+          "peak_zyx": [
+            6,
+            12,
+            101
+          ],
+          "minimum_population": 0.019829371944069862,
+          "raw_minimum_population": 0.019829371944069862,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 124,
+          "rho_min": 0.9682347383350134,
+          "rho_max": 1.0204219724982977,
+          "peak_speed": 0.08015989104392932,
+          "peak_zyx": [
+            20,
+            6,
+            99
+          ],
+          "minimum_population": 0.019807469099760056,
+          "raw_minimum_population": 0.019807469099760056,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 125,
+          "rho_min": 0.9691595900803804,
+          "rho_max": 1.02164875715971,
+          "peak_speed": 0.08059088937499365,
+          "peak_zyx": [
+            20,
+            6,
+            98
+          ],
+          "minimum_population": 0.01979783922433853,
+          "raw_minimum_population": 0.01979783922433853,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 126,
+          "rho_min": 0.9689256101846695,
+          "rho_max": 1.02008418738842,
+          "peak_speed": 0.08102240901365826,
+          "peak_zyx": [
+            6,
+            12,
+            97
+          ],
+          "minimum_population": 0.019778726622462273,
+          "raw_minimum_population": 0.019778726622462273,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 127,
+          "rho_min": 0.9696736186742783,
+          "rho_max": 1.0213475711643696,
+          "peak_speed": 0.08145358064317033,
+          "peak_zyx": [
+            6,
+            12,
+            97
+          ],
+          "minimum_population": 0.019763071089982986,
+          "raw_minimum_population": 0.019763071089982986,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 128,
+          "rho_min": 0.9688657205551863,
+          "rho_max": 1.0206597726792097,
+          "peak_speed": 0.08186460892434466,
+          "peak_zyx": [
+            6,
+            12,
+            97
+          ],
+          "minimum_population": 0.01974581927061081,
+          "raw_minimum_population": 0.01974581927061081,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 129,
+          "rho_min": 0.9700714536011219,
+          "rho_max": 1.022054273635149,
+          "peak_speed": 0.08226948046857148,
+          "peak_zyx": [
+            6,
+            12,
+            97
+          ],
+          "minimum_population": 0.019722698256373405,
+          "raw_minimum_population": 0.019722698256373405,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 130,
+          "rho_min": 0.9689149297773838,
+          "rho_max": 1.0231335200369358,
+          "peak_speed": 0.0826460264549811,
+          "peak_zyx": [
+            6,
+            12,
+            97
+          ],
+          "minimum_population": 0.01970667950809002,
+          "raw_minimum_population": 0.01970667950809002,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 131,
+          "rho_min": 0.970559461042285,
+          "rho_max": 1.024316368624568,
+          "peak_speed": 0.08301384423095211,
+          "peak_zyx": [
+            6,
+            12,
+            97
+          ],
+          "minimum_population": 0.019675252959132195,
+          "raw_minimum_population": 0.019675252959132195,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 132,
+          "rho_min": 0.9691514708101749,
+          "rho_max": 1.0251558348536491,
+          "peak_speed": 0.08334633613702205,
+          "peak_zyx": [
+            6,
+            12,
+            97
+          ],
+          "minimum_population": 0.019661445170640945,
+          "raw_minimum_population": 0.019661445170640945,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 133,
+          "rho_min": 0.9710111860185862,
+          "rho_max": 1.0260802768170834,
+          "peak_speed": 0.08367373323090459,
+          "peak_zyx": [
+            6,
+            12,
+            98
+          ],
+          "minimum_population": 0.019624808803200722,
+          "raw_minimum_population": 0.019624808803200722,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 134,
+          "rho_min": 0.9694415666162968,
+          "rho_max": 1.0266559142619371,
+          "peak_speed": 0.08396451729850996,
+          "peak_zyx": [
+            12,
+            6,
+            98
+          ],
+          "minimum_population": 0.019616583362221718,
+          "raw_minimum_population": 0.019616583362221718,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 135,
+          "rho_min": 0.9714335110038519,
+          "rho_max": 1.027314079925418,
+          "peak_speed": 0.08424650669581513,
+          "peak_zyx": [
+            6,
+            12,
+            98
+          ],
+          "minimum_population": 0.019576385617256165,
+          "raw_minimum_population": 0.019576385617256165,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 136,
+          "rho_min": 0.9697919767349958,
+          "rho_max": 1.0276282466948032,
+          "peak_speed": 0.08448380562155276,
+          "peak_zyx": [
+            6,
+            12,
+            98
+          ],
+          "minimum_population": 0.019576329737901688,
+          "raw_minimum_population": 0.019576329737901688,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 137,
+          "rho_min": 0.9718771651387215,
+          "rho_max": 1.0280269719660282,
+          "peak_speed": 0.08471385388789138,
+          "peak_zyx": [
+            6,
+            12,
+            98
+          ],
+          "minimum_population": 0.019534772261977196,
+          "raw_minimum_population": 0.019534772261977196,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 138,
+          "rho_min": 0.9702335689216852,
+          "rho_max": 1.0280876010656357,
+          "peak_speed": 0.08489658957240741,
+          "peak_zyx": [
+            6,
+            12,
+            98
+          ],
+          "minimum_population": 0.019543802365660667,
+          "raw_minimum_population": 0.019543802365660667,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 139,
+          "rho_min": 0.9723580777645111,
+          "rho_max": 1.028234289959073,
+          "peak_speed": 0.08507527771920215,
+          "peak_zyx": [
+            6,
+            12,
+            98
+          ],
+          "minimum_population": 0.01950075477361679,
+          "raw_minimum_population": 0.01950075477361679,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 140,
+          "rho_min": 0.9707568120211363,
+          "rho_max": 1.0280494634062052,
+          "peak_speed": 0.08520566461186221,
+          "peak_zyx": [
+            12,
+            6,
+            98
+          ],
+          "minimum_population": 0.019518867135047913,
+          "raw_minimum_population": 0.019518867135047913,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 141,
+          "rho_min": 0.9728679899126291,
+          "rho_max": 1.0279532726854086,
+          "peak_speed": 0.08533665905913394,
+          "peak_zyx": [
+            6,
+            12,
+            98
+          ],
+          "minimum_population": 0.019474972039461136,
+          "raw_minimum_population": 0.019474972039461136,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 142,
+          "rho_min": 0.9713014271110296,
+          "rho_max": 1.0275365561246872,
+          "peak_speed": 0.08541963345505516,
+          "peak_zyx": [
+            20,
+            6,
+            98
+          ],
+          "minimum_population": 0.019502654671669006,
+          "raw_minimum_population": 0.019502654671669006,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 143,
+          "rho_min": 0.9733588993549347,
+          "rho_max": 1.0272176936268806,
+          "peak_speed": 0.08551711557012352,
+          "peak_zyx": [
+            5,
+            16,
+            99
+          ],
+          "minimum_population": 0.01945756934583187,
+          "raw_minimum_population": 0.01945756934583187,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 144,
+          "rho_min": 0.9718118645250797,
+          "rho_max": 1.0265982542186975,
+          "peak_speed": 0.08555901512816232,
+          "peak_zyx": [
+            6,
+            12,
+            99
+          ],
+          "minimum_population": 0.019494250416755676,
+          "raw_minimum_population": 0.019494250416755676,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 145,
+          "rho_min": 0.973789481446147,
+          "rho_max": 1.0260948184877634,
+          "peak_speed": 0.08565343259590426,
+          "peak_zyx": [
+            5,
+            16,
+            99
+          ],
+          "minimum_population": 0.0194474495947361,
+          "raw_minimum_population": 0.0194474495947361,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 146,
+          "rho_min": 0.9722756110131741,
+          "rho_max": 1.0253202822059393,
+          "peak_speed": 0.08565225564340315,
+          "peak_zyx": [
+            16,
+            27,
+            99
+          ],
+          "minimum_population": 0.019492384046316147,
+          "raw_minimum_population": 0.019492384046316147,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 147,
+          "rho_min": 0.9741813242435455,
+          "rho_max": 1.0246875956654549,
+          "peak_speed": 0.0857244761809207,
+          "peak_zyx": [
+            5,
+            16,
+            99
+          ],
+          "minimum_population": 0.019443228840827942,
+          "raw_minimum_population": 0.019443228840827942,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 148,
+          "rho_min": 0.9727062024176121,
+          "rho_max": 1.0238193403929472,
+          "peak_speed": 0.08569589595026864,
+          "peak_zyx": [
+            16,
+            27,
+            99
+          ],
+          "minimum_population": 0.019495613873004913,
+          "raw_minimum_population": 0.019495613873004913,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 149,
+          "rho_min": 0.9745522607117891,
+          "rho_max": 1.0231215078383684,
+          "peak_speed": 0.08574748983418466,
+          "peak_zyx": [
+            27,
+            16,
+            99
+          ],
+          "minimum_population": 0.019443456083536148,
+          "raw_minimum_population": 0.019443456083536148,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 150,
+          "rho_min": 0.9731226954609156,
+          "rho_max": 1.0222241692245007,
+          "peak_speed": 0.08569967251826403,
+          "peak_zyx": [
+            27,
+            16,
+            99
+          ],
+          "minimum_population": 0.01950250379741192,
+          "raw_minimum_population": 0.01950250379741192,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    "nested_finest_frozen_40": {
+      "label": "L160_frozen",
+      "status": "completed",
+      "failure_step": null,
+      "steps_requested": 40,
+      "steps_completed": 40,
+      "mode": "wall_model_slip",
+      "activation": 1.0,
+      "apply_wall_stress": false,
+      "q_mode": "suboff",
+      "wall_velocity_feedback": "frozen",
+      "u": 0.06,
+      "nu": 0.000288,
+      "tau": 0.500864,
+      "reynolds": 33333.33333333333,
+      "collision": "cumulant",
+      "cs_smag": 0.0,
+      "dtype": "float32",
+      "hull_length": 160.0,
+      "grid": [
+        32,
+        32,
+        192
+      ],
+      "solid_cells": 34997,
+      "boundary_links": 46314,
+      "minimum_bfl_q": 0.00732421875,
+      "maximum_bfl_q": 0.99951171875,
+      "first_call_measured_source": 0.0599999874830246,
+      "first_call_predicted_source": 0.06000000039693583,
+      "first_call_ratio": 0.9999997847681475,
+      "peak_speed_growth_per_step": 1.0024773200019246,
+      "final_peak_speed": 0.08681056840610206,
+      "final_minimum_population": 0.01642768085002899,
+      "wall_s": 18.928744431585073,
+      "records": [
+        {
+          "step": 1,
+          "rho_min": 0.9600000325590372,
+          "rho_max": 1.0599999874830246,
+          "peak_speed": 0.07882517034333753,
+          "peak_zyx": [
+            9,
+            9,
+            47
+          ],
+          "minimum_population": 0.01694505475461483,
+          "raw_minimum_population": 0.01694505475461483,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 2,
+          "rho_min": 0.9472658596932888,
+          "rho_max": 1.1102756038308144,
+          "peak_speed": 0.07517626898089672,
+          "peak_zyx": [
+            9,
+            9,
+            139
+          ],
+          "minimum_population": 0.01864304579794407,
+          "raw_minimum_population": 0.01864304579794407,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 3,
+          "rho_min": 0.9580698367208242,
+          "rho_max": 1.0931290611624718,
+          "peak_speed": 0.07913158505560187,
+          "peak_zyx": [
+            23,
+            23,
+            47
+          ],
+          "minimum_population": 0.017281584441661835,
+          "raw_minimum_population": 0.017281584441661835,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 4,
+          "rho_min": 0.9569593295454979,
+          "rho_max": 1.083904955536127,
+          "peak_speed": 0.07913011070794501,
+          "peak_zyx": [
+            23,
+            23,
+            139
+          ],
+          "minimum_population": 0.018614189699292183,
+          "raw_minimum_population": 0.018614189699292183,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 5,
+          "rho_min": 0.9474363978952169,
+          "rho_max": 1.0719406586140394,
+          "peak_speed": 0.07996905163853692,
+          "peak_zyx": [
+            9,
+            23,
+            139
+          ],
+          "minimum_population": 0.01778995431959629,
+          "raw_minimum_population": 0.01778995431959629,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 6,
+          "rho_min": 0.9451631419360638,
+          "rho_max": 1.062010534107685,
+          "peak_speed": 0.0803191849142616,
+          "peak_zyx": [
+            23,
+            23,
+            139
+          ],
+          "minimum_population": 0.018755119293928146,
+          "raw_minimum_population": 0.018755119293928146,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 7,
+          "rho_min": 0.9449047986418009,
+          "rho_max": 1.056497747078538,
+          "peak_speed": 0.08025130680386543,
+          "peak_zyx": [
+            9,
+            23,
+            139
+          ],
+          "minimum_population": 0.018129220232367516,
+          "raw_minimum_population": 0.018129220232367516,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 8,
+          "rho_min": 0.9443526342511177,
+          "rho_max": 1.0561865363270044,
+          "peak_speed": 0.08079140383937948,
+          "peak_zyx": [
+            23,
+            23,
+            139
+          ],
+          "minimum_population": 0.018740011379122734,
+          "raw_minimum_population": 0.018740011379122734,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 9,
+          "rho_min": 0.9354684092104435,
+          "rho_max": 1.0570640601217747,
+          "peak_speed": 0.08075278937191767,
+          "peak_zyx": [
+            9,
+            23,
+            139
+          ],
+          "minimum_population": 0.0182258952409029,
+          "raw_minimum_population": 0.0182258952409029,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 10,
+          "rho_min": 0.9365191087126732,
+          "rho_max": 1.0574283264577389,
+          "peak_speed": 0.0815574419505501,
+          "peak_zyx": [
+            23,
+            23,
+            139
+          ],
+          "minimum_population": 0.01870325207710266,
+          "raw_minimum_population": 0.01870325207710266,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 11,
+          "rho_min": 0.9305291119962931,
+          "rho_max": 1.0574423242360353,
+          "peak_speed": 0.08160801891085477,
+          "peak_zyx": [
+            9,
+            23,
+            139
+          ],
+          "minimum_population": 0.018334614112973213,
+          "raw_minimum_population": 0.018334614112973213,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 12,
+          "rho_min": 0.9321250636130571,
+          "rho_max": 1.0575594883412123,
+          "peak_speed": 0.08239729984046765,
+          "peak_zyx": [
+            9,
+            9,
+            139
+          ],
+          "minimum_population": 0.01839641109108925,
+          "raw_minimum_population": 0.01839641109108925,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 13,
+          "rho_min": 0.9282780345529318,
+          "rho_max": 1.0575401969254017,
+          "peak_speed": 0.08344385233302191,
+          "peak_zyx": [
+            18,
+            18,
+            59
+          ],
+          "minimum_population": 0.018078163266181946,
+          "raw_minimum_population": 0.018078163266181946,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 14,
+          "rho_min": 0.9291319400072098,
+          "rho_max": 1.0578593220561743,
+          "peak_speed": 0.082951318267244,
+          "peak_zyx": [
+            9,
+            9,
+            139
+          ],
+          "minimum_population": 0.018070487305521965,
+          "raw_minimum_population": 0.018070487305521965,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 15,
+          "rho_min": 0.9261210709810257,
+          "rho_max": 1.0579234808683395,
+          "peak_speed": 0.08344288354368855,
+          "peak_zyx": [
+            18,
+            18,
+            59
+          ],
+          "minimum_population": 0.017786137759685516,
+          "raw_minimum_population": 0.017786137759685516,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 16,
+          "rho_min": 0.9261309914290905,
+          "rho_max": 1.0583157185465097,
+          "peak_speed": 0.08320985606943275,
+          "peak_zyx": [
+            23,
+            23,
+            139
+          ],
+          "minimum_population": 0.017803937196731567,
+          "raw_minimum_population": 0.017803937196731567,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 17,
+          "rho_min": 0.923976443707943,
+          "rho_max": 1.0583174508064985,
+          "peak_speed": 0.08317855726126809,
+          "peak_zyx": [
+            18,
+            18,
+            59
+          ],
+          "minimum_population": 0.017570048570632935,
+          "raw_minimum_population": 0.017570048570632935,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 18,
+          "rho_min": 0.9236306548118591,
+          "rho_max": 1.0586813688278198,
+          "peak_speed": 0.0848969982128142,
+          "peak_zyx": [
+            22,
+            9,
+            62
+          ],
+          "minimum_population": 0.0176169965416193,
+          "raw_minimum_population": 0.0176169965416193,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 19,
+          "rho_min": 0.9223843552172184,
+          "rho_max": 1.05860136449337,
+          "peak_speed": 0.08317890314336529,
+          "peak_zyx": [
+            9,
+            23,
+            139
+          ],
+          "minimum_population": 0.017418917268514633,
+          "raw_minimum_population": 0.017418917268514633,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 20,
+          "rho_min": 0.9218851178884506,
+          "rho_max": 1.0589309707283974,
+          "peak_speed": 0.08430532492174976,
+          "peak_zyx": [
+            9,
+            22,
+            122
+          ],
+          "minimum_population": 0.017474684864282608,
+          "raw_minimum_population": 0.017474684864282608,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 21,
+          "rho_min": 0.9213827308267355,
+          "rho_max": 1.058772087097168,
+          "peak_speed": 0.08335861669951167,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.017288822680711746,
+          "raw_minimum_population": 0.017288822680711746,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 22,
+          "rho_min": 0.920721298083663,
+          "rho_max": 1.0590432286262512,
+          "peak_speed": 0.08409440170268881,
+          "peak_zyx": [
+            23,
+            10,
+            120
+          ],
+          "minimum_population": 0.01733752340078354,
+          "raw_minimum_population": 0.01733752340078354,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 23,
+          "rho_min": 0.92071832716465,
+          "rho_max": 1.0587952118366957,
+          "peak_speed": 0.08354389044481324,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.017154159024357796,
+          "raw_minimum_population": 0.017154159024357796,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 24,
+          "rho_min": 0.9198254775255919,
+          "rho_max": 1.059011409059167,
+          "peak_speed": 0.08396625838492805,
+          "peak_zyx": [
+            22,
+            23,
+            118
+          ],
+          "minimum_population": 0.017193933948874474,
+          "raw_minimum_population": 0.017193933948874474,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 25,
+          "rho_min": 0.9201173782348633,
+          "rho_max": 1.0587322656065226,
+          "peak_speed": 0.08374196314888557,
+          "peak_zyx": [
+            23,
+            23,
+            139
+          ],
+          "minimum_population": 0.01701366901397705,
+          "raw_minimum_population": 0.01701366901397705,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 26,
+          "rho_min": 0.9189761448651552,
+          "rho_max": 1.0589797236025333,
+          "peak_speed": 0.08395889176192503,
+          "peak_zyx": [
+            9,
+            9,
+            139
+          ],
+          "minimum_population": 0.017047660425305367,
+          "raw_minimum_population": 0.017047660425305367,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 27,
+          "rho_min": 0.9194664675742388,
+          "rho_max": 1.058774160221219,
+          "peak_speed": 0.08399870758980717,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.016873957589268684,
+          "raw_minimum_population": 0.016873957589268684,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 28,
+          "rho_min": 0.9181471318006516,
+          "rho_max": 1.0591247901320457,
+          "peak_speed": 0.08423924225157327,
+          "peak_zyx": [
+            23,
+            23,
+            139
+          ],
+          "minimum_population": 0.01690729334950447,
+          "raw_minimum_population": 0.01690729334950447,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 29,
+          "rho_min": 0.9188267961144447,
+          "rho_max": 1.0590218883007765,
+          "peak_speed": 0.08436183717241678,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.01674555614590645,
+          "raw_minimum_population": 0.01674555614590645,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 30,
+          "rho_min": 0.9174337703734636,
+          "rho_max": 1.0594466924667358,
+          "peak_speed": 0.08463624850629317,
+          "peak_zyx": [
+            9,
+            9,
+            139
+          ],
+          "minimum_population": 0.01678391359746456,
+          "raw_minimum_population": 0.01678391359746456,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 31,
+          "rho_min": 0.9183074273169041,
+          "rho_max": 1.0593876224011183,
+          "peak_speed": 0.08482634144315764,
+          "peak_zyx": [
+            23,
+            23,
+            139
+          ],
+          "minimum_population": 0.016638116911053658,
+          "raw_minimum_population": 0.016638116911053658,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 32,
+          "rho_min": 0.9169203415513039,
+          "rho_max": 1.05981326662004,
+          "peak_speed": 0.08511417159701705,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.016683707013726234,
+          "raw_minimum_population": 0.016683707013726234,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 33,
+          "rho_min": 0.9179729297757149,
+          "rho_max": 1.0597407650202513,
+          "peak_speed": 0.08533601570110269,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.01655343919992447,
+          "raw_minimum_population": 0.01655343919992447,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 34,
+          "rho_min": 0.9166453424841166,
+          "rho_max": 1.060134720057249,
+          "peak_speed": 0.08560926875147794,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.016604360193014145,
+          "raw_minimum_population": 0.016604360193014145,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 35,
+          "rho_min": 0.9178611617535353,
+          "rho_max": 1.0600480791181326,
+          "peak_speed": 0.08583226290882542,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.016486290842294693,
+          "raw_minimum_population": 0.016486290842294693,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 36,
+          "rho_min": 0.916652262210846,
+          "rho_max": 1.0604296270757914,
+          "peak_speed": 0.08607370540045792,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.016539109870791435,
+          "raw_minimum_population": 0.016539109870791435,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 37,
+          "rho_min": 0.9180448353290558,
+          "rho_max": 1.0603557731956244,
+          "peak_speed": 0.0862793780049156,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.016429593786597252,
+          "raw_minimum_population": 0.016429593786597252,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 38,
+          "rho_min": 0.9170375112444162,
+          "rho_max": 1.060744060203433,
+          "peak_speed": 0.08648012509915759,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.016481468454003334,
+          "raw_minimum_population": 0.016481468454003334,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 39,
+          "rho_min": 0.918647276237607,
+          "rho_max": 1.0606837812811136,
+          "peak_speed": 0.08665572367767303,
+          "peak_zyx": [
+            9,
+            23,
+            139
+          ],
+          "minimum_population": 0.016378067433834076,
+          "raw_minimum_population": 0.016378067433834076,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "rho_min": 0.9179275836795568,
+          "rho_max": 1.061056101694703,
+          "peak_speed": 0.08681056840610206,
+          "peak_zyx": [
+            23,
+            9,
+            139
+          ],
+          "minimum_population": 0.01642768085002899,
+          "raw_minimum_population": 0.01642768085002899,
+          "positivity_limited_fraction": 0.0,
+          "finite": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "x73-plan-fidelity-v1",
+  "x73_base_four_populations": {
+    "level_count": 4,
+    "total_allocated_cells": 414528,
+    "fine_hull_length_cells": 160.0,
+    "diameter_cells": 18.66977829638273,
+    "wall_buffer_finest_cells": 6
+  },
+  "x73_three_populations": {
+    "level_count": 3,
+    "total_allocated_cells": 219968,
+    "fine_hull_length_cells": 80.0,
+    "diameter_cells": 9.334889148191365,
+    "wall_buffer_finest_cells": 8
+  },
+  "h1_ledger_v7": {
+    "sah1_probe_v7_L20": {
+      "hull_cells_L": 20,
+      "cells_total": 219968,
+      "levels": 3,
+      "Re": 33333.333333333336,
+      "steps": 500
+    },
+    "sah1_probe_v7_L30": {
+      "hull_cells_L": 30,
+      "cells_total": 394328,
+      "levels": 3,
+      "Re": 50000.0,
+      "steps": 500
+    },
+    "sah1_probe_v7_L40": {
+      "hull_cells_L": 40,
+      "cells_total": 725632,
+      "levels": 3,
+      "Re": 66666.66666666667,
+      "steps": 500
+    },
+    "sah1_probe_v7_L50": {
+      "hull_cells_L": 50,
+      "cells_total": 1168680,
+      "levels": 3,
+      "Re": 83333.33333333333,
+      "steps": 500
+    },
+    "sah1_probe_v7_L60": {
+      "hull_cells_L": 60,
+      "cells_total": 1952448,
+      "levels": 3,
+      "Re": 100000.0,
+      "steps": 500
+    }
+  }
+}
