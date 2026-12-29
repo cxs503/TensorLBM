@@ -1,0 +1,1038 @@
+{
+  "bracket_regression": {
+    "fixed_max_abs_residual": 1.3877787807814457e-17,
+    "fixed_minus_legacy": [
+      -0.0011750062020652145,
+      -4.5517267719183754e-05,
+      0.0
+    ],
+    "fixed_residual": [
+      -6.938893903907228e-18,
+      1.3877787807814457e-17,
+      0.0
+    ],
+    "fixed_root": [
+      0.0032971297529343652,
+      0.007257450165683032,
+      0.012204207113892356
+    ],
+    "law": "log",
+    "legacy_endpoint_count": 2,
+    "legacy_endpoint_mask": [
+      true,
+      true,
+      false
+    ],
+    "legacy_max_abs_residual": 0.014015975489229615,
+    "legacy_residual": [
+      0.014015975489229615,
+      0.0006131090503004311,
+      0.0
+    ],
+    "legacy_root": [
+      0.00447213595499958,
+      0.007302967433402216,
+      0.012204207113892356
+    ],
+    "u": [
+      0.03,
+      0.08,
+      0.15
+    ],
+    "viscous_estimate": [
+      0.00447213595499958,
+      0.007302967433402216,
+      0.01
+    ]
+  },
+  "environment": {
+    "device": "cpu",
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "torch_threads": 1
+  },
+  "experiment_plan": {
+    "control": "Production solve_u_tau forward and FP64 central differences.",
+    "decision": "Whether WMLES implicit inversion can expose learnable wall-coefficient gradients.",
+    "fd_step_scale": 1e-05,
+    "fixed_variables": {
+      "baselines": {
+        "active_floor": {
+          "b": 5.2,
+          "kappa": 0.41,
+          "nu": 0.0001,
+          "nu_floor": 0.0002,
+          "y": 1.5
+        },
+        "inactive_floor": {
+          "b": 5.2,
+          "kappa": 0.41,
+          "nu": 0.001,
+          "nu_floor": 0.0001,
+          "y": 1.5
+        }
+      },
+      "dtypes": [
+        "fp64",
+        "fp32"
+      ],
+      "laws": [
+        "log",
+        "spalding",
+        "reichardt"
+      ],
+      "objective_weights": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "u": [
+        0.03,
+        0.08,
+        0.15
+      ]
+    },
+    "interpretation_limit": "Local derivatives of the discrete wall-law inversion only; no physical accuracy or performance claim.",
+    "metrics": [
+      "bitwise forward parity",
+      "AD versus FP64 central-difference relative error",
+      "active and inactive gradient zero/nonzero behavior",
+      "legacy log-bracket endpoint failure count"
+    ],
+    "repetition": "One deterministic evaluation per cell; pytest reruns the same contract.",
+    "resource_limit": "One small CPU-runner process; no remote job and no accelerator.",
+    "thresholds": {
+      "fp32": 0.001,
+      "fp64": 1e-06
+    }
+  },
+  "forward_rows": [
+    {
+      "actual": [
+        0.0032971297529343652,
+        0.007257450165683032,
+        0.012204207113892356
+      ],
+      "baseline": "inactive_floor",
+      "bitwise_equal": true,
+      "dtype": "fp64",
+      "expected": [
+        0.0032971297529343652,
+        0.007257450165683032,
+        0.012204207113892356
+      ],
+      "law": "log"
+    },
+    {
+      "actual": [
+        0.002440841422778471,
+        0.005589787109900367,
+        0.009596869172835979
+      ],
+      "baseline": "active_floor",
+      "bitwise_equal": true,
+      "dtype": "fp64",
+      "expected": [
+        0.002440841422778471,
+        0.005589787109900367,
+        0.009596869172835979
+      ],
+      "law": "log"
+    },
+    {
+      "actual": [
+        0.0032971296459436417,
+        0.00725744990631938,
+        0.012204207479953766
+      ],
+      "baseline": "inactive_floor",
+      "bitwise_equal": true,
+      "dtype": "fp32",
+      "expected": [
+        0.0032971296459436417,
+        0.00725744990631938,
+        0.012204207479953766
+      ],
+      "law": "log"
+    },
+    {
+      "actual": [
+        0.0024408414028584957,
+        0.005589786916971207,
+        0.009596869349479675
+      ],
+      "baseline": "active_floor",
+      "bitwise_equal": true,
+      "dtype": "fp32",
+      "expected": [
+        0.0024408414028584957,
+        0.005589786916971207,
+        0.009596869349479675
+      ],
+      "law": "log"
+    },
+    {
+      "actual": [
+        0.0046304337408804245,
+        0.008431873854779132,
+        0.01322030568967079
+      ],
+      "baseline": "inactive_floor",
+      "bitwise_equal": true,
+      "dtype": "fp64",
+      "expected": [
+        0.0046304337408804245,
+        0.008431873854779132,
+        0.01322030568967079
+      ],
+      "law": "spalding"
+    },
+    {
+      "actual": [
+        0.0026440611379341585,
+        0.005749867519059959,
+        0.00973295014135759
+      ],
+      "baseline": "active_floor",
+      "bitwise_equal": true,
+      "dtype": "fp64",
+      "expected": [
+        0.0026440611379341585,
+        0.005749867519059959,
+        0.00973295014135759
+      ],
+      "law": "spalding"
+    },
+    {
+      "actual": [
+        0.004630433861166239,
+        0.0084318732842803,
+        0.013220306485891342
+      ],
+      "baseline": "inactive_floor",
+      "bitwise_equal": true,
+      "dtype": "fp32",
+      "expected": [
+        0.004630433861166239,
+        0.0084318732842803,
+        0.013220306485891342
+      ],
+      "law": "spalding"
+    },
+    {
+      "actual": [
+        0.0026440611109137535,
+        0.005749867297708988,
+        0.00973295047879219
+      ],
+      "baseline": "active_floor",
+      "bitwise_equal": true,
+      "dtype": "fp32",
+      "expected": [
+        0.0026440611109137535,
+        0.005749867297708988,
+        0.00973295047879219
+      ],
+      "law": "spalding"
+    },
+    {
+      "actual": [
+        0.004641272828493508,
+        0.008344885792049582,
+        0.012783483082779244
+      ],
+      "baseline": "inactive_floor",
+      "bitwise_equal": true,
+      "dtype": "fp64",
+      "expected": [
+        0.004641272828493508,
+        0.008344885792049582,
+        0.012783483082779244
+      ],
+      "law": "reichardt"
+    },
+    {
+      "actual": [
+        0.0025566966165558487,
+        0.005466056144762265,
+        0.009340284237804836
+      ],
+      "baseline": "active_floor",
+      "bitwise_equal": true,
+      "dtype": "fp64",
+      "expected": [
+        0.0025566966165558487,
+        0.005466056144762265,
+        0.009340284237804836
+      ],
+      "law": "reichardt"
+    },
+    {
+      "actual": [
+        0.004641272593289614,
+        0.008344885893166065,
+        0.012783483602106571
+      ],
+      "baseline": "inactive_floor",
+      "bitwise_equal": true,
+      "dtype": "fp32",
+      "expected": [
+        0.004641272593289614,
+        0.008344885893166065,
+        0.012783483602106571
+      ],
+      "law": "reichardt"
+    },
+    {
+      "actual": [
+        0.0025566965341567993,
+        0.005466056056320667,
+        0.009340284392237663
+      ],
+      "baseline": "active_floor",
+      "bitwise_equal": true,
+      "dtype": "fp32",
+      "expected": [
+        0.0025566965341567993,
+        0.005466056056320667,
+        0.009340284392237663
+      ],
+      "law": "reichardt"
+    }
+  ],
+  "generated_at_utc": "2026-12-29T17:46:22.141346+00:00",
+  "gradient_rows": [
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.0012894587727975964,
+      "grad_fd_fp64": 0.001289458772782694,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 1.1557065006935803e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.0012894589453935623,
+      "grad_fd_fp64": 0.001289458772782694,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 1.338630376948768e-07,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": -7.820401678956503e-05,
+      "grad_fd_fp64": -7.820401679251955e-05,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 3.7779628257424606e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": -7.820402242941782e-05,
+      "grad_fd_fp64": -7.820401679251955e-05,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 7.207939567372283e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.001,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.19074150436479276,
+      "grad_fd_fp64": 0.1907415043728329,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 4.215208380601242e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.001,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.19074150919914246,
+      "grad_fd_fp64": 0.1907415043728329,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 2.5302880787935938e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp64",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "log",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp32",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "log",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.0009578063717125257,
+      "grad_fd_fp64": 0.000957806371689889,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 2.3633933295655966e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.0009578064200468361,
+      "grad_fd_fp64": 0.000957806371689889,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 5.048718463887644e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": -3.885274524564007e-05,
+      "grad_fd_fp64": -3.88527452471177e-05,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 3.8031599219769425e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": -3.8852747820783406e-05,
+      "grad_fd_fp64": -3.88527452471177e-05,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 6.62415407315754e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp64",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "log",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp32",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "log",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0002,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.47381396641024476,
+      "grad_fd_fp64": 0.47381396644174084,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 6.647352283761236e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0002,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.4738140106201172,
+      "grad_fd_fp64": 0.47381396644174084,
+      "gradient_nonzero": true,
+      "law": "log",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 9.32399200425497e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.0011684258821276394,
+      "grad_fd_fp64": 0.0011684258821607178,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 2.8310189175250824e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.0011684260098263621,
+      "grad_fd_fp64": 0.0011684258821607178,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 1.0926293766793488e-07,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": -5.5636685979033716e-05,
+      "grad_fd_fp64": -5.563668597699235e-05,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 3.669095165470841e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": -5.563669037655927e-05,
+      "grad_fd_fp64": -5.563668597699235e-05,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 7.907672504728411e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.001,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.3716302852854737,
+      "grad_fd_fp64": 0.3716302852800092,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 1.470417762935471e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.001,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.37163031101226807,
+      "grad_fd_fp64": 0.3716302852800092,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 6.924155511132154e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp64",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "spalding",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp32",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "spalding",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.0009594421404712008,
+      "grad_fd_fp64": 0.0009594421404632974,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 8.237495335293406e-12,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.0009594422299414873,
+      "grad_fd_fp64": 0.0009594421404632974,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 9.326064195667572e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": -3.482228204231288e-05,
+      "grad_fd_fp64": -3.48222820426798e-05,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 1.0536963653722962e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": -3.48222820321098e-05,
+      "grad_fd_fp64": -3.48222820426798e-05,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 3.0354134065903334e-10,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp64",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "spalding",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp32",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "spalding",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0002,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.5627329657152015,
+      "grad_fd_fp64": 0.5627329657483838,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 5.896641529764862e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0002,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.562732994556427,
+      "grad_fd_fp64": 0.5627329657483838,
+      "gradient_nonzero": true,
+      "law": "spalding",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 5.119309677346954e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.0005825453802130075,
+      "grad_fd_fp64": 0.0005825453802334248,
+      "gradient_nonzero": true,
+      "law": "reichardt",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 3.5048362452375586e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.0005825454136356711,
+      "grad_fd_fp64": 0.0005825453802334248,
+      "gradient_nonzero": true,
+      "law": "reichardt",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 5.733844518986899e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp64",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "reichardt",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp32",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "reichardt",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.001,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.3972904429270577,
+      "grad_fd_fp64": 0.3972904429213036,
+      "gradient_nonzero": true,
+      "law": "reichardt",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 1.4483267832262056e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.001,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.3972904682159424,
+      "grad_fd_fp64": 0.3972904429213036,
+      "gradient_nonzero": true,
+      "law": "reichardt",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 6.366787629332253e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp64",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "reichardt",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "inactive_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp32",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "reichardt",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.0004923913383415843,
+      "grad_fd_fp64": 0.0004923913383449692,
+      "gradient_nonzero": true,
+      "law": "reichardt",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 6.874588034173485e-12,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.41,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.0004923913511447608,
+      "grad_fd_fp64": 0.0004923913383449692,
+      "gradient_nonzero": true,
+      "law": "reichardt",
+      "parameter": "kappa",
+      "pass": true,
+      "relative_error": 2.5995159970902513e-08,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp64",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "reichardt",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 5.2,
+      "dtype": "fp32",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "reichardt",
+      "parameter": "b",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp64",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "reichardt",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0001,
+      "dtype": "fp32",
+      "expected_zero": true,
+      "grad_ad": 0.0,
+      "grad_fd_fp64": 0.0,
+      "gradient_nonzero": false,
+      "law": "reichardt",
+      "parameter": "nu",
+      "pass": true,
+      "relative_error": 0.0,
+      "tolerance": 0.001
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0002,
+      "dtype": "fp64",
+      "expected_zero": false,
+      "grad_ad": 0.4657710244911074,
+      "grad_fd_fp64": 0.4657710245189192,
+      "gradient_nonzero": true,
+      "law": "reichardt",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 5.971133228081792e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "all_finite": true,
+      "baseline": "active_floor",
+      "baseline_value": 0.0002,
+      "dtype": "fp32",
+      "expected_zero": false,
+      "grad_ad": 0.46577104926109314,
+      "grad_fd_fp64": 0.4657710245189192,
+      "gradient_nonzero": true,
+      "law": "reichardt",
+      "parameter": "nu_floor",
+      "pass": true,
+      "relative_error": 5.312089550084002e-08,
+      "tolerance": 0.001
+    }
+  ],
+  "schema": "tensorlbm.implicit_wall_parameter_ad_probe.v1",
+  "summary": {
+    "all_pass": true,
+    "fixed_max_abs_residual": 1.3877787807814457e-17,
+    "forward_checks": 12,
+    "forward_pass": 12,
+    "fp32_max_relative_error": 1.338630376948768e-07,
+    "fp64_max_relative_error": 6.647352283761236e-11,
+    "gradient_checks": 48,
+    "gradient_pass": 48,
+    "legacy_endpoint_count": 2
+  }
+}
