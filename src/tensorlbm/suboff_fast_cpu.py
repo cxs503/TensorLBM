@@ -259,12 +259,12 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             nonlocal cur, oth
             F = cur
             f2, rhoJ, K = F[:19], F[19:23], F[23:29]
-            torch.mm(ker.P, f2, out=rhoJ)
+            gs._mm_out(ker.P, f2, rhoJ)
             rho, J = rhoJ[0], rhoJ[1:4]
             for i, (a, b) in enumerate(gs.K_PAIRS):  # K_ij = J_i J_j / rho
                 torch.mul(J[a], J[b], out=K[i])
                 K[i].div_(rho)
-            fp = torch.mm(ker.M, F, out=fpost.view(19, -1)).view(19, nzl, ny, nx)
+            fp = gs._mm_out(ker.M, F, fpost.view(19, -1)).view(19, nzl, ny, nx)
             if not plan.empty:  # soft NoDynamics mix, band only
                 gs.soft_mix_into(fp, f2.view(19, nzl, ny, nx), plan)
             for d in gs.IN_Z_POS:  # halo send: the periodic wrap pieces
@@ -457,6 +457,7 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
         "pin": cfg.pin,
         "stream": cfg.stream,
         "init": cfg.init,
+        "gemm_backend": os.environ.get("TENSORLBM_GEMM_MM", "torch"),
         "threads": sorted({r[3] for r in res}),
         "cpus": sorted({r[4] for r in res}),
         "nzl": sorted({r[5] for r in res}),
