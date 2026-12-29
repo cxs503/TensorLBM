@@ -1,0 +1,13 @@
+{
+  "lane": "X57",
+  "hypothesis": "X50 的负结论（rest 未在预声明量级消除 uniform 启动瞬态）在替代参考与估计器下保持；同时 X50 通用度量存在步骤索引未校验、单点触带即算首次入带、周期-2 投影受线性趋势污染三类缺陷。",
+  "predicted_sign": "rest/uniform 的启动 L1 与周期-2 幅值比均为正且高于 X50 阈值；三类合成反例均能复现缺陷。",
+  "predicted_magnitude": "32 个替代参考/窗口 L1 比值预计落在 0.75–0.98，全部 >0.50；6 个周期-2 比值预计落在 0.25–0.85，全部 >0.20；现有数值字段复算最大相对差 ≤1e-12。",
+  "distinguishing_experiment": "不调用 X50 的指标函数，直接从嵌入 fx 文本用 math.fsum、线性回归与奇偶均值独立复算；对尾窗参考（pooled/per-arm/final/linear-extrapolated）、早期窗口（20/30/40/60）和周期-2 估计（projection/second-difference/detrended-parity）做全交叉；另构造非整数步骤、触带后离开、纯线性趋势三类最小反例。",
+  "falsification_condition": "任一 L1 比值 ≤0.50、任一周期-2 比值 ≤0.20、独立复算相对差 >1e-12，或 3 类反例中任一不能复现，则相应假设证伪并如实报告。",
+  "planned_runs": [
+    "local_static_x57_audit: 0 solver steps, 0 remote jobs"
+  ],
+  "created_at": "2026-12-29T17:45:00.074439+00:00",
+  "x50_source_commit": "bf7c468cda41b05f9c75cdd0535f1921a3b7920d"
+}
