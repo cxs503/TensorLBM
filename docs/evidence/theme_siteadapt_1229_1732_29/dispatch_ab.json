@@ -1,0 +1,193 @@
+{
+ "schema": "tensorlbm.smallk_mixed_dispatch_ab.v1",
+ "operator": "small_k_mm_mixed",
+ "torch_version": "2.7.1",
+ "python_version": "3.11.6",
+ "machine": "loongarch64",
+ "kernel_build_info": {
+  "available": true,
+  "sve": false,
+  "nt_store": false,
+  "prefetch": false,
+  "sme": false,
+  "axpy": false,
+  "grouped_axpy": false
+ },
+ "argv": [
+  "benchmarks/theme_siteadapt_1229_1732_29_smallk_dispatch.py",
+  "--out",
+  "docs/evidence/theme_siteadapt_1229_1732_29/dispatch_ab.json",
+  "--repeats",
+  "9",
+  "--iterations",
+  "20",
+  "--threads",
+  "1"
+ ],
+ "threads": 1,
+ "repeats": 9,
+ "iterations": 20,
+ "minimum_primary_speedup": 1.25,
+ "mode_rows": [
+  {
+   "mode": "float64",
+   "current_launch_count": 1,
+   "legacy_launch_count": 2,
+   "forward_bitwise_equal": true,
+   "gradient_bitwise_equal": true,
+   "gradient_reference_bitwise_equal": null,
+   "current_gradient_error": null,
+   "legacy_gradient_error": null,
+   "forward_sha256": "58b4f392da2600748fdc197f67740235ba8a2faffbc5ff203791d54bd3c71907",
+   "gradient_sha256": "116060e5692a4f9f05f28795b5171de7646690e277adcfae8abfb73ce13a631e"
+  },
+  {
+   "mode": "float32",
+   "current_launch_count": 1,
+   "legacy_launch_count": 2,
+   "forward_bitwise_equal": true,
+   "gradient_bitwise_equal": true,
+   "gradient_reference_bitwise_equal": null,
+   "current_gradient_error": null,
+   "legacy_gradient_error": null,
+   "forward_sha256": "a4ec8938ab872e3b2483213c2a9e0eb73ca6ab3fa07c20023c17559a63923e55",
+   "gradient_sha256": "d8b2faf36e978d41711ad2e50b45cd56bec661b7be13fdc9c70bc804fac37beb"
+  },
+  {
+   "mode": "bfloat16",
+   "current_launch_count": 1,
+   "legacy_launch_count": 2,
+   "forward_bitwise_equal": true,
+   "gradient_bitwise_equal": null,
+   "gradient_reference_bitwise_equal": true,
+   "current_gradient_error": null,
+   "legacy_gradient_error": "TypeError",
+   "forward_sha256": "a0eab44d50b56cc88297d95a44d7b299a78a8642731382f1bcbb3ff576d84a0f",
+   "gradient_sha256": "a5d4d5f3ae0a7223b35f74d6c74aaa561c3a1b912be0508ede4617ed0dec4551"
+  }
+ ],
+ "fallback_rows": [
+  {
+   "case": "unsupported_shape",
+   "current_launch_count": 0,
+   "legacy_launch_count": 0,
+   "bitwise_equal": true
+  },
+  {
+   "case": "invalid_mode",
+   "current_launch_count": 0,
+   "legacy_launch_count": 1,
+   "same_exception": true
+  }
+ ],
+ "timing_rows": [
+  {
+   "shape": [
+    19,
+    19,
+    4096
+   ],
+   "seed": 1000,
+   "current_samples_ms": [
+    0.574646,
+    0.568194,
+    0.5642185,
+    0.564318,
+    0.564327,
+    0.5835495,
+    0.565214,
+    0.5648375,
+    0.5655725
+   ],
+   "legacy_samples_ms": [
+    1.092935,
+    1.085138,
+    1.0824695,
+    1.0833585,
+    1.0831705,
+    1.0844215,
+    1.082082,
+    1.0820485,
+    1.080735
+   ],
+   "current_median_ms": 0.565214,
+   "legacy_median_ms": 1.0831705,
+   "speedup": 1.9163900752635286,
+   "latency_reduction": 0.4781855672768045
+  },
+  {
+   "shape": [
+    19,
+    19,
+    1024
+   ],
+   "seed": 1001,
+   "current_samples_ms": [
+    0.2022925,
+    0.202556,
+    0.20216,
+    0.202207,
+    0.2017135,
+    0.204081,
+    0.202543,
+    0.202699,
+    0.2022565
+   ],
+   "legacy_samples_ms": [
+    0.358438,
+    0.3587985,
+    0.359826,
+    0.3588865,
+    0.3575815,
+    0.3590045,
+    0.358875,
+    0.358822,
+    0.3605785
+   ],
+   "current_median_ms": 0.2022925,
+   "legacy_median_ms": 0.358875,
+   "speedup": 1.7740400657463822,
+   "latency_reduction": 0.4363148728665971
+  },
+  {
+   "shape": [
+    4,
+    19,
+    65536
+   ],
+   "seed": 1002,
+   "current_samples_ms": [
+    1.432016,
+    1.345113,
+    1.3577945,
+    1.371739,
+    1.37529,
+    1.483644,
+    1.3494845,
+    1.3391965,
+    1.344917
+   ],
+   "legacy_samples_ms": [
+    2.978245,
+    2.654085,
+    2.700172,
+    2.712045,
+    2.8310215,
+    3.507372,
+    2.785093,
+    2.6909975,
+    2.66723
+   ],
+   "current_median_ms": 1.3577945,
+   "legacy_median_ms": 2.712045,
+   "speedup": 1.9973898848463445,
+   "latency_reduction": 0.4993466185111235
+  }
+ ],
+ "primary_speedup": 1.9163900752635286,
+ "launch_gate": true,
+ "equivalence_gate": true,
+ "fallback_gate": true,
+ "performance_gate": true,
+ "passed": true
+}

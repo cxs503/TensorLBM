@@ -1,0 +1,37 @@
+{
+ "all_clear": true,
+ "files": [
+  {
+   "path": "benchmarks/theme_siteadapt_1229_1732_29_smallk_dispatch.py",
+   "findings": []
+  },
+  {
+   "path": "src/tensorlbm/kernels/small_k_gemm.py",
+   "findings": []
+  },
+  {
+   "path": "src/tensorlbm/mixed_ad.py",
+   "findings": []
+  },
+  {
+   "path": "tests/test_theme_siteadapt_1229_1732_29_smallk_dispatch.py",
+   "findings": []
+  },
+  {
+   "path": "docs/evidence/theme_siteadapt_1229_1732_29/baseline.json",
+   "findings": []
+  },
+  {
+   "path": "docs/evidence/theme_siteadapt_1229_1732_29/dispatch_ab.json",
+   "findings": []
+  },
+  {
+   "path": "docs/evidence/theme_siteadapt_1229_1732_29/tests.json",
+   "findings": []
+  },
+  {
+   "path": "docs/evidence/theme_siteadapt_1229_1732_29/README.md",
+   "findings": []
+  }
+ ]
+}
