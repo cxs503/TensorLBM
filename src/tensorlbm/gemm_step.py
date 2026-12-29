@@ -206,6 +206,20 @@ def _validate_tau(tau: float | torch.Tensor) -> None:
         raise ValueError("tau must be finite and greater than 0.5")
 
 
+def _validate_population(f: torch.Tensor) -> None:
+    """Reject malformed D3Q19 population tensors before collision or geometry work."""
+    if not isinstance(f, torch.Tensor):
+        raise TypeError(f"f must be a torch.Tensor, got {type(f).__name__}")
+    if f.ndim != 4:
+        raise ValueError(f"f must have shape (19, nz, ny, nx); got {tuple(f.shape)}")
+    if f.shape[0] != 19:
+        raise ValueError(f"f must have 19 D3Q19 directions; got {f.shape[0]}")
+    if any(size <= 0 for size in f.shape[1:]):
+        raise ValueError(f"f spatial dimensions must be positive; got {tuple(f.shape)}")
+    if not f.is_floating_point():
+        raise ValueError(f"f must contain real floating-point populations; got {f.dtype}")
+
+
 def moment_matrices(
     tau: float | torch.Tensor,
     *,
@@ -969,15 +983,16 @@ def differentiable_step_gemm(
 
     Same phase order and the same three soft operators as the production chain (collide → soft
     NoDynamics mix → periodic streaming → walls → inlet → outlet → probe → soft bounce-back).
-    ``tau`` must be a finite real scalar strictly greater than 0.5; a 0-dim tensor keeps its
-    autograd connection.
+    ``f`` must be a real floating-point tensor with direction-first shape
+    ``(19, nz, ny, nx)`` and positive spatial dimensions.  ``tau`` must be a finite real
+    scalar strictly greater than 0.5; a 0-dim tensor keeps its autograd connection.
     The solid is given either as a boolean *mask* (hard, ``s = mask``) or by its fluid weight
     ``w(x)``: ``weight`` directly (evaluate the SDF once per window and let the steps share it; a
     weight that requires grad keeps its gradient) or as a :class:`SoftGeometry` whose
     ``fluid_weight`` is then evaluated on every call as production does (with both, ``weight``
     wins).  Fluid weights must be finite and lie in ``[0, 1]`` within numerical tolerance.  With
-    neither, the step is the plain periodic chain.  ``collide`` must be ``None``: the collision *is*
-    the GEMM (BGK only).
+    neither, the step is the plain periodic chain.  ``collide`` must be ``None``: select the
+    built-in collision with ``collision``.
     ``band`` is a precomputed :class:`BandPlan` of the same solid weight and grid (``"auto"``
     derives it; the plan must carry gradients itself if the weight does).  A precomputed plan is
     checked for grid, box, shape, dtype and device compatibility before use.  ``form`` selects the
@@ -997,6 +1012,7 @@ def differentiable_step_gemm(
     the probe is the post-stream / post-boundary / pre-bounce-back state — the sampling point for
     :func:`soft_force` (or :func:`tensorlbm.autograd_path.obstacle_force` with ``1 - w``, same value).
     """
+    _validate_population(f)
     if collide is not None:
         raise ValueError("pass collide=None; select the built-in operator with collision=")
     if mask is not None and (soft is not None or weight is not None):
