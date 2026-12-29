@@ -1,0 +1,585 @@
+{
+  "cfd_validation": false,
+  "ct_normalization": "not_applicable_no_force_or_resistance_result",
+  "generated_utc": "2026-12-29T16:26:29.906949+00:00",
+  "inputs": {
+    "analysis": "docs/suboff_accuracy/SP0_analysis.json",
+    "analysis_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+    "arithmetic_threshold": 1e-12,
+    "scaling_source_delta_threshold": 5e-05,
+    "target_steps": 12000
+  },
+  "interpretation_limits": [
+    "No new solver or timing run was performed; this is a read-only audit of existing evidence.",
+    "Rows from different batches, code paths, precision policies, or hardware classes are not an A/B comparison.",
+    "The 12000-step values are linear projections, not measured runtimes.",
+    "Cell throughput is null because the source table does not carry cells_total for every row.",
+    "The one-step allocation smoke is not steady-state throughput evidence.",
+    "No C_T accuracy or stationarity claim is made."
+  ],
+  "physical_validation": false,
+  "records": [
+    {
+      "analysis_pointer": "/compute_budget/0",
+      "arithmetic": {
+        "error": null,
+        "expected_wall_s": 107.26829743385315,
+        "passed": true,
+        "relative_error": 0.0,
+        "threshold": 1e-12
+      },
+      "basis": "measured",
+      "batch": "未记录",
+      "cells_total": null,
+      "configuration": "LBM G1, 8 threads",
+      "hardware_class": "CPU",
+      "hull_cells_L": 40.0,
+      "measurement_kind": "measured",
+      "procs": 8,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": 2.3837399429745143,
+        "target_steps": 12000,
+        "wall_h": 0.2979674928718143,
+        "wall_s": 1072.6829743385315
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 1200.0,
+          "field": "steps",
+          "ledger_value": 1200.0,
+          "passed": true,
+          "pointer": "/solver_runs/0/steps",
+          "raw_value": 1200,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "source_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        },
+        {
+          "error": null,
+          "expected_value": 107.26829743385315,
+          "field": "wall_s",
+          "ledger_value": 107.26829743385315,
+          "passed": true,
+          "pointer": "/solver_runs/0/wall_clock_s",
+          "raw_value": 107.26829743385315,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "source_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        }
+      ],
+      "run_id": "benchmark_g1_8threads",
+      "s_per_step": 0.08939024786154429,
+      "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+      "steps": 1200,
+      "wall_s": 107.26829743385315
+    },
+    {
+      "analysis_pointer": "/compute_budget/1",
+      "arithmetic": {
+        "error": null,
+        "expected_wall_s": 76.71233153343199,
+        "passed": true,
+        "relative_error": 1.8524863514295314e-16,
+        "threshold": 1e-12
+      },
+      "basis": "measured",
+      "batch": "未记录",
+      "cells_total": null,
+      "configuration": "LBM G0, 8 threads",
+      "hardware_class": "CPU",
+      "hull_cells_L": 30.0,
+      "measurement_kind": "measured",
+      "procs": 8,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": 1.704718478520711,
+        "target_steps": 12000,
+        "wall_h": 0.21308980981508888,
+        "wall_s": 767.12331533432
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 1200.0,
+          "field": "steps",
+          "ledger_value": 1200.0,
+          "passed": true,
+          "pointer": "/solver_runs/3/steps",
+          "raw_value": 1200,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "source_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        },
+        {
+          "error": null,
+          "expected_value": 76.712331533432,
+          "field": "wall_s",
+          "ledger_value": 76.712331533432,
+          "passed": true,
+          "pointer": "/solver_runs/3/wall_clock_s",
+          "raw_value": 76.712331533432,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "source_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        }
+      ],
+      "run_id": "benchmark_g0_8threads",
+      "s_per_step": 0.06392694294452667,
+      "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+      "steps": 1200,
+      "wall_s": 76.712331533432
+    },
+    {
+      "analysis_pointer": "/compute_budget/2",
+      "arithmetic": {
+        "error": null,
+        "expected_wall_s": 489.694,
+        "passed": true,
+        "relative_error": 0.0,
+        "threshold": 1e-12
+      },
+      "basis": "extrapolated from carried-over mean",
+      "batch": "fast",
+      "cells_total": null,
+      "configuration": "fast path, 1 node, P=16",
+      "hardware_class": "CPU",
+      "hull_cells_L": 240.0,
+      "measurement_kind": "extrapolated",
+      "procs": 16,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": 13.058506666666668,
+        "target_steps": 12000,
+        "wall_h": 0.8161566666666668,
+        "wall_s": 2938.164
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 0.244847,
+          "field": "s_per_step",
+          "ledger_value": 0.244847,
+          "passed": true,
+          "pointer": "/ref_single_node_ms",
+          "raw_value": 244.847,
+          "relative_error": 0.0,
+          "scale": 0.001,
+          "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+          "source_sha256": "491075f69cd102e49e6130b2a53c53a91c8826555c1f161b600adf1a4707b3cf"
+        },
+        {
+          "error": "raw pointer mismatch for wall_s: docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json/t2000_s relative error 1.225e-05",
+          "expected_value": 489.7,
+          "field": "wall_s",
+          "ledger_value": 489.694,
+          "passed": false,
+          "pointer": "/t2000_s",
+          "raw_value": 489.7,
+          "relative_error": 1.2252399428163786e-05,
+          "scale": 1.0,
+          "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+          "source_sha256": "491075f69cd102e49e6130b2a53c53a91c8826555c1f161b600adf1a4707b3cf"
+        }
+      ],
+      "run_id": "fast_path_l240_1node_fast_batch",
+      "s_per_step": 0.244847,
+      "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+      "steps": 2000,
+      "wall_s": 489.694
+    },
+    {
+      "analysis_pointer": "/compute_budget/3",
+      "arithmetic": {
+        "error": null,
+        "expected_wall_s": 1256.502,
+        "passed": true,
+        "relative_error": 0.0,
+        "threshold": 1e-12
+      },
+      "basis": "extrapolated from same-batch reference",
+      "batch": "slow",
+      "cells_total": null,
+      "configuration": "fast path, 1 node, P=16",
+      "hardware_class": "CPU",
+      "hull_cells_L": 240.0,
+      "measurement_kind": "extrapolated",
+      "procs": 16,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": 33.50672,
+        "target_steps": 12000,
+        "wall_h": 2.09417,
+        "wall_s": 7539.012
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 0.628251,
+          "field": "s_per_step",
+          "ledger_value": 0.628251,
+          "passed": true,
+          "pointer": "/ref_single_node_ms",
+          "raw_value": 628.251,
+          "relative_error": 0.0,
+          "scale": 0.001,
+          "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+          "source_sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf"
+        }
+      ],
+      "run_id": "fast_path_l240_1node_slow_batch",
+      "s_per_step": 0.628251,
+      "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+      "steps": 2000,
+      "wall_s": 1256.502
+    },
+    {
+      "analysis_pointer": "/compute_budget/4",
+      "arithmetic": {
+        "error": "wall_s does not equal s_per_step*steps: relative error 5.457e-05",
+        "expected_wall_s": 769.658,
+        "passed": false,
+        "relative_error": 5.4566714304313383e-05,
+        "threshold": 1e-12
+      },
+      "basis": "measured",
+      "batch": "slow",
+      "cells_total": null,
+      "configuration": "fast path, 2 nodes, P=32 (16/node)",
+      "hardware_class": "CPU",
+      "hull_cells_L": 240.0,
+      "measurement_kind": "measured",
+      "procs": 32,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": 41.04842666666667,
+        "target_steps": 12000,
+        "wall_h": 1.2827633333333335,
+        "wall_s": 4617.948
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 0.38482900000000003,
+          "field": "s_per_step",
+          "ledger_value": 0.38482900000000003,
+          "passed": true,
+          "pointer": "/ms_step_mean",
+          "raw_value": 384.829,
+          "relative_error": 0.0,
+          "scale": 0.001,
+          "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+          "source_sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf"
+        },
+        {
+          "error": null,
+          "expected_value": 2000.0,
+          "field": "steps",
+          "ledger_value": 2000.0,
+          "passed": true,
+          "pointer": "/steps",
+          "raw_value": 2000,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+          "source_sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf"
+        },
+        {
+          "error": null,
+          "expected_value": 769.7,
+          "field": "wall_s",
+          "ledger_value": 769.7,
+          "passed": true,
+          "pointer": "/t2000_s",
+          "raw_value": 769.7,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+          "source_sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf"
+        }
+      ],
+      "run_id": "fast_path_l240_2nodes_slow_batch",
+      "s_per_step": 0.38482900000000003,
+      "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+      "steps": 2000,
+      "wall_s": 769.7
+    },
+    {
+      "analysis_pointer": "/compute_budget/5",
+      "arithmetic": {
+        "error": null,
+        "expected_wall_s": 87.4384,
+        "passed": true,
+        "relative_error": 0.0,
+        "threshold": 1e-12
+      },
+      "basis": "timed loop; source wall_s includes setup",
+      "batch": "fast",
+      "cells_total": null,
+      "configuration": "AD fast path, P=16",
+      "hardware_class": "CPU",
+      "hull_cells_L": 120.0,
+      "measurement_kind": "timed_loop",
+      "procs": 16,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": 23.316906666666668,
+        "target_steps": 12000,
+        "wall_h": 1.4573066666666668,
+        "wall_s": 5246.304
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 0.437192,
+          "field": "s_per_step",
+          "ledger_value": 0.437192,
+          "passed": true,
+          "pointer": "/fast/ms_per_step",
+          "raw_value": 437.192,
+          "relative_error": 0.0,
+          "scale": 0.001,
+          "source": "docs/evidence/ad_opt120/timing.json",
+          "source_sha256": "2f97c21118505ac54300ce06103f0907f51f2967d47b00152a064663a4ae5382"
+        },
+        {
+          "error": null,
+          "expected_value": 200.0,
+          "field": "steps",
+          "ledger_value": 200.0,
+          "passed": true,
+          "pointer": "/fast/steps",
+          "raw_value": 200,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "docs/evidence/ad_opt120/timing.json",
+          "source_sha256": "2f97c21118505ac54300ce06103f0907f51f2967d47b00152a064663a4ae5382"
+        }
+      ],
+      "run_id": "ad_fast_path_l120_16ranks",
+      "s_per_step": 0.437192,
+      "source": "docs/evidence/ad_opt120/timing.json",
+      "steps": 200,
+      "wall_s": 87.4384
+    },
+    {
+      "analysis_pointer": "/compute_budget/6",
+      "arithmetic": {
+        "error": null,
+        "expected_wall_s": 27.157058101845905,
+        "passed": true,
+        "relative_error": 0.0,
+        "threshold": 1e-12
+      },
+      "basis": "one-step allocation smoke; not steady-state",
+      "batch": "未记录",
+      "cells_total": null,
+      "configuration": "AFF-1 four-level, finest L960, 3 devices",
+      "hardware_class": "GPU",
+      "hull_cells_L": 120.0,
+      "measurement_kind": "smoke",
+      "procs": 3,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": 271.57058101845905,
+        "target_steps": 12000,
+        "wall_h": 90.52352700615302,
+        "wall_s": 325884.69722215086
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 27.157058101845905,
+          "field": "s_per_step",
+          "ledger_value": 27.157058101845905,
+          "passed": true,
+          "pointer": "/l120_aff1_after/seconds_per_root_step",
+          "raw_value": 27.157058101845905,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json",
+          "source_sha256": "ae1d06ef78648375a5b90f64143bd45620caa634a4702ff4775713ea626290be"
+        },
+        {
+          "error": null,
+          "expected_value": 1.0,
+          "field": "steps",
+          "ledger_value": 1.0,
+          "passed": true,
+          "pointer": "/l120_aff1_after/root_steps_advanced",
+          "raw_value": 1,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json",
+          "source_sha256": "ae1d06ef78648375a5b90f64143bd45620caa634a4702ff4775713ea626290be"
+        }
+      ],
+      "run_id": "amr_l120_3devices_allocation_smoke",
+      "s_per_step": 27.157058101845905,
+      "source": "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json",
+      "steps": 1,
+      "wall_s": 27.157058101845905
+    },
+    {
+      "analysis_pointer": "/compute_budget/7",
+      "arithmetic": {
+        "error": null,
+        "expected_wall_s": 798.8611890519969,
+        "passed": true,
+        "relative_error": 0.0,
+        "threshold": 1e-12
+      },
+      "basis": "measured pilot; no resistance result",
+      "batch": "未记录",
+      "cells_total": null,
+      "configuration": "AFF-1 four-level mixed precision, Re=1e6",
+      "hardware_class": "GPU",
+      "hull_cells_L": 90.0,
+      "measurement_kind": "pilot",
+      "procs": null,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": null,
+        "target_steps": 12000,
+        "wall_h": 14.79372572318513,
+        "wall_s": 53257.412603466466
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 4.438117716955539,
+          "field": "s_per_step",
+          "ledger_value": 4.438117716955539,
+          "passed": true,
+          "pointer": "/runtime_observations/seconds_per_root_step",
+          "raw_value": 4.438117716955539,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+          "source_sha256": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4"
+        },
+        {
+          "error": null,
+          "expected_value": 180.0,
+          "field": "steps",
+          "ledger_value": 180.0,
+          "passed": true,
+          "pointer": "/runtime_observations/root_steps_advanced",
+          "raw_value": 180,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+          "source_sha256": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4"
+        }
+      ],
+      "run_id": "amr_l90_mixed_precision_pilot",
+      "s_per_step": 4.438117716955539,
+      "source": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+      "steps": 180,
+      "wall_s": 798.8611890519969
+    },
+    {
+      "analysis_pointer": "/compute_budget/8",
+      "arithmetic": {
+        "error": null,
+        "expected_wall_s": 1983.0771951675415,
+        "passed": true,
+        "relative_error": 0.0,
+        "threshold": 1e-12
+      },
+      "basis": "measured low-Re reference",
+      "batch": "未记录",
+      "cells_total": null,
+      "configuration": "tournament cumulant, Re=1000, 1 device",
+      "hardware_class": "GPU",
+      "hull_cells_L": 80.0,
+      "measurement_kind": "measured",
+      "procs": 1,
+      "projection": {
+        "cell_steps_per_s": null,
+        "core_hours": 1.3220514634450276,
+        "target_steps": 12000,
+        "wall_h": 1.3220514634450276,
+        "wall_s": 4759.385268402099
+      },
+      "raw_checks": [
+        {
+          "error": null,
+          "expected_value": 5000.0,
+          "field": "steps",
+          "ledger_value": 5000.0,
+          "passed": true,
+          "pointer": "/steps_completed",
+          "raw_value": 5000,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+          "source_sha256": "da9e646d0f4530773d1844f432172c4ed12ba53cb321509d7564c93c7886d0e2"
+        },
+        {
+          "error": null,
+          "expected_value": 1983.0771951675415,
+          "field": "wall_s",
+          "ledger_value": 1983.0771951675415,
+          "passed": true,
+          "pointer": "/elapsed_s",
+          "raw_value": 1983.0771951675415,
+          "relative_error": 0.0,
+          "scale": 1.0,
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+          "source_sha256": "da9e646d0f4530773d1844f432172c4ed12ba53cb321509d7564c93c7886d0e2"
+        }
+      ],
+      "run_id": "tournament_l80_1device",
+      "s_per_step": 0.3966154390335083,
+      "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+      "steps": 5000,
+      "wall_s": 1983.0771951675415
+    }
+  ],
+  "scaling_groups": [
+    {
+      "absolute_delta": {
+        "efficiency": 2.705799199131942e-05,
+        "speedup": 4.588401601735015e-05
+      },
+      "baseline_procs": 16,
+      "baseline_s_per_step": 0.628251,
+      "candidate_procs": 32,
+      "candidate_s_per_step": 0.38482900000000003,
+      "efficiency": 0.8162729420080087,
+      "name": "fast_path_l240_slow_batch_1_to_2_nodes",
+      "passed": true,
+      "process_ratio": 2.0,
+      "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+      "source_reported": {
+        "efficiency": 0.8163,
+        "speedup": 1.6325
+      },
+      "source_sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf",
+      "speedup": 1.6325458840160174,
+      "threshold": 5e-05
+    }
+  ],
+  "schema": "suboff-accuracy-x07-throughput-ledger/v1",
+  "source_commit": "4c6f2a03bb8100fcb0924c24ce47fe2e69a3839c",
+  "stationarity": "not_applicable_no_solver_run",
+  "status": "audit_completed_with_source_rounding_mismatches",
+  "summary": {
+    "all_checks_passed": false,
+    "max_arithmetic_relative_error": 5.4566714304313383e-05,
+    "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+    "n_arithmetic_failed": 1,
+    "n_arithmetic_passed": 8,
+    "n_raw_checks": 18,
+    "n_raw_failed": 1,
+    "n_raw_passed": 17,
+    "n_records": 9,
+    "n_scaling_groups": 1
+  }
+}
