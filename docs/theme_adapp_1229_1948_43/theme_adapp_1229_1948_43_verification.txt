@@ -1,0 +1,25 @@
+Verification transcript (sanitized; paths kept repository-relative)
+
+1. New contract tests
+Command: PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_1948_43_wall_law_hardened.py
+Exit code: 0
+Result: 78 passed, 1 warning in 47.33s
+
+2. Related regression tests
+Command: PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_1732_31_implicit_wall_ad.py tests/test_theme_adapp_1229_1809_62_wall_law_audit.py tests/test_wall_model_les.py
+Exit code: 0
+Result: 117 passed, 2 xfailed, 3 warnings in 77.86s
+
+3. Evidence regeneration
+Command: PYTHONPATH=src python3 tools/theme_adapp_1229_1948_43_wall_law_hardened.py --json docs/theme_adapp_1229_1948_43/theme_adapp_1229_1948_43_results.json --md docs/theme_adapp_1229_1948_43/theme_adapp_1229_1948_43_report.md --figure docs/theme_adapp_1229_1948_43/theme_adapp_1229_1948_43_reichardt_error.png
+Exit code: 0
+Result: PASS points=240 reichardt_rel=0.000e+00 invalid=24/24 gradients=36/36
+
+4. Evidence verification
+Command: PYTHONPATH=src python3 tools/theme_adapp_1229_1948_43_wall_law_hardened.py --verify docs/theme_adapp_1229_1948_43/theme_adapp_1229_1948_43_results.json
+Exit code: 0
+Result: PASS points=240 reichardt_rel=0.000e+00 invalid=24/24 gradients=36/36
+
+5. Syntax check
+Command: python3 -m py_compile src/tensorlbm/theme_adapp_1229_1948_43_wall_law_hardened.py tools/theme_adapp_1229_1948_43_wall_law_hardened.py tests/test_theme_adapp_1229_1948_43_wall_law_hardened.py
+Exit code: 0
