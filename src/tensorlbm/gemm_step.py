@@ -778,6 +778,31 @@ def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
     return out
 
 
+_FLUID_WEIGHT_RANGE_TOLERANCE = 1.0e-3
+
+
+def _validate_fluid_weight(weight: torch.Tensor) -> None:
+    """Reject non-finite or materially out-of-range fluid weights before band planning.
+
+    ``band_plan`` selects cells with ``1 - weight > 0``.  Without this guard a
+    NaN or positive-infinity weight is silently treated as fluid, while a
+    negative infinity can poison the whole field.  Values materially outside
+    ``[0, 1]`` likewise describe no valid fluid/solid mixture.  A small
+    tolerance preserves centered finite-difference probes that perturb hard
+    zero/one boundary weights.  Validation reads a detached value only, so a
+    valid weight keeps its autograd connection.
+    """
+    value = weight.detach()
+    finite = torch.isfinite(value)
+    lower = -_FLUID_WEIGHT_RANGE_TOLERANCE
+    upper = 1.0 + _FLUID_WEIGHT_RANGE_TOLERANCE
+    in_range = (value >= lower) & (value <= upper)
+    if not bool((finite & in_range).all()):
+        if not bool(finite.all()):
+            raise ValueError("fluid weight must contain only finite values")
+        raise ValueError("fluid weight must lie in [0, 1] within numerical tolerance")
+
+
 def _collide_step(
     f: torch.Tensor,
     tau,
@@ -849,8 +874,9 @@ def differentiable_step_gemm(
     ``w(x)``: ``weight`` directly (evaluate the SDF once per window and let the steps share it; a
     weight that requires grad keeps its gradient) or as a :class:`SoftGeometry` whose
     ``fluid_weight`` is then evaluated on every call as production does (with both, ``weight``
-    wins).  With neither, the step is the plain periodic chain.  ``collide`` must be ``None``: the
-    collision *is* the GEMM (BGK only).
+    wins).  Fluid weights must be finite and lie in ``[0, 1]`` within numerical tolerance.  With
+    neither, the step is the plain periodic chain.  ``collide`` must be ``None``: the collision *is*
+    the GEMM (BGK only).
     ``band`` is a precomputed :class:`BandPlan` of the same solid weight (``"auto"`` derives it; the
     plan must carry gradients itself if the weight does).  ``form`` selects the collision GEMM form
     (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of a backward at the ten
@@ -907,6 +933,8 @@ def differentiable_step_gemm(
         w = soft.fluid_weight(f.shape[1], f.shape[2], f.shape[3], dtype=f.dtype, device=f.device)
     elif mask is not None:
         w = 1.0 - mask.to(dtype=f.dtype)
+    if w is not None and (weight is not None or soft is not None):
+        _validate_fluid_weight(w)
     plan = (
         BandPlan(None, None, None, None, (None,) * 19, (None,) * 19)
         if w is None
