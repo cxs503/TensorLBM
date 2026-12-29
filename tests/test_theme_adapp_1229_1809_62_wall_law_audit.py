@@ -198,9 +198,7 @@ def test_production_residual_on_published_states(frozen):
     for law in audit.LAWS:
         for base in fixed["baselines"].values():
             nu_eff = max(base["nu"], base["nu_floor"])
-            roots = solve_u_tau(
-                u, base["y"], nu_eff, law=law, kappa=base["kappa"], b=base["b"]
-            )
+            roots = solve_u_tau(u, base["y"], nu_eff, law=law, kappa=base["kappa"], b=base["b"])
             residual = audit.root_residual(
                 roots, u, base["y"], nu_eff, law=law, kappa=base["kappa"], b=base["b"]
             )
@@ -220,9 +218,20 @@ def test_composite_laws_are_bitwise_unchanged_away_from_zero():
 def test_log_law_zero_velocity_jump_is_analytic():
     y = 1.5
     nu = 1.0e-3
-    zero = float(solve_u_tau(torch.tensor([0.0], dtype=torch.float64), y, nu, law="log", kappa=audit.KAPPA, b=audit.B))
+    zero = float(
+        solve_u_tau(
+            torch.tensor([0.0], dtype=torch.float64), y, nu, law="log", kappa=audit.KAPPA, b=audit.B
+        )
+    )
     limit = float(
-        solve_u_tau(torch.tensor([1.0e-300], dtype=torch.float64), y, nu, law="log", kappa=audit.KAPPA, b=audit.B)
+        solve_u_tau(
+            torch.tensor([1.0e-300], dtype=torch.float64),
+            y,
+            nu,
+            law="log",
+            kappa=audit.KAPPA,
+            b=audit.B,
+        )
     )
     assert zero == 0.0
     analytic = math.exp(-audit.KAPPA * audit.B) * nu / y
@@ -252,9 +261,7 @@ def test_velocity_and_wall_distance_gradients_match_central_differences():
             down[index] -= step
             variants.extend([up, down])
             steps.append(step)
-        roots = solve_u_tau(
-            torch.stack(variants), y, nu, law=law, kappa=audit.KAPPA, b=audit.B
-        )
+        roots = solve_u_tau(torch.stack(variants), y, nu, law=law, kappa=audit.KAPPA, b=audit.B)
         for index in range(u.numel()):
             fd = (
                 weights[index]
@@ -277,9 +284,18 @@ def test_reichardt_reference_mismatch_is_reproduced():
     nu = 1.0e-4
     u_value = 1.0e-2
     production = float(
-        solve_u_tau(torch.tensor([u_value], dtype=torch.float64), y, nu, law="reichardt", kappa=audit.KAPPA, b=audit.B)
+        solve_u_tau(
+            torch.tensor([u_value], dtype=torch.float64),
+            y,
+            nu,
+            law="reichardt",
+            kappa=audit.KAPPA,
+            b=audit.B,
+        )
     )
-    reference = float(audit.independent_root(torch.tensor([u_value], dtype=torch.float64), y, nu, law="reichardt"))
+    reference = float(
+        audit.independent_root(torch.tensor([u_value], dtype=torch.float64), y, nu, law="reichardt")
+    )
     viscous = math.sqrt(u_value * nu / y)
     assert abs(production - viscous) <= 1.0e-9 * viscous
     assert abs(production - reference) / reference > 1.0e-3
@@ -292,9 +308,20 @@ def test_reichardt_reference_mismatch_is_reproduced():
 def test_log_law_forward_is_continuous_at_zero_velocity():
     y = 1.5
     nu = 1.0e-3
-    zero = float(solve_u_tau(torch.tensor([0.0], dtype=torch.float64), y, nu, law="log", kappa=audit.KAPPA, b=audit.B))
+    zero = float(
+        solve_u_tau(
+            torch.tensor([0.0], dtype=torch.float64), y, nu, law="log", kappa=audit.KAPPA, b=audit.B
+        )
+    )
     limit = float(
-        solve_u_tau(torch.tensor([1.0e-300], dtype=torch.float64), y, nu, law="log", kappa=audit.KAPPA, b=audit.B)
+        solve_u_tau(
+            torch.tensor([1.0e-300], dtype=torch.float64),
+            y,
+            nu,
+            law="log",
+            kappa=audit.KAPPA,
+            b=audit.B,
+        )
     )
     assert zero == limit
 
@@ -308,7 +335,16 @@ def test_reichardt_root_matches_independent_reference():
     nu = 1.0e-4
     u_value = 1.0e-2
     production = float(
-        solve_u_tau(torch.tensor([u_value], dtype=torch.float64), y, nu, law="reichardt", kappa=audit.KAPPA, b=audit.B)
+        solve_u_tau(
+            torch.tensor([u_value], dtype=torch.float64),
+            y,
+            nu,
+            law="reichardt",
+            kappa=audit.KAPPA,
+            b=audit.B,
+        )
     )
-    reference = float(audit.independent_root(torch.tensor([u_value], dtype=torch.float64), y, nu, law="reichardt"))
+    reference = float(
+        audit.independent_root(torch.tensor([u_value], dtype=torch.float64), y, nu, law="reichardt")
+    )
     assert production == pytest.approx(reference, rel=1.0e-9)

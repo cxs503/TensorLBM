@@ -1,0 +1,156 @@
+{
+  "main_revision": "f2d014cd3b2ac02c790b9d3de5e7f849a52d9d72",
+  "main_tree": "c551954a28e021e47ae2055cb125f368c88e5f93",
+  "prior_governance_revision": "ba2b556c4d1fdf2c3eb09f033b3671cec5131903",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "tmp_retirement_ledger": "docs/architecture/migrations/m36052-tmp-root-retirement-2026-12-30.json",
+  "source_conflicts": [
+    {
+      "path": "src/tensorlbm/amr_shell_workload.py",
+      "main": {
+        "path": "src/tensorlbm/amr_shell_workload.py",
+        "git_mode": "100644",
+        "git_blob": "cdb60d19760e9795124148b9562d4bd795627813",
+        "sha256": "1e9c80ea7ad9377863fc1a9f6c13093e732975927030faaf1f8816e894c540a3",
+        "size_bytes": 17762
+      },
+      "prior_governance": {
+        "path": "src/tensorlbm/amr_shell_workload.py",
+        "git_mode": "100644",
+        "git_blob": "2d1d5f4c512e8c4a4a3457de1f849565c4d3e27d",
+        "sha256": "3b26497ca69cdd3cb6801731b69e84a2715c5385fc5a2b0efbeef642e08f65eb",
+        "size_bytes": 17673
+      },
+      "resolution": "Preserve main executable AST and apply formatter only."
+    },
+    {
+      "path": "src/tensorlbm/kinetic_flux_register.py",
+      "main": {
+        "path": "src/tensorlbm/kinetic_flux_register.py",
+        "git_mode": "100644",
+        "git_blob": "894b4db43f534ab3a6aee5e83d545d8dd61c30d7",
+        "sha256": "230234797e3f5c06e23d50b6f82630d61ad6f65a04973d1bfc4b360249c59e45",
+        "size_bytes": 22496
+      },
+      "prior_governance": {
+        "path": "src/tensorlbm/kinetic_flux_register.py",
+        "git_mode": "100644",
+        "git_blob": "61bb4d90a769b3aa2ea6bb97343adb3fc01115fd",
+        "sha256": "44a1b41d4e58f527abdf2619c3fa8b239b4b930ba628465a5ab62bfaea702b19",
+        "size_bytes": 18570
+      },
+      "resolution": "Preserve main executable AST and apply formatter only."
+    },
+    {
+      "path": "src/tensorlbm/linalg_safe.py",
+      "main": {
+        "path": "src/tensorlbm/linalg_safe.py",
+        "git_mode": "100644",
+        "git_blob": "097af0381d2f573a915543897aa7d357c0b7f296",
+        "sha256": "95da974203b7cba1af1c3625d71ba0274ada677884b0c3cbda2fe033f526fdc6",
+        "size_bytes": 11528
+      },
+      "prior_governance": {
+        "path": "src/tensorlbm/linalg_safe.py",
+        "git_mode": "100644",
+        "git_blob": "d4ee91b0e2a0fa0bb778e776a415e7b8dace6c23",
+        "sha256": "31f4e44ece658a89d9493c6c58b7aee6e534f61d34db16a7a49eb42763548090",
+        "size_bytes": 9171
+      },
+      "resolution": "Preserve main executable AST and apply formatter only."
+    }
+  ],
+  "source_ast_verified_excluding_imports_and_module_docstrings": [
+    "src/tensorlbm/amr_shell_contract.py",
+    "src/tensorlbm/amr_shell_workload.py",
+    "src/tensorlbm/apps/suboff_resistance_app.py",
+    "src/tensorlbm/boundary/antibb_channel_benchmark.py",
+    "src/tensorlbm/diff3d.py",
+    "src/tensorlbm/diff3d_opt.py",
+    "src/tensorlbm/gemm_collision.py",
+    "src/tensorlbm/gemm_step.py",
+    "src/tensorlbm/ittc1957.py",
+    "src/tensorlbm/kinetic_flux_register.py",
+    "src/tensorlbm/linalg_safe.py",
+    "src/tensorlbm/mixed_ad.py",
+    "src/tensorlbm/phasefield/pf_pressure_evolution.py",
+    "src/tensorlbm/reflux_accuracy.py",
+    "src/tensorlbm/solver.py",
+    "src/tensorlbm/solver3d.py",
+    "src/tensorlbm/static_block_amr.py",
+    "src/tensorlbm/theme_adapp_1229_1732_31_implicit_wall_ad.py",
+    "src/tensorlbm/theme_adapp_1229_1948_43_wall_law_hardened.py",
+    "src/tensorlbm/theme_adapp_1229_2117_11_wall_field_ad.py",
+    "src/tensorlbm/wall_model_les/laws.py"
+  ],
+  "benchmark_case": "benchmarks/inverse_scaling_audit_history/benchmark_case.json",
+  "evidence": [
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_REPORT.md",
+      "git_mode": "100644",
+      "git_blob": "70e628643882312a4dd8428d5d45c1b6b47c1fb8",
+      "sha256": "24a87261d5d3d3951f379961b5de09912d6d6c8e2c5b1676571907afa1846947",
+      "size_bytes": 4953,
+      "role": "documentation"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_case.json",
+      "git_mode": "100644",
+      "git_blob": "3744a0018545a2df3d5b3a4f9143727b826a89f5",
+      "sha256": "47b905369b37fdcfd2b9523e9f3ae83f3cd061399f9482bdb4a82ae5b6a88823",
+      "size_bytes": 817,
+      "role": "config"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_before.json",
+      "git_mode": "100644",
+      "git_blob": "afaae002a74f056253730e0a453a4b313ae4784e",
+      "sha256": "215551ef857ec022e950f6fd964c095b572392e18849d332546f80f2d8924a98",
+      "size_bytes": 83461,
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_after.json",
+      "git_mode": "100644",
+      "git_blob": "0bf9f416ceb2897ffff8b6f6227d2b86bb46209c",
+      "sha256": "911fac698c98c2670b5a0aac7492e73d1d7fb51d6ab0a4203009f51b5f3fd804",
+      "size_bytes": 44979,
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_verdict.json",
+      "git_mode": "100644",
+      "git_blob": "d60dc6ee87b2c3a50555f5aa244071a19272b6a9",
+      "sha256": "0bb2908ba0b45370ffb93d545c2cadc2cb5a7595d4d4b50a6d3f3439cab2de49",
+      "size_bytes": 770,
+      "role": "evidence"
+    }
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

@@ -14,7 +14,9 @@ from tensorlbm.adaptive_prism import (
 class TestGenerateAdaptivePrism:
     """Tests for generate_adaptive_prism function."""
 
-    def _make_cylinder_mask(self, nx: int = 20, ny: int = 10, nz: int = 4, D: float = 6.0) -> torch.Tensor:
+    def _make_cylinder_mask(
+        self, nx: int = 20, ny: int = 10, nz: int = 4, D: float = 6.0
+    ) -> torch.Tensor:
         """Create a simple cylinder solid mask."""
         solid = torch.zeros(nz, ny, nx, dtype=torch.bool)
         cy, cz = ny / 2, nz / 2
@@ -58,7 +60,9 @@ class TestGenerateAdaptivePrism:
         for i in range(prism["n_surface"]):
             yp_values = prism["layer_y_plus"][:, i].tolist()
             for k in range(len(yp_values) - 1):
-                assert yp_values[k + 1] >= yp_values[k], f"y+ not monotonic at surface cell {i}, layer {k}"
+                assert yp_values[k + 1] >= yp_values[k], (
+                    f"y+ not monotonic at surface cell {i}, layer {k}"
+                )
 
     def test_normal_vector_normalization(self) -> None:
         """Test that surface normal vectors are normalized."""
@@ -138,7 +142,9 @@ class TestPrismVelocityFromYplus:
         nu = 0.001
         prism = generate_adaptive_prism(solid, u_tau, nu, n_layers=3)
 
-        u_prism = prism_velocity_from_yplus(prism, u_tau, nu, n_layers=3, N_surface=prism["n_surface"])
+        u_prism = prism_velocity_from_yplus(
+            prism, u_tau, nu, n_layers=3, N_surface=prism["n_surface"]
+        )
 
         assert u_prism.shape == (3, prism["n_surface"], 2)
 
@@ -150,7 +156,9 @@ class TestPrismVelocityFromYplus:
         nu = 0.001
         prism = generate_adaptive_prism(solid, u_tau, nu, n_layers=3)
 
-        u_prism = prism_velocity_from_yplus(prism, u_tau, nu, n_layers=3, N_surface=prism["n_surface"])
+        u_prism = prism_velocity_from_yplus(
+            prism, u_tau, nu, n_layers=3, N_surface=prism["n_surface"]
+        )
 
         assert (u_prism[:, :, 0] >= 0).all(), "Tangential velocities should be non-negative"
 
@@ -162,7 +170,9 @@ class TestPrismVelocityFromYplus:
         nu = 0.001
         prism = generate_adaptive_prism(solid, u_tau, nu, n_layers=3)
 
-        u_prism = prism_velocity_from_yplus(prism, u_tau, nu, n_layers=3, N_surface=prism["n_surface"])
+        u_prism = prism_velocity_from_yplus(
+            prism, u_tau, nu, n_layers=3, N_surface=prism["n_surface"]
+        )
 
         assert (u_prism[:, :, 1] == 0).all(), "Wall-normal velocities should be zero"
 

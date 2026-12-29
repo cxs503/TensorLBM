@@ -39,8 +39,18 @@ def test_invalid_case_inventory_is_unique_and_covers_the_contract() -> None:
     assert len(names) >= 50
     fields = {name.split("_", 1)[0] for name in names}
     expected = {
-        "L", "re", "u", "rho0", "epsilon", "n", "probe", "dtype", "wall",
-        "device", "checkpoint", "mults",
+        "L",
+        "re",
+        "u",
+        "rho0",
+        "epsilon",
+        "n",
+        "probe",
+        "dtype",
+        "wall",
+        "device",
+        "checkpoint",
+        "mults",
     }
     assert expected <= fields
 

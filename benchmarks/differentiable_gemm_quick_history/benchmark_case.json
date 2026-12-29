@@ -1,0 +1,24 @@
+{
+  "scope": "Archived differentiable GEMM quick-path CPU gradient comparison.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/theme_adapp_1229_1625_81_gemm_gradient.py",
+    "tests/test_theme_adapp_1229_1625_81_gemm_gradient.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1625_81/README.md",
+    "docs/theme_adapp_1229_1625_81/RESULTS.md",
+    "docs/theme_adapp_1229_1625_81/REVIEW.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme_adapp_1229_1625_81/results.json"
+  ],
+  "evidence": [
+    "docs/theme_adapp_1229_1625_81/pytest.txt",
+    "docs/theme_adapp_1229_1625_81/site_gate.txt"
+  ]
+}

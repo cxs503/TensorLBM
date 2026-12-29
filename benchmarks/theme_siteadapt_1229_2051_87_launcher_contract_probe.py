@@ -195,17 +195,47 @@ def run_suite(script: Path, suite: str) -> dict[str, Any]:
     script = script.resolve()
     if suite == "baseline":
         specs = [
-            ("multinode_without_launcher", ["--nodes", "2", "--procs-per-node", "1", "--threads", "1"], {}, False),
-            ("dual_child_failure", ["--nodes", "1", "--procs-per-node", "2", "--threads", "1"], {0: 7, 1: 9}, False),
+            (
+                "multinode_without_launcher",
+                ["--nodes", "2", "--procs-per-node", "1", "--threads", "1"],
+                {},
+                False,
+            ),
+            (
+                "dual_child_failure",
+                ["--nodes", "1", "--procs-per-node", "2", "--threads", "1"],
+                {0: 7, 1: 9},
+                False,
+            ),
             ("valid_local", ["--nodes", "1", "--procs-per-node", "2", "--threads", "1"], {}, False),
         ]
     elif suite == "fixed":
         specs = [
-            ("multinode_without_launcher", ["--nodes", "2", "--procs-per-node", "1", "--threads", "1"], {}, False),
+            (
+                "multinode_without_launcher",
+                ["--nodes", "2", "--procs-per-node", "1", "--threads", "1"],
+                {},
+                False,
+            ),
             ("valid_local", ["--nodes", "1", "--procs-per-node", "2", "--threads", "1"], {}, False),
-            ("single_child_failure", ["--nodes", "1", "--procs-per-node", "2", "--threads", "1"], {1: 9}, False),
-            ("dual_child_failure", ["--nodes", "1", "--procs-per-node", "2", "--threads", "1"], {0: 7, 1: 9}, False),
-            ("launcher_mode", ["--nodes", "2", "--procs-per-node", "2", "--threads", "1"], {}, True),
+            (
+                "single_child_failure",
+                ["--nodes", "1", "--procs-per-node", "2", "--threads", "1"],
+                {1: 9},
+                False,
+            ),
+            (
+                "dual_child_failure",
+                ["--nodes", "1", "--procs-per-node", "2", "--threads", "1"],
+                {0: 7, 1: 9},
+                False,
+            ),
+            (
+                "launcher_mode",
+                ["--nodes", "2", "--procs-per-node", "2", "--threads", "1"],
+                {},
+                True,
+            ),
         ]
         specs += [(name, args, {}, False) for name, args in _invalid_cases()]
     else:

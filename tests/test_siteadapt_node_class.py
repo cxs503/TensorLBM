@@ -40,9 +40,7 @@ SLOW_MEMINFO = (
     "Buffers:            100000 kB\n"
 )
 FAST_MEMINFO = (
-    "MemTotal:        525000000 kB\n"
-    "MemFree:           9876543 kB\n"
-    "MemAvailable:    512000000 kB\n"
+    "MemTotal:        525000000 kB\nMemFree:           9876543 kB\nMemAvailable:    512000000 kB\n"
 )
 
 
@@ -70,10 +68,7 @@ class TestParseMeminfo:
         assert fields == {"MemTotal": 525_000_000}
 
     def test_malformed_value_is_skipped_not_raised(self):
-        fields = parse_meminfo(
-            "MemTotal:        notanumber kB\n"
-            "MemFree:           1000 kB\n"
-        )
+        fields = parse_meminfo("MemTotal:        notanumber kB\nMemFree:           1000 kB\n")
         assert fields == {"MemFree": 1000}
 
     def test_empty_document(self):
@@ -148,9 +143,7 @@ class TestNodeClassRecord:
         }
         assert set(rec) <= allowed_keys
         # The rule string must stay a generic threshold statement.
-        assert rec["rule"] == (
-            f"MemTotal_kb >= {DEFAULT_THRESHOLD_KB} -> slow; otherwise fast"
-        )
+        assert rec["rule"] == (f"MemTotal_kb >= {DEFAULT_THRESHOLD_KB} -> slow; otherwise fast")
         blob = json.dumps(rec)
         # Structural site-freedom: no path separators, no dotted-quad IPs,
         # no host-like tokens; only the generic rule statement may carry
@@ -197,9 +190,7 @@ class TestCli:
     def test_cli_threshold_flag(self, tmp_path):
         p = tmp_path / "meminfo.txt"
         p.write_text(SLOW_MEMINFO, encoding="utf-8")
-        proc = _run_cli(
-            "--meminfo-file", str(p), "--json", "--threshold-kb", "600000000"
-        )
+        proc = _run_cli("--meminfo-file", str(p), "--json", "--threshold-kb", "600000000")
         assert proc.returncode == 0, proc.stderr
         rec = json.loads(proc.stdout)
         assert rec["node_class"] == "fast"

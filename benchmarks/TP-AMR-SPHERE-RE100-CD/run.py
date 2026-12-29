@@ -318,7 +318,8 @@ def _emit_metrics(phases: dict[str, dict[str, object]]) -> dict[str, object]:
         "checkpoint_resume_bit_identical": 1.0 if b["bit_identical"] else 0.0,
         "conservation_checks_per_interface": float(
             passing_conservation_check_count(
-                a.get("conservation_counts"), a.get("conservation_all_passed"),
+                a.get("conservation_counts"),
+                a.get("conservation_all_passed"),
                 a.get("conservation_max_relative_error"),
             )
         ),

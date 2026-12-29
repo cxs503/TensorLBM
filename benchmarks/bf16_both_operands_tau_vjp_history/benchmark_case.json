@@ -1,0 +1,21 @@
+{
+  "scope": "Archived both-operand BF16 VJP matrix and periodic small-lattice comparison. The split-BF16 tau gradient exceeded the recorded tolerance.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "recorded_tau_gradient_gate": "failed",
+    "recorded_state_gradient_gate": "passed"
+  },
+  "source": [
+    "tools/theme_adapp_1229_1727_26_bf16_vjp_both_operands.py",
+    "tests/test_theme_adapp_1229_1727_26_bf16_vjp_both_operands.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1727_26/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme_adapp_1229_1727_26/theme_adapp_1229_1727_26_results.json"
+  ],
+  "evidence": []
+}

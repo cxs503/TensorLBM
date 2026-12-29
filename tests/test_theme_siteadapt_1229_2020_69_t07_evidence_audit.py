@@ -78,12 +78,8 @@ def test_conservative_mass_gate_still_passes(expected):
 
 def test_final_error_understates_worst_per_step_error(expected):
     check = expected["checks"]["per_step_error"]
-    assert check["conservative_final"] == pytest.approx(
-        1.8381509351581212e-7, rel=0.0, abs=0.0
-    )
-    assert check["conservative_max"] == pytest.approx(
-        1.0680769226094466e-5, rel=0.0, abs=0.0
-    )
+    assert check["conservative_final"] == pytest.approx(1.8381509351581212e-7, rel=0.0, abs=0.0)
+    assert check["conservative_max"] == pytest.approx(1.0680769226094466e-5, rel=0.0, abs=0.0)
     assert check["conservative_max_to_final_ratio"] > 58.0
 
 
@@ -113,9 +109,7 @@ def test_mutation_catalogue_is_predeclared_and_unique():
     AUDIT.MUTATIONS,
     ids=[name for name, _ in AUDIT.MUTATIONS],
 )
-def test_every_predeclared_mutation_is_rejected_without_crash(
-    evidence, expected, name, mutator
-):
+def test_every_predeclared_mutation_is_rejected_without_crash(evidence, expected, name, mutator):
     broken = copy.deepcopy(evidence)
     mutator(broken)
     with pytest.raises(AUDIT.EvidenceError) as excinfo:

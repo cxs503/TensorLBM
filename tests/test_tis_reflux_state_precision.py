@@ -1,25 +1,30 @@
 """Actual stored population increments must agree with the reflux ledger."""
+
 import unittest
+
 import torch
+
 from tensorlbm.d3q19 import equilibrium3d
-from tensorlbm.solver3d import collide_bgk3d, stream3d
 from tensorlbm.kinetic_flux_register import (
-    apply_face_local_reflux, build_kinetic_interface_links,
+    apply_face_local_reflux,
+    build_kinetic_interface_links,
     observe_kinetic_interface_transfer,
 )
+from tensorlbm.solver3d import collide_bgk3d, stream3d
+
 
 def _check_actual_reflux_inventory(dtype, stencil):
     n = 10
     z, y, x = torch.meshgrid(*(torch.arange(n, dtype=dtype) for _ in range(3)), indexing="ij")
-    rho = 1 + .01 * torch.sin(2 * torch.pi * x / n)
-    ux = .025 + .005 * torch.cos(2 * torch.pi * y / n)
+    rho = 1 + 0.01 * torch.sin(2 * torch.pi * x / n)
+    ux = 0.025 + 0.005 * torch.cos(2 * torch.pi * y / n)
     f = equilibrium3d(rho, ux, torch.zeros_like(rho), torch.zeros_like(rho))
     inside = torch.zeros((n, n, n), dtype=torch.bool)
     inside[2:-2, 2:-2, 2:-2] = True
     links = build_kinetic_interface_links(inside, q=19)
-    post = collide_bgk3d(f, .7)
+    post = collide_bgk3d(f, 0.7)
     coarse = stream3d(post)
-    later = collide_bgk3d(coarse, .7)
+    later = collide_bgk3d(coarse, 0.7)
     # Two actual pre-stream states give a nonzero transport difference.
     c = observe_kinetic_interface_transfer(post, links)
     fine = observe_kinetic_interface_transfer(later, links)
@@ -29,8 +34,15 @@ def _check_actual_reflux_inventory(dtype, stencil):
     assert after.dtype == dtype
     assert torch.equal(after[:, inside], before[:, inside])
     assert float(after.min()) >= 0
-    torch.testing.assert_close(report.applied_inventory_correction.double(), measured, rtol=0, atol=2e-14)
-    torch.testing.assert_close(report.residual.double(), report.requested_inventory_correction.double() - measured, rtol=0, atol=2e-14)
+    torch.testing.assert_close(
+        report.applied_inventory_correction.double(), measured, rtol=0, atol=2e-14
+    )
+    torch.testing.assert_close(
+        report.residual.double(),
+        report.requested_inventory_correction.double() - measured,
+        rtol=0,
+        atol=2e-14,
+    )
 
 
 class TestStoredReflux(unittest.TestCase):
@@ -49,12 +61,24 @@ class TestStoredReflux(unittest.TestCase):
     def test_fp64_shell_state_and_checkpoint(self):
         import tempfile
         from pathlib import Path
+
         from tensorlbm.amr_shell_contract import ShellAMRConservationLedger
         from tensorlbm.amr_shell_workload import ShellWorkload, ShellWorkloadParams
+
         p = ShellWorkloadParams(
-            nx=32, ny=24, nz=24, radius=2., steps=3, warmup_steps=1,
-            ramp_steps=3, shell_margin=4, wake_cells=10, l2_margin=2,
-            wall_margin=1, cv_margin=2, sponge_width=4,
+            nx=32,
+            ny=24,
+            nz=24,
+            radius=2.0,
+            steps=3,
+            warmup_steps=1,
+            ramp_steps=3,
+            shell_margin=4,
+            wake_cells=10,
+            l2_margin=2,
+            wall_margin=1,
+            cv_margin=2,
+            sponge_width=4,
             population_dtype="float64",
         )
         old_threads = torch.get_num_threads()

@@ -16,7 +16,9 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TOOL_PATH = REPO_ROOT / "tools" / "theme_adapp_1229_1759_53_scale_ledger.py"
-RESULTS_PATH = REPO_ROOT / "docs" / "theme_adapp_1229_1759_53" / "theme_adapp_1229_1759_53_results.json"
+RESULTS_PATH = (
+    REPO_ROOT / "docs" / "theme_adapp_1229_1759_53" / "theme_adapp_1229_1759_53_results.json"
+)
 SPEC = importlib.util.spec_from_file_location("theme_adapp_1229_1759_53_scale_ledger", TOOL_PATH)
 assert SPEC is not None and SPEC.loader is not None
 TOOL = importlib.util.module_from_spec(SPEC)
@@ -59,18 +61,29 @@ def test_record_derived_metrics_recompute(result: dict) -> None:
         _close(record["ad_fwd_step_s"], record["ad_fwd_s"] / record["steps"])
         _close(record["ad_bwd_step_s"], record["ad_bwd_s"] / record["steps"])
         _close(record["per_rank_rss_gib"], record["peak_rss_mb_max"] / 1024.0)
-        _close(record["aggregate_rss_gib"], record["peak_rss_mb_max"] * record["world_size"] / 1024.0)
+        _close(
+            record["aggregate_rss_gib"], record["peak_rss_mb_max"] * record["world_size"] / 1024.0
+        )
         _close(record["throughput_mlups"], total_cells / record["ad_step_s"] / 1.0e6)
 
 
 def test_group_medians_recompute(result: dict) -> None:
     for group in result["l120_groups"]:
-        rows = [record for record in result["l120_records"] if TOOL._group_key(record) == group["key"]]
+        rows = [
+            record for record in result["l120_records"] if TOOL._group_key(record) == group["key"]
+        ]
         assert group["runs"] == len(rows)
         _close(group["ad_step_s_median"], statistics.median(row["ad_step_s"] for row in rows))
-        _close(group["ad_fwd_step_s_median"], statistics.median(row["ad_fwd_step_s"] for row in rows))
-        _close(group["ad_bwd_step_s_median"], statistics.median(row["ad_bwd_step_s"] for row in rows))
-        _close(group["per_rank_rss_gib_median"], statistics.median(row["per_rank_rss_gib"] for row in rows))
+        _close(
+            group["ad_fwd_step_s_median"], statistics.median(row["ad_fwd_step_s"] for row in rows)
+        )
+        _close(
+            group["ad_bwd_step_s_median"], statistics.median(row["ad_bwd_step_s"] for row in rows)
+        )
+        _close(
+            group["per_rank_rss_gib_median"],
+            statistics.median(row["per_rank_rss_gib"] for row in rows),
+        )
 
 
 def test_speedup_recompute_against_four_rank_control(result: dict) -> None:
@@ -148,8 +161,14 @@ def test_calibration_summary_recompute(result: dict) -> None:
     summary = result["calibration_summary"]
     assert summary["cases"] == 4
     _close(summary["max_gradient_relative_l2"], max(case["gradient_relative_l2"] for case in cases))
-    _close(summary["median_backward_time_ratio"], statistics.median(case["backward_time_ratio"] for case in cases))
-    _close(summary["median_total_time_ratio"], statistics.median(case["total_time_ratio"] for case in cases))
+    _close(
+        summary["median_backward_time_ratio"],
+        statistics.median(case["backward_time_ratio"] for case in cases),
+    )
+    _close(
+        summary["median_total_time_ratio"],
+        statistics.median(case["total_time_ratio"] for case in cases),
+    )
     assert summary["all_forward_bitwise_equal"]
     assert summary["all_gradient_within_limit"]
 
@@ -166,19 +185,32 @@ def test_extrapolation_formulas_recompute(result: dict) -> None:
         _close(row["estimated_split_bf16_window_s"], split_step * row["window"])
 
         def saved(steps: int) -> float:
-            return max(0.0, model["fixed_bytes_per_step"] + model["bytes_per_cell_per_step"] * group["cells_per_rank"]) * steps
+            return (
+                max(
+                    0.0,
+                    model["fixed_bytes_per_step"]
+                    + model["bytes_per_cell_per_step"] * group["cells_per_rank"],
+                )
+                * steps
+            )
 
-        expected_rss = group["per_rank_rss_gib_median"] + (
-            saved(row["window"]) - saved(group["steps"])
-        ) / TOOL.GIB
+        expected_rss = (
+            group["per_rank_rss_gib_median"]
+            + (saved(row["window"]) - saved(group["steps"])) / TOOL.GIB
+        )
         _close(row["estimated_per_rank_rss_gib"], expected_rss)
 
 
 def test_recommendation_selects_fastest_feasible_group(result: dict) -> None:
     groups = result["l120_groups"]
     for row in result["recommendation"]["caps"]:
-        feasible = [group for group in groups if group["per_rank_rss_gib_median"] <= row["cap_gib_per_rank"]]
-        expected = min(feasible, key=lambda group: (group["ad_step_s_median"], group["per_rank_rss_gib_median"]))
+        feasible = [
+            group for group in groups if group["per_rank_rss_gib_median"] <= row["cap_gib_per_rank"]
+        ]
+        expected = min(
+            feasible,
+            key=lambda group: (group["ad_step_s_median"], group["per_rank_rss_gib_median"]),
+        )
         assert row["fastest_measured"] == expected["key"]
         _close(row["fastest_measured_ad_step_s"], expected["ad_step_s_median"])
         _close(row["fastest_measured_per_rank_rss_gib"], expected["per_rank_rss_gib_median"])

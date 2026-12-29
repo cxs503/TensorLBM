@@ -47,9 +47,7 @@ def _validate_shape(shape: object) -> None:
 
 
 def _git_sha() -> str | None:
-    proc = subprocess.run(
-        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
-    )
+    proc = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     value = proc.stdout.strip()
     if proc.returncode == 0 and len(value) == 40 and all(c in "0123456789abcdef" for c in value):
         return value

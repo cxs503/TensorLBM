@@ -12,7 +12,7 @@ Every pointer below was checked against the gate's own logic
 | | `src/tensorlbm/boundary/antibb_channel_benchmark.py:193 run_channel` |
 | | `src/tensorlbm/boundary/antibb_channel_driver.py:86 AntibbChannelSolver` |
 | | `src/tensorlbm/boundary/boundaries.py:841 apply_antibb_channel_boundaries` |
-| `entry` | `scripts/run_antibb_wetnode_verification.py` |
+| `entry` | `benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py` |
 | `run_artifacts` | `artifacts/antibb_wetnode_verification.json` |
 | | `artifacts/antibb_wetnode_verification.png` |
 
@@ -47,7 +47,7 @@ Integration facts (all greppable in-repo):
 | key | value |
 |---|---|
 | `benchmark` | ref = analytic plane Poiseuille / Couette (Krueger et al., LBM: Principles and Practice, ch. 8); got: Poiseuille ny17 L2 rel err 5.842 %, Couette ny17 0.970 %, Poiseuille ny25 3.817 %, Couette ny25 0.654 %; tolerance 15 % (owner standard); all pass. Registered: `tensor_benchmark_cases` id=250 `antibb_inamuro_wetnode_channel_poiseuille_couette` status=passed. |
-| `repro_cmd` | `PYTHONPATH=src python3 scripts/run_antibb_wetnode_verification.py --quick` |
+| `repro_cmd` | `PYTHONPATH=src python3 benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py --quick` |
 
 ## L5 — external anchor
 

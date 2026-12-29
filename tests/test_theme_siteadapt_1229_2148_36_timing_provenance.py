@@ -3,9 +3,9 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -40,7 +40,9 @@ def _write_case(tmp_path: Path, timed: str | None, create_timed: bool = True) ->
     return fetch, tmp_path / "out"
 
 
-def _run_cli(fetch: Path, out: Path, strict: bool = False) -> tuple[subprocess.CompletedProcess[str], dict]:
+def _run_cli(
+    fetch: Path, out: Path, strict: bool = False
+) -> tuple[subprocess.CompletedProcess[str], dict]:
     command = [
         sys.executable,
         str(ANALYSER_PATH),
@@ -162,7 +164,9 @@ def test_audit_rejects_invalid_target(target: object) -> None:
 
 def test_partial_timestamps_never_produce_measured_label() -> None:
     provenance = analyser.audit_timing([(step, 1000.0 + step) for step in range(1, 21)])
-    value, basis, source = analyser.estimate_t2000({"n": 10, "mean_ms": 385.0}, 384.83, 2000, provenance)
+    value, basis, source = analyser.estimate_t2000(
+        {"n": 10, "mean_ms": 385.0}, 384.83, 2000, provenance
+    )
     assert value == pytest.approx(770.0)
     assert basis == "extrapolated_from_steady"
     assert source == "timestamp_steady"
@@ -170,7 +174,9 @@ def test_partial_timestamps_never_produce_measured_label() -> None:
 
 def test_complete_timestamps_produce_measured_label() -> None:
     provenance = analyser.audit_timing([(step, 1000.0 + step) for step in range(1, 2001)])
-    value, basis, source = analyser.estimate_t2000({"n": 10, "mean_ms": 385.0}, 384.83, 2000, provenance)
+    value, basis, source = analyser.estimate_t2000(
+        {"n": 10, "mean_ms": 385.0}, 384.83, 2000, provenance
+    )
     assert value == pytest.approx(770.0)
     assert basis == "measured"
     assert source == "timestamp_steady"
@@ -178,7 +184,10 @@ def test_complete_timestamps_produce_measured_label() -> None:
 
 def test_absent_timestamp_log_uses_solver_mean_only_after_2000_steps() -> None:
     provenance = analyser.audit_timing([], parse_issues={"file_present": False})
-    assert analyser.estimate_t2000({"n": 0}, 384.83, 2000, provenance)[1:] == ("measured", "solver_mean")
+    assert analyser.estimate_t2000({"n": 0}, 384.83, 2000, provenance)[1:] == (
+        "measured",
+        "solver_mean",
+    )
     assert analyser.estimate_t2000({"n": 0}, 384.83, 20, provenance)[1:] == (
         "extrapolated_from_mean",
         "solver_mean",
@@ -242,7 +251,9 @@ def test_strict_cli_rejects_predeclared_timing_mutations(
     assert result["t2000_basis"] != "measured", name
 
 
-def test_archived_sres_without_timestamp_log_retains_solver_mean_measurement(tmp_path: Path) -> None:
+def test_archived_sres_without_timestamp_log_retains_solver_mean_measurement(
+    tmp_path: Path,
+) -> None:
     fetch, out = _write_case(tmp_path, None, create_timed=False)
     completed, result = _run_cli(fetch, out)
     assert completed.returncode == 0, completed.stderr

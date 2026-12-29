@@ -64,9 +64,7 @@ def _residual(matrix: np.ndarray, inverse: np.ndarray) -> float:
     row_scale, column_scale = _equilibration_scales(matrix)
     with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
         balanced = matrix / row_scale[:, None] / column_scale[None, :]
-        balanced_inverse = (
-            inverse * column_scale[:, None] * row_scale[None, :]
-        )
+        balanced_inverse = inverse * column_scale[:, None] * row_scale[None, :]
     if not np.all(np.isfinite(balanced_inverse)):
         return float("inf")
     identity = np.eye(matrix.shape[0])
@@ -87,14 +85,10 @@ def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
     row_scale, column_scale = _equilibration_scales(matrix)
     balanced = matrix / row_scale[:, None] / column_scale[None, :]
     augmented = torch.tensor(balanced, dtype=torch.float64, device="cpu")
-    augmented = torch.cat(
-        (augmented, torch.eye(n, dtype=torch.float64, device="cpu")), dim=1
-    )
+    augmented = torch.cat((augmented, torch.eye(n, dtype=torch.float64, device="cpu")), dim=1)
 
     for column in range(n):
-        pivot_row = column + int(
-            torch.argmax(torch.abs(augmented[column:, column])).item()
-        )
+        pivot_row = column + int(torch.argmax(torch.abs(augmented[column:, column])).item())
         if pivot_row != column:
             augmented[[column, pivot_row]] = augmented[[pivot_row, column]]
 
@@ -104,9 +98,7 @@ def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
 
         if column + 1 < n:
             factors = augmented[column + 1 :, column] / pivot
-            augmented[column + 1 :, column:] -= factors[:, None] * augmented[
-                column, column:
-            ]
+            augmented[column + 1 :, column:] -= factors[:, None] * augmented[column, column:]
             augmented[column + 1 :, column] = 0.0
 
     inverse = augmented[:, n:]
@@ -161,9 +153,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
                     continue
 
                 tau = (beta - alpha) / (2.0 * gamma)
-                tangent = math.copysign(1.0, tau) / (
-                    abs(tau) + math.sqrt(1.0 + tau * tau)
-                )
+                tangent = math.copysign(1.0, tau) / (abs(tau) + math.sqrt(1.0 + tau * tau))
                 cosine = 1.0 / math.sqrt(1.0 + tangent * tangent)
                 sine = cosine * tangent
                 # Compute both replacements before writing either column: the
@@ -249,8 +239,7 @@ def inverse_f64(matrix: np.ndarray, tol: float = _DEFAULT_TOL) -> np.ndarray:
 
     if best is None:
         raise RuntimeError(
-            "no finite inverse could be computed; "
-            "two-sided identity residual check failed"
+            "no finite inverse could be computed; two-sided identity residual check failed"
         )
     name, residual, _ = best
     raise RuntimeError(
@@ -272,10 +261,6 @@ def rank_f64(matrix: np.ndarray, tol: float | None = None) -> int:
         if not np.isfinite(tol) or tol < 0.0:
             raise ValueError("tol must be finite and non-negative")
     try:
-        return int(
-            torch.linalg.matrix_rank(
-                torch.tensor(matrix, dtype=torch.float64), tol=tol
-            )
-        )
+        return int(torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64), tol=tol))
     except Exception:  # pragma: no cover - depends on the installed wheel
         return _rank_f64_pure_torch(matrix, tol=tol)

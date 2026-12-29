@@ -135,9 +135,7 @@ def test_invalid_limits_leave_foreign_files_untouched(tmp_path, segment, steps):
     f0 = diff3d.abc_initial(4, amp=0.02, dtype=torch.float64)
 
     with pytest.raises(ValueError):
-        diff3d.checkpointed_gradient(
-            f0, 0.8, steps, segment=segment, ckpt_dir=str(tmp_path)
-        )
+        diff3d.checkpointed_gradient(f0, 0.8, steps, segment=segment, ckpt_dir=str(tmp_path))
 
     assert list(tmp_path.iterdir()) == [foreign]
 
@@ -145,9 +143,7 @@ def test_invalid_limits_leave_foreign_files_untouched(tmp_path, segment, steps):
 def test_cleanup_flag_is_strict(tmp_path):
     f0 = diff3d.abc_initial(4, amp=0.02, dtype=torch.float64)
     with pytest.raises(TypeError, match="cleanup must be a bool"):
-        diff3d.checkpointed_gradient(
-            f0, 0.8, 2, segment=1, ckpt_dir=str(tmp_path), cleanup="yes"
-        )
+        diff3d.checkpointed_gradient(f0, 0.8, 2, segment=1, ckpt_dir=str(tmp_path), cleanup="yes")
     assert list(tmp_path.iterdir()) == []
 
 

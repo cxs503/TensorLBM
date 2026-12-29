@@ -79,9 +79,7 @@ def _exact_keys(value: object, expected: set[str], path: str) -> dict[str, Any]:
 
 
 def _git_sha() -> str:
-    proc = subprocess.run(
-        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
-    )
+    proc = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     value = proc.stdout.strip()
     if proc.returncode != 0 or not _SHA1_RE.fullmatch(value):
         raise ValueError("git HEAD is unavailable or invalid")
@@ -119,20 +117,14 @@ def _parse_shape(text: str) -> tuple[int, int, int]:
     return values  # type: ignore[return-value]
 
 
-def _make_inputs(
-    shape: tuple[int, int, int], seed: int
-) -> dict[str, torch.Tensor]:
+def _make_inputs(shape: tuple[int, int, int], seed: int) -> dict[str, torch.Tensor]:
     generator = torch.Generator(device="cpu").manual_seed(seed)
     population_shape = (19, *shape)
     f = torch.randn(population_shape, generator=generator, dtype=torch.float64) * 0.01 + 0.1
     tau = torch.tensor(0.9, dtype=torch.float64)
-    weight = torch.sigmoid(
-        torch.randn(shape, generator=generator, dtype=torch.float64) * 0.35
-    )
+    weight = torch.sigmoid(torch.randn(shape, generator=generator, dtype=torch.float64) * 0.35)
     cotangent = torch.randn(population_shape, generator=generator, dtype=torch.float64)
-    state_direction = torch.randn(
-        population_shape, generator=generator, dtype=torch.float64
-    )
+    state_direction = torch.randn(population_shape, generator=generator, dtype=torch.float64)
     weight_direction = torch.randn(shape, generator=generator, dtype=torch.float64)
     state_direction /= state_direction.abs().max().clamp_min(1.0e-30)
     weight_direction /= weight_direction.abs().max().clamp_min(1.0e-30)
@@ -333,9 +325,7 @@ def run_benchmark(
         else:
             with torch.no_grad():
                 weight = inputs["weight"] if geometry == "soft" else None
-                candidate = _forward_output(
-                    workload_id, inputs["f"], inputs["tau"], weight, steps
-                )
+                candidate = _forward_output(workload_id, inputs["f"], inputs["tau"], weight, steps)
             forward_error = _relative_max_error(candidate, eager_outputs[reference_id])
             forward_pass = forward_error <= FORWARD_TOLERANCE
         directions = []
@@ -628,7 +618,10 @@ def validate_report(report: dict[str, object]) -> None:
             if type(row["nonzero"]) is not bool or row["nonzero"] != expected_nonzero:
                 raise ValueError("direction nonzero flag is inconsistent")
             expected_negative = float(row["negative_control_delta"]) > NEGATIVE_CONTROL_TOLERANCE
-            if type(row["negative_control_pass"]) is not bool or row["negative_control_pass"] != expected_negative:
+            if (
+                type(row["negative_control_pass"]) is not bool
+                or row["negative_control_pass"] != expected_negative
+            ):
                 raise ValueError("negative-control flag is inconsistent")
             expected_pass = bool(
                 float(row["relative_error"]) <= FD_TOLERANCE
@@ -701,9 +694,15 @@ def validate_report(report: dict[str, object]) -> None:
             raise ValueError(f"summary {key} is inconsistent")
     expected_forward_pass = all(bool(item["forward_pass"]) for item in workloads)
     expected_directions_pass = all(bool(row["pass"]) for row in all_direction_rows)
-    if type(summary["all_forward_passed"]) is not bool or summary["all_forward_passed"] != expected_forward_pass:
+    if (
+        type(summary["all_forward_passed"]) is not bool
+        or summary["all_forward_passed"] != expected_forward_pass
+    ):
         raise ValueError("all_forward_passed is inconsistent")
-    if type(summary["all_directions_passed"]) is not bool or summary["all_directions_passed"] != expected_directions_pass:
+    if (
+        type(summary["all_directions_passed"]) is not bool
+        or summary["all_directions_passed"] != expected_directions_pass
+    ):
         raise ValueError("all_directions_passed is inconsistent")
     expected_all = bool(
         summary["duration_within_budget"] and expected_forward_pass and expected_directions_pass
@@ -749,7 +748,9 @@ def render_markdown(report: dict[str, object]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", type=Path, default=Path("docs/theme_adapp_1229_2204_51/results.json"))
+    parser.add_argument(
+        "--out", type=Path, default=Path("docs/theme_adapp_1229_2204_51/results.json")
+    )
     parser.add_argument("--markdown-out", type=Path)
     parser.add_argument("--shape", default="4,5,6")
     parser.add_argument("--steps", type=int, default=DEFAULT_STEPS)
@@ -778,7 +779,9 @@ def main(argv: list[str] | None = None) -> int:
         git_sha=args.git_sha,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+    args.out.write_text(
+        json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+    )
     if args.markdown_out is not None:
         args.markdown_out.parent.mkdir(parents=True, exist_ok=True)
         args.markdown_out.write_text(render_markdown(report), encoding="utf-8")

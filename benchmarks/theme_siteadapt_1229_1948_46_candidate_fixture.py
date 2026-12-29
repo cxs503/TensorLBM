@@ -52,9 +52,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
                     continue
 
                 tau = (beta - alpha) / (2.0 * gamma)
-                tangent = math.copysign(1.0, tau) / (
-                    abs(tau) + math.sqrt(1.0 + tau * tau)
-                )
+                tangent = math.copysign(1.0, tau) / (abs(tau) + math.sqrt(1.0 + tau * tau))
                 cosine = 1.0 / math.sqrt(1.0 + tangent * tangent)
                 sine = cosine * tangent
                 # Compute both replacements before writing either column: the
@@ -69,6 +67,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
 
     values = torch.linalg.vector_norm(work, dim=0) * scale
     return torch.sort(values, descending=True).values[: min(rows, columns)]
+
 
 def _rank_f64_pure_torch(matrix: np.ndarray, tol: float | None = None) -> int:
     """Compute matrix rank with a pure-torch singular-value threshold."""

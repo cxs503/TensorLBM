@@ -44,7 +44,7 @@ from tensorlbm.gemm_collision import (
 )
 
 # --- pre-declared bounds (first principles, see module docstring) ----------
-BF16_UNIT_ROUNDOFF = 2.0 ** -9  # 1.95e-3
+BF16_UNIT_ROUNDOFF = 2.0**-9  # 1.95e-3
 SINGLE_STEP_BOUND = 2.0e-2  # ~10 x BF16 unit roundoff
 STABILITY_AMP_BOUND = 1.0e-2  # long-term amplitude vs the FP32 GEMM reference route
 STABILITY_MASS_BOUND = 1.0e-6  # conservative-route mass drift
@@ -113,9 +113,7 @@ def measure(
             out = col(f)
             # same-input operator error vs the FP64 reference, every step
             fr = collide_bgk_gemm(f.double(), tau, lattice=lattice)
-            worst_op = max(
-                worst_op, float((out.double() - fr).abs().max() / fr.abs().max())
-            )
+            worst_op = max(worst_op, float((out.double() - fr).abs().max() / fr.abs().max()))
             f = stream(out)
         elapsed = time.perf_counter() - t0
         _, ux, *_ = macroscopic(f)
@@ -155,8 +153,9 @@ def single_step_ok(result: dict, route: str) -> bool:
     return result["rows"][route]["single_step_op_rel_err"] <= result["bounds"]["single_step"]
 
 
-def stability_gate(result: dict, route: str = "mixed_bf16_conservative",
-                   ref_route: str = "gemm_fp32"):
+def stability_gate(
+    result: dict, route: str = "mixed_bf16_conservative", ref_route: str = "gemm_fp32"
+):
     """Return ``(passed, violations)`` for the long-term stability gate.
 
     The amplitude is compared against the FP32 GEMM reference route (not the
@@ -171,9 +170,7 @@ def stability_gate(result: dict, route: str = "mixed_bf16_conservative",
         violations.append("final state not finite")
     amp_rel = abs(row["amplitude"] - ref["amplitude"]) / ref["amplitude"]
     if amp_rel > b["stability_amp"]:
-        violations.append(
-            "amplitude vs FP32 ref %.3e > %.3e" % (amp_rel, b["stability_amp"])
-        )
+        violations.append("amplitude vs FP32 ref %.3e > %.3e" % (amp_rel, b["stability_amp"]))
     if row["relative_mass_drift"] > b["stability_mass"]:
         violations.append(
             "mass drift %.3e > %.3e" % (row["relative_mass_drift"], b["stability_mass"])
@@ -197,9 +194,7 @@ def main() -> None:
         ("D2Q9", 32, 500, 0.8),
         ("D3Q19", 16, 300, 0.8),
     ]
-    payload = {
-        "cases": [measure(lat, n, steps, tau) for (lat, n, steps, tau) in cases]
-    }
+    payload = {"cases": [measure(lat, n, steps, tau) for (lat, n, steps, tau) in cases]}
     with open(args.out, "w") as fp:
         json.dump(payload, fp, indent=2, allow_nan=False)
     print("wrote", args.out)

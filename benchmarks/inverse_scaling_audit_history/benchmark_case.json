@@ -1,0 +1,26 @@
+{
+  "scope": "Historical inverse-scaling audit, retained before and after diagnostics and recorded verdict.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/linalg_safe.py",
+    "benchmarks/theme-siteadapt-1229-2159-45_inverse_scale_audit.py",
+    "tests/test_theme-siteadapt-1229-2159-45_inverse_scale.py"
+  ],
+  "reference_files": [],
+  "documentation": [
+    "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_REPORT.md",
+    "docs/architecture/migrations/concurrent-source-conflicts-and-inverse-evidence-2026-12-30.json"
+  ],
+  "config": [
+    "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_case.json"
+  ],
+  "results": [
+    "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_before.json",
+    "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_after.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_verdict.json"
+  ]
+}

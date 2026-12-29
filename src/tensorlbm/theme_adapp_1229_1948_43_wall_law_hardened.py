@@ -137,17 +137,19 @@ def solve_u_tau_hardened(
             # The historical helper clamps y+ to 1e-12.  The strict companion
             # evaluates the actual log law for every positive y+ so its forward
             # residual and implicit backward use the same discrete equation.
-            safe_y_plus = torch.where(
-                y_plus > 0.0, y_plus, torch.ones_like(y_plus)
-            )
+            safe_y_plus = torch.where(y_plus > 0.0, y_plus, torch.ones_like(y_plus))
             value = root * (torch.log(safe_y_plus) / kappa_value + b_value) - u
             return torch.where(y_plus > 0.0, value, -u)
-        return root * law_u_plus(
-            y_plus,
-            law=key,
-            kappa=kappa_value,
-            b=b_value,
-        ) - u
+        return (
+            root
+            * law_u_plus(
+                y_plus,
+                law=key,
+                kappa=kappa_value,
+                b=b_value,
+            )
+            - u
+        )
 
     viscous = torch.sqrt(u * nu_value / y_value)
     high = torch.maximum(8.0 * viscous, torch.full_like(u, 1.0e-12))
@@ -194,8 +196,7 @@ def solve_u_tau_hardened(
     if bool((residual_ratio > 1.0).any()):
         worst = float(residual_ratio.max().item())
         raise RuntimeError(
-            "wall-law inversion did not converge: "
-            f"max residual/gate ratio {worst:.6e} exceeds 1"
+            f"wall-law inversion did not converge: max residual/gate ratio {worst:.6e} exceeds 1"
         )
 
     if key == "spalding":
@@ -211,8 +212,7 @@ def solve_u_tau_hardened(
             raise ValueError("Spalding invertible range is not finite")
         if bool((y_plus > max_y_plus * (1.0 + 1.0e-12)).any()):
             raise ValueError(
-                "Spalding y+ exceeds the invertible range; "
-                f"maximum is {max_y_plus:.6e}"
+                f"Spalding y+ exceeds the invertible range; maximum is {max_y_plus:.6e}"
             )
 
     return root
@@ -277,15 +277,11 @@ class _ImplicitHardenedWallLawUTau(torch.autograd.Function):
         elif ctx.law == "reichardt":
             exp_11 = torch.exp(-z / 11.0)
             exp_3 = torch.exp(-z / 3.0)
-            f = torch.log1p(kappa * z) / kappa + 7.8 * (
-                1.0 - exp_11 - (z / 11.0) * exp_3
-            )
+            f = torch.log1p(kappa * z) / kappa + 7.8 * (1.0 - exp_11 - (z / 11.0) * exp_3)
             f_z = 1.0 / (1.0 + kappa * z) + 7.8 * (
                 exp_11 / 11.0 - exp_3 / 11.0 + (z / 33.0) * exp_3
             )
-            f_kappa = (
-                kappa * z / (1.0 + kappa * z) - torch.log1p(kappa * z)
-            ) / kappa.square()
+            f_kappa = (kappa * z / (1.0 + kappa * z) - torch.log1p(kappa * z)) / kappa.square()
             f_b = torch.zeros_like(z)
         else:  # spalding
             a = torch.exp(-kappa * b)

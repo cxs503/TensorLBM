@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pytest
 import torch
@@ -49,7 +48,9 @@ def test_noncontiguous_valid_population_remains_accepted() -> None:
 
 @pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
 @pytest.mark.parametrize("form", FORMS)
-def test_valid_forward_and_tau_gradient_are_bitwise_unchanged(dtype: torch.dtype, form: str) -> None:
+def test_valid_forward_and_tau_gradient_are_bitwise_unchanged(
+    dtype: torch.dtype, form: str
+) -> None:
     from tools.theme_adapp_1229_2127_15_population_contract import _probe, _state, _tensor_hash
 
     baseline_path = ROOT / "docs" / "theme_adapp_1229_2127_15" / "baseline.json"

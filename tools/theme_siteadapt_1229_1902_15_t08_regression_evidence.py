@@ -33,7 +33,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
 GATE_PATH = REPO / "tools" / "theme_siteadapt_1229_1902_15_t08_regression_gate.py"
-BENCHMARK_PATH = REPO / "benchmarks" / "theme_siteadapt_t08_micro.py"
+BENCHMARK_PATH = REPO / "benchmarks" / "t08_cpu_gemm_micro_history" / "theme_siteadapt_t08_micro.py"
 DEFAULT_ARCHIVE = REPO / "docs" / "evidence" / "theme_siteadapt_t08" / "micro.json"
 SENSITIVITY_FACTORS = (1.05, 1.10, 1.20, 1.25, 1.30, 1.50, 2.00, 3.00)
 

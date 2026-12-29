@@ -17,8 +17,8 @@ from tensorlbm.diff3d import (
     _leaf,
     constants,
     kinetic_energy,
-    step3d,
     state_bytes,
+    step3d,
 )
 
 

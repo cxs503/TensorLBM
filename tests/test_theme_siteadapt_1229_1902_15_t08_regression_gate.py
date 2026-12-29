@@ -431,7 +431,9 @@ def test_repeats_drift_is_invalid():
 def test_non_finite_json_is_rejected(tmp_path):
     cand = _make_report()
     bad = tmp_path / "bad.json"
-    bad.write_text(json.dumps(cand).replace('"duration_s": 0.05', '"duration_s": NaN'), encoding="utf-8")
+    bad.write_text(
+        json.dumps(cand).replace('"duration_s": 0.05', '"duration_s": NaN'), encoding="utf-8"
+    )
     with pytest.raises(GATE.ReportError):
         GATE.load_report(bad)
 

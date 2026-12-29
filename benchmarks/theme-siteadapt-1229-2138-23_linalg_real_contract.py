@@ -150,9 +150,7 @@ def validate_report(report: dict[str, Any]) -> None:
         raise ValueError("valid-case accounting changed")
     if summary["warning_count"] != 0:
         raise ValueError("complex-input warnings remain")
-    if summary["invalid_cases_rejected_with_value_error_and_no_warning"] != len(
-        INVALID_CASES
-    ):
+    if summary["invalid_cases_rejected_with_value_error_and_no_warning"] != len(INVALID_CASES):
         raise ValueError("not all complex inputs failed closed")
     if summary["valid_cases_bitwise_match_baseline"] is False:
         raise ValueError("valid real-input results changed")

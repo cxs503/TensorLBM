@@ -89,10 +89,7 @@ def run_benchmark(
                 "reference_max_abs": reference_max_abs,
                 "median_ms": statistics.median(samples_ms),
                 "samples_ms": samples_ms,
-                "passed": (
-                    error <= op.FP64_REL_TOL
-                    and forward_error <= op.BF16_FORWARD_REL_TOL
-                ),
+                "passed": (error <= op.FP64_REL_TOL and forward_error <= op.BF16_FORWARD_REL_TOL),
             }
         )
     report: dict[str, object] = {
@@ -173,7 +170,10 @@ def validate_report(report: dict[str, object], *, expected_repeats: int = 5) -> 
             raise ValueError("relative error is inconsistent with raw maxima")
         if not isinstance(samples, list) or len(samples) != expected_repeats:
             raise ValueError("timing sample count does not match repeats")
-        if any(not isinstance(value, (int, float)) or not math.isfinite(float(value)) for value in samples):
+        if any(
+            not isinstance(value, (int, float)) or not math.isfinite(float(value))
+            for value in samples
+        ):
             raise ValueError("timing samples must be finite")
         if float(error) < 0.0 or float(max_abs_error) < 0.0:
             raise ValueError("accumulation error values must be non-negative")
@@ -185,7 +185,10 @@ def validate_report(report: dict[str, object], *, expected_repeats: int = 5) -> 
             raise ValueError("seed does not match the declared input grid")
         median = row.get("median_ms")
         if not isinstance(median, (int, float)) or not math.isclose(
-            float(median), statistics.median(float(value) for value in samples), rel_tol=0.0, abs_tol=0.0
+            float(median),
+            statistics.median(float(value) for value in samples),
+            rel_tol=0.0,
+            abs_tol=0.0,
         ):
             raise ValueError("median timing does not match raw samples")
         if float(error) > op.FP64_REL_TOL:

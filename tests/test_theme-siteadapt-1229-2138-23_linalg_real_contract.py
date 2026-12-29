@@ -15,12 +15,7 @@ import pytest
 from tensorlbm.linalg_safe import inverse_f64, rank_f64
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = (
-    ROOT
-    / "docs"
-    / "theme-siteadapt-1229-2138-23"
-    / "baseline.json"
-)
+BASELINE = ROOT / "docs" / "theme-siteadapt-1229-2138-23" / "baseline.json"
 
 COMPLEX_CASES = (
     ("complex128_rank_counterexample", np.array([[1j, 0.0], [0.0, 0.0]])),
@@ -66,9 +61,7 @@ def test_valid_real_results_match_pre_fix_baseline() -> None:
     for expected in baseline["valid_cases"]:
         name = expected["name"]
         if name == "float64_dense":
-            matrix = np.array(
-                [[4.0, 1.0, 0.5], [0.5, 3.0, 1.0], [1.0, 0.5, 2.0]]
-            )
+            matrix = np.array([[4.0, 1.0, 0.5], [0.5, 3.0, 1.0], [1.0, 0.5, 2.0]])
         elif name == "float32_diagonal":
             matrix = np.diag(np.array([2.0, 3.0, 4.0], dtype=np.float32))
         elif name == "int64_identity":

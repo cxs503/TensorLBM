@@ -23,11 +23,7 @@ from tensorlbm.linalg_safe import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = (
-    ROOT
-    / "benchmarks"
-    / "theme-siteadapt-1229-2159-45_inverse_scale_audit.py"
-)
+SCRIPT = ROOT / "benchmarks" / "theme-siteadapt-1229-2159-45_inverse_scale_audit.py"
 SPEC = importlib.util.spec_from_file_location("inverse_scale_audit", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 audit = importlib.util.module_from_spec(SPEC)
@@ -67,20 +63,14 @@ def test_scaled_fallback_path_accepts_all(report: dict[str, object]) -> None:
 
 def test_scaled_relative_error_is_bounded(report: dict[str, object]) -> None:
     for path in ("lapack", "fallback"):
-        assert (
-            report["scaled"][path]["max_relative_frobenius_error"]
-            <= audit.RELATIVE_TOLERANCE
-        )
+        assert report["scaled"][path]["max_relative_frobenius_error"] <= audit.RELATIVE_TOLERANCE
 
 
 def test_scaled_equilibrated_residual_is_bounded(
     report: dict[str, object],
 ) -> None:
     for path in ("lapack", "fallback"):
-        assert (
-            report["scaled"][path]["max_equilibrated_residual"]
-            <= audit.RESIDUAL_TOLERANCE
-        )
+        assert report["scaled"][path]["max_equilibrated_residual"] <= audit.RESIDUAL_TOLERANCE
 
 
 def test_singular_public_path_rejects_all(report: dict[str, object]) -> None:
@@ -172,9 +162,7 @@ def test_public_inverse_uses_fallback_without_lapack(
     monkeypatch.setattr(torch.linalg, "inv", unavailable)
     monkeypatch.setattr(np.linalg, "inv", unavailable)
     actual = inverse_f64(matrix)
-    assert audit._relative_frobenius_error(actual, reference) <= (
-        audit.RELATIVE_TOLERANCE
-    )
+    assert audit._relative_frobenius_error(actual, reference) <= (audit.RELATIVE_TOLERANCE)
     assert _residual(matrix, actual) <= audit.RESIDUAL_TOLERANCE
 
 
@@ -221,9 +209,7 @@ def test_inverse_is_equivariant_under_diagonal_scaling() -> None:
     base_inverse = inverse_f64(base)
     expected = base_inverse / column_scale[:, None] / row_scale[None, :]
     actual = inverse_f64(matrix)
-    assert audit._relative_frobenius_error(actual, expected) <= (
-        audit.RELATIVE_TOLERANCE
-    )
+    assert audit._relative_frobenius_error(actual, expected) <= (audit.RELATIVE_TOLERANCE)
 
 
 def test_pure_torch_fallback_rejects_zero_row() -> None:
@@ -258,21 +244,13 @@ def test_cli_writes_valid_json_and_check_passes(tmp_path: Path) -> None:
 def test_case_and_verdict_match_after_evidence(report: dict[str, object]) -> None:
     evidence = ROOT / "docs" / "evidence" / "theme-siteadapt-1229-2159-45"
     case = json.loads(
-        (evidence / "theme-siteadapt-1229-2159-45_case.json").read_text(
-            encoding="utf-8"
-        )
+        (evidence / "theme-siteadapt-1229-2159-45_case.json").read_text(encoding="utf-8")
     )
     verdict = json.loads(
-        (evidence / "theme-siteadapt-1229-2159-45_verdict.json").read_text(
-            encoding="utf-8"
-        )
+        (evidence / "theme-siteadapt-1229-2159-45_verdict.json").read_text(encoding="utf-8")
     )
-    assert case["thresholds"]["relative_frobenius_error_max"] == (
-        audit.RELATIVE_TOLERANCE
-    )
-    assert case["thresholds"]["equilibrated_residual_max"] == (
-        audit.RESIDUAL_TOLERANCE
-    )
+    assert case["thresholds"]["relative_frobenius_error_max"] == (audit.RELATIVE_TOLERANCE)
+    assert case["thresholds"]["equilibrated_residual_max"] == (audit.RESIDUAL_TOLERANCE)
     assert verdict["verdict"] == "PASS"
     assert verdict["metrics"]["lapack_accepted"] == audit.SCALED_CASES
     assert verdict["metrics"]["fallback_accepted"] == audit.SCALED_CASES

@@ -117,16 +117,17 @@ def _solve_forward(u, y, nu_eff, kappa, b, *, law: str, iterations: int) -> torc
 
     final_residual = residual(root)
     scale = torch.maximum(u.abs(), torch.full_like(u, _ATOL))
-    roundoff = 64.0 * torch.finfo(torch.float64).eps * torch.maximum(
-        root.abs(), torch.full_like(root, _ATOL)
+    roundoff = (
+        64.0
+        * torch.finfo(torch.float64).eps
+        * torch.maximum(root.abs(), torch.full_like(root, _ATOL))
     )
     allowed = _RTOL * scale + roundoff
     residual_ratio = final_residual.abs() / allowed
     if bool((~torch.isfinite(residual_ratio) | (residual_ratio > 1.0)).any()):
         worst = float(residual_ratio.max().item())
         raise RuntimeError(
-            "wall-law inversion did not converge: "
-            f"max residual/gate ratio {worst:.6e} exceeds 1"
+            f"wall-law inversion did not converge: max residual/gate ratio {worst:.6e} exceeds 1"
         )
 
     if law == "spalding":
@@ -142,9 +143,7 @@ class _FieldWallLawUTau(torch.autograd.Function):
     @staticmethod
     def forward(ctx, u, y, nu, nu_floor, kappa, b, law, iterations):
         nu_eff = torch.maximum(nu, nu_floor)
-        root = _solve_forward(
-            u, y, nu_eff, kappa, b, law=law, iterations=iterations
-        )
+        root = _solve_forward(u, y, nu_eff, kappa, b, law=law, iterations=iterations)
         ctx.save_for_backward(u, y, nu, nu_floor, kappa, b, root)
         ctx.law = law
         return root
@@ -168,15 +167,11 @@ class _FieldWallLawUTau(torch.autograd.Function):
         elif ctx.law == "reichardt":
             exp_11 = torch.exp(-z / 11.0)
             exp_3 = torch.exp(-z / 3.0)
-            f = torch.log1p(kappa * z) / kappa + 7.8 * (
-                1.0 - exp_11 - (z / 11.0) * exp_3
-            )
+            f = torch.log1p(kappa * z) / kappa + 7.8 * (1.0 - exp_11 - (z / 11.0) * exp_3)
             f_z = 1.0 / (1.0 + kappa * z) + 7.8 * (
                 exp_11 / 11.0 - exp_3 / 11.0 + (z / 33.0) * exp_3
             )
-            f_kappa = (
-                kappa * z / (1.0 + kappa * z) - torch.log1p(kappa * z)
-            ) / kappa.square()
+            f_kappa = (kappa * z / (1.0 + kappa * z) - torch.log1p(kappa * z)) / kappa.square()
             f_b = torch.zeros_like(z)
         else:
             a = torch.exp(-kappa * b)
@@ -277,7 +272,5 @@ def differentiable_solve_u_tau_field(
     if bool((floor_b == nu_b).any()):
         raise ValueError("nu_floor == nu is a non-differentiable kink")
 
-    root = _FieldWallLawUTau.apply(
-        u_b, y_b, nu_b, floor_b, kappa_b, b_b, key, iterations
-    )
+    root = _FieldWallLawUTau.apply(u_b, y_b, nu_b, floor_b, kappa_b, b_b, key, iterations)
     return root.to(dtype=u_tangential.dtype)

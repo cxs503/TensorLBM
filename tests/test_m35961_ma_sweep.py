@@ -10,7 +10,6 @@ import sys
 from pathlib import Path
 
 import pytest
-import numpy as np
 
 torch = pytest.importorskip("torch")
 
@@ -18,14 +17,21 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "tools" / "suboff_accuracy"))
 
-from x05_ma_sweep import run_ma_sweep
+
+@pytest.fixture(scope="module")
+def output_dir(tmp_path_factory):
+    return tmp_path_factory.mktemp("x05_ma_sweep")
 
 
 @pytest.fixture(scope="module")
-def results():
+def results(output_dir):
     """Run the Ma sweep once for all tests."""
+    from x05_ma_sweep import run_ma_sweep
+
     torch.set_num_threads(2)
-    return run_ma_sweep(nx=20, ny=20, nz=20, steps=200, warmup=50, device="cpu")
+    return run_ma_sweep(
+        nx=20, ny=20, nz=20, steps=200, warmup=50, device="cpu", output_dir=str(output_dir)
+    )
 
 
 def test_r2_above_threshold(results):
@@ -42,17 +48,17 @@ def test_rel_fluct_increases_with_ma(results):
 def test_density_conservation(results):
     """Mean density should be close to 1.0."""
     for p in results["points"]:
-        assert abs(p["mean_rho_ref"] - 1.0) < 0.01, f"mean_rho_ref={p['mean_rho_ref']:.6f} deviates from 1.0"
+        assert abs(p["mean_rho_ref"] - 1.0) < 0.01, (
+            f"mean_rho_ref={p['mean_rho_ref']:.6f} deviates from 1.0"
+        )
 
 
-def test_output_json_exists():
+def test_output_json_exists(results, output_dir):
     """Verify the output JSON is valid and parseable."""
-    import os
-    json_path = Path("/tmp/x05_ma_sweep/x05_ma_sweep.json")
+    json_path = output_dir / "x05_ma_sweep.json"
     assert json_path.exists(), "Output JSON not found"
     data = json.loads(json_path.read_text())
-    assert "fit" in data
-    assert "points" in data
+    assert data == results
     assert len(data["points"]) == 3
 
 

@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "observed_main": "3e880bea9c08203e8caa9b0964e5131a740631d1",
+  "observed_main_tree": "b4924fcc32bd5a03066e828f790d546a820249d6",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 100,
+  "scripts_tracked_after": 98,
+  "launchers": [
+    {
+      "old_path": "scripts/run_antibb_wetnode_verification.py",
+      "new_path": "benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py",
+      "original_git_blob": "7e1b2fb205a78b8dbfad9486079189acd11548db",
+      "original_sha256": "9d7aea72fbfcd2b96975f72c19e59fb617dc92acf97d26a3375e7583f14babe3",
+      "current_sha256": "2448d9ce7e71b50c13f5076740c70034efbed633f5af0971fa436c71e6e09203",
+      "original_mode": "100644",
+      "pinned_original": "https://github.com/cxs503/TensorLBM/blob/3e880bea9c08203e8caa9b0964e5131a740631d1/scripts/run_antibb_wetnode_verification.py",
+      "benchmark_owner": "xval:antibb_wetnode_m29704",
+      "runtime_dependencies": [
+        "Python",
+        "PyTorch",
+        "NumPy",
+        "Matplotlib",
+        "canonical ABB channel benchmark"
+      ],
+      "compatibility": "The direct module path now belongs to the registered case. --quick, --out, --fig and relative output behavior are retained."
+    },
+    {
+      "old_path": "scripts/benchmark_natural_kbc_compile.py",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/benchmark_natural_kbc_compile.py",
+      "original_git_blob": "93a3a7fc2523cadf3f09d70ab8edd404b6d5f3c3",
+      "original_sha256": "63e188d2f4fba68cdbd1a3280e0f7a3437707f618f20e4b5a8c3c983a8f3c27f",
+      "current_sha256": "20ca98263101c8846f31fdc202f85010e9db14398e984aa53313a4dedfe406b2",
+      "original_mode": "100644",
+      "pinned_original": "https://github.com/cxs503/TensorLBM/blob/3e880bea9c08203e8caa9b0964e5131a740631d1/scripts/benchmark_natural_kbc_compile.py",
+      "benchmark_owner": "campaign:suboff_highre_precision_history",
+      "runtime_dependencies": [
+        "Python",
+        "PyTorch",
+        "CUDA",
+        "torch.compile"
+      ],
+      "compatibility": "The repository-root lookup accounts for the new directory depth. The CUDA compile benchmark still requires a CUDA runtime."
+    }
+  ],
+  "updated_maintained_consumers": [
+    {
+      "old_path": "benchmarks/cross_validation/antibb_wetnode_m29704/benchmark_case.json",
+      "new_path": "benchmarks/cross_validation/antibb_wetnode_m29704/benchmark_case.json",
+      "original_git_blob": "cdbefb649c140392986872dfa8ba499bc92fbc0f",
+      "original_sha256": "d4f642137be40acd7202d646586905be85a7721faaf8eebb1fe42e75bbd84ccd",
+      "current_sha256": "93f64572aafb8272d2120c6ed3abf9e36175c9f132911df0db52cca9b92776a4"
+    },
+    {
+      "old_path": "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "new_path": "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "original_git_blob": "ec8bab076b6614601ff7909c5efc97461ebe594b",
+      "original_sha256": "858d81a6a468c2cc83b592a16cd826185c7c0b03eaaca0d23c48b2885784b49f",
+      "current_sha256": "427ffdaac7fc9cd7d03aa487103b9e01c9bfe50f6d4e63616deaac1f598910b0"
+    },
+    {
+      "old_path": "docs/antibb_wetnode_verification_20261113.md",
+      "new_path": "docs/antibb_wetnode_verification_20261113.md",
+      "original_git_blob": "6887e97d47aa64cc52c5b3f34a388e7239b1ffe8",
+      "original_sha256": "8fabd0b2ed960f375abbe239c0270632edeee79b91e84c83a63ca19ac5ea858b",
+      "current_sha256": "bf3bcc50e98f4026e13d19a53946b0a4c60bce690869c98b860f8fd76a1e7fd0"
+    },
+    {
+      "old_path": "docs/xval_abb_inamuro_wetnode_evidence_manifest.md",
+      "new_path": "docs/xval_abb_inamuro_wetnode_evidence_manifest.md",
+      "original_git_blob": "741df14a43c6219170bbac785676093bc370bda6",
+      "original_sha256": "6d7613dde852d76683e675dd7c1825abc4d8a94c21160eb4fc38d92801de3989",
+      "current_sha256": "1e949eaffd274258210f35ac160a428556bb5f7b557629b4a48e0d8f877d81a0"
+    },
+    {
+      "old_path": "docs/xval_abb_inamuro_wetnode_r2_report.md",
+      "new_path": "docs/xval_abb_inamuro_wetnode_r2_report.md",
+      "original_git_blob": "cc14bac4a4993dfd2e302edd2dc8ddfeb501ed41",
+      "original_sha256": "25ac37064ae7329176afa84bd69b16eb655eadb585ba02dbd1c618e8f1116fc6",
+      "current_sha256": "b9f30d96e2300b056bf2f439e8f625df7ed8dfc1f91bfc7c1f6fb98ac4678d0f"
+    },
+    {
+      "old_path": "src/tensorlbm/boundary/antibb_channel_benchmark.py",
+      "new_path": "src/tensorlbm/boundary/antibb_channel_benchmark.py",
+      "original_git_blob": "70eeff78a867548ada694e991c6517b1e27782fd",
+      "original_sha256": "dca63459788437d7127f35726b18851c843d498772d40be36da767c5d00bcb2b",
+      "current_sha256": "0c28d65c71b69db7062bd3261bbbd39fa38451f789fcbc768920f976db4765b5"
+    }
+  ],
+  "historical_command_receipts": [
+    "docs/m29720/audit_m29704_abb_inamuro_wetnode.md",
+    "docs/m29871/board_audit_m29787.md",
+    "docs/architecture/migrations/antibb-wetnode-m29704-evidence-handoff-2026-12-03.json"
+  ],
+  "m35929": {
+    "delivery_pr": 3984,
+    "benchmark_owner": "campaign:suboff_multinode_ladder_m35929_history",
+    "original_assets": [
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_1n_queue_timeout.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_1n_queue_timeout.json",
+        "original_git_blob": "d1b410f2d439937fac4fd5471f33d32b9e6245fc",
+        "original_sha256": "665249552656752c46b92a5ff73ab8d8e3b073a96915d6d498a4d7ea2de0b092",
+        "current_sha256": "665249552656752c46b92a5ff73ab8d8e3b073a96915d6d498a4d7ea2de0b092"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_2n_queue_timeout.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_2n_queue_timeout.json",
+        "original_git_blob": "a89ca5438916a16a24424356a48e50015c237d63",
+        "original_sha256": "26172966326b64ad80118c86945157e12c86d36bf9f3bc459e5f2bf64af32834",
+        "current_sha256": "26172966326b64ad80118c86945157e12c86d36bf9f3bc459e5f2bf64af32834"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_4n_queue_timeout.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_4n_queue_timeout.json",
+        "original_git_blob": "66b7c67cea541cb9bfaa4ef4ed0d963082584bad",
+        "original_sha256": "ae80e223a7c5e92c7daabb2bb18b9bc39ed226e1a83f731800df7ad620963cb2",
+        "current_sha256": "ae80e223a7c5e92c7daabb2bb18b9bc39ed226e1a83f731800df7ad620963cb2"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/ladder_summary.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/ladder_summary.json",
+        "original_git_blob": "63dcfd355db6beea845f00b33e34683697c92822",
+        "original_sha256": "cc33d768f123977e894de5b0b1f6f546862ecbe17002419b79118cda1d2b22c7",
+        "current_sha256": "cc33d768f123977e894de5b0b1f6f546862ecbe17002419b79118cda1d2b22c7"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/smoke_container_l12_w1_w2.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/smoke_container_l12_w1_w2.json",
+        "original_git_blob": "9068f004334c32b01326b7cc667a3688022f5349",
+        "original_sha256": "cf44fa53bec9ab83ed511cbeeb31a670848cb48f0173a2f41c223bc1c9b63d81",
+        "current_sha256": "cf44fa53bec9ab83ed511cbeeb31a670848cb48f0173a2f41c223bc1c9b63d81"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/submission_ledger.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/submission_ledger.json",
+        "original_git_blob": "73d44a063977388dbc1e3ee7740c56f6df1b0eca",
+        "original_sha256": "7eb47567d9a5f2ba439f6de8814c45560cccd6572b0f48b1d77dddd6417a9205",
+        "current_sha256": "7eb47567d9a5f2ba439f6de8814c45560cccd6572b0f48b1d77dddd6417a9205"
+      },
+      {
+        "old_path": "docs/suboff_multinode_ladder_2026-12.md",
+        "new_path": "docs/suboff_multinode_ladder_2026-12.md",
+        "original_git_blob": "a8555b3dcb920ed1679d7634c66d94add6514b28",
+        "original_sha256": "c3f49b77b3e3fb082b46bdb1fc10404622abbfc793bb91f3dd8c090d12e5a261",
+        "current_sha256": "c3f49b77b3e3fb082b46bdb1fc10404622abbfc793bb91f3dd8c090d12e5a261"
+      }
+    ],
+    "status": "Original cluster queue-timeout evidence and L=12 container smoke. The 1/2/4-node time, efficiency and 2000-step arrival remain unmeasured."
+  },
+  "concurrent_format_regression": {
+    "pr": 3982,
+    "scope": "Ruff formatting only. Full parsed AST parity on both files.",
+    "files": [
+      {
+        "old_path": "src/tensorlbm/phasefield/pf_pressure_evolution.py",
+        "new_path": "src/tensorlbm/phasefield/pf_pressure_evolution.py",
+        "original_git_blob": "e9060a92af39ff77a457a0da21b22eba05ef383b",
+        "original_sha256": "dde321b28e3d45ed746ad581f262bcc43a9bc078c39cf872476546139642dae2",
+        "current_sha256": "3f52e4a99c27b9e9d4f61f1c52feb144257cbb749132d729187d037c88735bd5"
+      },
+      {
+        "old_path": "tests/test_pf_interface_fp64_precision.py",
+        "new_path": "tests/test_pf_interface_fp64_precision.py",
+        "original_git_blob": "3f90884397cb5d3e734ff1a968594faf261d9ecc",
+        "original_sha256": "23939a45c2525d48ef4cec74d1eff1f9a6f0ae9eaca9f8e8ab1a8e5b75ee5f1d",
+        "current_sha256": "bff6703d87e685c1e4f48ce8c1bdcd443a8fdbb740ff21b9a710c5bfe9df85a1"
+      }
+    ]
+  },
+  "validation_scope": {
+    "runtime_entrypoint_check": "Original and relocated --help commands load the same options. The ABB help text now uses the new command path.",
+    "scientific_replay": "not_run",
+    "remaining_roots": "scripts/ retains launchers whose consumers are still being audited. models/ retains the published SUBOFF checkpoint until original-input inference and public compatibility are verified."
+  },
+  "concurrent_tis_amr_gate_intake": {
+    "pr": 3986,
+    "main_commit": "65a31227f653b23cb6c865d92707f60f1205616b",
+    "main_tree": "77706994bd1c852425444471fc0d8f6f7c6f0bf7",
+    "benchmark_owner": "campaign:TP-AMR-SPHERE-RE100-CD",
+    "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json",
+    "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json",
+    "original_git_blob": "c55072f0ba914cc8e28d307b41b129e8d8bedca8",
+    "original_sha256": "9d97e98c973f8416aa9a5a94035e73f24e35aee9786879483e503312edede989",
+    "scope": "Historical small periodic CPU gate receipt. Failed conservation is withheld. Full-grid sphere drag, memory and checkpoint certification are outside this receipt's scope.",
+    "current_acceptance": "not_evaluated",
+    "format_regression": {
+      "scope": "Ruff formatting and test import ordering only",
+      "files": [
+        {
+          "path": "src/tensorlbm/amr_shell_contract.py",
+          "original_git_blob": "8c97e1416623e0f98d01f2582b4909ccde880480",
+          "original_sha256": "6c63d0e1aaf67e038744452eda01a2e9ff13d80c481cdd1fe9f6a9793501b94c",
+          "current_sha256": "876e880812558c4f358f3806bcd66ede9c6067930b5f98983d6464f69b0083d5"
+        },
+        {
+          "path": "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+          "original_git_blob": "3dc24f82b2be3f3b14a06d1500b59a36d65a9ccf",
+          "original_sha256": "e2b3fc5f399fd45ab9d96a1ddf648cc5a863b63209d409dd5c3fdc3a55fc88f5",
+          "current_sha256": "7ce7fb06541ce69a1f698a6d8ca1a0a3023e665e8b7b6d8df35cf7bd19977619"
+        },
+        {
+          "path": "tests/test_tis_amr_conservation.py",
+          "original_git_blob": "ac171901eb3636e88a9cb5bdf691a5396c13d3a9",
+          "original_sha256": "c747dbca2391df3278e784f856deec2c2f4f48e5a7bf32cef1275818e4dc6be6",
+          "current_sha256": "3135a3992b2b6f391e2bb2f17ed6bc138b0374bf9bc053f045b3b238f5a7fecc"
+        }
+      ]
+    }
+  },
+  "concurrent_main_reconciliation": {
+    "observed_main": "5b934ceaca8f2901494c11385592ca2726aedafe",
+    "observed_main_tree": "edcf05c6af35af6b768134d3e5f832750bbae6ce",
+    "deliveries": [
+      3987,
+      3988,
+      3989,
+      3990,
+      3991
+    ],
+    "top_level_directories_before": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "top_level_directories_after": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "scripts_tracked_before": 100,
+    "scripts_tracked_after": 98,
+    "original_assets": [
+      {
+        "old_path": "docs/gemm_sme_bf16.md",
+        "new_path": "docs/gemm_sme_bf16.md",
+        "original_git_blob": "341a68d91328099c9c047f3cce0068182c480fbb",
+        "original_sha256": "5ba6f52f1b99395f79e60d7482d86b64e6c81131c5cb72cdea9b69b1cfe90b82",
+        "current_sha256": "5ba6f52f1b99395f79e60d7482d86b64e6c81131c5cb72cdea9b69b1cfe90b82",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme_bf16/container_tests.json",
+        "new_path": "docs/evidence/gemm_sme_bf16/container_tests.json",
+        "original_git_blob": "7a7d0d34db5c789039db35c5b2a63f62265ff983",
+        "original_sha256": "91c701fdc2067256dab8360da90309b65689bfe4a5d9ebf93050bc2aacd2992f",
+        "current_sha256": "91c701fdc2067256dab8360da90309b65689bfe4a5d9ebf93050bc2aacd2992f",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme_bf16/experiment_plan.json",
+        "new_path": "docs/evidence/gemm_sme_bf16/experiment_plan.json",
+        "original_git_blob": "b79c8733f2225ad043aa43387d5d4ddbff761ac0",
+        "original_sha256": "58763afb09342cdf31e6b7711e674ffed57ead95e860a6e819d5c232962d5639",
+        "current_sha256": "58763afb09342cdf31e6b7711e674ffed57ead95e860a6e819d5c232962d5639",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme_bf16/jobs.json",
+        "new_path": "docs/evidence/gemm_sme_bf16/jobs.json",
+        "original_git_blob": "b465e306174479b596b80507853bc44be4a1d71d",
+        "original_sha256": "d368f6dc140da72ddfd4ffaf75d7642a00e8b82dabf699e7e723c59f075da228",
+        "current_sha256": "d368f6dc140da72ddfd4ffaf75d7642a00e8b82dabf699e7e723c59f075da228",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme_bf16/remote_blocker.json",
+        "new_path": "docs/evidence/gemm_sme_bf16/remote_blocker.json",
+        "original_git_blob": "61068ad72c8ef37789204867310528db28b71864",
+        "original_sha256": "9caad7c21c399c7a445a5804b3c672c998acca4012c3c9a9117ad4a4dc2afcb0",
+        "current_sha256": "9caad7c21c399c7a445a5804b3c672c998acca4012c3c9a9117ad4a4dc2afcb0",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+        "new_path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+        "original_git_blob": "d851b86e9b50231d1298ec567e7bd64ce1f3ed55",
+        "original_sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a",
+        "current_sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a",
+        "benchmark_owner": "campaign:suboff_accuracy_sp0_history"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/SP0_analysis.json",
+        "new_path": "docs/suboff_accuracy/SP0_analysis.json",
+        "original_git_blob": "a3ff5a54e6db48d69cd4b0452361b7212f49a2c3",
+        "original_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "current_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "benchmark_owner": "campaign:suboff_accuracy_sp0_history"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/SP0_inventory.json",
+        "new_path": "docs/suboff_accuracy/SP0_inventory.json",
+        "original_git_blob": "649bc35e194e1f8d471396675fdb22e07f64c9e7",
+        "original_sha256": "f975ccd1e9ba9036086af51564ad559a0b9b34f3c22275250eae58b3aba3b6d6",
+        "current_sha256": "f975ccd1e9ba9036086af51564ad559a0b9b34f3c22275250eae58b3aba3b6d6",
+        "benchmark_owner": "campaign:suboff_accuracy_sp0_history"
+      },
+      {
+        "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_state_precision_cpu.json",
+        "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_state_precision_cpu.json",
+        "original_git_blob": "92c3cc2a2b4fb95385215f9ba5fadeb9f27d9ce6",
+        "original_sha256": "674f08e9bf93ef38d77ddcb50d67fd4b36f68fbccf92358a4800feb60169085c",
+        "current_sha256": "674f08e9bf93ef38d77ddcb50d67fd4b36f68fbccf92358a4800feb60169085c",
+        "benchmark_owner": "campaign:TP-AMR-SPHERE-RE100-CD"
+      },
+      {
+        "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_reflux_accuracy_candidate_cpu.json",
+        "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_reflux_accuracy_candidate_cpu.json",
+        "original_git_blob": "b7cc5a4eec73372057175051e4264fc41870c3e0",
+        "original_sha256": "792686cc83c2d13f988f9526055ea63f325f4e9314997ac19bcd3d2d28eb235f",
+        "current_sha256": "792686cc83c2d13f988f9526055ea63f325f4e9314997ac19bcd3d2d28eb235f",
+        "benchmark_owner": "campaign:TP-AMR-SPHERE-RE100-CD"
+      }
+    ],
+    "package_data": {
+      "configuration": {
+        "old_path": "pyproject.toml",
+        "new_path": "pyproject.toml",
+        "original_git_blob": "e95c27e6dab65c406dbb90125a8dfa9dd9a471fd",
+        "original_sha256": "c5648b99bbf5ebd6baf5915168218ef30eb1e0ab563c76967ea45f037a0bc7a7",
+        "current_sha256": "b7704e74c44ac74e2b023f4eb935e7535c868aaec0ba28b12831a6f2058f1795"
+      },
+      "tracked_runtime_asset": {
+        "old_path": "src/tensorlbm/kernels/sme_bf16_gemm.c",
+        "new_path": "src/tensorlbm/kernels/sme_bf16_gemm.c",
+        "original_git_blob": "db5d7332b0c007c9e64d29e2a8d8acc66eed5c64",
+        "original_sha256": "e3f3cc1033d6909abcdc3a1d4b8cbe10941b74088d9811fc49deaa4a9185858d",
+        "current_sha256": "e3f3cc1033d6909abcdc3a1d4b8cbe10941b74088d9811fc49deaa4a9185858d"
+      },
+      "installed_path": "tensorlbm/kernels/sme_bf16_gemm.c",
+      "scope": "Package inclusion; Arm SME native runtime validation remains outstanding."
+    },
+    "formatting": {
+      "scope": "Ruff format, import ordering and unused test import cleanup. Executable AST parity verified against current main.",
+      "files": [
+        {
+          "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+          "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+          "original_git_blob": "63e97b79a6c6f73d68c9c12302e78ecd4fdd8237",
+          "original_sha256": "2bd218f8f5ddf22e3f0806397641ed38b24c4a3783026f9ec7879403093a8b78",
+          "current_sha256": "7c49989564d046aee86291e4ab66f749900209762f3a97816c5e04026d0e3525"
+        },
+        {
+          "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_reflux_precision.py",
+          "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_reflux_precision.py",
+          "original_git_blob": "605ab3bd472958c3c8e7d3a86064810a3ab87c5b",
+          "original_sha256": "e513bec140d9fa622feeee91758ce472097e5dc76214d0ffda24ccba0a047be4",
+          "current_sha256": "2b57942d36cd2ef9da92b33d6a86799edc38824b14251123c363f1568a4efbe3"
+        },
+        {
+          "old_path": "src/tensorlbm/amr_shell_contract.py",
+          "new_path": "src/tensorlbm/amr_shell_contract.py",
+          "original_git_blob": "8c8f9e74cd9617f74cc7a5756e0099b2c57e4ad4",
+          "original_sha256": "f22fc9751aa21fd98fc8c832aaafe9f0602eadfb3111e80e402b16d4db494dc0",
+          "current_sha256": "688e28efc7d3bd94a992b0f5bb96068c83775c612a79793f73fb7cbbb1869657"
+        },
+        {
+          "old_path": "src/tensorlbm/kinetic_flux_register.py",
+          "new_path": "src/tensorlbm/kinetic_flux_register.py",
+          "original_git_blob": "d4157b8cb365bc23f6c189e4c04686cf1bd541e1",
+          "original_sha256": "7b951fa7f81db11e1b239976ebf3eebfcc3a0d1012105a45e8e4eba182227464",
+          "current_sha256": "35659734087151ffd8fc3431cffb85b80fb5e59f3e6b3ecafa0d715ecb56e1f4"
+        },
+        {
+          "old_path": "src/tensorlbm/reflux_accuracy.py",
+          "new_path": "src/tensorlbm/reflux_accuracy.py",
+          "original_git_blob": "2e01c343abd3b7ef31b307fe32746d5e8b567e78",
+          "original_sha256": "b03699b1001ce2ccba956a511b21edfb273ee9e531e3e7a67ccea44b18a4e367",
+          "current_sha256": "ae818f71dcbd6ebbe6bc5c47a201d053e52f216bb4c428f1eadf1ed76ac4232c"
+        },
+        {
+          "old_path": "src/tensorlbm/static_block_amr.py",
+          "new_path": "src/tensorlbm/static_block_amr.py",
+          "original_git_blob": "6c2b4335337e997d2c75a811ea105226e1a4cdaa",
+          "original_sha256": "3fd329775f73f1befcc16a3333160c04dab57960b6d286a133287f9fc1556338",
+          "current_sha256": "380fb58421e354fcfe0d2c37720f58f96214b8ccfe5e1fe99e427a8143e947ca"
+        },
+        {
+          "old_path": "tests/test_theme_siteadapt_1229_1538_54_artifact_pack.py",
+          "new_path": "tests/test_theme_siteadapt_1229_1538_54_artifact_pack.py",
+          "original_git_blob": "49b37413c439fef69177d8a5c2ee2caf948443c9",
+          "original_sha256": "1daccbaff4d5e87283902e6cbc15f5851c5ddd8fdb1e918ffbea1b30f459d1ea",
+          "current_sha256": "c9889a3aaf20d98bb9818cd4f78889e8a12cd86881d7acd7fefa618fcc9804eb"
+        },
+        {
+          "old_path": "tests/test_tis_reflux_accuracy.py",
+          "new_path": "tests/test_tis_reflux_accuracy.py",
+          "original_git_blob": "1ed2d467fdb2aed9ebd26075946a7c80e080a12f",
+          "original_sha256": "09475f6996d249e8d784611651f6081ca8b2a2832a2bbb8677d10844f0caf3a3",
+          "current_sha256": "b63b7f87fd0bcb0e56011de5b4ba760f246a35066fdff35d01a59ab61d8c1ccf"
+        },
+        {
+          "old_path": "tests/test_tis_reflux_state_precision.py",
+          "new_path": "tests/test_tis_reflux_state_precision.py",
+          "original_git_blob": "7f12cb561af5a388a5a715d03d75d93e9dcf3791",
+          "original_sha256": "1bbdabc2334108b063a2beffc221c28325c0745c9da58f6cb87f5393dadade39",
+          "current_sha256": "816c392d00caf1853014027320c1ad5034d469b3d28f6a8404447168da08c6f2"
+        }
+      ]
+    },
+    "scientific_scope": "SP0 is an analysis of existing assets. AMR adds short-run diagnostics. The BF16 Arm native campaign and full-grid scientific acceptance have no pass claim."
+  },
+  "concurrent_sme_f64_review_intake": {
+    "pr": 3992,
+    "main_commit": "4a93c995ee9d45364f537a657c647653403036bc",
+    "main_tree": "fe5471b7b5e250ea554cd5a3a6ff46d606f819a4",
+    "benchmark_owner": "campaign:sme_f64_gemm_cpu_history",
+    "original_assets": [
+      {
+        "old_path": "docs/evidence/gemm_sme/review_evidence_recompute.json",
+        "new_path": "docs/evidence/gemm_sme/review_evidence_recompute.json",
+        "original_sha256": "46fb29bfcbbe19c6b9ceaaee887a1d03f95c12f17372be0bce539c13f1f49934",
+        "original_git_blob": "87a99f4e016e2419b093ab6be56ac4cd1e267d8c"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme/review_remote.json",
+        "new_path": "docs/evidence/gemm_sme/review_remote.json",
+        "original_sha256": "6bd6742f49cab510baa1eacd93724d9242d7c04508034824d08b3ef70098d5c3",
+        "original_git_blob": "1d10e358d7fbbc2fb582ddc14a57c3f51f043309"
+      },
+      {
+        "old_path": "docs/gemm_sme_cross_model_review.md",
+        "new_path": "docs/gemm_sme_cross_model_review.md",
+        "original_sha256": "dae8203ae554cb5390acd12812ccaed77f0f20af5faa1c98018bd071bea514c1",
+        "original_git_blob": "dd50737b10241b430b3fdf6e4bd027c1689dd149"
+      },
+      {
+        "old_path": "tools/review_sme_gemm.py",
+        "new_path": "tools/review_sme_gemm.py",
+        "original_sha256": "dd80410a3eb1f833ba0b14041253a9bbd585a32f27934136e1bea90804f40b53",
+        "original_git_blob": "741e7ad05dbf881d58734b8c4feace3ab79293cf"
+      }
+    ],
+    "scope": "Archived result recompute and queue-blocked native rerun. Historical application speed ratio remains below acceptance."
+  },
+  "concurrent_suboff_x11_intake": {
+    "pr": 3993,
+    "main_commit": "d80c68d1938656edce53eebcfe767677bf0ad011",
+    "main_tree": "9d58c4c7e83419cdcbcadd53d35424b766cd3da2",
+    "benchmark_owner": "campaign:suboff_ittc_form_factor_x11_history",
+    "original_assets": [
+      {
+        "old_path": "docs/suboff_accuracy/X11_ittc_form_factor.md",
+        "new_path": "docs/suboff_accuracy/X11_ittc_form_factor.md",
+        "original_sha256": "3155fddec1d6865c11c6dcdb0eb088d0b569c5af836f98080e9617bcfc26f65c",
+        "original_git_blob": "dde9ed2ec547ff4fe5a8a7ceab591aefc38aacc0"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/X11_review.md",
+        "new_path": "docs/suboff_accuracy/X11_review.md",
+        "original_sha256": "599d8f5f3c8730a0e3c94f38eec12069f6fe0195a8264b4700e361c867cbbce0",
+        "original_git_blob": "1f4232926b3772b1e93e30be5c9ba4b723d73d87"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/X11_ittc_form_factor_result.json",
+        "new_path": "docs/suboff_accuracy/X11_ittc_form_factor_result.json",
+        "original_sha256": "090874bb49a154f270c6cbc00a0ce540d515d83485bd487ff69be0799965df4c",
+        "original_git_blob": "ec2c762e9bfaf2e1120b9733a20ce255eaeafa71"
+      },
+      {
+        "old_path": "tools/suboff_accuracy/x11_ittc_form_factor.py",
+        "new_path": "tools/suboff_accuracy/x11_ittc_form_factor.py",
+        "original_sha256": "eac06b59c99fff116e3ff0c0ff150273985100501e85744cd89dced7274b51e7",
+        "original_git_blob": "473f3b0b08eaad234d5b8f5b4f26418a8f319479"
+      },
+      {
+        "old_path": "tools/suboff_accuracy/x11_test_ittc_form_factor.py",
+        "new_path": "tools/suboff_accuracy/x11_test_ittc_form_factor.py",
+        "original_sha256": "010d57a9588d1cdff1cba75b507f8dc23662d84d6ad9a1a9ebe4e998c14e2202",
+        "original_git_blob": "608d0b9f9acc14b2c82c9abf221fe98f2f5119bb"
+      }
+    ],
+    "scope": "Algebraic coefficient consistency with the recorded form factor and reference; no solver result or independent physical acceptance."
+  }
+}

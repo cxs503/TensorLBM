@@ -31,6 +31,15 @@ def _read(name: str):
     return json.loads((EVIDENCE / name).read_text(encoding="utf-8"))
 
 
+def test_replay_uses_the_case_owned_microbenchmark():
+    spec = importlib.util.spec_from_file_location("t08_regression_evidence_test", RUNNER_PATH)
+    assert spec is not None and spec.loader is not None
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    assert runner.BENCHMARK_PATH.parent == REPO / "benchmarks" / "t08_cpu_gemm_micro_history"
+    assert runner.BENCHMARK_PATH.is_file()
+
+
 def test_committed_run_files_validate():
     runs = sorted(EVIDENCE.glob("fresh_run_*.json")) + sorted(EVIDENCE.glob("noise_run_*.json"))
     assert runs, "the evidence bundle must contain real benchmark runs"

@@ -48,7 +48,9 @@ def _sha256(path: Path) -> str:
 
 def _write_json(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+    )
 
 
 def _read_json(path: Path) -> Any:
@@ -66,7 +68,11 @@ def _redact_error(text: str) -> str:
 
 
 def _finite_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(float(value))
+    )
 
 
 def _strict_nonnegative_int(value: Any) -> bool:
@@ -78,8 +84,10 @@ def _strict_positive_int(value: Any) -> bool:
 
 
 def _close(a: Any, b: Any, *, rel_tol: float = 1e-12, abs_tol: float = 1e-15) -> bool:
-    return _finite_number(a) and _finite_number(b) and math.isclose(
-        float(a), float(b), rel_tol=rel_tol, abs_tol=abs_tol
+    return (
+        _finite_number(a)
+        and _finite_number(b)
+        and math.isclose(float(a), float(b), rel_tol=rel_tol, abs_tol=abs_tol)
     )
 
 
@@ -227,9 +235,10 @@ def _run_command(
     timed_out = False
     proc: subprocess.CompletedProcess[str] | None
     try:
-        with stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open(
-            "w", encoding="utf-8"
-        ) as stderr:
+        with (
+            stdout_path.open("w", encoding="utf-8") as stdout,
+            stderr_path.open("w", encoding="utf-8") as stderr,
+        ):
             proc = subprocess.run(
                 cmd,
                 cwd=str(cwd),
@@ -483,7 +492,13 @@ def _base_arm(name: str, cd: float) -> dict[str, Any]:
             "fz_mean_tail": 0.0,
             "wetted_area_lu2": math.pi * 2.0 * 0.058343056589365005 * 60.0**2,
             "cd_tail": cd,
-            "sres_fx_mean_tail": cd * 0.5 * 0.06**2 * math.pi * 2.0 * 0.058343056589365005 * 60.0**2,
+            "sres_fx_mean_tail": cd
+            * 0.5
+            * 0.06**2
+            * math.pi
+            * 2.0
+            * 0.058343056589365005
+            * 60.0**2,
             "sres_vs_fx_tail_rel_diff": 0.0,
         },
     }
@@ -689,12 +704,20 @@ def _audit_result_impl(result: Any, *, evidence_dir: Path | None = None) -> dict
         reasons.append("config warm must be smaller than steps")
     if config.get("pin") not in {"none", "numa"}:
         reasons.append("config pin is invalid")
-    if not _finite_number(config.get("max_repeat_ratio_spread")) or float(config["max_repeat_ratio_spread"]) < 0.0:
+    if (
+        not _finite_number(config.get("max_repeat_ratio_spread"))
+        or float(config["max_repeat_ratio_spread"]) < 0.0
+    ):
         reasons.append("config max_repeat_ratio_spread is invalid")
     if _finite_number(config.get("ratio_min")) and _finite_number(config.get("ratio_max")):
         if float(config["ratio_min"]) > float(config["ratio_max"]):
             reasons.append("config ratio_min exceeds ratio_max")
-    for key in ("geometry_L_over_B_min", "geometry_L_over_B_max", "geometry_Cb_min", "geometry_Cb_max"):
+    for key in (
+        "geometry_L_over_B_min",
+        "geometry_L_over_B_max",
+        "geometry_Cb_min",
+        "geometry_Cb_max",
+    ):
         if not _finite_number(config.get(key)):
             reasons.append(f"config {key} is not finite")
     for prefix in ("geometry_L_over_B", "geometry_Cb"):
@@ -715,7 +738,11 @@ def _audit_result_impl(result: Any, *, evidence_dir: Path | None = None) -> dict
     if not _close(geometry.get("soft_production_max_abs_diff"), 0.0):
         reasons.append("geometry soft map does not match production mapping")
     grid = geometry.get("grid")
-    if not isinstance(grid, list) or len(grid) != 3 or not all(_strict_positive_int(v) for v in grid):
+    if (
+        not isinstance(grid, list)
+        or len(grid) != 3
+        or not all(_strict_positive_int(v) for v in grid)
+    ):
         reasons.append("geometry grid is invalid")
     if _finite_number(geometry.get("L_over_B")):
         if not (
@@ -761,8 +788,16 @@ def _audit_result_impl(result: Any, *, evidence_dir: Path | None = None) -> dict
         by_name = {a.get("arm"): a for a in arms if isinstance(a, dict)}
         soft = by_name.get("soft", {})
         hard = by_name.get("hard", {})
-        soft_cd = soft.get("analysis", {}).get("cd_tail") if isinstance(soft.get("analysis"), dict) else None
-        hard_cd = hard.get("analysis", {}).get("cd_tail") if isinstance(hard.get("analysis"), dict) else None
+        soft_cd = (
+            soft.get("analysis", {}).get("cd_tail")
+            if isinstance(soft.get("analysis"), dict)
+            else None
+        )
+        hard_cd = (
+            hard.get("analysis", {}).get("cd_tail")
+            if isinstance(hard.get("analysis"), dict)
+            else None
+        )
         if _finite_number(soft_cd) and _finite_number(hard_cd) and float(hard_cd) > 0.0:
             ratio = float(soft_cd) / float(hard_cd)
             ratios.append(ratio)
@@ -852,7 +887,9 @@ def run_mutation_audit() -> dict[str, Any]:
     add("timed_out_arm", lambda r: set_arm(r, "hard", "timed_out", True))
     add(
         "string_finite_flag",
-        lambda r: next(a for a in r["repeats"][0]["arms"] if a["arm"] == "soft")["sres"].__setitem__("finite", "true"),
+        lambda r: next(a for a in r["repeats"][0]["arms"] if a["arm"] == "soft")[
+            "sres"
+        ].__setitem__("finite", "true"),
     )
     add("cd_identity_mismatch", lambda r: set_analysis(r, "soft", "cd_tail", 2.0))
     add("tail_row_count_mismatch", lambda r: set_analysis(r, "hard", "n_tail_rows", 5))
@@ -887,7 +924,9 @@ def run_mutation_audit() -> dict[str, Any]:
         "rejected": rejected,
         "missed": len(records) - rejected,
         "records": records,
-        "verdict": "PASS" if baseline_verdict["verdict"] == "PASS" and rejected == len(records) else "FAIL",
+        "verdict": "PASS"
+        if baseline_verdict["verdict"] == "PASS" and rejected == len(records)
+        else "FAIL",
     }
 
 
@@ -936,7 +975,9 @@ def reproduce_legacy_defects() -> dict[str, Any]:
     legacy_error = ""
     started = time.perf_counter()
     try:
-        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=0.05, check=False)
+        subprocess.run(
+            cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=0.05, check=False
+        )
     except subprocess.TimeoutExpired as exc:
         legacy_timeout_escaped = True
         legacy_error = type(exc).__name__
@@ -958,7 +999,9 @@ def reproduce_legacy_defects() -> dict[str, Any]:
             "legacy_error": legacy_error,
             "legacy_wall_s": float(legacy_wall_s),
             "hardened_timed_out": bool(hardened_timed_out),
-            "hardened_returncode": 124 if hardened_timed_out else int(proc.returncode if proc else 1),
+            "hardened_returncode": 124
+            if hardened_timed_out
+            else int(proc.returncode if proc else 1),
             "hardened_wall_s": float(hardened_wall_s),
             "reproduced": legacy_timeout_escaped and hardened_timed_out and proc is None,
         }
@@ -997,14 +1040,22 @@ def _validate_run_args(args: argparse.Namespace) -> dict[str, Any]:
     }
     if config["steps"] <= 0 or config["warm"] < 0 or config["warm"] >= config["steps"]:
         raise ValueError("require steps > 0 and 0 <= warm < steps")
-    if config["log_every"] <= 0 or config["P"] <= 0 or config["threads"] <= 0 or config["repeats"] <= 0:
+    if (
+        config["log_every"] <= 0
+        or config["P"] <= 0
+        or config["threads"] <= 0
+        or config["repeats"] <= 0
+    ):
         raise ValueError("log_every, P, threads, and repeats must be positive")
     for key in ("L", "re", "u_in", "eps", "max_tail_cv", "ratio_min", "ratio_max"):
         if not _finite_number(config[key]) or float(config[key]) <= 0.0:
             raise ValueError(f"{key} must be finite and positive")
     if config["ratio_min"] > config["ratio_max"]:
         raise ValueError("ratio_min must not exceed ratio_max")
-    if not _finite_number(config["max_repeat_ratio_spread"]) or config["max_repeat_ratio_spread"] < 0.0:
+    if (
+        not _finite_number(config["max_repeat_ratio_spread"])
+        or config["max_repeat_ratio_spread"] < 0.0
+    ):
         raise ValueError("max_repeat_ratio_spread must be finite and non-negative")
     if args.timeout <= 0:
         raise ValueError("timeout must be positive")
@@ -1123,7 +1174,11 @@ def main(argv: list[str] | None = None) -> int:
         with tempfile.TemporaryDirectory(prefix="geometry-audit-") as tmp:
             _soft, _hard, stats = build_weights(args.L, args.eps, Path(tmp))
         config = _base_config()
-        expected_grid = [int(round(2.1 * args.L)), int(round(2.1 * args.L)), int(round(6.0 * args.L))]
+        expected_grid = [
+            int(round(2.1 * args.L)),
+            int(round(2.1 * args.L)),
+            int(round(6.0 * args.L)),
+        ]
         checks = {
             "grid_matches_L_scaling": stats["grid"] == expected_grid,
             "L_over_B_in_range": float(config["geometry_L_over_B_min"])

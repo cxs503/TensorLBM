@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-BENCHMARK = ROOT / "benchmarks" / "theme_siteadapt_t08_micro.py"
+BENCHMARK = ROOT / "benchmarks" / "t08_cpu_gemm_micro_history" / "theme_siteadapt_t08_micro.py"
 AUDIT_SCRIPT = ROOT / "tools" / "theme_siteadapt_1229_1733_34_t08_audit.py"
 
 
@@ -82,7 +82,10 @@ def test_predeclared_single_point_mutations_are_caught(
         assert result["baseline"]["error"], name
     else:
         summary = result["baseline"]["summary"]
-        assert summary["all_numerical_gates_passed"] is False or summary["duration_within_budget"] is False
+        assert (
+            summary["all_numerical_gates_passed"] is False
+            or summary["duration_within_budget"] is False
+        )
 
 
 def test_report_hash_is_content_addressed(baseline):

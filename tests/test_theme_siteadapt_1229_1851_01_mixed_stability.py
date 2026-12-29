@@ -51,9 +51,11 @@ def test_single_step_operator_error_bound(lattice, n, steps, tau):
     result = _result(lattice, n, steps, tau)
     for route in ("mixed_bf16", "mixed_bf16_conservative"):
         err = result["rows"][route]["single_step_op_rel_err"]
-        assert err <= SINGLE_STEP_BOUND, (
-            "%s %s single-step op error %.3e exceeds bound %.3e"
-            % (lattice, route, err, SINGLE_STEP_BOUND)
+        assert err <= SINGLE_STEP_BOUND, "%s %s single-step op error %.3e exceeds bound %.3e" % (
+            lattice,
+            route,
+            err,
+            SINGLE_STEP_BOUND,
         )
         assert single_step_ok(result, route)
     # sanity: the FP32 GEMM route is far below the BF16 bound (isolates that
@@ -98,6 +100,5 @@ def test_plain_mixed_route_is_not_long_term_stable(lattice, n, steps, tau):
     nu_eff = row.get("effective_viscosity")
     assert nu_eff is not None
     assert nu_eff < 0.5 * result["viscosity"], (
-        "plain mixed nu_eff %.5f not far below target %.5f"
-        % (nu_eff, result["viscosity"])
+        "plain mixed nu_eff %.5f not far below target %.5f" % (nu_eff, result["viscosity"])
     )

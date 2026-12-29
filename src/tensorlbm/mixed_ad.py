@@ -6,7 +6,6 @@ import torch
 import torch.nn.functional as F
 from torch.autograd.function import once_differentiable
 
-
 try:
     torch.is_autocast_enabled("cpu")
 except TypeError:  # PyTorch 2.0-2.3 expose device-specific CPU/CUDA queries.

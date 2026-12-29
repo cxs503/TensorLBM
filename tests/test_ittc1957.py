@@ -9,9 +9,9 @@ Tests cover:
 
 from __future__ import annotations
 
-import math
-import pytest
 from decimal import Decimal, getcontext
+
+import pytest
 
 from tensorlbm.ittc1957 import (
     cf_ittc1957,
@@ -58,12 +58,15 @@ class TestCfIttc1957:
 class TestCtFromCf:
     """Test ct_from_cf and k_from_ct_cf round-trip."""
 
-    @pytest.mark.parametrize("cf, k, ca", [
-        (0.003, 0.15, 0.0),
-        (0.0025, 0.20, 0.0004),
-        (0.004, 0.10, 0.0),
-        (0.0015, 0.25, 0.0004),
-    ])
+    @pytest.mark.parametrize(
+        "cf, k, ca",
+        [
+            (0.003, 0.15, 0.0),
+            (0.0025, 0.20, 0.0004),
+            (0.004, 0.10, 0.0),
+            (0.0015, 0.25, 0.0004),
+        ],
+    )
     def test_roundtrip(self, cf: float, k: float, ca: float):
         """C_T -> (1+k) -> C_T should be identity."""
         ct = ct_from_cf(cf, k, ca)

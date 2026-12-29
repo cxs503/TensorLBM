@@ -53,9 +53,7 @@ def run_accounting_case(f0, ref_grad: float, segment: int, steps: int):
         )
         names = result.extra["checkpoint_file_names"]
         sizes = [os.path.getsize(os.path.join(directory, name)) for name in names]
-        plan = diff3d.checkpoint_disk_plan(
-            int(f0.shape[-1]), steps, segment, dtype=torch.float64
-        )
+        plan = diff3d.checkpoint_disk_plan(int(f0.shape[-1]), steps, segment, dtype=torch.float64)
         row = {
             "segment": segment,
             "checkpoint_count": result.checkpoints,
@@ -85,9 +83,7 @@ def run_foreign_cleanup(f0, steps: int):
         before = foreign_files()
         for name, payload in before.items():
             (Path(directory) / name).write_bytes(payload)
-        diff3d.checkpointed_gradient(
-            f0, 0.8, steps, segment=2, ckpt_dir=directory, cleanup=True
-        )
+        diff3d.checkpointed_gradient(f0, 0.8, steps, segment=2, ckpt_dir=directory, cleanup=True)
         after = {name: (Path(directory) / name).read_bytes() for name in before}
         remaining = sorted(os.listdir(directory))
     return {
@@ -165,8 +161,7 @@ def verify(payload: dict) -> dict:
             row["gradient_relative_error"] for row in payload["rows"]
         ),
         "foreign_files_preserved": normal["preserved_count"] + failure["preserved_count"],
-        "created_residuals": normal["created_residual_count"]
-        + failure["created_residual_count"],
+        "created_residuals": normal["created_residual_count"] + failure["created_residual_count"],
     }
 
 

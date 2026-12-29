@@ -11,10 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL_PATH = ROOT / "tools/theme-adapp-1229-2143-29_suboff_saved_bytes_audit.py"
-RESULT_PATH = (
-    ROOT
-    / "docs/theme-adapp-1229-2143-29/theme-adapp-1229-2143-29_results.json"
-)
+RESULT_PATH = ROOT / "docs/theme-adapp-1229-2143-29/theme-adapp-1229-2143-29_results.json"
 
 
 def _load_tool():

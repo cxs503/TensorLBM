@@ -103,9 +103,7 @@ def test_validate_report_accepts_valid() -> None:
         (lambda r: r["gemm"][0]["rows"][0].update(median_ms=-1.0), "non-negative"),
         (lambda r: r["gemm"][0]["rows"][0].update(median_ms=float("nan")), "finite"),
         (
-            lambda r: r["gemm"][0]["rows"][0].update(
-                min_ms=2.0, median_ms=1.0, max_ms=1.5
-            ),
+            lambda r: r["gemm"][0]["rows"][0].update(min_ms=2.0, median_ms=1.0, max_ms=1.5),
             "min/median/max ordering",
         ),
         (

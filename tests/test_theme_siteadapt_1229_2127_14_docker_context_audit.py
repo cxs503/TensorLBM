@@ -9,7 +9,9 @@ from pathlib import Path
 
 import pytest
 
-TOOL_PATH = Path(__file__).parents[1] / "tools" / "theme-siteadapt-1229-2127-14_docker_context_audit.py"
+TOOL_PATH = (
+    Path(__file__).parents[1] / "tools" / "theme-siteadapt-1229-2127-14_docker_context_audit.py"
+)
 SPEC = importlib.util.spec_from_file_location("docker_context_audit", TOOL_PATH)
 assert SPEC is not None and SPEC.loader is not None
 AUDIT = importlib.util.module_from_spec(SPEC)

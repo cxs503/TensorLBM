@@ -1,0 +1,19 @@
+{
+  "scope": "Archived VJP timing and RAM checkpoint report from m36052. The recorded measurements retain their original execution scope.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme_adapp_1229-1646-04_vjp_overhead.py",
+    "src/tensorlbm/diff3d_opt.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/architecture/migrations/m36052-tmp-root-retirement-2026-12-30.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/evidence/m36052/report.json"
+  ],
+  "evidence": []
+}

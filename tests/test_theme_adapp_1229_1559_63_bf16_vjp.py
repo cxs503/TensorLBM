@@ -122,8 +122,7 @@ def test_rollout_acceptance_and_long_gradient_stability(rollout_result):
         assert item["split_bf16_fp64_grad_relative_l2"] <= 0.05
         assert item["split_bf16_fp32_grad_relative_l2"] <= 0.05
         assert all(
-            diag["grad_finite"] and diag["final_finite"]
-            for diag in item["diagnostics"].values()
+            diag["grad_finite"] and diag["final_finite"] for diag in item["diagnostics"].values()
         )
 
 
@@ -131,7 +130,10 @@ def test_single_bf16_fails_preregistered_40_step_limit_but_split_passes(rollout_
     final = rollout_result["checkpoints"][-1]
     assert final["single_bf16_fp64_grad_relative_l2"] > 0.05
     assert final["split_bf16_fp64_grad_relative_l2"] <= 0.05
-    assert final["split_bf16_fp64_grad_relative_l2"] < final["single_bf16_fp64_grad_relative_l2"] / 100.0
+    assert (
+        final["split_bf16_fp64_grad_relative_l2"]
+        < final["single_bf16_fp64_grad_relative_l2"] / 100.0
+    )
 
 
 def test_rollout_preserves_mass_and_momentum(rollout_result):

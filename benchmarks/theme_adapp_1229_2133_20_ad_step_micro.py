@@ -89,9 +89,7 @@ def _exact_keys(value: object, expected: set[str], path: str) -> dict[str, Any]:
 
 
 def _git_sha() -> str | None:
-    proc = subprocess.run(
-        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
-    )
+    proc = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     value = proc.stdout.strip()
     if proc.returncode == 0 and len(value) == 40 and all(c in "0123456789abcdef" for c in value):
         return value
@@ -131,9 +129,7 @@ def _make_inputs(grid: int, seed: int) -> dict[str, torch.Tensor]:
         torch.randn((grid, grid, grid), dtype=torch.float64, generator=generator) * 0.35
     )
     cotangent = torch.randn(shape, dtype=torch.float64, generator=generator)
-    weight_direction = torch.randn(
-        (grid, grid, grid), dtype=torch.float64, generator=generator
-    )
+    weight_direction = torch.randn((grid, grid, grid), dtype=torch.float64, generator=generator)
     return {
         "f": f,
         "tau": tau,
@@ -257,20 +253,14 @@ def _directional_fd(
                 inputs["cotangent"],
             )
         else:
-            plus = _forward_loss(
-                workload_id, inputs["f"], plus_tau, None, inputs["cotangent"]
-            )
-            minus = _forward_loss(
-                workload_id, inputs["f"], minus_tau, None, inputs["cotangent"]
-            )
+            plus = _forward_loss(workload_id, inputs["f"], plus_tau, None, inputs["cotangent"])
+            minus = _forward_loss(workload_id, inputs["f"], minus_tau, None, inputs["cotangent"])
         fd = float((plus - minus) / (2.0 * step))
     denominator = max(abs(ad), abs(fd), 1e-30)
     return ad, fd, abs(ad - fd) / denominator
 
 
-def _correctness_row(
-    workload_id: str, inputs: dict[str, torch.Tensor]
-) -> dict[str, object]:
+def _correctness_row(workload_id: str, inputs: dict[str, torch.Tensor]) -> dict[str, object]:
     implementation, geometry, _ = _workload_parts(workload_id)
     if implementation != "gemm":
         raise ValueError("correctness rows are only defined for GEMM workloads")
@@ -279,9 +269,7 @@ def _correctness_row(
     with torch.no_grad():
         reference = _forward_output(reference_id, inputs["f"], inputs["tau"], weight)
         candidate = _forward_output(workload_id, inputs["f"], inputs["tau"], weight)
-        perturbed = _forward_output(
-            workload_id, inputs["f"], inputs["tau"] * 1.01, weight
-        )
+        perturbed = _forward_output(workload_id, inputs["f"], inputs["tau"] * 1.01, weight)
     forward_error = _relative_max_error(candidate, reference)
     negative_control = _relative_max_error(perturbed, reference)
     ad, fd, fd_error = _directional_fd(workload_id, inputs, step=FD_STEP)
@@ -385,9 +373,9 @@ def _attach_controls(workloads: list[dict[str, object]]) -> None:
 
 
 def _canonical_sha256(report: dict[str, object]) -> str:
-    payload = json.dumps(
-        report, sort_keys=True, separators=(",", ":"), allow_nan=False
-    ).encode("utf-8")
+    payload = json.dumps(report, sort_keys=True, separators=(",", ":"), allow_nan=False).encode(
+        "utf-8"
+    )
     return hashlib.sha256(payload).hexdigest()
 
 
@@ -452,16 +440,10 @@ def _validate_timing(value: object, samples: list[float], path: str) -> None:
     for key in ("median_ms", "min_ms", "max_ms"):
         if not _positive_number(timing[key]):
             raise ValueError(f"{path}.{key} must be finite and positive")
-    if not (
-        float(timing["min_ms"])
-        <= float(timing["median_ms"])
-        <= float(timing["max_ms"])
-    ):
+    if not (float(timing["min_ms"]) <= float(timing["median_ms"]) <= float(timing["max_ms"])):
         raise ValueError(f"{path} min/median/max ordering is invalid")
     expected_median = float(statistics.median(samples))
-    if not math.isclose(
-        float(timing["median_ms"]), expected_median, rel_tol=1e-12, abs_tol=0.0
-    ):
+    if not math.isclose(float(timing["median_ms"]), expected_median, rel_tol=1e-12, abs_tol=0.0):
         raise ValueError(f"{path}.median_ms is inconsistent with samples")
     if float(timing["min_ms"]) != float(min(samples)) or float(timing["max_ms"]) != float(
         max(samples)
@@ -484,13 +466,16 @@ def _validate_regression(value: object) -> None:
         },
         "regression",
     )
-    if not isinstance(regression["baseline_sha256"], str) or len(
-        regression["baseline_sha256"]
-    ) != 64 or any(c not in "0123456789abcdef" for c in regression["baseline_sha256"]):
+    if (
+        not isinstance(regression["baseline_sha256"], str)
+        or len(regression["baseline_sha256"]) != 64
+        or any(c not in "0123456789abcdef" for c in regression["baseline_sha256"])
+    ):
         raise ValueError("regression.baseline_sha256 must be a SHA256 hex digest")
-    if not _positive_number(regression["max_allowed_ratio"]) or float(
-        regression["max_allowed_ratio"]
-    ) <= 1.0:
+    if (
+        not _positive_number(regression["max_allowed_ratio"])
+        or float(regression["max_allowed_ratio"]) <= 1.0
+    ):
         raise ValueError("regression.max_allowed_ratio must be greater than one")
     if type(regression["compatible"]) is not bool or type(regression["passed"]) is not bool:
         raise ValueError("regression compatible/passed must be boolean")
@@ -499,7 +484,11 @@ def _validate_regression(value: object) -> None:
     if regression["compatible"]:
         if regression["reason"] is not None:
             raise ValueError("compatible regression must have null reason")
-        expected = {(workload, phase) for workload in WORKLOAD_IDS for phase in ("forward", "backward", "total")}
+        expected = {
+            (workload, phase)
+            for workload in WORKLOAD_IDS
+            for phase in ("forward", "backward", "total")
+        }
         seen: set[tuple[str, str]] = set()
         for index, row in enumerate(regression["rows"]):
             item = _exact_keys(
@@ -521,12 +510,8 @@ def _validate_regression(value: object) -> None:
             for field in ("baseline_median_ms", "candidate_median_ms", "ratio"):
                 if not _positive_number(item[field]):
                     raise ValueError(f"regression row {field} must be finite and positive")
-            expected_ratio = float(item["candidate_median_ms"]) / float(
-                item["baseline_median_ms"]
-            )
-            if not math.isclose(
-                float(item["ratio"]), expected_ratio, rel_tol=1e-12, abs_tol=0.0
-            ):
+            expected_ratio = float(item["candidate_median_ms"]) / float(item["baseline_median_ms"])
+            if not math.isclose(float(item["ratio"]), expected_ratio, rel_tol=1e-12, abs_tol=0.0):
                 raise ValueError("regression row ratio is inconsistent")
             expected_pass = expected_ratio <= float(regression["max_allowed_ratio"])
             if item["passed"] is not expected_pass:
@@ -600,7 +585,13 @@ def validate_report(report: object) -> None:
         raise ValueError("config.seed must be an integer")
     if not _is_int(config["threads"]) or int(config["threads"]) < 1:
         raise ValueError("config.threads must be a positive integer")
-    for key in ("max_duration_s", "max_regression_ratio", "forward_tolerance", "fd_step", "fd_tolerance"):
+    for key in (
+        "max_duration_s",
+        "max_regression_ratio",
+        "forward_tolerance",
+        "fd_step",
+        "fd_tolerance",
+    ):
         if not _positive_number(config[key]):
             raise ValueError(f"config.{key} must be finite and positive")
     if float(config["max_regression_ratio"]) <= 1.0:
@@ -674,9 +665,9 @@ def validate_report(report: object) -> None:
             ):
                 raise ValueError(f"{workload_id} total sample must equal forward + backward")
         for phase in ("forward", "backward", "total"):
-            expected_mlups = float(config["cells"]) / (
-                float(item[f"{phase}_ms"]["median_ms"]) / 1000.0
-            ) / 1e6
+            expected_mlups = (
+                float(config["cells"]) / (float(item[f"{phase}_ms"]["median_ms"]) / 1000.0) / 1e6
+            )
             if not _positive_number(item[f"{phase}_mlups"]) or not math.isclose(
                 float(item[f"{phase}_mlups"]), expected_mlups, rel_tol=1e-12, abs_tol=0.0
             ):
@@ -760,7 +751,11 @@ def validate_report(report: object) -> None:
             raise ValueError("correctness forward tolerance does not match config")
         if item["fd_step"] != config["fd_step"] or item["fd_tolerance"] != config["fd_tolerance"]:
             raise ValueError("correctness FD settings do not match config")
-        for key in ("forward_relative_max_error", "directional_relative_error", "negative_control_relative_difference"):
+        for key in (
+            "forward_relative_max_error",
+            "directional_relative_error",
+            "negative_control_relative_difference",
+        ):
             if not _nonnegative_number(item[key]):
                 raise ValueError(f"correctness.{key} must be finite and non-negative")
         for key in ("directional_ad", "directional_fd"):
@@ -775,8 +770,7 @@ def validate_report(report: object) -> None:
         ):
             raise ValueError("correctness fd_pass is inconsistent")
         if item["negative_control_pass"] is not (
-            float(item["negative_control_relative_difference"])
-            > float(item["forward_tolerance"])
+            float(item["negative_control_relative_difference"]) > float(item["forward_tolerance"])
         ):
             raise ValueError("correctness negative_control_pass is inconsistent")
     if set(correctness_ids) != set(GEMM_WORKLOAD_IDS):
@@ -798,9 +792,9 @@ def validate_report(report: object) -> None:
         },
         "summary",
     )
-    if summary["workload_count"] != len(WORKLOAD_IDS) or summary[
-        "gemm_workload_count"
-    ] != len(GEMM_WORKLOAD_IDS):
+    if summary["workload_count"] != len(WORKLOAD_IDS) or summary["gemm_workload_count"] != len(
+        GEMM_WORKLOAD_IDS
+    ):
         raise ValueError("summary workload counts are invalid")
     if not _positive_number(summary["duration_s"]):
         raise ValueError("summary.duration_s must be finite and positive")
@@ -930,9 +924,7 @@ def run_benchmark(
         "regression": None,
     }
     if baseline is not None:
-        report["regression"] = compare_to_baseline(
-            report, baseline, max_ratio=max_regression_ratio
-        )
+        report["regression"] = compare_to_baseline(report, baseline, max_ratio=max_regression_ratio)
         report["summary"]["all_gates_passed"] = bool(
             report["summary"]["all_gates_passed"] and report["regression"]["passed"]
         )
@@ -1004,9 +996,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--git-sha", default=None)
     parser.add_argument("--max-duration", type=float, default=DEFAULT_MAX_DURATION_S)
     parser.add_argument("--baseline", type=Path, default=None)
-    parser.add_argument(
-        "--max-regression-ratio", type=float, default=DEFAULT_MAX_REGRESSION_RATIO
-    )
+    parser.add_argument("--max-regression-ratio", type=float, default=DEFAULT_MAX_REGRESSION_RATIO)
     args = parser.parse_args(argv)
 
     baseline = None
@@ -1025,9 +1015,7 @@ def main(argv: list[str] | None = None) -> int:
         baseline=baseline,
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(
-        json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
-    )
+    args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     if args.markdown_out is not None:
         args.markdown_out.parent.mkdir(parents=True, exist_ok=True)
         args.markdown_out.write_text(render_markdown(report), encoding="utf-8")

@@ -18,11 +18,7 @@ import tensorlbm.linalg_safe as linalg_safe
 from tensorlbm.linalg_safe import inverse_f64
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = (
-    ROOT
-    / "benchmarks"
-    / "theme_siteadapt_1229_2009_64_inverse_residual_audit.py"
-)
+SCRIPT = ROOT / "benchmarks" / "theme_siteadapt_1229_2009_64_inverse_residual_audit.py"
 SPEC = importlib.util.spec_from_file_location("inverse_residual_audit", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 audit = importlib.util.module_from_spec(SPEC)
@@ -58,9 +54,7 @@ def test_two_sided_gate_rejects_garbage_backend_candidate(
     monkeypatch.setattr(
         torch.linalg,
         "inv",
-        lambda value, **kwargs: torch.tensor(
-            audit.FIXED_GARBAGE_INVERSE, dtype=torch.float64
-        ),
+        lambda value, **kwargs: torch.tensor(audit.FIXED_GARBAGE_INVERSE, dtype=torch.float64),
     )
     monkeypatch.setattr(
         np.linalg,

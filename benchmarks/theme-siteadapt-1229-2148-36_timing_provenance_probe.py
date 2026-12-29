@@ -11,10 +11,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSER = ROOT / "examples" / "suboff_multinode_fast" / "analyse_ladder.py"
@@ -106,7 +106,9 @@ def main(argv: list[str] | None = None) -> int:
             "result": result,
         }
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        args.output.write_text(
+            json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
         print(
             json.dumps(
                 {

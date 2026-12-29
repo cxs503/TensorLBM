@@ -4,8 +4,7 @@ from typing import Any, Callable, cast
 
 import torch
 
-from ._collision_primitives import trt_relax, regularized_relax, mrt_relax
-
+from ._collision_primitives import mrt_relax, regularized_relax, trt_relax
 from .boundaries import (
     apply_antibb_channel_boundaries,
     apply_simple_channel_boundaries,
@@ -13,8 +12,10 @@ from .boundaries import (
     cylinder_mask,
     make_channel_wall_mask,
 )
-from .d2q9 import C, _c_on, _w_for, _w_on, equilibrium, macroscopic
+from .d2q9 import C, _c_on, _w_for, equilibrium, macroscopic
+from .d2q9 import _w_on as _w_on
 from .input_contract import check_relaxation_time
+from .registry import capability
 
 OPPOSITE_2D = torch.tensor([0, 3, 4, 1, 2, 7, 8, 5, 6], dtype=torch.int64)
 
@@ -86,9 +87,6 @@ def _relaxation_time(tau: float | torch.Tensor, *, where: str) -> float | torch.
         # to the caller"); callers that hand in a tensor tau own its range.
         return tau
     return check_relaxation_time(tau, where=where)
-
-
-from .registry import capability
 
 
 @capability(
@@ -272,9 +270,6 @@ def collide_bgk_matmul(f: torch.Tensor, tau: float) -> torch.Tensor:
     return f * (1.0 - inv_tau) + feq * inv_tau
 
 
-from .registry import capability
-
-
 @capability(
     id="lbm.collision.mrt.d2q9",
     kind="collision",
@@ -370,7 +365,7 @@ def collide_mrt(
         s_mat[8] = 1.0 / tau_field
         rates = s_mat.reshape(9, -1)
     if fused:
-        from ._collision_primitives import mrt_relaxation_matrix, mrt_relax_fused
+        from ._collision_primitives import mrt_relax_fused, mrt_relaxation_matrix
 
         return mrt_relax_fused(f, feq, mrt_relaxation_matrix(matrix, matrix_inv, rates))
     return mrt_relax(f, feq, matrix, matrix_inv, rates)

@@ -8,9 +8,12 @@ from pathlib import Path
 
 import pytest
 
-
-_TOOL_PATH = Path(__file__).resolve().parents[1] / "tools" / "theme_adapp_1229_2112_06_bf16_long_horizon.py"
-_SPEC = importlib.util.spec_from_file_location("theme_adapp_1229_2112_06_bf16_long_horizon", _TOOL_PATH)
+_TOOL_PATH = (
+    Path(__file__).resolve().parents[1] / "tools" / "theme_adapp_1229_2112_06_bf16_long_horizon.py"
+)
+_SPEC = importlib.util.spec_from_file_location(
+    "theme_adapp_1229_2112_06_bf16_long_horizon", _TOOL_PATH
+)
 assert _SPEC is not None and _SPEC.loader is not None
 _TOOL = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_TOOL)
@@ -84,7 +87,9 @@ def test_triple_split_recovers_long_horizon_gradient(result):
 def test_single_bf16_negative_control_fails_by_step_40(result):
     at_40 = [case for case in result["cases"] if case["steps"] == 40]
     assert len(at_40) == 3
-    assert all(case["relative_l2"]["single_bf16_fp64"] > _TOOL.SINGLE_CONTROL_LIMIT for case in at_40)
+    assert all(
+        case["relative_l2"]["single_bf16_fp64"] > _TOOL.SINGLE_CONTROL_LIMIT for case in at_40
+    )
     assert result["summary"]["single_bf16_first_control_failure_step"] == 40
 
 

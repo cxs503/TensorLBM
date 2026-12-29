@@ -166,12 +166,8 @@ def test_report_validator_accepts_reproduced_micro_report(
         lambda report: report["families"]["near_correlated"].__setitem__(
             "worst_singular_error_case", None
         ),
-        lambda report: report["families"]["random_full"].__setitem__(
-            "first_sweep_cap_case", None
-        ),
-        lambda report: report["targeted_boundary"]["rows"][0].__setitem__(
-            "name", "changed"
-        ),
+        lambda report: report["families"]["random_full"].__setitem__("first_sweep_cap_case", None),
+        lambda report: report["targeted_boundary"]["rows"][0].__setitem__("name", "changed"),
         lambda report: report["targeted_boundary"].__setitem__("rank_mismatches", 0),
     ],
 )
@@ -188,9 +184,7 @@ def test_report_validator_rejects_non_finite_error(
     micro_report: dict[str, object],
 ) -> None:
     changed = copy.deepcopy(micro_report)
-    changed["families"]["random_full"][
-        "max_singular_relative_error_resolved"
-    ] = float("nan")
+    changed["families"]["random_full"]["max_singular_relative_error_resolved"] = float("nan")
     with pytest.raises(ValueError):
         audit.validate_report(changed)
 

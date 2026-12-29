@@ -125,4 +125,4 @@ def re_from_cf(cf: Number) -> float:
     if cf >= 0.075:
         raise ValueError(f"C_F must be < 0.075, got {cf}")
     exponent = 2.0 + math.sqrt(0.075 / cf)
-    return 10.0 ** exponent
+    return 10.0**exponent

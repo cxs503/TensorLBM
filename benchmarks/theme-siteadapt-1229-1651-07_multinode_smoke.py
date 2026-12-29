@@ -13,9 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-_FX_PATTERN = re.compile(
-    r"FX step=(\d+) fx=([^\s]+) fy=([^\s]+) fz=([^\s]+)"
-)
+_FX_PATTERN = re.compile(r"FX step=(\d+) fx=([^\s]+) fy=([^\s]+) fz=([^\s]+)")
 
 
 def _parse_output(text: str) -> tuple[list[dict[str, Any]], list[dict[str, float]]]:
@@ -67,7 +65,9 @@ def _summarise_run(
 ) -> tuple[dict[str, Any], list[dict[str, float]]]:
     records, forces = _parse_output(completed.stdout)
     finite_all = bool(records) and all(record.get("finite") is True for record in records)
-    steps_complete = bool(records) and all(record.get("steps_done") == expected_steps for record in records)
+    steps_complete = bool(records) and all(
+        record.get("steps_done") == expected_steps for record in records
+    )
     summary = {
         "name": name,
         "command": command,
@@ -185,7 +185,11 @@ def main(argv: list[str] | None = None) -> int:
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"passed": passed, "max_relative_fx_deviation": result["max_relative_fx_deviation"]}))
+    print(
+        json.dumps(
+            {"passed": passed, "max_relative_fx_deviation": result["max_relative_fx_deviation"]}
+        )
+    )
     return 0 if passed else 1
 
 

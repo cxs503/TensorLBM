@@ -4,14 +4,10 @@ from __future__ import annotations
 
 import copy
 import json
-import sys
 from pathlib import Path
 
 import pytest
 import torch
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 
 import tensorlbm.gemm_step as gemm_step
 from tensorlbm.gemm_step import differentiable_step_gemm
@@ -29,6 +25,7 @@ from tools.theme_adapp_1229_2015_66_fluid_weight_contract import (
     verify_payload,
 )
 
+ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/evidence/theme_adapp_1229_2015_66/results.json"
 PRE_FIX_EVIDENCE = ROOT / "docs/evidence/theme_adapp_1229_2015_66/pre_fix_results.json"
 
@@ -128,7 +125,9 @@ def test_pre_fix_capture_is_failure_closed_evidence() -> None:
 
 def test_pre_fix_capture_matches_post_fix_legacy_emulation(payload: dict) -> None:
     pre_fix = json.loads(PRE_FIX_EVIDENCE.read_text(encoding="utf-8"))
-    assert [row["name"] for row in pre_fix["invalid"]] == [row["name"] for row in payload["invalid"]]
+    assert [row["name"] for row in pre_fix["invalid"]] == [
+        row["name"] for row in payload["invalid"]
+    ]
     for before, after in zip(pre_fix["valid"], payload["valid"], strict=True):
         assert before["name"] == after["name"]
         assert before["current_sha256"] == after["legacy_emulated_sha256"]

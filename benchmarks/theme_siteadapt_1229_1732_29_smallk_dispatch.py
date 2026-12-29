@@ -188,7 +188,9 @@ def _fallback_rows() -> list[dict[str, object]]:
     return rows
 
 
-def _timing_row(shape: tuple[int, int, int], seed: int, repeats: int, iterations: int) -> dict[str, object]:
+def _timing_row(
+    shape: tuple[int, int, int], seed: int, repeats: int, iterations: int
+) -> dict[str, object]:
     r, k, n = shape
     torch.manual_seed(seed)
     a = torch.randn(r, k, dtype=torch.float64)
@@ -235,13 +237,11 @@ def run_benchmark(
     mode_rows = [_mode_row(mode, 100 + index) for index, mode in enumerate(MODES)]
     fallback_rows = _fallback_rows()
     timing_rows = [
-        _timing_row(shape, 1000 + index, repeats, iterations)
-        for index, shape in enumerate(SHAPES)
+        _timing_row(shape, 1000 + index, repeats, iterations) for index, shape in enumerate(SHAPES)
     ]
     primary_speedup = float(timing_rows[0]["speedup"])
     launch_gate = all(
-        row["current_launch_count"] == 1 and row["legacy_launch_count"] == 2
-        for row in mode_rows
+        row["current_launch_count"] == 1 and row["legacy_launch_count"] == 2 for row in mode_rows
     )
     equivalence_gate = all(
         row["forward_bitwise_equal"]
@@ -253,8 +253,7 @@ def run_benchmark(
         for row in mode_rows
     )
     fallback_gate = all(
-        row["current_launch_count"] == 0
-        and row["bitwise_equal"]
+        row["current_launch_count"] == 0 and row["bitwise_equal"]
         for row in fallback_rows
         if row["case"] == "unsupported_shape"
     ) and all(
@@ -302,12 +301,19 @@ def validate_report(
     if not isinstance(mode_rows, list) or [row.get("mode") for row in mode_rows] != list(MODES):
         raise ValueError("mode rows do not match the declared grid")
     for row in mode_rows:
-        if row["current_launch_count"] not in (0, 1, 2) or row["legacy_launch_count"] not in (0, 1, 2):
+        if row["current_launch_count"] not in (0, 1, 2) or row["legacy_launch_count"] not in (
+            0,
+            1,
+            2,
+        ):
             raise ValueError("launch counts are outside the audited range")
         if row["forward_bitwise_equal"] is not True:
             raise ValueError("a mode failed forward bitwise equivalence")
         if row["mode"] == "bfloat16":
-            if row["current_gradient_error"] is None and row["gradient_reference_bitwise_equal"] is not True:
+            if (
+                row["current_gradient_error"] is None
+                and row["gradient_reference_bitwise_equal"] is not True
+            ):
                 raise ValueError("bfloat16 gradient failed its FP32 reference")
         elif row["gradient_bitwise_equal"] is not True:
             raise ValueError("a mode failed gradient bitwise equivalence")
@@ -343,8 +349,7 @@ def validate_report(
     ]:
         raise ValueError("fallback rows do not match the declared cases")
     expected_launch = all(
-        row["current_launch_count"] == 1 and row["legacy_launch_count"] == 2
-        for row in mode_rows
+        row["current_launch_count"] == 1 and row["legacy_launch_count"] == 2 for row in mode_rows
     )
     expected_equivalence = all(
         row["forward_bitwise_equal"]

@@ -11,8 +11,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "benchmarks" / "theme_siteadapt_t08_micro.py"
-SCHEMA = ROOT / "benchmarks" / "theme_siteadapt_t08_micro.schema.json"
+SCRIPT = ROOT / "benchmarks" / "t08_cpu_gemm_micro_history" / "theme_siteadapt_t08_micro.py"
+SCHEMA = (
+    ROOT / "benchmarks" / "t08_cpu_gemm_micro_history" / "theme_siteadapt_t08_micro.schema.json"
+)
 
 SPEC = importlib.util.spec_from_file_location("theme_siteadapt_t08_micro", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
@@ -42,11 +44,7 @@ def test_default_micro_is_fast_and_has_full_route_matrix(report):
 
 
 def test_fp64_available_routes_meet_fp64_gate(report):
-    rows = [
-        row
-        for row in report["rows"]
-        if row["precision"] == "fp64" and row["available"]
-    ]
+    rows = [row for row in report["rows"] if row["precision"] == "fp64" and row["available"]]
     assert len(rows) >= 6
     assert all(row["relative_max_error"] <= 1e-12 for row in rows)
     assert all(row["within_tolerance"] is True for row in rows)
@@ -54,9 +52,7 @@ def test_fp64_available_routes_meet_fp64_gate(report):
 
 def test_bf16_available_routes_meet_mixed_precision_gate(report):
     rows = [
-        row
-        for row in report["rows"]
-        if row["precision"] == "bf16_fp32_accum" and row["available"]
+        row for row in report["rows"] if row["precision"] == "bf16_fp32_accum" and row["available"]
     ]
     assert len(rows) >= 6
     assert all(row["relative_max_error"] <= 1e-2 for row in rows)
@@ -77,8 +73,7 @@ def test_control_table_is_same_job_and_mathematically_consistent(report):
         group = [
             candidate
             for candidate in report["rows"]
-            if candidate["precision"] == row["precision"]
-            and candidate["shape"] == row["shape"]
+            if candidate["precision"] == row["precision"] and candidate["shape"] == row["shape"]
         ]
         control_route = "torch_mm" if row["precision"] == "fp64" else "torch_fp32_accum"
         baseline = next(candidate for candidate in group if candidate["route"] == control_route)

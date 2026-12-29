@@ -14,9 +14,7 @@ Error bound: relative max error ≤ 1e-3 for SME path, ≤ 1e-2 for fallback (BF
 from __future__ import annotations
 
 import os
-from pathlib import Path
 
-import numpy as np
 import pytest
 import torch
 
@@ -30,8 +28,7 @@ _REQUIRES_SME = pytest.mark.skipif(
 def _relative_max_error(got: torch.Tensor, ref: torch.Tensor) -> float:
     """Compute relative max error: max|got-ref| / max|ref|."""
     return float(
-        (got.float() - ref.float()).abs().max()
-        / ref.float().abs().max().clamp_min(1e-300)
+        (got.float() - ref.float()).abs().max() / ref.float().abs().max().clamp_min(1e-300)
     )
 
 
@@ -44,15 +41,15 @@ def _fp64_reference(A_bf16: torch.Tensor, X_bf16: torch.Tensor) -> torch.Tensor:
 
 # 9 MLP layer shapes (forward + backward variants from the benchmark)
 _MLP_SHAPES = [
-    (518, 4096),   # linear1_fwd
+    (518, 4096),  # linear1_fwd
     (4096, 1024),  # linear2_fwd
-    (1024, 1),     # linear3_fwd
-    (518, 4096),   # linear1_dW (M=518, K=B, N=4096 → tested as (B,518,4096))
+    (1024, 1),  # linear3_fwd
+    (518, 4096),  # linear1_dW (M=518, K=B, N=4096 → tested as (B,518,4096))
     (4096, 1024),  # linear2_dW
-    (1024, 1),     # linear3_dW
-    (4096, 518),   # linear1_dX
+    (1024, 1),  # linear3_dW
+    (4096, 518),  # linear1_dX
     (1024, 4096),  # linear2_dX
-    (1, 1024),     # linear3_dX
+    (1, 1024),  # linear3_dX
 ]
 
 # 3 batch sizes (small, medium, large for container micro-benchmark)
@@ -66,18 +63,18 @@ def _expand_shapes() -> list[tuple[str, int, int, int]]:
         for B in _BATCH_SIZES:
             if i < 3:
                 # Forward: M=B, K=K, N=N
-                name = f"linear{i+1}_fwd_B{B}"
+                name = f"linear{i + 1}_fwd_B{B}"
                 shapes.append((name, B, K, N))
             elif i < 6:
                 # Backward weight: M=K_prev, K=B, N=K_curr
                 # For linear1_dW: M=518, K=B, N=4096
                 prev_K = [518, 4096, 1024][i - 3]
-                name = f"linear{i-2+1}_dW_B{B}"
+                name = f"linear{i - 2 + 1}_dW_B{B}"
                 shapes.append((name, prev_K, B, N))
             else:
                 # Backward input: M=K_curr, K=K_prev, N=B
                 curr_K = [4096, 1024, 1][i - 6]
-                name = f"linear{i-3+1}_dX_B{B}"
+                name = f"linear{i - 3 + 1}_dX_B{B}"
                 shapes.append((name, curr_K, prev_K if i == 6 else [4096, 1024, 1][i - 7], B))
     return shapes
 
@@ -114,8 +111,7 @@ class TestBF16FP64Equivalence:
         # Compare SME FP32 output against FP64 reference (promote both to FP64)
         rel_err = _relative_max_error(got, ref_f64)
         assert rel_err <= 1e-3, (
-            f"SME FP32 vs FP64 reference error {rel_err:.2e} exceeds 1e-3 "
-            f"for {name} ({M}x{K}x{N})"
+            f"SME FP32 vs FP64 reference error {rel_err:.2e} exceeds 1e-3 for {name} ({M}x{K}x{N})"
         )
 
     @_REQUIRES_SME
@@ -133,8 +129,7 @@ class TestBF16FP64Equivalence:
 
         rel_err = _relative_max_error(got, ref_bf16)
         assert rel_err <= 1e-2, (
-            f"SME FP32 vs torch BF16 error {rel_err:.2e} exceeds 1e-2 "
-            f"for {name} ({M}x{K}x{N})"
+            f"SME FP32 vs torch BF16 error {rel_err:.2e} exceeds 1e-2 for {name} ({M}x{K}x{N})"
         )
 
     def test_fallback_fp64_reference(self) -> None:
@@ -180,9 +175,7 @@ class TestBF16FP64Equivalence:
         # Error should generally increase with K (more FP32 rounding steps)
         # Allow some noise but require monotonic trend on average
         errs = [e[1] for e in errors]
-        assert errs[-1] >= errs[0] * 0.5, (
-            f"Error should not decrease significantly with K: {errs}"
-        )
+        assert errs[-1] >= errs[0] * 0.5, f"Error should not decrease significantly with K: {errs}"
 
     @_REQUIRES_SME
     @pytest.mark.parametrize("shape", _EXPANDED_SHAPES, ids=_shape_id)
@@ -231,6 +224,4 @@ class TestBF16FP64Equivalence:
         for actual, expected in zip(ggot, gref):
             assert actual.dtype == torch.bfloat16
             rel_err = _relative_max_error(actual, expected)
-            assert rel_err <= 1e-2, (
-                f"Autograd gradient error {rel_err:.2e} exceeds 1e-2"
-            )
+            assert rel_err <= 1e-2, f"Autograd gradient error {rel_err:.2e} exceeds 1e-2"

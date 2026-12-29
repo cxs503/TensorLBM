@@ -35,9 +35,7 @@ def test_schema_thresholds_and_overall_pass(result: dict) -> None:
 
 def test_complete_law_floor_cross_product(result: dict) -> None:
     assert [(row["law"], row["floor_case"]) for row in result["rows"]] == [
-        (law, floor_case)
-        for law in probe.LAWS
-        for floor_case in probe.FLOOR_CASES
+        (law, floor_case) for law in probe.LAWS for floor_case in probe.FLOOR_CASES
     ]
 
 
@@ -205,16 +203,12 @@ def test_empty_field_is_supported() -> None:
 
 
 def test_noncontiguous_velocity_matches_contiguous() -> None:
-    base = torch.tensor(
-        [[0.03, 0.05], [0.08, 0.10], [0.15, 0.20]], dtype=torch.float64
-    )
+    base = torch.tensor([[0.03, 0.05], [0.08, 0.10], [0.15, 0.20]], dtype=torch.float64)
     noncontiguous = base.t()
     assert not noncontiguous.is_contiguous()
     kwargs = dict(nu_floor=1.0e-4, law="reichardt", kappa=0.41, b=5.2)
     actual = differentiable_solve_u_tau_field(noncontiguous, 1.5, 1.0e-3, **kwargs)
-    expected = differentiable_solve_u_tau_field(
-        noncontiguous.contiguous(), 1.5, 1.0e-3, **kwargs
-    )
+    expected = differentiable_solve_u_tau_field(noncontiguous.contiguous(), 1.5, 1.0e-3, **kwargs)
     assert torch.equal(actual, expected)
 
 
@@ -253,14 +247,10 @@ def test_single_element_floor_kink_rejects_whole_field() -> None:
 def test_one_iteration_fails_convergence_gate() -> None:
     u = torch.tensor([0.03, 0.08], dtype=torch.float64)
     with pytest.raises(RuntimeError, match="did not converge"):
-        differentiable_solve_u_tau_field(
-            u, 1.5, 1.0e-3, nu_floor=1.0e-4, law="log", iterations=1
-        )
+        differentiable_solve_u_tau_field(u, 1.5, 1.0e-3, nu_floor=1.0e-4, law="log", iterations=1)
 
 
 def test_spalding_out_of_range_fails_closed() -> None:
     u = torch.tensor([1.0e6], dtype=torch.float64)
     with pytest.raises(ValueError, match="invertible range"):
-        differentiable_solve_u_tau_field(
-            u, 1.0, 1.0e-8, nu_floor=0.0, law="spalding"
-        )
+        differentiable_solve_u_tau_field(u, 1.0, 1.0e-8, nu_floor=0.0, law="spalding")

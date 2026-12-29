@@ -302,10 +302,12 @@ def collide_bgk_backend(
 # MRT & Cumulant GEMM kernels
 # --------------------------------------------------------------------------- #
 
+
 @lru_cache(maxsize=64)
 def _mrt_matrices_d3q19(device: str, dtype: torch.dtype):
     """MRT moment matrix and inverse for D3Q19."""
     from .solver3d import _get_d3q19_mrt_matrices
+
     dev = torch.device(device)
     return _get_d3q19_mrt_matrices(dev, dtype)
 
@@ -327,27 +329,50 @@ def collide_mrt_gemm(
         s_pi = s_e
     device = str(f.device)
     M, M_inv = _mrt_matrices_d3q19(device, f.dtype)
-    
+
     # Macroscopic & equilibrium
-    from .d3q19 import macroscopic3d, equilibrium3d
+    from .d3q19 import equilibrium3d, macroscopic3d
+
     rho, ux, uy, uz = macroscopic3d(f)
     feq = equilibrium3d(rho, ux, uy, uz)
-    
+
     # Moments
     f_flat = f.reshape(19, -1)
     feq_flat = feq.reshape(19, -1)
     m = _matmul(M, f_flat)
     m_eq = _matmul(M, feq_flat)
-    
+
     # Relaxation rates
     s_nu = 1.0 / tau
-    s_vec = torch.tensor([0.0, s_e, s_eps, 0.0, s_q, 0.0, s_q, 0.0, s_q,
-                          s_pi, s_pi, 1.0, 1.0, 1.0, s_nu, s_nu, s_nu, s_nu, s_nu],
-                         dtype=f.dtype, device=device)
-    
+    s_vec = torch.tensor(
+        [
+            0.0,
+            s_e,
+            s_eps,
+            0.0,
+            s_q,
+            0.0,
+            s_q,
+            0.0,
+            s_q,
+            s_pi,
+            s_pi,
+            1.0,
+            1.0,
+            1.0,
+            s_nu,
+            s_nu,
+            s_nu,
+            s_nu,
+            s_nu,
+        ],
+        dtype=f.dtype,
+        device=device,
+    )
+
     # Relax
     m_star = m - s_vec.unsqueeze(1) * (m - m_eq)
-    
+
     # Reconstruct
     f_col = _matmul(M_inv, m_star).reshape_as(f)
     return f_col
@@ -363,16 +388,16 @@ def collide_cumulant_gemm(
     Algebraically identical to :func:`collision_d3q19_advanced.collide_cumulant_d3q19`.
     Uses weighted Hermite moments.
     """
-    from .d3q19 import macroscopic3d, equilibrium3d
-    from .collision_d3q19_advanced import _weighted_hermite_moments, _reconstruct_weighted_hermite
-    
+    from .collision_d3q19_advanced import _reconstruct_weighted_hermite, _weighted_hermite_moments
+    from .d3q19 import equilibrium3d, macroscopic3d
+
     rho, ux, uy, uz = macroscopic3d(f)
     feq = equilibrium3d(rho, ux, uy, uz)
     f_neq = f - feq
-    
+
     # Weighted Hermite moments
     pi_xx, pi_yy, pi_zz, pi_xy, pi_xz, pi_yz = _weighted_hermite_moments(f_neq)
-    
+
     # Relax
     omega = 1.0 / tau
     pi_xx_s = (1.0 - omega) * pi_xx
@@ -381,7 +406,7 @@ def collide_cumulant_gemm(
     pi_xy_s = (1.0 - omega) * pi_xy
     pi_xz_s = (1.0 - omega) * pi_xz
     pi_yz_s = (1.0 - omega) * pi_yz
-    
+
     # Reconstruct
     f_neq_s = _reconstruct_weighted_hermite(pi_xx_s, pi_yy_s, pi_zz_s, pi_xy_s, pi_xz_s, pi_yz_s)
     return feq + f_neq_s

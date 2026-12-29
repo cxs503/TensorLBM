@@ -14,7 +14,9 @@ import pytest
 
 _REPO = Path(__file__).resolve().parents[1]
 _TOOL = _REPO / "tools" / "theme_siteadapt_1229_1922_24_repo_hygiene_audit.py"
-_SPEC = importlib.util.spec_from_file_location("theme_siteadapt_1229_1922_24_repo_hygiene_audit", _TOOL)
+_SPEC = importlib.util.spec_from_file_location(
+    "theme_siteadapt_1229_1922_24_repo_hygiene_audit", _TOOL
+)
 assert _SPEC is not None and _SPEC.loader is not None
 AUDIT = importlib.util.module_from_spec(_SPEC)
 sys.modules[_SPEC.name] = AUDIT

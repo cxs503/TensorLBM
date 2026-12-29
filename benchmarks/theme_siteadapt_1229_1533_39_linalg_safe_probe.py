@@ -63,9 +63,7 @@ def build_metrics() -> dict[str, object]:
         random_fallback = _inverse_without_lapack(random_matrix)
         random_errors.append(_relative_frobenius(random_fallback, random_reference))
 
-    lapack_rank = int(
-        torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64))
-    )
+    lapack_rank = int(torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64)))
     fallback_rank = _rank_without_lapack(matrix)
 
     singular_rejected = False

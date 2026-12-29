@@ -1,0 +1,20 @@
+{
+  "scope": "Archived differentiable GEMM MRT/Cumulant CPU AD versus finite-difference diagnostic.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/theme_adapp_1229_1635_90_mrt_cumulant_ad.py",
+    "tests/test_theme_adapp_1229_1635_90_mrt_cumulant_ad.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1635_90/README.md",
+    "docs/theme_adapp_1229_1635_90/RESULTS.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme_adapp_1229_1635_90/results.json"
+  ],
+  "evidence": []
+}

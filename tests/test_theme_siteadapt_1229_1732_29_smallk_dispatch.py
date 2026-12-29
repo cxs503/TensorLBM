@@ -91,9 +91,7 @@ def test_gradient_is_bitwise_equal_to_legacy(mode: str) -> None:
     x_current = x.clone().requires_grad_()
     x_legacy = x.clone().requires_grad_()
     probe = torch.randn_like(x_current)
-    (grad_current,) = torch.autograd.grad(
-        sk.small_k_mm_mixed(a, x_current, mode), x_current, probe
-    )
+    (grad_current,) = torch.autograd.grad(sk.small_k_mm_mixed(a, x_current, mode), x_current, probe)
     (grad_legacy,) = torch.autograd.grad(_legacy_mixed(a, x_legacy, mode), x_legacy, probe)
     assert torch.equal(grad_current, grad_legacy)
 

@@ -6,17 +6,20 @@
   "source": [
     "src/tensorlbm/suboff_shape_opt.py",
     "examples/suboff_shape_opt.py",
-    "tests/test_suboff_shape_opt.py"
+    "tests/test_suboff_shape_opt.py",
+    "examples/m36124_suboff_ad_sensitivity.py"
   ],
   "config": [],
   "documentation": [
-    "docs/suboff_shape_opt.md"
+    "docs/suboff_shape_opt.md",
+    "docs/architecture/migrations/concurrent-benchmark-evidence-and-layout-2026-12-30.json"
   ],
   "reference_files": [],
   "results": [
     "docs/evidence/ad_opt1/audit_fp32_W20_raw.json",
     "docs/evidence/ad_opt1/geometry_check.json",
-    "docs/evidence/ad_opt1/micro_loop_L12.json"
+    "docs/evidence/ad_opt1/micro_loop_L12.json",
+    "docs/evidence/ad_opt1/m36124_sensitivity.json"
   ],
   "evidence": [
     "docs/evidence/ad_opt1/fx_base_4000_W20job.txt",

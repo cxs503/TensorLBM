@@ -40,13 +40,13 @@ def test_soft_weight_matches_production_and_hard_is_binary(tmp_path):
     assert 0.4 < stats["block_coefficient_voxel"] < 0.8
 
 
-
 def test_L60_geometry_passes_preregistered_gates(tmp_path):
     _, _, stats = BENCH.build_weights(60.0, 0.5, tmp_path)
     assert 8.3 <= stats["L_over_B"] <= 8.9
     assert 0.55 <= stats["block_coefficient_voxel"] <= 0.68
     assert stats["soft_threshold_mismatch_cells"] == 0
     assert stats["grid"] == [126, 126, 360]
+
 
 def test_path_redaction_removes_workspace_and_site_paths():
     text = f"{REPO}/src/a.py /home/example/site/bin/python /data/ci/env/python"
@@ -56,8 +56,6 @@ def test_path_redaction_removes_workspace_and_site_paths():
     assert "/data/ci" not in redacted
     assert redacted.count("<repo>") == 1
     assert redacted.count("<path>") == 2
-
-
 
 
 def test_tail_window_matches_solver_definition(tmp_path):
@@ -76,6 +74,7 @@ def test_tail_window_matches_solver_definition(tmp_path):
     assert analysis["n_tail_rows"] == 2
     assert analysis["fx_mean_tail"] == 20.5
     assert analysis["sres_vs_fx_tail_rel_diff"] == 0.0
+
 
 def test_gate_uses_soft_over_hard_ratio():
     config = {
@@ -111,6 +110,7 @@ def test_gate_uses_soft_over_hard_ratio():
     verdict = BENCH._gate_result(config, geometry, repeats)
     assert verdict["verdict"] == "FAIL"
     assert any("soft/hard C_D ratio" in reason for reason in verdict["reasons"])
+
 
 def test_cli_writes_raw_evidence_and_zero_hand_copy_analysis(tmp_path):
     out = tmp_path / "evidence"

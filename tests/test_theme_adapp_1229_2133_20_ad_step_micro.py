@@ -425,9 +425,7 @@ def _mutate_negative_control(report: dict[str, object]) -> None:
     ],
     ids=lambda fn: fn.__name__.removeprefix("_mutate_"),
 )
-def test_validator_rejects_predeclared_mutations(
-    report: dict[str, object], mutate
-) -> None:
+def test_validator_rejects_predeclared_mutations(report: dict[str, object], mutate) -> None:
     mutated = copy.deepcopy(report)
     mutate(mutated)
     with pytest.raises(ValueError):

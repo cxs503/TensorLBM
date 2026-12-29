@@ -17,8 +17,8 @@ from siteadapt_node_class import (  # noqa: E402
     DEFAULT_THRESHOLD_KB,
     mem_total_kb,
     node_class_record,
-    parse_meminfo,
     parse_mem_total_strict,
+    parse_meminfo,
 )
 
 TOOL = TOOLS / "siteadapt_node_class.py"
@@ -36,9 +36,7 @@ INVALID_CASES = {
     "missing_value": "MemTotal: kB\n",
     "missing_key": "MemFree: 1000 kB\n",
     "non_numeric": "MemTotal: not-a-number kB\n",
-    "indented_duplicate": (
-        "MemTotal: 525000000 kB\n  MemTotal: 592000000 kB\n"
-    ),
+    "indented_duplicate": ("MemTotal: 525000000 kB\n  MemTotal: 592000000 kB\n"),
     "nul_suffix": "MemTotal: 525000000 kB\x00\n",
 }
 

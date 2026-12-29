@@ -31,7 +31,14 @@ def _figure(result: dict, out: Path) -> None:
     ax.bar(x, backward, bottom=forward, label="backward", color="#F58518")
     for i, name in enumerate(names):
         median = result["scopes"][name]["total_us"]["median"]
-        ax.errorbar(i, median, yerr=[[median - mins[i]], [maxs[i] - median]], fmt="none", ecolor="black", capsize=4)
+        ax.errorbar(
+            i,
+            median,
+            yerr=[[median - mins[i]], [maxs[i] - median]],
+            fmt="none",
+            ecolor="black",
+            capsize=4,
+        )
         ax.text(i, maxs[i] + 12, f"{median:.1f}", ha="center", va="bottom", fontsize=9)
     ax.set_xticks(list(x), labels)
     ax.set_ylabel("wall time per VJP (us)")
@@ -109,8 +116,8 @@ wall time without changing the forward value or gradient.
 Three scopes run in one process with identical inputs and thread count:
 `torch_mm_fp64`, the pre-optimization `legacy_mixed_fp32` public wrapper, and
 the optimized `mixed_mm(..., "float32")` wrapper.  Each scope performs
-{result['warmup_per_scope']} warmups and {result['repeats']} repeats of
-{result['iterations_per_repeat']} VJPs; scope order rotates deterministically
+{result["warmup_per_scope"]} warmups and {result["repeats"]} repeats of
+{result["iterations_per_repeat"]} VJPs; scope order rotates deterministically
 between repeats.  Forward and backward times are accumulated separately.
 
 The optimization (1) enters a disabled-autocast context only when autocast is
@@ -129,9 +136,9 @@ Reproduce with `PYTHONPATH=src python3 examples/theme-adapp-1229-1651-08_mixed_v
 {table}
 
 The optimized wrapper reduces total median wall time by **{reduction * 100:.2f}%**
-relative to the legacy wrapper; the predeclared gate was {gate['min_reduction'] * 100:.1f}%.
+relative to the legacy wrapper; the predeclared gate was {gate["min_reduction"] * 100:.1f}%.
 Forward and gradient are bitwise identical: maximum absolute differences are
-{parity['forward_max_abs_diff']:.1e} and {parity['gradient_max_abs_diff']:.1e}.
+{parity["forward_max_abs_diff"]:.1e} and {parity["gradient_max_abs_diff"]:.1e}.
 The raw FP64 scope takes **{raw_over_optimized:.3f}x** the optimized mixed
 wrapper's time; the optimized mixed wrapper is **{mixed_over_raw * 100:.1f}% slower**
 than raw FP64 on this CPU workload.  This result is therefore a wrapper-overhead

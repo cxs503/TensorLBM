@@ -7,7 +7,6 @@ import importlib.util
 import io
 import json
 import os
-import sys
 import tarfile
 from pathlib import Path
 
@@ -127,9 +126,7 @@ def test_baseline_delta_only_changed(tmp_path):
     (work / "gone.txt").unlink()
     _write(work / "new.txt", b"fresh")
 
-    delta = ap.pack(
-        str(work), str(tmp_path / "delta.tar.gz"), baseline=baseline
-    )
+    delta = ap.pack(str(work), str(tmp_path / "delta.tar.gz"), baseline=baseline)
     assert delta["files"] == 2
     assert delta["unchanged"] == 1
 

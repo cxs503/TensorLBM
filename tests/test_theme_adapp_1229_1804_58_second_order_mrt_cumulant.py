@@ -116,7 +116,6 @@ def test_verify_payload_rejects_schema_tamper():
         verify_payload(payload)
 
 
-
 def test_verify_payload_rejects_tampered_threshold():
     payload = json.loads(EVIDENCE.read_text(encoding="utf-8"))
     payload["thresholds"]["hvp_fd_rel_l2"] = 1.0
@@ -138,6 +137,7 @@ def test_verify_payload_rejects_tampered_task_key():
     payload["task_key"] = "another_task"
     with pytest.raises(ValueError, match="unexpected task key"):
         verify_payload(payload)
+
 
 def test_invalid_parameter_kind_is_rejected():
     with pytest.raises(ValueError, match="not a parameter"):

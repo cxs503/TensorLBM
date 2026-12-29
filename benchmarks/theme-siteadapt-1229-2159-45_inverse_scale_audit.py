@@ -83,11 +83,7 @@ def _relative_frobenius_error(actual: np.ndarray, reference: np.ndarray) -> floa
 def _evaluate_scaled(matrix: np.ndarray, *, fallback: bool) -> dict[str, object]:
     reference = _reference_inverse(matrix)
     try:
-        actual = (
-            _inverse_f64_pure_torch(matrix)
-            if fallback
-            else inverse_f64(matrix)
-        )
+        actual = _inverse_f64_pure_torch(matrix) if fallback else inverse_f64(matrix)
     except Exception as exc:
         return {
             "accepted": False,
@@ -139,10 +135,8 @@ def _run_scaled_cases() -> dict[str, object]:
                 {"index": row["index"], **row[path]}
                 for row in rows
                 if not bool(row[path]["accepted"])
-                or float(row[path]["relative_frobenius_error"])
-                > RELATIVE_TOLERANCE
-                or float(row[path]["equilibrated_residual"])
-                > RESIDUAL_TOLERANCE
+                or float(row[path]["relative_frobenius_error"]) > RELATIVE_TOLERANCE
+                or float(row[path]["equilibrated_residual"]) > RESIDUAL_TOLERANCE
             ],
         }
 
@@ -234,9 +228,7 @@ def build_report() -> dict[str, object]:
         "singular": singular,
         "fixed_singular": {
             "reference_rank": int(
-                torch.linalg.matrix_rank(
-                    torch.tensor(FIXED_SINGULAR, dtype=torch.float64)
-                ).item()
+                torch.linalg.matrix_rank(torch.tensor(FIXED_SINGULAR, dtype=torch.float64)).item()
             ),
             "public_rejected": fixed_rejected,
         },

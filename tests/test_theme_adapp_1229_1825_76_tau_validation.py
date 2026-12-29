@@ -87,7 +87,9 @@ def test_valid_scalar_tensor_keeps_autograd_connection(collision: str, dtype: to
 @pytest.mark.parametrize("collision", COLLISIONS)
 def test_fp64_tensor_tau_gradient_matches_centered_difference(collision: str) -> None:
     f = _state(torch.float64)
-    probe = torch.randn(f.shape, generator=torch.Generator().manual_seed(182578), dtype=torch.float64)
+    probe = torch.randn(
+        f.shape, generator=torch.Generator().manual_seed(182578), dtype=torch.float64
+    )
     tau = torch.tensor(0.8, dtype=torch.float64, requires_grad=True)
     out = differentiable_step_gemm(f, tau=tau, collision=collision)
     (grad,) = torch.autograd.grad((out * probe).sum(), tau)
@@ -102,7 +104,9 @@ def test_fp64_tensor_tau_gradient_matches_centered_difference(collision: str) ->
 @pytest.mark.parametrize("form", ["split", "packed"])
 def test_bgk_forms_keep_forward_and_gradient_parity(form: str) -> None:
     f = _state(torch.float64)
-    probe = torch.randn(f.shape, generator=torch.Generator().manual_seed(182579), dtype=torch.float64)
+    probe = torch.randn(
+        f.shape, generator=torch.Generator().manual_seed(182579), dtype=torch.float64
+    )
     tau = torch.tensor(0.8, dtype=torch.float64, requires_grad=True)
     tensor_out = differentiable_step_gemm(f, tau=tau, form=form)
     float_out = differentiable_step_gemm(f, tau=0.8, form=form)

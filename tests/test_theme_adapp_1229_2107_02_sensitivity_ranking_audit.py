@@ -203,7 +203,6 @@ def test_check_evidence_rejects_check_flag_mutation() -> None:
     assert "checks" in audit.check_evidence(results)
 
 
-
 def test_check_evidence_rejects_threshold_mutation() -> None:
     results = _fixture()
     results["config"]["ad_fd_rtol"] = 1.0
@@ -214,13 +213,12 @@ def test_check_evidence_rejects_threshold_mutation() -> None:
     results["config"]["dtype"] = "invalid"
     assert "config.dtype" in audit.check_evidence(results)
 
+
 def test_normalization_identity_detects_wrong_objective_contract() -> None:
     results = _fixture()
     windows = copy.deepcopy(results["windows"])
     row = next(
-        item
-        for item in windows[0]["objectives"]["cd"]["rows"]
-        if item["param"] == "r_over_l"
+        item for item in windows[0]["objectives"]["cd"]["rows"] if item["param"] == "r_over_l"
     )
     row["g_ad"] = row["g_fd"] = 173.40562057801571
     checks = audit.build_checks(

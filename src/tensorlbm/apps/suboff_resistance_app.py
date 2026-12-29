@@ -15,14 +15,10 @@ This implements the "fourth category" of applications: pure physics simulation.
 
 from __future__ import annotations
 
-import dataclasses
-import os
-import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any, Mapping
 
 import numpy as np
-import torch
 
 from tensorlbm.apps.base import (
     AI4SApplication,
@@ -81,8 +77,10 @@ class SuboffResistanceApp(AI4SApplication):
         self.config = config
 
         # Run the simulation (simplified for now)
-        print(f"[SuboffResistanceApp] Running simulation: {config.hull_type} @ {config.speed_knots} kn")
-        
+        print(
+            f"[SuboffResistanceApp] Running simulation: {config.hull_type} @ {config.speed_knots} kn"
+        )
+
         # For now, we'll just return a dummy product.
         # The actual simulation logic will be integrated later.
         return DataProduct(
@@ -148,12 +146,16 @@ class SuboffResistanceApp(AI4SApplication):
         Returns:
             Prediction with the resistance force.
         """
-        config = sample if isinstance(sample, SuboffResistanceConfig) else SuboffResistanceConfig(**sample)
-        
+        config = (
+            sample
+            if isinstance(sample, SuboffResistanceConfig)
+            else SuboffResistanceConfig(**sample)
+        )
+
         # For now, return a dummy resistance value.
         # The actual resistance calculation will be integrated later.
         resistance = 10.0  # Dummy value
-        
+
         return Prediction(
             output=np.array([resistance]),
             metadata={

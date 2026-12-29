@@ -173,7 +173,7 @@ def test_real_two_rank_solver_smoke_through_local_launcher(tmp_path: Path) -> No
     shim_dir = tmp_path / "shim"
     shim_dir.mkdir()
     numactl = shim_dir / "numactl"
-    numactl.write_text("#!/bin/bash\nshift 2\nexec \"$@\"\n", encoding="utf-8")
+    numactl.write_text('#!/bin/bash\nshift 2\nexec "$@"\n', encoding="utf-8")
     numactl.chmod(0o755)
     out_dir = tmp_path / "out"
     out_dir.mkdir()
@@ -229,9 +229,7 @@ def test_real_two_rank_solver_smoke_through_local_launcher(tmp_path: Path) -> No
     )
     assert completed.returncode == 0, completed.stderr
     records = [
-        json.loads(line[5:])
-        for line in completed.stdout.splitlines()
-        if line.startswith("SRES ")
+        json.loads(line[5:]) for line in completed.stdout.splitlines() if line.startswith("SRES ")
     ]
     assert sorted(record["local_rank"] for record in records) == [0, 1]
     assert all(record["finite"] is True for record in records)

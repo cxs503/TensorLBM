@@ -162,13 +162,9 @@ def _run_tcp(world_size: int, out_dir: Path) -> dict:
 
 
 def _compare(record: dict, reference: dict) -> dict:
-    rel_fx = [
-        _rel(actual, expected)
-        for actual, expected in zip(record["fx"], reference["fx"])
-    ]
+    rel_fx = [_rel(actual, expected) for actual, expected in zip(record["fx"], reference["fx"])]
     rel_grad = {
-        name: _rel(record["grads"][name], reference["grads"][name])
-        for name in DIFF_PARAM_NAMES
+        name: _rel(record["grads"][name], reference["grads"][name]) for name in DIFF_PARAM_NAMES
     }
     return {
         "world_size": record["world_size"],

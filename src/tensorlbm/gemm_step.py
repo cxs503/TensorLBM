@@ -44,8 +44,8 @@ from ._lattice3d_primitives import _copy_pieces, stream_permute, stream_shift_pi
 from .autograd_path import InletSpec, OutletSpec, WallSpec, apply_boundaries
 from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
-from .soft_geometry import SoftGeometry
 from .mixed_ad import mixed_mm
+from .soft_geometry import SoftGeometry
 
 
 def _smallk_mm(a, x, mode="float64"):
@@ -336,7 +336,12 @@ def kernels(
 # collision
 # --------------------------------------------------------------------------- #
 def collide_gemm(
-    f: torch.Tensor, P: torch.Tensor, M: torch.Tensor, *, split: bool = False, backward_precision: str = "float64"
+    f: torch.Tensor,
+    P: torch.Tensor,
+    M: torch.Tensor,
+    *,
+    split: bool = False,
+    backward_precision: str = "float64",
 ) -> torch.Tensor:
     """BGK collision of ``(19, nz, ny, nx)`` populations as GEMMs (functional, autograd-clean).
 
@@ -352,7 +357,11 @@ def collide_gemm(
     jx, jy, jz = rho_j[1], rho_j[2], rho_j[3]
     k = torch.stack([jx * jx, jy * jy, jz * jz, jx * jy, jx * jz, jy * jz]) / rho_j[0]
     if split:
-        f_col = f2 * M[0, 0] + _mm(M[:, 19:23], rho_j, backward_precision) + _mm(M[:, 23:], k, backward_precision)
+        f_col = (
+            f2 * M[0, 0]
+            + _mm(M[:, 19:23], rho_j, backward_precision)
+            + _mm(M[:, 23:], k, backward_precision)
+        )
     else:
         f_col = _mm(M, torch.cat([f2, rho_j, k]), backward_precision)
     return f_col.reshape(f.shape)
@@ -780,7 +789,12 @@ class _SoftStreamStep(torch.autograd.Function):
                 for q in range(19):
                     out[q][spec.dst[q]] += s_shift[q] * d[q]
         out = apply_boundaries_(
-            out, inlet=spec.inlet, outlet=spec.outlet, walls=spec.walls, k=spec.k, close_z=spec.close_z
+            out,
+            inlet=spec.inlet,
+            outlet=spec.outlet,
+            walls=spec.walls,
+            k=spec.k,
+            close_z=spec.close_z,
         )
         # the probe is saved as well: the box values enter the weight gradients, and a saved
         # output keeps its history, so double backward sees that dependence
@@ -861,6 +875,7 @@ class _SoftStreamStep(torch.autograd.Function):
             if needs[3]:
                 gs = (gnb * po).sum(dim=0)
         return gf, gcol, gw, gs, gss, g_inlet, gw_full, None
+
 
 # --------------------------------------------------------------------------- #
 # the differentiable GEMM step

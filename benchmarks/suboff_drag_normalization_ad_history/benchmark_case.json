@@ -1,0 +1,23 @@
+{
+  "scope": "Archived derivative check for the SUBOFF drag normalization and rank aggregation.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_adapp_1229_1640_95_drag_normalization.py",
+    "tests/test_theme_adapp_1229_1640_95_drag_normalization_gradient.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1640_95_drag_normalization.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_adapp_1229_1640_95/drag_normalization.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1229_1640_95/pytest_new.txt",
+    "docs/evidence/theme_adapp_1229_1640_95/pytest_related.txt",
+    "docs/evidence/theme_adapp_1229_1640_95/pytest_shard.txt"
+  ]
+}

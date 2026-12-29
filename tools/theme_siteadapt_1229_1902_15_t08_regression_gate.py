@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cross-run throughput regression gate for the CPU GEMM microbenchmark reports.
 
-The microbenchmark in ``benchmarks/theme_siteadapt_t08_micro.py`` measures one
+The microbenchmark in ``benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py`` measures one
 run.  This gate compares two runs of that benchmark (baseline and candidate)
 and answers one question: did any measured route get materially slower?
 

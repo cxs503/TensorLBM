@@ -11,9 +11,9 @@ from __future__ import annotations
 import copy
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -53,9 +53,7 @@ def _arm(record: dict, backend: str) -> dict:
 
 
 def _probe_run(record: dict, backend: str) -> dict:
-    return next(
-        run for run in _arm(record, backend)["runs"] if run.get("mode") == "probe"
-    )
+    return next(run for run in _arm(record, backend)["runs"] if run.get("mode") == "probe")
 
 
 def test_committed_evidence_passes_contract(evidence: dict) -> None:
@@ -187,7 +185,14 @@ def _drop_product(record: dict) -> None:
 
 def _contaminate_torch(record: dict) -> None:
     _probe_run(record, "torch")["kernel_calls"] = {
-        "4x19@19x211680": {"product": "P_f", "R": 4, "K": 19, "calls": 22, "used": 22, "fallback": 0}
+        "4x19@19x211680": {
+            "product": "P_f",
+            "R": 4,
+            "K": 19,
+            "calls": 22,
+            "used": 22,
+            "fallback": 0,
+        }
     }
 
 

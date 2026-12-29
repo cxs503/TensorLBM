@@ -1,0 +1,126 @@
+{
+  "main_revision": "6ab5d8671c6e0644704640ec003359685f1c3eed",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "benchmark_case": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+  "evidence": [
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit.md",
+      "git_mode": "100644",
+      "git_blob": "7c060edfcd77d31444b2b9ce6a522d85e9bcd95b",
+      "sha256": "6c19711decdc773e1d07275e3d3a0adeb3a6254e4ffe989fa44588d55ca01a46",
+      "size_bytes": 6998,
+      "role": "documentation"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.md",
+      "git_mode": "100644",
+      "git_blob": "72110c88a5fe3f5c399d6b54745457f81826c5ad",
+      "sha256": "1fac8b56b1403a0c2edac963f1c4b0cbd2a68b82ad7ff4297a437b808028f7d7",
+      "size_bytes": 6965,
+      "role": "documentation"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit.json",
+      "git_mode": "100644",
+      "git_blob": "ebbbb36257815fd7971a7cb1ee4d5657c20547e9",
+      "sha256": "0d6210ec4dd4b6307a7b4e6f7b485e682471d405d570a7df343fec8f7ba03870",
+      "size_bytes": 222558,
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.json",
+      "git_mode": "100644",
+      "git_blob": "b67a1a8a99c595b217a579f968d75d2637fab7cd",
+      "sha256": "fdcc52d535d496626e206806e1ac40e35533266eb02481d708335c87c5c5139c",
+      "size_bytes": 222591,
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/mutation_self_test.json",
+      "git_mode": "100644",
+      "git_blob": "566adde9ee660448eac30603874daaf1ec473c64",
+      "sha256": "0647626a7abed1db25919dbecc00c5e1a8e0d8bb56bc7c58a68e457425e10179",
+      "size_bytes": 4309,
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/pytest.txt",
+      "git_mode": "100644",
+      "git_blob": "ed19845ad7cc2094b234e7f8cc8385a23e5665d6",
+      "sha256": "4f068cab78e5ae5b584f0c89f9a7bfe3ac391094f60b11d994bedcb28789f1f7",
+      "size_bytes": 828,
+      "role": "evidence"
+    }
+  ],
+  "x11_compatibility": {
+    "upstream_pr": 4132,
+    "tool": "tools/suboff_accuracy/x11_ittc_conversion.py",
+    "test": "tests/test_x11_ittc_conversion.py",
+    "legacy_callers": [
+      "tools/suboff_accuracy/x56_ittc_adversarial.py",
+      "tools/suboff_accuracy/x56_test_ittc_adversarial.py"
+    ],
+    "legacy_cli_flags": [
+      "--re",
+      "--k-factor",
+      "--output"
+    ],
+    "legacy_revision": "a0d9f1862c5147f27c9771009391a38c11dae772",
+    "legacy_tool": {
+      "path": "tools/suboff_accuracy/x11_ittc_conversion.py",
+      "git_mode": "100644",
+      "git_blob": "d7bf1bd6806758166500852b512b6c1191b38a18",
+      "sha256": "c3062e60da157f2556b7a12a5dd27aae2f54fba03ef30d019ad826f8613d6c15",
+      "size_bytes": 2330
+    },
+    "replacement_tool": {
+      "path": "tools/suboff_accuracy/x11_ittc_conversion.py",
+      "git_mode": "100644",
+      "git_blob": "997d2883b5e4a731ebf5f3269bc5cea623405dba",
+      "sha256": "37cbd8495bc3081995dc7cc7a6a436ac332269545d741dabf02001eb53c0d92b",
+      "size_bytes": 2490
+    },
+    "legacy_test": {
+      "path": "tests/test_x11_ittc_conversion.py",
+      "git_mode": "100644",
+      "git_blob": "c7ba4a6034be72d0edcde192844c072a7d996448",
+      "sha256": "fc98999d4ddb3b29c27557562bd78bb21f8589a5f08f43612e1f61d0df9b9c8d",
+      "size_bytes": 2759
+    },
+    "replacement_test": {
+      "path": "tests/test_x11_ittc_conversion.py",
+      "git_mode": "100644",
+      "git_blob": "648531de9491b1867f12e1f899d2b6e1f0a9d03e",
+      "sha256": "006f0eea410d35581fa0d6e5abb301ac32964bdceeef201221ffeb2ceeb55ed7",
+      "size_bytes": 4520
+    },
+    "preserved_function_bodies": 7
+  }
+}

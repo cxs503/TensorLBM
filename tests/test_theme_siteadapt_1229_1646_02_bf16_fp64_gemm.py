@@ -100,7 +100,9 @@ def test_rejects_non_tensor_input() -> None:
 def test_rejects_non_matrix_input(ndim: int) -> None:
     shape = (3,) * ndim
     with pytest.raises(ValueError, match="2-D matrix"):
-        op.bf16_mm_fp64(torch.ones(shape, dtype=torch.bfloat16), torch.ones(3, 3, dtype=torch.bfloat16))
+        op.bf16_mm_fp64(
+            torch.ones(shape, dtype=torch.bfloat16), torch.ones(3, 3, dtype=torch.bfloat16)
+        )
 
 
 def test_rejects_inner_dimension_mismatch() -> None:

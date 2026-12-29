@@ -1,0 +1,26 @@
+{
+  "scope": "Historical GEMM adjoint tau-input validation and recorded before/after observations.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/gemm_step.py",
+    "tests/test_theme_adapp_1229_1825_76_tau_validation.py",
+    "tools/theme_adapp_1229_1825_76_tau_validation.py",
+    "tools/theme_adapp_1229_1825_76_test_evidence.py",
+    "tools/theme_adapp_1229_1825_76_report.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [],
+  "results": [
+    "docs/evidence/theme_adapp_1229_1825_76/after.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1229_1825_76/before.json",
+    "docs/evidence/theme_adapp_1229_1825_76/pytest_core_regression.txt",
+    "docs/evidence/theme_adapp_1229_1825_76/pytest_new_validation.txt",
+    "docs/evidence/theme_adapp_1229_1825_76/pytest_summary.json",
+    "docs/evidence/theme_adapp_1229_1825_76/report.md"
+  ]
+}

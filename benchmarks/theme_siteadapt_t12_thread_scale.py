@@ -63,9 +63,7 @@ def _is_finite_number(value: object) -> bool:
 
 
 def _git_sha() -> str | None:
-    proc = subprocess.run(
-        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
-    )
+    proc = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     value = proc.stdout.strip()
     if proc.returncode == 0 and len(value) == 40 and all(c in "0123456789abcdef" for c in value):
         return value
@@ -112,6 +110,7 @@ def _measure(fn: Callable[[], None], repeats: int, warmup: int) -> list[float]:
 def _gemm_fn(a: torch.Tensor, x: torch.Tensor) -> Callable[[], None]:
     def run() -> None:
         torch.mm(a, x)
+
     return run
 
 
@@ -121,6 +120,7 @@ def _step_fn(f: torch.Tensor) -> Callable[[], None]:
     def run() -> None:
         g = collide_bgk3d(f, TAU)
         stream3d(g)
+
     return run
 
 
@@ -191,7 +191,9 @@ def _validate_report(report: dict[str, object]) -> None:
     """Raise ``ValueError`` on any structural or numerical inconsistency."""
     if report.get("schema") != SCHEMA_VERSION:
         raise ValueError(f"unexpected schema: {report.get('schema')!r}")
-    if not isinstance(report.get("threads"), list) or not all(_is_int(t) for t in report["threads"]):
+    if not isinstance(report.get("threads"), list) or not all(
+        _is_int(t) for t in report["threads"]
+    ):
         raise ValueError("threads must be a list of positive integers")
     if not report["threads"]:
         raise ValueError("threads must not be empty")
@@ -228,7 +230,10 @@ def _validate_report(report: dict[str, object]) -> None:
                 raise ValueError("recommended_threads must be a positive integer")
             if rec["recommended_threads"] not in report["threads"]:
                 raise ValueError("recommended_threads must be one of the tested thread counts")
-            if not _is_finite_number(rec.get("full_core_penalty_ratio")) or rec["full_core_penalty_ratio"] < 1.0:
+            if (
+                not _is_finite_number(rec.get("full_core_penalty_ratio"))
+                or rec["full_core_penalty_ratio"] < 1.0
+            ):
                 raise ValueError("full_core_penalty_ratio must be a finite number >= 1")
 
 
@@ -335,7 +340,9 @@ def run_benchmark(
     step_out: list[dict[str, object]] = []
     for grid in GRID_SIZES:
         rows = sorted(step_by_grid[grid], key=lambda r: int(r["threads"]))
-        step_out.append({"grid": grid, "cells": grid**3, "rows": rows, "recommended": _recommend(rows)})
+        step_out.append(
+            {"grid": grid, "cells": grid**3, "rows": rows, "recommended": _recommend(rows)}
+        )
 
     duration_s = time.perf_counter() - start
     if max_duration_s is not None and duration_s > max_duration_s:

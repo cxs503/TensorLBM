@@ -1,0 +1,32 @@
+{
+  "scope": "Archived portable BF16 forward and FP64 accumulation GEMM operator equivalence and runtime receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py",
+    "src/tensorlbm/kernels/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py",
+    "tests/test_theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py",
+    "tools/theme-siteadapt-1229-2030-78_bf16_fp64_gemm_audit.py",
+    "tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.md",
+    "docs/theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.md",
+    "docs/architecture/migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_siteadapt_1229_1646_02/bf16_fp64_equivalence.json",
+    "docs/evidence/theme_siteadapt_1229_1646_02/remote_equivalence.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_siteadapt_1229_1646_02/container_tests.txt",
+    "docs/evidence/theme_siteadapt_1229_1646_02/regression_tests.txt",
+    "docs/evidence/theme_siteadapt_1229_1646_02/remote_job.json",
+    "docs/evidence/theme_siteadapt_1229_1646_02/site_gate.json",
+    "docs/evidence/theme_siteadapt_1229_2030_78/audit.json",
+    "docs/evidence/theme_siteadapt_1229_2030_78/audit_pre_fix.json"
+  ]
+}

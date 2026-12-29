@@ -36,7 +36,7 @@ S_i(u_w) = 1 + (9/2)(c_i·u_w)² − (3/2)|u_w|²      (closure="exact"，默认
 - `src/tensorlbm/boundary/antibb_channel_benchmark.py`：自包含 D2Q9 BGK 验证 harness（Guo 体力 + 周期 x + 三种壁规则 antibb/halfway/force_corrected_nebb + 解析参考 + 误差度量）。
 - `src/tensorlbm/boundary/antibb_channel_driver.py`（**本单新增**）：**生产集成驱动** `AntibbChannelSolver`，复用主求解器生产流核 `tensorlbm.solver.stream` + ABB 规则，支持 Dirichlet 壁速 + Guo 体力。
 
-**入口（entry）**：`scripts/run_antibb_wetnode_verification.py`（验证研究驱动，`--quick`/全量两档）。
+**入口（entry）**：`benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py`（验证研究驱动，`--quick`/全量两档）。
 
 **关键代码指针**：
 - ABB 规则主体：`antibb_wetnode.py::apply_antibb_wetnode`（`injected = −f_post[opposite] + rho_term·source`，`torch.where(unknown, injected, f_streamed)`）。
@@ -140,8 +140,8 @@ Poiseuille ny=17 L2 误差 **5.8420%**，与验证 harness 的 5.842% **逐位�
 
 **repro_cmd**：
 ```
-PYTHONPATH=src python3 scripts/run_antibb_wetnode_verification.py --quick   # 本机 ~10s
-PYTHONPATH=src python3 scripts/run_antibb_wetnode_verification.py           # 全量 ~14min（集群 cj7105，rc=0）
+PYTHONPATH=src python3 benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py --quick   # 本机 ~10s
+PYTHONPATH=src python3 benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py           # 全量 ~14min（集群 cj7105，rc=0）
 PYTHONPATH=src python3 -m pytest tests/test_antibb_wetnode.py tests/test_antibb_channel_driver.py -q
 ```
 

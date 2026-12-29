@@ -1,0 +1,63 @@
+{
+  "main_revision": "c3e2891e783f20bae7849003060ac5bd8716354a",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "tmp/"
+  ],
+  "entries": [
+    {
+      "source_pr": 4064,
+      "source_revision": "8f969da5bdbd240de2a2fc43ddce59f587f5df21",
+      "mission_id": 36052,
+      "old_path": "tmp/report.json",
+      "new_path": "development/evidence/m36052/report.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "f05116beba51a124884db40746882298d4e4eb95",
+      "original_sha256": "96722a81121251ee4b1851ccc4e09dfd345f315cead3163e34a1b2245bdbef1c",
+      "size_bytes": 1736,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/c3e2891e783f20bae7849003060ac5bd8716354a/tmp/report.json",
+      "related_paths": [
+        "tools/theme_adapp_1229-1646-04_vjp_overhead.py",
+        "src/tensorlbm/diff3d_opt.py"
+      ],
+      "benchmark_case": "benchmarks/vjp_ram_checkpoint_overhead_history/benchmark_case.json"
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "historical_payload": "Use the archived path or the revision-pinned original URL.",
+    "temporary_outputs": "Benchmark publishers that write to the absolute path /tmp/report.json continue to use the runner filesystem.",
+    "repository_relative_consumers": "No maintained read or launch dependency on the repository-relative tmp/report.json was found. The earlier recovery tests reference the old path to check provenance in other revisions."
+  },
+  "deferred_root_review": {
+    "scripts/": "Check remaining entry points, explicit imports, workflow consumers and external launch contracts before retirement.",
+    "models/": "Check model loaders, tracked weights, artifact references and compatibility before retirement."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

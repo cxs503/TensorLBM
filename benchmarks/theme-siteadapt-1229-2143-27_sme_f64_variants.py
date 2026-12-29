@@ -167,9 +167,7 @@ def _normalise_cpus(cpus: Iterable[int]) -> frozenset[int]:
 def _thread_ids() -> list[int] | None:
     try:
         return sorted(
-            int(entry.name)
-            for entry in Path("/proc/self/task").iterdir()
-            if entry.name.isdigit()
+            int(entry.name) for entry in Path("/proc/self/task").iterdir() if entry.name.isdigit()
         )
     except OSError:
         return None
@@ -381,9 +379,7 @@ def validate_report(report: dict[str, Any]) -> None:
     if not isinstance(rows, list) or len(rows) != 9 or report["row_count"] != len(rows):
         raise ValueError("exactly nine rows are required")
     expected_rows = {
-        (tuple(shape), tuple(block))
-        for shape in SMOKE_SHAPES
-        for block in BLOCK_CONFIGS
+        (tuple(shape), tuple(block)) for shape in SMOKE_SHAPES for block in BLOCK_CONFIGS
     }
     seen: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
     for row in rows:
@@ -428,9 +424,11 @@ def validate_report(report: dict[str, Any]) -> None:
             raise ValueError("affinity_thread_count must be a positive integer")
         if row["affinity_restored"] is not True:
             raise ValueError("affinity was not restored")
-        if isinstance(row["affinity_cpu_count"], bool) or not isinstance(
-            row["affinity_cpu_count"], int
-        ) or row["affinity_cpu_count"] < 1:
+        if (
+            isinstance(row["affinity_cpu_count"], bool)
+            or not isinstance(row["affinity_cpu_count"], int)
+            or row["affinity_cpu_count"] < 1
+        ):
             raise ValueError("affinity_cpu_count must be a positive integer")
         error = float(row["relative_max_error"])
         if not math.isfinite(error) or error < 0.0 or error > FP64_TOLERANCE:

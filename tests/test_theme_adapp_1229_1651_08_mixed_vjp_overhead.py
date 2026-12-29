@@ -116,7 +116,11 @@ def test_linear_layout_vjp_is_bitwise_identical_across_shapes(
 def test_noncontiguous_inputs_remain_bitwise_identical() -> None:
     generator = torch.Generator().manual_seed(1652)
     a = torch.randn(19, 4, generator=generator, dtype=torch.float64).transpose(0, 1)
-    x = torch.randn(64, 19, generator=generator, dtype=torch.float64).transpose(0, 1).requires_grad_()
+    x = (
+        torch.randn(64, 19, generator=generator, dtype=torch.float64)
+        .transpose(0, 1)
+        .requires_grad_()
+    )
     probe = torch.randn(64, 4, generator=generator, dtype=torch.float64).transpose(0, 1)
     assert not a.is_contiguous() and not x.is_contiguous() and not probe.is_contiguous()
     expected = _forward_and_grad(_legacy_mixed_mm, a, x, probe)

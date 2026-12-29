@@ -93,7 +93,7 @@ def test_single_process_total_derivative_matches_central_difference() -> None:
 
 @pytest.mark.slow
 def test_two_rank_gloo_total_derivative_matches_single_process(tmp_path: Path) -> None:
-    cfg = _config()
+    _cfg = _config()
     record = spawn_sharded(
         {
             "L": L,

@@ -430,9 +430,7 @@ def checkpointed_gradient(
             result.extra["grad_f0_norm"] = float(grad_f0.norm())
         result.extra.update(
             {
-                "checkpoint_file_names": [
-                    os.path.basename(checkpoint_paths[b]) for b in bounds
-                ],
+                "checkpoint_file_names": [os.path.basename(checkpoint_paths[b]) for b in bounds],
                 "checkpoint_payload_bytes": int(plan["payload_bytes"]),
                 "checkpoint_write_bytes": int(write_bytes),
                 "checkpoint_read_bytes": int(read_bytes),

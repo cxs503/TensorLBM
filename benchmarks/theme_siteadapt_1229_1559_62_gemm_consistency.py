@@ -18,8 +18,8 @@ import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import torch
 
@@ -68,7 +68,9 @@ def _initial_state(case: dict) -> tuple[torch.Tensor, SoftGeometry, torch.Tensor
     return f0, geometry, fluid_weight
 
 
-def _observables(probe: torch.Tensor, solid_weight: torch.Tensor, case: dict) -> tuple[float, float]:
+def _observables(
+    probe: torch.Tensor, solid_weight: torch.Tensor, case: dict
+) -> tuple[float, float]:
     force_x = obstacle_force(probe, solid_weight)[0]
     reference_area = math.pi * case["sphere_radius"] ** 2
     dynamic_pressure = 0.5 * case["rho0"] * case["inlet_ux"] ** 2
@@ -79,7 +81,9 @@ def _observables(probe: torch.Tensor, solid_weight: torch.Tensor, case: dict) ->
     return float(cd), float(energy)
 
 
-def _run_path(f0: torch.Tensor, geometry: SoftGeometry, fluid_weight: torch.Tensor, case: dict, form: str):
+def _run_path(
+    f0: torch.Tensor, geometry: SoftGeometry, fluid_weight: torch.Tensor, case: dict, form: str
+):
     kwargs = {}
     if form != "eager":
         kwargs = {
@@ -161,10 +165,7 @@ def run_case(case: dict | None = None, *, threads: int = 1) -> dict:
         form: _run_path(f0, geometry, fluid_weight, case, form)
         for form in ("eager", "split", "packed")
     }
-    comparisons = {
-        form: compare_metrics(raw["eager"], raw[form])
-        for form in ("split", "packed")
-    }
+    comparisons = {form: compare_metrics(raw["eager"], raw[form]) for form in ("split", "packed")}
     paths = {}
     for form, row in raw.items():
         paths[form] = {

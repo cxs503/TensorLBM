@@ -79,11 +79,7 @@ def collide_bgk_gemm_mixed_fp32acc(
     _check_input(f, tau, gemm_dtype, q, d)
     m = _matmul(p, f.reshape(q, -1))
     feats = _features_from_moments(m, d)
-    feq = (
-        torch.matmul(a.float(), torch.stack(feats).to(gemm_dtype).float())
-        .float()
-        .reshape_as(f)
-    )
+    feq = torch.matmul(a.float(), torch.stack(feats).to(gemm_dtype).float()).float().reshape_as(f)
     return f - (f - feq) / tau
 
 
@@ -103,11 +99,7 @@ def collide_bgk_gemm_mixed_fp64acc(
     _check_input(f, tau, gemm_dtype, q, d)
     m = _matmul(p, f.reshape(q, -1))
     feats = _features_from_moments(m, d)
-    feq = (
-        torch.matmul(a.double(), torch.stack(feats).to(gemm_dtype).double())
-        .float()
-        .reshape_as(f)
-    )
+    feq = torch.matmul(a.double(), torch.stack(feats).to(gemm_dtype).double()).float().reshape_as(f)
     return f - (f - feq) / tau
 
 
@@ -197,9 +189,7 @@ def run_long_term_tgv(
         return f, e_series
 
     f_ref, e_ref = _run(lambda f, t: collide_bgk_gemm(f.double(), t, lattice=lattice))
-    f_plain, e_plain = _run(
-        lambda f, t: collide_bgk_gemm_mixed_fp64acc(f, t, lattice=lattice)
-    )
+    f_plain, e_plain = _run(lambda f, t: collide_bgk_gemm_mixed_fp64acc(f, t, lattice=lattice))
     f_cons, e_cons = _run(
         lambda f, t: collide_bgk_gemm_mixed_conservative_fp64acc(f, t, lattice=lattice)
     )
@@ -264,7 +254,9 @@ def run_long_term_tgv(
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=str, default="docs/evidence/theme_siteadapt_1229_1538_44/evidence.json")
+    ap.add_argument(
+        "--out", type=str, default="docs/evidence/theme_siteadapt_1229_1538_44/evidence.json"
+    )
     ap.add_argument("--seed", type=int, default=7)
     args = ap.parse_args()
 

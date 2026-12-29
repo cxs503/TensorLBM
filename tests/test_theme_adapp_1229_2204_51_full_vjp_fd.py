@@ -5,7 +5,6 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
-import math
 import subprocess
 import sys
 from pathlib import Path
@@ -13,16 +12,14 @@ from pathlib import Path
 import pytest
 import torch
 
+from tensorlbm.gemm_step import differentiable_step_gemm
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "benchmarks" / "theme_adapp_1229_2204_51_full_vjp_fd.py"
 SPEC = importlib.util.spec_from_file_location("theme_adapp_1229_2204_51_full_vjp_fd", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
-
-from tensorlbm.autograd_path import differentiable_step
-from tensorlbm.gemm_step import differentiable_step_gemm
-from tensorlbm.suboff_ad import WeightField
 
 
 @pytest.fixture(scope="module")
@@ -57,7 +54,9 @@ def test_gemm_forward_fields_match_eager(report):
     gemm = [item for item in report["workloads"] if item["implementation"] == "gemm"]
     assert len(gemm) == 4
     assert all(item["forward_pass"] is True for item in gemm)
-    assert max(float(item["forward_relative_max_error"]) for item in gemm) <= MODULE.FORWARD_TOLERANCE
+    assert (
+        max(float(item["forward_relative_max_error"]) for item in gemm) <= MODULE.FORWARD_TOLERANCE
+    )
 
 
 def test_gemm_directional_adjoints_match_eager(report):
@@ -69,7 +68,10 @@ def test_gemm_directional_adjoints_match_eager(report):
 def test_negative_controls_change_every_direction(report):
     rows = _rows(report)
     assert all(row["negative_control_pass"] is True for row in rows)
-    assert min(float(row["negative_control_delta"]) for row in rows) > MODULE.NEGATIVE_CONTROL_TOLERANCE
+    assert (
+        min(float(row["negative_control_delta"]) for row in rows)
+        > MODULE.NEGATIVE_CONTROL_TOLERANCE
+    )
 
 
 def test_independent_state_direction_recomputation():
@@ -221,7 +223,10 @@ def test_seed_changes_input_hashes():
     first = MODULE._make_inputs((2, 3, 4), 11)
     second = MODULE._make_inputs((2, 3, 4), 12)
     assert MODULE._input_hashes(first)["f"] != MODULE._input_hashes(second)["f"]
-    assert MODULE._input_hashes(first)["weight_direction"] != MODULE._input_hashes(second)["weight_direction"]
+    assert (
+        MODULE._input_hashes(first)["weight_direction"]
+        != MODULE._input_hashes(second)["weight_direction"]
+    )
 
 
 @pytest.mark.parametrize(

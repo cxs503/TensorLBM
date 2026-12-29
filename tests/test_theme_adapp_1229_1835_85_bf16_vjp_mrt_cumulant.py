@@ -17,8 +17,8 @@ from tools.theme_adapp_1229_1835_85_bf16_vjp_mrt_cumulant import (
     ACCUMULATION_DELTA_LIMIT,
     REVIEW_STATUS,
     ROLLOUT_GRADIENT_LIMIT,
-    SCHEMA,
     SCENARIOS,
+    SCHEMA,
     TASK_KEY,
     Scenario,
     _BF16BackwardMode,
@@ -133,7 +133,6 @@ def test_verify_payload_rejects_task_key_tamper(payload):
         verify_payload(tampered)
 
 
-
 def test_verify_payload_rejects_relaxed_matrix_bound(payload):
     tampered = copy.deepcopy(payload)
     tampered["matrix"]["cases"][0]["variants"]["split_bf16_fp64"]["normalized_bound"] = 1.0
@@ -146,6 +145,7 @@ def test_verify_payload_rejects_nonfinite_diagnostic(payload):
     tampered["rollout"]["rows"][0]["diagnostics"]["reference"]["final_finite"] = False
     with pytest.raises(ValueError, match="nonfinite rollout diagnostic"):
         verify_payload(tampered)
+
 
 def test_report_is_generated_from_evidence_and_stays_bounded(payload):
     markdown = render_markdown(payload)

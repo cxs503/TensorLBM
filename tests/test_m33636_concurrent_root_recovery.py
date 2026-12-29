@@ -82,6 +82,30 @@ class M33636ConcurrentRootRecoveryTests(unittest.TestCase):
         )
         self.assertIn("revision-specific", tmp_entry["global_manifest_registration"])
 
+    def test_m36052_report_retirement_preserves_the_reintroduced_blob(self) -> None:
+        ledger_path = (
+            REPO / "docs/architecture/migrations/m36052-tmp-root-retirement-2026-12-30.json"
+        )
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            set(ledger["main_top_level_directories"])
+            - set(ledger["candidate_top_level_directories"]),
+            {"tmp"},
+        )
+        tracked = subprocess.check_output(["git", "ls-files", "--", "tmp/"], cwd=REPO)
+        self.assertEqual(tracked, b"")
+        (entry,) = ledger["entries"]
+        self.assertEqual(entry["old_path"], "tmp/report.json")
+        archived = REPO / entry["new_path"]
+        payload = archived.read_bytes()
+        self.assertEqual(len(payload), entry["size_bytes"])
+        self.assertEqual(hashlib.sha256(payload).hexdigest(), entry["original_sha256"])
+        self.assertEqual(git_blob_sha1(payload), entry["original_git_blob"])
+        self.assertEqual(json.loads(payload)["mission_id"], 36052)
+        case = json.loads((REPO / entry["benchmark_case"]).read_text(encoding="utf-8"))
+        self.assertIn(entry["new_path"], case["results"])
+        self.assertEqual(case["criteria"]["current_acceptance"], "not_evaluated")
+
     def test_latest_main_revalidation_preserves_scope(self) -> None:
         revalidation = self.ledger["revalidation"]
         self.assertEqual(

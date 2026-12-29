@@ -6,9 +6,9 @@ import copy
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -130,7 +130,12 @@ def test_cli_verify_accepts_good_and_rejects_malformed(payload: dict, tmp_path: 
     good = tmp_path / "good.json"
     good.write_text(json.dumps(payload), encoding="utf-8")
     completed = subprocess.run(
-        [sys.executable, str(_AUDIT_TOOL.parent / "theme_adapp_1229_1738_40_ad_fd_rollout.py"), "--verify", str(good)],
+        [
+            sys.executable,
+            str(_AUDIT_TOOL.parent / "theme_adapp_1229_1738_40_ad_fd_rollout.py"),
+            "--verify",
+            str(good),
+        ],
         cwd=_ROOT,
         env=env,
         capture_output=True,
@@ -145,7 +150,12 @@ def test_cli_verify_accepts_good_and_rejects_malformed(payload: dict, tmp_path: 
     bad = tmp_path / "bad.json"
     bad.write_text(json.dumps(malformed), encoding="utf-8")
     completed = subprocess.run(
-        [sys.executable, str(_AUDIT_TOOL.parent / "theme_adapp_1229_1738_40_ad_fd_rollout.py"), "--verify", str(bad)],
+        [
+            sys.executable,
+            str(_AUDIT_TOOL.parent / "theme_adapp_1229_1738_40_ad_fd_rollout.py"),
+            "--verify",
+            str(bad),
+        ],
         cwd=_ROOT,
         env=env,
         capture_output=True,

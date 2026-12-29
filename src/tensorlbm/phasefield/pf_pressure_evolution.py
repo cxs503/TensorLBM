@@ -165,9 +165,7 @@ def _phase_normal_from_gradient(
         squared = squared + g * g
     positive = squared > 0.0
     mag = torch.where(positive, squared, torch.ones_like(squared)).sqrt()
-    safe = torch.where(
-        positive & (mag > max(min_gradient, 0.0)), mag, torch.ones_like(mag)
-    )
+    safe = torch.where(positive & (mag > max(min_gradient, 0.0)), mag, torch.ones_like(mag))
     return tuple(g / safe for g in grad)
 
 
@@ -649,9 +647,7 @@ class PFPressureEvolution:
         dc = directional_centred(phi, self.st, nb)
         dm = directional_mixed(phi, self.st, nb)
         if mu.dtype == torch.float64:
-            int_pre = interface_term_from_velocity(
-                self.st, dc, mu, u, grad, self.rho_h, self.rho_l
-            )
+            int_pre = interface_term_from_velocity(self.st, dc, mu, u, grad, self.rho_h, self.rho_l)
             int_post = interface_term_from_velocity(
                 self.st, dm, mu, u, grad, self.rho_h, self.rho_l
             )

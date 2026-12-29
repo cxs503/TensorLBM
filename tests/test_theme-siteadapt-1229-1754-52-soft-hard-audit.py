@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-import hashlib
 import importlib.util
 import json
 import math
@@ -27,7 +26,9 @@ def _arm(result: dict, name: str) -> dict:
     return next(a for a in result["repeats"][0]["arms"] if a["arm"] == name)
 
 
-def _assert_fail(result: dict, needle: str | None = None, *, evidence_dir: Path | None = None) -> dict:
+def _assert_fail(
+    result: dict, needle: str | None = None, *, evidence_dir: Path | None = None
+) -> dict:
     verdict = BENCH.audit_result(result, evidence_dir=evidence_dir)
     assert verdict["verdict"] == "FAIL"
     if needle is not None:
@@ -145,8 +146,12 @@ def test_raw_evidence_hash_and_fx_recompute_are_bound(tmp_path: Path) -> None:
         stdout_path = tmp_path / f"{tag}_stdout.txt"
         stderr_path = tmp_path / f"{tag}_stderr.txt"
         fx = arm["sres"]["fx_mean_tail"]
-        fx_path.write_text("".join(f"{step} {fx:.17g} 0 0\n" for step in range(1, 41)), encoding="utf-8")
-        stdout_path.write_text("SRES " + json.dumps(arm["sres"], sort_keys=True) + "\n", encoding="utf-8")
+        fx_path.write_text(
+            "".join(f"{step} {fx:.17g} 0 0\n" for step in range(1, 41)), encoding="utf-8"
+        )
+        stdout_path.write_text(
+            "SRES " + json.dumps(arm["sres"], sort_keys=True) + "\n", encoding="utf-8"
+        )
         stderr_path.write_text("", encoding="utf-8")
         arm["fx_file"] = fx_path.name
         arm["stdout_file"] = stdout_path.name
@@ -158,7 +163,9 @@ def test_raw_evidence_hash_and_fx_recompute_are_bound(tmp_path: Path) -> None:
     assert verdict["verdict"] == "PASS", verdict["reasons"]
 
     fx_path = tmp_path / result["repeats"][0]["arms"][0]["fx_file"]
-    fx_path.write_text(fx_path.read_text(encoding="utf-8").replace("40 ", "40.5 ", 1), encoding="utf-8")
+    fx_path.write_text(
+        fx_path.read_text(encoding="utf-8").replace("40 ", "40.5 ", 1), encoding="utf-8"
+    )
     _assert_fail(result, "raw hash mismatch", evidence_dir=tmp_path)
 
 
@@ -170,8 +177,12 @@ def test_raw_fx_tamper_with_updated_hash_is_still_rejected(tmp_path: Path) -> No
         stdout_path = tmp_path / f"{tag}_stdout.txt"
         stderr_path = tmp_path / f"{tag}_stderr.txt"
         fx = arm["sres"]["fx_mean_tail"]
-        fx_path.write_text("".join(f"{step} {fx:.17g} 0 0\n" for step in range(1, 41)), encoding="utf-8")
-        stdout_path.write_text("SRES " + json.dumps(arm["sres"], sort_keys=True) + "\n", encoding="utf-8")
+        fx_path.write_text(
+            "".join(f"{step} {fx:.17g} 0 0\n" for step in range(1, 41)), encoding="utf-8"
+        )
+        stdout_path.write_text(
+            "SRES " + json.dumps(arm["sres"], sort_keys=True) + "\n", encoding="utf-8"
+        )
         stderr_path.write_text("", encoding="utf-8")
         arm["fx_file"] = fx_path.name
         arm["stdout_file"] = stdout_path.name

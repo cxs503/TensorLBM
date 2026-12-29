@@ -5,9 +5,9 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -42,9 +42,7 @@ def safe_receipt(tmp_path: Path):
 
 
 @pytest.mark.parametrize("variant", AUDIT_MOD.VARIANTS)
-def test_run_rejects_attached_node_selection_before_launch(
-    variant: str, tmp_path: Path
-) -> None:
+def test_run_rejects_attached_node_selection_before_launch(variant: str, tmp_path: Path) -> None:
     out = tmp_path / "rejected"
     with pytest.raises(ValueError, match="node-selection"):
         MOD.run_command(_safe_argv((variant,)), out)

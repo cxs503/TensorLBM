@@ -14,12 +14,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 TOOL = REPO / "tools" / "theme_adapp_1229_1922_25_odd_rank_probe.py"
-EVIDENCE = (
-    REPO
-    / "docs"
-    / "theme_adapp_1229_1922_25"
-    / "theme_adapp_1229_1922_25_results.json"
-)
+EVIDENCE = REPO / "docs" / "theme_adapp_1229_1922_25" / "theme_adapp_1229_1922_25_results.json"
 
 
 def _load_tool():
@@ -44,15 +39,10 @@ def test_archived_six_case_evidence_passes_independent_recomputation() -> None:
     assert data["summary"]["max_fx_rel"] <= 1e-12
     assert data["summary"]["max_grad_rel"] <= 1e-12
     three_plain = next(
-        case
-        for case in data["cases"]
-        if case["world_size"] == 3 and case["mode"] == "plain"
+        case for case in data["cases"] if case["world_size"] == 3 and case["mode"] == "plain"
     )
     assert three_plain["halo_calls"] == [6, 6, 6]
-    fd_values = [
-        entry["0.001"]["rel_err"]
-        for entry in three_plain["record"]["fd"].values()
-    ]
+    fd_values = [entry["0.001"]["rel_err"] for entry in three_plain["record"]["fd"].values()]
     assert min(fd_values) <= 1e-6
 
 
@@ -60,12 +50,9 @@ def test_archived_six_case_evidence_passes_independent_recomputation() -> None:
 def test_odd_rank_planner_covers_domain_exactly(world_size: int) -> None:
     probe = _load_tool()
     plans = probe.plan_shards(25, world_size)
-    assert [plan.z0 for plan in plans] == [
-        (rank * 25) // world_size for rank in range(world_size)
-    ]
+    assert [plan.z0 for plan in plans] == [(rank * 25) // world_size for rank in range(world_size)]
     assert [plan.nzl for plan in plans] == [
-        ((rank + 1) * 25) // world_size - (rank * 25) // world_size
-        for rank in range(world_size)
+        ((rank + 1) * 25) // world_size - (rank * 25) // world_size for rank in range(world_size)
     ]
     assert plans[0].z0 == 0
     assert plans[-1].z0 + plans[-1].nzl == 25
@@ -115,9 +102,7 @@ def test_validator_rejects_ad_fd_tampering() -> None:
     probe = _load_tool()
     data = copy.deepcopy(_evidence())
     case = next(
-        case
-        for case in data["cases"]
-        if case["world_size"] == 3 and case["mode"] == "plain"
+        case for case in data["cases"] if case["world_size"] == 3 and case["mode"] == "plain"
     )
     for entry in case["record"]["fd"].values():
         entry["0.001"]["rel_err"] = 1e-2

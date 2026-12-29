@@ -35,12 +35,12 @@ from .kinetic_flux_register import (
     build_kinetic_interface_links,
     observe_kinetic_interface_transfer,
 )
-from .reflux_accuracy import RefluxAccuracy
 from .population_positivity import (
     PositivityDiagnostics,
     limit_nonequilibrium_for_positivity,
 )
 from .refinement import BoxRegion
+from .reflux_accuracy import RefluxAccuracy
 
 
 @dataclass(frozen=True)

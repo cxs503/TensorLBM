@@ -169,6 +169,7 @@ def solve_u_tau(
     # rely on that limit (including differentiable wall-parameter probes).
     return torch.where(u == 0.0, torch.zeros_like(u), root)
 
+
 # ---------------------------------------------------------------------------
 # pure-Python (scalar) fast path
 # ---------------------------------------------------------------------------

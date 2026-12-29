@@ -79,9 +79,7 @@ def test_exact_reference_matches_fsum_reference_bitwise() -> None:
 def test_exact_reference_hand_computed_values() -> None:
     left = torch.tensor([[1.0, 2.0]], dtype=torch.bfloat16)
     right = torch.tensor([[3.0], [4.0]], dtype=torch.bfloat16)
-    exact = audit.exact_mm_bf16(
-        left.view(torch.uint16).tolist(), right.view(torch.uint16).tolist()
-    )
+    exact = audit.exact_mm_bf16(left.view(torch.uint16).tolist(), right.view(torch.uint16).tolist())
     assert exact[0][0] == Fraction(11)
     cancelling = torch.tensor([[1e16], [1.0], [-1e16], [1.0]], dtype=torch.bfloat16)
     ones = torch.ones(1, 4, dtype=torch.bfloat16)
@@ -171,7 +169,9 @@ def test_production_validator_rejects_fixable_mutations(local_report: dict, name
         bench.validate_report(mutated, expected_repeats=local_report["repeats"])
 
 
-def test_production_validator_accepts_untampered_evidence(local_report: dict, remote_report: dict) -> None:
+def test_production_validator_accepts_untampered_evidence(
+    local_report: dict, remote_report: dict
+) -> None:
     bench.validate_report(local_report, expected_repeats=local_report["repeats"])
     bench.validate_report(remote_report, expected_repeats=remote_report["repeats"])
 
@@ -200,7 +200,9 @@ def test_edge_probes() -> None:
 def test_conditioning_threshold() -> None:
     result = audit.audit_conditioning()
     assert result["first_failing_bits_k_chunk_2"] == 27
-    fractions = {entry["cancellation_bits"]: entry["failure_fraction"] for entry in result["randomized"]}
+    fractions = {
+        entry["cancellation_bits"]: entry["failure_fraction"] for entry in result["randomized"]
+    }
     assert fractions[20] == 0.0
     assert fractions[27] == 1.0
     assert fractions[26] > 0.5
@@ -217,7 +219,11 @@ def test_quantization_double_rounding() -> None:
     result = audit.audit_quantization()
     assert result["band_mismatch_fraction"] == 1.0
     assert result["fp32_source_mismatches"] == 0
-    assert 0.5 * result["analytic_global_rate"] <= result["global_mismatch_rate"] <= 1.5 * result["analytic_global_rate"]
+    assert (
+        0.5 * result["analytic_global_rate"]
+        <= result["global_mismatch_rate"]
+        <= 1.5 * result["analytic_global_rate"]
+    )
     probes = {entry["name"]: entry for entry in result["probes"]}
     assert probes["below_tie_normal"]["double_rounded"] is True
     assert probes["below_tie_subnormal"]["double_rounded"] is True

@@ -1,0 +1,21 @@
+{
+  "scope": "Archived wall-law derivative comparison; no physical drag validation.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme_adapp_1229_1609_68_wall_law_grad_probe.py",
+    "tests/test_theme_adapp_1229_1609_68_wall_law_grad_probe.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1609_68/report.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme_adapp_1229_1609_68/results.json"
+  ],
+  "evidence": [
+    "docs/theme_adapp_1229_1609_68/table.md"
+  ]
+}

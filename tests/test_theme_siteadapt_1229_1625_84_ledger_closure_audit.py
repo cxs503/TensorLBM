@@ -68,8 +68,14 @@ def test_every_stored_value_is_reproduced_inside_the_rounding_envelope(report):
 
 
 def test_domain_seconds_deviations_stay_below_0p15(all_rounds):
-    fields = ("allocated_domain_s", "idle", "interference", "baseline_slack",
-              "waste_domain_s", "t_serial_list_s")
+    fields = (
+        "allocated_domain_s",
+        "idle",
+        "interference",
+        "baseline_slack",
+        "waste_domain_s",
+        "t_serial_list_s",
+    )
     for entry in all_rounds:
         for field in fields:
             check = entry["checks"][field]
@@ -110,8 +116,10 @@ def test_documented_definition_exceeds_column_by_one_slack(all_rounds):
 def test_two_term_decomposition_sums_to_the_waste_column(all_rounds):
     for entry in all_rounds:
         two = entry["closure_two_term_decomposition_domain_s"]
-        assert abs(two["idle"] + two["concurrency_excess"]
-                   - entry["closure"]["waste_domain_s"]) <= 0.15
+        assert (
+            abs(two["idle"] + two["concurrency_excess"] - entry["closure"]["waste_domain_s"])
+            <= 0.15
+        )
 
 
 def test_measurement_rounds_overshoot_is_material(report):
@@ -138,12 +146,17 @@ def test_sampler_agrees_with_the_class_table(measurement_rounds):
 
 
 def test_corrected_utilisation_tracks_the_sampler(measurement_rounds):
-    corrected = [abs(r["diagnostics"]["utilisation_from_class_table"]
-                     - r["diagnostics"]["utilisation_sampled"])
-                 for r in measurement_rounds]
-    stored = [abs(r["checks"]["utilisation"]["recomputed"]
-                  - r["diagnostics"]["utilisation_sampled"])
-              for r in measurement_rounds]
+    corrected = [
+        abs(
+            r["diagnostics"]["utilisation_from_class_table"]
+            - r["diagnostics"]["utilisation_sampled"]
+        )
+        for r in measurement_rounds
+    ]
+    stored = [
+        abs(r["checks"]["utilisation"]["recomputed"] - r["diagnostics"]["utilisation_sampled"])
+        for r in measurement_rounds
+    ]
     assert max(corrected) <= 0.01
     assert max(stored) >= 0.05
 
@@ -214,8 +227,9 @@ def test_synthetic_closed_ledger_is_not_flagged():
     rec, cfg = _synthetic(solo_cpu_a=40.0)
     re_ = mod.recompute_round(rec, cfg["solo"], cfg["cores"], cfg["n_domains"], cfg["slots"])
     assert re_["baseline_slack"] == pytest.approx(0.0, abs=1e-9)
-    closure = mod.closure_from_values(re_["idle"], re_["interference"],
-                                      re_["baseline_slack"], re_["waste"], 40.0)
+    closure = mod.closure_from_values(
+        re_["idle"], re_["interference"], re_["baseline_slack"], re_["waste"], 40.0
+    )
     assert abs(closure["closure_residual_domain_s"]) <= 1e-9
     assert abs(closure["components_sum_minus_waste_domain_s"]) <= 1e-9
 
@@ -224,8 +238,9 @@ def test_synthetic_open_ledger_shows_the_two_slack_overshoot():
     rec, cfg = _synthetic(solo_cpu_a=20.0)
     re_ = mod.recompute_round(rec, cfg["solo"], cfg["cores"], cfg["n_domains"], cfg["slots"])
     assert re_["baseline_slack"] == pytest.approx(5.0, abs=1e-9)
-    closure = mod.closure_from_values(re_["idle"], re_["interference"],
-                                      re_["baseline_slack"], re_["waste"], 40.0)
+    closure = mod.closure_from_values(
+        re_["idle"], re_["interference"], re_["baseline_slack"], re_["waste"], 40.0
+    )
     assert abs(closure["closure_residual_domain_s"]) <= 1e-9
     assert closure["components_sum_minus_waste_domain_s"] == pytest.approx(10.0, abs=1e-9)
 
@@ -268,7 +283,9 @@ def test_cli_writes_json_and_exit_codes(tmp_path):
     out = tmp_path / "audit.json"
     proc = subprocess.run(
         [sys.executable, str(TOOL), "--repo-root", str(REPO), "--out", str(out)],
-        capture_output=True, text=True, timeout=300,
+        capture_output=True,
+        text=True,
+        timeout=300,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
     payload = json.loads(out.read_text(encoding="utf-8"))
@@ -276,7 +293,9 @@ def test_cli_writes_json_and_exit_codes(tmp_path):
     assert payload["n_rounds"] == 20
     strict = subprocess.run(
         [sys.executable, str(TOOL), "--repo-root", str(REPO), "--strict"],
-        capture_output=True, text=True, timeout=300,
+        capture_output=True,
+        text=True,
+        timeout=300,
     )
     assert strict.returncode == 1
 

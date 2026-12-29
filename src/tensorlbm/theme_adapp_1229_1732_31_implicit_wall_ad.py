@@ -110,15 +110,11 @@ class _ImplicitWallLawUTau(torch.autograd.Function):
         elif ctx.law == "reichardt":
             exp_11 = torch.exp(-z / 11.0)
             exp_3 = torch.exp(-z / 3.0)
-            f = torch.log1p(kappa * z) / kappa + 7.8 * (
-                1.0 - exp_11 - (z / 11.0) * exp_3
-            )
+            f = torch.log1p(kappa * z) / kappa + 7.8 * (1.0 - exp_11 - (z / 11.0) * exp_3)
             f_z = 1.0 / (1.0 + kappa * z) + 7.8 * (
                 exp_11 / 11.0 - exp_3 / 11.0 + (z / 33.0) * exp_3
             )
-            f_kappa = (
-                kappa * z / (1.0 + kappa * z) - torch.log1p(kappa * z)
-            ) / kappa.square()
+            f_kappa = (kappa * z / (1.0 + kappa * z) - torch.log1p(kappa * z)) / kappa.square()
             f_b = torch.zeros_like(z)
         elif ctx.law == "spalding":
             # Spalding is supplied as y+ = Y(u+).  Recover u+ at the root and

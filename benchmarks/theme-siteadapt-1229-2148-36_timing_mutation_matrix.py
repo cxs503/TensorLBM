@@ -6,10 +6,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSER = ROOT / "examples" / "suboff_multinode_fast" / "analyse_ladder.py"
@@ -38,7 +38,12 @@ def _cases() -> list[tuple[str, str | None, bool, bool]]:
         ("nonfinite_nan", "nan FX step=1 fx=0 fy=0 fz=0\n" + partial, True, False),
         ("nonfinite_inf", "inf FX step=1 fx=0 fy=0 fz=0\n" + partial, True, False),
         ("nonpositive_step", _lines([0, 1, 2]), True, False),
-        ("timestamp_regression", "1001.000 FX step=1 fx=0 fy=0 fz=0\n1000.000 FX step=2 fx=0 fy=0 fz=0\n", True, False),
+        (
+            "timestamp_regression",
+            "1001.000 FX step=1 fx=0 fy=0 fz=0\n1000.000 FX step=2 fx=0 fy=0 fz=0\n",
+            True,
+            False,
+        ),
         ("empty_present", "", True, False),
         ("absent", None, False, False),
     ]

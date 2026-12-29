@@ -5,7 +5,6 @@ This tests the new "fourth category" application: direct simulation (not AI/ML).
 
 from __future__ import annotations
 
-import numpy as np
 import pytest
 
 from tensorlbm.apps.base import DataProduct, TrainingResult
@@ -124,9 +123,9 @@ def test_run_full_stack(app, tmp_path):
         "nz": 64,
     }
     train_cfg = {}
-    
+
     report = app.run(db_path, produce_cfg, train_cfg)
-    
+
     assert report.name == "suboff_resistance"
     assert report.family == "suboff_resistance"
     assert report.data_asset_id == "suboff_resistance:resistance"

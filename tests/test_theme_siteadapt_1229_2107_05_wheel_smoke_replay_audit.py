@@ -43,7 +43,9 @@ def test_stdout_and_output_file_are_byte_identical(evidence):
 
 def test_predeclared_mutation_count_and_order(evidence):
     assert evidence["summary"]["mutation_count"] == AUDIT.MUTATION_COUNT == 12
-    assert [row["id"] for row in evidence["mutations"]] == [item.identifier for item in AUDIT.MUTATIONS]
+    assert [row["id"] for row in evidence["mutations"]] == [
+        item.identifier for item in AUDIT.MUTATIONS
+    ]
     assert len({row["id"] for row in evidence["mutations"]}) == 12
 
 

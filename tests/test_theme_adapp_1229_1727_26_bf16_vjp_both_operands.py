@@ -63,7 +63,11 @@ def test_matrix_vjp_bounds_hold_for_both_operands(probe_result):
 def test_matrix_vjp_bound_is_tight_in_order_of_magnitude(probe_result):
     """The measured normalized errors must actually approach the bound (not be vacuous)."""
     for case in probe_result["matrix"]["cases"]:
-        for family, terms in (("single_bf16_fp64", 1), ("split_bf16_fp64", 2), ("triple_bf16_fp64", 3)):
+        for family, terms in (
+            ("single_bf16_fp64", 1),
+            ("split_bf16_fp64", 2),
+            ("triple_bf16_fp64", 3),
+        ):
             bound = normalized_bound(terms)
             for metrics in (case["left_grad"][family], case["state_grad"][family]):
                 assert metrics["normalized_error"] > 1.0e-3 * bound, (case["name"], family)

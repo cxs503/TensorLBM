@@ -9,8 +9,12 @@ from pathlib import Path
 
 import pytest
 
-_TOOL_PATH = Path(__file__).resolve().parents[1] / "tools" / "theme_adapp_1229_1943_39_distributed_bf16.py"
-_SPEC = importlib.util.spec_from_file_location("theme_adapp_1229_1943_39_distributed_bf16", _TOOL_PATH)
+_TOOL_PATH = (
+    Path(__file__).resolve().parents[1] / "tools" / "theme_adapp_1229_1943_39_distributed_bf16.py"
+)
+_SPEC = importlib.util.spec_from_file_location(
+    "theme_adapp_1229_1943_39_distributed_bf16", _TOOL_PATH
+)
 assert _SPEC is not None and _SPEC.loader is not None
 _TOOL = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_TOOL)

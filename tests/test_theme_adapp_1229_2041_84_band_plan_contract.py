@@ -141,9 +141,7 @@ def test_valid_precomputed_plan_gradient_is_bitwise_auto():
     for mode in ("auto", "precomputed"):
         w = weight.detach().clone().requires_grad_(True)
         plan = "auto" if mode == "auto" else band_plan(1.0 - w)
-        out, sampled = differentiable_step_gemm(
-            f, TAU, weight=w, band=plan, return_probe=True
-        )
+        out, sampled = differentiable_step_gemm(f, TAU, weight=w, band=plan, return_probe=True)
         (out * probe + sampled * (1.0 - probe)).sum().backward()
         grads.append(w.grad)
     assert torch.equal(grads[0], grads[1])
@@ -172,9 +170,7 @@ def test_precomputed_plan_ad_matches_centred_fd():
     def loss(scale):
         weight = 1.0 - 0.4 * solid * scale
         plan = band_plan(1.0 - weight)
-        out, sampled = differentiable_step_gemm(
-            f, TAU, weight=weight, band=plan, return_probe=True
-        )
+        out, sampled = differentiable_step_gemm(f, TAU, weight=weight, band=plan, return_probe=True)
         return (out * probe + 0.3 * sampled).sum()
 
     scale = torch.tensor(1.0, dtype=torch.float64, requires_grad=True)

@@ -1,0 +1,18 @@
+{
+  "scope": "Archived resource-accounting closure audit for recorded campaigns.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme_siteadapt_1229_1625_84_ledger_closure_audit.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_siteadapt_1229_1625_84_ledger_closure_audit.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_siteadapt_1229_1625_84/ledger_closure_audit.json"
+  ],
+  "evidence": []
+}

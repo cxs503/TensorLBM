@@ -243,9 +243,10 @@ def run_arm(
     env["PYTHONPATH"] = str(REPO / "src") + os.pathsep + env.get("PYTHONPATH", "")
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     started = time.perf_counter()
-    with stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open(
-        "w", encoding="utf-8"
-    ) as stderr:
+    with (
+        stdout_path.open("w", encoding="utf-8") as stdout,
+        stderr_path.open("w", encoding="utf-8") as stderr,
+    ):
         proc = subprocess.run(
             cmd,
             cwd=str(REPO),
@@ -325,9 +326,7 @@ def _gate_result(
                     continue
                 ratio = soft_cd / hard_cd
                 ratios.append(ratio)
-                if not (
-                    float(config["ratio_min"]) <= ratio <= float(config["ratio_max"])
-                ):
+                if not (float(config["ratio_min"]) <= ratio <= float(config["ratio_max"])):
                     reasons.append(
                         f"repeat {rep['repeat']} soft/hard C_D ratio {ratio:.9g} "
                         f"outside [{config['ratio_min']}, {config['ratio_max']}]"

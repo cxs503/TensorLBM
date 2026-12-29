@@ -1,0 +1,22 @@
+{
+  "scope": "Historical engineering evidence. Small-K dispatch baseline and A/B receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_siteadapt_1229_1732_29_smallk_dispatch.py",
+    "tests/test_theme_siteadapt_1229_1732_29_smallk_dispatch.py"
+  ],
+  "config": [],
+  "documentation": [],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_siteadapt_1229_1732_29/dispatch_ab.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_siteadapt_1229_1732_29/README.md",
+    "docs/evidence/theme_siteadapt_1229_1732_29/baseline.json",
+    "docs/evidence/theme_siteadapt_1229_1732_29/site_gate.json",
+    "docs/evidence/theme_siteadapt_1229_1732_29/tests.json"
+  ]
+}

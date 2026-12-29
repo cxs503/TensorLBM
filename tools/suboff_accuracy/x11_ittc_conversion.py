@@ -8,10 +8,15 @@ Functions:
     ittc1957_cf(Re): Calculate ITTC-1957 friction coefficient.
     decompose_ct(ct, re, k1=1.075): Decompose total resistance coefficient.
     propagate_cf_uncertainty(Re, d_Re): Propagate uncertainty through C_F.
+
+The legacy ittcf1957_cf and compute_ct functions remain available, along
+with the --re, --k-factor and --output command-line arguments.
 """
 
+import argparse
 import math
-from typing import Tuple
+from pathlib import Path
+from typing import Any, Dict
 
 
 def ittc1957_cf(Re: float) -> float:
@@ -84,3 +89,72 @@ def propagate_cf_uncertainty(Re: float, d_Re: float) -> float:
     # Derivative magnitude
     d_cf_d_re = 0.15 / (Re * denom * math.log(10))
     return abs(d_cf_d_re * d_Re)
+
+
+def ittcf1957_cf(reynolds: float) -> float:
+    """计算 ITTC-1957 摩擦阻力系数。
+
+    Args:
+        reynolds: 雷诺数 Re，必须 > 0。
+
+    Returns:
+        C_F 值。
+
+    Raises:
+        ValueError: 如果 Re <= 0。
+    """
+    if reynolds <= 0:
+        raise ValueError(f"Reynolds number must be positive, got {reynolds}")
+    return 0.075 / (math.log10(reynolds) - 2.0) ** 2
+
+
+def compute_ct(cf: float, k_factor: float = 1.075) -> float:
+    """计算总阻力系数 C_T = C_F * (1 + k)。
+
+    Args:
+        cf: 摩擦阻力系数 C_F。
+        k_factor: 形状因子 (1+k)，默认 1.075（AFF-1 裸艇）。
+
+    Returns:
+        C_T 值。
+    """
+    return cf * k_factor
+
+
+def run(args: argparse.Namespace) -> Dict[str, Any]:
+    """运行换算并返回结果字典。"""
+    cf = ittcf1957_cf(args.re)
+    ct = compute_ct(cf, args.k_factor)
+
+    result = {
+        "reynolds": args.re,
+        "k_factor": args.k_factor,
+        "cf": cf,
+        "ct": ct,
+        "formula": "ITTC-1957",
+    }
+
+    if args.output:
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        import json
+        out_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"Result written to {out_path}")
+
+    print(f"Re = {args.re:.2e}")
+    print(f"k-factor = {args.k_factor}")
+    print(f"C_F = {cf:.8f}")
+    print(f"C_T = {ct:.8f}")
+    return result
+
+
+def parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--re", type=float, required=True, help="雷诺数 Re")
+    p.add_argument("--k-factor", type=float, default=1.075, help="形状因子 (1+k)，默认 1.075")
+    p.add_argument("--output", type=str, default=None, help="输出 JSON 路径")
+    return p
+
+
+if __name__ == "__main__":
+    run(parser().parse_args())

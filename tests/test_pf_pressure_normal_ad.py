@@ -19,9 +19,7 @@ def test_normal_forward_parity_and_branch_vjp(cutoff, xy):
     assert torch.equal(old, new)
     got = torch.autograd.grad(new @ v, g)[0]
     r0 = math.hypot(*xy)
-    expected = (
-        v if r0 <= cutoff else v / r0 - g.detach() * (g.detach() @ v) / r0**3
-    )
+    expected = v if r0 <= cutoff else v / r0 - g.detach() * (g.detach() @ v) / r0**3
     torch.testing.assert_close(got, expected, rtol=1e-12, atol=1e-12)
     # At the switching surface this is the branch convention, not classical AD.
 

@@ -32,4 +32,6 @@ def test_force_deviation_rejects_length_and_step_mismatch() -> None:
     reference = [{"step": 1, "fx": 1.0}]
     assert math.isinf(smoke._max_relative_fx_deviation(reference, []))
     assert math.isinf(smoke._max_relative_fx_deviation(reference, [{"step": 2, "fx": 1.0}]))
-    assert smoke._max_relative_fx_deviation(reference, [{"step": 1, "fx": 1.000001}]) == pytest.approx(1e-6)
+    assert smoke._max_relative_fx_deviation(
+        reference, [{"step": 1, "fx": 1.000001}]
+    ) == pytest.approx(1e-6)

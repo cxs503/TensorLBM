@@ -11,8 +11,12 @@ import torch
 
 from tensorlbm.kernels import small_k_gemm as sk
 
-_TOOL_PATH = Path(__file__).resolve().parents[1] / "tools" / "theme_siteadapt_1229_1959_55_out_contract.py"
-_SPEC = importlib.util.spec_from_file_location("theme_siteadapt_1229_1959_55_out_contract", _TOOL_PATH)
+_TOOL_PATH = (
+    Path(__file__).resolve().parents[1] / "tools" / "theme_siteadapt_1229_1959_55_out_contract.py"
+)
+_SPEC = importlib.util.spec_from_file_location(
+    "theme_siteadapt_1229_1959_55_out_contract", _TOOL_PATH
+)
 assert _SPEC is not None and _SPEC.loader is not None
 _TOOL = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_TOOL)
@@ -60,7 +64,12 @@ def test_legal_output_remains_bitwise_equal(
 
 
 def test_before_evidence_reproduces_declared_vulnerability() -> None:
-    path = Path(__file__).resolve().parents[1] / "docs" / "theme_siteadapt_1229_1959_55" / "before.json"
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "docs"
+        / "theme_siteadapt_1229_1959_55"
+        / "before.json"
+    )
     report = json.loads(path.read_text(encoding="utf-8"))
     assert report["schema"] == _TOOL.SCHEMA
     assert _TOOL.evaluate(report, "vulnerable") is True
@@ -69,7 +78,9 @@ def test_before_evidence_reproduces_declared_vulnerability() -> None:
 
 
 def test_after_evidence_passes_fixed_contract() -> None:
-    path = Path(__file__).resolve().parents[1] / "docs" / "theme_siteadapt_1229_1959_55" / "after.json"
+    path = (
+        Path(__file__).resolve().parents[1] / "docs" / "theme_siteadapt_1229_1959_55" / "after.json"
+    )
     report = json.loads(path.read_text(encoding="utf-8"))
     assert report["schema"] == _TOOL.SCHEMA
     assert _TOOL.evaluate(report, "fixed") is True

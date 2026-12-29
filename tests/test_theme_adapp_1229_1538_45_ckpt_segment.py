@@ -27,9 +27,7 @@ import torch
 from tensorlbm.gemm_step import differentiable_step_gemm
 
 _EXAMPLE = (
-    Path(__file__).resolve().parents[1]
-    / "examples"
-    / "theme-adapp-1229-1538-45_ckpt_segment.py"
+    Path(__file__).resolve().parents[1] / "examples" / "theme-adapp-1229-1538-45_ckpt_segment.py"
 )
 _spec = importlib.util.spec_from_file_location("theme_adapp_ckpt_segment", _EXAMPLE)
 _mod = importlib.util.module_from_spec(_spec)

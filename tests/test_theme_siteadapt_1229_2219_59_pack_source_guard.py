@@ -10,9 +10,7 @@ from pathlib import Path
 import pytest
 
 _TOOL = (
-    Path(__file__).resolve().parents[1]
-    / "tools"
-    / "theme-siteadapt-1229-1538-54_artifact_pack.py"
+    Path(__file__).resolve().parents[1] / "tools" / "theme-siteadapt-1229-1538-54_artifact_pack.py"
 )
 _ORIGINAL = b"original-source"
 _MUTATED = b"mutated--source"

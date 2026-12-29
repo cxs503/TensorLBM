@@ -5,6 +5,7 @@ inventory accounts for roundoff incurred while storing increments.  The
 32-epsilon FP64 envelope is an explicit candidate diagnostic, not a proven
 global error bound. Existing certification is intentionally unchanged.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -65,18 +66,36 @@ def assess_reflux_accuracy(
         and all(bool((t >= 0).all()) for t in (*transfers, correction_inventory))
         and bool(torch.isfinite(c).all())
         and bool((gross > 0).all())
-        and all(bool(torch.isfinite(t).all()) for t in (gross, inventory, net, residual, envelope, gross_ratio))
+        and all(
+            bool(torch.isfinite(t).all())
+            for t in (gross, inventory, net, residual, envelope, gross_ratio)
+        )
         and limited_directions >= 0
     )
-    passes = valid and limited_directions == 0 and bool(
-        ((gross_ratio <= RELATIVE_TOLERANCE)
-         & ((residual <= RELATIVE_TOLERANCE * net) | (residual <= envelope))).all()
+    passes = (
+        valid
+        and limited_directions == 0
+        and bool(
+            (
+                (gross_ratio <= RELATIVE_TOLERANCE)
+                & ((residual <= RELATIVE_TOLERANCE * net) | (residual <= envelope))
+            ).all()
+        )
     )
+
     def as_tuple(x: torch.Tensor) -> tuple[float, ...]:
         return tuple(float(v) for v in x.tolist())
+
     return RefluxAccuracy(
-        as_tuple(gross), as_tuple(inventory), as_tuple(net), as_tuple(residual),
-        as_tuple(envelope), as_tuple(gross_ratio), limited_directions, valid, passes,
+        as_tuple(gross),
+        as_tuple(inventory),
+        as_tuple(net),
+        as_tuple(residual),
+        as_tuple(envelope),
+        as_tuple(gross_ratio),
+        limited_directions,
+        valid,
+        passes,
     )
 
 
@@ -89,7 +108,13 @@ def summarize_reflux_accuracy(samples: Sequence[RefluxAccuracy]) -> dict:
         "candidate_all_passed": valid and all(s.candidate_passed for s in samples),
         "limited_sample_count": sum(s.limited_directions > 0 for s in samples),
         "valid": valid,
-        "max_absolute_residual": [max((s.absolute_residual[i] for s in samples), default=0.) for i in range(4)],
-        "max_gross_relative_residual": [max((s.gross_relative_residual[i] for s in samples), default=0.) for i in range(4)],
-        "max_roundoff_envelope": [max((s.roundoff_envelope[i] for s in samples), default=0.) for i in range(4)],
+        "max_absolute_residual": [
+            max((s.absolute_residual[i] for s in samples), default=0.0) for i in range(4)
+        ],
+        "max_gross_relative_residual": [
+            max((s.gross_relative_residual[i] for s in samples), default=0.0) for i in range(4)
+        ],
+        "max_roundoff_envelope": [
+            max((s.roundoff_envelope[i] for s in samples), default=0.0) for i in range(4)
+        ],
     }

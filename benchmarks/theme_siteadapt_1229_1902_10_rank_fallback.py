@@ -22,9 +22,7 @@ SINGULAR_REL_TOL = 1e-12
 TARGETED_INDICES = (0, 11, 15, 21, 23, 35, 39, 44, 48, 50)
 
 
-def _scaled_rank_deficient_case(
-    rng: np.random.Generator, *, max_dimension: int
-) -> np.ndarray:
+def _scaled_rank_deficient_case(rng: np.random.Generator, *, max_dimension: int) -> np.ndarray:
     rows, columns = (int(value) for value in rng.integers(1, max_dimension + 1, size=2))
     matrix = rng.normal(size=(rows, columns))
     rank = int(rng.integers(0, min(rows, columns) + 1))

@@ -165,8 +165,9 @@ class ShellAMRConservationLedger:
         self._checks[interface].append(check)
         samples = getattr(ledger, "accuracy_samples", ())
         # Shell runtime uses ratio 2; nested child advances execute 1, 2, 4...
-        if (len(samples) != 2**interface
-                or not all(isinstance(sample, RefluxAccuracy) for sample in samples)):
+        if len(samples) != 2**interface or not all(
+            isinstance(sample, RefluxAccuracy) for sample in samples
+        ):
             self._accuracy_missing[interface] += 1
         else:
             self._accuracy[interface].extend(samples)
@@ -188,7 +189,8 @@ class ShellAMRConservationLedger:
             check.passed
             and math.isfinite(check.relative_mass_error)
             and math.isfinite(check.relative_momentum_error)
-            for checks in self._checks for check in checks
+            for checks in self._checks
+            for check in checks
         )
 
     def max_relative_error(self) -> dict[str, float]:
@@ -318,7 +320,9 @@ def emit_shell_amr_metadata(
 
 
 def passing_conservation_check_count(
-    counts: Any, all_passed: Any, max_relative_error: Any,
+    counts: Any,
+    all_passed: Any,
+    max_relative_error: Any,
 ) -> int:
     """Return the valid per-interface count, or zero for failed/incomplete evidence.
 
@@ -335,10 +339,7 @@ def passing_conservation_check_count(
         return 0
     for key in ("relative_mass_error", "relative_momentum_error"):
         value = max_relative_error.get(key)
-        if (
-            type(value) not in (int, float)
-            or not 0 <= value <= DEFAULT_RELATIVE_TOLERANCE
-        ):
+        if type(value) not in (int, float) or not 0 <= value <= DEFAULT_RELATIVE_TOLERANCE:
             return 0
     return min(counts)
 

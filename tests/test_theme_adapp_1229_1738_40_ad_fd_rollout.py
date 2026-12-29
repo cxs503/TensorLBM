@@ -39,7 +39,6 @@ from tools.theme_adapp_1229_1738_40_ad_fd_rollout import (  # noqa: E402
     _ad_directional,
     _fd_row,
     _quadratic_toy,
-    assemble,
     markdown_tables,
     measure,
     run_harness,

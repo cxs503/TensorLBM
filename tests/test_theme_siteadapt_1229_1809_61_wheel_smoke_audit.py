@@ -13,7 +13,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "tools" / "theme_siteadapt_1229_1809_61_wheel_smoke_audit.py"
 
-SPEC = importlib.util.spec_from_file_location("theme_siteadapt_1229_1809_61_wheel_smoke_audit", SCRIPT)
+SPEC = importlib.util.spec_from_file_location(
+    "theme_siteadapt_1229_1809_61_wheel_smoke_audit", SCRIPT
+)
 assert SPEC is not None and SPEC.loader is not None
 AUDIT = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = AUDIT
@@ -60,13 +62,17 @@ def _import_failure_report(baseline: dict[str, object]) -> dict[str, object]:
 def test_real_baseline_passes_strict_contract(evidence):
     assert evidence["summary"]["baseline_overall"] == "PASS"
     assert evidence["summary"]["baseline_passed"] == 4
-    assert [row["name"] for row in evidence["baseline"]["checks"]] == list(AUDIT.SUBJECT.CHECK_NAMES)
+    assert [row["name"] for row in evidence["baseline"]["checks"]] == list(
+        AUDIT.SUBJECT.CHECK_NAMES
+    )
     AUDIT.validate_report_strict(evidence["baseline"])
 
 
 def test_predeclared_mutation_count_and_order(evidence):
     assert evidence["summary"]["mutation_count"] == AUDIT.MUTATION_COUNT == 24
-    assert [row["id"] for row in evidence["mutations"]] == [item.identifier for item in AUDIT.MUTATIONS]
+    assert [row["id"] for row in evidence["mutations"]] == [
+        item.identifier for item in AUDIT.MUTATIONS
+    ]
     assert len({row["id"] for row in evidence["mutations"]}) == 24
     assert {row["severity"] for row in evidence["mutations"]} == {"high", "medium"}
 

@@ -155,10 +155,12 @@ def observe_kinetic_interface_transfer(
     # Accumulate before subtracting nearly balanced transfers.  The lattice
     # state retains its dtype; only the small inventory vectors are FP64.
     outgoing = (post_collision * links.outgoing_origins).sum(
-        dim=(1, 2, 3), dtype=torch.float64,
+        dim=(1, 2, 3),
+        dtype=torch.float64,
     )
     incoming = (post_collision * links.incoming_origins).sum(
-        dim=(1, 2, 3), dtype=torch.float64,
+        dim=(1, 2, 3),
+        dtype=torch.float64,
     )
     return KineticInterfaceTransfer(
         outgoing * cell_volume,
@@ -213,7 +215,7 @@ def _balanced_fp32_rounding(
     if not bool(error[k] < remainder.abs()):
         return nearest
     candidate = nearest.clone()
-    candidate[order[:k + 1]] = adjacent[order[:k + 1]]
+    candidate[order[: k + 1]] = adjacent[order[: k + 1]]
     # Check the actually stored result, including FP64 summation roundoff.
     if bool((desired - (candidate.double() - original).sum()).abs() < remainder.abs()):
         return candidate
@@ -238,7 +240,7 @@ def _joint_fp32_moment_rounding(
     baseline = (raw_mismatch - applied) @ basis
     candidates = []
     for d, (before, ideal, updated) in states.items():
-        for sign in (-1., 1.):
+        for sign in (-1.0, 1.0):
             adjacent = torch.nextafter(
                 updated, torch.full_like(updated, float("inf") if sign > 0 else -float("inf"))
             )
@@ -246,21 +248,23 @@ def _joint_fp32_moment_rounding(
             u64 = updated.double()
             delta = a64 - u64
             eligible = (
-                ((ideal-u64)*sign > 0) & ((a64-ideal)*sign >= 0)
-                & torch.isfinite(a64) & (a64 >= 0)
-                & ((a64-before).abs() <= before.abs()*maximum_correction_fraction)
+                ((ideal - u64) * sign > 0)
+                & ((a64 - ideal) * sign >= 0)
+                & torch.isfinite(a64)
+                & (a64 >= 0)
+                & ((a64 - before).abs() <= before.abs() * maximum_correction_fraction)
                 & (delta.abs() > 0)
             )
             if bool(eligible.any()):
                 # Smallest accessible quantum; stable first index on ties.
                 idx = int(torch.where(eligible, delta.abs(), float("inf")).argmin().item())
-                candidates.append((d, idx, adjacent[idx], delta[idx]*basis[d]))
+                candidates.append((d, idx, adjacent[idx], delta[idx] * basis[d]))
     if not candidates:
         return applied, {}
     # Index zero denotes a no-op, enabling single as well as paired moves.
     changes = torch.stack([torch.zeros_like(baseline), *(a[3] for a in candidates)])
-    n = len(candidates)+1
-    pair = changes[:,None,:]+changes[None,:,:]
+    n = len(candidates) + 1
+    pair = changes[:, None, :] + changes[None, :, :]
     available = torch.ones(n, dtype=torch.bool, device=applied.device)
     updated_states = {}
     residual = baseline
@@ -269,27 +273,27 @@ def _joint_fp32_moment_rounding(
         feasible = (trial.abs() <= residual.abs()).all(dim=-1)
         score = trial.abs().sum(dim=-1)
         feasible &= score < residual.abs().sum()
-        feasible &= available[:,None] & available[None,:]
+        feasible &= available[:, None] & available[None, :]
         # Do not use one proposal twice.
         feasible &= ~torch.eye(n, dtype=torch.bool, device=applied.device)
         if not bool(feasible.any()):
             break
         flat = int(torch.where(feasible, score, float("inf")).argmin().item())
-        a,b = divmod(flat,n)
-        residual = trial[a,b]
-        for k in (a,b):
+        a, b = divmod(flat, n)
+        residual = trial[a, b]
+        for k in (a, b):
             if k == 0:
                 continue
             available[k] = False
-            d,idx,value,_ = candidates[k-1]
+            d, idx, value, _ = candidates[k - 1]
             if d not in updated_states:
                 updated_states[d] = states[d][2].clone()
             updated_states[d][idx] = value
     if not updated_states:
         return applied, {}
     measured = applied.clone()
-    for d,values in updated_states.items():
-        measured[d] = (values.double()-states[d][0]).sum()
+    for d, values in updated_states.items():
+        measured[d] = (values.double() - states[d][0]).sum()
     # Independently recompute the actual stored inventory before committing.
     final = (raw_mismatch - measured) @ basis
     if bool((final.abs() <= baseline.abs()).all() and final.abs().sum() < baseline.abs().sum()):
@@ -338,9 +342,17 @@ def _apply_population_total(
         )
         ideal = values64 + values64 * limited_factor
         updated = ideal.to(values.dtype)
-        if rounding in ("balanced", "joint") and values.dtype == torch.float32 and bool(limited_factor == factor):
+        if (
+            rounding in ("balanced", "joint")
+            and values.dtype == torch.float32
+            and bool(limited_factor == factor)
+        ):
             updated = _balanced_fp32_rounding(
-                values64, ideal, updated, desired, maximum_correction_fraction,
+                values64,
+                ideal,
+                updated,
+                desired,
+                maximum_correction_fraction,
             )
         if rounding == "joint" and values.dtype == torch.float32 and bool(limited_factor == factor):
             joint_states[direction] = (values64, ideal, updated)
@@ -350,7 +362,10 @@ def _apply_population_total(
         applied[direction] = (updated.to(torch.float64) - values64).sum()
     if rounding == "joint" and limited == 0 and raw_mismatch is not None and joint_states:
         applied, updates = _joint_fp32_moment_rounding(
-            joint_states, applied, raw_mismatch, maximum_correction_fraction,
+            joint_states,
+            applied,
+            raw_mismatch,
+            maximum_correction_fraction,
         )
         for direction, values in updates.items():
             populations[direction, mask[direction]] = values
@@ -490,9 +505,8 @@ def apply_face_local_reflux(
     # conserved by isothermal collision.  Matching all Q populations would
     # incorrectly reflux non-conserved stress/higher-order kinetic modes and
     # can generate O(1) corrections in strong-gradient flows.
-    raw_mismatch = (
-        (fine_transfer.outgoing.double() - fine_transfer.incoming.double())
-        - (coarse_transfer.outgoing.double() - coarse_transfer.incoming.double())
+    raw_mismatch = (fine_transfer.outgoing.double() - fine_transfer.incoming.double()) - (
+        coarse_transfer.outgoing.double() - coarse_transfer.incoming.double()
     )
     c = _lattice_velocities(coarse_links.q, coarse_populations.device)
     receiving = torch.zeros_like(coarse_links.outgoing_origins)
@@ -535,9 +549,17 @@ def apply_face_local_reflux(
     )
     residual = requested - applied
     accuracy = assess_reflux_accuracy(
-        (coarse_transfer.outgoing, coarse_transfer.incoming,
-         fine_transfer.outgoing, fine_transfer.incoming),
-        raw_mismatch, applied, correction_inventory, c, limited,
+        (
+            coarse_transfer.outgoing,
+            coarse_transfer.incoming,
+            fine_transfer.outgoing,
+            fine_transfer.incoming,
+        ),
+        raw_mismatch,
+        applied,
+        correction_inventory,
+        c,
+        limited,
     )
     return corrected, FaceLocalRefluxReport(
         raw_mismatch,

@@ -36,6 +36,7 @@ for _p in (os.path.join(_REPO, "src"), _TOOLS):
         sys.path.insert(0, _p)
 
 import x51_fp64_reference as xr  # noqa: E402
+
 from tensorlbm import gemm_step as gs  # noqa: E402
 
 L_T = 12.0

@@ -3,12 +3,11 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import pytest
 import torch
-
 
 MODULE_NAME = "theme_adapp_1229_2159_47_ad_fd_xval"
 MODULE_PATH = Path(__file__).parents[1] / "tools" / "theme-adapp-1229-2159-47_ad_fd_xval.py"
@@ -52,9 +51,7 @@ def test_predeclared_ad32_ad64_hypothesis_is_reported_as_falsified(result):
 def test_naive_fp32_failures_are_counted_and_explained(result):
     summary = result["summary"]
     rows = result["rows"]
-    assert summary["naive_fp32_fail"] == sum(
-        bool(row["gates"]["naive_fp32_fail"]) for row in rows
-    )
+    assert summary["naive_fp32_fail"] == sum(bool(row["gates"]["naive_fp32_fail"]) for row in rows)
     assert summary["naive_fp32_fail"] == 6
     assert summary["roundoff_expected"] == summary["naive_fp32_fail"]
 
@@ -68,7 +65,9 @@ def test_every_row_contains_four_finite_methods(result):
 
 
 def test_unknown_method_is_rejected(harness):
-    objective = lambda value: value.square()
+    def objective(value):
+        return value.square()
+
     with pytest.raises(ValueError, match="unknown method"):
         harness["evaluate"](objective, 0.2, "fd16", 1.0e-3)
 
@@ -97,7 +96,9 @@ def test_detached_zero_gradient_is_rejected(harness):
 
 
 def test_nonfinite_fd_loss_is_rejected(harness):
-    objective = lambda value: value * float("inf")
+    def objective(value):
+        return value * float("inf")
+
     with pytest.raises(ValueError, match="non-finite loss"):
         harness["evaluate"](objective, 0.2, "fd32", 2.0e-3)
 
@@ -115,7 +116,7 @@ def test_fd_step_crossing_parameter_bound_is_rejected(harness):
         name="bounded",
         parameter="tau",
         initial=0.500005,
-        factory=lambda dtype: (lambda value: value.square()),
+        factory=lambda dtype: lambda value: value.square(),
         lower=0.5,
     )
     with pytest.raises(ValueError, match="lower parameter bound"):

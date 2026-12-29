@@ -11,6 +11,7 @@ Reference:
 from __future__ import annotations
 
 import math
+
 import pytest
 
 from tools.suboff_accuracy.x01_ittc import (
@@ -83,7 +84,7 @@ class TestComputeIttc1957Cf:
         c_f_values = [compute_ittc_1957_cf(re) for re in re_values]
         for i in range(len(c_f_values) - 1):
             assert c_f_values[i] > c_f_values[i + 1], (
-                f"C_F should decrease: {c_f_values[i]} vs {c_f_values[i+1]}"
+                f"C_F should decrease: {c_f_values[i]} vs {c_f_values[i + 1]}"
             )
 
 

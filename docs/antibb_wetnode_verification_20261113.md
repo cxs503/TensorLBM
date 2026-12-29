@@ -6,7 +6,7 @@
 `artifacts/antibb_wetnode_verification.png`
 **Code**: `src/tensorlbm/boundary/antibb_wetnode.py` (rule),
 `src/tensorlbm/boundary/antibb_channel_benchmark.py` (reference channel harness),
-`scripts/run_antibb_wetnode_verification.py` (study driver), `tests/test_antibb_wetnode.py` (10 tests)
+`benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py` (study driver), `tests/test_antibb_wetnode.py` (10 tests)
 **Provenance**: commit `e899b3797a2503d92de742b759fa8715a61870f4`, python 3.11.6, torch 2.7.1,
 Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38, nu=0.1, nx=4, u_max(Poiseuille)=0.02,
 u_wall(Couette)=0.05, generated 2026-11-13T09:46:06.670938+00:00

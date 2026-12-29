@@ -1,0 +1,23 @@
+{
+  "scope": "Archived CPU mixed-VJP wrapper overhead and small-suboff smoke results.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/theme-adapp-1229-1651-08_mixed_vjp_bench.py",
+    "tests/test_theme_adapp_1229_1651_08_mixed_vjp_overhead.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme-adapp-1229-1651-08_mixed_vjp/report.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme-adapp-1229-1651-08_mixed_vjp/results.json",
+    "docs/theme-adapp-1229-1651-08_mixed_vjp/suboff_smoke.json"
+  ],
+  "evidence": [
+    "docs/theme-adapp-1229-1651-08_mixed_vjp/results.table.md",
+    "docs/theme-adapp-1229-1651-08_mixed_vjp/test_evidence.json"
+  ]
+}

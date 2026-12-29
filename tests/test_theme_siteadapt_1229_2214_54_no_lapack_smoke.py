@@ -203,9 +203,7 @@ def test_control_and_no_lapack_outputs_agree(
     MUTATIONS,
     ids=[mutate.__name__ for mutate in MUTATIONS],
 )
-def test_validator_rejects_material_mutations(
-    suite_report: dict[str, object], mutate
-) -> None:
+def test_validator_rejects_material_mutations(suite_report: dict[str, object], mutate) -> None:
     changed = copy.deepcopy(suite_report)
     mutate(changed)
     with pytest.raises(ValueError):
@@ -254,6 +252,7 @@ def test_validator_accepts_coherent_honest_failure(
 
 def test_legacy_d2q9_inverse_reproduces_original_no_lapack_failure() -> None:
     import numpy as np
+
     from tensorlbm import solver
 
     blocker = smoke.LapackBlocker.install()

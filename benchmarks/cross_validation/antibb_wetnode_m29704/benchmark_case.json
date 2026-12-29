@@ -6,7 +6,7 @@
     "source": "docs/m29720/audit_m29704_abb_inamuro_wetnode.md"
   },
   "source": [
-    "scripts/run_antibb_wetnode_verification.py",
+    "benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py",
     "src/tensorlbm/boundary/antibb_wetnode.py",
     "src/tensorlbm/boundary/antibb_channel_benchmark.py",
     "src/tensorlbm/boundary/antibb_channel_driver.py"

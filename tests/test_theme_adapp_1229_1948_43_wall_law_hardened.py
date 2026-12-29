@@ -34,9 +34,7 @@ def _relative_error(actual: float, reference: float) -> float:
 
 def _reichardt_u_plus(y_plus: float, kappa: float = 0.41) -> float:
     return math.log1p(kappa * y_plus) / kappa + 7.8 * (
-        1.0
-        - math.exp(-y_plus / 11.0)
-        - (y_plus / 11.0) * math.exp(-y_plus / 3.0)
+        1.0 - math.exp(-y_plus / 11.0) - (y_plus / 11.0) * math.exp(-y_plus / 3.0)
     )
 
 
@@ -179,12 +177,7 @@ def test_reichardt_grid_matches_independent_wide_bracket_reference():
     u_values = torch.logspace(-6.0, 0.0, 16, dtype=torch.float64)
     y_values = (0.01, 0.05, 0.2, 1.5, 10.0)
     nu_values = (1.0e-5, 1.0e-4, 1.0e-3)
-    rows = [
-        (float(u), y, nu)
-        for y in y_values
-        for nu in nu_values
-        for u in u_values
-    ]
+    rows = [(float(u), y, nu) for y in y_values for nu in nu_values for u in u_values]
     assert len(rows) >= 200
     u = torch.tensor([row[0] for row in rows], dtype=torch.float64)
     actual_values = []
@@ -198,9 +191,15 @@ def test_reichardt_grid_matches_independent_wide_bracket_reference():
     )
     relative = ((actual - reference).abs() / reference.abs()).max().item()
     residual = (
-        actual * torch.tensor([_reichardt_u_plus(y * x / nu) for x, (_, y, nu) in zip(actual, rows)])
-        - u
-    ).abs().max().item()
+        (
+            actual
+            * torch.tensor([_reichardt_u_plus(y * x / nu) for x, (_, y, nu) in zip(actual, rows)])
+            - u
+        )
+        .abs()
+        .max()
+        .item()
+    )
     assert relative <= 1.0e-9
     assert residual <= 1.0e-12
 
@@ -263,9 +262,7 @@ def test_spalding_extreme_y_plus_raises_instead_of_saturating():
 
 @pytest.mark.parametrize("law", LAWS)
 def test_exact_zero_velocity_convention_is_preserved(law):
-    root = solve_u_tau_hardened(
-        torch.tensor([0.0], dtype=torch.float64), 1.5, 1.0e-3, law=law
-    )
+    root = solve_u_tau_hardened(torch.tensor([0.0], dtype=torch.float64), 1.5, 1.0e-3, law=law)
     assert float(root[0]) == 0.0
 
 

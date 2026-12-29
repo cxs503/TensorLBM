@@ -1,0 +1,34 @@
+{
+  "scope": "SUBOFF geometry fidelity (X01), literature inventory (X02), composed AMR interface accounting (X03), sensitivity (X12) and retrospective stationarity (X46). Each result retains its own scope.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "x03_produces_cfd_fields": false,
+    "stationarity_scope": "recorded runs only",
+    "physical_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/suboff_accuracy/x01_figures.py",
+    "tools/suboff_accuracy/x01_geometry_fidelity.py",
+    "tools/suboff_accuracy/x02_literature_table.py",
+    "tools/suboff_accuracy/x03_multilevel_amr_contract.py",
+    "tools/suboff_accuracy/x12_sensitivity.py",
+    "tools/suboff_accuracy/x46_bench_stationarity.py"
+  ],
+  "documentation": [
+    "docs/suboff_accuracy/X01_geometry_fidelity.md",
+    "docs/suboff_accuracy/X02_literature_table.md",
+    "docs/suboff_accuracy/X03_multilevel_amr_contract.md",
+    "docs/suboff_accuracy/X03_review.md",
+    "docs/suboff_accuracy/X12_sensitivity.md"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/suboff_accuracy/X01_geometry_fidelity.json",
+    "docs/suboff_accuracy/X02_literature_table.json",
+    "docs/suboff_accuracy/X03_multilevel_amr_contract.json",
+    "docs/suboff_accuracy/X12_sensitivity.json",
+    "docs/suboff_accuracy/X46_bench_stationarity.json"
+  ],
+  "evidence": []
+}

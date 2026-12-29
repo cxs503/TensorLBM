@@ -1,0 +1,32 @@
+{
+  "scope": "m35940 BF16 SME deployment and archived CPU fallback checks for surrogate training. Arm native jobs remained in queue.",
+  "criteria": {
+    "recorded_native_route": "blocked_queue_timeout",
+    "recorded_container_scope": "portable_fallback",
+    "native_equivalence": "not_run",
+    "native_microbenchmark": "not_run",
+    "native_training_ab": "not_run",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/sme_bf16_gemm_benchmark.py",
+    "examples/hybrid_compute_demo/nn_surrogate.py",
+    "src/tensorlbm/kernels/sme_bf16_gemm.c",
+    "src/tensorlbm/kernels/sme_bf16_gemm.py",
+    "src/tensorlbm/kernels/sme_build.py",
+    "tests/test_sme_bf16_gemm.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/gemm_sme_bf16.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/gemm_sme_bf16/container_tests.json"
+  ],
+  "evidence": [
+    "docs/evidence/gemm_sme_bf16/experiment_plan.json",
+    "docs/evidence/gemm_sme_bf16/jobs.json",
+    "docs/evidence/gemm_sme_bf16/remote_blocker.json"
+  ]
+}

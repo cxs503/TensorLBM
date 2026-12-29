@@ -6,6 +6,16 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [later December 30 evidence ledger](migrations/concurrent-benchmark-evidence-wave-2026-12-30.json)
+indexes the original SUBOFF audits, CPU diagnostics and queue-blocked H2 campaign.
+
+The [concurrent Benchmark ledger](migrations/concurrent-benchmark-assets-2026-12-30.json)
+indexes the December 30 deliveries, retaining their original evidence and validation scope.
+
+The [standalone Benchmark launcher and m35929 ledger](migrations/standalone-benchmark-launchers-and-m35929-2026-12-29.json)
+places the ABB wet-node and natural-KBC commands with their existing cases and
+registers the unchanged m35929 queue receipts and L=12 container smoke.
+
 The [AG-04 shell AMR intake ledger](migrations/ag04-shell-amr-intake-2026-12-29.json)
 links the case, its four original result files and both published documents. The
 delivery records coarse checkpoint/resume evidence and full-grid stability and memory failures.
@@ -1506,3 +1516,18 @@ places the grid, domain, inlet and corrected-BFL launchers and assessors
 with their historical Benchmark. The four cross-case queue commands retain
 their paths and target the relocated V9 launcher. Published evidence and
 numerical settings retain their original scope.
+
+The [m36052 report migration ledger](migrations/m36052-tmp-root-retirement-2026-12-30.json)
+records the retirement of the tracked `tmp/` tree reintroduced by #4064.
+The [archived payload](../../development/evidence/m36052/report.json) retains the original bytes.
+The ledger records the original URL and the separate runner temporary path.
+
+The [T08 and engineering evidence ledger](migrations/concurrent-t08-and-engineering-receipts-2026-12-30.json) records the original assets from the cross-run T08 comparison, T14 semantic retest and GEMM adjoint tau validation. T08's replay uses the runner beside its case manifest. The published comparison remains available at its original documentation path.
+
+The [concurrent Benchmark intake ledger](migrations/concurrent-benchmark-evidence-and-layout-2026-12-30.json) maps the SUBOFF sensitivity, SME GEMM, T07 and semantic-audit evidence to their case records. The published evidence paths and recorded verdicts retain their original scope.
+
+The [concurrent GEMM and node evidence ledger](migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json) records verified source objects and case ownership for archived audit and stability assets. The linked fluid-weight audit preserves both pre-fix and post-fix receipts.
+
+The [X11 compatibility and T12 evidence ledger](migrations/x11-compatibility-and-t12-evidence-2026-12-30.json) records both X11 tool revisions, the preserved X56 caller and CLI contracts, and the original T12 replication evidence.
+
+The [source-conflict and inverse-audit ledger](migrations/concurrent-source-conflicts-and-inverse-evidence-2026-12-30.json) records the main source objects retained during the merge and the exact published files used by the inverse-scaling case.

@@ -181,36 +181,58 @@ def test_cli_reproduces_machine_readable_evidence(tmp_path: Path, result: dict) 
 
 def test_tamper_fd_primitives_are_detected(tmp_path: Path) -> None:
     root = _copy_sources(tmp_path)
-    _mutate(root, SOURCE_FILES[0], lambda payload: payload["audit"]["audit"]["windows"][0]["fd"]["nose_len_mult"]["0.001"].__setitem__("J_plus", payload["audit"]["audit"]["windows"][0]["fd"]["nose_len_mult"]["0.001"]["J_plus"] + 1e-5))
+    _mutate(
+        root,
+        SOURCE_FILES[0],
+        lambda payload: payload["audit"]["audit"]["windows"][0]["fd"]["nose_len_mult"][
+            "0.001"
+        ].__setitem__(
+            "J_plus",
+            payload["audit"]["audit"]["windows"][0]["fd"]["nose_len_mult"]["0.001"]["J_plus"]
+            + 1e-5,
+        ),
+    )
     failed = _failed_ids(run_audit(root))
     assert "audit.0.fd.nose_len_mult.0.001.gradient" in failed
 
 
 def test_tamper_fd_summary_is_detected(tmp_path: Path) -> None:
     root = _copy_sources(tmp_path)
-    _mutate(root, SOURCE_FILES[0], lambda payload: payload["audit_summary"]["rows"][0].__setitem__("fd_max_rel_err", 0.01))
+    _mutate(
+        root,
+        SOURCE_FILES[0],
+        lambda payload: payload["audit_summary"]["rows"][0].__setitem__("fd_max_rel_err", 0.01),
+    )
     failed = _failed_ids(run_audit(root))
     assert "audit.summary.0.fd_max" in failed
 
 
 def test_tamper_loop_final_state_is_detected(tmp_path: Path) -> None:
     root = _copy_sources(tmp_path)
-    _mutate(root, SOURCE_FILES[1], lambda payload: payload["x_final"].__setitem__("nose_len_mult", 1.0))
+    _mutate(
+        root, SOURCE_FILES[1], lambda payload: payload["x_final"].__setitem__("nose_len_mult", 1.0)
+    )
     failed = _failed_ids(run_audit(root))
     assert "loop.x_final" in failed
 
 
 def test_tamper_l120_delta_is_detected(tmp_path: Path) -> None:
     root = _copy_sources(tmp_path)
-    _mutate(root, SOURCE_FILES[2], lambda payload: payload.__setitem__("delta_cd", payload["delta_cd"] + 1e-6))
+    _mutate(
+        root,
+        SOURCE_FILES[2],
+        lambda payload: payload.__setitem__("delta_cd", payload["delta_cd"] + 1e-6),
+    )
     failed = _failed_ids(run_audit(root))
     assert "eval120.delta" in failed
 
 
 def test_tamper_repeat_force_history_is_detected(tmp_path: Path) -> None:
     root = _copy_sources(tmp_path)
+
     def mutate(payload: dict) -> None:
         payload["parts"][3]["fx"][-1]["fx"] += 1e-3
+
     _mutate(root, SOURCE_FILES[2], mutate)
     failed = _failed_ids(run_audit(root))
     assert "eval120.optimized.repeat_numeric.fx" in failed
@@ -218,20 +240,30 @@ def test_tamper_repeat_force_history_is_detected(tmp_path: Path) -> None:
 
 def test_tamper_node_hour_total_is_detected(tmp_path: Path) -> None:
     root = _copy_sources(tmp_path)
-    _mutate(root, SOURCE_FILES[4], lambda payload: payload.__setitem__("run_node_hours", payload["run_node_hours"] + 1e-3))
+    _mutate(
+        root,
+        SOURCE_FILES[4],
+        lambda payload: payload.__setitem__("run_node_hours", payload["run_node_hours"] + 1e-3),
+    )
     failed = _failed_ids(run_audit(root))
     assert "optjobs.total" in failed
 
 
 def test_tamper_container_equivalence_is_detected(tmp_path: Path) -> None:
     root = _copy_sources(tmp_path)
-    _mutate(root, SOURCE_FILES[5], lambda payload: payload["rows"][0].__setitem__("rel_fx_max", 1e-6))
+    _mutate(
+        root, SOURCE_FILES[5], lambda payload: payload["rows"][0].__setitem__("rel_fx_max", 1e-6)
+    )
     failed = _failed_ids(run_audit(root))
     assert "shard_eq.0.fx_max" in failed
 
 
 def test_tamper_remote_measurement_flag_is_detected(tmp_path: Path) -> None:
     root = _copy_sources(tmp_path)
-    _mutate(root, SOURCE_FILES[7], lambda payload: payload["measurements"].__setitem__("remote_equivalence", True))
+    _mutate(
+        root,
+        SOURCE_FILES[7],
+        lambda payload: payload["measurements"].__setitem__("remote_equivalence", True),
+    )
     failed = _failed_ids(run_audit(root))
     assert "shard_remote.measurement.remote_equivalence" in failed

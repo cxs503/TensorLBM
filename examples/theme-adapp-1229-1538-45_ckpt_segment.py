@@ -189,7 +189,9 @@ def run_one(
     # stable D3Q19 equilibrium initial field (uniform rho, small ux) + 1e-3 perturbation:
     # the GEMM step keeps it near-equilibrium, so the loss stays bounded over the rollout
     feq = equilibrium_plane(1.0, 0.05, 0.0, 0.0, torch.float64, device)
-    f0 = feq.expand(19, nz, ny, nx).contiguous() + 1e-3 * torch.randn(19, nz, ny, nx, dtype=torch.float64, device=device)
+    f0 = feq.expand(19, nz, ny, nx).contiguous() + 1e-3 * torch.randn(
+        19, nz, ny, nx, dtype=torch.float64, device=device
+    )
     f0 = f0.requires_grad_(True)
     tau = torch.tensor(0.8, dtype=torch.float64, device=device, requires_grad=True)
     rss_setup_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
@@ -285,17 +287,13 @@ def main() -> int:
             r["g_f0_rel_diff"] = abs(r["g_f0_norm"] - base["g_f0_norm"]) / max(
                 abs(base["g_f0_norm"]), 1e-30
             )
-            r["g_tau_rel_diff"] = abs(r["g_tau"] - base["g_tau"]) / max(
-                abs(base["g_tau"]), 1e-30
-            )
+            r["g_tau_rel_diff"] = abs(r["g_tau"] - base["g_tau"]) / max(abs(base["g_tau"]), 1e-30)
         else:
             r["g_f0_rel_diff"] = None
             r["g_tau_rel_diff"] = None
 
     out_path = (
-        Path(a.out)
-        if a.out
-        else _REPO_ROOT / "runs" / "theme-adapp-1229-1538-45_ckpt_segment.json"
+        Path(a.out) if a.out else _REPO_ROOT / "runs" / "theme-adapp-1229-1538-45_ckpt_segment.json"
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps({"rows": rows}, indent=2) + "\n", encoding="utf-8")

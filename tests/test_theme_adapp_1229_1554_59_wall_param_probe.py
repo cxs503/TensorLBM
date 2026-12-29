@@ -33,7 +33,9 @@ def result() -> dict:
     return run_probe()
 
 
-def _rows(result: dict, *, dtype: str | None = None, case: str | None = None, law: str | None = None):
+def _rows(
+    result: dict, *, dtype: str | None = None, case: str | None = None, law: str | None = None
+):
     return [
         row
         for row in result["rows"]
@@ -79,8 +81,7 @@ def test_fp32_ad_uses_fp64_difference_reference(result: dict) -> None:
 def test_same_dtype_fp32_difference_is_resolution_limited(result: dict) -> None:
     rows = _rows(result, dtype="float32")
     errors = [
-        abs(row["grad_ad"] - row["fd_same_dtype"])
-        / max(abs(row["grad_ad"]), 1.0e-300)
+        abs(row["grad_ad"] - row["fd_same_dtype"]) / max(abs(row["grad_ad"]), 1.0e-300)
         for row in rows
     ]
     # This is intentionally not the acceptance reference: subtracting two
@@ -207,6 +208,9 @@ def test_analytic_flat_gradient_gradients_equal_independent_quotient(result: dic
             dtype=torch.float64,
             rel_step=1.0e-4,
         )
-        assert objective == pytest.approx(-24.0 * BASELINE["nu"] * 0.05 / BASELINE["y_val"] * BASELINE["wall_shear_activation"], abs=1.0e-15)
+        assert objective == pytest.approx(
+            -24.0 * BASELINE["nu"] * 0.05 / BASELINE["y_val"] * BASELINE["wall_shear_activation"],
+            abs=1.0e-15,
+        )
         assert plus != minus
         assert gradient == pytest.approx(fd, rel=1.0e-6)

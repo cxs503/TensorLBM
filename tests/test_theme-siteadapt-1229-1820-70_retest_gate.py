@@ -5,9 +5,9 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -82,7 +82,9 @@ def test_run_command_writes_valid_receipt(tmp_path: Path) -> None:
 
 def test_run_rejects_node_selection_before_execution(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="node-selection"):
-        MOD.run_command([sys.executable, "-c", "print('must not run')", "--node", "x"], tmp_path / "run")
+        MOD.run_command(
+            [sys.executable, "-c", "print('must not run')", "--node", "x"], tmp_path / "run"
+        )
     assert not (tmp_path / "run/receipt.json").exists()
 
 
@@ -125,7 +127,9 @@ def test_cli_check_rejects_mutated_file(tmp_path: Path) -> None:
     metrics = tmp_path / "mutated.json"
     metrics.write_text(json.dumps(data), encoding="utf-8")
     out = tmp_path / "check.json"
-    proc = _run_cli("check", "--metrics", str(metrics), "--out", str(out), "--md", str(tmp_path / "check.md"))
+    proc = _run_cli(
+        "check", "--metrics", str(metrics), "--out", str(out), "--md", str(tmp_path / "check.md")
+    )
     assert proc.returncode == 1
     report = json.loads(out.read_text(encoding="utf-8"))
     assert report["passed"] is False
@@ -136,8 +140,13 @@ def test_cli_audit_mutations_reports_all_detected(tmp_path: Path) -> None:
     out = tmp_path / "audit.json"
     md = tmp_path / "audit.md"
     proc = _run_cli(
-        "audit-mutations", "--metrics", str(HISTORICAL[0]),
-        "--out", str(out), "--md", str(md),
+        "audit-mutations",
+        "--metrics",
+        str(HISTORICAL[0]),
+        "--out",
+        str(out),
+        "--md",
+        str(md),
     )
     assert proc.returncode == 0, proc.stderr + proc.stdout
     report = json.loads(out.read_text(encoding="utf-8"))
@@ -171,7 +180,9 @@ def test_cli_run_smoke_receipt(tmp_path: Path) -> None:
 
 def test_cli_run_rejects_node_flag(tmp_path: Path) -> None:
     out_dir = tmp_path / "run"
-    proc = _run_cli("run", "--out-dir", str(out_dir), "--", sys.executable, "-c", "print('bad')", "--node", "x")
+    proc = _run_cli(
+        "run", "--out-dir", str(out_dir), "--", sys.executable, "-c", "print('bad')", "--node", "x"
+    )
     assert proc.returncode == 2
     assert "RUN_REJECTED" in proc.stderr
     assert not (out_dir / "receipt.json").exists()

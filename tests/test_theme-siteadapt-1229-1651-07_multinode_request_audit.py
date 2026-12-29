@@ -130,7 +130,11 @@ def test_cli_writes_deterministic_json(tmp_path: Path) -> None:
     source = _write(
         tmp_path,
         "input.json",
-        {"machine_ledger": [{"job_id": "j1", "nodes": 1, "cpus_per_node": 592, "rc": 0, "steps_done": 2}]},
+        {
+            "machine_ledger": [
+                {"job_id": "j1", "nodes": 1, "cpus_per_node": 592, "rc": 0, "steps_done": 2}
+            ]
+        },
     )
     out1 = tmp_path / "one.json"
     out2 = tmp_path / "two.json"

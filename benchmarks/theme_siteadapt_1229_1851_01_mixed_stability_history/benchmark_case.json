@@ -1,0 +1,20 @@
+{
+  "scope": "Historical mixed-precision stability runs and execution receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_siteadapt_1229_1851_01_mixed_stability.py",
+    "tests/test_theme_siteadapt_1229_1851_01_mixed_stability.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/evidence/theme_siteadapt_1229_1851_01_mixed_stability/README.md",
+    "docs/architecture/migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_siteadapt_1229_1851_01_mixed_stability/results.json"
+  ],
+  "evidence": []
+}

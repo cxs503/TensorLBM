@@ -45,9 +45,7 @@ def report() -> dict:
 
 
 def test_committed_report_validates(report: dict) -> None:
-    derived = AUDIT.validate_report(
-        report, published_path=PUBLISHED_PATH, guide_path=GUIDE_PATH
-    )
+    derived = AUDIT.validate_report(report, published_path=PUBLISHED_PATH, guide_path=GUIDE_PATH)
     assert derived["verdicts"]["overall"] in ("PASS", "FAIL", "INCONCLUSIVE")
     assert len(derived["workload_keys"]) == 4
     assert [finding["id"] for finding in derived["findings"]] == [
@@ -63,9 +61,7 @@ def test_committed_report_validates(report: dict) -> None:
 
 
 def test_predeclared_mutation_suite_rejects_everything(report: dict) -> None:
-    summary = AUDIT.self_test(
-        report, published_path=PUBLISHED_PATH, guide_path=GUIDE_PATH
-    )
+    summary = AUDIT.self_test(report, published_path=PUBLISHED_PATH, guide_path=GUIDE_PATH)
     assert summary["mutations"] >= 12
     assert summary["survived"] == 0
     assert summary["crashes"] == 0
@@ -88,9 +84,7 @@ def test_arm_order_is_shuffled_inside_each_round(report: dict) -> None:
     measured_orders = []
     for round_index in range(report["rounds"]):
         arms = [a for a in report["arms"] if a["round"] == round_index]
-        order = [
-            a["requested_threads"] for a in sorted(arms, key=lambda a: a["order_index"])
-        ]
+        order = [a["requested_threads"] for a in sorted(arms, key=lambda a: a["order_index"])]
         assert sorted(order) == sorted(report["threads"])
         measured_orders.append(order)
     assert any(order != sorted(order) for order in measured_orders), (
@@ -176,9 +170,7 @@ def test_end_to_end_small_run_produces_a_valid_report(tmp_path: Path) -> None:
     )
     assert proc.returncode == 0, proc.stderr[-400:]
     small = json.loads(out.read_text(encoding="utf-8"))
-    derived = AUDIT.validate_report(
-        small, published_path=PUBLISHED_PATH, guide_path=GUIDE_PATH
-    )
+    derived = AUDIT.validate_report(small, published_path=PUBLISHED_PATH, guide_path=GUIDE_PATH)
     assert small["threads"] == [1, 2]
     assert small["threads_source"] == "override"
     assert len(small["arms"]) == 4

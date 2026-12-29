@@ -191,9 +191,7 @@ def _traced_candidate_rank(
     rotations = int(observed.get("rotations") or 0)
     observed["sweeps_used"] = 0 if sweep_index is None else int(sweep_index) + 1
     observed["hit_sweep_cap"] = bool(
-        sweep_index is not None
-        and int(sweep_index) == SWEEP_CAP - 1
-        and rotations > 0
+        sweep_index is not None and int(sweep_index) == SWEEP_CAP - 1 and rotations > 0
     )
     return observed
 
@@ -205,9 +203,7 @@ def _singular_value_metrics(
     matrix_shape: tuple[int, int],
 ) -> tuple[float, float, int]:
     default_floor = (
-        max(matrix_shape)
-        * np.finfo(np.float64).eps
-        * float(reference[0])
+        max(matrix_shape) * np.finfo(np.float64).eps * float(reference[0])
         if reference.size
         else 0.0
     )
@@ -284,9 +280,7 @@ def run_family(
         reference_rank = _reference_rank(matrix, tolerance)
         trace = _traced_candidate_rank(fixture, matrix, tolerance)
         candidate_rank = int(trace["rank"])
-        candidate_singular_values = np.asarray(
-            trace["singular_values"], dtype=np.float64
-        )
+        candidate_singular_values = np.asarray(trace["singular_values"], dtype=np.float64)
         relative_error, absolute_error, _ = _singular_value_metrics(
             reference_singular_values,
             candidate_singular_values,
@@ -357,8 +351,7 @@ def run_family(
         "first_sweep_cap_case": first_sweep_cap_record,
         "max_sweeps_used": max_sweeps_used,
         "passed": bool(
-            mismatch_count == RANK_MISMATCH_LIMIT
-            and max_relative_error <= SINGULAR_REL_TOL
+            mismatch_count == RANK_MISMATCH_LIMIT and max_relative_error <= SINGULAR_REL_TOL
         ),
     }
 
@@ -375,9 +368,7 @@ def run_targeted_boundary_cases(fixture: types.ModuleType) -> dict[str, object]:
         reference_rank = _reference_rank(matrix, None)
         trace = _traced_candidate_rank(fixture, matrix, None)
         candidate_rank = int(trace["rank"])
-        candidate_singular_values = np.asarray(
-            trace["singular_values"], dtype=np.float64
-        )
+        candidate_singular_values = np.asarray(trace["singular_values"], dtype=np.float64)
         relative_error, absolute_error, resolved = _singular_value_metrics(
             reference_singular_values,
             candidate_singular_values,
@@ -440,10 +431,7 @@ def build_report(
         targeted_boundary["rank_mismatches"]
     )
     max_relative_error = max(
-        [
-            float(row["max_singular_relative_error_resolved"])
-            for row in families.values()
-        ]
+        [float(row["max_singular_relative_error_resolved"]) for row in families.values()]
         + [float(targeted_boundary["max_singular_relative_error_resolved"])]
     )
     sweep_cap_hits = sum(int(row["sweep_cap_hits"]) for row in families.values()) + int(
@@ -544,14 +532,10 @@ def validate_report(report: dict[str, object]) -> None:
             if not isinstance(first_cap, dict) or first_cap.get("hit_sweep_cap") is not True:
                 raise ValueError(f"missing sweep-cap evidence: {family}")
     targeted = report.get("targeted_boundary")
-    if not isinstance(targeted, dict) or int(targeted["count"]) != len(
-        TARGETED_BOUNDARY_CASES
-    ):
+    if not isinstance(targeted, dict) or int(targeted["count"]) != len(TARGETED_BOUNDARY_CASES):
         raise ValueError("targeted boundary case count changed")
     targeted_rows = targeted.get("rows")
-    if not isinstance(targeted_rows, list) or len(targeted_rows) != len(
-        TARGETED_BOUNDARY_CASES
-    ):
+    if not isinstance(targeted_rows, list) or len(targeted_rows) != len(TARGETED_BOUNDARY_CASES):
         raise ValueError("targeted boundary rows changed")
     for row, expected in zip(targeted_rows, TARGETED_BOUNDARY_CASES):
         if not isinstance(row, dict) or row.get("name") != expected["name"]:
@@ -563,8 +547,7 @@ def validate_report(report: dict[str, object]) -> None:
         ):
             raise ValueError("targeted boundary pass flag is inconsistent")
     targeted_mismatches = sum(
-        int(row["reference_rank"]) != int(row["candidate_rank"])
-        for row in targeted_rows
+        int(row["reference_rank"]) != int(row["candidate_rank"]) for row in targeted_rows
     )
     if int(targeted["rank_mismatches"]) != targeted_mismatches:
         raise ValueError("targeted boundary mismatch summary is inconsistent")
@@ -577,10 +560,7 @@ def validate_report(report: dict[str, object]) -> None:
         targeted["rank_mismatches"]
     )
     max_error = max(
-        [
-            float(row["max_singular_relative_error_resolved"])
-            for row in families.values()
-        ]
+        [float(row["max_singular_relative_error_resolved"]) for row in families.values()]
         + [float(targeted["max_singular_relative_error_resolved"])]
     )
     sweep_hits = sum(int(row["sweep_cap_hits"]) for row in families.values()) + int(
@@ -627,9 +607,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--fixture",
         type=Path,
-        default=Path(__file__).with_name(
-            "theme_siteadapt_1229_1948_46_candidate_fixture.py"
-        ),
+        default=Path(__file__).with_name("theme_siteadapt_1229_1948_46_candidate_fixture.py"),
     )
     args = parser.parse_args(argv)
     if args.cases_per_family < 1:
@@ -651,9 +629,7 @@ def main(argv: list[str] | None = None) -> int:
                 "output": str(args.output),
                 "total_matrices": report["design"]["total_matrices"],
                 "rank_mismatches": report["summary"]["rank_mismatches"],
-                "targeted_boundary_mismatches": report["targeted_boundary"][
-                    "rank_mismatches"
-                ],
+                "targeted_boundary_mismatches": report["targeted_boundary"]["rank_mismatches"],
                 "max_singular_relative_error_resolved": report["summary"][
                     "max_singular_relative_error_resolved"
                 ],

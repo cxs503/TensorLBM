@@ -1,0 +1,25 @@
+{
+  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "recorded_scope": "dispatcher equivalence and archived step timing"
+  },
+  "source": [
+    "src/tensorlbm/gemm_step.py",
+    "src/tensorlbm/suboff_fast_cpu.py",
+    "tools/theme_siteadapt_1229_1722_25_suboff_gemm_route.py",
+    "tests/test_theme_siteadapt_1229_1722_25_suboff_gemm_route.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_siteadapt_1229_1722_25/REPORT.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme_siteadapt_1229_1722_25/baseline.json",
+    "docs/theme_siteadapt_1229_1722_25/result.json"
+  ],
+  "evidence": [
+    "docs/theme_siteadapt_1229_1722_25/verification.json"
+  ]
+}

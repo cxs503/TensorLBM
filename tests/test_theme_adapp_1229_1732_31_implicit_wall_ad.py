@@ -189,22 +189,30 @@ def test_log_law_low_y_plus_bracket_regression():
     # The old lower bracket was the viscous estimate.  In the first two cases
     # it is already above the root, so bisection collapsed onto that endpoint.
     assert torch.equal(legacy[:2], viscous[:2])
-    legacy_residual = legacy * law_u_plus(
-        baseline["y"] * legacy / baseline["nu"],
-        law="log",
-        kappa=baseline["kappa"],
-        b=baseline["b"],
-    ) - U
+    legacy_residual = (
+        legacy
+        * law_u_plus(
+            baseline["y"] * legacy / baseline["nu"],
+            law="log",
+            kappa=baseline["kappa"],
+            b=baseline["b"],
+        )
+        - U
+    )
     assert bool((legacy_residual[:2] > 0.0).all())
     assert float(legacy_residual[:2].max()) > 1.0e-3
     assert bool((fixed[:2] < viscous[:2]).all())
 
-    fixed_residual = fixed * law_u_plus(
-        baseline["y"] * fixed / baseline["nu"],
-        law="log",
-        kappa=baseline["kappa"],
-        b=baseline["b"],
-    ) - U
+    fixed_residual = (
+        fixed
+        * law_u_plus(
+            baseline["y"] * fixed / baseline["nu"],
+            law="log",
+            kappa=baseline["kappa"],
+            b=baseline["b"],
+        )
+        - U
+    )
     torch.testing.assert_close(fixed_residual, torch.zeros_like(U), rtol=0.0, atol=1.0e-13)
 
 
@@ -297,9 +305,7 @@ def test_velocity_and_distance_gradients_match_central_difference(law):
         return float(_objective(candidate_u, changed, law))
 
     y_step = baseline["y"] * 1.0e-5
-    fd_y = (evaluate(U, y.detach() + y_step) - evaluate(U, y.detach() - y_step)) / (
-        2.0 * y_step
-    )
+    fd_y = (evaluate(U, y.detach() + y_step) - evaluate(U, y.detach() - y_step)) / (2.0 * y_step)
     assert _relative_error(float(grad_y), fd_y) <= 1.0e-6
     for index, value in enumerate(U):
         step = float(value) * 1.0e-5

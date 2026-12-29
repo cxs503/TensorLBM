@@ -67,9 +67,7 @@ def _exact_rank(matrix: np.ndarray) -> int:
     work = [[Fraction(int(value)) for value in row] for row in matrix]
     rank = 0
     for column in range(columns):
-        pivot = next(
-            (row for row in range(rank, rows) if work[row][column] != 0), None
-        )
+        pivot = next((row for row in range(rank, rows) if work[row][column] != 0), None)
         if pivot is None:
             continue
         work[rank], work[pivot] = work[pivot], work[rank]
@@ -143,9 +141,7 @@ def _fixed_counterexample() -> dict[str, object]:
         public_error = type(error).__name__
     try:
         numpy_candidate = np.linalg.inv(FIXED_SINGULAR)
-        numpy_reproduces = bool(
-            np.array_equal(numpy_candidate, FIXED_GARBAGE_INVERSE)
-        )
+        numpy_reproduces = bool(np.array_equal(numpy_candidate, FIXED_GARBAGE_INVERSE))
     except Exception:
         numpy_reproduces = False
     return {
