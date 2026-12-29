@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "excluded_bytes": 74510,
+    "excluded_entries": 26,
+    "included_bytes": 631490390,
+    "included_entries": 22934,
+    "total_entries": 22960
+  },
+  "method": "git-check-ignore-no-index-with-docker-root-anchoring",
+  "mismatch_count": 0,
+  "mismatches": [],
+  "pass": true,
+  "schema_version": 1
+}
