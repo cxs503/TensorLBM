@@ -1,0 +1,507 @@
+{
+  "lane": "X85",
+  "generated_utc": "2026-12-29T19:22:28.610520+00:00",
+  "scope": "deterministic L=30 bare-hull geometry contract; no solver step, force, or C_T",
+  "inputs_sha256": {
+    "tools/suboff_accuracy/x85_x61_config_contract.py": "6f1f759d9918e909562ec5ba9c9b214c1b10073d7ee2c66520b97d390b9a9dce",
+    "tools/suboff_accuracy/x01_geometry_fidelity.py": "dd508addd84cc7fba6526fb07a446f7cc1f6697dcf28063ec23ddb80c8e947cc",
+    "tools/suboff_accuracy/x61_x01_config_audit.py": "a8677862b09091f5fbb7d8f77c1095a29bf52fbcabca81e01b9b7aafbebfb0b4",
+    "src/tensorlbm/suboff_cad.py": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+    "docs/suboff_accuracy/X61_x01_config_audit.json": "24e4f42e48e6cd1be566eaf39afb85010fa17017b3be85900baf2be7a2d623e5"
+  },
+  "thresholds": {
+    "minimum_x61_false_passes": 8,
+    "required_x85_rejections": 13,
+    "allowed_x85_crashes": 0,
+    "mother_hull_axis_tolerance": 1e-15
+  },
+  "x61_saved_evidence_check": {
+    "path": "docs/suboff_accuracy/X61_x01_config_audit.json",
+    "comparison": {
+      "same_keys": true,
+      "missing_keys": [],
+      "mismatched_keys": [],
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "passed": true
+    },
+    "recomputed_verdicts": {
+      "published_x01_reproduced": true,
+      "default_bfl_equivalence_within_1p4pct": true,
+      "original_3_of_4_gt_5pct_hypothesis_falsified": true,
+      "variant_volume_mismatches_confirmed": true,
+      "variant_area_mismatches_confirmed": true,
+      "fail_closed_validator_rejects_all_variants": true,
+      "fail_closed_validator_accepts_default": true
+    }
+  },
+  "baselines": {
+    "default": {
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x85_config_issues": [],
+      "x85_validate": {
+        "outcome": "return",
+        "value": null
+      }
+    },
+    "l_over_d_1p2": {
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": [
+          "l_over_d_mult=1.2 changes the mother-hull axial/radius reference"
+        ]
+      },
+      "x61_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 voxel_metrics is validated only for the mother hull: l_over_d_mult=1.2 changes the mother-hull axial/radius reference"
+      },
+      "x85_config_issues": [
+        "l_over_d_mult=1.2 changes the mother-hull reference"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: l_over_d_mult=1.2 changes the mother-hull reference"
+      }
+    },
+    "nose_1p2": {
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": [
+          "nose_len_mult=1.2 changes the mother-hull axial/radius reference"
+        ]
+      },
+      "x61_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 voxel_metrics is validated only for the mother hull: nose_len_mult=1.2 changes the mother-hull axial/radius reference"
+      },
+      "x85_config_issues": [
+        "nose_len_mult=1.2 changes the mother-hull reference"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: nose_len_mult=1.2 changes the mother-hull reference"
+      }
+    },
+    "stern_1p2": {
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": [
+          "stern_len_mult=1.2 changes the mother-hull axial/radius reference"
+        ]
+      },
+      "x61_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 voxel_metrics is validated only for the mother hull: stern_len_mult=1.2 changes the mother-hull axial/radius reference"
+      },
+      "x85_config_issues": [
+        "stern_len_mult=1.2 changes the mother-hull reference"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: stern_len_mult=1.2 changes the mother-hull reference"
+      }
+    }
+  },
+  "mutations": [
+    {
+      "name": "zero_radius",
+      "field": "r_over_l",
+      "value": "0.0",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "ZeroDivisionError",
+        "error": "float division by zero"
+      },
+      "x85_config_issues": [
+        "r_over_l must be positive, got 0"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l must be positive, got 0"
+      }
+    },
+    {
+      "name": "negative_radius",
+      "field": "r_over_l",
+      "value": "-0.1",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "return",
+        "value": {
+          "radius_lu": -3.0,
+          "cells": 2,
+          "volume_ratio": 0.0029773052445784764,
+          "area_face_ratio": -0.024195705729330816,
+          "area_proj_ratio": -0.02201381987768816,
+          "midbody_radius_ratio": -0.0
+        }
+      },
+      "x85_config_issues": [
+        "r_over_l must be positive, got -0.1"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l must be positive, got -0.1"
+      }
+    },
+    {
+      "name": "nan_radius",
+      "field": "r_over_l",
+      "value": "NaN",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "empty mask"
+      },
+      "x85_config_issues": [
+        "r_over_l must be finite, got NaN"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l must be finite, got NaN"
+      }
+    },
+    {
+      "name": "positive_inf_radius",
+      "field": "r_over_l",
+      "value": "+Inf",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "OverflowError",
+        "error": "cannot convert float infinity to integer"
+      },
+      "x85_config_issues": [
+        "r_over_l must be finite, got +Inf"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l must be finite, got +Inf"
+      }
+    },
+    {
+      "name": "negative_inf_radius",
+      "field": "r_over_l",
+      "value": "-Inf",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "empty mask"
+      },
+      "x85_config_issues": [
+        "r_over_l must be finite, got -Inf"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l must be finite, got -Inf"
+      }
+    },
+    {
+      "name": "string_radius",
+      "field": "r_over_l",
+      "value": "'0.058343057176196034'",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "TypeError",
+        "error": "can't multiply sequence by non-int of type 'float'"
+      },
+      "x85_config_issues": [
+        "r_over_l must be a real number, got str"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l must be a real number, got str"
+      }
+    },
+    {
+      "name": "none_radius",
+      "field": "r_over_l",
+      "value": "None",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "TypeError",
+        "error": "unsupported operand type(s) for *: 'NoneType' and 'float'"
+      },
+      "x85_config_issues": [
+        "r_over_l must be a real number, got NoneType"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l must be a real number, got NoneType"
+      }
+    },
+    {
+      "name": "bool_radius",
+      "field": "r_over_l",
+      "value": "True",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "return",
+        "value": {
+          "radius_lu": 30.0,
+          "cells": 24143,
+          "volume_ratio": 0.35940540259929066,
+          "area_face_ratio": 0.22347042030209757,
+          "area_proj_ratio": 0.19006752401684696,
+          "midbody_radius_ratio": 0.5641895835477563
+        }
+      },
+      "x85_config_issues": [
+        "r_over_l must be a real number, got bool"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l must be a real number, got bool"
+      }
+    },
+    {
+      "name": "string_l_over_d",
+      "field": "l_over_d_mult",
+      "value": "'1.0'",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "TypeError",
+        "error": "unsupported operand type(s) for /: 'float' and 'str'"
+      },
+      "x85_config_issues": [
+        "l_over_d_mult must be a real number, got str"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: l_over_d_mult must be a real number, got str"
+      }
+    },
+    {
+      "name": "bool_l_over_d",
+      "field": "l_over_d_mult",
+      "value": "True",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "return",
+        "value": {
+          "radius_lu": 1.750291715285881,
+          "cells": 227,
+          "volume_ratio": 0.9927522022472391,
+          "area_face_ratio": 1.231577508661635,
+          "area_proj_ratio": 0.9686285921750252,
+          "midbody_radius_ratio": 0.9670209462008543
+        }
+      },
+      "x85_config_issues": [
+        "l_over_d_mult must be a real number, got bool"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: l_over_d_mult must be a real number, got bool"
+      }
+    },
+    {
+      "name": "string_nose",
+      "field": "nose_len_mult",
+      "value": "'1.0'",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "TypeError",
+        "error": "can't multiply sequence by non-int of type 'float'"
+      },
+      "x85_config_issues": [
+        "nose_len_mult must be a real number, got str"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: nose_len_mult must be a real number, got str"
+      }
+    },
+    {
+      "name": "string_stern",
+      "field": "stern_len_mult",
+      "value": "'1.0'",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "TypeError",
+        "error": "can't multiply sequence by non-int of type 'float'"
+      },
+      "x85_config_issues": [
+        "stern_len_mult must be a real number, got str"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: stern_len_mult must be a real number, got str"
+      }
+    },
+    {
+      "name": "missing_radius",
+      "field": null,
+      "value": "None",
+      "x61_config_issues": {
+        "outcome": "return",
+        "value": []
+      },
+      "x61_validate": {
+        "outcome": "return",
+        "value": null
+      },
+      "x01_metrics": {
+        "outcome": "crash",
+        "error_type": "AttributeError",
+        "error": "'types.SimpleNamespace' object has no attribute 'r_over_l'"
+      },
+      "x85_config_issues": [
+        "r_over_l is missing"
+      ],
+      "x85_validate": {
+        "outcome": "crash",
+        "error_type": "ValueError",
+        "error": "X01 strict mother-hull contract rejected: r_over_l is missing"
+      }
+    }
+  ],
+  "summary": {
+    "mutation_classes": 13,
+    "x61_false_passes": 13,
+    "x61_value_rejections": 0,
+    "x61_unexpected_crashes": 0,
+    "x01_crashes": 10,
+    "x01_returns": 3,
+    "x85_rejections": 13,
+    "x85_accepts": 0,
+    "x85_unexpected_crashes": 0,
+    "zero_radius_x01_error": "ZeroDivisionError",
+    "negative_radius_area_proj_ratio": -0.02201381987768816,
+    "string_radius_x01_error": "TypeError",
+    "nonfinite_radius_x01_errors": {
+      "nan_radius": "ValueError",
+      "positive_inf_radius": "OverflowError",
+      "negative_inf_radius": "ValueError"
+    }
+  },
+  "verdicts": {
+    "x61_saved_evidence_reproduced": true,
+    "baseline_default_accepted": true,
+    "baseline_three_variants_rejected": true,
+    "x61_false_pass_at_least_8": true,
+    "x85_rejects_all_mutations": true,
+    "x85_zero_crashes": true,
+    "zero_radius_signature": true,
+    "negative_radius_signature": true,
+    "nonfinite_radius_signature": true,
+    "string_radius_signature": true
+  }
+}
