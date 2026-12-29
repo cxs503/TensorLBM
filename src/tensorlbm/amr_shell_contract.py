@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping
 
 import torch
 
@@ -35,12 +35,8 @@ WITHHELD_SHELL_METADATA_NOT_EMITTED = "WITHHELD_SHELL_METADATA_NOT_EMITTED"
 WITHHELD_SHELL_NO_INTERFACE_CONSERVATION_EVIDENCE = (
     "WITHHELD_SHELL_NO_INTERFACE_CONSERVATION_EVIDENCE"
 )
-WITHHELD_SHELL_CHECKPOINT_EVIDENCE_MISSING = (
-    "WITHHELD_SHELL_CHECKPOINT_EVIDENCE_MISSING"
-)
-WITHHELD_SHELL_CHECKPOINT_NOT_BIT_IDENTICAL = (
-    "WITHHELD_SHELL_CHECKPOINT_NOT_BIT_IDENTICAL"
-)
+WITHHELD_SHELL_CHECKPOINT_EVIDENCE_MISSING = "WITHHELD_SHELL_CHECKPOINT_EVIDENCE_MISSING"
+WITHHELD_SHELL_CHECKPOINT_NOT_BIT_IDENTICAL = "WITHHELD_SHELL_CHECKPOINT_NOT_BIT_IDENTICAL"
 WITHHELD_SHELL_EVIDENCE_MALFORMED = "WITHHELD_SHELL_EVIDENCE_MALFORMED"
 
 #: Relative mass/momentum exchange-balance tolerance for one check to pass.
@@ -110,9 +106,7 @@ class ShellAMRConservationLedger:
             raise ValueError("n_interfaces must be >= 1")
         self.n_interfaces = int(n_interfaces)
         self.relative_tolerance = float(relative_tolerance)
-        self._velocities = (
-            velocities if velocities is not None else _D3Q19_C.to(torch.float64)
-        )
+        self._velocities = velocities if velocities is not None else _D3Q19_C.to(torch.float64)
         self._checks: list[list[InterfaceConservationCheck]] = [
             [] for _ in range(self.n_interfaces)
         ]
@@ -142,21 +136,14 @@ class ShellAMRConservationLedger:
         c = self._velocities
         if c.shape[0] != mismatch.numel():
             raise ValueError(
-                f"velocity table has {c.shape[0]} populations, ledger has "
-                f"{mismatch.numel()}",
+                f"velocity table has {c.shape[0]} populations, ledger has {mismatch.numel()}",
             )
         mass_exchange = float(mismatch.sum().abs())
         mass_residual = float(residual.sum().abs())
-        momentum_exchange = tuple(
-            float((c[:, j] * mismatch).sum().abs()) for j in range(3)
-        )
-        momentum_residual = tuple(
-            float((c[:, j] * residual).sum().abs()) for j in range(3)
-        )
+        momentum_exchange = tuple(float((c[:, j] * mismatch).sum().abs()) for j in range(3))
+        momentum_residual = tuple(float((c[:, j] * residual).sum().abs()) for j in range(3))
         rel_mass = mass_residual / max(mass_exchange, _EXCHANGE_FLOOR)
-        rel_mom = max(momentum_residual) / max(
-            max(momentum_exchange), _EXCHANGE_FLOOR
-        )
+        rel_mom = max(momentum_residual) / max(max(momentum_exchange), _EXCHANGE_FLOOR)
         check = InterfaceConservationCheck(
             interface=interface,
             step=int(step),
@@ -166,8 +153,7 @@ class ShellAMRConservationLedger:
             momentum_residual=momentum_residual,
             relative_mass_error=rel_mass,
             relative_momentum_error=rel_mom,
-            passed=(rel_mass <= self.relative_tolerance)
-            and (rel_mom <= self.relative_tolerance),
+            passed=(rel_mass <= self.relative_tolerance) and (rel_mom <= self.relative_tolerance),
         )
         self._checks[interface].append(check)
         return check
@@ -184,9 +170,7 @@ class ShellAMRConservationLedger:
         return min(len(checks) for checks in self._checks)
 
     def all_passed(self) -> bool:
-        return all(
-            check.passed for checks in self._checks for check in checks
-        )
+        return all(check.passed for checks in self._checks for check in checks)
 
     def max_relative_error(self) -> dict[str, float]:
         worst_mass = 0.0
@@ -218,12 +202,9 @@ class ShellAMRConservationLedger:
                         (check.relative_momentum_error for check in checks),
                         default=0.0,
                     ),
-                    "mass_residual_by_step": [
-                        check.mass_residual for check in checks
-                    ],
+                    "mass_residual_by_step": [check.mass_residual for check in checks],
                     "momentum_residual_norm_by_step": [
-                        math.sqrt(sum(v * v for v in check.momentum_residual))
-                        for check in checks
+                        math.sqrt(sum(v * v for v in check.momentum_residual)) for check in checks
                     ],
                 }
             )
@@ -321,9 +302,7 @@ def certify_shell_amr(evidence: ShellAMRRunEvidence) -> ShellAMRCertification:
             "metadata must be a mapping",
         )
     missing = [
-        key
-        for key in REQUIRED_FRONTEND_METADATA
-        if key not in metadata or metadata[key] is None
+        key for key in REQUIRED_FRONTEND_METADATA if key not in metadata or metadata[key] is None
     ]
     if missing:
         raise ShellAMRWithheldError(
@@ -351,8 +330,7 @@ def certify_shell_amr(evidence: ShellAMRRunEvidence) -> ShellAMRCertification:
     if evidence.checkpoint_bit_identical is not True:
         raise ShellAMRWithheldError(
             WITHHELD_SHELL_CHECKPOINT_NOT_BIT_IDENTICAL,
-            "the segmented checkpoint/resume twin diverged from the "
-            "uninterrupted run",
+            "the segmented checkpoint/resume twin diverged from the uninterrupted run",
         )
     return ShellAMRCertification(
         status="CERTIFIED",

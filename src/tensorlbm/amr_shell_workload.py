@@ -97,9 +97,7 @@ class ShellWorkload:
         self.solid_coarse = solid_coarse
         self.solid_coarse_q = solid_coarse_q
 
-        plan = plan_body_shell_box(
-            solid_coarse, p.shell_margin, p.wake_cells, pad=p.wall_margin
-        )
+        plan = plan_body_shell_box(solid_coarse, p.shell_margin, p.wake_cells, pad=p.wall_margin)
         box1 = plan.box
 
         nu_coarse = p.lattice_speed * (2.0 * p.radius) / p.reynolds
@@ -115,40 +113,61 @@ class ShellWorkload:
             coarse_f = equilibrium3d(rho, ux, zero, zero, device=device)
 
         s1, fc1, radius1, l1 = build_fine_block_geometry(
-            box1, (cx, cy, cz), p.radius, p.ratio, p.ghost, device,
+            box1,
+            (cx, cy, cz),
+            p.radius,
+            p.ratio,
+            p.ghost,
+            device,
             lattice=p.lattice,
         )
         c1_w = tuple(value + p.ghost for value in fc1)
         s1g = l1.solid_g.shape
         box2, s2, fc2, l2 = build_l2_shell_geometry(
-            c1_w, s1g, radius1, p.l2_margin, p.ratio, p.ghost, device,
+            c1_w,
+            s1g,
+            radius1,
+            p.l2_margin,
+            p.ratio,
+            p.ghost,
+            device,
             lattice=p.lattice,
         )
         radius2 = p.radius * p.ratio * p.ratio
         c2_w = tuple(value + p.ghost for value in fc2)
         s2g = l2.solid_g.shape
         box3, s3, fc3, l3 = build_l2_shell_geometry(
-            c2_w, s2g, radius2, p.l2_margin, p.ratio, p.ghost, device,
+            c2_w,
+            s2g,
+            radius2,
+            p.l2_margin,
+            p.ratio,
+            p.ghost,
+            device,
             lattice=p.lattice,
         )
         radius3 = p.radius * p.ratio * p.ratio * p.ratio
         self.radius3 = radius3
 
         config1 = StaticBlockAMRConfig(
-            box1, tau_coarse=tau_coarse, reflux=True,
+            box1,
+            tau_coarse=tau_coarse,
+            reflux=True,
             ghost_interpolation=p.ghost_interpolation,
         )
         config2 = StaticBlockAMRConfig(
-            box2, tau_coarse=config1.tau_fine, reflux=True,
+            box2,
+            tau_coarse=config1.tau_fine,
+            reflux=True,
             ghost_interpolation=p.ghost_interpolation,
         )
         config3 = StaticBlockAMRConfig(
-            box3, tau_coarse=config2.tau_fine, reflux=True,
+            box3,
+            tau_coarse=config2.tau_fine,
+            reflux=True,
             ghost_interpolation=p.ghost_interpolation,
         )
-        self.tau_chain = [
-            tau_coarse, config1.tau_fine, config2.tau_fine, config3.tau_fine
-        ]
+        self.tau_chain = [tau_coarse, config1.tau_fine, config2.tau_fine, config3.tau_fine]
 
         self.amr = NestedStaticBlockAMR3D(
             coarse_f,
@@ -162,12 +181,13 @@ class ShellWorkload:
         self.fine_centres = (fc1, fc2, fc3)
         self.level_radii = (p.radius, radius1, radius2, radius3)
 
-        self.cv = build_control_volume(
-            l3.solid_g.shape, fc3, radius3, p.cv_margin, device
-        )
+        self.cv = build_control_volume(l3.solid_g.shape, fc3, radius3, p.cv_margin, device)
         self.sigma = build_sponge_sigma_3d(
-            shape, width=p.sponge_width, max_strength=p.sponge_strength,
-            device=device, faces=_SPONGE_FACES,
+            shape,
+            width=p.sponge_width,
+            max_strength=p.sponge_strength,
+            device=device,
+            faces=_SPONGE_FACES,
         )
         self.dynamic_area = 0.5 * p.lattice_speed**2 * math.pi * radius3**2
 
@@ -222,8 +242,7 @@ class ShellWorkload:
         level_index = level_index_of(f, self.level_shapes)
         if level != level_index:
             raise ValueError(
-                f"runtime level {level} disagrees with shape-derived level "
-                f"{level_index}",
+                f"runtime level {level} disagrees with shape-derived level {level_index}",
             )
         if level_index == 0:
             out, post_collision, _collided = root_advance(
@@ -260,9 +279,7 @@ class ShellWorkload:
             self.force_samples.append(cv_force)
         return AMRAdvanceResult(out, post_collision)
 
-    def step_once(
-        self, conservation: ShellAMRConservationLedger | None = None
-    ) -> tuple:
+    def step_once(self, conservation: ShellAMRConservationLedger | None = None) -> tuple:
         """One root step; optionally record one conservation check per interface."""
         self.current_step += 1
         ledgers = self.amr.step(self.advance)
@@ -272,12 +289,8 @@ class ShellWorkload:
                 self.reflux_residual_by_level[index], residual
             )
             if conservation is not None:
-                conservation.record_from_reflux_ledger(
-                    index, self.current_step, ledger
-                )
-        self.max_reflux_residual = max(
-            self.max_reflux_residual, *self.reflux_residual_by_level
-        )
+                conservation.record_from_reflux_ledger(index, self.current_step, ledger)
+        self.max_reflux_residual = max(self.max_reflux_residual, *self.reflux_residual_by_level)
         return ledgers
 
     def run(
@@ -309,11 +322,7 @@ class ShellWorkload:
                 )
             if report_interval and self.current_step % report_interval == 0:
                 recent = self.force_samples[-report_interval:]
-                recent_cd = (
-                    sum(recent) / len(recent) / self.dynamic_area
-                    if recent
-                    else math.nan
-                )
+                recent_cd = sum(recent) / len(recent) / self.dynamic_area if recent else math.nan
                 elapsed = time.time() - started
                 print(
                     f"step={self.current_step}/{end_step} "
@@ -322,10 +331,7 @@ class ShellWorkload:
                     f"max_ref_res={self.max_reflux_residual:.2e}",
                     flush=True,
                 )
-        if not all(
-            bool(torch.isfinite(level).all())
-            for level in self.amr.level_populations
-        ):
+        if not all(bool(torch.isfinite(level).all()) for level in self.amr.level_populations):
             raise FloatingPointError("non-finite populations at end of run")
         return self.summary()
 
@@ -340,9 +346,7 @@ class ShellWorkload:
         return digest.hexdigest()
 
     def summary(self) -> dict[str, Any]:
-        s = summarize_force_history(
-            self.force_samples, self.dynamic_area, self.params.reynolds, 0
-        )
+        s = summarize_force_history(self.force_samples, self.dynamic_area, self.params.reynolds, 0)
         return {
             "cd": s["cd"],
             "reference_cd": s["reference_cd"],
@@ -394,13 +398,13 @@ def run_uniform_sphere(
     import resource
     import time
 
+    from .bfl_d3q19 import bouzidi_bounce_back_d3q19
     from .boundaries3d import far_field_bc_3d  # noqa: F401  (allocation parity)
     from .cumulant import collide_cumulant_d3q19
     from .external_open_boundary import non_equilibrium_far_field_bc_3d
     from .interpolated_bc import compute_q_sphere
-    from .sponge_layer import apply_equilibrium_difference_sponge
     from .solver3d import stream3d
-    from .bfl_d3q19 import bouzidi_bounce_back_d3q19
+    from .sponge_layer import apply_equilibrium_difference_sponge
 
     p = params
     shape = (p.nz, p.ny, p.nx)
@@ -408,9 +412,7 @@ def run_uniform_sphere(
     solid, solid_q = build_sphere_geometry(
         p.nx, p.ny, p.nz, cx, cy, cz, p.radius, device, lattice=p.lattice
     )
-    bfl_mask, bfl_q = compute_q_sphere(
-        p.nx, p.ny, p.nz, cx, cy, cz, p.radius, device
-    )
+    bfl_mask, bfl_q = compute_q_sphere(p.nx, p.ny, p.nz, cx, cy, cz, p.radius, device)
     nu = p.lattice_speed * (2.0 * p.radius) / p.reynolds
     tau = 0.5 + 3.0 * nu
 
@@ -419,8 +421,11 @@ def run_uniform_sphere(
     zero = torch.zeros_like(rho)
     f = equilibrium3d(rho, ux, zero, zero, device=device)
     sigma = build_sponge_sigma_3d(
-        shape, width=p.sponge_width, max_strength=p.sponge_strength,
-        device=device, faces=_SPONGE_FACES,
+        shape,
+        width=p.sponge_width,
+        max_strength=p.sponge_strength,
+        device=device,
+        faces=_SPONGE_FACES,
     )
     sm = solid.unsqueeze(0).expand_as(f)
 
@@ -438,14 +443,9 @@ def run_uniform_sphere(
             out, sigma, velocity_target=(p.lattice_speed, 0.0, 0.0)
         )
         out = non_equilibrium_far_field_bc_3d(out, u_in=p.lattice_speed)
-        out, _force = bouzidi_bounce_back_d3q19(
-            out, post, bfl_mask, bfl_q, return_force=True
-        )
+        out, _force = bouzidi_bounce_back_d3q19(out, post, bfl_mask, bfl_q, return_force=True)
         f = out
-        if (
-            mid_run_sample_step is not None
-            and step == mid_run_sample_step
-        ):
+        if mid_run_sample_step is not None and step == mid_run_sample_step:
             mid_peak_kib = _peak_kib()
         if report_interval and step % report_interval == 0:
             elapsed = time.time() - started

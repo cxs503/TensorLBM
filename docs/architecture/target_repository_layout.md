@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [AG-04 shell AMR intake ledger](migrations/ag04-shell-amr-intake-2026-12-29.json)
+links the case, its four original result files and both published documents. The
+delivery records coarse checkpoint/resume evidence and full-grid stability and memory failures.
+
 The [phase-field Poiseuille Round 2 entry-point ledger](migrations/phasefield-poiseuille-round2-entrypoints-2026-12-29.json)
 places the campaign runner and report renderer with the existing cross-validation case.
 The historical reports, original partial receipts and separate Round 1 case retain their paths.

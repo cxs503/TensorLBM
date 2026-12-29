@@ -59,12 +59,24 @@ REFERENCE_CD = 1.0917310910948732  # Schiller-Naumann Cd(Re=100), full precision
 
 #: (dest, default) — argparse converts the dash form to the underscore dest.
 _PARAM_DEFAULTS = (
-    ("nx", 192), ("ny", 128), ("nz", 128), ("radius", 8.0),
-    ("steps", 8000), ("warmup_steps", 5000), ("ramp_steps", 500),
-    ("shell_margin", 16), ("wake_cells", 45), ("l2_margin", 8),
-    ("wall_margin", 2), ("cv_margin", 5), ("sponge_width", 16),
-    ("sponge_strength", 0.2), ("ghost_interpolation", "trilinear"),
-    ("collision", "cumulant"), ("lattice", "D3Q19"), ("ratio", 2),
+    ("nx", 192),
+    ("ny", 128),
+    ("nz", 128),
+    ("radius", 8.0),
+    ("steps", 8000),
+    ("warmup_steps", 5000),
+    ("ramp_steps", 500),
+    ("shell_margin", 16),
+    ("wake_cells", 45),
+    ("l2_margin", 8),
+    ("wall_margin", 2),
+    ("cv_margin", 5),
+    ("sponge_width", 16),
+    ("sponge_strength", 0.2),
+    ("ghost_interpolation", "trilinear"),
+    ("collision", "cumulant"),
+    ("lattice", "D3Q19"),
+    ("ratio", 2),
     ("ghost", 1),
 )
 
@@ -75,15 +87,25 @@ def _peak_kib() -> int:
 
 def _params_from_args(args: argparse.Namespace) -> ShellWorkloadParams:
     return ShellWorkloadParams(
-        nx=args.nx, ny=args.ny, nz=args.nz, radius=args.radius,
-        steps=args.steps, warmup_steps=args.warmup_steps,
-        ramp_steps=args.ramp_steps, shell_margin=args.shell_margin,
-        wake_cells=args.wake_cells, l2_margin=args.l2_margin,
-        wall_margin=args.wall_margin, cv_margin=args.cv_margin,
-        sponge_width=args.sponge_width, sponge_strength=args.sponge_strength,
+        nx=args.nx,
+        ny=args.ny,
+        nz=args.nz,
+        radius=args.radius,
+        steps=args.steps,
+        warmup_steps=args.warmup_steps,
+        ramp_steps=args.ramp_steps,
+        shell_margin=args.shell_margin,
+        wake_cells=args.wake_cells,
+        l2_margin=args.l2_margin,
+        wall_margin=args.wall_margin,
+        cv_margin=args.cv_margin,
+        sponge_width=args.sponge_width,
+        sponge_strength=args.sponge_strength,
         ghost_interpolation=args.ghost_interpolation,
-        collision=args.collision, lattice=args.lattice,
-        ratio=args.ratio, ghost=args.ghost,
+        collision=args.collision,
+        lattice=args.lattice,
+        ratio=args.ratio,
+        ghost=args.ghost,
     )
 
 
@@ -94,7 +116,8 @@ def run_phase_a(args: argparse.Namespace) -> dict[str, object]:
     w = ShellWorkload(params, device)
     ledger = ShellAMRConservationLedger(3)
     summary = w.run(
-        0, params.steps,
+        0,
+        params.steps,
         conservation=ledger,
         report_interval=args.report_interval,
     )
@@ -116,9 +139,7 @@ def run_phase_a(args: argparse.Namespace) -> dict[str, object]:
     }
 
 
-def run_phase_b(
-    args: argparse.Namespace, phase_a_evidence: dict[str, object]
-) -> dict[str, object]:
+def run_phase_b(args: argparse.Namespace, phase_a_evidence: dict[str, object]) -> dict[str, object]:
     """Segmented checkpoint/resume twin; bit-identity vs the uninterrupted run."""
     params = _params_from_args(args)
     device = torch.device(args.device)
@@ -129,7 +150,8 @@ def run_phase_b(
     # Segment 1: steps 1..split, checkpoint saved at split.
     w1 = ShellWorkload(params, device)
     w1.run(
-        0, split,
+        0,
+        split,
         checkpoint_path=str(ckpt),
         checkpoint_interval=split,
         report_interval=args.report_interval,
@@ -140,7 +162,8 @@ def run_phase_b(
     start_step = w2.resume(str(ckpt))
     assert start_step == split
     summary2 = w2.run(
-        split, params.steps,
+        split,
+        params.steps,
         report_interval=args.report_interval,
     )
 
@@ -163,9 +186,7 @@ def run_phase_b(
         "ref_cd": float(phase_a_evidence["cd"]),
         "twin_force_len": len(twin_force),
         "ref_force_len": len(ref_force),
-        "force_equal_count": sum(
-            1 for a, b in zip(twin_force, ref_force) if a == b
-        ),
+        "force_equal_count": sum(1 for a, b in zip(twin_force, ref_force) if a == b),
         "peak_memory_kib": _peak_kib(),
         "checkpoint_path": str(ckpt),
     }
@@ -176,7 +197,8 @@ def _probe_ledger() -> ShellAMRConservationLedger:
     ledger = ShellAMRConservationLedger(3)
     for i in range(3):
         ledger.record_from_reflux_ledger(
-            i, 1,
+            i,
+            1,
             type(
                 "Ledger",
                 (),
@@ -229,9 +251,7 @@ def run_phase_c() -> dict[str, object]:
     try:
         certify_shell_amr(_bundle(metadata, empty_ledger, True))
     except ShellAMRWithheldError as exc:
-        refused_b = (
-            exc.code == WITHHELD_SHELL_NO_INTERFACE_CONSERVATION_EVIDENCE
-        )
+        refused_b = exc.code == WITHHELD_SHELL_NO_INTERFACE_CONSERVATION_EVIDENCE
 
     # (c) positive control: full runtime evidence -> must certify.
     certified = False
@@ -250,9 +270,7 @@ def run_phase_c() -> dict[str, object]:
 
     return {
         "phase": "c",
-        "withheld_metadata_refused": bool(
-            refused_a and refused_b and certified
-        ),
+        "withheld_metadata_refused": bool(refused_a and refused_b and certified),
         "refused_a": refused_a,
         "refused_b": refused_b,
         "certified": certified,
@@ -291,9 +309,7 @@ def _emit_metrics(phases: dict[str, dict[str, object]]) -> dict[str, object]:
         "cd_rel_error_vs_schiller_naumann_1.0917": cd_err,
         "memory_ratio_vs_uniform_r16": mem_ratio,
         "checkpoint_resume_bit_identical": 1.0 if b["bit_identical"] else 0.0,
-        "conservation_checks_per_interface": float(
-            a["conservation_min_checks"]
-        ),
+        "conservation_checks_per_interface": float(a["conservation_min_checks"]),
         "withheld_metadata_refused": 1.0 if c["withheld_metadata_refused"] else 0.0,
         "_evidence": {
             "phase_a": a,
@@ -307,9 +323,12 @@ def _emit_metrics(phases: dict[str, dict[str, object]]) -> dict[str, object]:
 def _run_subprocess(phase: str, args: argparse.Namespace) -> dict[str, object]:
     """Run one phase in a fresh subprocess (clean ru_maxrss) and parse JSON."""
     cmd = [
-        sys.executable, str(Path(__file__).resolve()),
-        "--phase", phase,
-        "--out", "-",
+        sys.executable,
+        str(Path(__file__).resolve()),
+        "--phase",
+        phase,
+        "--out",
+        "-",
     ]
     for dest, _default in _PARAM_DEFAULTS:
         value = getattr(args, dest, None)
@@ -320,22 +339,22 @@ def _run_subprocess(phase: str, args: argparse.Namespace) -> dict[str, object]:
         if value is not None:
             cmd += [f"--{dest.replace('_', '-')}", str(value)]
     proc = subprocess.run(
-        cmd, capture_output=True, text=True, timeout=7200,
+        cmd,
+        capture_output=True,
+        text=True,
+        timeout=7200,
     )
     if proc.returncode != 0:
         raise RuntimeError(
-            f"phase {phase} subprocess failed (rc={proc.returncode}): "
-            f"{proc.stderr[-2000:]}",
+            f"phase {phase} subprocess failed (rc={proc.returncode}): {proc.stderr[-2000:]}",
         )
     return json.loads(proc.stdout)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=["a", "b", "c", "uniform", "all"],
-                        default="all")
-    parser.add_argument("--all", action="store_true",
-                        help="run all phases (alias for --phase all)")
+    parser.add_argument("--phase", choices=["a", "b", "c", "uniform", "all"], default="all")
+    parser.add_argument("--all", action="store_true", help="run all phases (alias for --phase all)")
     parser.add_argument("--out", default="metrics.json")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--workdir", default=None)
@@ -357,10 +376,8 @@ def main() -> None:
         workdir.mkdir(parents=True, exist_ok=True)
         # Phase A first (its evidence feeds the twin comparison).
         phase_a = _run_subprocess("a", args)
-        (workdir / "phase_a_evidence.json").write_text(
-            json.dumps(phase_a)
-        )
-        b_args = argparse.Namespace(**{**vars(args), 'workdir': str(workdir)})
+        (workdir / "phase_a_evidence.json").write_text(json.dumps(phase_a))
+        b_args = argparse.Namespace(**{**vars(args), "workdir": str(workdir)})
         phases = {
             "a": phase_a,
             "b": _run_subprocess("b", b_args),

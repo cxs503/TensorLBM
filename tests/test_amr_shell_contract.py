@@ -9,7 +9,6 @@ the uninterrupted run.
 
 from __future__ import annotations
 
-import json
 import tempfile
 from pathlib import Path
 
@@ -50,7 +49,8 @@ def _probe_ledger() -> ShellAMRConservationLedger:
     ledger = ShellAMRConservationLedger(3)
     for i in range(3):
         ledger.record_from_reflux_ledger(
-            i, 1,
+            i,
+            1,
             type(
                 "Ledger",
                 (),
@@ -82,9 +82,14 @@ def test_withheld_metadata_is_refused_fail_closed() -> None:
     metadata = _full_metadata()
     ledger = _probe_ledger()
 
-    for key in ("subcycling", "ratio", "exchange_scheme",
-                "geometry_remesh_provenance", "flux_inventory_ledger",
-                "refinement_decision_evidence"):
+    for key in (
+        "subcycling",
+        "ratio",
+        "exchange_scheme",
+        "geometry_remesh_provenance",
+        "flux_inventory_ledger",
+        "refinement_decision_evidence",
+    ):
         withheld = dict(metadata)
         withheld[key] = None
         with pytest.raises(
@@ -123,10 +128,20 @@ def test_positive_control_certifies_full_evidence() -> None:
 
 def _small_params() -> ShellWorkloadParams:
     return ShellWorkloadParams(
-        nx=32, ny=24, nz=24, radius=2.0, steps=20,
-        warmup_steps=5, ramp_steps=3,
-        shell_margin=4, wake_cells=10, l2_margin=2, wall_margin=1,
-        cv_margin=2, sponge_width=4, sponge_strength=0.2,
+        nx=32,
+        ny=24,
+        nz=24,
+        radius=2.0,
+        steps=20,
+        warmup_steps=5,
+        ramp_steps=3,
+        shell_margin=4,
+        wake_cells=10,
+        l2_margin=2,
+        wall_margin=1,
+        cv_margin=2,
+        sponge_width=4,
+        sponge_strength=0.2,
     )
 
 
@@ -157,7 +172,8 @@ def test_checkpoint_resume_bit_identical_small() -> None:
         ckpt = Path(tmp) / "twin.ckpt"
         seg1 = ShellWorkload(params, device)
         seg1.run(
-            0, split,
+            0,
+            split,
             checkpoint_path=str(ckpt),
             checkpoint_interval=split,
         )

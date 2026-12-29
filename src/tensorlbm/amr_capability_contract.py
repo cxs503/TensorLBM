@@ -15,7 +15,12 @@ from typing import Literal, Mapping
 LatticeName = Literal["D2Q9", "D3Q19", "D3Q27"]
 PhysicsName = Literal["single_phase", "turbulence", "multiphase", "ibm", "curved_wall"]
 RefinementPath = Literal[
-    "adaptive_dynamic", "multigrid_static", "surface_shell", "multipatch_static", "common_module", "nested_shell"
+    "adaptive_dynamic",
+    "multigrid_static",
+    "surface_shell",
+    "multipatch_static",
+    "common_module",
+    "nested_shell",
 ]
 
 REQUIRED_FRONTEND_METADATA = (

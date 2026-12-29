@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "observed_main": "6c67761ae5c3860669280066c64b03ee1bc22d2f",
+  "observed_main_tree": "bc6f386f541d1789f1b2341d8c158806709bdee1",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_before": 100,
+  "scripts_tracked_after": 100,
+  "verified_root_recovery": {
+    "pr": 3972,
+    "main_merge_commit": "7b41791b73ebb9cfa0d4f6cd792817515adf9471",
+    "archived_rank_markers_verified": 8,
+    "prior_ledger": "docs/architecture/migrations/concurrent-rank-and-benchmark-evidence-2026-12-29.json"
+  },
+  "evidence_ownership": [
+    {
+      "path": "docs/evidence/ad_opt120/audit.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "4b7740d7abebea3564d99b14608f76b6956d0764",
+      "original_sha256": "aa2f3628517515d103593e7caeba09905a7e86cb67baf5d3bc45749c7a6bb377",
+      "bytes": 26453
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_L120.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "results",
+      "git_blob": "659c323b57d65bbd4b30a08967d71cc045125d72",
+      "original_sha256": "a5ef94c0abe3bb9887fc4d0e5a0f0d95c14fe6d8c17d899ccbfa6875155f0e4f",
+      "bytes": 95454
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_L240.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "2239dd0f8c5742d3e54f5e80315d2f9b0abba283",
+      "original_sha256": "c29f78e81b53d20baac405fd84869cc3aa930e3f9811570a34f3b36808c14c24",
+      "bytes": 19848
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_part_L120_baseline_r1.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "d5a3491ce3ba22ad648e5402504347ed80671441",
+      "original_sha256": "11000537722e34223340f7b69c08a0b7d1d89f8145bdb7a2921094b8e4b632ce",
+      "bytes": 20631
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_part_L120_baseline_r2.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "39de40bdbe4f6419cc58c37df594eacd65ad261b",
+      "original_sha256": "e7f0f9ef6976fd0228fc29f870cf04d3ce6f7efe84ed7206b0321420583d2529",
+      "bytes": 20632
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_part_L120_optimized_r1.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "ce2b0d241b8942b57c57664ede4c7bfe6d7a9555",
+      "original_sha256": "b9f124a7a32c4db513fa4bca60904669cd2e17640c26abfebee612e2238d5a2d",
+      "bytes": 21407
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_part_L120_optimized_r2.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "d3c2e0126b30fa3460bc0777e64d320aa6010421",
+      "original_sha256": "5180504a2005577cbd1bba9ecd46da9866d3f7a21ec9cddd7de119e8637c46f7",
+      "bytes": 21406
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_part_L240_baseline_r1.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "bdc6e9c534c7846901c8b424e9a1aeeaec4dcd20",
+      "original_sha256": "64a6d7e7393a58493d2ca2ffe5127bedcf428233670e781ad00acdf27fc9b09d",
+      "bytes": 8722
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_part_L240_baseline_r2.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "67a1691f36e14dbf7ea6cc7d5f8841828177ab95",
+      "original_sha256": "7c8f518e337147d79737e8cafe1065c0a9e7ae3f6bb4d65469f3d85b02c70ba5",
+      "bytes": 8220
+    },
+    {
+      "path": "docs/evidence/ad_opt120/jobs.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "git_blob": "e9b6d46e066d53422a64c1df2c6521579db002a2",
+      "original_sha256": "9ebce726e18f7f54fb69bd00f7f6994c7fbd2d5ac11daeebe3f40ea927fc0d62",
+      "bytes": 7608
+    },
+    {
+      "path": "docs/evidence/ad_opt120/loop.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "results",
+      "git_blob": "7c203d383874e4ff3e557441256c703cf80e8b9e",
+      "original_sha256": "611932acf7921e56881a6b8ac42bfc5ea96da9377f6cfca8cf9b7d2eec6a073d",
+      "bytes": 65531
+    },
+    {
+      "path": "docs/evidence/ad_opt120/timing.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "results",
+      "git_blob": "0d95455fc711dd0ac4cf88b5c419040aa898da83",
+      "original_sha256": "2f97c21118505ac54300ce06103f0907f51f2967d47b00152a064663a4ae5382",
+      "bytes": 1677
+    },
+    {
+      "path": "docs/evidence/ad_opt120/timing_256.json",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "results",
+      "git_blob": "0a16c57379afac57066a47b9e21b292cb6c59e1c",
+      "original_sha256": "ceae5a5360cfb463d66c425f32a0b6240396f509c3a89d8c7a90b8abbee6ae5e",
+      "bytes": 1674
+    },
+    {
+      "path": "docs/suboff_shape_opt_L120.md",
+      "source_pr": 3978,
+      "owner": "campaign:suboff_shape_opt_l120_history",
+      "role": "documentation",
+      "git_blob": "c787f0558e8083f0640982aae89c2db2bbc4ad10",
+      "original_sha256": "000bf6eb104e4a401c9ae7ed2e6b16a5173ea61de34c344d9f3b06c76a8b0a50",
+      "bytes": 20175
+    },
+    {
+      "path": "docs/evidence/ad_shard_dist/checks.json",
+      "source_pr": 3979,
+      "owner": "campaign:suboff_ad_shard_dist_history",
+      "role": "evidence",
+      "git_blob": "eb64ced45d7e07edd724e50165f0e89bbdb6474f",
+      "original_sha256": "d4e617e2d29380a99201863d3dfd03ea7b0fb7573b164a45e5e0287f3ceff365",
+      "bytes": 1205
+    },
+    {
+      "path": "docs/evidence/ad_shard_dist/equivalence_container.json",
+      "source_pr": 3979,
+      "owner": "campaign:suboff_ad_shard_dist_history",
+      "role": "results",
+      "git_blob": "97c0e82741284367a4edc2232aaa1ee90eb38dc8",
+      "original_sha256": "f23a84a28ab97773cb76ab4163dfe80b9a9ddfa430a4c614f98eb5c54d5ab8e8",
+      "bytes": 1740
+    },
+    {
+      "path": "docs/evidence/ad_shard_dist/jobs.json",
+      "source_pr": 3979,
+      "owner": "campaign:suboff_ad_shard_dist_history",
+      "role": "evidence",
+      "git_blob": "7bdf7ed30bb6ccafed64792893e182899396eebe",
+      "original_sha256": "e4f279dae9f8e40ee9253ba09b6a2fb1c298578eacf6be9c40c818bb8031f9fc",
+      "bytes": 5506
+    },
+    {
+      "path": "docs/evidence/ad_shard_dist/manifest.json",
+      "source_pr": 3979,
+      "owner": "campaign:suboff_ad_shard_dist_history",
+      "role": "evidence",
+      "git_blob": "c8021430d2cbf8c31a25009d00d7a5f957d34018",
+      "original_sha256": "4fad7cfb242eb06497ab77f519a581013c484ed5f14c9805959431ad6518e53e",
+      "bytes": 599
+    },
+    {
+      "path": "docs/evidence/ad_shard_dist/remote_status.json",
+      "source_pr": 3979,
+      "owner": "campaign:suboff_ad_shard_dist_history",
+      "role": "evidence",
+      "git_blob": "173b155994110bf90b232dc96e1e56d42a30166f",
+      "original_sha256": "1c3ddb6ea887e133cbeee4ae43f6cdc015907d885deba386999711b099b81410",
+      "bytes": 1084
+    },
+    {
+      "path": "docs/suboff_ad_shard_dist.md",
+      "source_pr": 3979,
+      "owner": "campaign:suboff_ad_shard_dist_history",
+      "role": "documentation",
+      "git_blob": "a9696c5fe94d0ae263b24bd16f2f3045a65481ee",
+      "original_sha256": "61acf4bd91ec798b54388e55d88e688a6463b3014a00f49f44974fe63c65ffd4",
+      "bytes": 9341
+    }
+  ],
+  "placement": "Retain all original evidence and published report paths. Register their exact owner and preserve current acceptance status.",
+  "compatibility": "Existing examples, Python and tools entry paths and public report URLs remain addressable.",
+  "retained_roots": {
+    "scripts/": "Compatibility and ownership review continues for 100 tracked files.",
+    "models/": "Published checkpoint retained pending original data inference and public consumer compatibility.",
+    "app/": "Retain the supported application while verifying its release and deployment contract."
+  },
+  "scientific_acceptance": "Not evaluated by this registration. L=240 repeat and multi-node execution remain unresolved.",
+  "concurrent_format_repair": {
+    "source_pr": 3975,
+    "path": "tests/test_pf_gbar_fp64_precision.py",
+    "original_sha256": "04eef3cfd56cc706424a11561255d0f9be0bfffca868cd436a3a2f61bee6a37a",
+    "candidate_sha256": "3105498accae317fc94a9703fff5bd1f68e4be034c34e4316ae27cd543dde4dd",
+    "scope": "Ruff formatting only, with identical Python AST. No solver or test criteria changes."
+  },
+  "local_verification": {
+    "evidence_files_with_exact_owner": 18,
+    "report_paths_with_exact_owner": 2,
+    "hash_checks": 20,
+    "registry_entries": 451,
+    "root_and_evidence_governance_tests_passed": 3,
+    "ruff": "pass",
+    "repository_layout": "pass",
+    "source_authority": "pass",
+    "fp64_targeted_regression_tests_passed": 36
+  },
+  "package_runtime_repair": {
+    "prior_ci_failure": "https://github.com/cxs503/TensorLBM/actions/runs/52515093854/job/162470339082",
+    "diagnosis": "Wheel runtime package-data check reported the SME C source missing.",
+    "package_configuration": "pyproject.toml",
+    "original_configuration_sha256": "f2dbfa095636c71333878a44a61b672be0dc58602c2ac8185dd4a34b109342f7",
+    "updated_configuration_sha256": "c5648b99bbf5ebd6baf5915168218ef30eb1e0ab563c76967ea45f037a0bc7a7",
+    "source": "src/tensorlbm/kernels/sme_f64_gemm.c",
+    "wheel_path": "tensorlbm/kernels/sme_f64_gemm.c",
+    "tracked_and_installed_sha256": "0c0592f482f5586c5103b34b3b458f9a8ec00093f3b5aff94362717f35f9f674",
+    "verification": [
+      "Built an sdist and a wheel from that sdist.",
+      "The wheel package-data verifier matched 24 runtime assets to their tracked bytes.",
+      "Installed the wheel and compared the installed SME C source to the tracked source."
+    ],
+    "scope": "Package inclusion only. Native Arm SME execution was not part of this check."
+  }
+}
