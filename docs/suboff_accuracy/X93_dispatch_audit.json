@@ -1,0 +1,235 @@
+{
+  "disposition": "INSUFFICIENT_FOR_MULTINODE_DIAGNOSIS",
+  "evidence_sha256": "ee4181b593401329140fbae036085c15a5d7bc8139157ee3e4949f6fc04d443a",
+  "findings": [
+    {
+      "claim": "all raw requests are single-node",
+      "id": "F1",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "value": {
+        "multi_node_records": 0,
+        "observed_node_counts": [
+          1
+        ],
+        "single_node_records": 9
+      }
+    },
+    {
+      "claim": "no record contains script-execution evidence",
+      "id": "F2",
+      "severity": "HIGH",
+      "status": "CONFIRMED",
+      "value": {
+        "records_total": 9,
+        "records_without_execution_evidence": 9
+      }
+    },
+    {
+      "claim": "adapter wait is timeout plus approximately 600 s",
+      "id": "F3",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "value": {
+        "overhead_max_s": 588.6320562362671,
+        "overhead_mean_s": 585.3351194063822,
+        "overhead_min_s": 581.2133433818817,
+        "staging_residual_max_s": 18.786656618118286,
+        "staging_residual_min_s": 11.36794376373291
+      }
+    },
+    {
+      "claim": "raw scheduler reason supports the reported queue cause",
+      "id": "F4",
+      "severity": "HIGH",
+      "status": "WITHHELD",
+      "value": {
+        "records_total": 9,
+        "records_without_reason": 9
+      }
+    },
+    {
+      "claim": "ledger claims match raw request and wait fields",
+      "id": "F5",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED",
+      "value": {
+        "matched_records": 9,
+        "records_total": 9
+      }
+    },
+    {
+      "claim": "multi-node dispatch failure can be diagnosed from this bundle",
+      "id": "F6",
+      "severity": "HIGH",
+      "status": "WITHHELD",
+      "value": {
+        "expected_node_counts": [
+          1,
+          2,
+          4
+        ],
+        "missing_node_counts": [
+          2,
+          4
+        ],
+        "observed_node_counts": [
+          1
+        ],
+        "unreported_ledger_claims": 2
+      }
+    }
+  ],
+  "records": [
+    {
+      "cpus": 148,
+      "execution_evidence": false,
+      "label": "shared_148cpu_160gb_07",
+      "leash_overhead_s": 582.3641085624695,
+      "ledger_match": true,
+      "memory_gb": 160.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 17.635891437530518,
+      "timeout_s": 900.0,
+      "waited_s": 1482.3641085624695
+    },
+    {
+      "cpus": 148,
+      "execution_evidence": false,
+      "label": "shared_148cpu_160gb_08",
+      "leash_overhead_s": 582.1749093532562,
+      "ledger_match": true,
+      "memory_gb": 160.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 17.825090646743774,
+      "timeout_s": 900.0,
+      "waited_s": 1482.1749093532562
+    },
+    {
+      "cpus": 148,
+      "execution_evidence": false,
+      "label": "shared_148cpu_80gb_03",
+      "leash_overhead_s": 588.2297863960266,
+      "ledger_match": true,
+      "memory_gb": 80.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 11.770213603973389,
+      "timeout_s": 900.0,
+      "waited_s": 1488.2297863960266
+    },
+    {
+      "cpus": 148,
+      "execution_evidence": false,
+      "label": "shared_148cpu_80gb_04",
+      "leash_overhead_s": 588.133204460144,
+      "ledger_match": true,
+      "memory_gb": 80.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 11.866795539855957,
+      "timeout_s": 900.0,
+      "waited_s": 1488.133204460144
+    },
+    {
+      "cpus": 16,
+      "execution_evidence": false,
+      "label": "shared_16cpu_32gb_09",
+      "leash_overhead_s": 588.6320562362671,
+      "ledger_match": true,
+      "memory_gb": 32.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 11.36794376373291,
+      "timeout_s": 300.0,
+      "waited_s": 888.6320562362671
+    },
+    {
+      "cpus": 296,
+      "execution_evidence": false,
+      "label": "shared_296cpu_150gb_01",
+      "leash_overhead_s": 588.1921153068542,
+      "ledger_match": true,
+      "memory_gb": 150.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 11.807884693145752,
+      "timeout_s": 900.0,
+      "waited_s": 1488.1921153068542
+    },
+    {
+      "cpus": 296,
+      "execution_evidence": false,
+      "label": "shared_296cpu_200gb_05",
+      "leash_overhead_s": 582.53582072258,
+      "ledger_match": true,
+      "memory_gb": 200.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 17.464179277420044,
+      "timeout_s": 900.0,
+      "waited_s": 1482.53582072258
+    },
+    {
+      "cpus": 592,
+      "execution_evidence": false,
+      "label": "shared_592cpu_150gb_02",
+      "leash_overhead_s": 586.5407302379608,
+      "ledger_match": true,
+      "memory_gb": 150.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 13.459269762039185,
+      "timeout_s": 900.0,
+      "waited_s": 1486.5407302379608
+    },
+    {
+      "cpus": 592,
+      "execution_evidence": false,
+      "label": "shared_592cpu_300gb_06",
+      "leash_overhead_s": 581.2133433818817,
+      "ledger_match": true,
+      "memory_gb": 300.0,
+      "nodes": 1,
+      "scheduler_reason_present": false,
+      "staging_residual_s": 18.786656618118286,
+      "timeout_s": 900.0,
+      "waited_s": 1481.2133433818817
+    }
+  ],
+  "schema": "x93.dispatch-audit.v1",
+  "summary": {
+    "expected_node_counts": [
+      1,
+      2,
+      4
+    ],
+    "leash_overhead_s": {
+      "max": 588.6320562362671,
+      "mean": 585.3351194063822,
+      "median": 586.5407302379608,
+      "min": 581.2133433818817
+    },
+    "ledger_matched_records": 9,
+    "missing_node_counts": [
+      2,
+      4
+    ],
+    "multi_node_records": 0,
+    "observed_node_counts": [
+      1
+    ],
+    "records_total": 9,
+    "records_without_execution_evidence": 9,
+    "records_without_scheduler_reason": 9,
+    "staging_residual_s": {
+      "max": 18.786656618118286,
+      "min": 11.36794376373291
+    },
+    "supports_multinode_diagnosis": false,
+    "unreported_ledger_claims": 2
+  },
+  "verdict": "PASS"
+}
