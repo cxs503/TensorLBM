@@ -1,0 +1,33 @@
+{
+  "scope": "Historical AD step microbenchmark and source receipts for the recorded baseline and comparison.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_adapp_1229_2133_20_ad_step_micro.py",
+    "tests/test_theme_adapp_1229_2133_20_ad_step_micro.py"
+  ],
+  "config": [
+    "benchmarks/ad_step_micro_history/theme_adapp_1229_2133_20_ad_step_micro.schema.json"
+  ],
+  "reference_files": [],
+  "documentation": [
+    "docs/theme_adapp_1229_2133_20/README.md",
+    "docs/theme_adapp_1229_2133_20/plan.md",
+    "docs/architecture/migrations/ad-step-schema-placement-2026-12-30.json"
+  ],
+  "results": [
+    "docs/theme_adapp_1229_2133_20/baseline.json",
+    "docs/theme_adapp_1229_2133_20/results.json",
+    "docs/theme_adapp_1229_2133_20/regression.json"
+  ],
+  "evidence": [
+    "docs/theme_adapp_1229_2133_20/baseline.table.md",
+    "docs/theme_adapp_1229_2133_20/checks.json",
+    "docs/theme_adapp_1229_2133_20/pytest.exitcode",
+    "docs/theme_adapp_1229_2133_20/pytest.txt",
+    "docs/theme_adapp_1229_2133_20/resource.json",
+    "docs/theme_adapp_1229_2133_20/results.table.md",
+    "docs/theme_adapp_1229_2133_20/site_gate.json"
+  ]
+}
