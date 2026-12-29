@@ -1,0 +1,8 @@
+{
+  "steps": 1000,
+  "initial_energy": 110.0007209876543,
+  "final_energy": 125.08541138724549,
+  "decay_rate": -0.137132650260394,
+  "stable": true,
+  "pass": true
+}
