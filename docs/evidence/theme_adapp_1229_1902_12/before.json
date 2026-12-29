@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "task_key": "theme-adapp-1229-1902-12",
+  "config": {
+    "grid": [
+      4,
+      4,
+      4
+    ],
+    "tau": 0.9,
+    "dtype": "float64",
+    "gradient_rtol": 1e-06,
+    "fd_step": 1e-06,
+    "invalid_values": [
+      "negative",
+      "zero",
+      "upper_boundary",
+      "above_upper_boundary",
+      "nan",
+      "positive_infinity"
+    ],
+    "valid_values": [
+      0.2,
+      1.0,
+      1.8
+    ]
+  },
+  "summary": {
+    "invalid_cases": 42,
+    "invalid_fail_closed": 14,
+    "invalid_silent_accept": 28,
+    "valid_gradient_cases": 21,
+    "valid_gradient_pass": 21,
+    "max_gradient_relative_error": 2.0499441654174826e-07,
+    "contract_pass": false
+  },
+  "invalid_cases": [
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 6.345210779397397,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 6.568139927506014,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 12.528447913459063,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 12.8488685689959,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_e must be finite"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_e must be finite"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 5.019127061800964,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 5.264445407694873,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 12.421653201511658,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 12.83642196782849,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_eps must be finite"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_eps must be finite"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 9.933040603610655,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 9.933040603610655,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 9.933040603610655,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 9.933040603610655,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_q must be finite"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_q must be finite"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 9.933040603610655,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 9.933040603610655,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 9.933040603610655,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 9.933040603610655,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_pi must be finite"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_pi must be finite"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 2.9354236565571616,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 2.9354236565571616,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 14.394000059096975,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 15.06688343572434,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_b must be finite"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_b must be finite"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 7.665166292823332,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 7.665166292823332,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 7.665166292823332,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 7.665166292823332,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_odd must be finite"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_odd must be finite"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 7.925172027221164,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 7.836746795214978,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 8.30375857561291,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": true,
+      "finite_output": true,
+      "max_abs_output": 8.38496114539602,
+      "error_type": null,
+      "error_message": null
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_even must be finite"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_even must be finite"
+    }
+  ],
+  "valid_gradient_cases": [
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "value": 0.2,
+      "ad": 179.44717885597547,
+      "fd": 179.44717887985462,
+      "relative_error": 1.3307065079723906e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "value": 1.0,
+      "ad": 1440.9927916962592,
+      "fd": 1440.9927916858578,
+      "relative_error": 7.2182430174804434e-12,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "value": 1.8,
+      "ad": 2702.538404536543,
+      "fd": 2702.5384042644873,
+      "relative_error": 1.0066676035759242e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "value": 0.2,
+      "ad": 151.65442955433815,
+      "fd": 151.6544293735933,
+      "relative_error": 1.1918204378732554e-09,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "value": 1.0,
+      "ad": 1051.5477248191687,
+      "fd": 1051.5477247281524,
+      "relative_error": 8.655462410077755e-11,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "value": 1.8,
+      "ad": 1951.4410200839966,
+      "fd": 1951.4410198553378,
+      "relative_error": 1.1717432867829533e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "value": 0.2,
+      "ad": -113.58159427026311,
+      "fd": -113.581594405332,
+      "relative_error": 1.1891793590080145e-09,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "value": 1.0,
+      "ad": 13.386614456240277,
+      "fd": 13.386614227783866,
+      "relative_error": 1.7066033818167698e-08,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "value": 1.8,
+      "ad": 140.3548231827437,
+      "fd": 140.35482331564708,
+      "relative_error": 9.469099643710161e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "value": 0.2,
+      "ad": -76.03199125887528,
+      "fd": -76.03199105687963,
+      "relative_error": 2.6567191529236265e-09,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "value": 1.0,
+      "ad": 0.7006737250116587,
+      "fd": 0.7006735813774867,
+      "relative_error": 2.0499441654174826e-07,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "value": 1.8,
+      "ad": 77.43333870889856,
+      "fd": 77.43333844700828,
+      "relative_error": 3.3821385414199128e-09,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "value": 0.2,
+      "ad": 386.95800570595213,
+      "fd": 386.958005606175,
+      "relative_error": 2.578500457258568e-10,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "value": 1.0,
+      "ad": 2514.944418632245,
+      "fd": 2514.944418635423,
+      "relative_error": 1.2637373660408624e-12,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "value": 1.8,
+      "ad": 4642.930831558539,
+      "fd": 4642.930831323611,
+      "relative_error": 5.0599060587164625e-11,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "value": 0.2,
+      "ad": 0.0,
+      "fd": 0.0,
+      "relative_error": 0.0,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "value": 1.0,
+      "ad": 0.0,
+      "fd": 0.0,
+      "relative_error": 0.0,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "value": 1.8,
+      "ad": 0.0,
+      "fd": 0.0,
+      "relative_error": 0.0,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "value": 0.2,
+      "ad": -355.62592013759297,
+      "fd": -355.6259202923684,
+      "relative_error": 4.35219741004481e-10,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "value": 1.0,
+      "ad": -10.543569199402393,
+      "fd": -10.543569487708737,
+      "relative_error": 2.734428264239917e-08,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "value": 1.8,
+      "ad": 334.5387817387882,
+      "fd": 334.53878177169827,
+      "relative_error": 9.837444140067582e-11,
+      "pass": true
+    }
+  ]
+}

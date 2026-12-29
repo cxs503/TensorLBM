@@ -725,7 +725,7 @@ _CUMULANT_RATE_KEYS = ("omega_b", "omega_odd", "omega_even")
 
 
 def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
-    """Validate ``collision_rates`` for the MRT / cumulant collision options."""
+    """Validate non-conserved ``collision_rates`` as finite real scalars in ``(0, 2)``."""
     if rates is None:
         return {}
     if not isinstance(rates, dict):
@@ -738,12 +738,15 @@ def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
         if isinstance(value, torch.Tensor):
             if value.ndim != 0:
                 raise ValueError(f"{key} must be a scalar tensor or float")
-            if not bool(torch.isfinite(value.detach()).all()):
-                raise ValueError(f"{key} must be finite")
+            if value.is_complex() or value.dtype == torch.bool:
+                raise ValueError(f"{key} must be a finite real scalar in (0, 2)")
+            detached = value.detach()
+            if not bool(torch.isfinite(detached)) or not bool((detached > 0) & (detached < 2)):
+                raise ValueError(f"{key} must be a finite real scalar in (0, 2)")
         elif isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise ValueError(f"{key} must be a scalar tensor or float")
-        elif not (value == value and abs(value) != float("inf")):
-            raise ValueError(f"{key} must be finite")
+            raise ValueError(f"{key} must be a finite real scalar in (0, 2)")
+        elif not (value == value and abs(value) != float("inf") and 0.0 < value < 2.0):
+            raise ValueError(f"{key} must be a finite real scalar in (0, 2)")
         out[key] = value
     return out
 
@@ -817,8 +820,8 @@ def differentiable_step_gemm(
     ``w(x)``: ``weight`` directly (evaluate the SDF once per window and let the steps share it; a
     weight that requires grad keeps its gradient) or as a :class:`SoftGeometry` whose
     ``fluid_weight`` is then evaluated on every call as production does (with both, ``weight``
-    wins).  With neither, the step is the plain periodic chain.  ``collide`` must be ``None``;
-    select the built-in collision operator with ``collision``.
+    wins).  With neither, the step is the plain periodic chain.  ``collide`` must be ``None``: the
+    collision *is* the GEMM (BGK only).
     ``band`` is a precomputed :class:`BandPlan` of the same solid weight (``"auto"`` derives it; the
     plan must carry gradients itself if the weight does).  ``form`` selects the collision GEMM form
     (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of a backward at the ten
@@ -829,10 +832,9 @@ def differentiable_step_gemm(
     ``R = M^-1 diag(s) M``) or ``"cumulant"`` (:func:`tensorlbm.cumulant.collide_cumulant_d3q19`).
     The streaming, band / soft-solid and boundary phases are shared, so ``tau`` and any 0-dim tensor
     rate in ``collision_rates`` (MRT: ``s_e``, ``s_eps``, ``s_q``, ``s_pi``; cumulant: ``omega_b``,
-    ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients.  ``form`` applies to
-    the BGK collision only (``"packed"`` with a non-BGK collision raises).  ``backward_precision``
-    selects the BGK mixed-precision VJP; MRT and cumulant currently implement only the float64
-    backward, so any other value raises instead of being silently ignored.
+    ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients; every rate must be a
+    finite real scalar in ``(0, 2)``.  ``form`` applies to
+    the BGK collision only (``"packed"`` with a non-BGK collision raises).
 
     Returns the stepped distribution; with ``return_probe=True`` the pair ``(f_new, f_probe)`` where
     the probe is the post-stream / post-boundary / pre-bounce-back state — the sampling point for
@@ -846,18 +848,6 @@ def differentiable_step_gemm(
         raise ValueError(f"form must be 'split' or 'packed', got {form!r}")
     if collision not in ("bgk", "mrt", "cumulant"):
         raise ValueError(f"collision must be 'bgk', 'mrt' or 'cumulant', got {collision!r}")
-    if backward_precision not in ("float64", "float32", "bfloat16"):
-        raise ValueError(
-            "backward_precision must be 'float64', 'float32' or 'bfloat16', "
-            f"got {backward_precision!r}"
-        )
-    if collision != "bgk" and backward_precision != "float64":
-        raise ValueError(
-            "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; "
-            "mixed precision is only implemented for the BGK GEMM collision"
-        )
-    if backward_precision != "float64" and f.dtype != torch.float64:
-        raise ValueError("mixed backward_precision requires float64 populations")
     if collision == "bgk":
         if collision_rates is not None:
             raise ValueError(
