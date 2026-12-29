@@ -1,0 +1,311 @@
+{
+  "baseline": {
+    "checks": [
+      {
+        "duration_s": 3.3590440191328526,
+        "metrics": {
+          "numpy_version": "2.4.6",
+          "public_api_ok": true,
+          "public_api_symbols": [
+            "equilibrium",
+            "macroscopic",
+            "collide_bgk",
+            "stream"
+          ],
+          "python_version": "3.11.6",
+          "tensorlbm_version": "0.3.0",
+          "torch_num_threads": 1,
+          "torch_version": "2.7.1"
+        },
+        "name": "import",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.023561429232358932,
+        "metrics": {
+          "inverse_residual_max": 4.440892098500626e-16,
+          "matrix_size": 8,
+          "numpy_linalg_inv_available": true,
+          "rank": 8,
+          "tolerance": 1e-12,
+          "torch_linalg_inv_available": true
+        },
+        "name": "linalg",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.0013375207781791687,
+        "metrics": {
+          "absolute_max_error": 1.3322676295501878e-15,
+          "dtype": "float64",
+          "finite": true,
+          "relative_max_error": 1.7935364305017586e-16,
+          "shape": [
+            16,
+            19,
+            13
+          ],
+          "tolerance": 1e-12
+        },
+        "name": "gemm",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.0024764426052570343,
+        "metrics": {
+          "finite": true,
+          "grid": [
+            16,
+            16
+          ],
+          "mass_after": 255.69393143822828,
+          "mass_before": 255.69393143822833,
+          "mass_relative_drift": 2.2231039485792604e-16,
+          "min_population": 0.02355551282146607,
+          "reference_max_abs_error": 0.0,
+          "tau": 0.8,
+          "tolerance": 1e-12
+        },
+        "name": "single_step",
+        "status": "PASS"
+      }
+    ],
+    "duration_s": 3.386485479772091,
+    "environment": {
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.6",
+      "tensorlbm_version": "0.3.0",
+      "torch_num_threads": 1,
+      "torch_version": "2.7.1"
+    },
+    "finished_at": "2026-12-29T21:11:11.674385+00:00",
+    "schema_version": "1.0",
+    "started_at": "2026-12-29T21:11:08.287908+00:00",
+    "suite": "tensorlbm.torch_wheel_smoke",
+    "summary": {
+      "failed": 0,
+      "overall": "PASS",
+      "passed": 4,
+      "skipped": 0,
+      "total": 4
+    }
+  },
+  "baseline_replay": {
+    "accepted": true,
+    "error": null,
+    "mismatches": []
+  },
+  "cli": {
+    "file_sha256": "df7fbd23044161c9bf4be4be61405661799a1adae607aacb09c454790ee716a0",
+    "returncode": 0,
+    "stderr_bytes": 0,
+    "stdout_file_bytes_equal": true,
+    "stdout_sha256": "df7fbd23044161c9bf4be4be61405661799a1adae607aacb09c454790ee716a0"
+  },
+  "mutations": [
+    {
+      "description": "coherently forged Python version",
+      "id": "python_version",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[0].metrics.python_version: '3.11.6' != '0.0.0'",
+        "$.environment.python_version: '3.11.6' != '0.0.0'"
+      ],
+      "severity": "high",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "coherently forged torch version",
+      "id": "torch_version",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[0].metrics.torch_version: '2.7.1' != '0.0.0'",
+        "$.environment.torch_version: '2.7.1' != '0.0.0'"
+      ],
+      "severity": "high",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "coherently forged NumPy version",
+      "id": "numpy_version",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[0].metrics.numpy_version: '2.4.6' != '0.0.0'",
+        "$.environment.numpy_version: '2.4.6' != '0.0.0'"
+      ],
+      "severity": "high",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "coherently forged TensorLBM version",
+      "id": "tensorlbm_version",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[0].metrics.tensorlbm_version: '0.3.0' != '0.0.0'",
+        "$.environment.tensorlbm_version: '0.3.0' != '0.0.0'"
+      ],
+      "severity": "high",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "coherently forged thread count",
+      "id": "thread_count",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.environment.torch_num_threads: 2 != 1",
+        "$.checks[0].metrics.torch_num_threads: 1 != 2",
+        "$.environment.torch_num_threads: 1 != 2"
+      ],
+      "severity": "high",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "valid-range but non-executed inverse residual",
+      "id": "linalg_residual",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[1].metrics.inverse_residual_max: 4.440892098500626e-16 != 5e-13"
+      ],
+      "severity": "medium",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "valid but non-executed backend availability flags",
+      "id": "linalg_backends",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[1].metrics.numpy_linalg_inv_available: True != False",
+        "$.checks[1].metrics.torch_linalg_inv_available: True != False"
+      ],
+      "severity": "medium",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "valid-range but non-executed absolute GEMM error",
+      "id": "gemm_absolute_error",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[2].metrics.absolute_max_error: 1.3322676295501878e-15 != 1.0000000000000013"
+      ],
+      "severity": "medium",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "valid-range but non-executed relative GEMM error",
+      "id": "gemm_relative_error",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[2].metrics.relative_max_error: 1.7935364305017586e-16 != 5e-13"
+      ],
+      "severity": "medium",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "coherently scaled mass values with unchanged drift",
+      "id": "single_step_mass_scale",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[3].metrics.mass_after: 255.69393143822828 != 511.38786287645655",
+        "$.checks[3].metrics.mass_before: 255.69393143822833 != 511.38786287645667"
+      ],
+      "severity": "high",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "valid-range but non-executed reference error",
+      "id": "single_step_reference_error",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.checks[3].metrics.reference_max_abs_error: 0.0 != 5e-13"
+      ],
+      "severity": "medium",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    },
+    {
+      "description": "self-consistent import-failure report replacing a real pass",
+      "id": "coherent_import_failure",
+      "replay_accepted": false,
+      "replay_error": "ValueError: stable report mismatch",
+      "replay_mismatches": [
+        "$.environment.torch_num_threads: None != 1",
+        "$.checks[0].metrics: missing",
+        "$.checks[0].error: unexpected",
+        "$.checks[0].status: 'PASS' != 'FAIL'",
+        "$.checks[1].metrics: missing",
+        "$.checks[1].reason: unexpected",
+        "$.checks[1].status: 'PASS' != 'SKIP'",
+        "$.checks[2].metrics: missing",
+        "$.checks[2].reason: unexpected",
+        "$.checks[2].status: 'PASS' != 'SKIP'",
+        "$.checks[3].metrics: missing",
+        "$.checks[3].reason: unexpected",
+        "$.checks[3].status: 'PASS' != 'SKIP'",
+        "$.environment.numpy_version: type str != NoneType",
+        "$.environment.python_version: type str != NoneType",
+        "$.environment.tensorlbm_version: type str != NoneType",
+        "$.environment.torch_num_threads: type int != NoneType",
+        "$.environment.torch_version: type str != NoneType",
+        "$.summary.failed: 0 != 1",
+        "$.summary.overall: 'PASS' != 'FAIL'",
+        "$.summary.passed: 4 != 0",
+        "$.summary.skipped: 0 != 3"
+      ],
+      "severity": "high",
+      "strict_validator_accepted": true,
+      "strict_validator_error": null
+    }
+  ],
+  "schema_version": "1.0",
+  "subject": {
+    "commit": "98a98b9a6540f2eb46e652f0f780450b36620dd8",
+    "files": {
+      "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+      "tools/theme_siteadapt_1229_1809_61_wheel_smoke_audit.py": "8bcd4a57fb836f88ab6d4fc76ce3a7534325db68fbc58da1460a82b792449111"
+    },
+    "strict_suite": "tensorlbm.torch_wheel_smoke.adversarial_audit",
+    "subject_suite": "tensorlbm.torch_wheel_smoke"
+  },
+  "suite": "tensorlbm.torch_wheel_smoke.replay_audit",
+  "summary": {
+    "all_replay_rejected": true,
+    "baseline_mismatch_count": 0,
+    "baseline_overall": "PASS",
+    "baseline_passed": 4,
+    "cross_thread_rejected": true,
+    "mutation_count": 12,
+    "replay_rejected_count": 12,
+    "stdout_file_bytes_equal": true,
+    "strict_accepted_count": 12,
+    "thread_control_passed": true
+  },
+  "thread_control": {
+    "cross_thread_error": "ValueError: stable report mismatch",
+    "cross_thread_rejected": true,
+    "mismatches": [],
+    "replay_accepted": true,
+    "replay_error": null,
+    "threads": 2
+  }
+}
