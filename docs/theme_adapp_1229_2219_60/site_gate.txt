@@ -1,0 +1,15 @@
+{
+  "benchmarks/gap_difflbm_3d_cost/run.py": [],
+  "benchmarks/theme_adapp_1229_2219_60_peak_memory.py": [],
+  "docs/theme_adapp_1229_2219_60/PLAN.md": [],
+  "docs/theme_adapp_1229_2219_60/REPORT.md": [],
+  "docs/theme_adapp_1229_2219_60/benchmark_check.txt": [],
+  "docs/theme_adapp_1229_2219_60/pytest.exitcode": [],
+  "docs/theme_adapp_1229_2219_60/pytest.txt": [],
+  "docs/theme_adapp_1229_2219_60/results.json": [],
+  "docs/theme_adapp_1229_2219_60/ruff.txt": [],
+  "docs/theme_adapp_1229_2219_60/site_gate.txt": [],
+  "docs/theme_adapp_1229_2219_60/verification.json": [],
+  "src/tensorlbm/diff3d.py": [],
+  "tests/test_theme_adapp_1229_2219_60_peak_memory.py": []
+}

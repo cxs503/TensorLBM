@@ -1,0 +1,4 @@
+$ PYTHONPATH=src python3 benchmarks/theme_adapp_1229_2219_60_peak_memory.py --output-dir docs/theme_adapp_1229_2219_60 --check
+{"cases": 20, "max_gradient_relative_error": 0.0, "new_model_covers": 20, "old_model_underestimates": 20, "status": "PASS", "step_growth_ratio": 1.205123987854251}
+
+exit_code=0

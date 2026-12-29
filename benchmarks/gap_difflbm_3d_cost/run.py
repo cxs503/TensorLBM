@@ -177,17 +177,18 @@ def case_envelope(args):
         short["baseline_bytes"] = _probe(common + ["--mode", "baseline"])["peak_bytes"]
         short["states_equivalent"] = ((short["peak_bytes"] - short["baseline_bytes"])
                                       / short["state_bytes"])
+        model_bytes = diff3d.memory_model_bytes(n, args.segment, args.dtype)
+        model_states = model_bytes / short["state_bytes"]
         mem_rows.append({"grid": n, "steps": args.env_steps,
                          "state_bytes": short["state_bytes"],
                          "peak_bytes": short["peak_bytes"],
                          "baseline_bytes": short["baseline_bytes"],
                          "states_equivalent_rss": short["states_equivalent"],
-                         "model_states": args.segment + 6,
-                         "bytes_model": diff3d.memory_model_bytes(
-                             n, args.segment, args.dtype)})
+                         "model_states": model_states,
+                         "bytes_model": model_bytes})
         print(f"[envelope] mem N={n:>3} T={args.env_steps}: "
               f"peakRSS={(short['peak_bytes']-short['baseline_bytes'])/2**20:8.1f} MiB over baseline "
-              f"({short['states_equivalent']:5.1f} states, model {args.segment+6})")
+              f"({short['states_equivalent']:5.1f} states, model {model_states:.3f})")
 
     # boundedness: memory must not grow with the number of steps
     n_probe = grids[-1]
