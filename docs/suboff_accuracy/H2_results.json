@@ -1,0 +1,173 @@
+{
+  "anchor": "LBM-SUBOFF-BENCH",
+  "lane": "H2",
+  "C_T_ref": 0.003142,
+  "ct_normalization": "mean_total_x_force/(0.5*rho0*u_in^2*wetted_area_lu2)",
+  "execution_mode": "shared_non_exclusive",
+  "rows": [],
+  "archived_reanalysis": {
+    "anchor": "LBM-SUBOFF-BENCH",
+    "lane": "H2",
+    "ct_normalization": "mean_total_x_force/(0.5*rho0*u_in^2*wetted_area_lu2)",
+    "records": [
+      {
+        "run_id": "wm60_re12e6",
+        "L": 60.0,
+        "Re": 12000000.0,
+        "nu_floor": 0.001,
+        "wall_treatment": "wall_model",
+        "C_T": 0.010824051070723387,
+        "C_T_ref": 0.003142,
+        "rel_err": 2.4449557831710336,
+        "stationary": true,
+        "warmup_flow_throughs": 24.0,
+        "sample_window_flow_throughs": 30.0,
+        "sample_window_fraction": 0.5555555555555556,
+        "split_half_pct": 0.01800152149439552,
+        "trend_pct": 0.04525016303539196,
+        "ci95_pct": 0.024128759759338644,
+        "block_count": 30,
+        "force_means": {
+          "total_x": 0.022147632098360657,
+          "momentum_exchange_tangential_x": 0.44839531491803275,
+          "momentum_exchange_normal_x": -0.42626449590163934,
+          "closure_residual_x": 1.6813081967270715e-05
+        },
+        "complete": true,
+        "note": "Archived evidence reanalysis only; not a new production run."
+      },
+      {
+        "run_id": "wm60_re12e6_nf5",
+        "L": 60.0,
+        "Re": 12000000.0,
+        "nu_floor": 0.0005,
+        "wall_treatment": "wall_model",
+        "C_T": 0.2013655896740099,
+        "C_T_ref": 0.003142,
+        "rel_err": 63.088348082116454,
+        "stationary": false,
+        "warmup_flow_throughs": 24.0,
+        "sample_window_flow_throughs": 30.0,
+        "sample_window_fraction": 0.5555555555555556,
+        "split_half_pct": 7.606210706610164,
+        "trend_pct": 22.195119750679734,
+        "ci95_pct": 5.197138810692097,
+        "block_count": 30,
+        "force_means": {
+          "total_x": 0.4120242013114753,
+          "momentum_exchange_tangential_x": 0.8410008339999999,
+          "momentum_exchange_normal_x": -0.4289782895081967,
+          "closure_residual_x": 1.6568196721244988e-06
+        },
+        "complete": true,
+        "note": "Archived evidence reanalysis only; not a new production run."
+      },
+      {
+        "run_id": "wm120_re12e6_archived_partial",
+        "L": 120.0,
+        "Re": 12000000.0,
+        "nu_floor": 0.001,
+        "wall_treatment": "wall_model",
+        "C_T": -0.02387290553434055,
+        "C_T_ref": 0.003142,
+        "rel_err": 8.597996669109023,
+        "stationary": false,
+        "warmup_flow_throughs": 15.0,
+        "sample_window_flow_throughs": 16.25,
+        "sample_window_fraction": 0.52,
+        "split_half_pct": 2.127939951473259,
+        "trend_pct": 21.04137797885515,
+        "ci95_pct": 18.48352619150821,
+        "block_count": 17,
+        "force_means": {
+          "total_x": -0.19539018263636365,
+          "momentum_exchange_tangential_x": 0.5875013057272725,
+          "momentum_exchange_normal_x": -0.7829242122727273,
+          "closure_residual_x": 3.2723909091147974e-05
+        },
+        "complete": false,
+        "note": "Incomplete archived run; invalid as a C_T value, retained only as nonstationarity evidence."
+      }
+    ]
+  },
+  "force_closure_audit": {
+    "anchor": "LBM-SUBOFF-BENCH",
+    "lane": "H2",
+    "source": "Archived SRES tail diagnostics; not new production runs",
+    "records": [
+      {
+        "record": "archived_nf1",
+        "nu_floor": 0.001,
+        "C_T_tail": 0.01082614873797113,
+        "C_T_momentum_exchange": 0.010816929056779334,
+        "cd_fric_momentum_exchange": 0.21914245659718024,
+        "cd_pres_momentum_exchange": -0.2083255275404009,
+        "cd_fric_wall_law": 0.014914830650875874,
+        "cd_law_sum": -0.19341069688952503,
+        "yplus_mean_tail": 4321.067138671875,
+        "yplus_max_tail": 9883.142578125
+      },
+      {
+        "record": "archived_nf5",
+        "nu_floor": 0.0005,
+        "C_T_tail": 0.20935215045040195,
+        "C_T_momentum_exchange": 0.2093510969112663,
+        "cd_fric_momentum_exchange": 0.4187372373500957,
+        "cd_pres_momentum_exchange": -0.20938614043882942,
+        "cd_fric_wall_law": 0.014958452997115089,
+        "cd_law_sum": -0.19442768744171432,
+        "yplus_mean_tail": 4330.877685546875,
+        "yplus_max_tail": 9984.6083984375
+      }
+    ],
+    "interpretation": "The total C_T changes by about 18.6x while the momentum-exchange tangential force changes only about 1.88x and the normal force is nearly invariant (ratio 1.006). The tangential-force increase (0.39261) slightly exceeds the total-force increase (0.38988) because the normal force offsets 0.00271. Thus the 19x relative swing is a near-cancellation sensitivity of total force, not a 19x change in tangential force. Wall-law friction and y+ remain nearly invariant, and the wall-law sum is negative in both records, so the wall-law stress is diagnostic only and does not close the reported total force. The 5e-4 record is non-stationary under the frozen protocol and cannot by itself establish the mechanism.",
+    "code_facts": [
+      "The wall-model module docstring states that the two-viscosity wall_model_slip path applies the wall law and also lets bounce-back act with the bulk viscosity; it reports measured friction about 2.5 times the ITTC line, matching a double-transmission ratio.",
+      "The slip coefficient is a = tau_w*y1/nu1. Lowering nu_floor lowers nu1, increases a, reduces slip velocity, and changes the momentum-exchange wall force while the Reichardt tau_w and physical-nu y+ remain nearly unchanged.",
+      "The executor reports total force from momentum exchange and reports wall-law friction as a separate diagnostic; the archived wall-law sum is negative and does not close the positive total force."
+    ],
+    "ratios": {
+      "total_C_T_nf05_over_nf1": 18.603532850898894,
+      "momentum_exchange_tangential_nf05_over_nf1": 1.8755789947398,
+      "momentum_exchange_normal_nf05_over_nf1": 1.006366454707463
+    }
+  },
+  "comparisons": {
+    "wall_model_ratio_nf05_over_nf2": null,
+    "wall_model_ratio_nf05_over_nf1": null,
+    "pure_bounceback_ratio_nf05_over_nf1": null,
+    "resolution_ratio_L120_over_L60_nf05": null,
+    "resolution_shift_pct": null,
+    "long_window_ratio_over_standard_nf05": null,
+    "long_window_drift_pct": null,
+    "yplus_mean_change_pct_nf05_vs_nf1": null,
+    "momentum_exchange_tangential_ratio_nf05_vs_nf1": null
+  },
+  "mechanism": {
+    "supported": [],
+    "primary_c_signature": false,
+    "b_evidence": false,
+    "a_evidence": false,
+    "disposition": "inconclusive"
+  },
+  "nu_floor_bound": {
+    "status": "withheld",
+    "stable_l60_nu_floor": [],
+    "unstable_l60_nu_floor": []
+  },
+  "independent_review": "pending",
+  "figures": [
+    {
+      "name": "H2_fig_archived_window.png",
+      "caption": "Archived L=60 endpoint C_T histories. The 5e-4 arm has a large drift and fails the frozen stationarity test."
+    },
+    {
+      "name": "H2_fig_archived_force_closure.png",
+      "caption": "Archived force-closure diagnostic. Total C_T changes by about 18.6x while tangential momentum-exchange force changes only about 1.88x and normal force is nearly invariant; the total is a near-cancellation of large terms."
+    }
+  ],
+  "production_status": "blocked_closed_after_2h",
+  "queue_block_started_at": "2026-12-29T16:15:00Z",
+  "queue_block_closed_at": "2026-12-29T17:22:19Z",
+  "active_jobs": []
+}

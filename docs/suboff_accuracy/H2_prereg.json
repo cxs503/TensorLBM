@@ -1,0 +1,288 @@
+{
+  "lane": "H2",
+  "anchor": "LBM-SUBOFF-BENCH",
+  "hypothesis": "The 19x C_T swing is primarily a wall-model/force-closure coupling defect: nu_floor changes the first-layer relaxation and slip correction, hence the momentum-exchange wall force, while the Reichardt wall shear and y+ remain nearly invariant. Pure bounce-back is therefore predicted not to reproduce the full swing.",
+  "predicted_sign": "At fixed L=60 and Re=1.2e7, lowering nu_floor from 2e-3 to 5e-4 increases wall-model C_T; the pure-bounce-back C_T ratio (5e-4 / 2e-3 or 5e-4 / 1e-3) is predicted to be much smaller than the wall-model ratio. The wall-model momentum-exchange tangential force carries most of the change; pressure force and wall-law friction remain secondary.",
+  "predicted_magnitude": "Reproduce the archived L=60 wall-model endpoints near C_T=0.0108 at nu_floor=1e-3 and C_T=0.209 at nu_floor=5e-4 (ratio about 19). Predict pure-bounce-back endpoint ratio below 2, and predict wall-model y+ median and wall-law friction change by less than 5% while momentum-exchange tangential force changes by more than 10x.",
+  "distinguishing_experiment": "Run the frozen nu_floor ladder with both the classic two-layer wall model and pure bounce-back at L=60, then test the largest-swing wall-model point at L=120 and with a 3x longer sampling window. (a) If doubling L removes or shifts the swing, under-resolved boundary layer/grid viscosity floor is supported. (b) If the 3x window converges to the same C_T and passes the frozen stationarity test, statistical non-stationarity is rejected; if it moves materially or remains non-stationary, (b) is supported. (c) If pure bounce-back does not swing while the wall-model arm swings, with invariant y+/wall-law friction but a large momentum-exchange force change, wall-model coupling defect (c) is supported.",
+  "falsification_condition": "The primary hypothesis (c) is falsified if the pure-bounce-back arm reproduces a comparable (>10x) C_T ratio, or if the wall-model swing is removed by the longer window while force components and y+ are unchanged, or if doubling L removes the swing without a wall-model-specific force-closure signature. Mixed outcomes will be reported as mixed rather than forced into one mechanism.",
+  "planned_runs": [
+    {
+      "run_id": "sah2_wm_nf2_L60",
+      "L": 60,
+      "P": 16,
+      "Re": 12000000.0,
+      "nu_floor": 0.002,
+      "wall_treatment": "wall_model",
+      "warm_steps": 20000,
+      "sample_steps": 40000,
+      "purpose": "ladder high endpoint; first reproduction"
+    },
+    {
+      "run_id": "sah2_wm_nf05_L60",
+      "L": 60,
+      "P": 16,
+      "Re": 12000000.0,
+      "nu_floor": 0.0005,
+      "wall_treatment": "wall_model",
+      "warm_steps": 20000,
+      "sample_steps": 40000,
+      "purpose": "ladder low endpoint; first reproduction"
+    },
+    {
+      "run_id": "sah2_wm_nf1_L60",
+      "L": 60,
+      "P": 16,
+      "Re": 12000000.0,
+      "nu_floor": 0.001,
+      "wall_treatment": "wall_model",
+      "warm_steps": 20000,
+      "sample_steps": 40000,
+      "purpose": "ladder intermediate"
+    },
+    {
+      "run_id": "sah2_wm_nf07_L60",
+      "L": 60,
+      "P": 16,
+      "Re": 12000000.0,
+      "nu_floor": 0.0007,
+      "wall_treatment": "wall_model",
+      "warm_steps": 20000,
+      "sample_steps": 40000,
+      "purpose": "ladder intermediate"
+    },
+    {
+      "run_id": "sah2_bb_nf1_L60",
+      "L": 60,
+      "P": 16,
+      "Re": 12000000.0,
+      "nu_floor": 0.001,
+      "wall_treatment": "pure_bounceback",
+      "warm_steps": 20000,
+      "sample_steps": 40000,
+      "purpose": "mechanism (c) control"
+    },
+    {
+      "run_id": "sah2_bb_nf05_L60",
+      "L": 60,
+      "P": 16,
+      "Re": 12000000.0,
+      "nu_floor": 0.0005,
+      "wall_treatment": "pure_bounceback",
+      "warm_steps": 20000,
+      "sample_steps": 40000,
+      "purpose": "mechanism (c) control"
+    },
+    {
+      "run_id": "sah2_wm_nf05_L120",
+      "L": 120,
+      "P": 16,
+      "Re": 12000000.0,
+      "nu_floor": 0.0005,
+      "wall_treatment": "wall_model",
+      "warm_steps": 10000,
+      "sample_steps": 30000,
+      "purpose": "mechanism (a): double L"
+    },
+    {
+      "run_id": "sah2_wm_nf05_L60_long",
+      "L": 60,
+      "P": 16,
+      "Re": 12000000.0,
+      "nu_floor": 0.0005,
+      "wall_treatment": "wall_model",
+      "warm_steps": 20000,
+      "sample_steps": 120000,
+      "purpose": "mechanism (b): 3x sampling window"
+    }
+  ],
+  "analysis_plan": {
+    "primary_metric": "C_T = mean total x force / (0.5*rho0*u_in^2*wetted_area_lu2); only total force is gated",
+    "stationarity": "warmup >= 2 L/u flow-throughs; sample window >= 20% of total steps; split-half mean difference <= 2%; absolute linear trend over window <= 1%; Student-t 95% CI of one-flow-through block means <= 1%; at least 8 blocks",
+    "comparisons": "wall-model and pure-bounce-back nu_floor ratios at fixed L; L=60 vs L=120 at nu_floor=5e-4; standard vs 3x window at nu_floor=5e-4",
+    "diagnostics": "first-layer y+ mean/quantiles; near-wall shear sign bins and separation intervals; three mean near-wall tangential-speed profiles versus Reichardt and log law",
+    "stopping_rule": "Do not tune nu_floor, Re, resolution, or stationarity thresholds after seeing results. Non-stationary points remain in the table as non-stationary and are excluded from mechanism acceptance."
+  },
+  "created_at": "2026-12-29T15:09:23Z",
+  "updates": [
+    {
+      "timestamp": "2026-12-29T15:10:41Z",
+      "type": "archived_evidence_reanalysis",
+      "note": "Before any new remote run, the archived L=60 FX histories were re-analyzed with the frozen protocol. The 1e-3 arm gives C_T=0.010824 and passes; the 5e-4 arm gives C_T=0.201366 but fails stationarity (split-half 7.61%, trend 22.20%, CI95 5.20%, 30 one-flow-through blocks). This puts the primary coupling-defect bet at risk and strengthens alternative (b); the preregistered runs are unchanged.",
+      "evidence": {
+        "archived_nf1": {
+          "C_T": 0.010824051070723387,
+          "stationary": true,
+          "ci95_pct": 0.024128759759338644
+        },
+        "archived_nf5": {
+          "C_T": 0.2013655896740099,
+          "stationary": false,
+          "ci95_pct": 5.197138810692097,
+          "split_half_pct": 7.606210706610164,
+          "trend_pct": 22.195119750679734
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-29T15:21:40Z",
+      "type": "operational_amendment_before_run",
+      "note": "No new result was inspected. To respect the 5400 s single-job wall cap while preserving the frozen stationarity criteria, the L=120 point will use warm=4000 and sample=20000 (10 one-flow-through blocks; window 83.3%). The 3x-window point remains 3x the archived 30000-step sample window (90000 sample steps), with warm reduced to the protocol minimum 2000 steps. Thresholds, Re, nu_floor values, and acceptance rules are unchanged.",
+      "amended_runs": [
+        {
+          "run_id": "sah2_wm_nf05_L120",
+          "warm_steps": 4000,
+          "sample_steps": 20000,
+          "reason": "job wall cap; still >=8 blocks and >=2 warmup flow-throughs"
+        },
+        {
+          "run_id": "sah2_wm_nf05_L60_long",
+          "warm_steps": 2000,
+          "sample_steps": 90000,
+          "reason": "3x archived 30000-step window; minimum allowed warmup"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T15:21:55Z",
+      "type": "operational_amendment_before_run",
+      "note": "Reduced warmup for the six L=60 ladder/control runs from 20000 to the protocol minimum 2000 steps (2 L/u flow-throughs). Sample length remains 40000 steps (40 one-flow-through blocks; 95.2% of total). This keeps one case per job within the 5400 s cap and does not change any acceptance threshold.",
+      "amended_runs": [
+        {
+          "run_id": "sah2_wm_nf2_L60",
+          "warm_steps": 2000,
+          "sample_steps": 40000
+        },
+        {
+          "run_id": "sah2_wm_nf05_L60",
+          "warm_steps": 2000,
+          "sample_steps": 40000
+        },
+        {
+          "run_id": "sah2_wm_nf1_L60",
+          "warm_steps": 2000,
+          "sample_steps": 40000
+        },
+        {
+          "run_id": "sah2_wm_nf07_L60",
+          "warm_steps": 2000,
+          "sample_steps": 40000
+        },
+        {
+          "run_id": "sah2_bb_nf1_L60",
+          "warm_steps": 2000,
+          "sample_steps": 40000
+        },
+        {
+          "run_id": "sah2_bb_nf05_L60",
+          "warm_steps": 2000,
+          "sample_steps": 40000
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T15:23:16Z",
+      "type": "decision_thresholds_before_results",
+      "note": "Predeclared quantitative mechanism rules before any new result: comparable wall-model swing means C_T ratio >10; pure-bounce-back comparable swing also uses >10, while the primary prediction is <2. Invariant wall diagnostics means relative change <5%. Material long-window drift is >5%. Material resolution shift is >10% between L=120 and L=60 at nu_floor=5e-4. Mixed or non-stationary evidence cannot be used as a clean mechanism verdict.",
+      "thresholds": {
+        "wall_model_swing_ratio": 10.0,
+        "pure_bounceback_predicted_ratio_max": 2.0,
+        "diagnostic_invariance_pct": 5.0,
+        "long_window_drift_pct": 5.0,
+        "resolution_shift_pct": 10.0
+      }
+    },
+    {
+      "timestamp": "2026-12-29T15:27:08Z",
+      "type": "archived_evidence_reanalysis",
+      "note": "The archived partial L=120, nu_floor=1e-3 FX history was also re-analyzed. It is strongly non-stationary (C_T=-0.02387 over the available window, CI95=18.48%, trend=21.04%, 17 blocks). The run was incomplete and is not a valid C_T; it is retained only as evidence that the higher-resolution arm can sustain large oscillations.",
+      "evidence": {
+        "C_T": -0.02387290553434055,
+        "stationary": false,
+        "ci95_pct": 18.48352619150821,
+        "trend_pct": 21.04137797885515,
+        "block_count": 17,
+        "complete": false
+      }
+    },
+    {
+      "timestamp": "2026-12-29T15:55:08Z",
+      "type": "queue_operational_amendment_before_results",
+      "note": "The scheduler reported that whole-node exclusive requests exceeded the current queue limit. All eight valid jobs were stopped before execution and resubmitted with the same 592-core/300GB request but without exclusive mode. No solver parameter, stationarity threshold, or acceptance rule changed. All resulting timings will be labeled shared/non-exclusive and will not be presented as exclusive-node measurements.",
+      "execution_mode": "shared_non_exclusive",
+      "requested_cores": 592,
+      "requested_mem_gb": 300
+    },
+    {
+      "timestamp": "2026-12-29T15:57:28Z",
+      "type": "queue_core_limit_amendment_before_results",
+      "note": "The scheduler reported the q_hpcapp limit exceeded even for non-exclusive 592-core requests. Reduced the request to 296 cores with P=16 and 18 threads per rank. To keep every segment within 5400 s without changing any frozen criterion, L=60 ladder/control sample length is 20000 steps (20 one-flow-through blocks; window 90.9%), L=120 uses warm=4000 plus sample=16000 split into two exact-checkpoint 8000-step segments (8 blocks), and the 3x-window L=60 point uses warm=2000 plus sample=90000 split into three exact-checkpoint 30000-step segments. Checkpoint restart was bitwise-identical to an uninterrupted micro-run. All runs remain shared/non-exclusive.",
+      "requested_cores": 296,
+      "threads_per_rank": 18,
+      "amended_runs": [
+        {
+          "run_id": "sah2_wm_nf2_L60",
+          "warm_steps": 2000,
+          "sample_steps": 20000
+        },
+        {
+          "run_id": "sah2_wm_nf05_L60",
+          "warm_steps": 2000,
+          "sample_steps": 20000
+        },
+        {
+          "run_id": "sah2_wm_nf1_L60",
+          "warm_steps": 2000,
+          "sample_steps": 20000
+        },
+        {
+          "run_id": "sah2_wm_nf07_L60",
+          "warm_steps": 2000,
+          "sample_steps": 20000
+        },
+        {
+          "run_id": "sah2_bb_nf1_L60",
+          "warm_steps": 2000,
+          "sample_steps": 20000
+        },
+        {
+          "run_id": "sah2_bb_nf05_L60",
+          "warm_steps": 2000,
+          "sample_steps": 20000
+        },
+        {
+          "run_id": "sah2_wm_nf05_L120",
+          "warm_steps": 4000,
+          "sample_steps": 16000,
+          "segments": [
+            8000,
+            8000
+          ]
+        },
+        {
+          "run_id": "sah2_wm_nf05_L60_long",
+          "warm_steps": 2000,
+          "sample_steps": 90000,
+          "segments": [
+            30000,
+            30000,
+            30000
+          ]
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-29T17:23:54Z",
+      "type": "prediction_falsified_by_archived_evidence",
+      "note": "The pre-registered prediction that the momentum-exchange tangential force would change by more than 10x is falsified by the archived full-window means: the tangential ratio is 1.8756 and the normal ratio is 1.0064, while total C_T changes 18.6035x. The tangential-force increase (0.39261) slightly exceeds the total-force increase (0.38988) because the normal force offsets 0.00271. The correct archived description is a near-cancellation sensitivity of total force, not a 19x tangential-force change. The frozen decision threshold is not rewritten; any revised coupling criterion requires a new preregistration.",
+      "evidence": {
+        "total_C_T_ratio_nf05_over_nf1": 18.603532850898894,
+        "momentum_exchange_tangential_ratio": 1.8755789947398,
+        "momentum_exchange_normal_ratio": 1.006366454707463,
+        "delta_total_x": 0.38987656921311464,
+        "delta_momentum_exchange_tangential_x": 0.39260551908196717,
+        "delta_momentum_exchange_normal_x": -0.0027137936065573798
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "anchor": "LBM-SUBOFF-BENCH",
+  "lane": "H2",
+  "ct_normalization": "mean_total_x_force/(0.5*rho0*u_in^2*wetted_area_lu2)",
+  "records": [
+    {
+      "run_id": "wm60_re12e6",
+      "L": 60.0,
+      "Re": 12000000.0,
+      "nu_floor": 0.001,
+      "wall_treatment": "wall_model",
+      "C_T": 0.010824051070723387,
+      "C_T_ref": 0.003142,
+      "rel_err": 2.4449557831710336,
+      "stationary": true,
+      "warmup_flow_throughs": 24.0,
+      "sample_window_flow_throughs": 30.0,
+      "sample_window_fraction": 0.5555555555555556,
+      "split_half_pct": 0.01800152149439552,
+      "trend_pct": 0.04525016303539196,
+      "ci95_pct": 0.024128759759338644,
+      "block_count": 30,
+      "force_means": {
+        "total_x": 0.022147632098360657,
+        "momentum_exchange_tangential_x": 0.44839531491803275,
+        "momentum_exchange_normal_x": -0.42626449590163934,
+        "closure_residual_x": 1.6813081967270715e-05
+      },
+      "complete": true,
+      "note": "Archived evidence reanalysis only; not a new production run."
+    },
+    {
+      "run_id": "wm60_re12e6_nf5",
+      "L": 60.0,
+      "Re": 12000000.0,
+      "nu_floor": 0.0005,
+      "wall_treatment": "wall_model",
+      "C_T": 0.2013655896740099,
+      "C_T_ref": 0.003142,
+      "rel_err": 63.088348082116454,
+      "stationary": false,
+      "warmup_flow_throughs": 24.0,
+      "sample_window_flow_throughs": 30.0,
+      "sample_window_fraction": 0.5555555555555556,
+      "split_half_pct": 7.606210706610164,
+      "trend_pct": 22.195119750679734,
+      "ci95_pct": 5.197138810692097,
+      "block_count": 30,
+      "force_means": {
+        "total_x": 0.4120242013114753,
+        "momentum_exchange_tangential_x": 0.8410008339999999,
+        "momentum_exchange_normal_x": -0.4289782895081967,
+        "closure_residual_x": 1.6568196721244988e-06
+      },
+      "complete": true,
+      "note": "Archived evidence reanalysis only; not a new production run."
+    },
+    {
+      "run_id": "wm120_re12e6_archived_partial",
+      "L": 120.0,
+      "Re": 12000000.0,
+      "nu_floor": 0.001,
+      "wall_treatment": "wall_model",
+      "C_T": -0.02387290553434055,
+      "C_T_ref": 0.003142,
+      "rel_err": 8.597996669109023,
+      "stationary": false,
+      "warmup_flow_throughs": 15.0,
+      "sample_window_flow_throughs": 16.25,
+      "sample_window_fraction": 0.52,
+      "split_half_pct": 2.127939951473259,
+      "trend_pct": 21.04137797885515,
+      "ci95_pct": 18.48352619150821,
+      "block_count": 17,
+      "force_means": {
+        "total_x": -0.19539018263636365,
+        "momentum_exchange_tangential_x": 0.5875013057272725,
+        "momentum_exchange_normal_x": -0.7829242122727273,
+        "closure_residual_x": 3.2723909091147974e-05
+      },
+      "complete": false,
+      "note": "Incomplete archived run; invalid as a C_T value, retained only as nonstationarity evidence."
+    }
+  ],
+  "comparisons": {
+    "total_C_T_ratio_nf05_over_nf1": 18.603532850898894,
+    "momentum_exchange_tangential_ratio": 1.8755789947398,
+    "momentum_exchange_normal_ratio": 1.006366454707463,
+    "delta_total_x": 0.38987656921311464,
+    "delta_momentum_exchange_tangential_x": 0.39260551908196717,
+    "delta_momentum_exchange_normal_x": -0.0027137936065573798
+  }
+}
