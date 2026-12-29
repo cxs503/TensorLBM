@@ -1,0 +1,143 @@
+{
+  "mutations": 27,
+  "rejected": 27,
+  "survived": 0,
+  "crashes": 0,
+  "results": [
+    {
+      "mutation": "sample_value_changed",
+      "verdict": "REJECTED",
+      "reason": "arms[0].gemm:19x19x4096: max_ms does not match the samples"
+    },
+    {
+      "mutation": "samples_short",
+      "verdict": "REJECTED",
+      "reason": "arms[0].gemm:19x19x4096: samples_ms must hold 5 values"
+    },
+    {
+      "mutation": "sample_negative",
+      "verdict": "REJECTED",
+      "reason": "arms[0].gemm:19x19x4096: samples must be positive finite numbers"
+    },
+    {
+      "mutation": "sample_nan",
+      "verdict": "REJECTED",
+      "reason": "arms[0].gemm:19x19x4096: samples must be positive finite numbers"
+    },
+    {
+      "mutation": "median_changed",
+      "verdict": "REJECTED",
+      "reason": "arms[0].gemm:19x19x4096: median_ms does not match the samples"
+    },
+    {
+      "mutation": "cpu_ms_negative",
+      "verdict": "REJECTED",
+      "reason": "arms[0].gemm:19x19x4096: cpu_ms must be non-negative finite numbers"
+    },
+    {
+      "mutation": "effective_parallelism_changed",
+      "verdict": "REJECTED",
+      "reason": "arms[0].gemm:19x19x4096: effective_parallelism does not match the samples"
+    },
+    {
+      "mutation": "probe_sample_changed",
+      "verdict": "REJECTED",
+      "reason": "arms[0].probe: median_ms does not match the samples"
+    },
+    {
+      "mutation": "recommended_threads_changed",
+      "verdict": "REJECTED",
+      "reason": "derived.per_round[0].workloads[0].recommended.recommended_threads: 1 != 32"
+    },
+    {
+      "mutation": "penalty_ratio_changed",
+      "verdict": "REJECTED",
+      "reason": "derived.per_round[0].workloads[0].recommended.full_core_penalty_ratio: 12.075139003066965 != 11.5001323838733"
+    },
+    {
+      "mutation": "verdict_a3_flipped",
+      "verdict": "REJECTED",
+      "reason": "derived.verdicts.A3_penalty_reproducible.passed: False != True"
+    },
+    {
+      "mutation": "overall_verdict_flipped",
+      "verdict": "REJECTED",
+      "reason": "derived.verdicts.overall: 'PASS' != 'FAIL'"
+    },
+    {
+      "mutation": "os_threads_peak_lowered",
+      "verdict": "REJECTED",
+      "reason": "derived.arm_summary[4].os_threads_peak: 23 != 1"
+    },
+    {
+      "mutation": "quota_below_cores",
+      "verdict": "REJECTED",
+      "reason": "derived.verdicts.A2_no_quota_throttle.cpu_quota_cpus: None != 1.0"
+    },
+    {
+      "mutation": "duplicate_arm",
+      "verdict": "REJECTED",
+      "reason": "arms must hold 36 entries"
+    },
+    {
+      "mutation": "missing_arm",
+      "verdict": "REJECTED",
+      "reason": "arms must hold 36 entries"
+    },
+    {
+      "mutation": "threads_list_altered",
+      "verdict": "REJECTED",
+      "reason": "arms must hold 40 entries"
+    },
+    {
+      "mutation": "threads_bool",
+      "verdict": "REJECTED",
+      "reason": "threads must be a non-empty list of positive integers"
+    },
+    {
+      "mutation": "rounds_mismatch",
+      "verdict": "REJECTED",
+      "reason": "arms must hold 45 entries"
+    },
+    {
+      "mutation": "order_index_duplicated",
+      "verdict": "REJECTED",
+      "reason": "round 0: order_index must be a permutation of the arm positions"
+    },
+    {
+      "mutation": "published_sha256_bad",
+      "verdict": "REJECTED",
+      "reason": "published evidence digest does not match the file on disk"
+    },
+    {
+      "mutation": "benchmark_sha256_bad",
+      "verdict": "REJECTED",
+      "reason": "benchmark digest does not match the file on disk"
+    },
+    {
+      "mutation": "guide_sha256_bad",
+      "verdict": "REJECTED",
+      "reason": "guide digest does not match the file on disk"
+    },
+    {
+      "mutation": "derived_key_removed",
+      "verdict": "REJECTED",
+      "reason": "derived.verdicts: key mismatch ['A1_effective_threads']"
+    },
+    {
+      "mutation": "workload_key_swapped",
+      "verdict": "REJECTED",
+      "reason": "arms[0]: workload keys must match the published workload order"
+    },
+    {
+      "mutation": "loadavg_nan",
+      "verdict": "REJECTED",
+      "reason": "arms[0]: loadavg_1m must be null or a finite number"
+    },
+    {
+      "mutation": "dropped_threads_with_override",
+      "verdict": "REJECTED",
+      "reason": "an override thread list cannot drop published thread counts"
+    }
+  ]
+}
