@@ -79,4 +79,4 @@ if len(schedule.get("taus", [])) != len(expected) or any(
     raise SystemExit("Re8M viscosity certificate tau mismatch")
 PY
 
-exec scripts/run_suboff_mixed_precision_re8m_long.sh "$gpu"
+exec "$root/benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re8m_long.sh" "$gpu"

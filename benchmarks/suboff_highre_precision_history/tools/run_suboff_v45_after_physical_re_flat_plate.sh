@@ -48,4 +48,4 @@ export TENSORLBM_SUBOFF_STEM=suboff-nested-v45-re13p213m-flatplate-exchange-l90-
 export TENSORLBM_STRESS_EXCHANGE_DISTANCE=8.4375
 export TENSORLBM_WALL_EXCHANGE_RATIO_TARGET=0.01171875
 export TENSORLBM_WALL_Y_PLUS_UPPER_BOUND=10000
-exec "$root/scripts/run_suboff_mixed_precision_long.sh" REPHYSICAL "$gpu"
+exec "$root/benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_long.sh" REPHYSICAL "$gpu"
