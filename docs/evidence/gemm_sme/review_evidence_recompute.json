@@ -1,0 +1,116 @@
+{
+  "equivalence": {
+    "claim": "equivalence 14/14, maximum relative error 3.904e-15",
+    "pytest_returncode": 0,
+    "pytest_tail": "..............                                                           [100%]\n14 passed, 1 warning in 14.40s\n",
+    "recomputed_max_relative_error": 3.9038245236754674e-15,
+    "argmax": {
+      "shape": [
+        2048,
+        2048,
+        2048
+      ],
+      "route": "sme",
+      "threads": 1
+    },
+    "claim_matches": true,
+    "note": "The committed equivalence.json carries only the pytest summary; per-case errors live in the microbenchmark rows.  The tests call try_sme_f64_mm, which returns the native kernel result directly (None only on non-zero rc), so a wrong-output kernel perturbation would fail the <=1e-12 assertion rather than silently fall back."
+  },
+  "microbenchmark": {
+    "claim": "microbenchmark GFLOPS table; best SME/portable ratio 4.48x; 8-thread small-N regression 13.93 vs 32.10",
+    "rows_checked": 72,
+    "recompute_mismatches": [],
+    "best_sme_portable_ratio": 4.477920855272016,
+    "claimed_4_48x": true,
+    "eight_thread_small_n": {
+      "sme": 13.92803305919494,
+      "portable": 32.095877383694145
+    },
+    "eight_thread_regression_confirmed": true
+  },
+  "application": {
+    "claim": "application A/B 0.692x; 1344 native calls in the enabled arm",
+    "job_id": "sme1_app_1",
+    "cpus": 256,
+    "recomputed_ratio_off_on": 0.6918320484222169,
+    "claimed_0_692x": true,
+    "native_calls_on": 1344,
+    "fallback_calls_on": 0,
+    "native_calls_off": 0,
+    "fallback_calls_off": 1344,
+    "expected_native_calls": 1344,
+    "call_accounting_matches": true,
+    "both_arms_same_job": true,
+    "both_arms_same_cpus": true,
+    "both_arms_same_memory_batch": true,
+    "both_arms_same_torch": true,
+    "both_arms_same_platform": true,
+    "finite_both": true,
+    "workers_reported": [
+      16,
+      16
+    ]
+  },
+  "ledger": {
+    "claim": "ledger job ids / wall / rc correspond to evidence; discarded 592-thread run is self-consistent; total < 8 node-hours",
+    "evidence_job_id_map": {
+      "equivalence.json": "sme1_eq_14",
+      "microbenchmark.json": "sme1_bench_2",
+      "application.json": "sme1_app_1"
+    },
+    "missing_from_ledger": [],
+    "recomputed_waited_s": 2795.7,
+    "recomputed_runtime_s": 519.1000000000003,
+    "recomputed_wall_s": 3314.8,
+    "ledger_wall_s": 3314.8000000000006,
+    "ledger_waited_s": 2795.7,
+    "ledger_runtime_s": 519.1000000000008,
+    "totals_match": true,
+    "recomputed_node_hours": 0.9207777777777779,
+    "ledger_node_hours": 0.9207777777777779,
+    "node_hours_match": true,
+    "under_budget": true,
+    "discarded_jobs": [
+      {
+        "job_id": "sme1_bench_1",
+        "note": "thread count exceeded allocated cores; superseded",
+        "rc": 0
+      }
+    ],
+    "discard_rationale_self_consistent": true
+  },
+  "kernel_audit": {
+    "a_panel_layout": {
+      "present": true,
+      "semantics": "packed[k*Mpad + m] = A[m*K + k]: for each k the 8 rows of the current row-tile are contiguous, so one ld1d loads the whole outer-product operand; Mpad is 8-aligned (M rounded up)."
+    },
+    "fmopa": {
+      "present": true,
+      "semantics": "ZA[i][j] += z0[i]*z1[j] over all active lanes; the K-loop accumulates the 8x8 tile C = A_tile @ X[:,n0:n0+8] in k order."
+    },
+    "za_horizontal_slice_store": {
+      "present": true,
+      "semantics": "za0h.d[w12,0] extracts row w12 of the 8x8 ZA tile; st1d writes it to C at row stride N*8 (row-major C[m, n0:n0+8])."
+    },
+    "m19_tail": {
+      "present": true,
+      "semantics": "M=19 -> Mpad=24 -> 3 row-blocks; the last block has 3 real rows and is computed into an 8xwidth scratch band (zero-padded rows discarded), then the 3 real rows are copied to C."
+    },
+    "vector_length_gate": {
+      "present": true,
+      "semantics": "cntd returns the number of 64-bit lanes; ==8 requires 512-bit SVE.  On a 256-bit SVE2 system cntd==4, so library() raises and falls back: no misjudgement of the 512-bit requirement."
+    },
+    "feature_detection": {
+      "present": true,
+      "semantics": "arm64 + SVE + SME checked via /proc/cpuinfo and getauxval (HWCAP SVE bit 22, HWCAP2 SME bit 23); the 512-bit vector length is a separate runtime gate."
+    },
+    "default_off": {
+      "present": true,
+      "semantics": "gemm_collision._matmul dispatches to SME only when TENSORLBM_SME_F64_GEMM=1; the default is exactly torch.matmul. Tests test_default_collision_dispatch_is_unchanged and test_common_matmul_helper_is_torch_by_default assert this."
+    },
+    "container_fallback_coverage": {
+      "present": false,
+      "semantics": "SME-required tests are skipped when sme.available() is False; the non-SME tests (disabled dispatch, portable product, unsupported dtype, torch-by-default helper) run and pass in a container without SME."
+    }
+  }
+}
