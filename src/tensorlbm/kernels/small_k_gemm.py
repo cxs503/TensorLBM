@@ -283,6 +283,11 @@ def _shares_storage(a: torch.Tensor, b: torch.Tensor) -> bool:
     return a.untyped_storage().data_ptr() == b.untyped_storage().data_ptr()
 
 
+def _has_lazy_value_view(tensor: torch.Tensor) -> bool:
+    """Whether tensor arithmetic is deferred behind a conjugate/negative bit."""
+    return tensor.is_neg() or tensor.is_conj()
+
+
 def _launch(A: torch.Tensor, X: torch.Tensor, out: torch.Tensor) -> bool:
     """Run the kernel for ``out = A @ X``; ``False`` when the call is outside its contract."""
     if not isinstance(A, torch.Tensor) or not isinstance(X, torch.Tensor):
@@ -300,6 +305,8 @@ def _launch(A: torch.Tensor, X: torch.Tensor, out: torch.Tensor) -> bool:
     if A.layout is not torch.strided or X.layout is not torch.strided:
         return False
     if not isinstance(out, torch.Tensor):
+        return False
+    if _has_lazy_value_view(A) or _has_lazy_value_view(X) or _has_lazy_value_view(out):
         return False
     if out.layout is not torch.strided:
         return False
@@ -348,6 +355,8 @@ def _supported(A: torch.Tensor, X: torch.Tensor) -> bool:
     if A.device.type != "cpu" or X.device.type != "cpu":
         return False
     if A.layout is not torch.strided or X.layout is not torch.strided:
+        return False
+    if _has_lazy_value_view(A) or _has_lazy_value_view(X):
         return False
     return library() is not None
 

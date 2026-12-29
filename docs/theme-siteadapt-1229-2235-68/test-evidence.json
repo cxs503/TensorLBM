@@ -1,0 +1,23 @@
+{
+  "command": "PYTHONPATH=$PWD OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme-siteadapt-1229-2235-68_smallk_lazy_view.py tests/test_small_k_gemm.py tests/test_theme_siteadapt_1229_1959_55_out_contract.py tests/test_theme_siteadapt_1229_1732_29_smallk_dispatch.py tests/test_suboff_fast_cpu.py",
+  "exit_code": 0,
+  "passed": 250,
+  "schema": "tensorlbm.siteadapt.smallk-lazy-view-tests/v1",
+  "suites": [
+    {
+      "errors": "0",
+      "failures": "0",
+      "name": "pytest",
+      "skipped": "0",
+      "tests": "250",
+      "time": "50.000"
+    }
+  ],
+  "totals": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 250
+  },
+  "verdict": "PASS"
+}
