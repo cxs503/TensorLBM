@@ -45,6 +45,7 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass, fields
+from pathlib import Path
 from typing import Any
 
 os.environ.setdefault("TORCH_DEVICE_BACKEND_AUTOLOAD", "0")
@@ -474,6 +475,10 @@ def run_rank(
     *steps* steps with graph, the drag loss, ``backward()`` and the gradient sum —, (3) optional
     central differences of the loss w.r.t. *fd_params* at relative step *fd_rel*.
     """
+    if world_size < 1:
+        raise ValueError("world_size must be positive")
+    if rank < 0 or rank >= world_size:
+        raise ValueError(f"rank {rank} is outside the world of size {world_size}")
     if threads:
         torch.set_num_threads(int(threads))
     env_names = ("RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT")
@@ -644,11 +649,20 @@ def _spawn_worker(rank: int, world_size: int, cfg_dict: dict, opts: dict, out_di
         json.dump(res, fh)
 
 
+def _clear_rank_outputs(out_dir: str, world_size: int) -> None:
+    """Remove only this launcher's rank records so a failed run cannot reuse stale results."""
+    for rank in range(world_size):
+        Path(out_dir, f"rank{rank}.json").unlink(missing_ok=True)
+
+
 def spawn_sharded(
     cfg_dict: dict[str, Any], world_size: int, out_dir: str, **opts: Any
 ) -> dict[str, Any]:
     """Run *world_size* ranks with ``torch.multiprocessing.spawn`` and return the merged record."""
+    if world_size < 1:
+        raise ValueError("world_size must be positive")
     os.makedirs(out_dir, exist_ok=True)
+    _clear_rank_outputs(out_dir, world_size)
     opts = dict(opts)
     if world_size == 1:
         _spawn_worker(0, 1, cfg_dict, opts, out_dir)
@@ -658,9 +672,16 @@ def spawn_sharded(
             _spawn_worker, args=(world_size, cfg_dict, opts, out_dir), nprocs=world_size, join=True
         )
     results = []
+    missing = []
     for r in range(world_size):
-        with open(os.path.join(out_dir, f"rank{r}.json")) as fh:
+        path = os.path.join(out_dir, f"rank{r}.json")
+        if not os.path.exists(path):
+            missing.append(r)
+            continue
+        with open(path) as fh:
             results.append(json.load(fh))
+    if missing:
+        raise RuntimeError(f"ranks {missing} did not produce a result record")
     return merge_results(results)
 
 
@@ -684,7 +705,10 @@ def launch_sharded(
     with memory interleaved across them (the single-process baseline of a four-domain machine);
     ``bind="none"`` leaves the placement to the operating system.
     """
+    if world_size < 1:
+        raise ValueError("world_size must be positive")
     os.makedirs(out_dir, exist_ok=True)
+    _clear_rank_outputs(out_dir, world_size)
     port = port or free_port()
     procs = []
     use_numactl = bind in ("numa", "numa4") and shutil.which("numactl") is not None
@@ -739,20 +763,25 @@ def launch_sharded(
             break
         time.sleep(0.5)
     rcs = [p.returncode for p in procs]
+    failed = [rank for rank, rc in enumerate(rcs) if rc != 0]
+    if aborted or failed:
+        detail = aborted or f"ranks {failed} exited with a non-zero status"
+        raise RuntimeError(f"sharded launch failed: {detail}; return codes {rcs}")
     results = []
+    missing = []
     for r in range(world_size):
         path = os.path.join(out_dir, f"rank{r}.json")
-        if os.path.exists(path):
-            with open(path) as fh:
-                results.append(json.load(fh))
-    if not results:
-        raise RuntimeError(f"no rank produced a result (return codes {rcs})")
+        if not os.path.exists(path):
+            missing.append(r)
+            continue
+        with open(path) as fh:
+            results.append(json.load(fh))
+    if missing:
+        raise RuntimeError(f"ranks {missing} did not produce a result record; return codes {rcs}")
     merged = merge_results(results)
     merged["return_codes"] = rcs
     merged["numactl"] = use_numactl
     merged["bind"] = bind
-    if aborted:
-        merged["aborted"] = aborted
     return merged
 
 
@@ -819,6 +848,8 @@ def main(argv: list[str] | None = None) -> int:
         "mults": json.loads(args.mults) if args.mults else {},
     }
     os.makedirs(args.out_dir, exist_ok=True)
+    # A failed CLI rerun must not leave a previous summary that downstream readers could trust.
+    Path(args.out_dir, "summary.json").unlink(missing_ok=True)
     fd = tuple(x for x in args.fd.split(",") if x)
     if args.rank < 0:
         if args.world_size == 1:

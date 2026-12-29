@@ -1,0 +1,5 @@
+{
+ "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_adapp_1229_1820_71_launcher_fail_closed.py -q --disable-warnings --maxfail=1",
+ "exit_code": 0,
+ "summary": "10 passed, 1 warning in 29.72s"
+}

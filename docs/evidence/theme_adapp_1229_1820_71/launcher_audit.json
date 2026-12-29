@@ -1,0 +1,180 @@
+{
+ "schema": "distributed-ad-launcher-audit/1",
+ "pre_fix_ref": "eae700224",
+ "fixed_commit": "71cf05ab4195",
+ "pre_fix_source_sha256": "86d63dfc63c535ac013a25d27d2bfeb6356f596f90456f3b44912bc84ac4f9e3",
+ "fixed_source_sha256": "bec584a7cdbed16c5900d9de37690173fb03398529d8f38b16e49481362a1fa6",
+ "environment": {
+  "python": "3.11.6",
+  "torch": "2.7.1",
+  "device": "cpu"
+ },
+ "pre_fix": {
+  "nonzero_single_stale": {
+   "case": "nonzero_single_stale",
+   "raised": false,
+   "returned_stale": true,
+   "returned_ranks": 1,
+   "return_codes": [
+    1,
+    -9
+   ],
+   "aborted": "a rank exited with a non-zero status; the others would wait for it",
+   "returned_loss": 999.0,
+   "stale_files_after": [
+    "rank0.json"
+   ]
+  },
+  "nonzero_complete_stale": {
+   "case": "nonzero_complete_stale",
+   "raised": false,
+   "returned_stale": true,
+   "returned_ranks": 2,
+   "return_codes": [
+    1,
+    1
+   ],
+   "aborted": null,
+   "returned_loss": 999.0,
+   "stale_files_after": [
+    "rank0.json",
+    "rank1.json"
+   ]
+  },
+  "timeout_stale": {
+   "case": "timeout_stale",
+   "raised": false,
+   "returned_stale": true,
+   "returned_ranks": 1,
+   "return_codes": [
+    -9,
+    -9
+   ],
+   "aborted": "timeout after 0.01s",
+   "returned_loss": 999.0,
+   "stale_files_after": [
+    "rank0.json"
+   ]
+  },
+  "zero_world": {
+   "case": "zero_world",
+   "raised": true,
+   "exception_type": "RuntimeError",
+   "message": "no rank produced a result (return codes [])",
+   "stale_files_after": [
+    "rank0.json"
+   ]
+  }
+ },
+ "fixed": {
+  "nonzero_single_stale": {
+   "case": "nonzero_single_stale",
+   "raised": true,
+   "exception_type": "RuntimeError",
+   "message": "sharded launch failed: ranks [0, 1] exited with a non-zero status; return codes [1, 1]",
+   "stale_files_after": []
+  },
+  "nonzero_complete_stale": {
+   "case": "nonzero_complete_stale",
+   "raised": true,
+   "exception_type": "RuntimeError",
+   "message": "sharded launch failed: a rank exited with a non-zero status; the others would wait for it; return codes [1, 1]",
+   "stale_files_after": []
+  },
+  "timeout_stale": {
+   "case": "timeout_stale",
+   "raised": true,
+   "exception_type": "RuntimeError",
+   "message": "sharded launch failed: timeout after 0.01s; return codes [-9, -9]",
+   "stale_files_after": []
+  },
+  "zero_world": {
+   "case": "zero_world",
+   "raised": true,
+   "exception_type": "ValueError",
+   "message": "world_size must be positive",
+   "stale_files_after": [
+    "rank0.json"
+   ]
+  }
+ },
+ "summary_probe": {
+  "pre_fix": {
+   "raised": true,
+   "exception_type": "RuntimeError",
+   "message": "no rank produced a result (return codes [1, 1])",
+   "summary_exists_after": true
+  },
+  "fixed": {
+   "raised": true,
+   "exception_type": "RuntimeError",
+   "message": "sharded launch failed: ranks [0, 1] exited with a non-zero status; return codes [1, 1]",
+   "summary_exists_after": false
+  }
+ },
+ "numerical_regression": {
+  "world_size": 2,
+  "L": 12.0,
+  "steps": 2,
+  "dtype": "float64",
+  "return_codes": [
+   0,
+   0
+  ],
+  "stale_replaced": true,
+  "loss_reference": 34.20466692916385,
+  "loss_distributed": 34.20466692916387,
+  "rel_loss": 6.231980599883623e-16,
+  "fx_reference": [
+   4.038774727912195,
+   2.4613158636732617
+  ],
+  "fx_distributed": [
+   4.038774727912195,
+   2.461315863673265
+  ],
+  "rel_fx": [
+   0.0,
+   1.2629929034427686e-15
+  ],
+  "rel_fx_max": 1.2629929034427686e-15,
+  "grads_reference": {
+   "r_over_l": -318.53151536638046,
+   "sail_scale": null,
+   "fin_scale": null,
+   "l_over_d_mult": -17.950710327291908,
+   "nose_len_mult": -0.710960765080526,
+   "stern_len_mult": -1.9190364329891711,
+   "sail_x_mult": null
+  },
+  "grads_distributed": {
+   "r_over_l": -318.531515366381,
+   "sail_scale": null,
+   "fin_scale": null,
+   "l_over_d_mult": -17.95071032729191,
+   "nose_len_mult": -0.710960765080526,
+   "stern_len_mult": -1.9190364329891705,
+   "sail_x_mult": null
+  },
+  "rel_grad": {
+   "r_over_l": 1.6060915327603663e-15,
+   "sail_scale": 0.0,
+   "fin_scale": 0.0,
+   "l_over_d_mult": 1.9791493562229817e-16,
+   "nose_len_mult": 0.0,
+   "stern_len_mult": 3.4711889952891417e-16,
+   "sail_x_mult": 0.0
+  },
+  "rel_grad_max": 1.6060915327603663e-15,
+  "tolerance": 1e-12,
+  "pass": true
+ },
+ "summary": {
+  "failure_probes_passed": 3,
+  "failure_probes_total": 3,
+  "zero_world_fail_closed": true,
+  "summary_probe_pass": true,
+  "numerical_pass": true,
+  "pass": true
+ }
+}
