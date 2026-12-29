@@ -1,0 +1,12 @@
+{
+  "hypothesis": "X59 的默认数值路径在既有 13 例与 4 个归档序列上正确，但其公开参数与类型边界仍存在三类协议语义假阳性：弱化阈值/块数覆盖、布尔/字符串类型强制、完整 FTT 计数的绝对容差。",
+  "predicted_sign": "X59 对三类预声明反例至少各出现 1 次 stationary=true；X86 严格合同路径对同类调用全部拒绝或判 not_stationary。",
+  "predicted_magnitude": "3/3 缺陷类复现；至少 12 个非法/弱化调用被 X86 100% 拒绝；X59 13/13 合成期望与 4/4 归档分类在 X86 严格默认路径下保持一致。",
+  "distinguishing_experiment": "固定序列、热身与 FTT，分别只改变协议参数、值类型或 FTT 边界容差；X86 以十进制精确完整块计数和严格实数类型合同独立裁决，避免把多个缺陷混在同一反例中。",
+  "falsification_condition": "任一类未复现 X59 假阳性；X86 拒绝任一 X59 合法基线；X86 接受任一预声明非法/弱化调用；或归档分类发生非数值舍入外的改变。",
+  "planned_runs": [
+    "x86_local_contract_audit_v1: container-only deterministic synthetic and archived read-only audit; 0 solver steps; 0 remote jobs"
+  ],
+  "created_at": "2026-12-29T19:33:51.556890+00:00",
+  "exploratory_disclosure": "Registration followed a few ad-hoc interactive probes used only to select the task; the scripted predeclared campaign will be generated after this preregistration and is the confirmatory evidence."
+}
