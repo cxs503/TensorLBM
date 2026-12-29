@@ -1,0 +1,36 @@
+{
+  "scope": "AG-04 Re=100 nested shell AMR sphere drag. Original TensorBench case identity and TensorLBM replay commands are retained. The delivered coarse result and diverged full-grid probe have separate scopes.",
+  "criteria": {
+    "external_case_id": "TP-AMR-SPHERE-RE100-CD",
+    "recorded_delivery_verdict": "honest_fail",
+    "coarse_cd_relative_error": 6.330395989892161,
+    "full_grid_cd": "not_evaluable_nonfinite_by_step_2",
+    "full_grid_memory_ratio_vs_uniform_r16": 0.5851,
+    "full_grid_memory_ratio_ceiling": 0.01,
+    "coarse_conservation_residuals_all_passed": false,
+    "checkpoint_resume_scope": "recorded_coarse_case_only",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+    "src/tensorlbm/amr_capability_contract.py",
+    "src/tensorlbm/amr_shell_contract.py",
+    "src/tensorlbm/amr_shell_workload.py",
+    "src/tensorlbm/amr_checkpoint.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/amr-shell-contract-ag04.md",
+    "docs/research/REPORT_W1-AG-04.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/metrics.json",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/full_grid_stability.json",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/amr_peak_memory.json",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/phase_uniform.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/ag04-shell-amr-intake-2026-12-29.json"
+  ]
+}

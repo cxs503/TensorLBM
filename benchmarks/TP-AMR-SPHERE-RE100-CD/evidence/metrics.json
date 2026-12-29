@@ -1,0 +1,116 @@
+{
+  "cd_rel_error_vs_schiller_naumann_1.0917": 6.330395989892161,
+  "memory_ratio_vs_uniform_r16": 0.08002232978762316,
+  "checkpoint_resume_bit_identical": 1.0,
+  "conservation_checks_per_interface": 20.0,
+  "withheld_metadata_refused": 1.0,
+  "_evidence": {
+    "phase_a": {
+      "phase": "a",
+      "cd": 8.002821212202452,
+      "reference_cd": 1.0917310910948732,
+      "reference_error_pct": 633.0395989892162,
+      "state_hash": "6f2db21deb68e7ed97329786f684c210edd4728a7a5c67cefc9f4a79937e8b3f",
+      "n_force_samples": 20,
+      "force_history": [
+        31.399518813937902,
+        102.32535457797348,
+        91.86845703236759,
+        66.26310237683356,
+        53.72020663507283,
+        42.160192131996155,
+        32.050634410232306,
+        24.210666609928012,
+        17.81066071242094,
+        12.735040303319693,
+        8.91121731325984,
+        6.351239148527384,
+        4.879314614459872,
+        4.12247072532773,
+        3.7715193405747414,
+        3.601104486733675,
+        3.5496560223400593,
+        3.6296253222972155,
+        3.838539382442832,
+        4.137787390500307
+      ],
+      "conservation_counts": [
+        20,
+        20,
+        20
+      ],
+      "conservation_min_checks": 20,
+      "conservation_all_passed": false,
+      "conservation_max_relative_error": {
+        "relative_mass_error": 1.7962844398171736e-06,
+        "relative_momentum_error": 2.1520968723787142e-07
+      },
+      "peak_memory_kib": 1470160,
+      "cell_saving_fraction": 0.9878164927164713,
+      "params": {
+        "nx": 48,
+        "ny": 32,
+        "nz": 32,
+        "radius": 3.0,
+        "reynolds": 100.0,
+        "lattice_speed": 0.06,
+        "steps": 20,
+        "warmup_steps": 5,
+        "ramp_steps": 3,
+        "shell_margin": 4,
+        "wake_cells": 10,
+        "l2_margin": 2,
+        "wall_margin": 1,
+        "cv_margin": 2,
+        "sponge_width": 4,
+        "sponge_strength": 0.2,
+        "ghost_interpolation": "trilinear",
+        "collision": "cumulant",
+        "lattice": "D3Q19",
+        "ratio": 2,
+        "ghost": 1
+      }
+    },
+    "phase_b": {
+      "phase": "b",
+      "bit_identical": true,
+      "twin_state_hash": "6f2db21deb68e7ed97329786f684c210edd4728a7a5c67cefc9f4a79937e8b3f",
+      "ref_state_hash": "6f2db21deb68e7ed97329786f684c210edd4728a7a5c67cefc9f4a79937e8b3f",
+      "twin_cd": 8.002821212202452,
+      "ref_cd": 8.002821212202452,
+      "twin_force_len": 20,
+      "ref_force_len": 20,
+      "force_equal_count": 20,
+      "peak_memory_kib": 1437168,
+      "checkpoint_path": "/tmp/tp_amr_sphere_l018gn7c/twin.ckpt"
+    },
+    "phase_c": {
+      "phase": "c",
+      "withheld_metadata_refused": true,
+      "refused_a": true,
+      "refused_b": true,
+      "certified": true,
+      "delegated_refused": true
+    },
+    "phase_uniform": {
+      "phase": "uniform",
+      "peak_memory_kib": 18371872,
+      "mid_run_peak_memory_kib": null,
+      "steps": 5,
+      "tau": 0.5576,
+      "wall_time_s": 70.85455656051636,
+      "params": {
+        "nx": 320,
+        "ny": 224,
+        "nz": 224,
+        "radius": 16.0,
+        "reynolds": 100.0,
+        "lattice_speed": 0.06,
+        "steps": 5,
+        "sponge_width": 16,
+        "sponge_strength": 0.2,
+        "lattice": "D3Q19"
+      }
+    }
+  }
+}

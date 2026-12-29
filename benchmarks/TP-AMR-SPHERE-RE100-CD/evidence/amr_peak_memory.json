@@ -1,0 +1,29 @@
+{
+  "phase": "amr_peak_memory",
+  "grid": "192x128x128",
+  "radius": 8.0,
+  "lattice": "D3Q19",
+  "collision": "cumulant",
+  "peak_after_setup_kib": 5511040,
+  "peak_after_setup_gib": 5.255,
+  "steps_done": 2,
+  "peak_memory_kib": 10600192,
+  "peak_memory_gib": 10.109,
+  "note": "Peak process memory (ru_maxrss) of the 3-level nested shell AMR run on the full spec grid. The run raised FloatingPointError at step 3 (non-finite control-volume force); the peak is the high-water mark over the 2 completed steps (allocation-dominated, reached during setup + first steps).",
+  "params": {
+    "nx": 192,
+    "ny": 128,
+    "nz": 128,
+    "radius": 8.0,
+    "lattice": "D3Q19",
+    "collision": "cumulant"
+  },
+  "uniform_denominator": {
+    "source": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/phase_uniform.json",
+    "peak_memory_kib": 18116784,
+    "peak_memory_gib": 17.28,
+    "grid": "320x224x224",
+    "steps": 5
+  },
+  "memory_ratio_vs_uniform_r16": 0.5851
+}

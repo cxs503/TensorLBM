@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "observed_main": "75b858883be6a1254d7a3cdd8481bafd1357f2e2",
+  "observed_main_tree": "e785ec0d223a9f7500f9c206ac42208fc8ba8eb1",
+  "source_pr": 3981,
+  "delivery_head": "9c78bf5020b42910409c6514e8fdbf52de3b785d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_before": 100,
+  "scripts_tracked_after": 100,
+  "benchmark_owner": "campaign:TP-AMR-SPHERE-RE100-CD",
+  "original_delivery_paths": [
+    {
+      "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/amr_peak_memory.json",
+      "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/amr_peak_memory.json",
+      "original_git_blob": "722149ec01469f87c854c6e6b08bf2e55c0f2e19",
+      "original_sha256": "a0daf7911e0d86c57c22a6c377d9209cd74d454aaa21d6c4d98566d978fb31c8",
+      "candidate_sha256": "a0daf7911e0d86c57c22a6c377d9209cd74d454aaa21d6c4d98566d978fb31c8",
+      "change": "byte_identical"
+    },
+    {
+      "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/full_grid_stability.json",
+      "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/full_grid_stability.json",
+      "original_git_blob": "8784107ff040c4b2b63376d003e59bce511039ca",
+      "original_sha256": "9eca8efd6757be34949296356db903cd1be64a2158a9dad8e4a7388f42e56a8b",
+      "candidate_sha256": "9eca8efd6757be34949296356db903cd1be64a2158a9dad8e4a7388f42e56a8b",
+      "change": "byte_identical"
+    },
+    {
+      "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/metrics.json",
+      "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/metrics.json",
+      "original_git_blob": "787c649dec04ac49c3aa86a13c64521c2c9e63da",
+      "original_sha256": "a9bd2cdc916791f73eefef110097ec793cfa774a0838f441948476eca8851a6f",
+      "candidate_sha256": "a9bd2cdc916791f73eefef110097ec793cfa774a0838f441948476eca8851a6f",
+      "change": "byte_identical"
+    },
+    {
+      "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/phase_uniform.json",
+      "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/phase_uniform.json",
+      "original_git_blob": "d86e3bebed5cee51ce3f7c2c831045f052b8c83c",
+      "original_sha256": "d541db6db351cabbf3fdae6704ea91d6d7dcfd2b7739da87518d54462175c626",
+      "candidate_sha256": "d541db6db351cabbf3fdae6704ea91d6d7dcfd2b7739da87518d54462175c626",
+      "change": "byte_identical"
+    },
+    {
+      "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+      "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+      "original_git_blob": "8f0c9930cdd499255bc72fe60c4e18d88f7ac624",
+      "original_sha256": "9d56eb1947d4fb0b018d9be10cad28f6512c7c0f571ba58d4a641ac1503a958c",
+      "candidate_sha256": "b5872b6dc5fa48468506628be19f1d0a5fef3c8008dbb54c365c5a532c7f8cf0",
+      "change": "ruff_format_and_safe_import_cleanup"
+    },
+    {
+      "old_path": "docs/amr-shell-contract-ag04.md",
+      "new_path": "docs/amr-shell-contract-ag04.md",
+      "original_git_blob": "974979721034090b988e07d307b40b68a8cab0e6",
+      "original_sha256": "86f8a5e442a5f173e10367d68dc26432794a3c54a5d3e782105dc012c815482d",
+      "candidate_sha256": "86f8a5e442a5f173e10367d68dc26432794a3c54a5d3e782105dc012c815482d",
+      "change": "byte_identical"
+    },
+    {
+      "old_path": "docs/research/REPORT_W1-AG-04.md",
+      "new_path": "docs/research/REPORT_W1-AG-04.md",
+      "original_git_blob": "32c8c35220e6d51c1b5f9376576cd8ec507743aa",
+      "original_sha256": "094b06bab252a73cc3417c06f0ec55a902850d8c7a3f02dcbbbcb70c540170e9",
+      "candidate_sha256": "094b06bab252a73cc3417c06f0ec55a902850d8c7a3f02dcbbbcb70c540170e9",
+      "change": "byte_identical"
+    },
+    {
+      "old_path": "src/tensorlbm/amr_capability_contract.py",
+      "new_path": "src/tensorlbm/amr_capability_contract.py",
+      "original_git_blob": "7e1a177f08812d4721c8d078a838fafbdd5a5237",
+      "original_sha256": "62c018a4179db040412382829128446d426e956ee6351c115d5d2d3593f21585",
+      "candidate_sha256": "0c5891e64e68f585ba18e1c04202bba23d72dc5f8f99f3e7aefffea7e6559e96",
+      "change": "ruff_format_and_safe_import_cleanup"
+    },
+    {
+      "old_path": "src/tensorlbm/amr_shell_contract.py",
+      "new_path": "src/tensorlbm/amr_shell_contract.py",
+      "original_git_blob": "87bbe11c604178074dd1ae7988b12faf125aafab",
+      "original_sha256": "2f39fe65f60919cf5852116e6d7ecbab2940842a143723816d7f74e58fc5b1a4",
+      "candidate_sha256": "94ed3dd42ae64470be6fe8428d64c17fb3d33d9887c206e49967c0af96ca504f",
+      "change": "ruff_format_and_safe_import_cleanup"
+    },
+    {
+      "old_path": "src/tensorlbm/amr_shell_workload.py",
+      "new_path": "src/tensorlbm/amr_shell_workload.py",
+      "original_git_blob": "d23129fb73d7d9ddf4e3d31e403173320603ad0e",
+      "original_sha256": "f3575720caedb81bb46dd8a2517f136944f824492d3bb5fda519a6578fb17fd2",
+      "candidate_sha256": "50bc8b7cff7e5025b408f85e215fc608afc1b2a5facadd261accdbcba585457c",
+      "change": "ruff_format_and_safe_import_cleanup"
+    },
+    {
+      "old_path": "tests/test_amr_shell_contract.py",
+      "new_path": "tests/test_amr_shell_contract.py",
+      "original_git_blob": "6a163983bd380cb64641d0bc9ea01eb699ef9eae",
+      "original_sha256": "038bec43ad96a7a3073b0cd21628266fc50b56e7beddbddc2687f04c4f7730d4",
+      "candidate_sha256": "d4d8415adcefa5051c2798c3c624623db37e31170202e49e121f6fd335bb626f",
+      "change": "ruff_format_and_safe_import_cleanup"
+    }
+  ],
+  "dependencies": [
+    "PyTorch and src/tensorlbm public AMR workload, capability and checkpoint APIs",
+    "The existing PYTHONPATH=src invocation and both published documentation paths are retained."
+  ],
+  "ci_receipts": {
+    "main_governance_failure": "https://github.com/cxs503/TensorLBM/actions/runs/52526594039/job/162509130355",
+    "main_governance_cause": "The test of exact ownership found evidence from #3978 and #3979 still unassigned on main.",
+    "delivery_lint_failure": "https://github.com/cxs503/TensorLBM/actions/runs/52526579175/job/162509081772",
+    "delivery_package_failure": "https://github.com/cxs503/TensorLBM/actions/runs/52526579175/job/162509082296",
+    "delivery_shared_regression_failure": "https://github.com/cxs503/TensorLBM/actions/runs/52526579265/job/162509081221"
+  },
+  "verification_scope": {
+    "numerical_source": "Executable AST parity before and after, excluding only the Ruff-identified unused imports and local import ordering.",
+    "scientific_acceptance": "not_evaluated",
+    "full_grid_replay": "not_run",
+    "historical_verdict": "HONEST-FAIL. Full-grid populations became non-finite by step 2 and the run stopped at step 3. The recorded 0.5851 memory ratio exceeded the 0.01 ceiling. The coarse checkpoint result does not establish full-grid replay."
+  }
+}
