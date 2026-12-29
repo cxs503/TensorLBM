@@ -1,0 +1,205 @@
+{
+ "schema": "tensorlbm-x96-von-neumann/v1",
+ "part": "smagorinsky",
+ "rows": [
+  {
+   "kernel": "bgk",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000139178,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 1.3917755836604111e-11,
+   "measured_rate_per_step": -9.428669084206861e-15,
+   "rate_abs_error": 1.3927184505688318e-11,
+   "rate_rel_error": 1.0006774561355223,
+   "predicted_phase_rad": -3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 4.6668260829104355e-05,
+   "amplitude_first": 0.9999999999858388,
+   "amplitude_last": 0.9999999999991964,
+   "norm_first": 1.0000000010748018,
+   "norm_last": 1.0000000002256815,
+   "fit_start_step": 201
+  },
+  {
+   "kernel": "bgk",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 0.0001,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000139178,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 1.3917755836604111e-11,
+   "measured_rate_per_step": 5.713392207801734e-12,
+   "rate_abs_error": 8.204363628802377e-12,
+   "rate_rel_error": 0.5894889754585763,
+   "predicted_phase_rad": -3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 0.0046668278501258145,
+   "amplitude_first": 0.9999998995785279,
+   "amplitude_last": 0.9999999412311651,
+   "norm_first": 1.000010789161416,
+   "norm_last": 1.0000022056296687,
+   "fit_start_step": 201
+  },
+  {
+   "kernel": "bgk",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 0.001,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000139178,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 1.3917755836604111e-11,
+   "measured_rate_per_step": 5.701263812452852e-10,
+   "rate_abs_error": 5.562086254086812e-10,
+   "rate_rel_error": 39.9639591280827,
+   "predicted_phase_rad": -3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 0.046668646554195004,
+   "amplitude_first": 0.9999899582324334,
+   "amplitude_last": 0.9999939018753656,
+   "norm_first": 1.0010783580899483,
+   "norm_last": 1.000220322518753,
+   "fit_start_step": 201
+  },
+  {
+   "kernel": "bgk_smag",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000139178,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 1.3917755836604111e-11,
+   "measured_rate_per_step": -9.428669084206861e-15,
+   "rate_abs_error": 1.3927184505688318e-11,
+   "rate_rel_error": 1.0006774561355223,
+   "predicted_phase_rad": -3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 4.6668260829104355e-05,
+   "amplitude_first": 0.9999999999858388,
+   "amplitude_last": 0.9999999999991964,
+   "norm_first": 1.0000000010748018,
+   "norm_last": 1.0000000002256815,
+   "fit_start_step": 201
+  },
+  {
+   "kernel": "bgk_smag",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 0.0001,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000139178,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 1.3917755836604111e-11,
+   "measured_rate_per_step": 5.709516586769401e-12,
+   "rate_abs_error": 8.208239249834709e-12,
+   "rate_rel_error": 0.589767441403649,
+   "predicted_phase_rad": -3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 0.004666827511613172,
+   "amplitude_first": 0.9999998995785416,
+   "amplitude_last": 0.9999999412307665,
+   "norm_first": 1.0000107891598502,
+   "norm_last": 1.00000220563926,
+   "fit_start_step": 201
+  },
+  {
+   "kernel": "bgk_smag",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 0.001,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000139178,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 1.3917755836604111e-11,
+   "measured_rate_per_step": 5.690566472515602e-10,
+   "rate_abs_error": 5.551388914149562e-10,
+   "rate_rel_error": 39.88709803019567,
+   "predicted_phase_rad": -3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 0.0466683080539425,
+   "amplitude_first": 0.9999899584509324,
+   "amplitude_last": 0.999993898785171,
+   "norm_first": 1.0010783425279375,
+   "norm_last": 1.0002204191275088,
+   "fit_start_step": 201
+  }
+ ],
+ "predicted_bgk_lambda": [
+  -1.0000000000139178,
+  -1.1102230246251565e-16
+ ],
+ "cs": 0.05,
+ "tau": 0.5015,
+ "u": 0.06
+}
