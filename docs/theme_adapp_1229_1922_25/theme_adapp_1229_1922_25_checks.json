@@ -1,0 +1,17 @@
+{
+  "evidence_verify": {
+    "command": "PYTHONPATH=$PWD/src python3 tools/theme_adapp_1229_1922_25_odd_rank_probe.py --verify-only docs/theme_adapp_1229_1922_25/theme_adapp_1229_1922_25_results.json",
+    "errors": [],
+    "exit_code": 0,
+    "pass": true
+  },
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_adapp_1229_1922_25_odd_rank_ad.py -q --disable-warnings --maxfail=1",
+    "exit_code": 0,
+    "log": "theme_adapp_1229_1922_25_pytest.txt",
+    "passed": 10,
+    "seconds": 13.47,
+    "warnings": 2
+  },
+  "schema": "tensorlbm-odd-rank-distributed-ad-checks/1"
+}
