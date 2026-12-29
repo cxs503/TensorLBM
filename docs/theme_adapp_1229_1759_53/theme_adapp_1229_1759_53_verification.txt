@@ -1,0 +1,16 @@
+$ python3 -m py_compile tools/theme_adapp_1229_1759_53_scale_ledger.py tests/test_theme_adapp_1229_1759_53_scale_ledger.py
+exit_code=0
+
+$ PYTHONPATH=src python3 tools/theme_adapp_1229_1759_53_scale_ledger.py --output docs/theme_adapp_1229_1759_53/theme_adapp_1229_1759_53_results.json --table docs/theme_adapp_1229_1759_53/theme_adapp_1229_1759_53_results.table.md
+records=20 groups=15 calibration_cases=4 verdict_pass=true
+exit_code=0
+
+$ PYTHONPATH=src python3 tools/theme_adapp_1229_1759_53_scale_ledger.py --check --results docs/theme_adapp_1229_1759_53/theme_adapp_1229_1759_53_results.json
+{"pass": true, "errors": []}
+exit_code=0
+
+$ PYTHONPATH=src pytest -q tests/test_theme_adapp_1229_1759_53_scale_ledger.py tests/test_theme_adapp_1229_1559_63_bf16_vjp.py
+36 passed, 1 warning in 13.15s
+exit_code=0
+
+Site-neutral content scan: [] for every deliverable.
