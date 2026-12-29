@@ -33,8 +33,78 @@ converts each into an `InterfaceConservationCheck`:
 
 `certify_shell_amr(ShellAMRRunEvidence)` is fail-closed: it requires all six
 `REQUIRED_FRONTEND_METADATA` keys present and non-null, ≥1 conservation
-check per interface, and checkpoint/resume bit-identity evidence equal to
-true. Any gap raises `ShellAMRWithheldError` with a stable withheld code.
+check per interface, every check passing at the fixed certification tolerance
+(1e-6 for both mass and momentum), and checkpoint/resume bit-identity evidence
+equal to true. The TensorBench metric `conservation_checks_per_interface`
+is zero if any recorded check fails or the error summary is missing or invalid;
+raw counts and residuals stay in `_evidence` for diagnosis. Runtime tolerance
+may be stricter but cannot relax certification. Any gap raises `ShellAMRWithheldError` with a stable withheld code.
+
+The periodic nested BGK CPU regression in `tests/test_tis_amr_conservation.py`
+exercises both normal reflux and deliberately limited reflux with real solver
+populations. These tests check the conservation gate, not the sphere drag or
+checkpoint certification. Historical failed sphere evidence is not rewritten.
+
+## Reflux arithmetic and population precision
+
+The kinetic register accumulates outgoing/incoming inventory in FP64, projects
+with binary64 lattice weights, and measures the **stored** population increment
+after rounding to the state dtype. Report residuals include representability
+error rather than counting an ideal increment that was never written.
+The existing fixed relative certification threshold is unchanged. For nearly
+zero net mismatch even an FP64 roundoff-scale absolute residual can fail the
+relative gate; this is reported, not silently suppressed.
+
+Use `--population-dtype float64` for an explicit FP64 population state (the
+default is still float32). Both shell and uniform memory-reference phases use
+the selected population dtype; geometry and other temporary fields are not
+promised to be FP64. This changes the workload checkpoint identity:
+checkpoints made with the previous arithmetic or a different precision cannot
+resume into this scheme. Restart those runs rather than silently mixing schemes.
+
+See `tests/test_tis_reflux_state_precision.py` for independent stored-inventory
+verification and a small FP64 checkpoint twin. The accompanying CPU evidence
+is a short nonstationary sphere run, not a drag or production-scale memory
+acceptance result.
+
+## Per-substep physical-scale accuracy diagnostic (candidate)
+
+The original certification tolerance and TensorBench metric are unchanged.
+The new diagnostic compares four independent conserved moments of the raw
+fine-minus-coarse transfer against the **stored** population correction (before
+discarding projection error). For each moment, the gross scale is the absolute
+outgoing plus incoming transport at both levels. The local correction-stencil
+population inventory is also recorded to quantify representable roundoff.
+
+The candidate requires finite nonnegative transport, positive gross scale and
+no limiter activation. Each moment must satisfy both a 1e-6 gross-normalized
+residual bound and either the existing 1e-6 net-relative bound or the explicitly
+provisional FP64 envelope `32 * eps64 * (gross + stencil inventory)`.
+This envelope is a diagnostic hypothesis, not a proved global error bound.
+Missing evidence or a failed substep cannot be hidden by summing oppositely
+signed residuals. A ratio-2 three-interface hierarchy must report 1, 2 and 4
+samples per root step respectively. The diagnostic is exposed in phase A
+evidence, not used to promote the existing certification gate.
+
+## Opt-in balanced FP32 rounding
+
+The default `nearest` mode and its checkpoint identity remain unchanged.
+Use `--population-dtype float32 --reflux-rounding balanced` to try an
+inventory-aware rounding correction. On each non-limited direction, choose
+among adjacent FP32 representable values bracketing the FP64 ideal. Rank
+eligible cells by relative rounding cost and choose a deterministic prefix
+that reduces the actual directional inventory residual. Each new adjustment
+is limited to one ULP, stays within the selected correction stencil, preserves
+nonnegativity, and respects the per-cell correction cap. Limited directions
+and FP64 populations retain the previous arithmetic; the reported residual
+is still the measured stored correction, never a compensated bookkeeping value.
+
+This is an opt-in CPU-validated numerical experiment, not a guarantee of global
+moment or drag accuracy, GPU speedup, or differentiability. The additional sort
+has a cost. The balanced shell checkpoint identity is distinct from nearest;
+do not resume into a different rounding policy. The generic AMR caller must
+also bind its rounding mode in its own checkpoint configuration. Neither the
+legacy certification nor the candidate diagnostic thresholds are changed.
 
 ## Checkpoint/resume twin
 

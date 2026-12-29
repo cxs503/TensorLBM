@@ -1,0 +1,84 @@
+{
+  "schema": "suboff-accuracy-x11-ittc-form-factor/v1",
+  "generated_utc": "2026-12-29T15:44:36.273725+00:00",
+  "status": "algebraic_consistency_only",
+  "physical_validation": false,
+  "cfd_validation": false,
+  "stationarity": "not_applicable_no_solver_run",
+  "ct_normalization": "coefficient-only conversion; no force or area normalization performed",
+  "inputs": {
+    "Re": 11647000.0,
+    "one_plus_k": 1.075,
+    "re_std": 116470.0,
+    "one_plus_k_std": 0.01075,
+    "uncertainty_correlation": 0.0,
+    "uncertainty_type": "independent one-standard-deviation input uncertainties",
+    "ci95_method": "normal approximation with z=1.959963984540054"
+  },
+  "anchor": {
+    "Re_exact_from_case": 11647265.09120281,
+    "Re_frozen": 11647000.0,
+    "C_T_ref_case": 0.0031420662705313055,
+    "C_T_ref_frozen": 0.003142,
+    "speed_mps": 3.04550848,
+    "length_m": 4.356,
+    "nu_m2_s": 1.139e-06,
+    "sources": [
+      "benchmarks/LBM-SUBOFF-BENCH/case.json",
+      "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+      "docs/suboff_accuracy/SP0_analysis.json"
+    ]
+  },
+  "results": {
+    "C_F": 0.0029220940438586395,
+    "C_T": 0.0031412510971480373,
+    "implied_one_plus_k_frozen_reference": 1.075256289784217,
+    "implied_one_plus_k_case_reference": 1.0752789689075823,
+    "exact_case_Re": {
+      "C_F": 0.00292208264136114,
+      "C_T": 0.0031412388394632253,
+      "dC_F_dRe": -4.30128734860263e-11,
+      "dC_T_dRe": -4.623883899747827e-11,
+      "dC_T_d_one_plus_k": 0.00292208264136114,
+      "C_T_std": 3.187069316099278e-05,
+      "C_T_std_relative_pct": 1.0145899369574471,
+      "C_T_ci95_half_width": 6.246541075787286e-05,
+      "C_T_ci95_low": 0.0030787734287053524,
+      "C_T_ci95_high": 0.003203704250221098
+    }
+  },
+  "uncertainty": {
+    "C_F": 0.0029220940438586395,
+    "C_T": 0.0031412510971480373,
+    "dC_F_dRe": -4.30141042513247e-11,
+    "dC_T_dRe": -4.624016207017405e-11,
+    "dC_T_d_one_plus_k": 0.0029220940438586395,
+    "C_T_std": 3.187084001461757e-05,
+    "C_T_std_relative_pct": 1.0145906528629092,
+    "C_T_ci95_half_width": 6.246569858568845e-05,
+    "C_T_ci95_low": 0.003078785398562349,
+    "C_T_ci95_high": 0.0032037167957337256
+  },
+  "comparisons": {
+    "frozen_reference": {
+      "C_T_reference": 0.003142,
+      "signed_error_pct": -0.023835227624523583,
+      "absolute_error_pct": 0.023835227624523583,
+      "within_3pct": true,
+      "within_5pct": true
+    },
+    "case_reference": {
+      "C_T_reference": 0.0031420662705313055,
+      "signed_error_pct": -0.02594386346696422,
+      "absolute_error_pct": 0.02594386346696422,
+      "within_3pct": true,
+      "within_5pct": true
+    }
+  },
+  "interpretation_limits": [
+    "Agreement is an algebraic consistency check of the friction line and form factor, not CFD validation.",
+    "The experimental reference is an in-repository transcription and was not independently checked against the primary report.",
+    "First-order propagation excludes model-form error, correlation between inputs, and uncertainty in the frozen reference.",
+    "No solver was run, so no stationarity or flow-through-time claim is made."
+  ]
+}

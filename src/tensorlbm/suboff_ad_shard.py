@@ -251,6 +251,24 @@ class AllReduceSum(torch.autograd.Function):
         return g, None
 
 
+class _MeanNormalization(torch.autograd.Function):
+    """Identity forward; average the local normalisation gradient before the rank sum.
+
+    Every rank evaluates the same global ``Cd`` normalisation, while ``sharded_backward`` sums
+    parameter gradients.  Scaling only this branch by ``1 / world_size`` prevents the denominator
+    contribution from being counted once per rank; the geometry/force branch is not scaled.
+    """
+
+    @staticmethod
+    def forward(ctx, r: torch.Tensor, world_size: int) -> torch.Tensor:  # type: ignore[override]
+        ctx.world_size = world_size
+        return r.clone()
+
+    @staticmethod
+    def backward(ctx, g: torch.Tensor):  # type: ignore[override]
+        return g / ctx.world_size, None
+
+
 # --------------------------------------------------------------------------- #
 # sharded differentiable rollout
 # --------------------------------------------------------------------------- #
@@ -374,7 +392,8 @@ def sharded_drag_loss(
     """Window-mean drag coefficient: local probe forces summed over the ranks (one all-reduce)."""
     fx_loc = torch.stack(run.fx_local).mean()
     fx = fx_loc if comm is None else AllReduceSum.apply(fx_loc, comm)
-    loss = cfg.drag_coefficient(fx)
+    r_norm = _MeanNormalization.apply(run.geom.params.r_over_l, run.plan.world_size)
+    loss = cfg.drag_coefficient(fx, r_over_l=r_norm)
     return loss if run.w_touch is None else loss + run.w_touch
 
 

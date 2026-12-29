@@ -57,6 +57,17 @@ def _smallk_mm(a, x, mode="float64"):
 _MM_BACKENDS = {"torch": mixed_mm, "smallk": _smallk_mm}
 
 
+def _mm_backend():
+    """Resolve the configured collision matrix-product backend."""
+    backend = os.environ.get("TENSORLBM_GEMM_MM", "torch")
+    try:
+        return _MM_BACKENDS[backend]
+    except KeyError:
+        raise ValueError(
+            f"unknown TENSORLBM_GEMM_MM backend {backend!r} (expected one of {sorted(_MM_BACKENDS)})"
+        ) from None
+
+
 def _mm(a, x, mode="float64"):
     """Matrix product of the collision; ``TENSORLBM_GEMM_MM=smallk`` routes it to the small-K kernel.
 
@@ -64,14 +75,31 @@ def _mm(a, x, mode="float64"):
     speeds up the products ``P @ f``, ``M[:, 19:23] @ [rho, J]``, ``M[:, 23:] @ K`` and the
     packed ``M @ [f; rho; J; K]`` as well as their VJPs with respect to the state.
     """
-    backend = os.environ.get("TENSORLBM_GEMM_MM", "torch")
-    try:
-        fn = _MM_BACKENDS[backend]
-    except KeyError:
-        raise ValueError(
-            f"unknown TENSORLBM_GEMM_MM backend {backend!r} (expected one of {sorted(_MM_BACKENDS)})"
-        ) from None
-    return fn(a, x, mode)
+    return _mm_backend()(a, x, mode)
+
+
+def _mm_out(a, x, out, mode="float64"):
+    """Inference-only matrix product into a preallocated output tensor.
+
+    The default ``torch`` backend keeps the exact ``torch.mm(..., out=...)`` path.  The opt-in
+    ``smallk`` backend first tries the kernel's direct-output entry point; unsupported shapes or a
+    missing build fall back to the same torch output path.  This lets allocation-free production
+    loops share the common dispatcher without changing their default numerics.
+    """
+    expected = (a.shape[0], x.shape[1])
+    if tuple(out.shape) != expected:
+        raise RuntimeError(f"out has shape {tuple(out.shape)}; expected {expected}")
+    fn = _mm_backend()
+    if fn is _smallk_mm:
+        from .kernels.small_k_gemm import small_k_mm_out
+
+        if small_k_mm_out(a, x, out):
+            return out
+    if mode == "float64":
+        return torch.mm(a, x, out=out)
+    out.copy_(fn(a, x, mode))
+    return out
+
 
 __all__ = [
     "C",
@@ -692,6 +720,58 @@ class _SoftStreamStep(torch.autograd.Function):
 # --------------------------------------------------------------------------- #
 # the differentiable GEMM step
 # --------------------------------------------------------------------------- #
+_MRT_RATE_KEYS = ("s_e", "s_eps", "s_q", "s_pi")
+_CUMULANT_RATE_KEYS = ("omega_b", "omega_odd", "omega_even")
+
+
+def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
+    """Validate ``collision_rates`` for the MRT / cumulant collision options."""
+    if rates is None:
+        return {}
+    if not isinstance(rates, dict):
+        raise ValueError("collision_rates must be a dict")
+    unknown = set(rates) - set(allowed)
+    if unknown:
+        raise ValueError(f"unknown {collision} collision_rates keys: {sorted(unknown)}")
+    out = {}
+    for key, value in rates.items():
+        if isinstance(value, torch.Tensor):
+            if value.ndim != 0:
+                raise ValueError(f"{key} must be a scalar tensor or float")
+            if not bool(torch.isfinite(value.detach()).all()):
+                raise ValueError(f"{key} must be finite")
+        elif isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"{key} must be a scalar tensor or float")
+        elif not (value == value and abs(value) != float("inf")):
+            raise ValueError(f"{key} must be finite")
+        out[key] = value
+    return out
+
+
+def _collide_step(
+    f: torch.Tensor,
+    tau,
+    k,
+    *,
+    collision: str,
+    rates: dict,
+    form: str,
+    backward_precision: str,
+) -> torch.Tensor:
+    """Collision of :func:`differentiable_step_gemm` for the selected format."""
+    if collision == "bgk":
+        return collide_gemm(
+            f, k.P, k.M, split=form == "split", backward_precision=backward_precision
+        )
+    if collision == "mrt":
+        from .solver3d import collide_mrt3d_fused
+
+        return collide_mrt3d_fused(f, tau, **rates)
+    from .cumulant import collide_cumulant_d3q19
+
+    return collide_cumulant_d3q19(f, tau, **rates)
+
+
 def _post_stream_mix(
     out: torch.Tensor, f: torch.Tensor, f_col: torch.Tensor, plan: BandPlan
 ) -> None:
@@ -726,6 +806,8 @@ def differentiable_step_gemm(
     band: BandPlan | str = "auto",
     form: str = "split",
     backward_precision: str = "float64",
+    collision: str = "bgk",
+    collision_rates: dict[str, float | torch.Tensor] | None = None,
 ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
     """One autograd-clean D3Q19 BGK step in GEMM form — drop-in for :func:`tensorlbm.autograd_path.differentiable_step`.
 
@@ -742,18 +824,50 @@ def differentiable_step_gemm(
     (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of a backward at the ten
     moments per cell, ``"packed"`` is the single-GEMM form of the forward executor.
 
+    ``collision`` selects the collision operator: ``"bgk"`` (default, unchanged GEMM path),
+    ``"mrt"`` (:func:`tensorlbm.solver3d.collide_mrt3d_fused`, the single-GEMM relaxation matrix
+    ``R = M^-1 diag(s) M``) or ``"cumulant"`` (:func:`tensorlbm.cumulant.collide_cumulant_d3q19`).
+    The streaming, band / soft-solid and boundary phases are shared, so ``tau`` and any 0-dim tensor
+    rate in ``collision_rates`` (MRT: ``s_e``, ``s_eps``, ``s_q``, ``s_pi``; cumulant: ``omega_b``,
+    ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients.  ``form`` applies to
+    the BGK collision only (``"packed"`` with a non-BGK collision raises).
+
     Returns the stepped distribution; with ``return_probe=True`` the pair ``(f_new, f_probe)`` where
     the probe is the post-stream / post-boundary / pre-bounce-back state — the sampling point for
     :func:`soft_force` (or :func:`tensorlbm.autograd_path.obstacle_force` with ``1 - w``, same value).
     """
     if collide is not None:
-        raise ValueError("the GEMM step is BGK; pass collide=None")
+        raise ValueError("pass collide=None; select the built-in operator with collision=")
     if mask is not None and (soft is not None or weight is not None):
         raise ValueError("pass either mask (hard solid) or a soft solid weight, not both")
     if form not in ("split", "packed"):
         raise ValueError(f"form must be 'split' or 'packed', got {form!r}")
+    if collision not in ("bgk", "mrt", "cumulant"):
+        raise ValueError(f"collision must be 'bgk', 'mrt' or 'cumulant', got {collision!r}")
+    if collision == "bgk":
+        if collision_rates is not None:
+            raise ValueError(
+                "collision_rates is only accepted for the 'mrt' and 'cumulant' collisions"
+            )
+        rates: dict = {}
+    elif collision == "mrt":
+        rates = _collision_rates(collision_rates, _MRT_RATE_KEYS, "MRT")
+    else:
+        rates = _collision_rates(collision_rates, _CUMULANT_RATE_KEYS, "cumulant")
+    if collision != "bgk" and form == "packed":
+        raise ValueError(
+            "form='packed' selects the BGK GEMM form; use form='split' with collision="
+        )
     k = kernels(tau, dtype=f.dtype, device=f.device)
-    f_col = collide_gemm(f, k.P, k.M, split=form == "split", backward_precision=backward_precision)
+    f_col = _collide_step(
+        f,
+        tau,
+        k,
+        collision=collision,
+        rates=rates,
+        form=form,
+        backward_precision=backward_precision,
+    )
     w = None
     if weight is not None:
         w = weight.to(dtype=f.dtype, device=f.device)

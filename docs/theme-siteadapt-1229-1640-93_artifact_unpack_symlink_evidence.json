@@ -1,0 +1,46 @@
+{
+  "acceptance": {
+    "baseline_escapes": 2,
+    "fixed_escapes": 0,
+    "fixed_path_traversal_errors": 2,
+    "normal_roundtrip_equal": true
+  },
+  "after": {
+    "final_file_symlink": {
+      "case": "final_file_symlink",
+      "escaped": false,
+      "outside_unchanged": true,
+      "raised": "PathTraversalError"
+    },
+    "parent_directory_symlink": {
+      "case": "parent_directory_symlink",
+      "escaped": false,
+      "outside_unchanged": true,
+      "raised": "PathTraversalError"
+    }
+  },
+  "baseline_commit": "ac2a54a681ea",
+  "before": {
+    "final_file_symlink": {
+      "case": "final_file_symlink",
+      "escaped": true,
+      "outside_unchanged": false,
+      "raised": null
+    },
+    "parent_directory_symlink": {
+      "case": "parent_directory_symlink",
+      "escaped": true,
+      "outside_unchanged": false,
+      "raised": null
+    }
+  },
+  "current_commit": "1f691901990d8446ce1620ed289b8d1424bb0526",
+  "normal_roundtrip": {
+    "bytes": 256,
+    "content_equal": true,
+    "files": 2,
+    "packed_bytes": 256,
+    "packed_files": 2
+  },
+  "passed": true
+}

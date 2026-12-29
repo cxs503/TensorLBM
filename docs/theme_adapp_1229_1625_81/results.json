@@ -1,0 +1,74 @@
+{
+  "config": {
+    "dtype": "float64",
+    "fd_epsilon": 1e-05,
+    "forms": [
+      "split",
+      "packed"
+    ],
+    "shape_nzyx": [
+      8,
+      10,
+      12
+    ],
+    "steps": 4,
+    "target_ux": 0.04,
+    "tau": 0.85
+  },
+  "form_gradient_comparison": {
+    "pass": true,
+    "relative_error": 1.9546717896951178e-13
+  },
+  "forms": [
+    {
+      "final_field_sha256": "d4a210a658247467409a017e893626dd4935329082af5fdafcbd9fa8e4326d66",
+      "form": "split",
+      "gradient_ad": -1.5210152725061356e-05,
+      "gradient_fd": -1.5210152709273053e-05,
+      "gradient_nonzero": true,
+      "gradient_pass": true,
+      "gradient_relative_error": 1.0380108016912281e-09,
+      "loss": 0.0001100818330303101
+    },
+    {
+      "final_field_sha256": "478e6a3e0b3c2c9bc8d526fcdb70b0e7672878fe2600b3cf866f1914d8e885bc",
+      "form": "packed",
+      "gradient_ad": -1.5210152725058383e-05,
+      "gradient_fd": -1.5210152709273053e-05,
+      "gradient_nonzero": true,
+      "gradient_pass": true,
+      "gradient_relative_error": 1.0378153345120557e-09,
+      "loss": 0.00011008183303031009
+    }
+  ],
+  "forward_comparison": {
+    "max_abs_difference": 2.220446049250313e-16,
+    "max_relative_difference": 6.600731475697234e-16,
+    "pass": true
+  },
+  "negative_control": {
+    "absolute_loss_delta": 1.2768038440125185e-07,
+    "base_loss": 0.0001100818330303101,
+    "pass": true,
+    "perturbed_loss": 0.00010995415264590885,
+    "perturbed_tau": 0.8584999999999999
+  },
+  "provenance": {
+    "device": "cpu",
+    "gemm_mm_backend": "torch",
+    "input_field_sha256": "3d967791420a8b04ecc2793755e881d1f34712962aca58b8498ad2a6dd20b1b2",
+    "python_version": "3.11.6",
+    "torch_version": "2.7.1"
+  },
+  "schema": "tensorlbm.adapp.gemm-gradient/v1",
+  "summary": {
+    "all_passed": true,
+    "exit_code": 0
+  },
+  "thresholds": {
+    "form_gradient_relative_error": 1e-12,
+    "forward_relative_error": 1e-12,
+    "gradient_relative_error": 1e-06,
+    "negative_control_min_loss_delta": 1e-12
+  }
+}

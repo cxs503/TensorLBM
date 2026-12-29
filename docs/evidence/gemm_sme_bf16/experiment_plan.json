@@ -1,0 +1,65 @@
+{
+  "decision": "Determine whether the opt-in BF16 SME GEMM can accelerate the 518->4096->1024->1 full-batch neural-geometry surrogate training step without violating the predeclared numerical gates.",
+  "alternatives": [
+    "torch FP32 Linear products",
+    "torch BF16 Linear products",
+    "BF16 SME products with FP32 accumulation and BF16 activations"
+  ],
+  "hypothesis": "BF16 SME is unlikely to help at the demonstration batch size B<=1800, but may cross a useful throughput point at larger B if GEMM dominates the step.",
+  "metrics": [
+    "maximum relative error versus torch BF16 matmul",
+    "maximum relative error versus FP32 matmul on the same BF16-quantized inputs",
+    "median milliseconds per GEMM",
+    "GFLOP/s",
+    "training seconds per epoch",
+    "final train loss",
+    "final validation loss",
+    "blind RMSE",
+    "GEMM share of one profiled training step",
+    "per-epoch loss curves"
+  ],
+  "baseline_control": "The FP32 arm is the training baseline. The torch BF16 arm isolates library-level BF16 effects. All arms use identical data, seed, architecture, optimizer, and epoch count in one job.",
+  "predeclared_thresholds": {
+    "sme_vs_torch_bf16_max_relative_error": 0.01,
+    "bf16_sme_final_train_loss_ratio_vs_fp32_max": 1.02,
+    "bf16_sme_final_val_loss_ratio_vs_fp32_max": 1.02,
+    "all_losses_finite": true,
+    "training_speedup_for_done_at_real_b": 1.0,
+    "fp32_reference_error_is_report_only": true
+  },
+  "stopping_rule": "Stop and report BLOCKED if the runtime lacks BF16/SME or the native library cannot compile. Otherwise complete the declared B and thread grids; report HONEST-FAIL rather than relaxing a gate.",
+  "controlled_variables": [
+    "input tensors and target values",
+    "seed 7",
+    "518 input features",
+    "60 epochs",
+    "Adam learning rate 1e-3",
+    "full-batch updates",
+    "thread count within each comparison",
+    "route order rotated deterministically in the microbenchmark"
+  ],
+  "changed_variables": [
+    "dtype and GEMM route",
+    "batch size",
+    "thread count"
+  ],
+  "confounders": [
+    "memory batch class",
+    "NUMA binding",
+    "route order and cache state",
+    "BF16 output rounding",
+    "synthetic data are not surrogate-accuracy evidence"
+  ],
+  "repetitions": "Microbenchmark: 5 timed calls after 2 warmups by default. Training: one 60-epoch run per arm and batch in the same job; loss curves retain every epoch.",
+  "environment_record": [
+    "memory batch and total memory",
+    "CPU affinity",
+    "NUMA bind argument",
+    "thread count",
+    "runtime feature status",
+    "native build status and error"
+  ],
+  "analysis": "Use median microbenchmark latency. Compute training speedup as FP32 train_s divided by arm train_s. Compare final losses by ratio to FP32 and inspect every epoch for NaN. Do not infer causation across different jobs or batch classes.",
+  "resource_limits": "At most 8 node-hours of exclusive remote time; each job records requested CPUs, queue wait, wall time, and return code. No node pinning.",
+  "interpretation_limits": "Synthetic 518-dimensional inputs establish timing and numerical parity only. They do not establish neural-geometry surrogate accuracy. Slow-batch results are retained as controls and excluded from fast-batch conclusions."
+}

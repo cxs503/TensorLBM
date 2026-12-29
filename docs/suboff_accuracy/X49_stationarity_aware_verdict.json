@@ -1,0 +1,130 @@
+{
+  "schema": "suboff-accuracy/x49/stationarity-aware-verdict/v1",
+  "case_id": "LBM-SUBOFF-BENCH",
+  "overall": "FAIL",
+  "overall_without_S1": "FAIL",
+  "decision_rule": "PASS requires numerical M1 at >=2 of 3 primary anchors, inherited G1/G2 passes, and S1: every declared primary anchor satisfies protocol stationarity.",
+  "criteria": {
+    "G1_geometry": {
+      "pass": true,
+      "source_pointer": "/criteria/G1_geometry/pass",
+      "provenance": "inherited from published verdict; not recomputed by X49"
+    },
+    "G2_reference_spread": {
+      "pass": true,
+      "source_pointer": "/criteria/G2_reference_spread/pass",
+      "provenance": "inherited from published verdict; not recomputed by X49"
+    },
+    "M1_primary_anchor_error": {
+      "n_anchors": 3,
+      "n_numerical_pass": 0,
+      "n_eligible_pass_after_S1": 0,
+      "numerical_pass": false,
+      "per_anchor": [
+        {
+          "run_id": "S0-A1",
+          "CT_sim": 0.08798992992151564,
+          "CT_ref_S0": 0.0031420662705313055,
+          "err_pct": 2700.3842804574915,
+          "numerical_pass_5pct": false,
+          "strict_3pct": false,
+          "stationary": false,
+          "eligible_pass": false
+        },
+        {
+          "run_id": "S0-A3",
+          "CT_sim": 0.08563190567904623,
+          "CT_ref_S0": 0.002991973287928694,
+          "err_pct": 2762.0544850628708,
+          "numerical_pass_5pct": false,
+          "strict_3pct": false,
+          "stationary": false,
+          "eligible_pass": false
+        },
+        {
+          "run_id": "S0-A5",
+          "CT_sim": 0.0657192001533202,
+          "CT_ref_S0": 0.002839277854784621,
+          "err_pct": 2214.644903195128,
+          "numerical_pass_5pct": false,
+          "strict_3pct": false,
+          "stationary": false,
+          "eligible_pass": false
+        }
+      ]
+    },
+    "S1_protocol_stationarity": {
+      "pass": false,
+      "rule": "all declared primary anchors must satisfy protocol stationarity",
+      "n_anchors": 3,
+      "n_stationary": 0,
+      "not_stationary_runs": [
+        "S0-A1",
+        "S0-A3",
+        "S0-A5"
+      ],
+      "per_anchor": [
+        {
+          "run_id": "S0-A1",
+          "stationary": false,
+          "warmup_ftt": 0.44999999999999996,
+          "window_fraction": 0.5,
+          "half_mean_drift_pct": 22.365572222092627,
+          "trend_pct": 15.392834359669902,
+          "ci95_pct_ftt_blocks": null,
+          "n_ftt_blocks": 0
+        },
+        {
+          "run_id": "S0-A3",
+          "stationary": false,
+          "warmup_ftt": 0.44999999999999996,
+          "window_fraction": 0.5,
+          "half_mean_drift_pct": 25.00690389063893,
+          "trend_pct": 183.18300627338363,
+          "ci95_pct_ftt_blocks": null,
+          "n_ftt_blocks": 0
+        },
+        {
+          "run_id": "S0-A5",
+          "stationary": false,
+          "warmup_ftt": 0.44999999999999996,
+          "window_fraction": 0.5,
+          "half_mean_drift_pct": 90.82258133524857,
+          "trend_pct": 261.4326310056628,
+          "ci95_pct_ftt_blocks": null,
+          "n_ftt_blocks": 0
+        }
+      ]
+    }
+  },
+  "honest_flags": {
+    "not_stationary_runs": [
+      "S0-A1",
+      "S0-A3",
+      "S0-A5",
+      "S0-A1-G0"
+    ],
+    "warmup_metadata_conflicts": [
+      "S0-A1",
+      "S0-A3",
+      "S0-A5",
+      "S0-A1-G0"
+    ],
+    "n_solver_runs": 4,
+    "blocking_issue": "S1 protocol stationarity failed for: S0-A1, S0-A3, S0-A5, S0-A1-G0; numerical M1 also has fewer than 2 passing primary anchors"
+  },
+  "explicit_answers": {
+    "is_error_below_3pct": {
+      "per_anchor": {
+        "S0-A1": false,
+        "S0-A3": false,
+        "S0-A5": false,
+        "S0-A1-G0": false
+      },
+      "all_below_3pct": false,
+      "statement": "numerical error only; stationarity eligibility is reported separately"
+    },
+    "are_all_primary_stationary": false
+  },
+  "payload_sha256": "fb05125a4453baa52972e52b91fe9c0803cd5b9f56a42ff10c72139f9a75221f"
+}

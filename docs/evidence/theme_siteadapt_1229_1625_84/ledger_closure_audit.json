@@ -1,0 +1,5612 @@
+{
+ "closure_summary": {
+  "closing_identity": "waste = idle + interference - baseline_slack",
+  "max_abs_closure_residual_domain_s": 0.0,
+  "max_abs_closure_residual_from_stored_components_domain_s": 0.1,
+  "max_components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+  "n_rounds": 20,
+  "n_rounds_components_overshoot_waste": 20,
+  "n_rounds_documented_definition_exceeds_column": 20,
+  "stored_components_sum": "idle + interference + baseline_slack = waste + 2 * baseline_slack"
+ },
+ "cpu_accounting": {
+  "max_class_over_rusage": 1.09159,
+  "max_gap_pct_of_allocated": 6.0384,
+  "max_sampler_over_class": 1.000836,
+  "min_class_over_rusage": 0.965625,
+  "min_sampler_over_class": 0.793528,
+  "n_rounds": 20,
+  "n_rounds_class_table_above_rusage": 18,
+  "n_rounds_with_sampler": 20,
+  "rows": [
+   {
+    "class_over_rusage": 0.965625,
+    "gap_pct_of_allocated": -0.1173,
+    "group": "hyb_scale1",
+    "is_smoke": true,
+    "minimal_items_without_cpu_record": null,
+    "n_items": 5,
+    "path": "docs/evidence/hyb_scale1/container_smoke_metrics.json",
+    "round": 1,
+    "sampler_over_class": 0.793528,
+    "sampler_over_rusage": 0.76625,
+    "scale": "container_smoke",
+    "utilisation_from_class_table": 0.032956,
+    "utilisation_sampled": 0.0162,
+    "utilisation_stored": 0.03413
+   },
+   {
+    "class_over_rusage": 1.016717,
+    "gap_pct_of_allocated": 0.9553,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 5,
+    "n_items": 73,
+    "path": "docs/evidence/hyb_scale1/design1_small_metrics.json",
+    "round": 1,
+    "sampler_over_class": 0.996955,
+    "sampler_over_rusage": 1.013622,
+    "scale": "small",
+    "utilisation_from_class_table": 0.581004,
+    "utilisation_sampled": 0.5799,
+    "utilisation_stored": 0.571451
+   },
+   {
+    "class_over_rusage": 1.009845,
+    "gap_pct_of_allocated": 0.5698,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 3,
+    "n_items": 73,
+    "path": "docs/evidence/hyb_scale1/design1_small_metrics.json",
+    "round": 2,
+    "sampler_over_class": 0.997102,
+    "sampler_over_rusage": 1.006918,
+    "scale": "small",
+    "utilisation_from_class_table": 0.584484,
+    "utilisation_sampled": 0.5858,
+    "utilisation_stored": 0.578786
+   },
+   {
+    "class_over_rusage": 1.017069,
+    "gap_pct_of_allocated": 0.9862,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 5,
+    "n_items": 73,
+    "path": "docs/evidence/hyb_scale1/design1_small_metrics.json",
+    "round": 3,
+    "sampler_over_class": 0.996395,
+    "sampler_over_rusage": 1.013403,
+    "scale": "small",
+    "utilisation_from_class_table": 0.587603,
+    "utilisation_sampled": 0.5863,
+    "utilisation_stored": 0.577742
+   },
+   {
+    "class_over_rusage": 1.011036,
+    "gap_pct_of_allocated": 0.8229,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 4,
+    "n_items": 316,
+    "path": "docs/evidence/hyb_scale1/full_metrics.json",
+    "round": 1,
+    "sampler_over_class": 0.996868,
+    "sampler_over_rusage": 1.00787,
+    "scale": "full",
+    "utilisation_from_class_table": 0.753844,
+    "utilisation_sampled": 0.7503,
+    "utilisation_stored": 0.745615
+   },
+   {
+    "class_over_rusage": 1.01973,
+    "gap_pct_of_allocated": 1.4665,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 11,
+    "n_items": 316,
+    "path": "docs/evidence/hyb_scale1/full_metrics.json",
+    "round": 2,
+    "sampler_over_class": 0.998444,
+    "sampler_over_rusage": 1.018143,
+    "scale": "full",
+    "utilisation_from_class_table": 0.757966,
+    "utilisation_sampled": 0.7582,
+    "utilisation_stored": 0.743301
+   },
+   {
+    "class_over_rusage": 1.032826,
+    "gap_pct_of_allocated": 2.4168,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 10,
+    "n_items": 316,
+    "path": "docs/evidence/hyb_scale1/full_metrics.json",
+    "round": 3,
+    "sampler_over_class": 0.997822,
+    "sampler_over_rusage": 1.030576,
+    "scale": "full",
+    "utilisation_from_class_table": 0.760408,
+    "utilisation_sampled": 0.7596,
+    "utilisation_stored": 0.73624
+   },
+   {
+    "class_over_rusage": 1.09159,
+    "gap_pct_of_allocated": 6.0384,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 9,
+    "n_items": 158,
+    "path": "docs/evidence/hyb_scale1/medium_metrics.json",
+    "round": 1,
+    "sampler_over_class": 0.999975,
+    "sampler_over_rusage": 1.091563,
+    "scale": "medium",
+    "utilisation_from_class_table": 0.719669,
+    "utilisation_sampled": 0.7217,
+    "utilisation_stored": 0.659285
+   },
+   {
+    "class_over_rusage": 1.019025,
+    "gap_pct_of_allocated": 1.3599,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 2,
+    "n_items": 158,
+    "path": "docs/evidence/hyb_scale1/medium_metrics.json",
+    "round": 2,
+    "sampler_over_class": 0.997175,
+    "sampler_over_rusage": 1.016146,
+    "scale": "medium",
+    "utilisation_from_class_table": 0.728378,
+    "utilisation_sampled": 0.7273,
+    "utilisation_stored": 0.71478
+   },
+   {
+    "class_over_rusage": 1.048931,
+    "gap_pct_of_allocated": 3.4099,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 5,
+    "n_items": 158,
+    "path": "docs/evidence/hyb_scale1/medium_metrics.json",
+    "round": 3,
+    "sampler_over_class": 0.997815,
+    "sampler_over_rusage": 1.046639,
+    "scale": "medium",
+    "utilisation_from_class_table": 0.730977,
+    "utilisation_sampled": 0.7288,
+    "utilisation_stored": 0.696878
+   },
+   {
+    "class_over_rusage": 1.018962,
+    "gap_pct_of_allocated": 1.2736,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 1,
+    "n_items": 79,
+    "path": "docs/evidence/hyb_scale1/small_metrics.json",
+    "round": 1,
+    "sampler_over_class": 0.997399,
+    "sampler_over_rusage": 1.016312,
+    "scale": "small",
+    "utilisation_from_class_table": 0.684389,
+    "utilisation_sampled": 0.6868,
+    "utilisation_stored": 0.671654
+   },
+   {
+    "class_over_rusage": 1.03895,
+    "gap_pct_of_allocated": 2.6164,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 2,
+    "n_items": 79,
+    "path": "docs/evidence/hyb_scale1/small_metrics.json",
+    "round": 2,
+    "sampler_over_class": 0.996992,
+    "sampler_over_rusage": 1.035825,
+    "scale": "small",
+    "utilisation_from_class_table": 0.697879,
+    "utilisation_sampled": 0.6992,
+    "utilisation_stored": 0.671716
+   },
+   {
+    "class_over_rusage": 0.999992,
+    "gap_pct_of_allocated": -0.0006,
+    "group": "hyb_scale1",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": null,
+    "n_items": 79,
+    "path": "docs/evidence/hyb_scale1/small_metrics.json",
+    "round": 3,
+    "sampler_over_class": 0.997814,
+    "sampler_over_rusage": 0.997806,
+    "scale": "small",
+    "utilisation_from_class_table": 0.698296,
+    "utilisation_sampled": 0.6996,
+    "utilisation_stored": 0.698302
+   },
+   {
+    "class_over_rusage": 1.024756,
+    "gap_pct_of_allocated": 1.8395,
+    "group": "fastbatch",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 17,
+    "n_items": 316,
+    "path": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+    "round": 1,
+    "sampler_over_class": 0.995285,
+    "sampler_over_rusage": 1.019924,
+    "scale": "full",
+    "utilisation_from_class_table": 0.761431,
+    "utilisation_sampled": 0.7592,
+    "utilisation_stored": 0.743036
+   },
+   {
+    "class_over_rusage": 1.034305,
+    "gap_pct_of_allocated": 2.4732,
+    "group": "fastbatch",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 8,
+    "n_items": 316,
+    "path": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+    "round": 2,
+    "sampler_over_class": 0.996634,
+    "sampler_over_rusage": 1.030824,
+    "scale": "full",
+    "utilisation_from_class_table": 0.745668,
+    "utilisation_sampled": 0.7444,
+    "utilisation_stored": 0.720936
+   },
+   {
+    "class_over_rusage": 1.081506,
+    "gap_pct_of_allocated": 5.5898,
+    "group": "fastbatch",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 8,
+    "n_items": 158,
+    "path": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+    "round": 1,
+    "sampler_over_class": 0.994765,
+    "sampler_over_rusage": 1.075844,
+    "scale": "medium",
+    "utilisation_from_class_table": 0.741714,
+    "utilisation_sampled": 0.7401,
+    "utilisation_stored": 0.685816
+   },
+   {
+    "class_over_rusage": 1.030007,
+    "gap_pct_of_allocated": 2.0199,
+    "group": "fastbatch",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 8,
+    "n_items": 158,
+    "path": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+    "round": 2,
+    "sampler_over_class": 0.996708,
+    "sampler_over_rusage": 1.026616,
+    "scale": "medium",
+    "utilisation_from_class_table": 0.693348,
+    "utilisation_sampled": 0.696,
+    "utilisation_stored": 0.673149
+   },
+   {
+    "class_over_rusage": 1.004997,
+    "gap_pct_of_allocated": 0.375,
+    "group": "fastbatch",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 13,
+    "n_items": 1264,
+    "path": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+    "round": 1,
+    "sampler_over_class": 0.994368,
+    "sampler_over_rusage": 0.999337,
+    "scale": "over",
+    "utilisation_from_class_table": 0.754189,
+    "utilisation_sampled": 0.7492,
+    "utilisation_stored": 0.750439
+   },
+   {
+    "class_over_rusage": 1.061478,
+    "gap_pct_of_allocated": 3.9205,
+    "group": "fastbatch",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 4,
+    "n_items": 79,
+    "path": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+    "round": 1,
+    "sampler_over_class": 1.000409,
+    "sampler_over_rusage": 1.061913,
+    "scale": "small",
+    "utilisation_from_class_table": 0.67691,
+    "utilisation_sampled": 0.6807,
+    "utilisation_stored": 0.637705
+   },
+   {
+    "class_over_rusage": 1.056318,
+    "gap_pct_of_allocated": 3.5675,
+    "group": "fastbatch",
+    "is_smoke": false,
+    "minimal_items_without_cpu_record": 3,
+    "n_items": 79,
+    "path": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+    "round": 2,
+    "sampler_over_class": 1.000836,
+    "sampler_over_rusage": 1.057201,
+    "scale": "small",
+    "utilisation_from_class_table": 0.669126,
+    "utilisation_sampled": 0.6712,
+    "utilisation_stored": 0.633451
+   }
+  ]
+ },
+ "doc_claims": {
+  "entries": [
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "79",
+    "evidence_max": 79.0,
+    "evidence_mean": 79.0,
+    "evidence_min": 79.0,
+    "field": "n_items",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "quantity": "items",
+    "scale": "small",
+    "tolerance": 0.05
+   },
+   {
+    "dev_max": 0.02,
+    "dev_mean": 0.04666667,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "366.9 (363.1 to 373.5)",
+    "evidence_max": 373.48,
+    "evidence_mean": 366.853333,
+    "evidence_min": 363.1,
+    "field": "wall_s",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "wall s",
+    "scale": "small",
+    "tolerance": 0.1
+   },
+   {
+    "dev_max": 2e-06,
+    "dev_mean": 4.267e-05,
+    "dev_min": 4.6e-05,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.6806 (0.6717 to 0.6983)",
+    "evidence_max": 0.698302,
+    "evidence_mean": 0.680557,
+    "evidence_min": 0.671654,
+    "field": "utilisation",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation",
+    "scale": "small",
+    "tolerance": 0.00011458
+   },
+   {
+    "dev_max": 0.0,
+    "dev_mean": 3.333e-05,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.7585 (0.7564 to 0.7621)",
+    "evidence_max": 0.7621,
+    "evidence_mean": 0.758467,
+    "evidence_min": 0.7564,
+    "field": "utilisation_steady_first_half",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation (steady)",
+    "scale": "small",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_max": 1.7e-05,
+    "dev_mean": 9.33e-06,
+    "dev_min": 5.2e-05,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.3218 (0.3161 to 0.3251)",
+    "evidence_max": 0.325083,
+    "evidence_mean": 0.321809,
+    "evidence_min": 0.316048,
+    "field": "effective_efficiency",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "effective efficiency",
+    "scale": "small",
+    "tolerance": 0.00015337
+   },
+   {
+    "dev_max": 0.004666,
+    "dev_mean": 0.01917233,
+    "dev_min": 0.008262,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "67.8 (67.5 to 68.4)",
+    "evidence_max": 68.395334,
+    "evidence_mean": 67.819172,
+    "evidence_min": 67.491738,
+    "field": "waste_pct_of_allocated",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "waste pct of allocated",
+    "scale": "small",
+    "tolerance": 0.05730215
+   },
+   {
+    "dev_max": 0.001322,
+    "dev_mean": 0.001056,
+    "dev_min": 0.003237,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "5.15 (5.06 to 5.20)",
+    "evidence_max": 5.201322,
+    "evidence_mean": 5.148944,
+    "evidence_min": 5.056763,
+    "field": "speedup_vs_single_domain",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "speed-up vs 1 domain",
+    "scale": "small",
+    "tolerance": 0.00635394
+   },
+   {
+    "dev_max": 0.0004,
+    "dev_mean": 0.00026667,
+    "dev_min": 0.0002,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.101 (0.090 to 0.114)",
+    "evidence_max": 0.1144,
+    "evidence_mean": 0.100733,
+    "evidence_min": 0.0898,
+    "field": "idle_slot_fraction",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "idle-slot frac",
+    "scale": "small",
+    "tolerance": 0.0005
+   },
+   {
+    "dev_max": 0.0,
+    "dev_mean": 6.667e-05,
+    "dev_min": 0.0002,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.204 (0.199 to 0.211)",
+    "evidence_max": 0.211,
+    "evidence_mean": 0.204067,
+    "evidence_min": 0.1988,
+    "field": "underused_fraction",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "under-used frac",
+    "scale": "small",
+    "tolerance": 0.0005
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "158",
+    "evidence_max": 158.0,
+    "evidence_mean": 158.0,
+    "evidence_min": 158.0,
+    "field": "n_items",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "quantity": "items",
+    "scale": "medium",
+    "tolerance": 0.05
+   },
+   {
+    "dev_max": 0.04,
+    "dev_mean": 0.04333333,
+    "dev_min": 0.04,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "685.3 (682.3 to 686.9)",
+    "evidence_max": 686.94,
+    "evidence_mean": 685.343333,
+    "evidence_min": 682.34,
+    "field": "wall_s",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "wall s",
+    "scale": "medium",
+    "tolerance": 0.055
+   },
+   {
+    "dev_max": 2e-05,
+    "dev_mean": 1.433e-05,
+    "dev_min": 1.5e-05,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.6903 (0.6593 to 0.7148)",
+    "evidence_max": 0.71478,
+    "evidence_mean": 0.690314,
+    "evidence_min": 0.659285,
+    "field": "utilisation",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation",
+    "scale": "medium",
+    "tolerance": 0.0001078
+   },
+   {
+    "dev_max": 0.0,
+    "dev_mean": 0.0,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.7601 (0.7580 to 0.7640)",
+    "evidence_max": 0.764,
+    "evidence_mean": 0.7601,
+    "evidence_min": 0.758,
+    "field": "utilisation_steady_first_half",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation (steady)",
+    "scale": "medium",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_max": 3.8e-05,
+    "dev_mean": 3e-05,
+    "dev_min": 1e-05,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.3343 (0.3335 to 0.3357)",
+    "evidence_max": 0.335738,
+    "evidence_mean": 0.33427,
+    "evidence_min": 0.33349,
+    "field": "effective_efficiency",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "effective efficiency",
+    "scale": "medium",
+    "tolerance": 0.00010704
+   },
+   {
+    "dev_max": 0.049104,
+    "dev_mean": 0.02708033,
+    "dev_min": 0.026072,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "66.6 (66.4 to 66.7)",
+    "evidence_max": 66.650896,
+    "evidence_mean": 66.57292,
+    "evidence_min": 66.426072,
+    "field": "waste_pct_of_allocated",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "waste pct of allocated",
+    "scale": "medium",
+    "tolerance": 0.05622019
+   },
+   {
+    "dev_max": 0.001809,
+    "dev_mean": 0.00168033,
+    "dev_min": 0.004163,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "5.35 (5.34 to 5.37)",
+    "evidence_max": 5.371809,
+    "evidence_mean": 5.34832,
+    "evidence_min": 5.335837,
+    "field": "speedup_vs_single_domain",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "speed-up vs 1 domain",
+    "scale": "medium",
+    "tolerance": 0.00561264
+   },
+   {
+    "dev_max": 0.0005,
+    "dev_mean": 0.0002,
+    "dev_min": 0.0001,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.065 (0.064 to 0.067)",
+    "evidence_max": 0.0665,
+    "evidence_mean": 0.0648,
+    "evidence_min": 0.0639,
+    "field": "idle_slot_fraction",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "idle-slot frac",
+    "scale": "medium",
+    "tolerance": 0.0005
+   },
+   {
+    "dev_max": 0.0002,
+    "dev_mean": 0.00026667,
+    "dev_min": 0.0003,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.209 (0.207 to 0.212)",
+    "evidence_max": 0.2118,
+    "evidence_mean": 0.209267,
+    "evidence_min": 0.2073,
+    "field": "underused_fraction",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "under-used frac",
+    "scale": "medium",
+    "tolerance": 0.0005
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "316",
+    "evidence_max": 316.0,
+    "evidence_mean": 316.0,
+    "evidence_min": 316.0,
+    "field": "n_items",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "quantity": "items",
+    "scale": "full",
+    "tolerance": 0.05
+   },
+   {
+    "dev_max": 0.02,
+    "dev_mean": 0.04333333,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "1296.2 (1293.6 to 1299.5)",
+    "evidence_max": 1299.48,
+    "evidence_mean": 1296.156667,
+    "evidence_min": 1293.6,
+    "field": "wall_s",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "wall s",
+    "scale": "full",
+    "tolerance": 0.1
+   },
+   {
+    "dev_max": 1.5e-05,
+    "dev_mean": 1.867e-05,
+    "dev_min": 4e-05,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.7417 (0.7362 to 0.7456)",
+    "evidence_max": 0.745615,
+    "evidence_mean": 0.741719,
+    "evidence_min": 0.73624,
+    "field": "utilisation",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation",
+    "scale": "full",
+    "tolerance": 0.00010421
+   },
+   {
+    "dev_max": 0.0,
+    "dev_mean": 3.333e-05,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.7827 (0.7762 to 0.7860)",
+    "evidence_max": 0.786,
+    "evidence_mean": 0.782667,
+    "evidence_min": 0.7762,
+    "field": "utilisation_steady_first_half",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation (steady)",
+    "scale": "full",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_max": 4.7e-05,
+    "dev_mean": 1.567e-05,
+    "dev_min": 4.1e-05,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.3736 (0.3727 to 0.3744)",
+    "evidence_max": 0.374353,
+    "evidence_mean": 0.373616,
+    "evidence_min": 0.372659,
+    "field": "effective_efficiency",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "effective efficiency",
+    "scale": "full",
+    "tolerance": 0.00011689
+   },
+   {
+    "dev_max": 0.034168,
+    "dev_mean": 0.03843633,
+    "dev_min": 0.035258,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "62.6 (62.6 to 62.7)",
+    "evidence_max": 62.734168,
+    "evidence_mean": 62.638436,
+    "evidence_min": 62.564742,
+    "field": "waste_pct_of_allocated",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "waste pct of allocated",
+    "scale": "full",
+    "tolerance": 0.05563429
+   },
+   {
+    "dev_max": 0.000359,
+    "dev_mean": 0.00215167,
+    "dev_min": 0.002539,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "5.98 (5.96 to 5.99)",
+    "evidence_max": 5.989641,
+    "evidence_mean": 5.977848,
+    "evidence_min": 5.962539,
+    "field": "speedup_vs_single_domain",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "speed-up vs 1 domain",
+    "scale": "full",
+    "tolerance": 0.01027016
+   },
+   {
+    "dev_max": 0.0001,
+    "dev_mean": 0.0002,
+    "dev_min": 0.0005,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.018 (0.017 to 0.020)",
+    "evidence_max": 0.0201,
+    "evidence_mean": 0.0182,
+    "evidence_min": 0.0165,
+    "field": "idle_slot_fraction",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "idle-slot frac",
+    "scale": "full",
+    "tolerance": 0.0005
+   },
+   {
+    "dev_max": 0.0002,
+    "dev_mean": 0.00023333,
+    "dev_min": 0.0003,
+    "doc": "docs/hybrid_scale.md",
+    "doc_cell": "0.226 (0.222 to 0.233)",
+    "evidence_max": 0.2332,
+    "evidence_mean": 0.225767,
+    "evidence_min": 0.2217,
+    "field": "underused_fraction",
+    "group": "hyb_scale1",
+    "line": 177,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "under-used frac",
+    "scale": "full",
+    "tolerance": 0.0005
+   },
+   {
+    "dev_max": 5e-06,
+    "dev_mean": 2.2e-05,
+    "dev_min": 5.1e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.6356 (0.6334 to 0.6377)",
+    "evidence_max": 0.637705,
+    "evidence_mean": 0.635578,
+    "evidence_min": 0.633451,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation (whole run)",
+    "scale": "small",
+    "tolerance": 0.00011413
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7627",
+    "evidence_max": 0.7671,
+    "evidence_mean": 0.7627,
+    "evidence_min": 0.7583,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "quantity": "utilisation (steady window)",
+    "scale": "small",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 3.45e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3794",
+    "evidence_max": 0.379644,
+    "evidence_mean": 0.379435,
+    "evidence_min": 0.379225,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "quantity": "effective efficiency",
+    "scale": "small",
+    "tolerance": 0.00011389
+   },
+   {
+    "dev_max": 1.6e-05,
+    "dev_mean": 8.25e-05,
+    "dev_min": 4.9e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.6794 (0.6731 to 0.6858)",
+    "evidence_max": 0.685816,
+    "evidence_mean": 0.679482,
+    "evidence_min": 0.673149,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation (whole run)",
+    "scale": "medium",
+    "tolerance": 0.00011029
+   },
+   {
+    "dev_mean": 5e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7561",
+    "evidence_max": 0.763,
+    "evidence_mean": 0.75615,
+    "evidence_min": 0.7493,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "quantity": "utilisation (steady window)",
+    "scale": "medium",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_max": 3.2e-05,
+    "dev_mean": 1.5e-05,
+    "dev_min": 2e-06,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3680 (0.3530 to 0.3830)",
+    "evidence_max": 0.382968,
+    "evidence_mean": 0.367985,
+    "evidence_min": 0.353002,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "effective efficiency",
+    "scale": "medium",
+    "tolerance": 0.00104349
+   },
+   {
+    "dev_max": 3.6e-05,
+    "dev_mean": 8.6e-05,
+    "dev_min": 3.6e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7319 (0.7209 to 0.7430)",
+    "evidence_max": 0.743036,
+    "evidence_mean": 0.731986,
+    "evidence_min": 0.720936,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation (whole run)",
+    "scale": "full",
+    "tolerance": 0.00055556
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7774",
+    "evidence_max": 0.7793,
+    "evidence_mean": 0.7774,
+    "evidence_min": 0.7755,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "quantity": "utilisation (steady window)",
+    "scale": "full",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_max": 2.7e-05,
+    "dev_mean": 7.45e-05,
+    "dev_min": 2.2e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3841 (0.3793 to 0.3888)",
+    "evidence_max": 0.388773,
+    "evidence_mean": 0.384026,
+    "evidence_min": 0.379278,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 22,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "effective efficiency",
+    "scale": "full",
+    "tolerance": 0.00010517
+   },
+   {
+    "dev_max": 5e-06,
+    "dev_mean": 2.2e-05,
+    "dev_min": 5.1e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.6356 (0.6334 to 0.6377)",
+    "evidence_max": 0.637705,
+    "evidence_mean": 0.635578,
+    "evidence_min": 0.633451,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "small",
+    "tolerance": 0.00011413
+   },
+   {
+    "dev_max": 0.0,
+    "dev_mean": 0.0,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7627 (0.7583 to 0.7671)",
+    "evidence_max": 0.7671,
+    "evidence_mean": 0.7627,
+    "evidence_min": 0.7583,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, steady window",
+    "scale": "small",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_max": 4.4e-05,
+    "dev_mean": 3.45e-05,
+    "dev_min": 2.5e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3794 (0.3792 to 0.3796)",
+    "evidence_max": 0.379644,
+    "evidence_mean": 0.379435,
+    "evidence_min": 0.379225,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "effective efficiency",
+    "scale": "small",
+    "tolerance": 0.00011389
+   },
+   {
+    "dev_max": 0.002643,
+    "dev_mean": 0.003611,
+    "dev_min": 0.004579,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "62.06 (62.04 to 62.08)",
+    "evidence_max": 62.077357,
+    "evidence_mean": 62.056389,
+    "evidence_min": 62.035421,
+    "field": "waste_pct_of_allocated",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "waste, % of allocated",
+    "scale": "small",
+    "tolerance": 0.0122638
+   },
+   {
+    "dev_max": 0.02,
+    "dev_mean": 0.02,
+    "dev_min": 0.02,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "361.9 (361.7 to 362.1)",
+    "evidence_max": 362.12,
+    "evidence_mean": 361.92,
+    "evidence_min": 361.72,
+    "field": "wall_s",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "wall s per round",
+    "scale": "small",
+    "tolerance": 0.055
+   },
+   {
+    "dev_max": 1.6e-05,
+    "dev_mean": 8.25e-05,
+    "dev_min": 4.9e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.6794 (0.6731 to 0.6858)",
+    "evidence_max": 0.685816,
+    "evidence_mean": 0.679482,
+    "evidence_min": 0.673149,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "medium",
+    "tolerance": 0.00011029
+   },
+   {
+    "dev_max": 0.0,
+    "dev_mean": 5e-05,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7561 (0.7493 to 0.7630)",
+    "evidence_max": 0.763,
+    "evidence_mean": 0.75615,
+    "evidence_min": 0.7493,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, steady window",
+    "scale": "medium",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_max": 3.2e-05,
+    "dev_mean": 1.5e-05,
+    "dev_min": 2e-06,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3680 (0.3530 to 0.3830)",
+    "evidence_max": 0.382968,
+    "evidence_mean": 0.367985,
+    "evidence_min": 0.353002,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "effective efficiency",
+    "scale": "medium",
+    "tolerance": 0.00104349
+   },
+   {
+    "dev_max": 0.000138,
+    "dev_mean": 0.001527,
+    "dev_min": 0.003192,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "63.20 (61.70 to 64.70)",
+    "evidence_max": 64.699862,
+    "evidence_mean": 63.201527,
+    "evidence_min": 61.703192,
+    "field": "waste_pct_of_allocated",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "waste, % of allocated",
+    "scale": "medium",
+    "tolerance": 0.10159669
+   },
+   {
+    "dev_max": 0.02,
+    "dev_mean": 0.04,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "533.9 (512.2 to 555.7)",
+    "evidence_max": 555.68,
+    "evidence_mean": 533.94,
+    "evidence_min": 512.2,
+    "field": "wall_s",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "wall s per round",
+    "scale": "medium",
+    "tolerance": 0.1
+   },
+   {
+    "dev_max": 3.6e-05,
+    "dev_mean": 8.6e-05,
+    "dev_min": 3.6e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7319 (0.7209 to 0.7430)",
+    "evidence_max": 0.743036,
+    "evidence_mean": 0.731986,
+    "evidence_min": 0.720936,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "full",
+    "tolerance": 0.00055556
+   },
+   {
+    "dev_max": 0.0,
+    "dev_mean": 0.0,
+    "dev_min": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7774 (0.7755 to 0.7793)",
+    "evidence_max": 0.7793,
+    "evidence_mean": 0.7774,
+    "evidence_min": 0.7755,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, steady window",
+    "scale": "full",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_max": 2.7e-05,
+    "dev_mean": 7.45e-05,
+    "dev_min": 2.2e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3841 (0.3793 to 0.3888)",
+    "evidence_max": 0.388773,
+    "evidence_mean": 0.384026,
+    "evidence_min": 0.379278,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "effective efficiency",
+    "scale": "full",
+    "tolerance": 0.00010517
+   },
+   {
+    "dev_max": 0.002334,
+    "dev_mean": 0.002448,
+    "dev_min": 0.00277,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "61.60 (61.12 to 62.07)",
+    "evidence_max": 62.072334,
+    "evidence_mean": 61.597552,
+    "evidence_min": 61.12277,
+    "field": "waste_pct_of_allocated",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "waste, % of allocated",
+    "scale": "full",
+    "tolerance": 0.05583281
+   },
+   {
+    "dev_max": 0.04,
+    "dev_mean": 0.005,
+    "dev_min": 0.03,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "992.1 (979.8 to 1004.4)",
+    "evidence_max": 1004.36,
+    "evidence_mean": 992.095,
+    "evidence_min": 979.83,
+    "field": "wall_s",
+    "group": "fastbatch",
+    "line": 188,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "wall s per round",
+    "scale": "full",
+    "tolerance": 0.055
+   },
+   {
+    "dev_max": 5e-06,
+    "dev_mean": 2.2e-05,
+    "dev_min": 5.1e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.6356 (0.6334 to 0.6377)",
+    "evidence_max": 0.637705,
+    "evidence_mean": 0.635578,
+    "evidence_min": 0.633451,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "small",
+    "tolerance": 0.00011413
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7627",
+    "evidence_max": 0.7671,
+    "evidence_mean": 0.7627,
+    "evidence_min": 0.7583,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "utilisation, steady window",
+    "scale": "small",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 3.45e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3794",
+    "evidence_max": 0.379644,
+    "evidence_mean": 0.379435,
+    "evidence_min": 0.379225,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "effective efficiency",
+    "scale": "small",
+    "tolerance": 0.00011389
+   },
+   {
+    "dev_mean": 0.02,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "361.9",
+    "evidence_max": 362.12,
+    "evidence_mean": 361.92,
+    "evidence_min": 361.72,
+    "field": "wall_s",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "wall s per round",
+    "scale": "small",
+    "tolerance": 0.055
+   },
+   {
+    "dev_max": 2e-06,
+    "dev_mean": 4.267e-05,
+    "dev_min": 4.6e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.6806 (0.6717 to 0.6983)",
+    "evidence_max": 0.698302,
+    "evidence_mean": 0.680557,
+    "evidence_min": 0.671654,
+    "field": "utilisation",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "small",
+    "tolerance": 0.00011458
+   },
+   {
+    "dev_mean": 3.333e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7585",
+    "evidence_max": 0.7621,
+    "evidence_mean": 0.758467,
+    "evidence_min": 0.7564,
+    "field": "utilisation_steady_first_half",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "utilisation, steady window",
+    "scale": "small",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 9.33e-06,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3218",
+    "evidence_max": 0.325083,
+    "evidence_mean": 0.321809,
+    "evidence_min": 0.316048,
+    "field": "effective_efficiency",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "effective efficiency",
+    "scale": "small",
+    "tolerance": 0.00015337
+   },
+   {
+    "dev_mean": 0.04666667,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "366.9",
+    "evidence_max": 373.48,
+    "evidence_mean": 366.853333,
+    "evidence_min": 363.1,
+    "field": "wall_s",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "wall s per round",
+    "scale": "small",
+    "tolerance": 0.1
+   },
+   {
+    "dev_max": 1.6e-05,
+    "dev_mean": 8.25e-05,
+    "dev_min": 4.9e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.6794 (0.6731 to 0.6858)",
+    "evidence_max": 0.685816,
+    "evidence_mean": 0.679482,
+    "evidence_min": 0.673149,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "medium",
+    "tolerance": 0.00011029
+   },
+   {
+    "dev_mean": 5e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7561",
+    "evidence_max": 0.763,
+    "evidence_mean": 0.75615,
+    "evidence_min": 0.7493,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "utilisation, steady window",
+    "scale": "medium",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 1.5e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3680",
+    "evidence_max": 0.382968,
+    "evidence_mean": 0.367985,
+    "evidence_min": 0.353002,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "effective efficiency",
+    "scale": "medium",
+    "tolerance": 0.00104349
+   },
+   {
+    "dev_mean": 0.04,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "533.9",
+    "evidence_max": 555.68,
+    "evidence_mean": 533.94,
+    "evidence_min": 512.2,
+    "field": "wall_s",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "wall s per round",
+    "scale": "medium",
+    "tolerance": 0.1
+   },
+   {
+    "dev_max": 2e-05,
+    "dev_mean": 1.433e-05,
+    "dev_min": 1.5e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.6903 (0.6593 to 0.7148)",
+    "evidence_max": 0.71478,
+    "evidence_mean": 0.690314,
+    "evidence_min": 0.659285,
+    "field": "utilisation",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "medium",
+    "tolerance": 0.0001078
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7601",
+    "evidence_max": 0.764,
+    "evidence_mean": 0.7601,
+    "evidence_min": 0.758,
+    "field": "utilisation_steady_first_half",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "utilisation, steady window",
+    "scale": "medium",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 3e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3343",
+    "evidence_max": 0.335738,
+    "evidence_mean": 0.33427,
+    "evidence_min": 0.33349,
+    "field": "effective_efficiency",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "effective efficiency",
+    "scale": "medium",
+    "tolerance": 0.00010704
+   },
+   {
+    "dev_mean": 0.04333333,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "685.3",
+    "evidence_max": 686.94,
+    "evidence_mean": 685.343333,
+    "evidence_min": 682.34,
+    "field": "wall_s",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "wall s per round",
+    "scale": "medium",
+    "tolerance": 0.055
+   },
+   {
+    "dev_max": 3.6e-05,
+    "dev_mean": 8.6e-05,
+    "dev_min": 3.6e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7319 (0.7209 to 0.7430)",
+    "evidence_max": 0.743036,
+    "evidence_mean": 0.731986,
+    "evidence_min": 0.720936,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "full",
+    "tolerance": 0.00055556
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7774",
+    "evidence_max": 0.7793,
+    "evidence_mean": 0.7774,
+    "evidence_min": 0.7755,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "utilisation, steady window",
+    "scale": "full",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 7.45e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3841",
+    "evidence_max": 0.388773,
+    "evidence_mean": 0.384026,
+    "evidence_min": 0.379278,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "effective efficiency",
+    "scale": "full",
+    "tolerance": 0.00010517
+   },
+   {
+    "dev_mean": 0.005,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "992.1",
+    "evidence_max": 1004.36,
+    "evidence_mean": 992.095,
+    "evidence_min": 979.83,
+    "field": "wall_s",
+    "group": "fastbatch",
+    "line": 200,
+    "ok": true,
+    "quantity": "wall s per round",
+    "scale": "full",
+    "tolerance": 0.055
+   },
+   {
+    "dev_max": 1.5e-05,
+    "dev_mean": 1.867e-05,
+    "dev_min": 4e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7417 (0.7362 to 0.7456)",
+    "evidence_max": 0.745615,
+    "evidence_mean": 0.741719,
+    "evidence_min": 0.73624,
+    "field": "utilisation",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "ok_max": true,
+    "ok_min": true,
+    "quantity": "utilisation, whole run",
+    "scale": "full",
+    "tolerance": 0.00010421
+   },
+   {
+    "dev_mean": 3.333e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7827",
+    "evidence_max": 0.786,
+    "evidence_mean": 0.782667,
+    "evidence_min": 0.7762,
+    "field": "utilisation_steady_first_half",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "utilisation, steady window",
+    "scale": "full",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 1.567e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.3736",
+    "evidence_max": 0.374353,
+    "evidence_mean": 0.373616,
+    "evidence_min": 0.372659,
+    "field": "effective_efficiency",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "effective efficiency",
+    "scale": "full",
+    "tolerance": 0.00011689
+   },
+   {
+    "dev_mean": 0.04333333,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "1296.2",
+    "evidence_max": 1299.48,
+    "evidence_mean": 1296.156667,
+    "evidence_min": 1293.6,
+    "field": "wall_s",
+    "group": "hyb_scale1",
+    "line": 200,
+    "ok": true,
+    "quantity": "wall s per round",
+    "scale": "full",
+    "tolerance": 0.1
+   },
+   {
+    "dev_mean": 3.9e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7504",
+    "evidence_max": 0.750439,
+    "evidence_mean": 0.750439,
+    "evidence_min": 0.750439,
+    "field": "utilisation",
+    "group": "fastbatch",
+    "line": 328,
+    "ok": true,
+    "quantity": "utilisation, whole run",
+    "scale": "over",
+    "tolerance": 0.00010147
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.7801",
+    "evidence_max": 0.7801,
+    "evidence_mean": 0.7801,
+    "evidence_min": 0.7801,
+    "field": "utilisation_steady_first_half",
+    "group": "fastbatch",
+    "line": 328,
+    "ok": true,
+    "quantity": "utilisation, steady window (first half)",
+    "scale": "over",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 1.9e-05,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.4487",
+    "evidence_max": 0.448719,
+    "evidence_mean": 0.448719,
+    "evidence_min": 0.448719,
+    "field": "effective_efficiency",
+    "group": "fastbatch",
+    "line": 328,
+    "ok": true,
+    "quantity": "effective efficiency",
+    "scale": "over",
+    "tolerance": 0.00010688
+   },
+   {
+    "dev_mean": 0.001929,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "55.13",
+    "evidence_max": 55.128071,
+    "evidence_mean": 55.128071,
+    "evidence_min": 55.128071,
+    "field": "waste_pct_of_allocated",
+    "group": "fastbatch",
+    "line": 328,
+    "ok": true,
+    "quantity": "waste, % of allocated",
+    "scale": "over",
+    "tolerance": 0.01021457
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "0.0071",
+    "evidence_max": 0.0071,
+    "evidence_mean": 0.0071,
+    "evidence_min": 0.0071,
+    "field": "idle_slot_fraction",
+    "group": "fastbatch",
+    "line": 328,
+    "ok": true,
+    "quantity": "idle-slot fraction",
+    "scale": "over",
+    "tolerance": 5e-05
+   },
+   {
+    "dev_mean": 0.0,
+    "doc": "docs/hybrid_scale_fastbatch.md",
+    "doc_cell": "3715.7",
+    "evidence_max": 3715.7,
+    "evidence_mean": 3715.7,
+    "evidence_min": 3715.7,
+    "field": "wall_s",
+    "group": "fastbatch",
+    "line": 328,
+    "ok": true,
+    "quantity": "wall s (one round)",
+    "scale": "over",
+    "tolerance": 0.1
+   }
+  ],
+  "n": 81,
+  "n_not_reproduced": 0
+ },
+ "evidence_globs": [
+  "docs/evidence/hyb_scale1/*_metrics.json",
+  "docs/evidence/hyb_scale_fastbatch/*_metrics.json"
+ ],
+ "files": [
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.984279,
+     "mean": 0.984279,
+     "min": 0.984279,
+     "n": 1,
+     "tol": 0.00209521
+    },
+    "idle_slot_fraction": {
+     "max": 0.101,
+     "mean": 0.101,
+     "min": 0.101,
+     "n": 1,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 5,
+     "mean": 5.0,
+     "min": 5,
+     "n": 1,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 1.968558,
+     "mean": 1.968558,
+     "min": 1.968558,
+     "n": 1,
+     "tol": 0.00459042
+    },
+    "underused_fraction": {
+     "max": 0.8707,
+     "mean": 0.8707,
+     "min": 0.8707,
+     "n": 1,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.03413,
+     "mean": 0.03413,
+     "min": 0.03413,
+     "n": 1,
+     "tol": 0.00226473
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.0223,
+     "mean": 0.0223,
+     "min": 0.0223,
+     "n": 1,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 14.63,
+     "mean": 14.63,
+     "min": 14.63,
+     "n": 1,
+     "tol": 0.005
+    },
+    "waste_pct_of_allocated": {
+     "max": 1.706485,
+     "mean": 1.706485,
+     "min": 1.706485,
+     "n": 1,
+     "tol": 0.34920902
+    }
+   },
+   "batch": null,
+   "group": "hyb_scale1",
+   "is_smoke": true,
+   "n_rounds": 1,
+   "node": {
+    "cores_per_domain": 32,
+    "n_domains": 1,
+    "slots_per_domain": 1
+   },
+   "node_meminfo_total_gb": null,
+   "note": "Container smoke test of the orchestrator, the sampler and the analysis (2 threads per item, no domain binding, tiny items). Not a measurement: the ledger numbers below are meaningless, they only show that the pipeline runs end to end.",
+   "path": "docs/evidence/hyb_scale1/container_smoke_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 29.26,
+       "stored": 29.3,
+       "tolerance": 0.11
+      },
+      "baseline_slack": {
+       "dev": 0.026875,
+       "ok": true,
+       "recomputed": 27.826875,
+       "stored": 27.8,
+       "tolerance": 0.1021875
+      },
+      "effective_efficiency": {
+       "dev": 2.112e-05,
+       "ok": true,
+       "recomputed": 0.984279,
+       "stored": 0.9843,
+       "tolerance": 0.00209521
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 28.3,
+       "stored": 28.3,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.026875,
+       "ok": true,
+       "recomputed": 0.026875,
+       "stored": -0.0,
+       "tolerance": 0.1021875
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00044224,
+       "ok": true,
+       "recomputed": 1.968558,
+       "stored": 1.969,
+       "tolerance": 0.00459042
+      },
+      "t_serial_list_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 28.8,
+       "stored": 28.8,
+       "tolerance": 0.35
+      },
+      "utilisation": {
+       "dev": 0.00112969,
+       "ok": true,
+       "recomputed": 0.03413,
+       "stored": 0.033,
+       "tolerance": 0.00226473
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 14.63,
+       "stored": 14.63,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 0.5,
+       "stored": 0.5,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.13648464,
+       "ok": true,
+       "recomputed": 1.706485,
+       "stored": 1.57,
+       "tolerance": 0.34920902
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 0.5,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 56.15375,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 55.65375,
+      "components_sum_over_waste_ratio": 112.3075,
+      "documented_idle_plus_interference_domain_s": 28.326875,
+      "documented_idle_plus_interference_minus_waste_domain_s": 27.826875,
+      "two_baseline_slack_domain_s": 55.65375,
+      "waste_domain_s": 0.5
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 0.5,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 56.1,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 55.6,
+      "components_sum_over_waste_ratio": 112.2,
+      "documented_idle_plus_interference_domain_s": 28.3,
+      "documented_idle_plus_interference_minus_waste_domain_s": 27.8,
+      "two_baseline_slack_domain_s": 55.6,
+      "waste_domain_s": 0.5
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 1.7065,
+      "components_sum": 191.651,
+      "documented_idle_plus_interference": 96.6788,
+      "waste_column": 1.7065
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": -27.8,
+      "idle": 28.3
+     },
+     "diagnostics": {
+      "class_over_rusage": 0.965625,
+      "cpu_from_class_table_s": 30.9,
+      "cpu_rusage_s": 32.0,
+      "cpu_sampler_s": 24.52,
+      "gap_domain_s": -0.0344,
+      "gap_pct_of_allocated": -0.1173,
+      "minimal_items_combination": null,
+      "minimal_items_without_cpu_record": null,
+      "sampler_over_class": 0.793528,
+      "sampler_over_rusage": 0.76625,
+      "sampler_window_over_wall": 1.6165,
+      "sampler_window_s_est": 23.65,
+      "utilisation_from_class_table": 0.032956,
+      "utilisation_sampled": 0.0162
+     },
+     "idle_slot_fraction": 0.101,
+     "n_items": 5,
+     "n_ok": 5,
+     "node_domains": {
+      "declared": 1,
+      "implied_by_allocated_over_wall": 2.0027,
+      "mismatch": true,
+      "used": 2
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.8707,
+     "utilisation_steady_first_half": 0.0223,
+     "wall_s": 14.63
+    }
+   ],
+   "scale": "container_smoke"
+  },
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.242165,
+     "mean": 0.24147166666666664,
+     "min": 0.24069,
+     "n": 3,
+     "tol": 5.849e-05
+    },
+    "idle_slot_fraction": {
+     "max": 0.2552,
+     "mean": 0.24983333333333332,
+     "min": 0.2461,
+     "n": 3,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 73,
+     "mean": 73.0,
+     "min": 73,
+     "n": 3,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 3.874636,
+     "mean": 3.863545333333333,
+     "min": 3.851046,
+     "n": 3,
+     "tol": 0.00063576
+    },
+    "underused_fraction": {
+     "max": 0.1676,
+     "mean": 0.1662,
+     "min": 0.1649,
+     "n": 3,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.578786,
+     "mean": 0.5759930000000001,
+     "min": 0.571451,
+     "n": 3,
+     "tol": 5.965e-05
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.6761,
+     "mean": 0.6742333333333334,
+     "min": 0.6715,
+     "n": 3,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 514.12,
+     "mean": 512.4599999999999,
+     "min": 510.99,
+     "n": 3,
+     "tol": 0.005
+    },
+    "waste_pct_of_allocated": {
+     "max": 75.930901,
+     "mean": 75.852763,
+     "min": 75.78341,
+     "n": 3,
+     "tol": 0.00668658
+    }
+   },
+   "batch": null,
+   "group": "hyb_scale1",
+   "is_smoke": false,
+   "n_rounds": 3,
+   "node": {
+    "cores_per_domain": 37,
+    "n_domains": 16,
+    "slots_per_domain": 3
+   },
+   "node_meminfo_total_gb": null,
+   "note": "Design round 1 (first list: 130 forward items of 320 steps, AD at L=60, forward tail items at L=60). One AD item per round was killed by the kernel (peak RSS 13.3 GB per AD item, 8.5 GB per forward item, three items of mixed type on one 32 GB domain); design round 2 adds memory-aware admission. The analysis of this file was re-run on the fetched run directory with the final analysis script.",
+   "path": "docs/evidence/hyb_scale1/design1_small_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 8225.92,
+       "stored": 8225.9,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.00135135,
+       "ok": true,
+       "recomputed": 442.698649,
+       "stored": 442.7,
+       "tolerance": 0.12810811
+      },
+      "effective_efficiency": {
+       "dev": 9.6e-06,
+       "ok": true,
+       "recomputed": 0.24069,
+       "stored": 0.2407,
+       "tolerance": 5.842e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 3525.2,
+       "stored": 3525.2,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.00135135,
+       "ok": true,
+       "recomputed": 3163.498649,
+       "stored": 3163.5,
+       "tolerance": 0.12810811
+      },
+      "speedup_vs_single_domain": {
+       "dev": 4.645e-05,
+       "ok": true,
+       "recomputed": 3.851046,
+       "stored": 3.851,
+       "tolerance": 0.00063471
+      },
+      "t_serial_list_s": {
+       "dev": 0.03666667,
+       "ok": true,
+       "recomputed": 1979.936667,
+       "stored": 1979.9,
+       "tolerance": 0.22166667
+      },
+      "utilisation": {
+       "dev": 4.885e-05,
+       "ok": true,
+       "recomputed": 0.571451,
+       "stored": 0.5715,
+       "tolerance": 5.955e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 514.12,
+       "stored": 514.12,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 6246.0,
+       "stored": 6246.0,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00090118,
+       "ok": true,
+       "recomputed": 75.930901,
+       "stored": 75.93,
+       "tolerance": 0.00667721
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 6246.0,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 7131.397297,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 885.397297,
+      "components_sum_over_waste_ratio": 1.141754,
+      "documented_idle_plus_interference_domain_s": 6688.698649,
+      "documented_idle_plus_interference_minus_waste_domain_s": 442.698649,
+      "two_baseline_slack_domain_s": 885.397297,
+      "waste_domain_s": 6246.0
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 6246.0,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 7131.4,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 885.4,
+      "components_sum_over_waste_ratio": 1.141755,
+      "documented_idle_plus_interference_domain_s": 6688.7,
+      "documented_idle_plus_interference_minus_waste_domain_s": 442.7,
+      "two_baseline_slack_domain_s": 885.4,
+      "waste_domain_s": 6246.0
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 75.9309,
+      "components_sum": 86.6944,
+      "documented_idle_plus_interference": 81.3127,
+      "waste_column": 75.9309
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 2720.8,
+      "idle": 3525.2
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.016717,
+      "cpu_from_class_table_s": 176833.44,
+      "cpu_rusage_s": 173925.9,
+      "cpu_sampler_s": 176295.05,
+      "gap_domain_s": 78.5822,
+      "gap_pct_of_allocated": 0.9553,
+      "minimal_items_combination": {
+       "gemm_N4096": 5
+      },
+      "minimal_items_without_cpu_record": 5,
+      "sampler_over_class": 0.996955,
+      "sampler_over_rusage": 1.013622,
+      "sampler_window_over_wall": 0.9989,
+      "sampler_window_s_est": 513.53,
+      "utilisation_from_class_table": 0.581004,
+      "utilisation_sampled": 0.5799
+     },
+     "idle_slot_fraction": 0.2552,
+     "n_items": 73,
+     "n_ok": 72,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.1649,
+     "utilisation_steady_first_half": 0.6715,
+     "wall_s": 514.12
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 8196.32,
+       "stored": 8196.3,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.00135135,
+       "ok": true,
+       "recomputed": 442.698649,
+       "stored": 442.7,
+       "tolerance": 0.12810811
+      },
+      "effective_efficiency": {
+       "dev": 4.037e-05,
+       "ok": true,
+       "recomputed": 0.24156,
+       "stored": 0.2416,
+       "tolerance": 5.846e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 3452.4,
+       "stored": 3452.4,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.00135135,
+       "ok": true,
+       "recomputed": 3206.698649,
+       "stored": 3206.7,
+       "tolerance": 0.12810811
+      },
+      "speedup_vs_single_domain": {
+       "dev": 4.597e-05,
+       "ok": true,
+       "recomputed": 3.864954,
+       "stored": 3.865,
+       "tolerance": 0.00063533
+      },
+      "t_serial_list_s": {
+       "dev": 0.03666667,
+       "ok": true,
+       "recomputed": 1979.936667,
+       "stored": 1979.9,
+       "tolerance": 0.22166667
+      },
+      "utilisation": {
+       "dev": 1.445e-05,
+       "ok": true,
+       "recomputed": 0.578786,
+       "stored": 0.5788,
+       "tolerance": 5.963e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 512.27,
+       "stored": 512.27,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 6216.4,
+       "stored": 6216.4,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00397838,
+       "ok": true,
+       "recomputed": 75.843978,
+       "stored": 75.84,
+       "tolerance": 0.00668273
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 6216.4,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 7101.797297,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 885.397297,
+      "components_sum_over_waste_ratio": 1.142429,
+      "documented_idle_plus_interference_domain_s": 6659.098649,
+      "documented_idle_plus_interference_minus_waste_domain_s": 442.698649,
+      "two_baseline_slack_domain_s": 885.397297,
+      "waste_domain_s": 6216.4
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 6216.4,
+      "closure_residual_domain_s": -0.0,
+      "components_sum_domain_s": 7101.8,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 885.4,
+      "components_sum_over_waste_ratio": 1.14243,
+      "documented_idle_plus_interference_domain_s": 6659.1,
+      "documented_idle_plus_interference_minus_waste_domain_s": 442.7,
+      "two_baseline_slack_domain_s": 885.4,
+      "waste_domain_s": 6216.4
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 75.844,
+      "components_sum": 86.6464,
+      "documented_idle_plus_interference": 81.2452,
+      "waste_column": 75.844
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 2764.0,
+      "idle": 3452.4
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.009845,
+      "cpu_from_class_table_s": 177252.4,
+      "cpu_rusage_s": 175524.3,
+      "cpu_sampler_s": 176738.66,
+      "gap_domain_s": 46.7054,
+      "gap_pct_of_allocated": 0.5698,
+      "minimal_items_combination": {
+       "gemm_N4096": 3
+      },
+      "minimal_items_without_cpu_record": 3,
+      "sampler_over_class": 0.997102,
+      "sampler_over_rusage": 1.006918,
+      "sampler_window_over_wall": 0.9949,
+      "sampler_window_s_est": 509.64,
+      "utilisation_from_class_table": 0.584484,
+      "utilisation_sampled": 0.5858
+     },
+     "idle_slot_fraction": 0.2482,
+     "n_items": 73,
+     "n_ok": 72,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/1",
+     "round": 2,
+     "underused_fraction": 0.1661,
+     "utilisation_steady_first_half": 0.6751,
+     "wall_s": 512.27
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 8175.84,
+       "stored": 8175.8,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.00135135,
+       "ok": true,
+       "recomputed": 442.698649,
+       "stored": 442.7,
+       "tolerance": 0.12810811
+      },
+      "effective_efficiency": {
+       "dev": 3.528e-05,
+       "ok": true,
+       "recomputed": 0.242165,
+       "stored": 0.2422,
+       "tolerance": 5.849e-05
+      },
+      "idle": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 3452.3,
+       "stored": 3452.4,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.00135135,
+       "ok": true,
+       "recomputed": 3186.298649,
+       "stored": 3186.3,
+       "tolerance": 0.12810811
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00036449,
+       "ok": true,
+       "recomputed": 3.874636,
+       "stored": 3.875,
+       "tolerance": 0.00063576
+      },
+      "t_serial_list_s": {
+       "dev": 0.03666667,
+       "ok": true,
+       "recomputed": 1979.936667,
+       "stored": 1979.9,
+       "tolerance": 0.22166667
+      },
+      "utilisation": {
+       "dev": 4.163e-05,
+       "ok": true,
+       "recomputed": 0.577742,
+       "stored": 0.5777,
+       "tolerance": 5.965e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 510.99,
+       "stored": 510.99,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 6195.9,
+       "stored": 6195.9,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00340957,
+       "ok": true,
+       "recomputed": 75.78341,
+       "stored": 75.78,
+       "tolerance": 0.00668658
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 6195.9,
+      "closure_residual_domain_s": -0.0,
+      "components_sum_domain_s": 7081.297297,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 885.397297,
+      "components_sum_over_waste_ratio": 1.142901,
+      "documented_idle_plus_interference_domain_s": 6638.598649,
+      "documented_idle_plus_interference_minus_waste_domain_s": 442.698649,
+      "two_baseline_slack_domain_s": 885.397297,
+      "waste_domain_s": 6195.9
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 6196.0,
+      "closure_residual_domain_s": -0.1,
+      "components_sum_domain_s": 7081.4,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.1,
+      "components_sum_minus_waste_domain_s": 885.5,
+      "components_sum_over_waste_ratio": 1.142917,
+      "documented_idle_plus_interference_domain_s": 6638.7,
+      "documented_idle_plus_interference_minus_waste_domain_s": 442.8,
+      "two_baseline_slack_domain_s": 885.4,
+      "waste_domain_s": 6195.9
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 75.7834,
+      "components_sum": 86.6129,
+      "documented_idle_plus_interference": 81.1982,
+      "waste_column": 75.7834
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 2743.6,
+      "idle": 3452.3
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.017069,
+      "cpu_from_class_table_s": 177752.72,
+      "cpu_rusage_s": 174769.5,
+      "cpu_sampler_s": 177111.97,
+      "gap_domain_s": 80.6276,
+      "gap_pct_of_allocated": 0.9862,
+      "minimal_items_combination": {
+       "gemm_N4096": 5
+      },
+      "minimal_items_without_cpu_record": 5,
+      "sampler_over_class": 0.996395,
+      "sampler_over_rusage": 1.013403,
+      "sampler_window_over_wall": 0.9986,
+      "sampler_window_s_est": 510.28,
+      "utilisation_from_class_table": 0.587603,
+      "utilisation_sampled": 0.5863
+     },
+     "idle_slot_fraction": 0.2461,
+     "n_items": 73,
+     "n_ok": 72,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 15.9999,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/2",
+     "round": 3,
+     "underused_fraction": 0.1676,
+     "utilisation_steady_first_half": 0.6761,
+     "wall_s": 510.99
+    }
+   ],
+   "scale": "small"
+  },
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.374353,
+     "mean": 0.3736156666666666,
+     "min": 0.372659,
+     "n": 3,
+     "tol": 6.689e-05
+    },
+    "idle_slot_fraction": {
+     "max": 0.0201,
+     "mean": 0.018199999999999997,
+     "min": 0.0165,
+     "n": 3,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 316,
+     "mean": 316.0,
+     "min": 316,
+     "n": 3,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 5.989641,
+     "mean": 5.977848333333333,
+     "min": 5.962539,
+     "n": 3,
+     "tol": 0.00527016
+    },
+    "underused_fraction": {
+     "max": 0.2332,
+     "mean": 0.22576666666666667,
+     "min": 0.2217,
+     "n": 3,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.745615,
+     "mean": 0.7417186666666667,
+     "min": 0.73624,
+     "n": 3,
+     "tol": 5.421e-05
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.786,
+     "mean": 0.7826666666666666,
+     "min": 0.7762,
+     "n": 3,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 1299.48,
+     "mean": 1296.1566666666665,
+     "min": 1293.6,
+     "n": 3,
+     "tol": 0.05
+    },
+    "waste_pct_of_allocated": {
+     "max": 62.734168,
+     "mean": 62.63843633333334,
+     "min": 62.564742,
+     "n": 3,
+     "tol": 0.00563429
+    }
+   },
+   "batch": null,
+   "group": "hyb_scale1",
+   "is_smoke": false,
+   "n_rounds": 3,
+   "node": {
+    "cores_per_domain": 37,
+    "n_domains": 16,
+    "slots_per_domain": 3
+   },
+   "node_meminfo_total_gb": null,
+   "note": null,
+   "path": "docs/evidence/hyb_scale1/full_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 20791.68,
+       "stored": 20791.7,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.08540541,
+       "ok": true,
+       "recomputed": 2295.485405,
+       "stored": 2295.4,
+       "tolerance": 0.1427027
+      },
+      "effective_efficiency": {
+       "dev": 4.132e-05,
+       "ok": true,
+       "recomputed": 0.372659,
+       "stored": 0.3727,
+       "tolerance": 5.384e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 5289.1,
+       "stored": 5289.1,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.01459459,
+       "ok": true,
+       "recomputed": 10049.885405,
+       "stored": 10049.9,
+       "tolerance": 0.1427027
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00046114,
+       "ok": true,
+       "recomputed": 5.962539,
+       "stored": 5.963,
+       "tolerance": 0.00056142
+      },
+      "t_serial_list_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 7748.16,
+       "stored": 7748.2,
+       "tolerance": 0.62666667
+      },
+      "utilisation": {
+       "dev": 1.484e-05,
+       "ok": true,
+       "recomputed": 0.745615,
+       "stored": 0.7456,
+       "tolerance": 5.42e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 1299.48,
+       "stored": 1299.48,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 13043.5,
+       "stored": 13043.5,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00416796,
+       "ok": true,
+       "recomputed": 62.734168,
+       "stored": 62.73,
+       "tolerance": 0.00563182
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 13043.5,
+      "closure_residual_domain_s": -0.0,
+      "components_sum_domain_s": 17634.470811,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 4590.970811,
+      "components_sum_over_waste_ratio": 1.351974,
+      "documented_idle_plus_interference_domain_s": 15338.985405,
+      "documented_idle_plus_interference_minus_waste_domain_s": 2295.485405,
+      "two_baseline_slack_domain_s": 4590.970811,
+      "waste_domain_s": 13043.5
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 13043.6,
+      "closure_residual_domain_s": -0.1,
+      "components_sum_domain_s": 17634.4,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.1,
+      "components_sum_minus_waste_domain_s": 4590.9,
+      "components_sum_over_waste_ratio": 1.351968,
+      "documented_idle_plus_interference_domain_s": 15339.0,
+      "documented_idle_plus_interference_minus_waste_domain_s": 2295.5,
+      "two_baseline_slack_domain_s": 4590.8,
+      "waste_domain_s": 13043.5
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 62.7342,
+      "components_sum": 84.815,
+      "documented_idle_plus_interference": 73.7746,
+      "waste_column": 62.7342
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 7754.4,
+      "idle": 5289.1
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.011036,
+      "cpu_from_class_table_s": 579926.56,
+      "cpu_rusage_s": 573596.2,
+      "cpu_sampler_s": 578110.37,
+      "gap_domain_s": 171.0908,
+      "gap_pct_of_allocated": 0.8229,
+      "minimal_items_combination": {
+       "ad_L50_W4": 1,
+       "fwd_L90": 2,
+       "gemm_N4096": 1
+      },
+      "minimal_items_without_cpu_record": 4,
+      "sampler_over_class": 0.996868,
+      "sampler_over_rusage": 1.00787,
+      "sampler_window_over_wall": 1.0016,
+      "sampler_window_s_est": 1301.53,
+      "utilisation_from_class_table": 0.753844,
+      "utilisation_sampled": 0.7503
+     },
+     "idle_slot_fraction": 0.0165,
+     "n_items": 316,
+     "n_ok": 315,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.2332,
+     "utilisation_steady_first_half": 0.7762,
+     "wall_s": 1299.48
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 20726.24,
+       "stored": 20726.2,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.08540541,
+       "ok": true,
+       "recomputed": 2295.485405,
+       "stored": 2295.4,
+       "tolerance": 0.1427027
+      },
+      "effective_efficiency": {
+       "dev": 3.529e-05,
+       "ok": true,
+       "recomputed": 0.373835,
+       "stored": 0.3738,
+       "tolerance": 5.386e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 5320.4,
+       "stored": 5320.4,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.01459459,
+       "ok": true,
+       "recomputed": 9953.085405,
+       "stored": 9953.1,
+       "tolerance": 0.1427027
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00036469,
+       "ok": true,
+       "recomputed": 5.981365,
+       "stored": 5.981,
+       "tolerance": 0.00056169
+      },
+      "t_serial_list_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 7748.16,
+       "stored": 7748.2,
+       "tolerance": 0.62666667
+      },
+      "utilisation": {
+       "dev": 7.5e-07,
+       "ok": true,
+       "recomputed": 0.743301,
+       "stored": 0.7433,
+       "tolerance": 5.421e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 1295.39,
+       "stored": 1295.39,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 12978.0,
+       "stored": 12978.1,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00360143,
+       "ok": true,
+       "recomputed": 62.616399,
+       "stored": 62.62,
+       "tolerance": 0.00563354
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 12978.0,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 17568.970811,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 4590.970811,
+      "components_sum_over_waste_ratio": 1.35375,
+      "documented_idle_plus_interference_domain_s": 15273.485405,
+      "documented_idle_plus_interference_minus_waste_domain_s": 2295.485405,
+      "two_baseline_slack_domain_s": 4590.970811,
+      "waste_domain_s": 12978.0
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 12978.1,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 17568.9,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 4590.8,
+      "components_sum_over_waste_ratio": 1.353734,
+      "documented_idle_plus_interference_domain_s": 15273.5,
+      "documented_idle_plus_interference_minus_waste_domain_s": 2295.4,
+      "two_baseline_slack_domain_s": 4590.8,
+      "waste_domain_s": 12978.1
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 62.6164,
+      "components_sum": 84.767,
+      "documented_idle_plus_interference": 73.6917,
+      "waste_column": 62.6164
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 7657.6,
+      "idle": 5320.4
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.01973,
+      "cpu_from_class_table_s": 581260.88,
+      "cpu_rusage_s": 570014.6,
+      "cpu_sampler_s": 580356.49,
+      "gap_domain_s": 303.9535,
+      "gap_pct_of_allocated": 1.4665,
+      "minimal_items_combination": {
+       "ad_L50_W1": 1,
+       "ad_L50_W4": 3,
+       "fwd_L90": 3,
+       "gemm_N4096": 4
+      },
+      "minimal_items_without_cpu_record": 11,
+      "sampler_over_class": 0.998444,
+      "sampler_over_rusage": 1.018143,
+      "sampler_window_over_wall": 0.9981,
+      "sampler_window_s_est": 1292.97,
+      "utilisation_from_class_table": 0.757966,
+      "utilisation_sampled": 0.7582
+     },
+     "idle_slot_fraction": 0.0201,
+     "n_items": 316,
+     "n_ok": 316,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/1",
+     "round": 2,
+     "underused_fraction": 0.2217,
+     "utilisation_steady_first_half": 0.786,
+     "wall_s": 1295.39
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 20697.6,
+       "stored": 20697.6,
+       "tolerance": 0.9
+      },
+      "baseline_slack": {
+       "dev": 0.08540541,
+       "ok": true,
+       "recomputed": 2295.485405,
+       "stored": 2295.4,
+       "tolerance": 0.1427027
+      },
+      "effective_efficiency": {
+       "dev": 4.742e-05,
+       "ok": true,
+       "recomputed": 0.374353,
+       "stored": 0.3744,
+       "tolerance": 6.689e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 5459.2,
+       "stored": 5459.2,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.01459459,
+       "ok": true,
+       "recomputed": 9785.685405,
+       "stored": 9785.7,
+       "tolerance": 0.1427027
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00035869,
+       "ok": true,
+       "recomputed": 5.989641,
+       "stored": 5.99,
+       "tolerance": 0.00527016
+      },
+      "t_serial_list_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 7748.16,
+       "stored": 7748.2,
+       "tolerance": 0.62666667
+      },
+      "utilisation": {
+       "dev": 3.995e-05,
+       "ok": true,
+       "recomputed": 0.73624,
+       "stored": 0.7362,
+       "tolerance": 5.419e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 1293.6,
+       "stored": 1293.6,
+       "tolerance": 0.05
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 12949.4,
+       "stored": 12949.4,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00474181,
+       "ok": true,
+       "recomputed": 62.564742,
+       "stored": 62.56,
+       "tolerance": 0.00563429
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 12949.4,
+      "closure_residual_domain_s": -0.0,
+      "components_sum_domain_s": 17540.370811,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 4590.970811,
+      "components_sum_over_waste_ratio": 1.354532,
+      "documented_idle_plus_interference_domain_s": 15244.885405,
+      "documented_idle_plus_interference_minus_waste_domain_s": 2295.485405,
+      "two_baseline_slack_domain_s": 4590.970811,
+      "waste_domain_s": 12949.4
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 12949.5,
+      "closure_residual_domain_s": -0.1,
+      "components_sum_domain_s": 17540.3,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.1,
+      "components_sum_minus_waste_domain_s": 4590.9,
+      "components_sum_over_waste_ratio": 1.354526,
+      "documented_idle_plus_interference_domain_s": 15244.9,
+      "documented_idle_plus_interference_minus_waste_domain_s": 2295.5,
+      "two_baseline_slack_domain_s": 4590.8,
+      "waste_domain_s": 12949.4
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 62.5647,
+      "components_sum": 84.7459,
+      "documented_idle_plus_interference": 73.6553,
+      "waste_column": 62.5647
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 7490.2,
+      "idle": 5459.2
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.032826,
+      "cpu_from_class_table_s": 582328.84,
+      "cpu_rusage_s": 563820.8,
+      "cpu_sampler_s": 581060.32,
+      "gap_domain_s": 500.2173,
+      "gap_pct_of_allocated": 2.4168,
+      "minimal_items_combination": {
+       "fwd_L90": 6,
+       "fwd_L90s": 2,
+       "gemm_N4096": 2
+      },
+      "minimal_items_without_cpu_record": 10,
+      "sampler_over_class": 0.997822,
+      "sampler_over_rusage": 1.030576,
+      "sampler_window_over_wall": 0.9989,
+      "sampler_window_s_est": 1292.15,
+      "utilisation_from_class_table": 0.760408,
+      "utilisation_sampled": 0.7596
+     },
+     "idle_slot_fraction": 0.018,
+     "n_items": 316,
+     "n_ok": 316,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/2",
+     "round": 3,
+     "underused_fraction": 0.2224,
+     "utilisation_steady_first_half": 0.7858,
+     "wall_s": 1293.6
+    }
+   ],
+   "scale": "full"
+  },
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.335738,
+     "mean": 0.33427,
+     "min": 0.33349,
+     "n": 3,
+     "tol": 5.704e-05
+    },
+    "idle_slot_fraction": {
+     "max": 0.0665,
+     "mean": 0.06480000000000001,
+     "min": 0.0639,
+     "n": 3,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 158,
+     "mean": 158.0,
+     "min": 158,
+     "n": 3,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 5.371809,
+     "mean": 5.348319666666666,
+     "min": 5.335837,
+     "n": 3,
+     "tol": 0.00061264
+    },
+    "underused_fraction": {
+     "max": 0.2118,
+     "mean": 0.20926666666666668,
+     "min": 0.2073,
+     "n": 3,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.71478,
+     "mean": 0.6903143333333333,
+     "min": 0.659285,
+     "n": 3,
+     "tol": 5.78e-05
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.764,
+     "mean": 0.7601,
+     "min": 0.758,
+     "n": 3,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 686.94,
+     "mean": 685.3433333333334,
+     "min": 682.34,
+     "n": 3,
+     "tol": 0.005
+    },
+    "waste_pct_of_allocated": {
+     "max": 66.650896,
+     "mean": 66.57291966666666,
+     "min": 66.426072,
+     "n": 3,
+     "tol": 0.00622019
+    }
+   },
+   "batch": null,
+   "group": "hyb_scale1",
+   "is_smoke": false,
+   "n_rounds": 3,
+   "node": {
+    "cores_per_domain": 37,
+    "n_domains": 16,
+    "slots_per_domain": 3
+   },
+   "node_meminfo_total_gb": null,
+   "note": null,
+   "path": "docs/evidence/hyb_scale1/medium_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 10991.04,
+       "stored": 10991.0,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.06324324,
+       "ok": true,
+       "recomputed": 1084.863243,
+       "stored": 1084.8,
+       "tolerance": 0.13108108
+      },
+      "effective_efficiency": {
+       "dev": 1.018e-05,
+       "ok": true,
+       "recomputed": 0.33349,
+       "stored": 0.3335,
+       "tolerance": 5.698e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 3744.8,
+       "stored": 3744.8,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.03675676,
+       "ok": true,
+       "recomputed": 4665.663243,
+       "stored": 4665.7,
+       "tolerance": 0.13108108
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00016281,
+       "ok": true,
+       "recomputed": 5.335837,
+       "stored": 5.336,
+       "tolerance": 0.00061162
+      },
+      "t_serial_list_s": {
+       "dev": 0.02666667,
+       "ok": true,
+       "recomputed": 3665.373333,
+       "stored": 3665.4,
+       "tolerance": 1.80333333
+      },
+      "utilisation": {
+       "dev": 1.513e-05,
+       "ok": true,
+       "recomputed": 0.659285,
+       "stored": 0.6593,
+       "tolerance": 5.755e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 686.94,
+       "stored": 686.94,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 7325.6,
+       "stored": 7325.7,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00089619,
+       "ok": true,
+       "recomputed": 66.650896,
+       "stored": 66.65,
+       "tolerance": 0.00621304
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 7325.6,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 9495.326486,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 2169.726486,
+      "components_sum_over_waste_ratio": 1.296184,
+      "documented_idle_plus_interference_domain_s": 8410.463243,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1084.863243,
+      "two_baseline_slack_domain_s": 2169.726486,
+      "waste_domain_s": 7325.6
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 7325.7,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 9495.3,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 2169.6,
+      "components_sum_over_waste_ratio": 1.296163,
+      "documented_idle_plus_interference_domain_s": 8410.5,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1084.8,
+      "two_baseline_slack_domain_s": 2169.6,
+      "waste_domain_s": 7325.7
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 66.6509,
+      "components_sum": 86.3918,
+      "documented_idle_plus_interference": 76.5214,
+      "waste_column": 66.6509
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 3580.8,
+      "idle": 3744.8
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.09159,
+      "cpu_from_class_table_s": 292665.56,
+      "cpu_rusage_s": 268109.4,
+      "cpu_sampler_s": 292658.33,
+      "gap_domain_s": 663.68,
+      "gap_pct_of_allocated": 6.0384,
+      "minimal_items_combination": {
+       "fwd_L90": 9
+      },
+      "minimal_items_without_cpu_record": 9,
+      "sampler_over_class": 0.999975,
+      "sampler_over_rusage": 1.091563,
+      "sampler_window_over_wall": 0.9972,
+      "sampler_window_s_est": 684.99,
+      "utilisation_from_class_table": 0.719669,
+      "utilisation_sampled": 0.7217
+     },
+     "idle_slot_fraction": 0.0665,
+     "n_items": 158,
+     "n_ok": 158,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 15.9999,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.2118,
+     "utilisation_steady_first_half": 0.758,
+     "wall_s": 686.94
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 10988.0,
+       "stored": 10988.0,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.06324324,
+       "ok": true,
+       "recomputed": 1084.863243,
+       "stored": 1084.8,
+       "tolerance": 0.13108108
+      },
+      "effective_efficiency": {
+       "dev": 1.791e-05,
+       "ok": true,
+       "recomputed": 0.333582,
+       "stored": 0.3336,
+       "tolerance": 5.698e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 3134.0,
+       "stored": 3134.0,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.03675676,
+       "ok": true,
+       "recomputed": 5273.463243,
+       "stored": 5273.5,
+       "tolerance": 0.13108108
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00031343,
+       "ok": true,
+       "recomputed": 5.337313,
+       "stored": 5.337,
+       "tolerance": 0.00061167
+      },
+      "t_serial_list_s": {
+       "dev": 0.02666667,
+       "ok": true,
+       "recomputed": 3665.373333,
+       "stored": 3665.4,
+       "tolerance": 1.80333333
+      },
+      "utilisation": {
+       "dev": 2.024e-05,
+       "ok": true,
+       "recomputed": 0.71478,
+       "stored": 0.7148,
+       "tolerance": 5.78e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 686.75,
+       "stored": 686.75,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 7322.6,
+       "stored": 7322.6,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00179104,
+       "ok": true,
+       "recomputed": 66.641791,
+       "stored": 66.64,
+       "tolerance": 0.00621333
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 7322.6,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 9492.326486,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 2169.726486,
+      "components_sum_over_waste_ratio": 1.296305,
+      "documented_idle_plus_interference_domain_s": 8407.463243,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1084.863243,
+      "two_baseline_slack_domain_s": 2169.726486,
+      "waste_domain_s": 7322.6
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 7322.7,
+      "closure_residual_domain_s": -0.1,
+      "components_sum_domain_s": 9492.3,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.1,
+      "components_sum_minus_waste_domain_s": 2169.7,
+      "components_sum_over_waste_ratio": 1.296302,
+      "documented_idle_plus_interference_domain_s": 8407.5,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1084.9,
+      "two_baseline_slack_domain_s": 2169.6,
+      "waste_domain_s": 7322.6
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 66.6418,
+      "components_sum": 86.3881,
+      "documented_idle_plus_interference": 76.515,
+      "waste_column": 66.6418
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 4188.6,
+      "idle": 3134.0
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.019025,
+      "cpu_from_class_table_s": 296126.64,
+      "cpu_rusage_s": 290598.0,
+      "cpu_sampler_s": 295290.01,
+      "gap_domain_s": 149.4227,
+      "gap_pct_of_allocated": 1.3599,
+      "minimal_items_combination": {
+       "fwd_L90": 2
+      },
+      "minimal_items_without_cpu_record": 2,
+      "sampler_over_class": 0.997175,
+      "sampler_over_rusage": 1.016146,
+      "sampler_window_over_wall": 0.9987,
+      "sampler_window_s_est": 685.83,
+      "utilisation_from_class_table": 0.728378,
+      "utilisation_sampled": 0.7273
+     },
+     "idle_slot_fraction": 0.064,
+     "n_items": 158,
+     "n_ok": 158,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/1",
+     "round": 2,
+     "underused_fraction": 0.2087,
+     "utilisation_steady_first_half": 0.7583,
+     "wall_s": 686.75
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 10917.44,
+       "stored": 10917.4,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.06324324,
+       "ok": true,
+       "recomputed": 1084.863243,
+       "stored": 1084.8,
+       "tolerance": 0.13108108
+      },
+      "effective_efficiency": {
+       "dev": 3.805e-05,
+       "ok": true,
+       "recomputed": 0.335738,
+       "stored": 0.3357,
+       "tolerance": 5.704e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 3309.3,
+       "stored": 3309.3,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.03675676,
+       "ok": true,
+       "recomputed": 5027.563243,
+       "stored": 5027.6,
+       "tolerance": 0.13108108
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00019122,
+       "ok": true,
+       "recomputed": 5.371809,
+       "stored": 5.372,
+       "tolerance": 0.00061264
+      },
+      "t_serial_list_s": {
+       "dev": 0.02666667,
+       "ok": true,
+       "recomputed": 3665.373333,
+       "stored": 3665.4,
+       "tolerance": 1.80333333
+      },
+      "utilisation": {
+       "dev": 2.162e-05,
+       "ok": true,
+       "recomputed": 0.696878,
+       "stored": 0.6969,
+       "tolerance": 5.777e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 682.34,
+       "stored": 682.34,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 7252.0,
+       "stored": 7252.1,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00392786,
+       "ok": true,
+       "recomputed": 66.426072,
+       "stored": 66.43,
+       "tolerance": 0.00622019
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 7252.0,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 9421.726486,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 2169.726486,
+      "components_sum_over_waste_ratio": 1.29919,
+      "documented_idle_plus_interference_domain_s": 8336.863243,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1084.863243,
+      "two_baseline_slack_domain_s": 2169.726486,
+      "waste_domain_s": 7252.0
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 7252.1,
+      "closure_residual_domain_s": -0.0,
+      "components_sum_domain_s": 9421.7,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 2169.6,
+      "components_sum_over_waste_ratio": 1.299169,
+      "documented_idle_plus_interference_domain_s": 8336.9,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1084.8,
+      "two_baseline_slack_domain_s": 2169.6,
+      "waste_domain_s": 7252.1
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 66.4261,
+      "components_sum": 86.3001,
+      "documented_idle_plus_interference": 76.3631,
+      "waste_column": 66.4261
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 3942.7,
+      "idle": 3309.3
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.048931,
+      "cpu_from_class_table_s": 295273.7,
+      "cpu_rusage_s": 281499.7,
+      "cpu_sampler_s": 294628.54,
+      "gap_domain_s": 372.2703,
+      "gap_pct_of_allocated": 3.4099,
+      "minimal_items_combination": {
+       "fwd_L90": 5
+      },
+      "minimal_items_without_cpu_record": 5,
+      "sampler_over_class": 0.997815,
+      "sampler_over_rusage": 1.046639,
+      "sampler_window_over_wall": 1.0008,
+      "sampler_window_s_est": 682.88,
+      "utilisation_from_class_table": 0.730977,
+      "utilisation_sampled": 0.7288
+     },
+     "idle_slot_fraction": 0.0639,
+     "n_items": 158,
+     "n_ok": 158,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 15.9999,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/2",
+     "round": 3,
+     "underused_fraction": 0.2073,
+     "utilisation_steady_first_half": 0.764,
+     "wall_s": 682.34
+    }
+   ],
+   "scale": "medium"
+  },
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.325083,
+     "mean": 0.32180933333333334,
+     "min": 0.316048,
+     "n": 3,
+     "tol": 0.00010337
+    },
+    "idle_slot_fraction": {
+     "max": 0.1144,
+     "mean": 0.10073333333333334,
+     "min": 0.0898,
+     "n": 3,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 79,
+     "mean": 79.0,
+     "min": 79,
+     "n": 3,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 5.201322,
+     "mean": 5.148944,
+     "min": 5.056763,
+     "n": 3,
+     "tol": 0.00135394
+    },
+    "underused_fraction": {
+     "max": 0.211,
+     "mean": 0.20406666666666665,
+     "min": 0.1988,
+     "n": 3,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.698302,
+     "mean": 0.6805573333333333,
+     "min": 0.671654,
+     "n": 3,
+     "tol": 6.458e-05
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.7621,
+     "mean": 0.7584666666666666,
+     "min": 0.7564,
+     "n": 3,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 373.48,
+     "mean": 366.8533333333333,
+     "min": 363.1,
+     "n": 3,
+     "tol": 0.05
+    },
+    "waste_pct_of_allocated": {
+     "max": 68.395334,
+     "mean": 67.81917233333333,
+     "min": 67.491738,
+     "n": 3,
+     "tol": 0.00730215
+    }
+   },
+   "batch": null,
+   "group": "hyb_scale1",
+   "is_smoke": false,
+   "n_rounds": 3,
+   "node": {
+    "cores_per_domain": 37,
+    "n_domains": 16,
+    "slots_per_domain": 3
+   },
+   "node_meminfo_total_gb": null,
+   "note": null,
+   "path": "docs/evidence/hyb_scale1/small_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 5975.68,
+       "stored": 5975.7,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.08027027,
+       "ok": true,
+       "recomputed": 588.91973,
+       "stored": 589.0,
+       "tolerance": 0.11067568
+      },
+      "effective_efficiency": {
+       "dev": 5.229e-05,
+       "ok": true,
+       "recomputed": 0.316048,
+       "stored": 0.3161,
+       "tolerance": 6.26e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 1962.1,
+       "stored": 1962.1,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.01972973,
+       "ok": true,
+       "recomputed": 2713.91973,
+       "stored": 2713.9,
+       "tolerance": 0.11067568
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00023659,
+       "ok": true,
+       "recomputed": 5.056763,
+       "stored": 5.057,
+       "tolerance": 0.00070157
+      },
+      "t_serial_list_s": {
+       "dev": 0.04666667,
+       "ok": true,
+       "recomputed": 1888.646667,
+       "stored": 1888.6,
+       "tolerance": 0.95166667
+      },
+      "utilisation": {
+       "dev": 4.647e-05,
+       "ok": true,
+       "recomputed": 0.671654,
+       "stored": 0.6717,
+       "tolerance": 6.399e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 373.48,
+       "stored": 373.48,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 4087.1,
+       "stored": 4087.0,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00533444,
+       "ok": true,
+       "recomputed": 68.395334,
+       "stored": 68.39,
+       "tolerance": 0.00724572
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 4087.1,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 5264.939459,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1177.839459,
+      "components_sum_over_waste_ratio": 1.288185,
+      "documented_idle_plus_interference_domain_s": 4676.01973,
+      "documented_idle_plus_interference_minus_waste_domain_s": 588.91973,
+      "two_baseline_slack_domain_s": 1177.839459,
+      "waste_domain_s": 4087.1
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 4087.0,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 5265.0,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1178.0,
+      "components_sum_over_waste_ratio": 1.288231,
+      "documented_idle_plus_interference_domain_s": 4676.0,
+      "documented_idle_plus_interference_minus_waste_domain_s": 589.0,
+      "two_baseline_slack_domain_s": 1178.0,
+      "waste_domain_s": 4087.0
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 68.3953,
+      "components_sum": 88.1058,
+      "documented_idle_plus_interference": 78.2506,
+      "waste_column": 68.3953
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 2125.0,
+      "idle": 1962.1
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.018962,
+      "cpu_from_class_table_s": 151319.11,
+      "cpu_rusage_s": 148503.2,
+      "cpu_sampler_s": 150925.55,
+      "gap_domain_s": 76.1057,
+      "gap_pct_of_allocated": 1.2736,
+      "minimal_items_combination": {
+       "fwd_L90": 1
+      },
+      "minimal_items_without_cpu_record": 1,
+      "sampler_over_class": 0.997399,
+      "sampler_over_rusage": 1.016312,
+      "sampler_window_over_wall": 0.9939,
+      "sampler_window_s_est": 371.2,
+      "utilisation_from_class_table": 0.684389,
+      "utilisation_sampled": 0.6868
+     },
+     "idle_slot_fraction": 0.1144,
+     "n_items": 79,
+     "n_ok": 79,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0001,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.1988,
+     "utilisation_steady_first_half": 0.7621,
+     "wall_s": 373.48
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 5809.6,
+       "stored": 5809.6,
+       "tolerance": 0.9
+      },
+      "baseline_slack": {
+       "dev": 0.08027027,
+       "ok": true,
+       "recomputed": 588.91973,
+       "stored": 589.0,
+       "tolerance": 0.11067568
+      },
+      "effective_efficiency": {
+       "dev": 1.738e-05,
+       "ok": true,
+       "recomputed": 0.325083,
+       "stored": 0.3251,
+       "tolerance": 0.00010337
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 1907.2,
+       "stored": 1907.2,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.01972973,
+       "ok": true,
+       "recomputed": 2602.71973,
+       "stored": 2602.7,
+       "tolerance": 0.11067568
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00032195,
+       "ok": true,
+       "recomputed": 5.201322,
+       "stored": 5.201,
+       "tolerance": 0.00135394
+      },
+      "t_serial_list_s": {
+       "dev": 0.04666667,
+       "ok": true,
+       "recomputed": 1888.646667,
+       "stored": 1888.6,
+       "tolerance": 0.95166667
+      },
+      "utilisation": {
+       "dev": 1.578e-05,
+       "ok": true,
+       "recomputed": 0.671716,
+       "stored": 0.6717,
+       "tolerance": 6.439e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 363.1,
+       "stored": 363.1,
+       "tolerance": 0.05
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 3921.0,
+       "stored": 3921.0,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00173781,
+       "ok": true,
+       "recomputed": 67.491738,
+       "stored": 67.49,
+       "tolerance": 0.00730215
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 3921.0,
+      "closure_residual_domain_s": -0.0,
+      "components_sum_domain_s": 5098.839459,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1177.839459,
+      "components_sum_over_waste_ratio": 1.300393,
+      "documented_idle_plus_interference_domain_s": 4509.91973,
+      "documented_idle_plus_interference_minus_waste_domain_s": 588.91973,
+      "two_baseline_slack_domain_s": 1177.839459,
+      "waste_domain_s": 3921.0
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 3920.9,
+      "closure_residual_domain_s": 0.1,
+      "components_sum_domain_s": 5098.9,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.1,
+      "components_sum_minus_waste_domain_s": 1177.9,
+      "components_sum_over_waste_ratio": 1.300408,
+      "documented_idle_plus_interference_domain_s": 4509.9,
+      "documented_idle_plus_interference_minus_waste_domain_s": 588.9,
+      "two_baseline_slack_domain_s": 1178.0,
+      "waste_domain_s": 3921.0
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 67.4917,
+      "components_sum": 87.7658,
+      "documented_idle_plus_interference": 77.6287,
+      "waste_column": 67.4917
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 2013.8,
+      "idle": 1907.2
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.03895,
+      "cpu_from_class_table_s": 150012.8,
+      "cpu_rusage_s": 144388.8,
+      "cpu_sampler_s": 149561.55,
+      "gap_domain_s": 152.0,
+      "gap_pct_of_allocated": 2.6164,
+      "minimal_items_combination": {
+       "fwd_L90": 2
+      },
+      "minimal_items_without_cpu_record": 2,
+      "sampler_over_class": 0.996992,
+      "sampler_over_rusage": 1.035825,
+      "sampler_window_over_wall": 0.9951,
+      "sampler_window_s_est": 361.32,
+      "utilisation_from_class_table": 0.697879,
+      "utilisation_sampled": 0.6992
+     },
+     "idle_slot_fraction": 0.0898,
+     "n_items": 79,
+     "n_ok": 79,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/1",
+     "round": 2,
+     "underused_fraction": 0.211,
+     "utilisation_steady_first_half": 0.7564,
+     "wall_s": 363.1
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 5823.68,
+       "stored": 5823.7,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.08027027,
+       "ok": true,
+       "recomputed": 588.91973,
+       "stored": 589.0,
+       "tolerance": 0.11067568
+      },
+      "effective_efficiency": {
+       "dev": 3.34e-06,
+       "ok": true,
+       "recomputed": 0.324297,
+       "stored": 0.3243,
+       "tolerance": 6.304e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 1757.0,
+       "stored": 1757.0,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.01972973,
+       "ok": true,
+       "recomputed": 2767.01973,
+       "stored": 2767.0,
+       "tolerance": 0.11067568
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00025337,
+       "ok": true,
+       "recomputed": 5.188747,
+       "stored": 5.189,
+       "tolerance": 0.00070865
+      },
+      "t_serial_list_s": {
+       "dev": 0.04666667,
+       "ok": true,
+       "recomputed": 1888.646667,
+       "stored": 1888.6,
+       "tolerance": 0.95166667
+      },
+      "utilisation": {
+       "dev": 1.77e-06,
+       "ok": true,
+       "recomputed": 0.698302,
+       "stored": 0.6983,
+       "tolerance": 6.458e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 363.98,
+       "stored": 363.98,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 3935.1,
+       "stored": 3935.0,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00044491,
+       "ok": true,
+       "recomputed": 67.570445,
+       "stored": 67.57,
+       "tolerance": 0.00729725
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 3935.1,
+      "closure_residual_domain_s": -0.0,
+      "components_sum_domain_s": 5112.939459,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1177.839459,
+      "components_sum_over_waste_ratio": 1.299316,
+      "documented_idle_plus_interference_domain_s": 4524.01973,
+      "documented_idle_plus_interference_minus_waste_domain_s": 588.91973,
+      "two_baseline_slack_domain_s": 1177.839459,
+      "waste_domain_s": 3935.1
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 3935.0,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 5113.0,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1178.0,
+      "components_sum_over_waste_ratio": 1.299365,
+      "documented_idle_plus_interference_domain_s": 4524.0,
+      "documented_idle_plus_interference_minus_waste_domain_s": 589.0,
+      "two_baseline_slack_domain_s": 1178.0,
+      "waste_domain_s": 3935.0
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 67.5704,
+      "components_sum": 87.7954,
+      "documented_idle_plus_interference": 77.6829,
+      "waste_column": 67.5704
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 2178.1,
+      "idle": 1757.0
+     },
+     "diagnostics": {
+      "class_over_rusage": 0.999992,
+      "cpu_from_class_table_s": 150466.69,
+      "cpu_rusage_s": 150467.9,
+      "cpu_sampler_s": 150137.75,
+      "gap_domain_s": -0.0327,
+      "gap_pct_of_allocated": -0.0006,
+      "minimal_items_combination": null,
+      "minimal_items_without_cpu_record": null,
+      "sampler_over_class": 0.997814,
+      "sampler_over_rusage": 0.997806,
+      "sampler_window_over_wall": 0.996,
+      "sampler_window_s_est": 362.51,
+      "utilisation_from_class_table": 0.698296,
+      "utilisation_sampled": 0.6996
+     },
+     "idle_slot_fraction": 0.098,
+     "n_items": 79,
+     "n_ok": 79,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0001,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/2",
+     "round": 3,
+     "underused_fraction": 0.2024,
+     "utilisation_steady_first_half": 0.7569,
+     "wall_s": 363.98
+    }
+   ],
+   "scale": "small"
+  },
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.388773,
+     "mean": 0.3840255,
+     "min": 0.379278,
+     "n": 2,
+     "tol": 5.517e-05
+    },
+    "idle_slot_fraction": {
+     "max": 0.0338,
+     "mean": 0.024099999999999996,
+     "min": 0.0144,
+     "n": 2,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 316,
+     "mean": 316.0,
+     "min": 316,
+     "n": 2,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 6.220365,
+     "mean": 6.1444035,
+     "min": 6.068442,
+     "n": 2,
+     "tol": 0.00508277
+    },
+    "underused_fraction": {
+     "max": 0.2264,
+     "mean": 0.2241,
+     "min": 0.2218,
+     "n": 2,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.743036,
+     "mean": 0.731986,
+     "min": 0.720936,
+     "n": 2,
+     "tol": 0.00050556
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.7793,
+     "mean": 0.7774,
+     "min": 0.7755,
+     "n": 2,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 1004.36,
+     "mean": 992.095,
+     "min": 979.83,
+     "n": 2,
+     "tol": 0.005
+    },
+    "waste_pct_of_allocated": {
+     "max": 62.072334,
+     "mean": 61.597552,
+     "min": 61.12277,
+     "n": 2,
+     "tol": 0.00583281
+    }
+   },
+   "batch": "fast",
+   "group": "fastbatch",
+   "is_smoke": false,
+   "n_rounds": 2,
+   "node": {
+    "cores_per_domain": 37,
+    "n_domains": 16,
+    "slots_per_domain": 3
+   },
+   "node_meminfo_total_gb": 501,
+   "note": null,
+   "path": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 15677.28,
+       "stored": 15677.3,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.00378378,
+       "ok": true,
+       "recomputed": 1699.196216,
+       "stored": 1699.2,
+       "tolerance": 0.1427027
+      },
+      "effective_efficiency": {
+       "dev": 2.72e-05,
+       "ok": true,
+       "recomputed": 0.388773,
+       "stored": 0.3888,
+       "tolerance": 5.517e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 4028.5,
+       "stored": 4028.5,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.09621622,
+       "ok": true,
+       "recomputed": 7253.096216,
+       "stored": 7253.0,
+       "tolerance": 0.1427027
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00036476,
+       "ok": true,
+       "recomputed": 6.220365,
+       "stored": 6.22,
+       "tolerance": 0.00508277
+      },
+      "t_serial_list_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 6094.88,
+       "stored": 6094.9,
+       "tolerance": 0.62666667
+      },
+      "utilisation": {
+       "dev": 3.611e-05,
+       "ok": true,
+       "recomputed": 0.743036,
+       "stored": 0.743,
+       "tolerance": 0.00050556
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 979.83,
+       "stored": 979.83,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 9582.4,
+       "stored": 9582.4,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00276986,
+       "ok": true,
+       "recomputed": 61.12277,
+       "stored": 61.12,
+       "tolerance": 0.00583281
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 9582.4,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 12980.792432,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 3398.392432,
+      "components_sum_over_waste_ratio": 1.354649,
+      "documented_idle_plus_interference_domain_s": 11281.596216,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1699.196216,
+      "two_baseline_slack_domain_s": 3398.392432,
+      "waste_domain_s": 9582.4
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 9582.3,
+      "closure_residual_domain_s": 0.1,
+      "components_sum_domain_s": 12980.7,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.1,
+      "components_sum_minus_waste_domain_s": 3398.3,
+      "components_sum_over_waste_ratio": 1.35464,
+      "documented_idle_plus_interference_domain_s": 11281.5,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1699.1,
+      "two_baseline_slack_domain_s": 3398.4,
+      "waste_domain_s": 9582.4
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 61.1228,
+      "components_sum": 82.7999,
+      "documented_idle_plus_interference": 71.9613,
+      "waste_column": 61.1228
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 5553.9,
+      "idle": 4028.5
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.024756,
+      "cpu_from_class_table_s": 441675.52,
+      "cpu_rusage_s": 431005.6,
+      "cpu_sampler_s": 439593.06,
+      "gap_domain_s": 288.3762,
+      "gap_pct_of_allocated": 1.8395,
+      "minimal_items_combination": {
+       "ad_L50_W4": 10,
+       "fwd_L90": 3,
+       "fwd_L90s": 4
+      },
+      "minimal_items_without_cpu_record": 17,
+      "sampler_over_class": 0.995285,
+      "sampler_over_rusage": 1.019924,
+      "sampler_window_over_wall": 0.9982,
+      "sampler_window_s_est": 978.08,
+      "utilisation_from_class_table": 0.761431,
+      "utilisation_sampled": 0.7592
+     },
+     "idle_slot_fraction": 0.0144,
+     "n_items": 316,
+     "n_ok": 316,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.2264,
+     "utilisation_steady_first_half": 0.7755,
+     "wall_s": 979.83
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 16069.76,
+       "stored": 16069.8,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.00378378,
+       "ok": true,
+       "recomputed": 1699.196216,
+       "stored": 1699.2,
+       "tolerance": 0.1427027
+      },
+      "effective_efficiency": {
+       "dev": 2.24e-05,
+       "ok": true,
+       "recomputed": 0.379278,
+       "stored": 0.3793,
+       "tolerance": 5.5e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 4484.5,
+       "stored": 4484.5,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.00378378,
+       "ok": true,
+       "recomputed": 7189.596216,
+       "stored": 7189.6,
+       "tolerance": 0.1427027
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00044159,
+       "ok": true,
+       "recomputed": 6.068442,
+       "stored": 6.068,
+       "tolerance": 0.00057999
+      },
+      "t_serial_list_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 6094.88,
+       "stored": 6094.9,
+       "tolerance": 0.62666667
+      },
+      "utilisation": {
+       "dev": 3.617e-05,
+       "ok": true,
+       "recomputed": 0.720936,
+       "stored": 0.7209,
+       "tolerance": 5.535e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 1004.36,
+       "stored": 1004.36,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 9974.9,
+       "stored": 9974.9,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00233444,
+       "ok": true,
+       "recomputed": 62.072334,
+       "stored": 62.07,
+       "tolerance": 0.00581542
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 9974.9,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 13373.292432,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 3398.392432,
+      "components_sum_over_waste_ratio": 1.340694,
+      "documented_idle_plus_interference_domain_s": 11674.096216,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1699.196216,
+      "two_baseline_slack_domain_s": 3398.392432,
+      "waste_domain_s": 9974.9
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 9974.9,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 13373.3,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 3398.4,
+      "components_sum_over_waste_ratio": 1.340695,
+      "documented_idle_plus_interference_domain_s": 11674.1,
+      "documented_idle_plus_interference_minus_waste_domain_s": 1699.2,
+      "two_baseline_slack_domain_s": 3398.4,
+      "waste_domain_s": 9974.9
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 62.0723,
+      "components_sum": 83.22,
+      "documented_idle_plus_interference": 72.6462,
+      "waste_column": 62.0723
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 5490.4,
+      "idle": 4484.5
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.034305,
+      "cpu_from_class_table_s": 443361.04,
+      "cpu_rusage_s": 428656.1,
+      "cpu_sampler_s": 441868.85,
+      "gap_domain_s": 397.4308,
+      "gap_pct_of_allocated": 2.4732,
+      "minimal_items_combination": {
+       "fwd_L90": 7,
+       "gemm_N4096": 1
+      },
+      "minimal_items_without_cpu_record": 8,
+      "sampler_over_class": 0.996634,
+      "sampler_over_rusage": 1.030824,
+      "sampler_window_over_wall": 0.9983,
+      "sampler_window_s_est": 1002.69,
+      "utilisation_from_class_table": 0.745668,
+      "utilisation_sampled": 0.7444
+     },
+     "idle_slot_fraction": 0.0338,
+     "n_items": 316,
+     "n_ok": 316,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/1",
+     "round": 2,
+     "underused_fraction": 0.2218,
+     "utilisation_steady_first_half": 0.7793,
+     "wall_s": 1004.36
+    }
+   ],
+   "scale": "full"
+  },
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.382968,
+     "mean": 0.367985,
+     "min": 0.353002,
+     "n": 2,
+     "tol": 0.00054349
+    },
+    "idle_slot_fraction": {
+     "max": 0.1007,
+     "mean": 0.06915,
+     "min": 0.0376,
+     "n": 2,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 158,
+     "mean": 158.0,
+     "min": 158,
+     "n": 2,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 6.127489,
+     "mean": 5.887762,
+     "min": 5.648035,
+     "n": 2,
+     "tol": 0.00119577
+    },
+    "underused_fraction": {
+     "max": 0.2223,
+     "mean": 0.2128,
+     "min": 0.2033,
+     "n": 2,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.685816,
+     "mean": 0.6794825,
+     "min": 0.673149,
+     "n": 2,
+     "tol": 6.029e-05
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.763,
+     "mean": 0.75615,
+     "min": 0.7493,
+     "n": 2,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 555.68,
+     "mean": 533.94,
+     "min": 512.2,
+     "n": 2,
+     "tol": 0.05
+    },
+    "waste_pct_of_allocated": {
+     "max": 64.699862,
+     "mean": 63.201527,
+     "min": 61.703192,
+     "n": 2,
+     "tol": 0.05159669
+    }
+   },
+   "batch": "fast",
+   "group": "fastbatch",
+   "is_smoke": false,
+   "n_rounds": 2,
+   "node": {
+    "cores_per_domain": 37,
+    "n_domains": 16,
+    "slots_per_domain": 3
+   },
+   "node_meminfo_total_gb": 501,
+   "note": null,
+   "path": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 8195.2,
+       "stored": 8195.2,
+       "tolerance": 0.9
+      },
+      "baseline_slack": {
+       "dev": 0.00486486,
+       "ok": true,
+       "recomputed": 920.095135,
+       "stored": 920.1,
+       "tolerance": 0.12135135
+      },
+      "effective_efficiency": {
+       "dev": 3.192e-05,
+       "ok": true,
+       "recomputed": 0.382968,
+       "stored": 0.383,
+       "tolerance": 0.00054349
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 2574.8,
+       "stored": 2574.8,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.00486486,
+       "ok": true,
+       "recomputed": 3401.995135,
+       "stored": 3402.0,
+       "tolerance": 0.12135135
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00048926,
+       "ok": true,
+       "recomputed": 6.127489,
+       "stored": 6.127,
+       "tolerance": 0.00119577
+      },
+      "t_serial_list_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 3138.46,
+       "stored": 3138.5,
+       "tolerance": 1.80333333
+      },
+      "utilisation": {
+       "dev": 1.609e-05,
+       "ok": true,
+       "recomputed": 0.685816,
+       "stored": 0.6858,
+       "tolerance": 6.029e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 512.2,
+       "stored": 512.2,
+       "tolerance": 0.05
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 5056.7,
+       "stored": 5056.7,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00319211,
+       "ok": true,
+       "recomputed": 61.703192,
+       "stored": 61.7,
+       "tolerance": 0.05159669
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 5056.7,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 6896.89027,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1840.19027,
+      "components_sum_over_waste_ratio": 1.363911,
+      "documented_idle_plus_interference_domain_s": 5976.795135,
+      "documented_idle_plus_interference_minus_waste_domain_s": 920.095135,
+      "two_baseline_slack_domain_s": 1840.19027,
+      "waste_domain_s": 5056.7
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 5056.7,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 6896.9,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1840.2,
+      "components_sum_over_waste_ratio": 1.363913,
+      "documented_idle_plus_interference_domain_s": 5976.8,
+      "documented_idle_plus_interference_minus_waste_domain_s": 920.1,
+      "two_baseline_slack_domain_s": 1840.2,
+      "waste_domain_s": 5056.7
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 61.7032,
+      "components_sum": 84.1577,
+      "documented_idle_plus_interference": 72.9304,
+      "waste_column": 61.7032
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 2481.9,
+      "idle": 2574.8
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.081506,
+      "cpu_from_class_table_s": 224904.28,
+      "cpu_rusage_s": 207954.8,
+      "cpu_sampler_s": 223726.95,
+      "gap_domain_s": 458.0941,
+      "gap_pct_of_allocated": 5.5898,
+      "minimal_items_combination": {
+       "fwd_L90": 8
+      },
+      "minimal_items_without_cpu_record": 8,
+      "sampler_over_class": 0.994765,
+      "sampler_over_rusage": 1.075844,
+      "sampler_window_over_wall": 0.9969,
+      "sampler_window_s_est": 510.63,
+      "utilisation_from_class_table": 0.741714,
+      "utilisation_sampled": 0.7401
+     },
+     "idle_slot_fraction": 0.0376,
+     "n_items": 158,
+     "n_ok": 158,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.2223,
+     "utilisation_steady_first_half": 0.7493,
+     "wall_s": 512.2
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 8890.88,
+       "stored": 8890.9,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.00486486,
+       "ok": true,
+       "recomputed": 920.095135,
+       "stored": 920.1,
+       "tolerance": 0.12135135
+      },
+      "effective_efficiency": {
+       "dev": 2.18e-06,
+       "ok": true,
+       "recomputed": 0.353002,
+       "stored": 0.353,
+       "tolerance": 0.0005088
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 2906.0,
+       "stored": 2906.0,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.09513514,
+       "ok": true,
+       "recomputed": 3766.495135,
+       "stored": 3766.4,
+       "tolerance": 0.12135135
+      },
+      "speedup_vs_single_domain": {
+       "dev": 3.484e-05,
+       "ok": true,
+       "recomputed": 5.648035,
+       "stored": 5.648,
+       "tolerance": 0.0006408
+      },
+      "t_serial_list_s": {
+       "dev": 0.04,
+       "ok": true,
+       "recomputed": 3138.46,
+       "stored": 3138.5,
+       "tolerance": 1.80333333
+      },
+      "utilisation": {
+       "dev": 4.895e-05,
+       "ok": true,
+       "recomputed": 0.673149,
+       "stored": 0.6731,
+       "tolerance": 5.941e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 555.68,
+       "stored": 555.68,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 5752.4,
+       "stored": 5752.4,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00013834,
+       "ok": true,
+       "recomputed": 64.699862,
+       "stored": 64.7,
+       "tolerance": 0.0514886
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 5752.4,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 7592.59027,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1840.19027,
+      "components_sum_over_waste_ratio": 1.3199,
+      "documented_idle_plus_interference_domain_s": 6672.495135,
+      "documented_idle_plus_interference_minus_waste_domain_s": 920.095135,
+      "two_baseline_slack_domain_s": 1840.19027,
+      "waste_domain_s": 5752.4
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 5752.3,
+      "closure_residual_domain_s": 0.1,
+      "components_sum_domain_s": 7592.5,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.1,
+      "components_sum_minus_waste_domain_s": 1840.1,
+      "components_sum_over_waste_ratio": 1.319884,
+      "documented_idle_plus_interference_domain_s": 6672.4,
+      "documented_idle_plus_interference_minus_waste_domain_s": 920.0,
+      "two_baseline_slack_domain_s": 1840.2,
+      "waste_domain_s": 5752.4
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 64.6999,
+      "components_sum": 85.3973,
+      "documented_idle_plus_interference": 75.0486,
+      "waste_column": 64.6999
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 2846.4,
+      "idle": 2906.0
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.030007,
+      "cpu_from_class_table_s": 228086.08,
+      "cpu_rusage_s": 221441.3,
+      "cpu_sampler_s": 227335.26,
+      "gap_domain_s": 179.5886,
+      "gap_pct_of_allocated": 2.0199,
+      "minimal_items_combination": {
+       "ad_L50_W4": 1,
+       "fwd_L90": 2,
+       "fwd_L90s": 2,
+       "gemm_N4096": 3
+      },
+      "minimal_items_without_cpu_record": 8,
+      "sampler_over_class": 0.996708,
+      "sampler_over_rusage": 1.026616,
+      "sampler_window_over_wall": 0.9929,
+      "sampler_window_s_est": 551.74,
+      "utilisation_from_class_table": 0.693348,
+      "utilisation_sampled": 0.696
+     },
+     "idle_slot_fraction": 0.1007,
+     "n_items": 158,
+     "n_ok": 158,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/1",
+     "round": 2,
+     "underused_fraction": 0.2033,
+     "utilisation_steady_first_half": 0.763,
+     "wall_s": 555.68
+    }
+   ],
+   "scale": "medium"
+  },
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.448719,
+     "mean": 0.448719,
+     "min": 0.448719,
+     "n": 1,
+     "tol": 5.688e-05
+    },
+    "idle_slot_fraction": {
+     "max": 0.0071,
+     "mean": 0.0071,
+     "min": 0.0071,
+     "n": 1,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 1264,
+     "mean": 1264.0,
+     "min": 1264,
+     "n": 1,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 7.179509,
+     "mean": 7.179509,
+     "min": 7.179509,
+     "n": 1,
+     "tol": 0.00061007
+    },
+    "underused_fraction": {
+     "max": 0.2437,
+     "mean": 0.2437,
+     "min": 0.2437,
+     "n": 1,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.750439,
+     "mean": 0.750439,
+     "min": 0.750439,
+     "n": 1,
+     "tol": 5.147e-05
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.7801,
+     "mean": 0.7801,
+     "min": 0.7801,
+     "n": 1,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 3715.7,
+     "mean": 3715.7,
+     "min": 3715.7,
+     "n": 1,
+     "tol": 0.05
+    },
+    "waste_pct_of_allocated": {
+     "max": 55.128071,
+     "mean": 55.128071,
+     "min": 55.128071,
+     "n": 1,
+     "tol": 0.00521457
+    }
+   },
+   "batch": "fast",
+   "group": "fastbatch",
+   "is_smoke": false,
+   "n_rounds": 1,
+   "node": {
+    "cores_per_domain": 37,
+    "n_domains": 16,
+    "slots_per_domain": 3
+   },
+   "node_meminfo_total_gb": 501,
+   "note": null,
+   "path": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 59451.2,
+       "stored": 59451.2,
+       "tolerance": 0.9
+      },
+      "baseline_slack": {
+       "dev": 0.02432432,
+       "ok": true,
+       "recomputed": 8809.224324,
+       "stored": 8809.2,
+       "tolerance": 0.50432432
+      },
+      "effective_efficiency": {
+       "dev": 1.929e-05,
+       "ok": true,
+       "recomputed": 0.448719,
+       "stored": 0.4487,
+       "tolerance": 5.688e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 14836.7,
+       "stored": 14836.7,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.02432432,
+       "ok": true,
+       "recomputed": 26746.824324,
+       "stored": 26746.8,
+       "tolerance": 0.50432432
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00050857,
+       "ok": true,
+       "recomputed": 7.179509,
+       "stored": 7.179,
+       "tolerance": 0.00061007
+      },
+      "t_serial_list_s": {
+       "dev": 0.04666667,
+       "ok": true,
+       "recomputed": 26676.853333,
+       "stored": 26676.9,
+       "tolerance": 2.20666667
+      },
+      "utilisation": {
+       "dev": 3.902e-05,
+       "ok": true,
+       "recomputed": 0.750439,
+       "stored": 0.7504,
+       "tolerance": 5.147e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 3715.7,
+       "stored": 3715.7,
+       "tolerance": 0.05
+      },
+      "waste_domain_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 32774.3,
+       "stored": 32774.3,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00192857,
+       "ok": true,
+       "recomputed": 55.128071,
+       "stored": 55.13,
+       "tolerance": 0.00521457
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 32774.3,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 50392.748649,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 17618.448649,
+      "components_sum_over_waste_ratio": 1.537569,
+      "documented_idle_plus_interference_domain_s": 41583.524324,
+      "documented_idle_plus_interference_minus_waste_domain_s": 8809.224324,
+      "two_baseline_slack_domain_s": 17618.448649,
+      "waste_domain_s": 32774.3
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 32774.3,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 50392.7,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 17618.4,
+      "components_sum_over_waste_ratio": 1.537568,
+      "documented_idle_plus_interference_domain_s": 41583.5,
+      "documented_idle_plus_interference_minus_waste_domain_s": 8809.2,
+      "two_baseline_slack_domain_s": 17618.4,
+      "waste_domain_s": 32774.3
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 55.1281,
+      "components_sum": 84.7632,
+      "documented_idle_plus_interference": 69.9456,
+      "waste_column": 55.1281
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 17937.6,
+      "idle": 14836.7
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.004997,
+      "cpu_from_class_table_s": 1658984.96,
+      "cpu_rusage_s": 1650736.5,
+      "cpu_sampler_s": 1649641.97,
+      "gap_domain_s": 222.9314,
+      "gap_pct_of_allocated": 0.375,
+      "minimal_items_combination": {
+       "ad_L50_W4": 2,
+       "fwd_L90": 2,
+       "fwd_L90s": 7,
+       "gemm_N4096": 2
+      },
+      "minimal_items_without_cpu_record": 13,
+      "sampler_over_class": 0.994368,
+      "sampler_over_rusage": 0.999337,
+      "sampler_window_over_wall": 1.001,
+      "sampler_window_s_est": 3719.38,
+      "utilisation_from_class_table": 0.754189,
+      "utilisation_sampled": 0.7492
+     },
+     "idle_slot_fraction": 0.0071,
+     "n_items": 1264,
+     "n_ok": 1264,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 16.0,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.2437,
+     "utilisation_steady_first_half": 0.7801,
+     "wall_s": 3715.7
+    }
+   ],
+   "scale": "over"
+  },
+  {
+   "aggregate": {
+    "effective_efficiency": {
+     "max": 0.379644,
+     "mean": 0.3794345,
+     "min": 0.379225,
+     "n": 2,
+     "tol": 6.389e-05
+    },
+    "idle_slot_fraction": {
+     "max": 0.08,
+     "mean": 0.07205,
+     "min": 0.0641,
+     "n": 2,
+     "tol": 0.0
+    },
+    "n_items": {
+     "max": 79,
+     "mean": 79.0,
+     "min": 79,
+     "n": 2,
+     "tol": 0.0
+    },
+    "speedup_vs_single_domain": {
+     "max": 6.074312,
+     "mean": 6.070957,
+     "min": 6.067602,
+     "n": 2,
+     "tol": 0.00072219
+    },
+    "underused_fraction": {
+     "max": 0.2552,
+     "mean": 0.252,
+     "min": 0.2488,
+     "n": 2,
+     "tol": 0.0
+    },
+    "utilisation": {
+     "max": 0.637705,
+     "mean": 0.635578,
+     "min": 0.633451,
+     "n": 2,
+     "tol": 6.413e-05
+    },
+    "utilisation_steady_first_half": {
+     "max": 0.7671,
+     "mean": 0.7626999999999999,
+     "min": 0.7583,
+     "n": 2,
+     "tol": 0.0
+    },
+    "wall_s": {
+     "max": 362.12,
+     "mean": 361.92,
+     "min": 361.72,
+     "n": 2,
+     "tol": 0.005
+    },
+    "waste_pct_of_allocated": {
+     "max": 62.077357,
+     "mean": 62.056388999999996,
+     "min": 62.035421,
+     "n": 2,
+     "tol": 0.0072638
+    }
+   },
+   "batch": "slow",
+   "group": "fastbatch",
+   "is_smoke": false,
+   "n_rounds": 2,
+   "node": {
+    "cores_per_domain": 37,
+    "n_domains": 16,
+    "slots_per_domain": 2
+   },
+   "node_meminfo_total_gb": 565,
+   "note": null,
+   "path": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+   "rounds": [
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 5793.92,
+       "stored": 5793.9,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.04918919,
+       "ok": true,
+       "recomputed": 810.549189,
+       "stored": 810.5,
+       "tolerance": 0.11067568
+      },
+      "effective_efficiency": {
+       "dev": 2.512e-05,
+       "ok": true,
+       "recomputed": 0.379225,
+       "stored": 0.3792,
+       "tolerance": 6.387e-05
+      },
+      "idle": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 2099.1,
+       "stored": 2099.2,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.04918919,
+       "ok": true,
+       "recomputed": 2308.149189,
+       "stored": 2308.1,
+       "tolerance": 0.11067568
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.0003981,
+       "ok": true,
+       "recomputed": 6.067602,
+       "stored": 6.068,
+       "tolerance": 0.00072185
+      },
+      "t_serial_list_s": {
+       "dev": 0.03,
+       "ok": true,
+       "recomputed": 2197.17,
+       "stored": 2197.2,
+       "tolerance": 0.2975
+      },
+      "utilisation": {
+       "dev": 5.17e-06,
+       "ok": true,
+       "recomputed": 0.637705,
+       "stored": 0.6377,
+       "tolerance": 6.413e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 362.12,
+       "stored": 362.12,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 3596.7,
+       "stored": 3596.8,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00264278,
+       "ok": true,
+       "recomputed": 62.077357,
+       "stored": 62.08,
+       "tolerance": 0.00726167
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 3596.7,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 5217.798378,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1621.098378,
+      "components_sum_over_waste_ratio": 1.450718,
+      "documented_idle_plus_interference_domain_s": 4407.249189,
+      "documented_idle_plus_interference_minus_waste_domain_s": 810.549189,
+      "two_baseline_slack_domain_s": 1621.098378,
+      "waste_domain_s": 3596.7
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 3596.8,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 5217.8,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1621.0,
+      "components_sum_over_waste_ratio": 1.450678,
+      "documented_idle_plus_interference_domain_s": 4407.3,
+      "documented_idle_plus_interference_minus_waste_domain_s": 810.5,
+      "two_baseline_slack_domain_s": 1621.0,
+      "waste_domain_s": 3596.8
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 62.0774,
+      "components_sum": 90.0568,
+      "documented_idle_plus_interference": 76.0671,
+      "waste_column": 62.0774
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 1497.6,
+      "idle": 2099.1
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.061478,
+      "cpu_from_class_table_s": 145112.16,
+      "cpu_rusage_s": 136707.6,
+      "cpu_sampler_s": 145171.58,
+      "gap_domain_s": 227.1503,
+      "gap_pct_of_allocated": 3.9205,
+      "minimal_items_combination": {
+       "fwd_L90": 3,
+       "gemm_N4096": 1
+      },
+      "minimal_items_without_cpu_record": 4,
+      "sampler_over_class": 1.000409,
+      "sampler_over_rusage": 1.061913,
+      "sampler_window_over_wall": 0.9948,
+      "sampler_window_s_est": 360.25,
+      "utilisation_from_class_table": 0.67691,
+      "utilisation_sampled": 0.6807
+     },
+     "idle_slot_fraction": 0.0641,
+     "n_items": 79,
+     "n_ok": 78,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 15.9999,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/0",
+     "round": 1,
+     "underused_fraction": 0.2552,
+     "utilisation_steady_first_half": 0.7671,
+     "wall_s": 362.12
+    },
+    {
+     "budget_truncated": false,
+     "checks": {
+      "allocated_domain_s": {
+       "dev": 0.02,
+       "ok": true,
+       "recomputed": 5787.52,
+       "stored": 5787.5,
+       "tolerance": 0.18
+      },
+      "baseline_slack": {
+       "dev": 0.04918919,
+       "ok": true,
+       "recomputed": 810.549189,
+       "stored": 810.5,
+       "tolerance": 0.11067568
+      },
+      "effective_efficiency": {
+       "dev": 4.448e-05,
+       "ok": true,
+       "recomputed": 0.379644,
+       "stored": 0.3796,
+       "tolerance": 6.389e-05
+      },
+      "idle": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 2121.4,
+       "stored": 2121.4,
+       "tolerance": 0.15
+      },
+      "interference": {
+       "dev": 0.05081081,
+       "ok": true,
+       "recomputed": 2279.449189,
+       "stored": 2279.5,
+       "tolerance": 0.11067568
+      },
+      "speedup_vs_single_domain": {
+       "dev": 0.00031162,
+       "ok": true,
+       "recomputed": 6.074312,
+       "stored": 6.074,
+       "tolerance": 0.00072219
+      },
+      "t_serial_list_s": {
+       "dev": 0.03,
+       "ok": true,
+       "recomputed": 2197.17,
+       "stored": 2197.2,
+       "tolerance": 0.2975
+      },
+      "utilisation": {
+       "dev": 5.14e-05,
+       "ok": true,
+       "recomputed": 0.633451,
+       "stored": 0.6334,
+       "tolerance": 6.411e-05
+      },
+      "wall_s": {
+       "dev": 0.0,
+       "ok": true,
+       "recomputed": 361.72,
+       "stored": 361.72,
+       "tolerance": 0.005
+      },
+      "waste_domain_s": {
+       "dev": 0.1,
+       "ok": true,
+       "recomputed": 3590.3,
+       "stored": 3590.4,
+       "tolerance": 0.15
+      },
+      "waste_pct_of_allocated": {
+       "dev": 0.00457883,
+       "ok": true,
+       "recomputed": 62.035421,
+       "stored": 62.04,
+       "tolerance": 0.0072638
+      }
+     },
+     "classes_without_baseline": [],
+     "closure": {
+      "closing_identity_domain_s": 3590.3,
+      "closure_residual_domain_s": -0.0,
+      "components_sum_domain_s": 5211.398378,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1621.098378,
+      "components_sum_over_waste_ratio": 1.451522,
+      "documented_idle_plus_interference_domain_s": 4400.849189,
+      "documented_idle_plus_interference_minus_waste_domain_s": 810.549189,
+      "two_baseline_slack_domain_s": 1621.098378,
+      "waste_domain_s": 3590.3
+     },
+     "closure_from_stored_components": {
+      "closing_identity_domain_s": 3590.4,
+      "closure_residual_domain_s": 0.0,
+      "components_sum_domain_s": 5211.4,
+      "components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+      "components_sum_minus_waste_domain_s": 1621.0,
+      "components_sum_over_waste_ratio": 1.451482,
+      "documented_idle_plus_interference_domain_s": 4400.9,
+      "documented_idle_plus_interference_minus_waste_domain_s": 810.5,
+      "two_baseline_slack_domain_s": 1621.0,
+      "waste_domain_s": 3590.4
+     },
+     "closure_pct_of_allocated": {
+      "closing_identity": 62.0354,
+      "components_sum": 90.0458,
+      "documented_idle_plus_interference": 76.0406,
+      "waste_column": 62.0354
+     },
+     "closure_two_term_decomposition_domain_s": {
+      "concurrency_excess": 1468.9,
+      "idle": 2121.4
+     },
+     "diagnostics": {
+      "class_over_rusage": 1.056318,
+      "cpu_from_class_table_s": 143285.04,
+      "cpu_rusage_s": 135645.7,
+      "cpu_sampler_s": 143404.79,
+      "gap_domain_s": 206.4686,
+      "gap_pct_of_allocated": 3.5675,
+      "minimal_items_combination": {
+       "fwd_L90": 3
+      },
+      "minimal_items_without_cpu_record": 3,
+      "sampler_over_class": 1.000836,
+      "sampler_over_rusage": 1.057201,
+      "sampler_window_over_wall": 0.9977,
+      "sampler_window_s_est": 360.9,
+      "utilisation_from_class_table": 0.669126,
+      "utilisation_sampled": 0.6712
+     },
+     "idle_slot_fraction": 0.08,
+     "n_items": 79,
+     "n_ok": 79,
+     "node_domains": {
+      "declared": 16,
+      "implied_by_allocated_over_wall": 15.9999,
+      "mismatch": false,
+      "used": 16
+     },
+     "pointer": "/rounds/1",
+     "round": 2,
+     "underused_fraction": 0.2488,
+     "utilisation_steady_first_half": 0.7583,
+     "wall_s": 361.72
+    }
+   ],
+   "scale": "small"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "max_components_sum_minus_two_slack_abs_dev_domain_s": 0.0,
+   "max_components_sum_over_waste_ratio": 112.3075,
+   "max_overshoot_pct_of_allocated": 189.9445,
+   "measurement_rounds_only": {
+    "max_overshoot_pct_of_allocated": 29.6351,
+    "min_overshoot_pct_of_allocated": 10.7635,
+    "n_rounds": 19
+   },
+   "min_overshoot_pct_of_allocated": 10.7635,
+   "severity": "material",
+   "statement": "The three stored waste components do not sum to the stored waste column: idle + interference + baseline_slack = waste + 2 * baseline_slack on 20 of 20 rounds, while the identity that closes is waste = idle + interference - baseline_slack (max residual 0 domain-seconds)."
+  },
+  {
+   "id": "F2",
+   "max_gap_pct_of_allocated": 94.9723,
+   "measurement_rounds_only": {
+    "max_gap_pct_of_allocated": 14.8175,
+    "min_gap_pct_of_allocated": 5.3818,
+    "n_rounds": 19
+   },
+   "min_gap_pct_of_allocated": 5.3818,
+   "severity": "material",
+   "statement": "The two reports define the waste column differently: the first round's report defines waste as idle + interference, which exceeds the stored column by exactly the baseline slack on 20 of 20 rounds."
+  },
+  {
+   "id": "F3",
+   "severity": "documentation",
+   "statement": "The second round's report labels the components as idle = 'no item in the slot', interference = 'the item's own under-used cores' and baseline slack = 'the baseline ran faster than the in-queue item', while the producer computes idle = allocated - busy (all non-busy allocated time, starved and under-used together), interference = (concurrent CPU - baseline CPU) / cores and baseline slack = T_serial - baseline CPU / cores."
+  },
+  {
+   "id": "F4",
+   "max_class_over_rusage": 1.09159,
+   "max_gap_pct_of_allocated": 6.0384,
+   "max_sampler_over_class": 1.000836,
+   "measurement_rounds_only": {
+    "max_class_over_rusage": 1.09159,
+    "max_gap_pct_of_allocated": 6.0384,
+    "max_sampler_over_class": 1.000836,
+    "min_sampler_over_class": 0.994368,
+    "n_rounds": 19,
+    "n_rounds_class_table_above_rusage": 18
+   },
+   "min_class_over_rusage": 0.965625,
+   "min_sampler_over_class": 0.793528,
+   "minimal_items_without_cpu_record_estimate": {
+    "max": 17,
+    "min": 1,
+    "n_rounds_with_estimate": 18,
+    "note": "smallest-item integer decomposition of the gap; not unique"
+   },
+   "severity": "material",
+   "statement": "The CPU total behind the busy column is below the per-class CPU table on 18 of 20 rounds (class table over rusage up to 1.0916) and below the independent 1 s process sampler on 17 of the 20 rounds that carry a sampler total; on the 19 measurement rounds the two independent paths agree with each other to within 0.9944..1.0008. The producer averages CPU over the items of a class that carry a CPU record while the class size counts every item, so the gap is the signature of items without a CPU record; the busy column, and with it utilisation, is therefore understated by up to 6.04 percent of the allocated domain-seconds, idle is overstated and interference understated by the same amount. The waste column (allocated - T_serial) and the effective efficiency do not use the busy column and are unaffected. The per-item records are not archived, so the mechanism behind the gap cannot be closed from the repository."
+  },
+  {
+   "id": "F5",
+   "severity": "informational",
+   "statement": "The declared utilisation target 0.80 is met by 0 of 20 rounds on the whole run (max 0.7504) and by 0 of 20 rounds on the steady window (max 0.7860); with the per-class CPU table as numerator the whole-run maximum is 0.7614, still below the target."
+  },
+  {
+   "id": "F6",
+   "severity": "informational",
+   "statement": "5 of 20 rounds finished with fewer ok items than planned items; the ledger still charges the full list to the single-domain baseline."
+  },
+  {
+   "id": "F7",
+   "rounds": [
+    {
+     "declared": 1,
+     "implied_by_allocated_over_wall": 2.0027,
+     "mismatch": true,
+     "path": "docs/evidence/hyb_scale1/container_smoke_metrics.json",
+     "round": 1,
+     "used": 2
+    }
+   ],
+   "severity": "evidence",
+   "statement": "1 round(s) carry a node domain count that contradicts their own ledger (allocated domain-seconds divided by wall is not the declared number of domains, and the effective efficiency divides the speed-up by the implied count); the audit uses the implied count."
+  }
+ ],
+ "generated_utc": "2026-12-29T16:43:15Z",
+ "n_files": 9,
+ "n_rounds": 20,
+ "reproduction": {
+  "n_checks": 220,
+  "n_checks_ok": 220,
+  "tolerance_model": "each recomputed value carries the rounding bound of the stored primitives it is derived from plus the rounding of the stored value it is compared with (half of the last decimal of each input, propagated through the formula)",
+  "worst": {
+   "dev_over_tolerance": 0.0,
+   "field": null,
+   "path": null,
+   "round": null
+  }
+ },
+ "schema": "tensorlbm-hyb-ledger-closure-audit/1",
+ "utilisation_target": {
+  "current_acceptance_in_case_file": "not_evaluated",
+  "declared": 0.8,
+  "declared_outcome_in_case_file": "failed",
+  "max_steady_window": 0.786,
+  "max_whole_run": 0.750439,
+  "max_whole_run_from_class_table": 0.761431,
+  "n_meeting_steady_window": 0,
+  "n_meeting_whole_run": 0,
+  "n_meeting_whole_run_from_class_table": 0,
+  "n_rounds": 20,
+  "source": "benchmarks/hyb_scale1/benchmark_case.json /criteria/reported_utilisation_target"
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "command": "PYTHONPATH=src python3 examples/suboff_mixed_ad.py --device cpu --L 12 --steps 4 --modes float64,float32 --no-checkpoint",
+  "records": [
+    {
+      "L": 12,
+      "backward_s": 1.796752940863371,
+      "cd": 26.000988975898164,
+      "cd_abs_error": 0.0,
+      "checkpoint": false,
+      "device": "cpu",
+      "forward_s": 1.9517300501465797,
+      "gradient_relative_error": 0.0,
+      "mode": "float64",
+      "peak_bytes": null,
+      "re": 1000,
+      "shape_gradient": -12.571314471219887,
+      "steps": 4,
+      "tau": 0.50216,
+      "tf32": false,
+      "torch_version": "2.7.1"
+    },
+    {
+      "L": 12,
+      "backward_s": 1.656596351414919,
+      "cd": 26.000988975898164,
+      "cd_abs_error": 0.0,
+      "checkpoint": false,
+      "device": "cpu",
+      "forward_s": 1.811581339687109,
+      "gradient_relative_error": 1.2195995782429533e-08,
+      "mode": "float32",
+      "peak_bytes": null,
+      "re": 1000,
+      "shape_gradient": -12.571314624539585,
+      "steps": 4,
+      "tau": 0.50216,
+      "tf32": false,
+      "torch_version": "2.7.1"
+    }
+  ],
+  "schema_version": 1
+}

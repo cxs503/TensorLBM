@@ -1,0 +1,24 @@
+$ python3 -m py_compile tools/suboff_accuracy/x07_throughput_ledger.py tools/suboff_accuracy/x07_test_throughput_ledger.py
+exit_code=0
+
+$ PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x07_test_throughput_ledger.py
+21 passed, 1 warning in 0.45s
+exit_code=0
+
+$ python3 tools/suboff_accuracy/x07_throughput_ledger.py --check
+X07 throughput ledger: OK
+exit_code=0
+
+$ PYTHONPATH=$AUDIT_HELPER python3 -c "<site_gate strict scan>" <file>
+file=tools/suboff_accuracy/x07_throughput_ledger.py
+[]
+exit_code=0
+file=tools/suboff_accuracy/x07_test_throughput_ledger.py
+[]
+exit_code=0
+file=docs/suboff_accuracy/X07_throughput_table.json
+[]
+exit_code=0
+file=docs/suboff_accuracy/X07_throughput_table.md
+[]
+exit_code=0

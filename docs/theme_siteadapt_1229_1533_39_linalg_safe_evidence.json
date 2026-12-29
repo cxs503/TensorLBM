@@ -1,0 +1,25 @@
+{
+  "d3q19_inverse_max_residual": 6.661338147750939e-16,
+  "d3q19_inverse_relative_frobenius_error": 2.1712838534046114e-16,
+  "fallback_rank": 19,
+  "lapack_rank": 19,
+  "numpy_version": "2.4.6",
+  "passed": true,
+  "random_19x19_max_relative_frobenius_error": 1.1088128414564191e-16,
+  "random_19x19_relative_errors": [
+    1.1088128414564191e-16,
+    1.042783717674665e-16,
+    9.876680308285726e-17,
+    9.041147249555292e-17,
+    1.0406495386264638e-16,
+    1.0532877139163141e-16,
+    8.515247662199738e-17,
+    1.0166559254248062e-16
+  ],
+  "singular_matrix_rejected": true,
+  "thresholds": {
+    "max_residual": 1e-10,
+    "relative_frobenius_error_max": 1e-12
+  },
+  "torch_version": "2.7.1"
+}

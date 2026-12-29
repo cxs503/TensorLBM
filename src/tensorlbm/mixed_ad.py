@@ -3,30 +3,86 @@
 import os
 
 import torch
+import torch.nn.functional as F
 from torch.autograd.function import once_differentiable
+
+
+try:
+    torch.is_autocast_enabled("cpu")
+except TypeError:  # PyTorch 2.0-2.3 expose device-specific CPU/CUDA queries.
+    _AUTOCAST_DEVICE_API = False
+else:
+    _AUTOCAST_DEVICE_API = True
+
+
+def _autocast_enabled(device_type: str) -> bool:
+    if _AUTOCAST_DEVICE_API:
+        return torch.is_autocast_enabled(device_type)
+    if device_type == "cpu":
+        return torch.is_autocast_cpu_enabled()
+    return torch.is_autocast_enabled()
+
+
+def bf16_mm_fp32(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+    """BF16 matrix product with an FP32 result container across torch builds.
+
+    Newer builds expose ``torch.mm(..., out_dtype=torch.float32)``.  Older CPU
+    builds do not, so the already-quantized BF16 operands are promoted exactly
+    to FP32 before the same product is evaluated.
+    """
+    if not isinstance(a, torch.Tensor) or not isinstance(b, torch.Tensor):
+        raise TypeError("bf16_mm_fp32 requires two bfloat16 matrices")
+    if a.dtype != torch.bfloat16 or b.dtype != torch.bfloat16:
+        raise TypeError("bf16_mm_fp32 requires two bfloat16 matrices")
+    try:
+        return torch.mm(a, b, out_dtype=torch.float32)
+    except TypeError as exc:
+        if "out_dtype" not in str(exc):
+            raise
+        return torch.mm(a.float(), b.float())
+
+
+def _mixed_vjp(a_t: torch.Tensor, g: torch.Tensor, mode: str) -> torch.Tensor:
+    if mode == "float32":
+        if a_t.device.type == "cpu" and a_t.shape[1] <= 4:
+            # ``linear`` computes the same short dot products as ``mm`` but
+            # with a layout that is faster for the tall/skinny collision VJPs.
+            return F.linear(g.float().transpose(0, 1), a_t).transpose(0, 1)
+        return torch.mm(a_t, g.float())
+    if mode == "bfloat16":
+        return bf16_mm_fp32(a_t, g.bfloat16())
+    raise ValueError(mode)
 
 
 class _MixedMM(torch.autograd.Function):
     @staticmethod
     def forward(ctx, a, x, mode):
-        ctx.save_for_backward(a)
         ctx.mode = mode
-        with torch.autocast(device_type=x.device.type, enabled=False):
-            return torch.mm(a, x)
+        if ctx.needs_input_grad[1]:
+            # Convert the constant left matrix once, in the forward graph, and
+            # save the low-precision transpose for the VJP.  This moves the
+            # cast/transpose out of the backward hot path; forward-only calls
+            # pay no conversion.
+            a_t = a.T.float() if mode == "float32" else a.T.bfloat16()
+            # Keep the original tensor as well so saved-tensor version checks
+            # still reject mutation of the constant matrix before backward.
+            ctx.save_for_backward(a, a_t)
+        if _autocast_enabled(x.device.type):
+            with torch.autocast(device_type=x.device.type, enabled=False):
+                return torch.mm(a, x)
+        return torch.mm(a, x)
 
     @staticmethod
     @once_differentiable
     def backward(ctx, g):
-        (a,) = ctx.saved_tensors
-        with torch.autocast(device_type=g.device.type, enabled=False):
-            if ctx.mode == "float32":
-                dx = torch.mm(a.T.float(), g.float())
-            elif ctx.mode == "bfloat16":
-                # CUDA GEMM with FP32 output/accumulation; unsupported backends fail.
-                dx = torch.mm(a.T.bfloat16(), g.bfloat16(), out_dtype=torch.float32)
-            else:
-                raise ValueError(ctx.mode)
-        return None, dx.to(torch.float64), None
+        (_a, a_t) = ctx.saved_tensors
+        if _autocast_enabled(g.device.type):
+            with torch.autocast(device_type=g.device.type, enabled=False):
+                dx = _mixed_vjp(a_t, g, ctx.mode)
+        else:
+            dx = _mixed_vjp(a_t, g, ctx.mode)
+        # Autograd casts the FP32/BF16 VJP result back to the FP64 input dtype.
+        return None, dx, None
 
 
 def mixed_mm(a, x, mode="float64"):

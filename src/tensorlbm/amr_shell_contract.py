@@ -14,6 +14,7 @@ can be certified, and it is fail-closed:
 * at least one conservation check (mass/momentum exchange balance across the
   coarse/fine boundary) must be recorded per refinement interface, taken from
   the runtime reflux ledgers of ``tensorlbm.static_block_amr``;
+* every recorded conservation check must pass the fixed certification tolerance;
 * checkpoint/resume bit-identity evidence must be present and true.
 
 Any gap raises :class:`ShellAMRWithheldError` with a stable, machine-readable
@@ -30,11 +31,13 @@ import torch
 
 from .amr_capability_contract import REQUIRED_FRONTEND_METADATA
 from .d3q19 import C as _D3Q19_C
+from .reflux_accuracy import RefluxAccuracy, summarize_reflux_accuracy
 
 WITHHELD_SHELL_METADATA_NOT_EMITTED = "WITHHELD_SHELL_METADATA_NOT_EMITTED"
 WITHHELD_SHELL_NO_INTERFACE_CONSERVATION_EVIDENCE = (
     "WITHHELD_SHELL_NO_INTERFACE_CONSERVATION_EVIDENCE"
 )
+WITHHELD_SHELL_CONSERVATION_FAILED = "WITHHELD_SHELL_CONSERVATION_FAILED"
 WITHHELD_SHELL_CHECKPOINT_EVIDENCE_MISSING = "WITHHELD_SHELL_CHECKPOINT_EVIDENCE_MISSING"
 WITHHELD_SHELL_CHECKPOINT_NOT_BIT_IDENTICAL = "WITHHELD_SHELL_CHECKPOINT_NOT_BIT_IDENTICAL"
 WITHHELD_SHELL_EVIDENCE_MALFORMED = "WITHHELD_SHELL_EVIDENCE_MALFORMED"
@@ -106,7 +109,11 @@ class ShellAMRConservationLedger:
             raise ValueError("n_interfaces must be >= 1")
         self.n_interfaces = int(n_interfaces)
         self.relative_tolerance = float(relative_tolerance)
+        if not math.isfinite(self.relative_tolerance) or self.relative_tolerance <= 0:
+            raise ValueError("relative_tolerance must be finite and positive")
         self._velocities = velocities if velocities is not None else _D3Q19_C.to(torch.float64)
+        self._accuracy: list[list[RefluxAccuracy]] = [[] for _ in range(self.n_interfaces)]
+        self._accuracy_missing: list[int] = [0] * self.n_interfaces
         self._checks: list[list[InterfaceConservationCheck]] = [
             [] for _ in range(self.n_interfaces)
         ]
@@ -156,6 +163,13 @@ class ShellAMRConservationLedger:
             passed=(rel_mass <= self.relative_tolerance) and (rel_mom <= self.relative_tolerance),
         )
         self._checks[interface].append(check)
+        samples = getattr(ledger, "accuracy_samples", ())
+        # Shell runtime uses ratio 2; nested child advances execute 1, 2, 4...
+        if (len(samples) != 2**interface
+                or not all(isinstance(sample, RefluxAccuracy) for sample in samples)):
+            self._accuracy_missing[interface] += 1
+        else:
+            self._accuracy[interface].extend(samples)
         return check
 
     def checks_for(self, interface: int) -> list[InterfaceConservationCheck]:
@@ -170,7 +184,12 @@ class ShellAMRConservationLedger:
         return min(len(checks) for checks in self._checks)
 
     def all_passed(self) -> bool:
-        return all(check.passed for checks in self._checks for check in checks)
+        return self.min_checks_per_interface() > 0 and all(
+            check.passed
+            and math.isfinite(check.relative_mass_error)
+            and math.isfinite(check.relative_momentum_error)
+            for checks in self._checks for check in checks
+        )
 
     def max_relative_error(self) -> dict[str, float]:
         worst_mass = 0.0
@@ -182,6 +201,23 @@ class ShellAMRConservationLedger:
         return {
             "relative_mass_error": worst_mass,
             "relative_momentum_error": worst_mom,
+        }
+
+    def accuracy_diagnostic(self) -> dict[str, Any]:
+        """Candidate roundoff envelope only; the production gate is unchanged."""
+        interfaces = []
+        for i, samples in enumerate(self._accuracy):
+            summary = summarize_reflux_accuracy(samples)
+            summary["interface"] = i
+            summary["missing_root_steps"] = self._accuracy_missing[i]
+            summary["candidate_all_passed"] = (
+                summary["candidate_all_passed"] and self._accuracy_missing[i] == 0
+            )
+            interfaces.append(summary)
+        return {
+            "schema": "tensorlbm-reflux-accuracy-candidate-v1",
+            "candidate_all_passed": all(s["candidate_all_passed"] for s in interfaces),
+            "interfaces": interfaces,
         }
 
     def to_dict(self) -> dict[str, Any]:
@@ -213,6 +249,7 @@ class ShellAMRConservationLedger:
             "relative_tolerance": self.relative_tolerance,
             "min_checks_per_interface": self.min_checks_per_interface(),
             "all_passed": self.all_passed(),
+            "accuracy_diagnostic": self.accuracy_diagnostic(),
             "interfaces": interfaces,
         }
 
@@ -280,6 +317,32 @@ def emit_shell_amr_metadata(
     return values
 
 
+def passing_conservation_check_count(
+    counts: Any, all_passed: Any, max_relative_error: Any,
+) -> int:
+    """Return the valid per-interface count, or zero for failed/incomplete evidence.
+
+    The certification tolerance cannot be relaxed by a caller or benchmark.
+    Raw counts remain available for diagnosis, never as passing evidence.
+    """
+    if (
+        all_passed is not True
+        or not isinstance(counts, (tuple, list))
+        or not counts
+        or any(type(count) is not int or count < 1 for count in counts)
+        or not isinstance(max_relative_error, Mapping)
+    ):
+        return 0
+    for key in ("relative_mass_error", "relative_momentum_error"):
+        value = max_relative_error.get(key)
+        if (
+            type(value) not in (int, float)
+            or not 0 <= value <= DEFAULT_RELATIVE_TOLERANCE
+        ):
+            return 0
+    return min(counts)
+
+
 def certify_shell_amr(evidence: ShellAMRRunEvidence) -> ShellAMRCertification:
     """Certify a nested-shell frontend or fail closed.
 
@@ -288,7 +351,8 @@ def certify_shell_amr(evidence: ShellAMRRunEvidence) -> ShellAMRCertification:
     1. evidence bundle is well formed;
     2. all six required coupling-metadata fields are present and non-null;
     3. at least one conservation check per refinement interface;
-    4. checkpoint/resume bit-identity evidence present and true.
+    4. every conservation check passes the fixed certification tolerance;
+    5. checkpoint/resume bit-identity evidence present and true.
     """
     if not isinstance(evidence, ShellAMRRunEvidence):
         raise ShellAMRWithheldError(
@@ -322,6 +386,12 @@ def certify_shell_amr(evidence: ShellAMRRunEvidence) -> ShellAMRCertification:
             f"interfaces without any conservation check: "
             f"{[i for i, count in enumerate(counts) if count < 1]}",
         )
+    errors = conservation.max_relative_error()
+    if not passing_conservation_check_count(counts, conservation.all_passed(), errors):
+        raise ShellAMRWithheldError(
+            WITHHELD_SHELL_CONSERVATION_FAILED,
+            f"conservation checks failed at tolerance {DEFAULT_RELATIVE_TOLERANCE}: {errors}",
+        )
     if evidence.checkpoint_bit_identical is None:
         raise ShellAMRWithheldError(
             WITHHELD_SHELL_CHECKPOINT_EVIDENCE_MISSING,
@@ -336,7 +406,7 @@ def certify_shell_amr(evidence: ShellAMRRunEvidence) -> ShellAMRCertification:
         status="CERTIFIED",
         checks_per_interface=tuple(counts),
         min_checks_per_interface=min(counts),
-        max_relative_error=conservation.max_relative_error(),
+        max_relative_error=errors,
         cd=evidence.cd,
         state_hash=evidence.state_hash,
     )
@@ -349,6 +419,7 @@ __all__ = [
     "ShellAMRCertification",
     "ShellAMRRunEvidence",
     "ShellAMRWithheldError",
+    "WITHHELD_SHELL_CONSERVATION_FAILED",
     "WITHHELD_SHELL_CHECKPOINT_EVIDENCE_MISSING",
     "WITHHELD_SHELL_CHECKPOINT_NOT_BIT_IDENTICAL",
     "WITHHELD_SHELL_EVIDENCE_MALFORMED",
@@ -356,4 +427,5 @@ __all__ = [
     "WITHHELD_SHELL_NO_INTERFACE_CONSERVATION_EVIDENCE",
     "certify_shell_amr",
     "emit_shell_amr_metadata",
+    "passing_conservation_check_count",
 ]

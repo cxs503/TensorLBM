@@ -1,0 +1,164 @@
+{
+ "campaign": "C3-LS-MN-SCALE3",
+ "headline": "BLOCKED \u2014 the 1/2/4-node jobs never left the scheduler queue; no cluster SRES or performance measurement was produced.",
+ "case": "production SUBOFF, L=240, P=16, rest initialization",
+ "source_commit": "6e79beb0945a",
+ "protocol": {
+  "warm_steps": 20,
+  "steady_drop": 10,
+  "minimum_measured_steps": 40,
+  "priority_2000_step_nodes": 4,
+  "force_consistency_max_rel_fx": 0.01,
+  "force_consistency_max_abs_fx": 0.01,
+  "batch_rule": "MemTotal >= 560 GB -> slow; otherwise fast",
+  "node_selection": "scheduler assigned; no node pinning"
+ },
+ "experiment_plan": {
+  "decision": "accept or reject the repaired one-rank-per-node launcher and quantify 1/2/4-node strong scaling",
+  "alternatives": [
+   "previous 16-ranks-per-node scheduler launch",
+   "one scheduler rank per node with 16 inner NUMA-domain processes"
+  ],
+  "hypothesis": "the repaired launch path removes the placement failure and steady step time decreases with node count",
+  "metrics": [
+   "steady mean/median/min step time",
+   "parallel efficiency",
+   "2000-step arrival time",
+   "halo/reduction/compute profile",
+   "force consistency"
+  ],
+  "baseline": "campaign 1-node steady mean for its batch; carried-over same-batch 1-node reference for other batches",
+  "thresholds": {
+   "minimum_steps_per_rung": 40,
+   "steady_drop": 10,
+   "reference_switch_pct": 10,
+   "efficiency_fail_below": 0.5,
+   "force_max_rel_fx": 0.01,
+   "force_max_abs_fx": 0.01
+  },
+  "variables_and_confounders": [
+   "node count is intended variable",
+   "batch",
+   "queue wait",
+   "scheduler placement",
+   "warm-up",
+   "NUMA binding",
+   "thread count"
+  ],
+  "repetition_rationale": "one run per rung; 40 steps for 1/2 nodes and 2000 for 4 nodes balance queue cost against steady-state visibility",
+  "environment": "arm64 CPU, 16 local processes per node, 37 threads per process, gloo inter-node transport",
+  "safety_and_limits": [
+   "no node pinning",
+   "no physics changes",
+   "8 node-hours",
+   "one run per rung",
+   "batch-separated curves only"
+  ]
+ },
+ "references": {
+  "prior_fast_1n_ms": 244.847,
+  "prior_slow_1n_ms": 628.251,
+  "note": "carried-over references were not used because no campaign rung ran"
+ },
+ "rungs": [],
+ "batch_groups": {},
+ "machine_ledger": [
+  {
+   "job_id": "mnsc3_1n",
+   "nodes": 1,
+   "cpus_per_node": 592,
+   "waited_s": 5983.4,
+   "wall_s": 5983.4,
+   "rc": null,
+   "node_hours_requested": 1.6621,
+   "allocated_node_hours": 0.0,
+   "outcome": "queue_timeout_no_measurement"
+  },
+  {
+   "job_id": "mnsc3_2n",
+   "nodes": 2,
+   "cpus_per_node": 592,
+   "waited_s": 5975.2,
+   "wall_s": 5975.2,
+   "rc": null,
+   "node_hours_requested": 3.3195,
+   "allocated_node_hours": 0.0,
+   "outcome": "queue_timeout_no_measurement"
+  },
+  {
+   "job_id": "mnsc3_4n",
+   "nodes": 4,
+   "cpus_per_node": 592,
+   "waited_s": 5983.2,
+   "wall_s": 5983.2,
+   "rc": null,
+   "node_hours_requested": 6.648,
+   "allocated_node_hours": 0.0,
+   "outcome": "queue_timeout_no_measurement"
+  }
+ ],
+ "total_node_hours_requested": 11.6296,
+ "total_allocated_node_hours": 0.0,
+ "container_smoke": {
+  "status": "pass",
+  "world_size_1_ranks": 1,
+  "world_size_2_ranks": 2,
+  "max_abs": [
+   1.6999999998823512e-06,
+   9.5367432e-07,
+   1.4305114800000002e-06
+  ],
+  "launcher_path_pass": true
+ },
+ "completion": {
+  "1_node": "blocked",
+  "2_node": "blocked",
+  "4_node": "blocked",
+  "4_node_2000": "blocked",
+  "8_node": "not_run",
+  "ab_improvement": "not_run",
+  "launcher": "container_verified_only",
+  "cluster_validation": "blocked"
+ },
+ "adversarial_self_review": {
+  "independence": "executor self-review only; independent review pending",
+  "scope": [
+   "container launch path",
+   "submission and queue evidence",
+   "absence of SRES",
+   "machine-time accounting"
+  ],
+  "findings": [
+   {
+    "severity": "high",
+    "likelihood": "observed",
+    "evidence": "all 1/2/4-node jobs remained pending and were cancelled at the asynchronous wait budget",
+    "affected_scope": "entire cluster ladder",
+    "remediation": "rerun when queue capacity is available; do not claim cluster validation"
+   },
+   {
+    "severity": "medium",
+    "likelihood": "observed in code",
+    "evidence": "launch_fullnode.sh outer local path uses wait followed by rc=0, so child failures can be masked",
+    "affected_scope": "future local outer launch path",
+    "remediation": "gate on SRES, finite fields, steps_done and force consistency in addition to rc"
+   },
+   {
+    "severity": "medium",
+    "likelihood": "observed in code",
+    "evidence": "analyse_ladder.py labels t2000 as measured when steps_done>=2000 but computes steady mean times 2000",
+    "affected_scope": "future 2000-step wording",
+    "remediation": "separate measured_2000_steps_steady_estimate from observed timestamp span"
+   }
+  ],
+  "checks_not_run": [
+   "cluster 1/2/4-node measurements",
+   "8-node rung",
+   "overlap A/B arm",
+   "full repository test suite"
+  ],
+  "overstated_claims": "no cluster performance, efficiency, batch or 2000-step arrival claim is made",
+  "disposition": "blocked; request resources and independent review"
+ },
+ "independent_review": "pending"
+}

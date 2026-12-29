@@ -1,0 +1,949 @@
+{
+  "checks_not_run": [
+    "remote solver execution",
+    "C_T accuracy or stationarity on a real SUBOFF run",
+    "independent run-length wall-clock validation",
+    "full repository test suite",
+    "raw scheduler-log verification"
+  ],
+  "claims": [
+    {
+      "evidence": [
+        "src/tensorlbm/suboff_fast_cpu.py",
+        "src/tensorlbm/gemm_step.py"
+      ],
+      "evidence_grade": "A",
+      "headline": "The production fast path performs two collision products with direct torch.mm and never calls gemm_step._mm.",
+      "id": "C1",
+      "method": "AST inspection of every call inside suboff_fast_cpu.step(); environment-switch occurrence count.",
+      "notes": "",
+      "original": {
+        "direct_torch_mm_calls": 2,
+        "gemm_dispatch_mm_calls": 0
+      },
+      "recomputed": {
+        "direct_torch_mm_calls": [
+          262,
+          267
+        ],
+        "env_switch_occurrences": {
+          "TENSORLBM_GEMM_MM": 0,
+          "TENSORLBM_SME_F64_GEMM": 0
+        },
+        "gemm_dispatch_mm_calls": [],
+        "step_definitions": 1
+      },
+      "relative_difference": 0.0,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_jobs.json",
+        "shared ledger lane H8"
+      ],
+      "evidence_grade": "C",
+      "headline": "Whole-node exclusive requests were unavailable because the scheduler limit was exceeded.",
+      "id": "C2",
+      "method": "Count exclusive 592-core records and check for any terminal measurement.",
+      "notes": "The scheduler reason is a single-source narrative; raw scheduler output is not in the repository.",
+      "original": {
+        "cores_each": 592,
+        "dispatched": 0,
+        "exclusive_jobs": 2,
+        "state": "limit_exceeded"
+      },
+      "recomputed": {
+        "cores_each": 592,
+        "exclusive_jobs": 2,
+        "notes": [
+          "整机独占；排队 17 min 后本车道主动 kill（队列限额），未派发",
+          "整机独占；排队 17 min 后本车道主动 kill（队列限额），未派发"
+        ],
+        "with_wall_or_rc": 0
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_jobs.json",
+        "docs/suboff_accuracy/H8_throughput_budget.md"
+      ],
+      "evidence_grade": "C",
+      "headline": "Non-exclusive 296/592-core requests were in a normal queue.",
+      "id": "C3",
+      "method": "Recompute queue metadata and test whether any non-exclusive request produced a measurement.",
+      "notes": "All four requests timed out without dispatch. The H8 report also allows the same limit message, so normality is not independently established; usability is refuted.",
+      "original": {
+        "interpretation": "normal resource wait",
+        "jobs": 4,
+        "state": "Waiting to be scheduled"
+      },
+      "recomputed": {
+        "dispatched": 0,
+        "jobs": 4,
+        "waited_s_max": 1488.1921153068542,
+        "waited_s_min": 1481.2133433818817,
+        "with_wall_or_rc": 0
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_jobs.json"
+      ],
+      "evidence_grade": "C",
+      "headline": "Throughput point sah8_l240_a2 has s/step, MLUPS, batch and sharing metadata.",
+      "id": "C4",
+      "method": "Read the named job record directly; no solver result fields exist.",
+      "notes": "Metadata is confirmed, but throughput is not measurable because the job never dispatched.",
+      "original": {
+        "batch": null,
+        "exclusive": false,
+        "mlups": null,
+        "s_per_step": null
+      },
+      "recomputed": {
+        "batch": null,
+        "cores": "296",
+        "exclusive": false,
+        "job_id": "sah8_l240_a2",
+        "mlups": null,
+        "rc": null,
+        "s_per_step": null,
+        "shared": true,
+        "waited_s": 1482.53582072258,
+        "wall_s": null
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_jobs.json"
+      ],
+      "evidence_grade": "C",
+      "headline": "Throughput point sah8_l120_3 has s/step, MLUPS, batch and sharing metadata.",
+      "id": "C5",
+      "method": "Read the named job record directly; no solver result fields exist.",
+      "notes": "Metadata is confirmed, but throughput is not measurable because the job never dispatched.",
+      "original": {
+        "batch": null,
+        "exclusive": false,
+        "mlups": null,
+        "s_per_step": null
+      },
+      "recomputed": {
+        "batch": null,
+        "cores": "592",
+        "exclusive": false,
+        "job_id": "sah8_l120_3",
+        "mlups": null,
+        "rc": null,
+        "s_per_step": null,
+        "shared": true,
+        "waited_s": 1486.5407302379608,
+        "wall_s": null
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_jobs.json"
+      ],
+      "evidence_grade": "C",
+      "headline": "Throughput point sah8_l240_b2 has s/step, MLUPS, batch and sharing metadata.",
+      "id": "C6",
+      "method": "Read the named job record directly; no solver result fields exist.",
+      "notes": "Metadata is confirmed, but throughput is not measurable because the job never dispatched.",
+      "original": {
+        "batch": null,
+        "exclusive": false,
+        "mlups": null,
+        "s_per_step": null
+      },
+      "recomputed": {
+        "batch": null,
+        "cores": "592",
+        "exclusive": false,
+        "job_id": "sah8_l240_b2",
+        "mlups": null,
+        "rc": null,
+        "s_per_step": null,
+        "shared": true,
+        "waited_s": 1481.2133433818817,
+        "wall_s": null
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "shared ledger lane H8",
+        "docs/suboff_accuracy/H8_throughput_budget.md"
+      ],
+      "evidence_grade": "B",
+      "headline": "The L=120 small-K A/B mean step times and on/off ratios are arithmetically reproducible.",
+      "id": "C7",
+      "method": "Group duplicate ledger run IDs, average s/step, and recompute MLUPS from cells_total.",
+      "notes": "The run used a shared secondary CPU and only 40 timed steps; arithmetic is confirmed, target-hardware generalization is not.",
+      "original": {
+        "P4": {
+          "off_mean_s": 0.3726,
+          "on_mean_s": 0.3694,
+          "on_off": 0.992
+        },
+        "P8": {
+          "off_mean_s": 0.5036,
+          "on_mean_s": 0.4426,
+          "on_off": 0.879
+        }
+      },
+      "recomputed": {
+        "P4": {
+          "mean_improvement_pct": 0.843523374388977,
+          "on_off_ratio": 0.9915647662561102,
+          "prereg_5pct_mean_pass": false
+        },
+        "P4_off": {
+          "mlups": [
+            125.47769950820857,
+            120.08311899391148
+          ],
+          "mlups_mean_of_ratios": 122.78040925106004,
+          "run_id": "sah8c_L120_P4_off",
+          "s_per_step": [
+            0.36439048674947117,
+            0.3807602632499766
+          ],
+          "s_per_step_mean": 0.3725753749997239
+        },
+        "P4_on": {
+          "mlups": [
+            118.2457164246703,
+            129.82506359672303
+          ],
+          "mlups_mean_of_ratios": 124.03539001069666,
+          "run_id": "sah8c_L120_P4_on",
+          "s_per_step": [
+            0.38667684024840127,
+            0.3521883890003664
+          ],
+          "s_per_step_mean": 0.3694326146243838
+        },
+        "P8": {
+          "mean_improvement_pct": 12.107396679495984,
+          "on_off_ratio": 0.8789260332050401,
+          "prereg_5pct_mean_pass": true
+        },
+        "P8_off": {
+          "mlups": [
+            88.6303268653809,
+            93.05649359830848
+          ],
+          "mlups_mean_of_ratios": 90.84341023184469,
+          "run_id": "sah8c_L120_P8_off",
+          "s_per_step": [
+            0.515883012249833,
+            0.49134539925144055
+          ],
+          "s_per_step_mean": 0.5036142057506368
+        },
+        "P8_on": {
+          "mlups": [
+            104.31711161425048,
+            102.29457928003784
+          ],
+          "mlups_mean_of_ratios": 103.30584544714415,
+          "run_id": "sah8c_L120_P8_on",
+          "s_per_step": [
+            0.43830661425017753,
+            0.4469726580020506
+          ],
+          "s_per_step_mean": 0.44263963612611407
+        }
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "shared ledger lane H8",
+        "shared preregistration H8"
+      ],
+      "evidence_grade": "B",
+      "headline": "The small-K route is at least 5% faster in the mean at both P=8 and P=4.",
+      "id": "C8",
+      "method": "Apply the preregistered mean-improvement threshold to independently grouped ledger values.",
+      "notes": "The latest findings correctly withdraw the speedup claim; the report sentence literally claiming a shorter confirmation run is inconsistent with its own data.",
+      "original": {
+        "P4_required_pct": 5.0,
+        "P8_required_pct": 5.0,
+        "reported_P4_pct": 0.8,
+        "reported_P8_pct": 12.1
+      },
+      "recomputed": {
+        "P4_mean_improvement_pct": 0.843523374388977,
+        "P4_pass": false,
+        "P8_mean_improvement_pct": 12.107396679495984,
+        "P8_pass": true
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/bench_l2401/"
+      ],
+      "evidence_grade": "A",
+      "headline": "The six L=240 slow-batch runs have mean 0.6152 s/step and about 595 MLUPS.",
+      "id": "C9",
+      "method": "Read six raw SRES records and compute both mean-of-ratios and ratio-of-means normalizations.",
+      "notes": "The two MLUPS normalizations differ by 0.19%; neither changes the conclusion.",
+      "original": {
+        "mlups": 595.0,
+        "s_per_step_mean": 0.6152
+      },
+      "recomputed": {
+        "mlups_mean_of_ratios": 595.6881666666667,
+        "mlups_ratio_of_means": 594.5574502738049,
+        "s_per_step_mean": 0.6152190000000001
+      },
+      "relative_difference": 0.0011565826330532584,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/bench_l2401/"
+      ],
+      "evidence_grade": "A",
+      "headline": "The repeat-to-repeat spread of mean step times is 14.9%.",
+      "id": "C10",
+      "method": "Compare max/min of the six mean step times; separately reproduce the mixed statistic.",
+      "notes": "14.9% is obtained only by subtracting the fastest single step from the slowest mean, which mixes two different statistics.",
+      "original": {
+        "repeat_spread_pct": 14.9
+      },
+      "recomputed": {
+        "mean_to_mean_range_pct": 10.327541899713752,
+        "mixed_max_mean_min_fastest_range_pct": 14.879742010568581
+      },
+      "relative_difference": -0.30687638256954686,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/bench_l2401/"
+      ],
+      "evidence_grade": "A",
+      "headline": "The five-flow-through L=240 budget arithmetic is correct.",
+      "id": "C11",
+      "method": "Recompute wall = overhead + setup + steps*s/step from raw records.",
+      "notes": "This confirms arithmetic only, not protocol compliance or long-run stationarity.",
+      "original": {
+        "steps": 120000,
+        "wall_h_fast": 18.57,
+        "wall_h_mean": 20.53,
+        "wall_h_slow": 21.62
+      },
+      "recomputed": {
+        "launch_overhead_s": 17.294833333333298,
+        "setup_s": 50.4,
+        "steps": 120000,
+        "wall_h_fast": 18.569537453703706,
+        "wall_h_mean": 20.526104120370373,
+        "wall_h_slow": 21.620970787037038
+      },
+      "relative_difference": -0.00018976520358635095,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_throughput_budget.md",
+        "shared ledger lane H8"
+      ],
+      "evidence_grade": "A",
+      "headline": "The L=120 budget rows are labelled as extrapolation from L=None.",
+      "id": "C12",
+      "method": "String check of the report table against the L=120 provenance of its input rows.",
+      "notes": "The wall-clock multiplication is reproducible; the source label is a formatting/provenance defect.",
+      "original": {
+        "source_label": "按 L=None 的 MLUPS 外推（未测）"
+      },
+      "recomputed": {
+        "source_label": "L=120 measured 40-step s/step extrapolated to 12000/60000 steps; long-run behavior unmeasured"
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "shared protocol section 4",
+        "tools/suboff_accuracy/chh8_recompute.py"
+      ],
+      "evidence_grade": "A",
+      "headline": "Five flow-throughs are sufficient for the confirmation-run budget.",
+      "id": "C13",
+      "method": "Apply frozen protocol: at least two warm-up flow-throughs plus at least eight sampled flow-through blocks.",
+      "notes": "Even relaxing CI95 from 1% to 5% cannot repair the structural shortage of blocks.",
+      "original": {
+        "L240_steps": 120000,
+        "flow_throughs": 5
+      },
+      "recomputed": {
+        "L240_steps": 240000,
+        "fast_single_node_wall_h_range_using_H8_premise": [
+          16.333333333333332,
+          22.666666666666668
+        ],
+        "measured_two_node_p16_node_hours": 51.31066666666666,
+        "measured_two_node_p16_wall_h": 25.65533333333333,
+        "protocol_minimum_flow_throughs": 10,
+        "slow_single_node_wall_h": 41.01460000000001,
+        "slow_single_node_wall_h_range": [
+          38.96853333333333,
+          43.20433333333334
+        ]
+      },
+      "relative_difference": 1.0,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/mn_r3/summary_mnr3a_4.json",
+        "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json"
+      ],
+      "evidence_grade": "C",
+      "headline": "The 244.8 ms fast-batch reference has no JSON record in the repository.",
+      "id": "C14",
+      "method": "Search and parse the carried-over reference JSON and its ladder rung.",
+      "notes": "The literal no-JSON statement is false, but the JSON is a failed probe carrying a reference, not a primary completed measurement.",
+      "original": {
+        "statement": "no JSON record"
+      },
+      "recomputed": {
+        "carried_over": true,
+        "completed_runs": 0,
+        "json_records_exist": true,
+        "rc": 255,
+        "reference_s_per_step": 0.244847
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/mn_r3/summary_mnr3a_4.json",
+        "docs/hybrid_scale_fastbatch.md",
+        "docs/evidence/mn_r3/summary_mnr3a_17.json",
+        "docs/evidence/bench_l2401/node-A.json"
+      ],
+      "evidence_grade": "C",
+      "headline": "0.245-0.34 s/step is a same-configuration L=240 P=16 fast-batch range.",
+      "id": "C15",
+      "method": "Trace each endpoint to its source and compare with later same-configuration raw measurements.",
+      "notes": "The range mixes provenance and workloads; it is not a valid same-configuration budget input.",
+      "original": {
+        "configuration": "L=240 P=16 fast batch",
+        "range_s_per_step": [
+          0.245,
+          0.34
+        ]
+      },
+      "recomputed": {
+        "hybrid_range_text_present": true,
+        "later_same_configuration_measurements_s_per_step": [
+          0.628251,
+          0.6152190000000001
+        ],
+        "lower_end_provenance": "carried-over reference from a failed probe",
+        "upper_end_provenance": "not established as L=240 P=16; the only full-range repository occurrence is a different-workload hybrid-demo report"
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/mn_r3/summary_mnr3a_17.json",
+        "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json"
+      ],
+      "evidence_grade": "B",
+      "headline": "The two-node, 16-workers-per-node configuration was unmeasured.",
+      "id": "C16",
+      "method": "Parse the repository two-node P=16 summary and ladder rung.",
+      "notes": "The measurement is carried over, slow-batch and allocation-confounded; it is sufficient to refute 'unmeasured' but not to set a target-hardware budget.",
+      "original": {
+        "statement": "unmeasured"
+      },
+      "recomputed": {
+        "P": 32,
+        "batch": "slow",
+        "carried_over": true,
+        "mlups": 950.5,
+        "nodes": 2,
+        "p_local": 16,
+        "rc": 0,
+        "s_per_step": 0.38483,
+        "steps": 2000,
+        "steps_done": 2000
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_throughput_budget.md",
+        "docs/evidence/mn_r3/summary_mnr3a_17.json"
+      ],
+      "evidence_grade": "B",
+      "headline": "The two-node P=16 path can be inferred as 0.9 s/step, 30 h and 60 node-hours.",
+      "id": "C17",
+      "method": "Compare the H8 inference with the existing measured two-node P=16 record.",
+      "notes": "The inference is 133.9% above the measured value; the measurement's confounds are stated separately.",
+      "original": {
+        "node_hours_120k": 60.0,
+        "s_per_step": 0.9,
+        "wall_h_120k": 30.0
+      },
+      "recomputed": {
+        "node_hours_120k": 25.65533333333333,
+        "s_per_step": 0.38483,
+        "wall_h_120k": 12.827666666666666
+      },
+      "relative_difference": 1.3386950081854325,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_throughput_budget.md",
+        "docs/evidence/bench_l2401/"
+      ],
+      "evidence_grade": "A",
+      "headline": "The checked-in H8 leave-one-out table is reproduced by the raw evidence and current H8 generator.",
+      "id": "C18",
+      "method": "Independently recompute leave-one-run-out wall predictions and compare row by row with the report.",
+      "notes": "All six rows reproduce to report rounding; the maximum absolute prediction error is 7.449%.",
+      "original": [
+        {
+          "measured_wall_s": 1330.0,
+          "predicted_wall_s": 1274.3,
+          "rel_err_pct": -4.18,
+          "steps": 2000,
+          "tag": "bl240_p2a_r_evidence_set_A_r1"
+        },
+        {
+          "measured_wall_s": 1338.1,
+          "predicted_wall_s": 1272.7,
+          "rel_err_pct": -4.89,
+          "steps": 2000,
+          "tag": "bl240_p2a_r_evidence_set_A_r2"
+        },
+        {
+          "measured_wall_s": 1212.8,
+          "predicted_wall_s": 1297.7,
+          "rel_err_pct": 7.0,
+          "steps": 2000,
+          "tag": "bl240_p2b_r_evidence_set_B_r1"
+        },
+        {
+          "measured_wall_s": 1208.6,
+          "predicted_wall_s": 1298.6,
+          "rel_err_pct": 7.45,
+          "steps": 2000,
+          "tag": "bl240_p2b_r_evidence_set_B_r2"
+        },
+        {
+          "measured_wall_s": 1256.6,
+          "predicted_wall_s": 1289.0,
+          "rel_err_pct": 2.58,
+          "steps": 2000,
+          "tag": "bl240_p2c_r_evidence_set_C_r1"
+        },
+        {
+          "measured_wall_s": 1355.5,
+          "predicted_wall_s": 1269.2,
+          "rel_err_pct": -6.37,
+          "steps": 2000,
+          "tag": "bl240_p2c_r_evidence_set_C_r2"
+        }
+      ],
+      "recomputed": [
+        {
+          "evidence_set": "A",
+          "measured_wall_s": 1329.96,
+          "predicted_wall_s": 1274.3074000000001,
+          "rel_err_pct": -4.18453186562001,
+          "repeat": 1
+        },
+        {
+          "evidence_set": "A",
+          "measured_wall_s": 1338.053,
+          "predicted_wall_s": 1272.6888000000001,
+          "rel_err_pct": -4.885023238989784,
+          "repeat": 2
+        },
+        {
+          "evidence_set": "B",
+          "measured_wall_s": 1212.818,
+          "predicted_wall_s": 1297.7358,
+          "rel_err_pct": 7.001693576447575,
+          "repeat": 1
+        },
+        {
+          "evidence_set": "B",
+          "measured_wall_s": 1208.557,
+          "predicted_wall_s": 1298.588,
+          "rel_err_pct": 7.44946245812154,
+          "repeat": 2
+        },
+        {
+          "evidence_set": "C",
+          "measured_wall_s": 1256.599,
+          "predicted_wall_s": 1288.9796000000001,
+          "rel_err_pct": 2.57684432344767,
+          "repeat": 1
+        },
+        {
+          "evidence_set": "C",
+          "measured_wall_s": 1355.51,
+          "predicted_wall_s": 1269.1974,
+          "rel_err_pct": -6.367536941815256,
+          "repeat": 2
+        }
+      ],
+      "relative_difference": 2.7587269784912565e-05,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_throughput_budget.md"
+      ],
+      "evidence_grade": "C",
+      "headline": "The wall-clock model has been validated at an independent run length.",
+      "id": "C19",
+      "method": "Check for a calibration record with a different step count.",
+      "notes": "Same-length cross-validation is not independent-length validation.",
+      "original": {
+        "independent_length_validation": "not run"
+      },
+      "recomputed": {
+        "independent_length_validation": "not run",
+        "same_length_loo_max_abs_pct": 7.44946245812154
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "docs/evidence/bench_l2401/"
+      ],
+      "evidence_grade": "B",
+      "headline": "The wall clock is predictable within +/-15% for the confirmation run.",
+      "id": "C20",
+      "method": "Recompute two same-length resampling schemes and check for an independent-length test.",
+      "notes": "The harsher node-held-out check remains below 15%, but no independent run length or valid fast-batch premise was tested.",
+      "original": {
+        "predicted_band_pct": 15.0
+      },
+      "recomputed": {
+        "independent_length_tested": false,
+        "leave_one_evidence_set_out_max_abs_pct": 9.223685767406902,
+        "same_length_loo_max_abs_pct": 7.44946245812154
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_throughput_budget.md",
+        "docs/evidence/mn_r3/summary_mnr3a_17.json",
+        "shared protocol section 4"
+      ],
+      "evidence_grade": "C",
+      "headline": "Single-node fast-batch P=16 is the cheapest protocol-compliant confirmation path.",
+      "id": "C21",
+      "method": "Separate conditional arithmetic from empirical premise and protocol-compliant step count.",
+      "notes": "The cheapest-path conclusion is not established; the five-flow-through budget it relies on is refuted.",
+      "original": {
+        "basis": "0.245-0.34 s/step",
+        "wall_h_5ft": [
+          8.17,
+          11.33
+        ]
+      },
+      "recomputed": {
+        "conditional_arithmetic_5ft": "reproduced",
+        "protocol_minimum_wall_h_fast_premise": [
+          16.333333333333332,
+          22.666666666666668
+        ],
+        "protocol_minimum_wall_h_slow_measured": 41.01460000000001,
+        "protocol_minimum_wall_h_two_node_measured": 25.65533333333333,
+        "same_configuration_fast_primary_measurement": false
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_gpu.json",
+        "shared findings H8"
+      ],
+      "evidence_grade": "B",
+      "headline": "GPU depth 2 has 0.5138 s/root-step, 3.80 MLUPS and 3.57 h for five flow-throughs.",
+      "id": "C22",
+      "method": "Recompute from the raw 10-step and 110-step timings in the findings, then scale to 25000 root steps.",
+      "notes": "Short-run throughput only; the runner status is integration_smoke_fail and no accuracy claim is made.",
+      "original": {
+        "mlups_root": 3.800035288139836,
+        "s_per_root_step": 0.5137973339599557,
+        "wall_h_5ft": 3.57
+      },
+      "recomputed": {
+        "mlups_root": 3.800089530742132,
+        "s_per_root_step": 0.5137900000000001,
+        "wall_h_5ft": 3.5679861111111117
+      },
+      "relative_difference": -1.427403271859009e-05,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_gpu.json"
+      ],
+      "evidence_grade": "B",
+      "headline": "GPU depth 3 has no valid throughput because the 110-step invocation becomes non-finite at root step 71.",
+      "id": "C23",
+      "method": "Read the depth-3 record and recompute the setup-inclusive upper bound as T(10)/10.",
+      "notes": "No throughput should be reported for the failed 110-step invocation.",
+      "original": {
+        "failure_root_step": 71,
+        "s_per_root_step": null
+      },
+      "recomputed": {
+        "s_per_root_step": null,
+        "status": "110-step invocation failed: FloatingPointError non-finite population at root_step=71, level=0, stage=post_collision (runner defaults)",
+        "t10_s": 19.117260314000305,
+        "upper_bound_including_setup": 1.9117260314000304
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H8_jobs.json",
+        "docs/suboff_accuracy/H8_gpu.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "The H8 job notes attribute the depth-3 failure to the depth-2 job.",
+      "id": "C24",
+      "method": "Cross-check H8_jobs notes against H8_gpu point-to-job attribution.",
+      "notes": "Non-blocking for throughput, but it must be corrected before the job ledger is reused.",
+      "original": {
+        "depth3_failure_job": "depth-2 job note"
+      },
+      "recomputed": {
+        "depth3_failure_job": "separate depth-3 job",
+        "misattributed_note": true
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    }
+  ],
+  "independence_limitations": [
+    "The H8 report and tools were reviewed on H8 revision c8cb9336a, not on the current main branch.",
+    "The primary L=120 A/B JSON was not committed; the shared ledger was used as the run record.",
+    "Raw scheduler messages were not available; queue-state findings remain single-source.",
+    "No remote solver run, C_T accuracy run, or independent-length run was performed."
+  ],
+  "refutation_attempts": [
+    {
+      "change": "mean of per-run MLUPS versus ratio of mean cells to mean step time",
+      "id": "R1",
+      "name": "MLUPS normalization",
+      "result": "595.688 versus 594.557 MLUPS; 0.19% difference; conclusion unchanged"
+    },
+    {
+      "change": "mean-to-mean range versus mixed max-mean/min-fastest range",
+      "id": "R2",
+      "name": "repeat-spread normalization",
+      "result": "10.3275% versus 14.8797%; H8 14.9% headline refuted"
+    },
+    {
+      "change": "apply frozen 1% CI95 and eight flow-through blocks; also test 5% CI95",
+      "id": "R3",
+      "name": "stationarity threshold and block count",
+      "result": "five total flow-throughs leave only three sampled blocks and fail under both thresholds"
+    },
+    {
+      "change": "five sampled flow-throughs plus two warm-up flow-throughs",
+      "id": "R4",
+      "name": "sample-window interpretation",
+      "result": "seven total flow-throughs is 1.4 times the H8 budget but still below the ten-flow-through protocol minimum"
+    },
+    {
+      "change": "leave one entire evidence set out instead of one run out",
+      "id": "R5",
+      "name": "harsher holdout",
+      "result": "maximum same-length error rises from 7.449% to 9.224%, still below 15%; independent-length claim remains untested"
+    },
+    {
+      "change": "use the existing two-node P=16 measurement instead of H8's 0.9 s/step inference",
+      "id": "R6",
+      "name": "repository counterexample",
+      "result": "0.38483 s/step and 12.83 h for 120000 steps; inference error 133.9%"
+    },
+    {
+      "change": "compare preregistered mean improvement with fastest-step improvement",
+      "id": "R7",
+      "name": "GEMM metric",
+      "result": "mean improvement is 12.11% at P=8 but 0.84% at P=4; fastest-step improvement does not rescue the frozen mean criterion"
+    }
+  ],
+  "reviewed_h8_revision": "c8cb9336a",
+  "schema": "tensorlbm-suboff-chh8-claims/1",
+  "scope": "Container-only independent challenge of the H8 lane; no remote solver runs.",
+  "sp1_inputs": {
+    "budget_table": [
+      {
+        "evidence_grade": "A",
+        "item": "L=240 single-node P=16 slow-batch throughput",
+        "use": "throughput only; long-run wall extrapolation is grade B until a protocol-compliant run exists",
+        "value": {
+          "mlups_ratio_of_means": 594.5574502738049,
+          "n": 6,
+          "s_per_step": 0.6152190000000001
+        }
+      },
+      {
+        "evidence_grade": "B",
+        "item": "L=120 P=4/P=8 small-K A/B",
+        "use": "kernel effect only; shared secondary CPU and 40 timed steps exclude target-budget use",
+        "value": {
+          "P4": {
+            "mean_improvement_pct": 0.843523374388977,
+            "on_off_ratio": 0.9915647662561102,
+            "prereg_5pct_mean_pass": false
+          },
+          "P4_off": {
+            "mlups": [
+              125.47769950820857,
+              120.08311899391148
+            ],
+            "mlups_mean_of_ratios": 122.78040925106004,
+            "run_id": "sah8c_L120_P4_off",
+            "s_per_step": [
+              0.36439048674947117,
+              0.3807602632499766
+            ],
+            "s_per_step_mean": 0.3725753749997239
+          },
+          "P4_on": {
+            "mlups": [
+              118.2457164246703,
+              129.82506359672303
+            ],
+            "mlups_mean_of_ratios": 124.03539001069666,
+            "run_id": "sah8c_L120_P4_on",
+            "s_per_step": [
+              0.38667684024840127,
+              0.3521883890003664
+            ],
+            "s_per_step_mean": 0.3694326146243838
+          },
+          "P8": {
+            "mean_improvement_pct": 12.107396679495984,
+            "on_off_ratio": 0.8789260332050401,
+            "prereg_5pct_mean_pass": true
+          },
+          "P8_off": {
+            "mlups": [
+              88.6303268653809,
+              93.05649359830848
+            ],
+            "mlups_mean_of_ratios": 90.84341023184469,
+            "run_id": "sah8c_L120_P8_off",
+            "s_per_step": [
+              0.515883012249833,
+              0.49134539925144055
+            ],
+            "s_per_step_mean": 0.5036142057506368
+          },
+          "P8_on": {
+            "mlups": [
+              104.31711161425048,
+              102.29457928003784
+            ],
+            "mlups_mean_of_ratios": 103.30584544714415,
+            "run_id": "sah8c_L120_P8_on",
+            "s_per_step": [
+              0.43830661425017753,
+              0.4469726580020506
+            ],
+            "s_per_step_mean": 0.44263963612611407
+          }
+        }
+      },
+      {
+        "evidence_grade": "B",
+        "item": "two-node P=16 slow-batch carried-over point",
+        "use": "counterexample to the unmeasured premise; not a target budget until same-batch non-oversubscribed repetition",
+        "value": {
+          "P": 32,
+          "batch": "slow",
+          "carried_over": true,
+          "efficiency": 0.8163,
+          "mlups": 950.5,
+          "nodes": 2,
+          "p_local": 16,
+          "rc": 0,
+          "s_per_step": 0.38483,
+          "same_batch_reference_s_per_step": 0.628251,
+          "source_rung": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+          "source_summary": "docs/evidence/mn_r3/summary_mnr3a_17.json",
+          "speedup": 1.6325,
+          "steps": 2000,
+          "steps_done": 2000
+        }
+      },
+      {
+        "evidence_grade": "C",
+        "item": "fast-batch 0.244847 s/step reference",
+        "use": "do not enter the budget as a primary measurement",
+        "value": {
+          "batch": "fast",
+          "carried_over": true,
+          "completed_runs": 0,
+          "rc": 255,
+          "reference_s_per_step": 0.244847,
+          "reference_s_per_step_min": 0.217609,
+          "source_rung": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+          "source_summary": "docs/evidence/mn_r3/summary_mnr3a_4.json"
+        }
+      },
+      {
+        "evidence_grade": "C",
+        "item": "GPU depth-2 short-run throughput",
+        "use": "cost indication only; no accuracy equivalence",
+        "value": {
+          "mlups_root": 3.800089530742132,
+          "s_per_root_step": 0.5137900000000001
+        }
+      }
+    ],
+    "distinguishing_experiments": [
+      "Same-batch exclusive single-node P=16 fast-versus-slow A/B with raw SRES and at least three repeats.",
+      "Same-batch two-node P=16 run without allocation oversubscription, with overlap off/on and raw rank timings.",
+      "Independent-length wall-model validation: fit on 2000 steps and test on a different fixed length.",
+      "Protocol-compliant C_T run with at least ten total flow-throughs, eight post-warm-up flow-through blocks, and raw time series.",
+      "Interleaved or randomized small-K on/off order on one unchanged allocation to remove monotonic load drift."
+    ]
+  },
+  "summary_counts": {
+    "CONFIRMED": 8,
+    "REFUTED": 9,
+    "UNVERIFIABLE": 7
+  }
+}

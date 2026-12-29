@@ -1,0 +1,268 @@
+{
+  "cases": [
+    {
+      "case": "BGK",
+      "targets": {
+        "state": {
+          "cross_dtype": {
+            "adjoint_relative_error": 2.1518132107766974e-07,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": 5.7764129638671875,
+            "fd": 5.776661396026611,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 4.3006183397681645e-05
+          },
+          "fp64": {
+            "adjoint": 5.776411720891015,
+            "fd": 5.776411721312544,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 7.297427855331224e-11
+          }
+        },
+        "tau": {
+          "cross_dtype": {
+            "adjoint_relative_error": 1.1387635270127622e-06,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": 0.09202824532985687,
+            "fd": 0.09199446439743042,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 0.0003670713519025776
+          },
+          "fp64": {
+            "adjoint": 0.09202835012838545,
+            "fd": 0.09202835019176243,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 6.886680472284002e-10
+          }
+        }
+      },
+      "tau_argument": "tau"
+    },
+    {
+      "case": "MRT",
+      "targets": {
+        "state": {
+          "cross_dtype": {
+            "adjoint_relative_error": 8.779929297497888e-08,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": 6.395174026489258,
+            "fd": 6.395455837249756,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 4.406421804317145e-05
+          },
+          "fp64": {
+            "adjoint": 6.3951734649975,
+            "fd": 6.395173465380458,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 5.988243412480748e-11
+          }
+        },
+        "tau": {
+          "cross_dtype": {
+            "adjoint_relative_error": 4.802195989930582e-07,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": -0.2566003203392029,
+            "fd": -0.25665438175201416,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 0.00021063896295959121
+          },
+          "fp64": {
+            "adjoint": -0.25660019711469995,
+            "fd": -0.25660019717471694,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 2.3389300568554884e-10
+          }
+        }
+      },
+      "tau_argument": "tau"
+    },
+    {
+      "case": "TRT",
+      "targets": {
+        "state": {
+          "cross_dtype": {
+            "adjoint_relative_error": 5.945800426730685e-10,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": 7.201441764831543,
+            "fd": 7.201727390289307,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 3.9660687260782e-05
+          },
+          "fp64": {
+            "adjoint": 7.2014417691133765,
+            "fd": 7.201441769525897,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 5.7283068791073366e-11
+          }
+        },
+        "tau": {
+          "cross_dtype": {
+            "adjoint_relative_error": 8.810460722073687e-07,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": -0.21869909763336182,
+            "fd": -0.21865034103393555,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 0.00022293918883930445
+          },
+          "fp64": {
+            "adjoint": -0.21869890494938085,
+            "fd": -0.21869890503231312,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 3.792075326049988e-10
+          }
+        }
+      },
+      "tau_argument": "tau_plus"
+    },
+    {
+      "case": "RLBM",
+      "targets": {
+        "state": {
+          "cross_dtype": {
+            "adjoint_relative_error": 1.1511813847619123e-07,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": 6.446934700012207,
+            "fd": 6.447145462036133,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 3.269075052933869e-05
+          },
+          "fp64": {
+            "adjoint": 6.446935442171414,
+            "fd": 6.446935442605499,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 6.733195515839183e-11
+          }
+        },
+        "tau": {
+          "cross_dtype": {
+            "adjoint_relative_error": 4.918132981241649e-06,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": -0.05797412991523743,
+            "fd": -0.0580596961081028,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 0.00147376232741649
+          },
+          "fp64": {
+            "adjoint": -0.05797441504112011,
+            "fd": -0.057974415117520876,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 1.317835936799539e-09
+          }
+        }
+      },
+      "tau_argument": "tau"
+    },
+    {
+      "case": "CUMULANT",
+      "targets": {
+        "state": {
+          "cross_dtype": {
+            "adjoint_relative_error": 3.343311178903392e-08,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": 5.378268718719482,
+            "fd": 5.378406047821045,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 2.553342018833557e-05
+          },
+          "fp64": {
+            "adjoint": 5.378268538907223,
+            "fd": 5.378268539190147,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 5.260501673788848e-11
+          }
+        },
+        "tau": {
+          "cross_dtype": {
+            "adjoint_relative_error": 1.6072446751297045e-08,
+            "pass": true
+          },
+          "fp32": {
+            "adjoint": -0.24908950924873352,
+            "fd": -0.24916984140872955,
+            "h": 0.00492156660115185,
+            "pass": true,
+            "relative_error": 0.0003223992098797327
+          },
+          "fp64": {
+            "adjoint": -0.24908951325221146,
+            "fd": -0.2490895133997718,
+            "h": 6.055454452393343e-06,
+            "pass": true,
+            "relative_error": 5.92398896330769e-10
+          }
+        }
+      },
+      "tau_argument": "tau"
+    }
+  ],
+  "config": {
+    "boundary": "periodic",
+    "device_type": "cpu",
+    "seed": 20261229,
+    "shape": [
+      19,
+      3,
+      4,
+      5
+    ],
+    "steps": 1,
+    "tau0": 0.8,
+    "torch_version": "2.7.1"
+  },
+  "schema": "theme-adapp-ad-fd-v1",
+  "summary": {
+    "all_cross_dtype_ad_pass": true,
+    "all_fp32_pass": true,
+    "all_fp64_pass": true,
+    "comparisons": 10,
+    "cross_dtype_ad_max_relative_error": 4.918132981241649e-06,
+    "cross_dtype_ad_pass": 10,
+    "fp32_max_relative_error": 0.00147376232741649,
+    "fp32_nonzero_relative_errors": 10,
+    "fp32_pass": 10,
+    "fp64_max_relative_error": 1.317835936799539e-09,
+    "fp64_pass": 10
+  },
+  "thresholds": {
+    "ad_cross_dtype_relative_error": 0.001,
+    "fd_step_rule": "eps**(1/3)",
+    "fp32_relative_error": 0.01,
+    "fp64_relative_error": 1e-06
+  }
+}

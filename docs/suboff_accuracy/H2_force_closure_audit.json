@@ -1,0 +1,42 @@
+{
+  "anchor": "LBM-SUBOFF-BENCH",
+  "lane": "H2",
+  "source": "Archived SRES tail diagnostics; not new production runs",
+  "records": [
+    {
+      "record": "archived_nf1",
+      "nu_floor": 0.001,
+      "C_T_tail": 0.01082614873797113,
+      "C_T_momentum_exchange": 0.010816929056779334,
+      "cd_fric_momentum_exchange": 0.21914245659718024,
+      "cd_pres_momentum_exchange": -0.2083255275404009,
+      "cd_fric_wall_law": 0.014914830650875874,
+      "cd_law_sum": -0.19341069688952503,
+      "yplus_mean_tail": 4321.067138671875,
+      "yplus_max_tail": 9883.142578125
+    },
+    {
+      "record": "archived_nf5",
+      "nu_floor": 0.0005,
+      "C_T_tail": 0.20935215045040195,
+      "C_T_momentum_exchange": 0.2093510969112663,
+      "cd_fric_momentum_exchange": 0.4187372373500957,
+      "cd_pres_momentum_exchange": -0.20938614043882942,
+      "cd_fric_wall_law": 0.014958452997115089,
+      "cd_law_sum": -0.19442768744171432,
+      "yplus_mean_tail": 4330.877685546875,
+      "yplus_max_tail": 9984.6083984375
+    }
+  ],
+  "interpretation": "The total C_T changes by about 18.6x while the momentum-exchange tangential force changes only about 1.88x and the normal force is nearly invariant (ratio 1.006). The tangential-force increase (0.39261) slightly exceeds the total-force increase (0.38988) because the normal force offsets 0.00271. Thus the 19x relative swing is a near-cancellation sensitivity of total force, not a 19x change in tangential force. Wall-law friction and y+ remain nearly invariant, and the wall-law sum is negative in both records, so the wall-law stress is diagnostic only and does not close the reported total force. The 5e-4 record is non-stationary under the frozen protocol and cannot by itself establish the mechanism.",
+  "code_facts": [
+    "The wall-model module docstring states that the two-viscosity wall_model_slip path applies the wall law and also lets bounce-back act with the bulk viscosity; it reports measured friction about 2.5 times the ITTC line, matching a double-transmission ratio.",
+    "The slip coefficient is a = tau_w*y1/nu1. Lowering nu_floor lowers nu1, increases a, reduces slip velocity, and changes the momentum-exchange wall force while the Reichardt tau_w and physical-nu y+ remain nearly unchanged.",
+    "The executor reports total force from momentum exchange and reports wall-law friction as a separate diagnostic; the archived wall-law sum is negative and does not close the positive total force."
+  ],
+  "ratios": {
+    "total_C_T_nf05_over_nf1": 18.603532850898894,
+    "momentum_exchange_tangential_nf05_over_nf1": 1.8755789947398,
+    "momentum_exchange_normal_nf05_over_nf1": 1.006366454707463
+  }
+}

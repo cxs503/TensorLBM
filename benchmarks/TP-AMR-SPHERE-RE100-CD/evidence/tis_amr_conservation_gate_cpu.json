@@ -1,0 +1,127 @@
+{
+  "schema": "tis-amr-conservation-regression-v1",
+  "base_commit": "3e880bea9c08203e8caa9b0964e5131a740631d1",
+  "source_blobs": {
+    "static_block_amr": "3eb929f86cb60bb6692d5c76e64be42e57a7c560",
+    "amr_shell_contract": "cfcefb31a7da2fe510354880731b8ef035e1ae66",
+    "amr_capability_contract": "6bf27b63bb8afa8fc9f5d3d14bdd508fc4ffa2ec",
+    "d3q19": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+    "d3q27": "920114739d95cd77d41e605a51a78b080978ac75",
+    "_collision_primitives": "02341bf8d9511e3bbb0c7fad9e8a966250839463",
+    "fixed_nested_transfer": "2db8522ed6d081bc411566083d85e088800b2e34",
+    "population_positivity": "bf36f88931d5ec1b76cf687148ed8b3c15be99fe",
+    "amr_population_transfer": "01b3bfbfea0ebed6550574703cdfbd467a26905d",
+    "_lattice3d_primitives": "49543b3e7cf6c434e6c44fac82455cff2c1f9c09",
+    "kinetic_flux_register": "07498b798868b5e1ce3707be84b0f1b6e3396bc7",
+    "refinement": "fa565282fd2fcb6ff584d4dadf5b9c0e132626b8",
+    "amr_interface_filter": "1ee91d241ab5dcfb23a5d41275b67966147723f0",
+    "registry": "b38c359f3e1d43cc30bf802079f92e08b09a6699",
+    "gemm_collision": "cea78d2ee9676f3082ee4be534b80f16c129b86d",
+    "d2q9": "c1590f13125ed11a05363b1227e30e117c61d9d2",
+    "solver3d": "5fb31e44de45632ebc5a437615a7b225ef58e806",
+    "solver": "25c6d9b19d315072a06021de8e1a5c28b2a26886",
+    "les_bptt": "712b31ccb3c038dbb950a44881351acd0127e7fb",
+    "fused_push_pull": "eb30bddb9d351d8ea06462e733acb12e8cfdd299",
+    "diff3d": "c6db8c511b8ee8d08a869d57fa6940e5a3eb599e",
+    "linalg_safe": "fee52200a553bceb8fcf7dd458c56793726422f8",
+    "input_contract": "29d5885b6b735068691304e61b8ed978d384fdff",
+    "fused_push_pull3d": "4c8e52c084bfa6bb1c67d6ba225aa7b17e39c733",
+    "boundaries": "fd6a746f79c5de79e207ea5ad48d16c41f8b8cb5",
+    "amr_shell_workload": "6e991f2222d4f5ada8ad5d43ddf9c988d0866e99",
+    "amr_checkpoint": "6ffa669f8aa5acdd67f6910f6c040774894338d2",
+    "sponge_layer": "5b054307d7ab35070331bf2cf1e4ee122806753a",
+    "sphere_amr_common": "3ac6438448d6a4c45e49a804202bce797e16262a",
+    "amr_shell_planning": "4578112c84614630b50d207203d3fdfe599c198f",
+    "checkpoint_io": "e3295cb6981026787fd6d18ef1203bfba81be27c",
+    "boundaries3d": "7fb7bf829d2b363c51e6f24d775b9ced509eaee7",
+    "interpolated_bc": "68adcdd26991fa3b63a0ea8c1900159378515629",
+    "bfl_d3q19": "e475efbfcded9d1e5d87454d15bbeb03e159f921",
+    "external_open_boundary": "24312bc3ba54ae66fd753641e13904fa1d44b5a3",
+    "cumulant": "6bcbed868aee74002c68d3e5cfe876f901b19dd8",
+    "bfl_common": "4619107cd9470be51a1f33186eb9fccebce7e9be",
+    "_boundary_primitives": "d632c5d09c3f7240fa4a065ee364a8d3c2c06a7d"
+  },
+  "patched_contract_blob": "8c97e1416623e0f98d01f2582b4909ccde880480",
+  "test_blob": "ac171901eb3636e88a9cb5bdf691a5396c13d3a9",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.7.1+cpu",
+    "device": "cpu",
+    "threads": 2,
+    "dtype": "float64"
+  },
+  "local_test_result": "4/4 passed",
+  "prepatch_limited_reflux_gate": "CERTIFIED (incorrect)",
+  "cases": [
+    {
+      "reflux_correction_fraction": 0.2,
+      "runtime_tolerance": 1e-06,
+      "finite": true,
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "all_passed": true,
+      "max_relative_error": {
+        "relative_mass_error": 1.4122221003836238e-16,
+        "relative_momentum_error": 7.319075757697083e-17
+      },
+      "gate": "CERTIFIED",
+      "passing_check_count": 3
+    },
+    {
+      "reflux_correction_fraction": 1e-08,
+      "runtime_tolerance": 1e-06,
+      "finite": true,
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "all_passed": false,
+      "max_relative_error": {
+        "relative_mass_error": 0.9998827434940678,
+        "relative_momentum_error": 0.999982189243035
+      },
+      "gate": "WITHHELD_SHELL_CONSERVATION_FAILED",
+      "passing_check_count": 0
+    },
+    {
+      "reflux_correction_fraction": 1e-08,
+      "runtime_tolerance": 1.0,
+      "finite": true,
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "all_passed": true,
+      "max_relative_error": {
+        "relative_mass_error": 0.9998827434940678,
+        "relative_momentum_error": 0.999982189243035
+      },
+      "gate": "WITHHELD_SHELL_CONSERVATION_FAILED",
+      "passing_check_count": 0
+    }
+  ],
+  "archive": {
+    "path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/metrics.json",
+    "blob": "787c649dec04ac49c3aa86a13c64521c2c9e63da",
+    "old_metric": 20.0,
+    "replayed_metric": 0.0,
+    "cd": 8.002821212202452,
+    "reference_cd": 1.0917310910948732,
+    "counts": [
+      20,
+      20,
+      20
+    ],
+    "all_passed": false,
+    "max_relative_error": {
+      "relative_mass_error": 1.7962844398171736e-06,
+      "relative_momentum_error": 2.1520968723787142e-07
+    }
+  },
+  "scope": "Exact main source subset, real 14^3 root periodic D3Q19 BGK, three nested interfaces, three root steps. Unit gate test supplies checkpoint flag only to isolate conservation; no checkpoint claim. Archived sphere metrics replayed through extracted actual _emit_metrics function, not rerun; no industrial drag certification; no full repository CI run."
+}

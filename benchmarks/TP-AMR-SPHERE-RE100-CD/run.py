@@ -47,6 +47,7 @@ from tensorlbm.amr_shell_contract import (
     ShellAMRWithheldError,
     certify_shell_amr,
     emit_shell_amr_metadata,
+    passing_conservation_check_count,
 )
 from tensorlbm.amr_shell_workload import (
     ShellWorkload,
@@ -78,6 +79,8 @@ _PARAM_DEFAULTS = (
     ("lattice", "D3Q19"),
     ("ratio", 2),
     ("ghost", 1),
+    ("population_dtype", "float32"),
+    ("reflux_rounding", "nearest"),
 )
 
 
@@ -106,6 +109,8 @@ def _params_from_args(args: argparse.Namespace) -> ShellWorkloadParams:
         lattice=args.lattice,
         ratio=args.ratio,
         ghost=args.ghost,
+        population_dtype=args.population_dtype,
+        reflux_rounding=args.reflux_rounding,
     )
 
 
@@ -133,6 +138,7 @@ def run_phase_a(args: argparse.Namespace) -> dict[str, object]:
         "conservation_min_checks": ledger.min_checks_per_interface(),
         "conservation_all_passed": ledger.all_passed(),
         "conservation_max_relative_error": ledger.max_relative_error(),
+        "conservation_accuracy_diagnostic": ledger.accuracy_diagnostic(),
         "peak_memory_kib": _peak_kib(),
         "cell_saving_fraction": summary["cell_saving_fraction"],
         "params": params.to_dict(),
@@ -284,6 +290,7 @@ def run_phase_uniform(
     """Uniform R16 (320x224x224) reference run — memory-ratio denominator."""
     params = UniformSphereParams(
         steps=(args.uniform_steps if args is not None else 300),
+        population_dtype=(args.population_dtype if args is not None else "float32"),
     )
     device = torch.device("cpu")
     result = run_uniform_sphere(params, device, report_interval=0)
@@ -309,7 +316,12 @@ def _emit_metrics(phases: dict[str, dict[str, object]]) -> dict[str, object]:
         "cd_rel_error_vs_schiller_naumann_1.0917": cd_err,
         "memory_ratio_vs_uniform_r16": mem_ratio,
         "checkpoint_resume_bit_identical": 1.0 if b["bit_identical"] else 0.0,
-        "conservation_checks_per_interface": float(a["conservation_min_checks"]),
+        "conservation_checks_per_interface": float(
+            passing_conservation_check_count(
+                a.get("conservation_counts"), a.get("conservation_all_passed"),
+                a.get("conservation_max_relative_error"),
+            )
+        ),
         "withheld_metadata_refused": 1.0 if c["withheld_metadata_refused"] else 0.0,
         "_evidence": {
             "phase_a": a,

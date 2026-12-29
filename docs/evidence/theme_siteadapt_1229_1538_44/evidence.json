@@ -1,0 +1,69 @@
+{
+  "task_key": "theme-siteadapt-1229-1538-44",
+  "theme": "SITE_ADAPT",
+  "topic": "T07",
+  "torch_version": "2.7.1",
+  "single_step": {
+    "D3Q19": {
+      "torch_bf16": 0.005015215880884432,
+      "fp32acc": 0.005394433512944401,
+      "fp64acc": 0.005394433512944401
+    },
+    "D3Q27": {
+      "torch_bf16": 0.005582056903454466,
+      "fp32acc": 0.004334258056291883,
+      "fp64acc": 0.004334063133407065
+    }
+  },
+  "long_term": {
+    "lattice": "D3Q19",
+    "shape": [
+      8,
+      8,
+      8
+    ],
+    "tau": 0.8,
+    "u0": 0.05,
+    "steps": 200,
+    "seed": 7,
+    "reference": {
+      "mass_drift": 1.1990763271185756e-08,
+      "momentum_drift_abs": 2.384185969761532e-07,
+      "momentum_drift_rel": 4.656613222190492e-10,
+      "finite": true,
+      "energy_bounded": true,
+      "energy_decayed": true,
+      "e0": 0.15367717861562896,
+      "e_last": 0.005998648468744663
+    },
+    "plain_fp64acc": {
+      "mass_drift": 0.49273502826690674,
+      "mass_drift_per_step": 0.0024636751413345337,
+      "momentum_drift_abs": 2.384185791015625e-07,
+      "momentum_drift_rel": 4.656612873077393e-10,
+      "finite": true,
+      "energy_bounded": true,
+      "energy_decayed": true,
+      "e0": 0.15426284074783325,
+      "e_last": 0.011004946194589138,
+      "err_vs_ref": 0.4971591273604342
+    },
+    "conservative_fp64acc": {
+      "mass_drift": 0.0,
+      "momentum_drift_abs": 2.2351741790771484e-06,
+      "momentum_drift_rel": 4.3655745685100555e-09,
+      "finite": true,
+      "energy_bounded": true,
+      "energy_decayed": true,
+      "e0": 0.1536775380373001,
+      "e_last": 0.00599868968129158,
+      "err_vs_ref": 1.8381509351581212e-07
+    }
+  },
+  "predeclared_bounds": {
+    "single_step_max_rel_err": 0.01,
+    "conservative_mass_drift": 1e-06,
+    "conservative_err_vs_ref": 0.01,
+    "plain_mass_drift_exceeds_accuracy": 0.01
+  }
+}

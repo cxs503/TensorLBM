@@ -12,6 +12,8 @@ from dataclasses import dataclass
 
 import torch
 
+from .reflux_accuracy import RefluxAccuracy, assess_reflux_accuracy
+
 
 def _lattice_velocities(q: int, device: torch.device) -> torch.Tensor:
     if q == 19:
@@ -25,9 +27,9 @@ def _lattice_velocities(q: int, device: torch.device) -> torch.Tensor:
 
 def _lattice_weights(q: int, device: torch.device) -> torch.Tensor:
     if q == 19:
-        from .d3q19 import W
+        from .d3q19 import W_EXACT64 as W
     elif q == 27:
-        from .d3q27 import W
+        from .d3q27 import W_EXACT64 as W
     else:
         raise ValueError("only D3Q19 and D3Q27 are supported")
     return W.to(device=device)
@@ -81,6 +83,7 @@ class FaceLocalRefluxReport:
     corrected_links: int
     limited_directions: int
     maximum_applied_correction_fraction: float
+    accuracy: RefluxAccuracy | None = None
 
     @property
     def mass_residual(self) -> float:
@@ -149,12 +152,72 @@ def observe_kinetic_interface_transfer(
         raise ValueError("post_collision and interface links must share shape")
     if cell_volume <= 0.0:
         raise ValueError("cell_volume must be positive")
-    outgoing = (post_collision * links.outgoing_origins).sum(dim=(1, 2, 3))
-    incoming = (post_collision * links.incoming_origins).sum(dim=(1, 2, 3))
+    # Accumulate before subtracting nearly balanced transfers.  The lattice
+    # state retains its dtype; only the small inventory vectors are FP64.
+    outgoing = (post_collision * links.outgoing_origins).sum(
+        dim=(1, 2, 3), dtype=torch.float64,
+    )
+    incoming = (post_collision * links.incoming_origins).sum(
+        dim=(1, 2, 3), dtype=torch.float64,
+    )
     return KineticInterfaceTransfer(
         outgoing * cell_volume,
         incoming * cell_volume,
     )
+
+
+def _balanced_fp32_rounding(
+    original: torch.Tensor,
+    ideal: torch.Tensor,
+    nearest: torch.Tensor,
+    desired: torch.Tensor,
+    maximum_correction_fraction: float,
+) -> torch.Tensor:
+    """Reduce directional inventory error using adjacent FP32 representables.
+
+    Only cells rounded to the undesired side of their exact ideal are eligible.
+    Prefer cells nearest their rounding midpoint, then select a deterministic
+    prefix whose total ULP change best closes the inventory residual. Never
+    increase the absolute directional residual or exceed the per-cell cap.
+    No compensation is carried across time steps or hidden from the ledger.
+    """
+    actual = (nearest.double() - original).sum()
+    remainder = desired - actual
+    if not bool(torch.isfinite(remainder)) or float(remainder) == 0.0:
+        return nearest
+    sign = 1.0 if float(remainder) > 0.0 else -1.0
+    toward = torch.full_like(nearest, float("inf") if sign > 0 else -float("inf"))
+    adjacent = torch.nextafter(nearest, toward)
+    adjacent64 = adjacent.double()
+    nearest64 = nearest.double()
+    ulp = (adjacent64 - nearest64).abs()
+    cap = original.abs() * maximum_correction_fraction
+    eligible = (
+        ((ideal - nearest64) * sign > 0)
+        & ((adjacent64 - ideal) * sign >= 0)
+        & (adjacent64 >= 0)
+        & torch.isfinite(adjacent64)
+        & ((adjacent64 - original).abs() <= cap)
+        & (ulp > 0)
+    )
+    indices = eligible.nonzero(as_tuple=False).flatten()
+    if indices.numel() == 0:
+        return nearest
+    # Relative rounding cost prioritizes near-ties rather than arbitrarily
+    # concentrating all compensation in one spatial corner.
+    cost = (adjacent64[indices] - ideal[indices]).abs() / ulp[indices]
+    order = indices[torch.argsort(cost, stable=True)]
+    prefix = ulp[order].cumsum(0)
+    error = (prefix - remainder.abs()).abs()
+    k = int(error.argmin().item())
+    if not bool(error[k] < remainder.abs()):
+        return nearest
+    candidate = nearest.clone()
+    candidate[order[:k + 1]] = adjacent[order[:k + 1]]
+    # Check the actually stored result, including FP64 summation roundoff.
+    if bool((desired - (candidate.double() - original).sum()).abs() < remainder.abs()):
+        return candidate
+    return nearest
 
 
 def _apply_population_total(
@@ -163,10 +226,12 @@ def _apply_population_total(
     requested: torch.Tensor,
     *,
     maximum_correction_fraction: float,
-) -> tuple[torch.Tensor, torch.Tensor, int, int, float]:
+    rounding: str = "nearest",
+) -> tuple[torch.Tensor, torch.Tensor, int, int, float, torch.Tensor]:
     """Apply a bounded requested total per direction on interface links."""
     q = populations.shape[0]
     applied = torch.zeros_like(requested)
+    correction_inventory = torch.zeros_like(requested)
     limited = 0
     corrected_links = 0
     maximum_applied_fraction = 0.0
@@ -177,7 +242,9 @@ def _apply_population_total(
             continue
         corrected_links += count
         values = populations[direction, selected]
-        inventory = values.sum()
+        values64 = values.to(torch.float64)
+        inventory = values64.sum()
+        correction_inventory[direction] = values64.abs().sum()
         desired = requested[direction]
         factor = desired / inventory.clamp_min(1e-30)
         limited_factor = factor.clamp(
@@ -190,15 +257,23 @@ def _apply_population_total(
             maximum_applied_fraction,
             abs(float(limited_factor.item())),
         )
-        delta = values * limited_factor
-        populations[direction, selected] = values + delta
-        applied[direction] = delta.sum()
+        ideal = values64 + values64 * limited_factor
+        updated = ideal.to(values.dtype)
+        if rounding == "balanced" and values.dtype == torch.float32 and bool(limited_factor == factor):
+            updated = _balanced_fp32_rounding(
+                values64, ideal, updated, desired, maximum_correction_fraction,
+            )
+        populations[direction, selected] = updated
+        # Measure the actual representable change, not the ideal delta.
+        # Rounding in a lower-precision state must remain in the residual.
+        applied[direction] = (updated.to(torch.float64) - values64).sum()
     return (
         populations,
         applied,
         corrected_links,
         limited,
         maximum_applied_fraction,
+        correction_inventory,
     )
 
 
@@ -304,6 +379,7 @@ def apply_face_local_reflux(
     *,
     maximum_correction_fraction: float = 0.2,
     correction_stencil: str = "exterior_cells",
+    rounding: str = "nearest",
 ) -> tuple[torch.Tensor, FaceLocalRefluxReport]:
     """Correct exterior links without unbounded removal or injection.
 
@@ -313,6 +389,8 @@ def apply_face_local_reflux(
     any unapplied amount remains explicit in ``report.residual`` and fails the
     production conservation gate.
     """
+    if rounding not in ("nearest", "balanced"):
+        raise ValueError("rounding must be nearest or balanced")
     if not 0.0 < maximum_correction_fraction <= 1.0:
         raise ValueError("maximum_correction_fraction must lie in (0,1]")
     if correction_stencil not in ("exterior_cells", "crossing_links"):
@@ -325,7 +403,10 @@ def apply_face_local_reflux(
     # conserved by isothermal collision.  Matching all Q populations would
     # incorrectly reflux non-conserved stress/higher-order kinetic modes and
     # can generate O(1) corrections in strong-gradient flows.
-    raw_mismatch = fine_transfer.net_outgoing - coarse_transfer.net_outgoing
+    raw_mismatch = (
+        (fine_transfer.outgoing.double() - fine_transfer.incoming.double())
+        - (coarse_transfer.outgoing.double() - coarse_transfer.incoming.double())
+    )
     c = _lattice_velocities(coarse_links.q, coarse_populations.device)
     receiving = torch.zeros_like(coarse_links.outgoing_origins)
     for direction in range(1, coarse_links.q):
@@ -356,13 +437,20 @@ def apply_face_local_reflux(
         corrected_links,
         limited,
         maximum_applied_fraction,
+        correction_inventory,
     ) = _apply_population_total(
         coarse_populations,
         correction_mask,
         requested,
         maximum_correction_fraction=maximum_correction_fraction,
+        rounding=rounding,
     )
     residual = requested - applied
+    accuracy = assess_reflux_accuracy(
+        (coarse_transfer.outgoing, coarse_transfer.incoming,
+         fine_transfer.outgoing, fine_transfer.incoming),
+        raw_mismatch, applied, correction_inventory, c, limited,
+    )
     return corrected, FaceLocalRefluxReport(
         raw_mismatch,
         requested,
@@ -371,6 +459,7 @@ def apply_face_local_reflux(
         corrected_links,
         limited,
         maximum_applied_fraction,
+        accuracy,
     )
 
 
