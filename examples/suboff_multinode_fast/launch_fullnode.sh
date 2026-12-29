@@ -22,6 +22,11 @@
 set -o pipefail
 export LC_ALL=C
 
+die() {
+  echo "launch_fullnode: $*" >&2
+  exit 2
+}
+
 INNER=0
 NODES=1
 PPN=1
@@ -35,6 +40,11 @@ fi
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --nodes|--procs-per-node|--threads|--launcher|--registry)
+      [ $# -ge 2 ] || die "missing value for $1"
+      ;;
+  esac
+  case "$1" in
     --nodes) NODES="$2"; shift 2 ;;
     --procs-per-node) PPN="$2"; shift 2 ;;
     --threads) THREADS="$2"; shift 2 ;;
@@ -44,6 +54,16 @@ while [ $# -gt 0 ]; do
     *) echo "launch_fullnode: unknown argument $1" >&2; exit 2 ;;
   esac
 done
+
+case "$NODES" in ''|*[!0-9]*) die "--nodes must be a positive integer" ;; esac
+case "$PPN" in ''|*[!0-9]*) die "--procs-per-node must be a positive integer" ;; esac
+case "$THREADS" in ''|*[!0-9]*) die "--threads must be a non-negative integer" ;; esac
+NODES=$((10#$NODES))
+PPN=$((10#$PPN))
+THREADS=$((10#$THREADS))
+[ "$NODES" -ge 1 ] || die "--nodes must be a positive integer"
+[ "$PPN" -ge 1 ] || die "--procs-per-node must be a positive integer"
+[ "$THREADS" -ge 0 ] || die "--threads must be a non-negative integer"
 
 if [ "$INNER" = "1" ]; then
   # ---- per-process part: derive the ranks, bind one NUMA domain, exec the solver
@@ -98,7 +118,7 @@ if [ "$INNER" = "1" ]; then
     if command -v flock >/dev/null 2>&1; then flock -u 9; fi
     exec 9>&-
   fi
-  if [ "$LR" -ge "$PPN" ] || [ "$NODE" -lt 0 ] || [ "$NODE" -ge "$NODES" ]; then
+  if [ "$LR" -lt 0 ] || [ "$LR" -ge "$PPN" ] || [ "$NODE" -lt 0 ] || [ "$NODE" -ge "$NODES" ]; then
     echo "launch_fullnode(inner): bad rank local=$LR node=$NODE (ppn=$PPN nodes=$NODES)" >&2
     exit 3
   fi
@@ -123,6 +143,9 @@ if [ $# -eq 0 ]; then
   echo "launch_fullnode: no solver command after --" >&2
   exit 2
 fi
+if [ -z "$LAUNCHER" ] && [ "$NODES" -ne 1 ]; then
+  die "--nodes > 1 requires --launcher; local mode supports one node only"
+fi
 [ -n "$REG" ] || REG=$PWD/.mnrank_$$
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 INNER_CMD="bash $SELF --inner --nodes $NODES --procs-per-node $PPN --threads $THREADS --registry $(printf '%q' "$REG") --"
@@ -138,13 +161,21 @@ if [ -n "$LAUNCHER" ]; then
 else
   echo "launch_fullnode: no --launcher given; starting $PPN local processes"
   pids=()
+  # Supply a consistent rank tuple so local children cannot race for counter values.
   for i in $(seq 0 $(( PPN - 1 ))); do
-    bash -c "$INNER_CMD" &
+    NODE_RANK= RANK=$i LOCAL_RANK=$i WORLD_SIZE=$PPN NNODES=1 bash -c "$INNER_CMD" &
     pids+=("$!")
   done
   rc=0
   for pid in "${pids[@]}"; do
-    wait "$pid" || rc=$?
+    if wait "$pid"; then
+      :
+    else
+      child_rc=$?
+      if [ "$rc" -eq 0 ]; then
+        rc=$child_rc
+      fi
+    fi
   done
 fi
 echo "launch_fullnode: rc=$rc"
