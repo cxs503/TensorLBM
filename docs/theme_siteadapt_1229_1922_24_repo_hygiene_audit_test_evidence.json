@@ -1,0 +1,491 @@
+{
+  "cases": [
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_clean_repository_passes",
+      "status": "passed",
+      "time_s": 0.015
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_large_tracked_file_is_detected",
+      "status": "passed",
+      "time_s": 0.019
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_tracked_ignored_file_is_detected",
+      "status": "passed",
+      "time_s": 0.017
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_nested_checkout_signature_is_detected",
+      "status": "passed",
+      "time_s": 0.015
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_nested_gitmodules_is_detected",
+      "status": "passed",
+      "time_s": 0.009
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_snapshot_directory_is_detected",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_field_snapshot_filename_is_detected",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_tracked_symlink_is_detected",
+      "status": "passed",
+      "time_s": 0.014
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_missing_tracked_worktree_file_is_detected",
+      "status": "passed",
+      "time_s": 0.013
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_gitlink_is_detected",
+      "status": "passed",
+      "time_s": 0.025
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_unmerged_index_entry_is_detected",
+      "status": "passed",
+      "time_s": 0.014
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_invalid_utf8_tracked_path_is_detected",
+      "status": "passed",
+      "time_s": 0.013
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_control_character_tracked_path_is_detected",
+      "status": "passed",
+      "time_s": 0.008
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[/absolute]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[../escape]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[a/../b]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[a//b]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[a/./b]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[a\\\\b]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[a\\nb]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_unsafe_paths[a\\x7fb]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_path_validator_rejects_surrogate",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_exact_allowlist_suppresses_only_the_named_finding",
+      "status": "passed",
+      "time_s": 0.022
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_invalid_size_threshold_is_rejected[0]",
+      "status": "passed",
+      "time_s": 0.006
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_invalid_size_threshold_is_rejected[-1]",
+      "status": "passed",
+      "time_s": 0.004
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_invalid_size_threshold_is_rejected[True]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_invalid_size_threshold_is_rejected[False]",
+      "status": "passed",
+      "time_s": 0.005
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_invalid_size_threshold_is_rejected[1.5]",
+      "status": "passed",
+      "time_s": 0.006
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_invalid_size_threshold_is_rejected[8]",
+      "status": "passed",
+      "time_s": 0.006
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_invalid_size_threshold_is_rejected[None]",
+      "status": "passed",
+      "time_s": 0.005
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_independent_git_recompute_matches_synthetic_audit",
+      "status": "passed",
+      "time_s": 0.02
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_real_repository_matches_independent_git_recompute",
+      "status": "skipped",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[schema_bool]",
+      "status": "passed",
+      "time_s": 0.012
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[repository_absolute]",
+      "status": "passed",
+      "time_s": 0.011
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[max_bytes_zero]",
+      "status": "passed",
+      "time_s": 0.008
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[count_bool]",
+      "status": "passed",
+      "time_s": 0.009
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[count_negative]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[total_mismatch]",
+      "status": "passed",
+      "time_s": 0.006
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[all_pass_string]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[all_pass_inconsistent]",
+      "status": "passed",
+      "time_s": 0.013
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[unknown_kind]",
+      "status": "passed",
+      "time_s": 0.01
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[path_traversal]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[duplicate_finding]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[size_bool]",
+      "status": "passed",
+      "time_s": 0.01
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[size_below_threshold]",
+      "status": "passed",
+      "time_s": 0.01
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[extra_finding_key]",
+      "status": "passed",
+      "time_s": 0.009
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[missing_finding_key]",
+      "status": "passed",
+      "time_s": 0.008
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[extra_top_level_key]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[unsorted_allowlist]",
+      "status": "passed",
+      "time_s": 0.006
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_strict_report_validator_rejects_mutations[raw_hex]",
+      "status": "passed",
+      "time_s": 0.01
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_report_validator_accepts_independent_exact_copy",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_cli_writes_json_and_markdown_and_returns_finding_exit_code",
+      "status": "passed",
+      "time_s": 0.07
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_cli_clean_repository_returns_zero",
+      "status": "passed",
+      "time_s": 0.068
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_1922_24_repo_hygiene_audit",
+      "name": "test_cli_invalid_threshold_returns_contract_error",
+      "status": "passed",
+      "time_s": 0.063
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_canonical_and_exact_legacy_root_paths_pass",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_cli_pass_failure_and_policy_error_exit_codes",
+      "status": "passed",
+      "time_s": 0.197
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_credential_cache_is_rejected_at_any_depth",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_deleted_legacy_file_does_not_require_a_placeholder",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_file_size_limit_and_exact_legacy_ceiling",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_generated_directory_boundaries",
+      "status": "passed",
+      "time_s": 0.003
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_generated_exception_is_not_a_directory_exemption",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_git_candidates_include_forced_ignored_files_but_not_local_outputs",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_legacy_audit_directory_only_allows_retained_paths",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_model_exceptions_are_exact",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_nested_checkout_in_an_allowed_directory_requires_review",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_nested_solver_snapshot_without_ci_metadata_requires_review",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_new_root_path_fails",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_policy_validation",
+      "status": "passed",
+      "time_s": 0.005
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_retired_files_cannot_reappear",
+      "status": "passed",
+      "time_s": 0.026
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_retired_root_cannot_be_restored_through_policy_edit",
+      "status": "passed",
+      "time_s": 0.012
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_retired_second_level_directories_cannot_reappear",
+      "status": "passed",
+      "time_s": 0.051
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_small_evidence_and_reference_data_are_allowed",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_source_backup_files_are_rejected",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_symlink_does_not_follow_external_target",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_target_layout_must_remain_strict_utf8_markdown",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_unknown_top_level_directory_is_reported_once",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_repository_layout.RepositoryLayoutTests",
+      "name": "test_v1_policies_preserve_file_only_root_checks",
+      "status": "passed",
+      "time_s": 0.001
+    }
+  ],
+  "command": "PYTHONPATH=src pytest -q tests/test_theme_siteadapt_1229_1922_24_repo_hygiene_audit.py tests/test_repository_layout.py",
+  "duration_s": 3.509,
+  "exit_code": 0,
+  "junit_summary": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 1,
+    "tests": 378
+  },
+  "pytest_summary": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 77,
+    "skipped": 1,
+    "subtests_passed": 300
+  },
+  "schema_version": 1,
+  "source_commit": "14944b1f6a62d7c0b681a16211df0b023a9bb0e5",
+  "testcase_count": 78
+}
