@@ -1,0 +1,264 @@
+{
+  "config": {
+    "bf16_eps": 0.00390625,
+    "domain_terms": 2,
+    "invalid_case_count": 12,
+    "normal_control_count": 6
+  },
+  "controls": [
+    {
+      "accumulation": "fp64",
+      "da_bitwise_equal": true,
+      "da_normalized_metric_abs_delta": 0.0,
+      "dx_bitwise_equal": true,
+      "dx_normalized_metric_abs_delta": 0.0,
+      "forward_bitwise_equal": true,
+      "name": "control_1",
+      "pass": true,
+      "shape": [
+        4,
+        19,
+        64
+      ],
+      "terms": 1
+    },
+    {
+      "accumulation": "fp64",
+      "da_bitwise_equal": true,
+      "da_normalized_metric_abs_delta": 0.0,
+      "dx_bitwise_equal": true,
+      "dx_normalized_metric_abs_delta": 0.0,
+      "forward_bitwise_equal": true,
+      "name": "control_2",
+      "pass": true,
+      "shape": [
+        19,
+        29,
+        216
+      ],
+      "terms": 2
+    },
+    {
+      "accumulation": "fp32",
+      "da_bitwise_equal": true,
+      "da_normalized_metric_abs_delta": 0.0,
+      "dx_bitwise_equal": true,
+      "dx_normalized_metric_abs_delta": 0.0,
+      "forward_bitwise_equal": true,
+      "name": "control_3",
+      "pass": true,
+      "shape": [
+        19,
+        4,
+        256
+      ],
+      "terms": 2
+    },
+    {
+      "accumulation": "fp64",
+      "da_bitwise_equal": true,
+      "da_normalized_metric_abs_delta": 0.0,
+      "dx_bitwise_equal": true,
+      "dx_normalized_metric_abs_delta": 0.0,
+      "forward_bitwise_equal": true,
+      "name": "control_4",
+      "pass": true,
+      "shape": [
+        3,
+        5,
+        7
+      ],
+      "terms": 3
+    },
+    {
+      "accumulation": "fp32",
+      "da_bitwise_equal": true,
+      "da_normalized_metric_abs_delta": 0.0,
+      "dx_bitwise_equal": true,
+      "dx_normalized_metric_abs_delta": 0.0,
+      "forward_bitwise_equal": true,
+      "name": "control_5",
+      "pass": true,
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "terms": 1
+    },
+    {
+      "accumulation": "fp32",
+      "da_bitwise_equal": true,
+      "da_normalized_metric_abs_delta": 0.0,
+      "dx_bitwise_equal": true,
+      "dx_normalized_metric_abs_delta": 0.0,
+      "forward_bitwise_equal": true,
+      "name": "control_6",
+      "pass": true,
+      "shape": [
+        19,
+        19,
+        216
+      ],
+      "terms": 3
+    }
+  ],
+  "domain_cases": [
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "a_overflow",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "a",
+      "value": 1e+300
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "x_overflow",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "x",
+      "value": 1e+300
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "a_inf",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "a",
+      "value": "Infinity"
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "x_nan",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "x",
+      "value": "NaN"
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "a_underflow",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "a",
+      "value": 1e-300
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "x_underflow",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "x",
+      "value": 1e-300
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "a_subnormal_bound",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "a",
+      "value": 1e-40
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "x_subnormal_bound",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "x",
+      "value": 1e-40
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "g_overflow",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "g",
+      "value": 1e+300
+    },
+    {
+      "accumulation": "fp64",
+      "expected_exception": "ValueError",
+      "name": "g_underflow",
+      "observed_exception": "ValueError",
+      "pass": true,
+      "target": "g",
+      "value": 1e-300
+    },
+    {
+      "accumulation": "fp32",
+      "expected_exception": "RuntimeError",
+      "name": "fp32_accumulation_overflow",
+      "observed_exception": "RuntimeError",
+      "pass": true,
+      "target": "product",
+      "value": 3e+38
+    },
+    {
+      "accumulation": "fp32",
+      "expected_exception": "RuntimeError",
+      "name": "fp32_accumulation_overflow_large",
+      "observed_exception": "RuntimeError",
+      "pass": true,
+      "target": "product",
+      "value": 2e+38
+    }
+  ],
+  "metric_cases": [
+    {
+      "name": "tiny_relative_hypothesis",
+      "old_normalized_error": 1e-300,
+      "old_relative_l2": 1.0,
+      "stable_normalized_error": 1.0000000000001308e-300,
+      "stable_normalized_error_log10": -299.99999999999994,
+      "stable_relative_l2": 1.0
+    },
+    {
+      "name": "huge_relative_control",
+      "old_normalized_error": 1e+300,
+      "old_relative_l2": 1.0,
+      "stable_normalized_error": 9.99999999999869e+299,
+      "stable_normalized_error_log10": 299.99999999999994,
+      "stable_relative_l2": 1.0
+    },
+    {
+      "name": "tiny_normalized_scale",
+      "old_normalized_error": "Infinity",
+      "old_relative_l2": 1.0,
+      "stable_normalized_error": 1e+200,
+      "stable_normalized_error_log10": 200.0,
+      "stable_relative_l2": 1.0
+    },
+    {
+      "name": "huge_normalized_scale",
+      "old_normalized_error": 0.0,
+      "old_relative_l2": 1.0,
+      "stable_normalized_error": 0.0,
+      "stable_normalized_error_log10": -400.0,
+      "stable_relative_l2": 1.0
+    }
+  ],
+  "schema": "tensorlbm.bf16-scale-safe-error-contract/v1",
+  "source_sha256": {
+    "tools/theme_adapp_1229_1727_26_bf16_vjp_both_operands.py": "66f6a34b53b74d1c050a714f783a2e7227670811ad63215a4938fe4e656d64e0",
+    "tools/theme_adapp_1229_2240_74_bf16_error_contract.py": "73b6c4cbd60689e16ed01352fa25f9db54e97b46059d8755377739a0cfe643fb"
+  },
+  "summary": {
+    "all_delivered_checks_pass": true,
+    "control_count": 6,
+    "controls_bitwise_equal": 6,
+    "domain_case_count": 12,
+    "domain_cases_rejected": 12,
+    "normalized_scale_defects_reproduced": 1,
+    "original_tiny_relative_false_pass_reproduced": false
+  }
+}
