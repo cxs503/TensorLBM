@@ -1,0 +1,5 @@
+FX step=1 fx=2.461308e+00 fy=4.768372e-07 fz=0.000000e+00
+FX step=2 fx=1.848761e+00 fy=4.768372e-07 fz=-9.536743e-07
+FX step=3 fx=1.533341e+00 fy=-2.384186e-07 fz=0.000000e+00
+SRES {"tag": "t14_smoke", "L": 12.0, "grid": [25, 25, 72], "n_cells": 45000, "P": 1, "pin": "none", "stream": "slice", "init": "rest", "gemm_backend": "torch", "threads": [1], "cpus": [128], "nzl": [25], "tau": 0.50216, "u_in": 0.06, "re": 1000.0, "eps": 0.5, "warm": 1, "steps": 3, "ms_per_step": 18.56, "ms_min": 18.169, "mlups": 2.425, "setup_s_max": 4.1, "bbox_cells": 9396, "finite": true, "torch": "2.7.1", "r_over_l": 0.058343056589365005, "fx_last": 1.533341407775879, "fx_mean_tail": 1.533341407775879, "fx_min_tail": 1.533341407775879, "fx_max_tail": 1.533341407775879, "wall_s": 4.4}
+SDONE

@@ -1,0 +1,37 @@
+{
+  "scope": "Historical engineering evidence. Site retest gate and local LBM smoke receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tests/test_theme-siteadapt-1229-1820-70_retest_gate.py",
+    "tools/theme-siteadapt-1229-1820-70_retest_gate.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme-siteadapt-1229-1820-70_retest_gate.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme-siteadapt-1229-1820-70/summary.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1229-1820-70/historical_check.json",
+    "docs/evidence/theme-siteadapt-1229-1820-70/historical_check.md",
+    "docs/evidence/theme-siteadapt-1229-1820-70/lbm_smoke/receipt.json",
+    "docs/evidence/theme-siteadapt-1229-1820-70/lbm_smoke/sres.json",
+    "docs/evidence/theme-siteadapt-1229-1820-70/lbm_smoke/stderr.txt",
+    "docs/evidence/theme-siteadapt-1229-1820-70/lbm_smoke/stdout.txt",
+    "docs/evidence/theme-siteadapt-1229-1820-70/ledger_template.json",
+    "docs/evidence/theme-siteadapt-1229-1820-70/mutation_audit.json",
+    "docs/evidence/theme-siteadapt-1229-1820-70/mutation_audit.md",
+    "docs/evidence/theme-siteadapt-1229-1820-70/pytest.txt",
+    "docs/evidence/theme-siteadapt-1229-1820-70/pytest_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-1820-70/related_tests.txt",
+    "docs/evidence/theme-siteadapt-1229-1820-70/related_tests_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-1820-70/site_gate.json",
+    "docs/evidence/theme-siteadapt-1229-1820-70/smoke_check.json",
+    "docs/evidence/theme-siteadapt-1229-1820-70/smoke_check.md",
+    "docs/evidence/theme-siteadapt-1229-1820-70/validation.txt"
+  ]
+}

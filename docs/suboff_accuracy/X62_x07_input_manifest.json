@@ -1,0 +1,92 @@
+{
+  "baseline_summary": {
+    "all_checks_passed": false,
+    "max_arithmetic_relative_error": 5.4566714304313383e-05,
+    "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+    "n_arithmetic_failed": 1,
+    "n_arithmetic_passed": 8,
+    "n_raw_checks": 18,
+    "n_raw_failed": 1,
+    "n_raw_passed": 17,
+    "n_records": 9,
+    "n_scaling_groups": 1
+  },
+  "files": [
+    {
+      "bytes": 12112,
+      "path": "docs/suboff_accuracy/SP0_analysis.json",
+      "sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723"
+    },
+    {
+      "bytes": 39794,
+      "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+      "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+    },
+    {
+      "bytes": 583,
+      "path": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+      "sha256": "491075f69cd102e49e6130b2a53c53a91c8826555c1f161b600adf1a4707b3cf"
+    },
+    {
+      "bytes": 928,
+      "path": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+      "sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf"
+    },
+    {
+      "bytes": 1677,
+      "path": "docs/evidence/ad_opt120/timing.json",
+      "sha256": "2f97c21118505ac54300ce06103f0907f51f2967d47b00152a064663a4ae5382"
+    },
+    {
+      "bytes": 4887,
+      "path": "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json",
+      "sha256": "ae1d06ef78648375a5b90f64143bd45620caa634a4702ff4775713ea626290be"
+    },
+    {
+      "bytes": 2337,
+      "path": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+      "sha256": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4"
+    },
+    {
+      "bytes": 835,
+      "path": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+      "sha256": "da9e646d0f4530773d1844f432172c4ed12ba53cb321509d7564c93c7886d0e2"
+    },
+    {
+      "bytes": 26413,
+      "path": "tools/suboff_accuracy/x07_throughput_ledger.py",
+      "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+    },
+    {
+      "bytes": 20162,
+      "path": "docs/suboff_accuracy/X07_throughput_table.json",
+      "sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b"
+    },
+    {
+      "bytes": 3089,
+      "path": "docs/suboff_accuracy/X07_throughput_table.md",
+      "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+    }
+  ],
+  "generated_utc": "2026-12-29T18:28:26.608727+00:00",
+  "limitations": [
+    "The manifest is a trust anchor and must be reviewed and committed with the audit.",
+    "Hash equality detects changes relative to that anchor; it cannot detect a coordinated rewrite of both data and manifest.",
+    "No solver, resistance accuracy, stationarity, or hardware ranking is validated."
+  ],
+  "schema": "suboff-accuracy-x62-x07-input-manifest/v1",
+  "source_commit": "eae7002249b901a0269ce254ffea2775129727e2",
+  "thresholds": {
+    "minimum_x07_silent_mutations": 12,
+    "required_x62_rejections": 24
+  },
+  "x07_markdown": {
+    "path": "docs/suboff_accuracy/X07_throughput_table.md",
+    "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+  },
+  "x07_report": {
+    "path": "docs/suboff_accuracy/X07_throughput_table.json",
+    "raw_sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b",
+    "semantic_sha256": "bababb588245773440afb49da9d358a75d80e7bfca6ad05245165ed66cce9cff"
+  }
+}

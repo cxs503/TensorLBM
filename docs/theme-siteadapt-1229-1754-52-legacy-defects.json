@@ -1,0 +1,39 @@
+{
+  "defects": [
+    {
+      "hardened_reasons": [
+        "repeat 1 soft analysis fx_cv_tail is not finite",
+        "repeat 1 soft analysis sres_vs_fx_tail_rel_diff is not finite"
+      ],
+      "hardened_verdict": "FAIL",
+      "id": "nan_tail_statistics_false_pass",
+      "legacy_verdict": "PASS",
+      "reproduced": true
+    },
+    {
+      "hardened_reasons": [
+        "repeat 1 must contain exactly one soft and one hard arm",
+        "repeat 1 hard returncode is not zero"
+      ],
+      "hardened_verdict": "FAIL",
+      "id": "duplicate_arm_masks_failure",
+      "legacy_verdict": "PASS",
+      "reproduced": true
+    },
+    {
+      "hardened_returncode": 124,
+      "hardened_timed_out": true,
+      "hardened_wall_s": 0.050978828221559525,
+      "id": "timeout_escapes_without_verdict",
+      "legacy_error": "TimeoutExpired",
+      "legacy_timeout_escaped": true,
+      "legacy_wall_s": 0.05077395215630531,
+      "reproduced": true
+    }
+  ],
+  "reproduced_count": 3,
+  "schema": "tensorlbm-soft-hard-legacy-defects/1",
+  "total_count": 3,
+  "utc": "2026-12-29T18:04:29.625418+00:00",
+  "verdict": "PASS"
+}

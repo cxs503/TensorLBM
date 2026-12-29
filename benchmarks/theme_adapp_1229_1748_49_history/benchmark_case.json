@@ -1,0 +1,21 @@
+{
+  "scope": "Historical engineering evidence. Checkpoint accounting and recorded application timing.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_adapp_1229_1748_49_checkpoint_accounting.py",
+    "tests/test_theme_adapp_1229_1748_49_checkpoint_accounting.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1748_49_checkpoint_accounting.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_adapp_1229_1748_49/results.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1229_1748_49/report.md"
+  ]
+}

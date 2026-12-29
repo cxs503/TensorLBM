@@ -117,11 +117,13 @@ def solve_u_tau(
 ):
     """Invert ``u(y) = u_tau * f(y u_tau / nu)`` for the friction velocity.
 
-    Vectorised bisection on ``u_tau`` in ``[u_visc, u_high]`` where the two
-    brackets are the viscous-sublayer estimate ``sqrt(u nu / y)`` and twice
-    that value, which straddle the solution for every ``y+`` in
-    ``[1e-3, 1e7]`` because ``u_tau f(y u_tau/nu)`` is monotone increasing in
-    ``u_tau``.
+    Vectorised bisection on ``u_tau`` in ``[0, u_high]`` for the pure log law
+    and ``[u_visc, u_high]`` for the composite laws.  The lower bound must be
+    zero for the log law: below the log region, ``ln(y+)/kappa + B`` can exceed
+    the viscous line ``u+ = y+``, so ``sqrt(u nu / y)`` is then an upper rather
+    than a lower bracket.  The composite Spalding and Reichardt laws retain
+    the viscous estimate as a valid lower bracket.  In all cases the upper
+    bracket is expanded until it straddles the monotone root.
 
     Parameters
     ----------
@@ -136,9 +138,13 @@ def solve_u_tau(
     if y <= 0.0 or nu <= 0.0:
         msg = "y and nu must be positive"
         raise ValueError(msg)
-    # Viscous-sublayer bracket: u+ = y+  =>  u_tau = sqrt(u nu / y).
-    low = torch.sqrt(torch.clamp(u * nu / y, min=1.0e-24))
-    high = 8.0 * low + 1.0e-12
+    # Viscous-sublayer estimate: u+ = y+  =>  u_tau = sqrt(u nu / y).
+    viscous = torch.sqrt(torch.clamp(u * nu / y, min=1.0e-24))
+    # The log law can lie above the viscous line at small y+, in which case
+    # the viscous estimate is not a lower bracket.  Zero is always safe for
+    # the monotone residual and leaves the composite-law brackets unchanged.
+    low = torch.zeros_like(u) if law.lower() == "log" else viscous
+    high = 8.0 * viscous + 1.0e-12
 
     def residual(u_tau: torch.Tensor) -> torch.Tensor:
         y_plus = y * u_tau / nu
@@ -157,7 +163,12 @@ def solve_u_tau(
         below = residual(mid) < 0.0
         lo = torch.where(below, mid, lo)
         hi = torch.where(below, hi, mid)
-    return 0.5 * (lo + hi)
+    root = 0.5 * (lo + hi)
+    # The positive upper bracket leaves a small non-zero bisection residue at
+    # exactly zero velocity.  The physical root is exactly zero and callers
+    # rely on that limit (including differentiable wall-parameter probes).
+    return torch.where(u == 0.0, torch.zeros_like(u), root)
+
 
 # ---------------------------------------------------------------------------
 # pure-Python (scalar) fast path

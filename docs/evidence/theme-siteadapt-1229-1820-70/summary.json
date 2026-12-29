@@ -1,0 +1,83 @@
+{
+  "schema_version": "siteadapt-retest-summary/1",
+  "historical": {
+    "n_files": 4,
+    "passed": true,
+    "n_error_findings": 0,
+    "n_warning_findings": 1,
+    "files": [
+      {
+        "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+        "passed": true,
+        "n_counted_rounds": 2,
+        "max_utilisation_abs_error": 3.61659759300359e-05,
+        "max_effective_efficiency_abs_error": 2.7202678015592063e-05,
+        "max_waste_closure_abs_error_domain_s": 0.1000000000003638,
+        "n_warnings": 0
+      },
+      {
+        "source": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+        "passed": true,
+        "n_counted_rounds": 2,
+        "max_utilisation_abs_error": 4.895005005112196e-05,
+        "max_effective_efficiency_abs_error": 3.192112456074092e-05,
+        "max_waste_closure_abs_error_domain_s": 0.1000000000003638,
+        "n_warnings": 0
+      },
+      {
+        "source": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+        "passed": true,
+        "n_counted_rounds": 1,
+        "max_utilisation_abs_error": 3.9015528702668334e-05,
+        "max_effective_efficiency_abs_error": 1.928573350923335e-05,
+        "max_waste_closure_abs_error_domain_s": 0.0,
+        "n_warnings": 0
+      },
+      {
+        "source": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+        "passed": true,
+        "n_counted_rounds": 2,
+        "max_utilisation_abs_error": 5.1403887688983296e-05,
+        "max_effective_efficiency_abs_error": 4.4476390578307434e-05,
+        "max_waste_closure_abs_error_domain_s": 9.094947017729282e-13,
+        "n_warnings": 1
+      }
+    ]
+  },
+  "mutation_audit": {
+    "baseline_passed": true,
+    "n_mutations": 20,
+    "n_detected": 20,
+    "all_detected": true
+  },
+  "lbm_smoke": {
+    "receipt_check_passed": true,
+    "rc": 0,
+    "wall_s": 4.62405,
+    "node_class": "slow",
+    "affinity_cpus": 128,
+    "grid": [
+      25,
+      25,
+      72
+    ],
+    "n_cells": 45000,
+    "steps": 3,
+    "finite": true,
+    "fx_last": 1.533341407775879
+  },
+  "tests": {
+    "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme-siteadapt-1229-1820-70_retest_gate.py -q",
+    "rc": 0,
+    "result": "37 passed, 1 warning in 0.94s"
+  },
+  "remote_jobs": {
+    "n": 0,
+    "note": "Full-node retest is intentionally left to the coordinator; this task only supplies the non-pinned execution/evidence gate and container smoke."
+  },
+  "related_tests": {
+    "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_siteadapt_node_class.py examples/hybrid_compute_demo/hyb_scale_selftest.py -q",
+    "rc": 0,
+    "result": "29 passed, 1 warning in 0.60s"
+  }
+}

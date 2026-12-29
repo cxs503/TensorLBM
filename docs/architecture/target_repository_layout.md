@@ -1516,3 +1516,8 @@ places the grid, domain, inlet and corrected-BFL launchers and assessors
 with their historical Benchmark. The four cross-case queue commands retain
 their paths and target the relocated V9 launcher. Published evidence and
 numerical settings retain their original scope.
+
+The [m36052 report migration ledger](migrations/m36052-tmp-root-retirement-2026-12-30.json)
+records the retirement of the tracked `tmp/` tree reintroduced by #4064.
+The [archived payload](../../development/evidence/m36052/report.json) retains the original bytes.
+The ledger records the original URL and the separate runner temporary path.

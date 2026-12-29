@@ -1,0 +1,5 @@
+{
+ "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_suboff_ad_shard.py::test_two_ranks_match_single_process tests/test_suboff_ad_shard.py::test_checkpointed_sharded_rollout_matches_plain -q --disable-warnings --maxfail=1",
+ "exit_code": 0,
+ "summary": "3 passed, 1 warning in 54.57s"
+}

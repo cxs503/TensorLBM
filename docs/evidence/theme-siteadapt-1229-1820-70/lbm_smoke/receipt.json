@@ -1,0 +1,48 @@
+{
+  "schema_version": "siteadapt-retest-gate/1",
+  "execution_mode": "in_job_non_pinned",
+  "argv": [
+    "python3",
+    "-m",
+    "tensorlbm.suboff_fast_cpu",
+    "--L",
+    "12",
+    "--P",
+    "1",
+    "--threads",
+    "1",
+    "--pin",
+    "none",
+    "--steps",
+    "3",
+    "--warm",
+    "1",
+    "--log-every",
+    "1",
+    "--init",
+    "rest",
+    "--tag",
+    "t14_smoke"
+  ],
+  "command_sha256": "56a03edb4405dea13bfaaa4df383eba7167d5ae057f3db082df06099e25af12d",
+  "node_class": "slow",
+  "mem_total_kb": 1062022400,
+  "mem_total_gb_decimal": 1062.0224,
+  "threshold_kb": 560000000,
+  "affinity_cpus": 128,
+  "started_utc": "2026-12-29T18:25:53.112Z",
+  "finished_utc": "2026-12-29T18:25:57.736Z",
+  "wall_s": 4.62405,
+  "rc": 0,
+  "timed_out": false,
+  "stdout": {
+    "file": "stdout.txt",
+    "bytes": 777,
+    "sha256": "356eba0922573aaaf896ba8a03e14fa98c171f235b84b40147831a4c6d26893e"
+  },
+  "stderr": {
+    "file": "stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

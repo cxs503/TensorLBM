@@ -1,0 +1,24 @@
+{
+  "scope": "Historical engineering evidence. Multi-node runner smoke and request audit.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme-siteadapt-1229-1651-07_multinode_smoke.py",
+    "tests/test_theme-siteadapt-1229-1651-07_multinode_request_audit.py",
+    "tests/test_theme-siteadapt-1229-1651-07_multinode_smoke.py",
+    "tools/theme-siteadapt-1229-1651-07_multinode_request_audit.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme-siteadapt-1229-1651-07_multinode_request_audit.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme-siteadapt-1229-1651-07/multinode_request_audit.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1229-1651-07/container_smoke.json",
+    "docs/evidence/theme-siteadapt-1229-1651-07/remote_attempt.json"
+  ]
+}

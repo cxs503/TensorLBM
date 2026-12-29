@@ -1,0 +1,25 @@
+{
+  "scope": "Historical SUBOFF adjoint shard launcher audit and execution receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/suboff_ad_shard.py",
+    "tests/test_theme_adapp_1229_1820_71_launcher_fail_closed.py",
+    "tools/theme_adapp_1229_1820_71_launcher_audit.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1229_1820_71_launcher_audit.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_adapp_1229_1820_71/launcher_audit.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1229_1820_71/checks_new.json",
+    "docs/evidence/theme_adapp_1229_1820_71/checks_related_fast.json",
+    "docs/evidence/theme_adapp_1229_1820_71/checks_related_slow.json",
+    "docs/evidence/theme_adapp_1229_1820_71/checks_tcp.json"
+  ]
+}

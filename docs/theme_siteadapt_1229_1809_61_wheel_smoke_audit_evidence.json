@@ -1,0 +1,332 @@
+{
+  "baseline": {
+    "checks": [
+      {
+        "duration_s": 4.634294658899307,
+        "metrics": {
+          "numpy_version": "2.4.6",
+          "public_api_ok": true,
+          "public_api_symbols": [
+            "equilibrium",
+            "macroscopic",
+            "collide_bgk",
+            "stream"
+          ],
+          "python_version": "3.11.6",
+          "tensorlbm_version": "0.3.0",
+          "torch_num_threads": 1,
+          "torch_version": "2.7.1"
+        },
+        "name": "import",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.003383249044418335,
+        "metrics": {
+          "inverse_residual_max": 4.440892098500626e-16,
+          "matrix_size": 8,
+          "numpy_linalg_inv_available": true,
+          "rank": 8,
+          "tolerance": 1e-12,
+          "torch_linalg_inv_available": true
+        },
+        "name": "linalg",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.0013404414057731628,
+        "metrics": {
+          "absolute_max_error": 1.3322676295501878e-15,
+          "dtype": "float64",
+          "finite": true,
+          "relative_max_error": 1.7935364305017586e-16,
+          "shape": [
+            16,
+            19,
+            13
+          ],
+          "tolerance": 1e-12
+        },
+        "name": "gemm",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.002519369125366211,
+        "metrics": {
+          "finite": true,
+          "grid": [
+            16,
+            16
+          ],
+          "mass_after": 255.69393143822828,
+          "mass_before": 255.69393143822833,
+          "mass_relative_drift": 2.2231039485792604e-16,
+          "min_population": 0.02355551282146607,
+          "reference_max_abs_error": 0.0,
+          "tau": 0.8,
+          "tolerance": 1e-12
+        },
+        "name": "single_step",
+        "status": "PASS"
+      }
+    ],
+    "duration_s": 4.641584649682045,
+    "environment": {
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.6",
+      "tensorlbm_version": "0.3.0",
+      "torch_num_threads": 1,
+      "torch_version": "2.7.1"
+    },
+    "finished_at": "2026-12-29T18:16:39.917820+00:00",
+    "schema_version": "1.0",
+    "started_at": "2026-12-29T18:16:35.276238+00:00",
+    "suite": "tensorlbm.torch_wheel_smoke",
+    "summary": {
+      "failed": 0,
+      "overall": "PASS",
+      "passed": 4,
+      "skipped": 0,
+      "total": 4
+    }
+  },
+  "mutations": [
+    {
+      "description": "top-level torch version drifts from import evidence",
+      "id": "env_torch_version_drift",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: environment.torch_version provenance"
+    },
+    {
+      "description": "top-level TensorLBM version drifts from import evidence",
+      "id": "env_tensorlbm_version_drift",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: environment.tensorlbm_version provenance"
+    },
+    {
+      "description": "top-level thread count drifts from import evidence",
+      "id": "env_thread_count_drift",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: environment.torch_num_threads provenance"
+    },
+    {
+      "description": "import thread count drifts from top-level environment",
+      "id": "import_thread_count_drift",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: environment.torch_num_threads provenance"
+    },
+    {
+      "description": "import torch version drifts from top-level environment",
+      "id": "import_torch_version_drift",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: environment.torch_version provenance"
+    },
+    {
+      "description": "zero-size matrix is reported as a full-rank linalg pass",
+      "id": "linalg_vacuous_pass",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: linalg.matrix_size"
+    },
+    {
+      "description": "reported linalg tolerance is inflated to 1.0",
+      "id": "linalg_tolerance_inflation",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: linalg.tolerance"
+    },
+    {
+      "description": "boolean values masquerade as matrix rank and size",
+      "id": "linalg_boolean_dimensions",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: linalg.matrix_size"
+    },
+    {
+      "description": "string residual is coerced to a number",
+      "id": "linalg_string_residual",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: linalg.inverse_residual_max"
+    },
+    {
+      "description": "zero-shape GEMM is reported as the required FP64 check",
+      "id": "gemm_zero_shape",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: gemm.shape"
+    },
+    {
+      "description": "GEMM dtype is downgraded from float64 to float32",
+      "id": "gemm_dtype_downgrade",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: gemm.dtype"
+    },
+    {
+      "description": "reported GEMM tolerance is inflated to 1.0",
+      "id": "gemm_tolerance_inflation",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: gemm.tolerance"
+    },
+    {
+      "description": "string GEMM error is coerced to a number",
+      "id": "gemm_string_error",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: gemm.relative_max_error"
+    },
+    {
+      "description": "negative absolute GEMM error is accepted",
+      "id": "gemm_negative_absolute_error",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: gemm.absolute_max_error"
+    },
+    {
+      "description": "zero-grid single step is reported as the required check",
+      "id": "single_step_zero_grid",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: single_step.grid"
+    },
+    {
+      "description": "zero relaxation time is reported as tau=0.8",
+      "id": "single_step_zero_tau",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: single_step.tau"
+    },
+    {
+      "description": "reported single-step tolerance is inflated to 1.0",
+      "id": "single_step_tolerance_inflation",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: single_step.tolerance"
+    },
+    {
+      "description": "mass values imply drift 1.0 while reported drift is zero",
+      "id": "single_step_mass_inconsistency",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: single_step.mass_relative_drift consistency"
+    },
+    {
+      "description": "negative minimum population is reported as a pass",
+      "id": "single_step_negative_population",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "high",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: single_step.min_population"
+    },
+    {
+      "description": "string mass drift is coerced to a number",
+      "id": "single_step_string_drift",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: single_step.mass_relative_drift"
+    },
+    {
+      "description": "total duration is smaller than the sum of check durations",
+      "id": "total_duration_zero",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: duration_s must cover the sum of check durations"
+    },
+    {
+      "description": "timestamps are not parseable UTC instants",
+      "id": "invalid_timestamps",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: started_at must be an ISO-8601 timestamp"
+    },
+    {
+      "description": "boolean masquerades as total duration",
+      "id": "boolean_total_duration",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: duration_s type"
+    },
+    {
+      "description": "boolean masquerades as a check duration",
+      "id": "boolean_check_duration",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "severity": "medium",
+      "strict_validator_accepted": false,
+      "strict_validator_error": "ValueError: gemm.duration_s type"
+    }
+  ],
+  "schema_version": "1.0",
+  "subject": {
+    "commit": "ad087b88b84abc88401b15e4c3cbeafe32b19c34",
+    "files": {
+      "docs/theme_siteadapt_1229_1625_80_wheel_smoke.md": "749fcbd13a527621b1546dbd1c4dd8e863e3ba640a1fd6eff5cd6293f6af9e34",
+      "tests/test_theme_siteadapt_1229_1625_80_wheel_smoke.py": "59187ff0f898dc895717f7bbcfcf65e91c1cd78f75bce64bacbe4ee5858bc0a4",
+      "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0"
+    },
+    "schema_version": "1.0",
+    "suite": "tensorlbm.torch_wheel_smoke"
+  },
+  "suite": "tensorlbm.torch_wheel_smoke.adversarial_audit",
+  "summary": {
+    "all_strict_rejected": true,
+    "baseline_overall": "PASS",
+    "baseline_passed": 4,
+    "mutation_count": 24,
+    "old_acceptance_rate": 1.0,
+    "old_accepted_count": 24,
+    "strict_rejected_count": 24
+  }
+}
