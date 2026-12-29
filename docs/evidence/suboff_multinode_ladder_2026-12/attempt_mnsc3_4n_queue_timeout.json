@@ -1,0 +1,15 @@
+{
+ "job_id": "mnsc3_4n",
+ "nodes": 4,
+ "cpus_per_node": 592,
+ "state": "done",
+ "rc": null,
+ "outcome": "queue_timeout_no_measurement",
+ "wait_budget_s": 5983.2,
+ "node_hours_requested": 6.648,
+ "batch": "unknown",
+ "sres_present": false,
+ "steps_done": 0,
+ "error": "the scheduler did not start the job within the asynchronous wait budget; the job was cancelled before producing solver output",
+ "status": "blocked_no_measurement"
+}

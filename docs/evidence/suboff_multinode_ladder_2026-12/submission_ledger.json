@@ -1,0 +1,38 @@
+{
+ "campaign": "C3-LS-MN-SCALE3",
+ "recorded_at_utc": "2026-12-29T13:26:48.203144+00:00",
+ "source_commit": "6e79beb0945a",
+ "submissions": [
+  {
+   "job_id": "mnsc3_1n",
+   "nodes": 1,
+   "cpus_per_node": 592,
+   "state": "done",
+   "rc": null,
+   "waited_s": 5983.4,
+   "wall_s": 5983.4,
+   "measurement": "not_available_queue_timeout"
+  },
+  {
+   "job_id": "mnsc3_2n",
+   "nodes": 2,
+   "cpus_per_node": 592,
+   "state": "done",
+   "rc": null,
+   "waited_s": 5975.2,
+   "wall_s": 5975.2,
+   "measurement": "not_available_queue_timeout"
+  },
+  {
+   "job_id": "mnsc3_4n",
+   "nodes": 4,
+   "cpus_per_node": 592,
+   "state": "done",
+   "rc": null,
+   "waited_s": 5983.2,
+   "wall_s": 5983.2,
+   "measurement": "not_available_queue_timeout"
+  }
+ ],
+ "note": "All three jobs remained pending until the asynchronous wait budget expired. No SRES, solver stdout, batch probe or performance measurement was produced."
+}
