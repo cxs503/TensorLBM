@@ -79,6 +79,7 @@ _PARAM_DEFAULTS = (
     ("lattice", "D3Q19"),
     ("ratio", 2),
     ("ghost", 1),
+    ("population_dtype", "float32"),
 )
 
 
@@ -107,6 +108,7 @@ def _params_from_args(args: argparse.Namespace) -> ShellWorkloadParams:
         lattice=args.lattice,
         ratio=args.ratio,
         ghost=args.ghost,
+        population_dtype=args.population_dtype,
     )
 
 
@@ -134,6 +136,7 @@ def run_phase_a(args: argparse.Namespace) -> dict[str, object]:
         "conservation_min_checks": ledger.min_checks_per_interface(),
         "conservation_all_passed": ledger.all_passed(),
         "conservation_max_relative_error": ledger.max_relative_error(),
+        "conservation_accuracy_diagnostic": ledger.accuracy_diagnostic(),
         "peak_memory_kib": _peak_kib(),
         "cell_saving_fraction": summary["cell_saving_fraction"],
         "params": params.to_dict(),
@@ -285,6 +288,7 @@ def run_phase_uniform(
     """Uniform R16 (320x224x224) reference run — memory-ratio denominator."""
     params = UniformSphereParams(
         steps=(args.uniform_steps if args is not None else 300),
+        population_dtype=(args.population_dtype if args is not None else "float32"),
     )
     device = torch.device("cpu")
     result = run_uniform_sphere(params, device, report_interval=0)

@@ -16,7 +16,8 @@
     "src/tensorlbm/amr_capability_contract.py",
     "src/tensorlbm/amr_shell_contract.py",
     "src/tensorlbm/amr_shell_workload.py",
-    "src/tensorlbm/amr_checkpoint.py"
+    "src/tensorlbm/amr_checkpoint.py",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_reflux_precision.py"
   ],
   "config": [],
   "documentation": [
@@ -32,6 +33,8 @@
   ],
   "evidence": [
     "docs/architecture/migrations/ag04-shell-amr-intake-2026-12-29.json",
-    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json"
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_state_precision_cpu.json",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_reflux_accuracy_candidate_cpu.json"
   ]
 }

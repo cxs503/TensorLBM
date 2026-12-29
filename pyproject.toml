@@ -102,7 +102,7 @@ include = ["tensorlbm", "tensorlbm.*", "lbm", "lbm.*"]
     "data/mkm1999/provenance.json",
 ]
 "tensorlbm.external_survey" = ["data/lit_anchor_records.json"]
-"tensorlbm.kernels" = ["small_k_gemm.c", "sme_f64_gemm.c"]
+"tensorlbm.kernels" = ["small_k_gemm.c", "sme_bf16_gemm.c", "sme_f64_gemm.c"]
 "tensorlbm.turbulence" = ["data/cbc1971_dit_spectra.json", "*.c"]
 "tensorlbm.turbulence_closure" = ["*.c"]
 "tensorlbm.verification" = ["refdata/*.json"]

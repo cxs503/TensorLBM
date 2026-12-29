@@ -1,0 +1,27 @@
+{
+  "delta": {
+    "files": 2,
+    "skipped": 1,
+    "unchanged": 1
+  },
+  "determinism": {
+    "equal": true,
+    "manifest_sha256_run2": "0739aefcc1d57eebf78db4f41706aae629c58392414fe5b3abc9f34353c6d00b"
+  },
+  "pack": {
+    "bytes": 73,
+    "files": 3,
+    "manifest_sha256": "0739aefcc1d57eebf78db4f41706aae629c58392414fe5b3abc9f34353c6d00b",
+    "skipped": 1
+  },
+  "roundtrip": {
+    "bytes": 73,
+    "content_equal": true,
+    "files": 3,
+    "manifest_equal": true
+  },
+  "skipped_paths": [
+    "big.bin"
+  ],
+  "task": "artifact pack/unpack hygiene"
+}

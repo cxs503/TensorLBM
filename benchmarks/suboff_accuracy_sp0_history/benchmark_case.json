@@ -1,0 +1,22 @@
+{
+  "scope": "m35945 SUBOFF SP0 tracked asset inventory, normalization, and planning analysis. No new drag computation was part of SP0.",
+  "criteria": {
+    "historical_verdict": "fail",
+    "qualifying_exact_main_re_case_count": 0,
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/suboff_accuracy/sp0_inventory.py",
+    "tools/suboff_accuracy/sp0_report.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_accuracy/SP0_state_of_the_art.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/suboff_accuracy/SP0_analysis.json",
+    "docs/suboff_accuracy/SP0_inventory.json"
+  ],
+  "evidence": []
+}

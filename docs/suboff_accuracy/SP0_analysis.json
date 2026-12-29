@@ -1,0 +1,344 @@
+{
+  "schema": "suboff-accuracy-sp0-analysis/v1",
+  "generated_utc": "2026-12-29T15:14:24.055212+00:00",
+  "source_commit": "57007604ee42",
+  "inventory": {
+    "files": 317,
+    "counts": {
+      "benchmark_asset": 74,
+      "documentation": 164,
+      "example": 27,
+      "registered_benchmark": 20,
+      "script": 32
+    }
+  },
+  "normalization": {
+    "length_m": 4.356,
+    "speed_ms": 3.04550848,
+    "rho_kg_m3": 1000.0,
+    "S_case_m2": 5.998,
+    "S_analytic_m2": 5.991554683620843,
+    "S_analytic_over_L2": 0.31576485088492634,
+    "S_piDL_m2": 6.955763269708959,
+    "S_piDL_over_analytic": 1.160927945583803,
+    "piDL_area_excess_pct": 16.09279455838031,
+    "piDL_to_analytic_ct_factor": 1.160927945583803,
+    "case_to_analytic_ct_factor": 1.0010757335482185,
+    "engineering_to_analytic_ct_factor": 0.9885075448557483,
+    "L2_to_analytic_ct_factor": 3.1669135978799248,
+    "C_T_ref_case": 0.0031420662705313055,
+    "C_T_ref_analytic": 0.0031454462966292417,
+    "reference_basis_shift_pct": 0.10757335482185493,
+    "canonical_definition": "C_T = R_T / (0.5 rho V^2 S), S from the analytic bare-hull wetted area used by examples/suboff_experimental_resistance.py",
+    "frozen_gate_reference": 0.003142
+  },
+  "exact_main_re_candidates": [
+    {
+      "run_id": "S0-A1",
+      "Re": 11647265.09120281,
+      "hull_cells_L": 40,
+      "C_T": 0.08798992992151564,
+      "C_T_ref": 0.0031420662705313055,
+      "rel_err_pct": 2700.3842804574915,
+      "steps": 1200,
+      "wall_s": 107.26829743385315,
+      "s_per_step": 0.08939024786154429,
+      "procs": 8,
+      "hardware": "CPU",
+      "batch": null,
+      "warmup_flow_through": 0.44999999999999996,
+      "sample_fraction": 0.5,
+      "half_mean_drift_pct": 22.365572222092737,
+      "linear_trend_pct": 17.887122208880594,
+      "ci95_pct": 32.600038588372186,
+      "stationary": false,
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json"
+    },
+    {
+      "run_id": "S0-A1-G0",
+      "Re": 11647265.09120281,
+      "hull_cells_L": 30,
+      "C_T": 0.09302989085006451,
+      "C_T_ref": 0.0031420662705313055,
+      "rel_err_pct": 2860.787037580009,
+      "steps": 1200,
+      "wall_s": 76.712331533432,
+      "s_per_step": 0.06392694294452667,
+      "procs": 8,
+      "hardware": "CPU",
+      "batch": null,
+      "warmup_flow_through": 0.6,
+      "sample_fraction": 0.5,
+      "half_mean_drift_pct": 18.53598751228334,
+      "linear_trend_pct": 44.901696681825925,
+      "ci95_pct": 58.18318335215942,
+      "stationary": false,
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json"
+    }
+  ],
+  "near_miss_not_ranked": {
+    "run_id": "suboff-v9-equivalent-l120-16k",
+    "Re": null,
+    "C_T_case_basis": 0.003115924947559705,
+    "C_T_analytic_basis": 0.003119276852559526,
+    "source_rel_err_pct": -0.8319787273990298,
+    "steps": 16000,
+    "wall_s": null,
+    "warmup_flow_through": 3.0,
+    "sample_fraction": 0.625,
+    "half_mean_drift_pct": 0.9038139602808642,
+    "linear_trend_pct": 0.6585814476991456,
+    "ci95_pct": 9.904857416006362,
+    "stationary": false,
+    "source_path": "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json",
+    "extension": {
+      "steps": 32000,
+      "mean_resistance_n": 75.6413941796247,
+      "rel_err_pct": -13.453782403175406,
+      "warmup_flow_through": 3.0,
+      "sample_fraction": 0.8125,
+      "half_mean_drift_pct": 32.96680308023632,
+      "linear_trend_pct": 71.38725587398585,
+      "ci95_pct": 32.122048951053834,
+      "stationary": false,
+      "source_path": "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json"
+    }
+  },
+  "error_budget": [
+    {
+      "source": "分辨率/边界层",
+      "estimate": "未知；跨配置诊断 L150/L120 阻力比 +17.043%，但两者均未定常且 v8 配置未记录，不能作为网格误差",
+      "grade": "B",
+      "lane": "H1",
+      "evidence": [
+        "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json",
+        "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json"
+      ]
+    },
+    {
+      "source": "壁面处理与 ν_floor",
+      "estimate": "同配置交换高度 A/B：总阻力 -3.901%，压力 +35.669%，剪切 -13.521%；候选 y+ 失效且未定常。ν_floor 仅有 Re=1e5 的 NaN 失败，阻力贡献未知",
+      "grade": "A（交换高度）；ν_floor 未知",
+      "lane": "H2",
+      "evidence": [
+        "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json",
+        "docs/evidence/suboff-cd-blockage-normalized-r1.json"
+      ]
+    },
+    {
+      "source": "几何保真",
+      "estimate": "L120 体素/旋转体重面积 -2.350%、体积 -0.902%；若力不变，面积分母偏差给 C_T +2.407%。总阻力效应未知",
+      "grade": "A",
+      "lane": "H5",
+      "evidence": [
+        "docs/evidence/ad_opt120/eval_part_L120_baseline_r1.json",
+        "docs/evidence/ad_opt1/geometry_check.json"
+      ]
+    },
+    {
+      "source": "Ma/压缩性",
+      "estimate": "主锚 Re 的 Ma 阶梯贡献未知；仓内只有低 Re 或未定常敏感性，不能外推为 1–2%",
+      "grade": "B/未知",
+      "lane": "H3",
+      "evidence": [
+        "docs/suboff_hullform_campaign_20260824.md",
+        "docs/suboff-cfd-development-log-2026-08-01.md"
+      ]
+    },
+    {
+      "source": "计域与远场边界",
+      "estimate": "固定 hull L24 的诊断域 48→64→80：Ct 相对变化 -0.974%、-0.692%（域增大使 Ct 下降）；仅诊断，生产计域贡献未知",
+      "grade": "A（同配置除域）；外推 B",
+      "lane": "H4",
+      "evidence": [
+        "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+        "docs/suboff_domain_convergence_study_r1.md"
+      ]
+    },
+    {
+      "source": "碰撞格式/闭合",
+      "estimate": "Cs=0.10→0.20 时一级加密面涡黏/分子黏比 2.024→3.062，无阻力结果，符号未知；保守力闭合数值误差约 0.012%，不等于物理闭合误差",
+      "grade": "B",
+      "lane": "H7",
+      "evidence": [
+        "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json",
+        "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json"
+      ]
+    },
+    {
+      "source": "统计不确定度",
+      "estimate": "v9 L120 16k 的表观误差 -0.832%、CI95 9.905%；32k 延长后误差 -13.454%、CI95 32.122%，均值移动 -12.728%",
+      "grade": "A",
+      "lane": "H6",
+      "evidence": [
+        "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json",
+        "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json"
+      ]
+    },
+    {
+      "source": "归一化/参考口径",
+      "estimate": "πDL 面积比解析 S 大 16.093%；同力下 πDL 口径 C_T 低 13.862%。case WSA 口径相对解析 S 的参考 C_T 位移 +0.108%；2D 轴对称口径不可与 3D C_T 直接比较",
+      "grade": "A（定义）；实验转录 C",
+      "lane": "H5/H3",
+      "evidence": [
+        "src/tensorlbm/suboff_ad.py",
+        "examples/suboff_experimental_resistance.py",
+        "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "scripts/s0_suboff_2d_axisymmetric.py"
+      ]
+    },
+    {
+      "source": "吞吐（H8）",
+      "estimate": "直接物理误差贡献为 0/未知；只决定可负担的采样时长与分辨率，不能替代误差源对照",
+      "grade": "B",
+      "lane": "H8",
+      "evidence": [
+        "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+        "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+        "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json"
+      ]
+    }
+  ],
+  "compute_budget": [
+    {
+      "class": "CPU",
+      "L": 40,
+      "configuration": "LBM G1, 8 threads",
+      "batch": "未记录",
+      "procs": 8,
+      "steps": 1200,
+      "s_per_step": 0.08939024786154429,
+      "wall_s": 107.26829743385315,
+      "basis": "measured",
+      "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+      "projected_12000_wall_s": 1072.6829743385315,
+      "projected_12000_wall_h": 0.2979674928718143
+    },
+    {
+      "class": "CPU",
+      "L": 30,
+      "configuration": "LBM G0, 8 threads",
+      "batch": "未记录",
+      "procs": 8,
+      "steps": 1200,
+      "s_per_step": 0.06392694294452667,
+      "wall_s": 76.712331533432,
+      "basis": "measured",
+      "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+      "projected_12000_wall_s": 767.12331533432,
+      "projected_12000_wall_h": 0.21308980981508888
+    },
+    {
+      "class": "CPU",
+      "L": 240,
+      "configuration": "fast path, 1 node, P=16",
+      "batch": "fast",
+      "procs": 16,
+      "steps": 2000,
+      "s_per_step": 0.244847,
+      "wall_s": 489.694,
+      "basis": "extrapolated from carried-over mean",
+      "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+      "projected_12000_wall_s": 2938.164,
+      "projected_12000_wall_h": 0.8161566666666668
+    },
+    {
+      "class": "CPU",
+      "L": 240,
+      "configuration": "fast path, 1 node, P=16",
+      "batch": "slow",
+      "procs": 16,
+      "steps": 2000,
+      "s_per_step": 0.628251,
+      "wall_s": 1256.502,
+      "basis": "extrapolated from same-batch reference",
+      "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+      "projected_12000_wall_s": 7539.012,
+      "projected_12000_wall_h": 2.09417
+    },
+    {
+      "class": "CPU",
+      "L": 240,
+      "configuration": "fast path, 2 nodes, P=32 (16/node)",
+      "batch": "slow",
+      "procs": 32,
+      "steps": 2000,
+      "s_per_step": 0.38482900000000003,
+      "wall_s": 769.7,
+      "basis": "measured",
+      "source": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+      "projected_12000_wall_s": 4617.948,
+      "projected_12000_wall_h": 1.2827633333333335
+    },
+    {
+      "class": "CPU",
+      "L": 120,
+      "configuration": "AD fast path, P=16",
+      "batch": "fast",
+      "procs": 16,
+      "steps": 200,
+      "s_per_step": 0.437192,
+      "wall_s": 87.4384,
+      "basis": "timed loop; source wall_s includes setup",
+      "source": "docs/evidence/ad_opt120/timing.json",
+      "projected_12000_wall_s": 5246.304,
+      "projected_12000_wall_h": 1.4573066666666668
+    },
+    {
+      "class": "GPU",
+      "L": 120,
+      "configuration": "AFF-1 four-level, finest L960, 3 devices",
+      "batch": "未记录",
+      "procs": 3,
+      "steps": 1,
+      "s_per_step": 27.157058101845905,
+      "wall_s": 27.157058101845905,
+      "basis": "one-step allocation smoke; not steady-state",
+      "source": "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json",
+      "projected_12000_wall_s": 325884.69722215086,
+      "projected_12000_wall_h": 90.52352700615302
+    },
+    {
+      "class": "GPU",
+      "L": 90,
+      "configuration": "AFF-1 four-level mixed precision, Re=1e6",
+      "batch": "未记录",
+      "procs": null,
+      "steps": 180,
+      "s_per_step": 4.438117716955539,
+      "wall_s": 798.8611890519969,
+      "basis": "measured pilot; no resistance result",
+      "source": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+      "projected_12000_wall_s": 53257.412603466466,
+      "projected_12000_wall_h": 14.79372572318513
+    },
+    {
+      "class": "GPU",
+      "L": 80,
+      "configuration": "tournament cumulant, Re=1000, 1 device",
+      "batch": "未记录",
+      "procs": 1,
+      "steps": 5000,
+      "s_per_step": 0.3966154390335083,
+      "wall_s": 1983.0771951675415,
+      "basis": "measured low-Re reference",
+      "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+      "projected_12000_wall_s": 4759.385268402099,
+      "projected_12000_wall_h": 1.3220514634450276
+    }
+  ],
+  "precision_diagnostic": {
+    "force_error_pct": 28.19780775255599,
+    "viscosity_error_pct_by_level": [
+      65.48501089178097,
+      21.39370298589254,
+      1.821277950308136,
+      0.5892473038600005
+    ]
+  },
+  "verdict": {
+    "overall": "FAIL",
+    "n_pass": 0,
+    "all_below_3pct": false
+  }
+}

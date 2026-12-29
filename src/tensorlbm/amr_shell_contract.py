@@ -31,6 +31,7 @@ import torch
 
 from .amr_capability_contract import REQUIRED_FRONTEND_METADATA
 from .d3q19 import C as _D3Q19_C
+from .reflux_accuracy import RefluxAccuracy, summarize_reflux_accuracy
 
 WITHHELD_SHELL_METADATA_NOT_EMITTED = "WITHHELD_SHELL_METADATA_NOT_EMITTED"
 WITHHELD_SHELL_NO_INTERFACE_CONSERVATION_EVIDENCE = (
@@ -111,6 +112,8 @@ class ShellAMRConservationLedger:
         if not math.isfinite(self.relative_tolerance) or self.relative_tolerance <= 0:
             raise ValueError("relative_tolerance must be finite and positive")
         self._velocities = velocities if velocities is not None else _D3Q19_C.to(torch.float64)
+        self._accuracy: list[list[RefluxAccuracy]] = [[] for _ in range(self.n_interfaces)]
+        self._accuracy_missing: list[int] = [0] * self.n_interfaces
         self._checks: list[list[InterfaceConservationCheck]] = [
             [] for _ in range(self.n_interfaces)
         ]
@@ -160,6 +163,14 @@ class ShellAMRConservationLedger:
             passed=(rel_mass <= self.relative_tolerance) and (rel_mom <= self.relative_tolerance),
         )
         self._checks[interface].append(check)
+        samples = getattr(ledger, "accuracy_samples", ())
+        # Shell runtime uses ratio 2; nested child advances execute 1, 2, 4...
+        if len(samples) != 2**interface or not all(
+            isinstance(sample, RefluxAccuracy) for sample in samples
+        ):
+            self._accuracy_missing[interface] += 1
+        else:
+            self._accuracy[interface].extend(samples)
         return check
 
     def checks_for(self, interface: int) -> list[InterfaceConservationCheck]:
@@ -194,6 +205,23 @@ class ShellAMRConservationLedger:
             "relative_momentum_error": worst_mom,
         }
 
+    def accuracy_diagnostic(self) -> dict[str, Any]:
+        """Candidate roundoff envelope only; the production gate is unchanged."""
+        interfaces = []
+        for i, samples in enumerate(self._accuracy):
+            summary = summarize_reflux_accuracy(samples)
+            summary["interface"] = i
+            summary["missing_root_steps"] = self._accuracy_missing[i]
+            summary["candidate_all_passed"] = (
+                summary["candidate_all_passed"] and self._accuracy_missing[i] == 0
+            )
+            interfaces.append(summary)
+        return {
+            "schema": "tensorlbm-reflux-accuracy-candidate-v1",
+            "candidate_all_passed": all(s["candidate_all_passed"] for s in interfaces),
+            "interfaces": interfaces,
+        }
+
     def to_dict(self) -> dict[str, Any]:
         """Compact audit form: per-interface aggregates plus per-step residuals."""
         interfaces = []
@@ -223,6 +251,7 @@ class ShellAMRConservationLedger:
             "relative_tolerance": self.relative_tolerance,
             "min_checks_per_interface": self.min_checks_per_interface(),
             "all_passed": self.all_passed(),
+            "accuracy_diagnostic": self.accuracy_diagnostic(),
             "interfaces": interfaces,
         }
 

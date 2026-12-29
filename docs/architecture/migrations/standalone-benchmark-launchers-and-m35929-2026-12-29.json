@@ -232,5 +232,213 @@
         }
       ]
     }
+  },
+  "concurrent_main_reconciliation": {
+    "observed_main": "5b934ceaca8f2901494c11385592ca2726aedafe",
+    "observed_main_tree": "edcf05c6af35af6b768134d3e5f832750bbae6ce",
+    "deliveries": [
+      3987,
+      3988,
+      3989,
+      3990,
+      3991
+    ],
+    "top_level_directories_before": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "top_level_directories_after": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "scripts_tracked_before": 100,
+    "scripts_tracked_after": 98,
+    "original_assets": [
+      {
+        "old_path": "docs/gemm_sme_bf16.md",
+        "new_path": "docs/gemm_sme_bf16.md",
+        "original_git_blob": "341a68d91328099c9c047f3cce0068182c480fbb",
+        "original_sha256": "5ba6f52f1b99395f79e60d7482d86b64e6c81131c5cb72cdea9b69b1cfe90b82",
+        "current_sha256": "5ba6f52f1b99395f79e60d7482d86b64e6c81131c5cb72cdea9b69b1cfe90b82",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme_bf16/container_tests.json",
+        "new_path": "docs/evidence/gemm_sme_bf16/container_tests.json",
+        "original_git_blob": "7a7d0d34db5c789039db35c5b2a63f62265ff983",
+        "original_sha256": "91c701fdc2067256dab8360da90309b65689bfe4a5d9ebf93050bc2aacd2992f",
+        "current_sha256": "91c701fdc2067256dab8360da90309b65689bfe4a5d9ebf93050bc2aacd2992f",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme_bf16/experiment_plan.json",
+        "new_path": "docs/evidence/gemm_sme_bf16/experiment_plan.json",
+        "original_git_blob": "b79c8733f2225ad043aa43387d5d4ddbff761ac0",
+        "original_sha256": "58763afb09342cdf31e6b7711e674ffed57ead95e860a6e819d5c232962d5639",
+        "current_sha256": "58763afb09342cdf31e6b7711e674ffed57ead95e860a6e819d5c232962d5639",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme_bf16/jobs.json",
+        "new_path": "docs/evidence/gemm_sme_bf16/jobs.json",
+        "original_git_blob": "b465e306174479b596b80507853bc44be4a1d71d",
+        "original_sha256": "d368f6dc140da72ddfd4ffaf75d7642a00e8b82dabf699e7e723c59f075da228",
+        "current_sha256": "d368f6dc140da72ddfd4ffaf75d7642a00e8b82dabf699e7e723c59f075da228",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme_bf16/remote_blocker.json",
+        "new_path": "docs/evidence/gemm_sme_bf16/remote_blocker.json",
+        "original_git_blob": "61068ad72c8ef37789204867310528db28b71864",
+        "original_sha256": "9caad7c21c399c7a445a5804b3c672c998acca4012c3c9a9117ad4a4dc2afcb0",
+        "current_sha256": "9caad7c21c399c7a445a5804b3c672c998acca4012c3c9a9117ad4a4dc2afcb0",
+        "benchmark_owner": "campaign:sme_bf16_gemm_cpu_history"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+        "new_path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+        "original_git_blob": "d851b86e9b50231d1298ec567e7bd64ce1f3ed55",
+        "original_sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a",
+        "current_sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a",
+        "benchmark_owner": "campaign:suboff_accuracy_sp0_history"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/SP0_analysis.json",
+        "new_path": "docs/suboff_accuracy/SP0_analysis.json",
+        "original_git_blob": "a3ff5a54e6db48d69cd4b0452361b7212f49a2c3",
+        "original_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "current_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "benchmark_owner": "campaign:suboff_accuracy_sp0_history"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/SP0_inventory.json",
+        "new_path": "docs/suboff_accuracy/SP0_inventory.json",
+        "original_git_blob": "649bc35e194e1f8d471396675fdb22e07f64c9e7",
+        "original_sha256": "f975ccd1e9ba9036086af51564ad559a0b9b34f3c22275250eae58b3aba3b6d6",
+        "current_sha256": "f975ccd1e9ba9036086af51564ad559a0b9b34f3c22275250eae58b3aba3b6d6",
+        "benchmark_owner": "campaign:suboff_accuracy_sp0_history"
+      },
+      {
+        "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_state_precision_cpu.json",
+        "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_state_precision_cpu.json",
+        "original_git_blob": "92c3cc2a2b4fb95385215f9ba5fadeb9f27d9ce6",
+        "original_sha256": "674f08e9bf93ef38d77ddcb50d67fd4b36f68fbccf92358a4800feb60169085c",
+        "current_sha256": "674f08e9bf93ef38d77ddcb50d67fd4b36f68fbccf92358a4800feb60169085c",
+        "benchmark_owner": "campaign:TP-AMR-SPHERE-RE100-CD"
+      },
+      {
+        "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_reflux_accuracy_candidate_cpu.json",
+        "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_reflux_accuracy_candidate_cpu.json",
+        "original_git_blob": "b7cc5a4eec73372057175051e4264fc41870c3e0",
+        "original_sha256": "792686cc83c2d13f988f9526055ea63f325f4e9314997ac19bcd3d2d28eb235f",
+        "current_sha256": "792686cc83c2d13f988f9526055ea63f325f4e9314997ac19bcd3d2d28eb235f",
+        "benchmark_owner": "campaign:TP-AMR-SPHERE-RE100-CD"
+      }
+    ],
+    "package_data": {
+      "configuration": {
+        "old_path": "pyproject.toml",
+        "new_path": "pyproject.toml",
+        "original_git_blob": "e95c27e6dab65c406dbb90125a8dfa9dd9a471fd",
+        "original_sha256": "c5648b99bbf5ebd6baf5915168218ef30eb1e0ab563c76967ea45f037a0bc7a7",
+        "current_sha256": "b7704e74c44ac74e2b023f4eb935e7535c868aaec0ba28b12831a6f2058f1795"
+      },
+      "tracked_runtime_asset": {
+        "old_path": "src/tensorlbm/kernels/sme_bf16_gemm.c",
+        "new_path": "src/tensorlbm/kernels/sme_bf16_gemm.c",
+        "original_git_blob": "db5d7332b0c007c9e64d29e2a8d8acc66eed5c64",
+        "original_sha256": "e3f3cc1033d6909abcdc3a1d4b8cbe10941b74088d9811fc49deaa4a9185858d",
+        "current_sha256": "e3f3cc1033d6909abcdc3a1d4b8cbe10941b74088d9811fc49deaa4a9185858d"
+      },
+      "installed_path": "tensorlbm/kernels/sme_bf16_gemm.c",
+      "scope": "Package inclusion; Arm SME native runtime validation remains outstanding."
+    },
+    "formatting": {
+      "scope": "Ruff format, import ordering and unused test import cleanup. Executable AST parity verified against current main.",
+      "files": [
+        {
+          "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+          "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+          "original_git_blob": "63e97b79a6c6f73d68c9c12302e78ecd4fdd8237",
+          "original_sha256": "2bd218f8f5ddf22e3f0806397641ed38b24c4a3783026f9ec7879403093a8b78",
+          "current_sha256": "7c49989564d046aee86291e4ab66f749900209762f3a97816c5e04026d0e3525"
+        },
+        {
+          "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_reflux_precision.py",
+          "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_reflux_precision.py",
+          "original_git_blob": "605ab3bd472958c3c8e7d3a86064810a3ab87c5b",
+          "original_sha256": "e513bec140d9fa622feeee91758ce472097e5dc76214d0ffda24ccba0a047be4",
+          "current_sha256": "2b57942d36cd2ef9da92b33d6a86799edc38824b14251123c363f1568a4efbe3"
+        },
+        {
+          "old_path": "src/tensorlbm/amr_shell_contract.py",
+          "new_path": "src/tensorlbm/amr_shell_contract.py",
+          "original_git_blob": "8c8f9e74cd9617f74cc7a5756e0099b2c57e4ad4",
+          "original_sha256": "f22fc9751aa21fd98fc8c832aaafe9f0602eadfb3111e80e402b16d4db494dc0",
+          "current_sha256": "688e28efc7d3bd94a992b0f5bb96068c83775c612a79793f73fb7cbbb1869657"
+        },
+        {
+          "old_path": "src/tensorlbm/kinetic_flux_register.py",
+          "new_path": "src/tensorlbm/kinetic_flux_register.py",
+          "original_git_blob": "d4157b8cb365bc23f6c189e4c04686cf1bd541e1",
+          "original_sha256": "7b951fa7f81db11e1b239976ebf3eebfcc3a0d1012105a45e8e4eba182227464",
+          "current_sha256": "35659734087151ffd8fc3431cffb85b80fb5e59f3e6b3ecafa0d715ecb56e1f4"
+        },
+        {
+          "old_path": "src/tensorlbm/reflux_accuracy.py",
+          "new_path": "src/tensorlbm/reflux_accuracy.py",
+          "original_git_blob": "2e01c343abd3b7ef31b307fe32746d5e8b567e78",
+          "original_sha256": "b03699b1001ce2ccba956a511b21edfb273ee9e531e3e7a67ccea44b18a4e367",
+          "current_sha256": "ae818f71dcbd6ebbe6bc5c47a201d053e52f216bb4c428f1eadf1ed76ac4232c"
+        },
+        {
+          "old_path": "src/tensorlbm/static_block_amr.py",
+          "new_path": "src/tensorlbm/static_block_amr.py",
+          "original_git_blob": "6c2b4335337e997d2c75a811ea105226e1a4cdaa",
+          "original_sha256": "3fd329775f73f1befcc16a3333160c04dab57960b6d286a133287f9fc1556338",
+          "current_sha256": "380fb58421e354fcfe0d2c37720f58f96214b8ccfe5e1fe99e427a8143e947ca"
+        },
+        {
+          "old_path": "tests/test_theme_siteadapt_1229_1538_54_artifact_pack.py",
+          "new_path": "tests/test_theme_siteadapt_1229_1538_54_artifact_pack.py",
+          "original_git_blob": "49b37413c439fef69177d8a5c2ee2caf948443c9",
+          "original_sha256": "1daccbaff4d5e87283902e6cbc15f5851c5ddd8fdb1e918ffbea1b30f459d1ea",
+          "current_sha256": "c9889a3aaf20d98bb9818cd4f78889e8a12cd86881d7acd7fefa618fcc9804eb"
+        },
+        {
+          "old_path": "tests/test_tis_reflux_accuracy.py",
+          "new_path": "tests/test_tis_reflux_accuracy.py",
+          "original_git_blob": "1ed2d467fdb2aed9ebd26075946a7c80e080a12f",
+          "original_sha256": "09475f6996d249e8d784611651f6081ca8b2a2832a2bbb8677d10844f0caf3a3",
+          "current_sha256": "b63b7f87fd0bcb0e56011de5b4ba760f246a35066fdff35d01a59ab61d8c1ccf"
+        },
+        {
+          "old_path": "tests/test_tis_reflux_state_precision.py",
+          "new_path": "tests/test_tis_reflux_state_precision.py",
+          "original_git_blob": "7f12cb561af5a388a5a715d03d75d93e9dcf3791",
+          "original_sha256": "1bbdabc2334108b063a2beffc221c28325c0745c9da58f6cb87f5393dadade39",
+          "current_sha256": "816c392d00caf1853014027320c1ad5034d469b3d28f6a8404447168da08c6f2"
+        }
+      ]
+    },
+    "scientific_scope": "SP0 is an analysis of existing assets. AMR adds short-run diagnostics. The BF16 Arm native campaign and full-grid scientific acceptance have no pass claim."
   }
 }
