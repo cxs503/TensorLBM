@@ -445,7 +445,8 @@ def _sc_neighbor_weighted_sum(
     device = psi.device
     ny, nx = psi.shape[-2], psi.shape[-1]
     c = _c_on(device)  # (9, 2)  int64
-    w = _w_on(device)  # (9,)    float32
+    # Keep historical low-precision arithmetic; build FP64 weights directly.
+    w = _w_for(psi.dtype, device) if psi.dtype == torch.float64 else _w_on(device)
 
     # Build and cache gather index tensors (one-time cost per unique shape/device)
     cache_key = (ny, nx, device.type, device.index)
