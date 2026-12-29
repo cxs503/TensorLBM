@@ -1,0 +1,20 @@
+{
+ "job_id": "mnr3a_4",
+ "arm": "probe",
+ "source": "docs/evidence/mn_r3/summary_mnr3a_4.json",
+ "nodes": 1,
+ "cpus_per_node": 256,
+ "waited_s": 61.1,
+ "wall_s": 88.9,
+ "rc": 255,
+ "node_hours": 0.0494,
+ "batch": "fast",
+ "memtotal_gb": 525,
+ "ref_single_node_ms": 244.847,
+ "ref_single_node_ms_min": 217.609,
+ "ref_batch": "fast",
+ "same_batch_as_ref": true,
+ "t2000_s": 489.7,
+ "t2000_basis": "extrapolated_from_mean",
+ "note": "1-node fast-batch single-node reference carried over from MN-R3 (m35477); the 2000-step wall is the reference step time x 2000 (not a 2000-step run)."
+}
