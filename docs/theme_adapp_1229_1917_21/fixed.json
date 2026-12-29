@@ -1,0 +1,314 @@
+{
+  "mutations": [
+    {
+      "description": "rename a gated direction",
+      "exception": null,
+      "first_problem": "directions[0] name differs from the scenario manifest",
+      "name": "rename_direction",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "reverse the direction manifest order",
+      "exception": null,
+      "first_problem": "directions[0] name differs from the scenario manifest",
+      "name": "reverse_directions",
+      "outcome": "REJECTED",
+      "problem_count": 50
+    },
+    {
+      "description": "drop one direction and recompute summary",
+      "exception": null,
+      "first_problem": "directions: expected 12 entries, got 11",
+      "name": "drop_direction",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "duplicate another direction and recompute summary",
+      "exception": null,
+      "first_problem": "directions[0] name differs from the scenario manifest",
+      "name": "duplicate_direction",
+      "outcome": "REJECTED",
+      "problem_count": 3
+    },
+    {
+      "description": "mark a gated direction informational",
+      "exception": null,
+      "first_problem": "directions[0] informational differs from the scenario manifest",
+      "name": "flip_informational",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "mark an informational direction gated",
+      "exception": null,
+      "first_problem": "directions[11] informational differs from the scenario manifest",
+      "name": "restore_informational",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "change a direction parameter name",
+      "exception": null,
+      "first_problem": "directions[0] param differs from the scenario manifest",
+      "name": "change_param",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "change a direction kind",
+      "exception": null,
+      "first_problem": "directions[0] kind differs from the scenario manifest",
+      "name": "change_kind",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "change a direction step count",
+      "exception": null,
+      "first_problem": "directions[0] steps differs from the scenario manifest",
+      "name": "change_steps",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "change a direction shape",
+      "exception": null,
+      "first_problem": "directions[0] shape differs from the scenario manifest",
+      "name": "change_shape",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "change a direction note",
+      "exception": null,
+      "first_problem": "directions[0] note differs from the scenario manifest",
+      "name": "change_note",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "change the declared random seed",
+      "exception": null,
+      "first_problem": "config seed differs from the predeclared value",
+      "name": "change_config_seed",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "use a string thread count",
+      "exception": null,
+      "first_problem": "config threads: must be a positive integer",
+      "name": "change_config_threads_type",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "change the declared base relaxation time",
+      "exception": null,
+      "first_problem": "config tau0 differs from the predeclared value",
+      "name": "change_config_tau",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "change a declared scenario shape",
+      "exception": null,
+      "first_problem": "config periodic_shape differs from the predeclared value",
+      "name": "change_config_shape",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "add an unknown configuration key",
+      "exception": null,
+      "first_problem": "config: unknown keys ['unexpected']",
+      "name": "add_config_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "add an unknown threshold key",
+      "exception": null,
+      "first_problem": "thresholds: unknown keys ['unexpected']",
+      "name": "add_threshold_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "relax a predeclared threshold",
+      "exception": null,
+      "first_problem": "threshold fp64_rtol differs from the predeclared constant",
+      "name": "relax_threshold",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "add an unknown direction key",
+      "exception": null,
+      "first_problem": "directions[0]: unknown keys ['unexpected']",
+      "name": "add_direction_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "add an unknown summary key",
+      "exception": null,
+      "first_problem": "summary: unknown keys ['unexpected']",
+      "name": "add_summary_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "add an unknown top-level key",
+      "exception": null,
+      "first_problem": "payload: unknown keys ['unexpected']",
+      "name": "add_top_level_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "remove a required configuration key",
+      "exception": null,
+      "first_problem": "config: missing keys ['seed']",
+      "name": "missing_config_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "remove a required direction key",
+      "exception": null,
+      "first_problem": "directions[0]: missing keys ['ad64']",
+      "name": "missing_direction_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "replace a numeric value with a string",
+      "exception": null,
+      "first_problem": "directions[0] ad64: must be a finite number",
+      "name": "wrong_numeric_type",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "use a boolean as the thread count",
+      "exception": null,
+      "first_problem": "config threads: must be a positive integer",
+      "name": "bool_as_config_number",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "place NaN in configuration",
+      "exception": null,
+      "first_problem": "payload.config.tau0: non-finite number",
+      "name": "nonfinite_config",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "place infinity in a numeric result",
+      "exception": null,
+      "first_problem": "payload.directions[0].ad64: non-finite number",
+      "name": "nonfinite_numeric",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "replace a direction with null",
+      "exception": null,
+      "first_problem": "directions[0]: must be an object",
+      "name": "null_direction",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "replace the direction list with an object",
+      "exception": null,
+      "first_problem": "directions: must be a list",
+      "name": "wrong_directions_type",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "declare prior verification mismatches",
+      "exception": null,
+      "first_problem": "verify_mismatches: prior verification failures are declared",
+      "name": "nonempty_verify_mismatches",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "add an unknown finite-difference row key",
+      "exception": null,
+      "first_problem": "directions[0].fp64_rows[0]: unknown keys ['unexpected']",
+      "name": "add_nested_row_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "remove a required finite-difference row key",
+      "exception": null,
+      "first_problem": "directions[0].fp64_rows[0]: missing keys ['loss_plus']",
+      "name": "missing_nested_row_key",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "encode a summary number as a string",
+      "exception": null,
+      "first_problem": "summary fp64_best_max_rel: must be a finite number",
+      "name": "summary_numeric_string",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "encode an integer summary count as float",
+      "exception": null,
+      "first_problem": "summary floor_points: must be an integer",
+      "name": "summary_float_as_int",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "encode an integer configuration count as float",
+      "exception": null,
+      "first_problem": "config threads: must be a positive integer",
+      "name": "config_float_as_int",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "encode an integer step count as float",
+      "exception": null,
+      "first_problem": "directions[0] steps differs from the scenario manifest",
+      "name": "direction_steps_float",
+      "outcome": "REJECTED",
+      "problem_count": 2
+    },
+    {
+      "description": "encode a boolean manifest flag as integer",
+      "exception": null,
+      "first_problem": "directions[0] informational differs from the scenario manifest",
+      "name": "direction_informational_int",
+      "outcome": "REJECTED",
+      "problem_count": 2
+    }
+  ],
+  "schema": "theme-adapp-1229-1917-21-verifier-audit-v1",
+  "source_evidence": "docs/theme_adapp_1229_1738_40/results.json",
+  "source_evidence_sha256": "3566fa505fbbe45efe3c4d31c90b94533f060f4f3765eda85d489aacfe7b9c4c",
+  "summary": {
+    "ACCEPTED_NONPASS": 0,
+    "ACCEPTED_PASS": 0,
+    "CRASH": 0,
+    "REJECTED": 37,
+    "all_rejected_without_crash": true,
+    "mutations": 37
+  },
+  "verifier_schema": "theme-adapp-1229-1738-40-ad-fd-rollout-v1",
+  "verifier_source": "tools/theme_adapp_1229_1738_40_ad_fd_rollout.py",
+  "verifier_source_sha256": "8075b46043f1abc43afd96c30425da1ad7dd84be8c8a959afb16996235d78618"
+}

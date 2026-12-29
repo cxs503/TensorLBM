@@ -747,6 +747,426 @@ def run_harness(threads: int = THREADS) -> dict:
     return assemble(directions, threads)
 
 
+
+# --------------------------------------------------------------------------
+# evidence contract (fail closed before numerical re-derivation)
+# --------------------------------------------------------------------------
+
+_TOP_LEVEL_KEYS = {"schema", "config", "thresholds", "directions", "summary"}
+_OPTIONAL_TOP_LEVEL_KEYS = {"verify_mismatches"}
+_CONFIG_KEYS = {
+    "channel_shape",
+    "device_type",
+    "fp32_steps",
+    "fp64_steps",
+    "legacy_fd32_step_rule",
+    "noise_amplitude",
+    "periodic_shape",
+    "seed",
+    "sphere_radius",
+    "sphere_shape",
+    "suboff_l",
+    "suboff_r_over_l",
+    "tau0",
+    "threads",
+    "torch_version",
+    "u_in",
+    "weak_amplitude",
+}
+_THRESHOLD_KEYS = {
+    "ad32_rtol",
+    "fd32_legacy_rtol",
+    "floor_kappa",
+    "fp64_rtol",
+    "injected_defects",
+    "required_catch",
+    "required_miss",
+}
+_DIRECTION_KEYS = {
+    "ad32",
+    "ad32_error_in_natural_units",
+    "ad32_gate_pass",
+    "ad32_rel",
+    "ad64",
+    "eps32",
+    "fd32_best_h",
+    "fd32_best_rel",
+    "fd32_legacy",
+    "floor_full_max_ratio",
+    "floor_full_pass",
+    "floor_gate_pass",
+    "floor_max_ratio",
+    "floor_measured_only_max_ratio",
+    "floor_measured_only_pass",
+    "floor_points",
+    "fp32_rows",
+    "fp64_best_h",
+    "fp64_best_rel",
+    "fp64_gate_pass",
+    "fp64_rows",
+    "informational",
+    "injected",
+    "kind",
+    "loss32_base",
+    "loss64_base",
+    "name",
+    "natural_fp32_scale",
+    "noise_samples",
+    "note",
+    "param",
+    "scale32",
+    "scale64",
+    "shape",
+    "sigma_f",
+    "steps",
+}
+_FD_ROW_KEYS = {"h", "step", "loss_plus", "loss_minus", "fd", "a_par", "b_par", "fd_realised"}
+_LEGACY_KEYS = {"h", "step", "loss_plus", "loss_minus", "fd", "rel_vs_ad32", "saturated"}
+_NOISE_SAMPLE_KEYS = {"point", "loss32", "loss64", "abs_diff"}
+_FLOOR_POINT_KEYS = {
+    "h",
+    "noise",
+    "truncation",
+    "adjoint",
+    "representability",
+    "floor",
+    "floor_measured_only",
+    "floor_full",
+    "error",
+    "ratio",
+    "ratio_measured_only",
+    "ratio_full",
+    "pass",
+    "fd32_realised_rel",
+}
+_INJECTED_KEYS = {
+    "delta",
+    "ad32_perturbed",
+    "rel_vs_ad64",
+    "ad32_gate_flags",
+    "fd32_legacy_rel",
+    "fd32_gate_flags",
+    "fd32_best_rel",
+    "fd32_best_gate_flags",
+}
+_SUMMARY_KEYS = {
+    "ad32_gate_catches_required",
+    "ad32_gate_pass",
+    "ad32_gate_required_rows",
+    "ad32_max_rel",
+    "directions",
+    "fd32_best_rel_max",
+    "fd32_best_rel_min",
+    "fd32_gate_best_sweep_misses_required",
+    "fd32_gate_calibrated_directions",
+    "fd32_gate_calibrated_rows",
+    "fd32_gate_flags_large_defect",
+    "fd32_gate_large_defect_rows",
+    "fd32_gate_misses_calibrated",
+    "fd32_gate_misses_required",
+    "fd32_gate_required_rows",
+    "fd32_gate_saturated_directions",
+    "fd32_legacy_rel_max",
+    "floor_full_max_ratio",
+    "floor_full_pass_points",
+    "floor_gate_pass_points",
+    "floor_max_ratio",
+    "floor_measured_only_max_ratio",
+    "floor_measured_only_pass_points",
+    "floor_points",
+    "fp64_best_max_rel",
+    "fp64_gate_pass",
+    "gated_directions",
+    "injection_rows",
+    "verdict",
+}
+_SUMMARY_INT_KEYS = {
+    "ad32_gate_catches_required",
+    "ad32_gate_pass",
+    "ad32_gate_required_rows",
+    "directions",
+    "fd32_gate_best_sweep_misses_required",
+    "fd32_gate_calibrated_directions",
+    "fd32_gate_calibrated_rows",
+    "fd32_gate_flags_large_defect",
+    "fd32_gate_large_defect_rows",
+    "fd32_gate_misses_calibrated",
+    "fd32_gate_misses_required",
+    "fd32_gate_required_rows",
+    "fd32_gate_saturated_directions",
+    "floor_full_pass_points",
+    "floor_gate_pass_points",
+    "floor_measured_only_pass_points",
+    "floor_points",
+    "fp64_gate_pass",
+    "gated_directions",
+    "injection_rows",
+}
+_SUMMARY_FLOAT_KEYS = _SUMMARY_KEYS - _SUMMARY_INT_KEYS - {"verdict"}
+_DIRECTION_NUMBER_KEYS = {
+    "ad32",
+    "ad32_error_in_natural_units",
+    "ad32_rel",
+    "ad64",
+    "eps32",
+    "fd32_best_h",
+    "fd32_best_rel",
+    "floor_full_max_ratio",
+    "floor_max_ratio",
+    "floor_measured_only_max_ratio",
+    "loss32_base",
+    "loss64_base",
+    "natural_fp32_scale",
+    "fp64_best_h",
+    "fp64_best_rel",
+    "scale32",
+    "scale64",
+    "sigma_f",
+}
+_DIRECTION_BOOL_KEYS = {
+    "ad32_gate_pass",
+    "floor_full_pass",
+    "floor_gate_pass",
+    "floor_measured_only_pass",
+    "fp64_gate_pass",
+    "informational",
+}
+
+
+def _is_number(value: object) -> bool:
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return True
+    return isinstance(value, float) and math.isfinite(value)
+
+
+def _is_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _same_json(left: object, right: object) -> bool:
+    """Type-sensitive JSON equality (``0`` must not silently equal ``False``)."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, list):
+        return len(left) == len(right) and all(_same_json(a, b) for a, b in zip(left, right))
+    if isinstance(left, dict):
+        return set(left) == set(right) and all(_same_json(left[key], right[key]) for key in right)
+    return bool(left == right)
+
+
+def _json_type_problems(value: object, path: str = "payload") -> list[str]:
+    if value is None or isinstance(value, (str, bool, int)):
+        return []
+    if isinstance(value, float):
+        return [] if math.isfinite(value) else [f"{path}: non-finite number"]
+    if isinstance(value, list):
+        problems: list[str] = []
+        for index, item in enumerate(value):
+            problems.extend(_json_type_problems(item, f"{path}[{index}]"))
+        return problems
+    if isinstance(value, dict):
+        problems = []
+        for key, item in value.items():
+            if not isinstance(key, str):
+                problems.append(f"{path}: object key must be a string")
+            else:
+                problems.extend(_json_type_problems(item, f"{path}.{key}"))
+        return problems
+    return [f"{path}: unsupported JSON type {type(value).__name__}"]
+
+
+def _has_exact_keys(value: object, expected: set[str], label: str, problems: list[str]) -> bool:
+    if not isinstance(value, dict):
+        problems.append(f"{label}: must be an object")
+        return False
+    missing = sorted(expected - set(value))
+    extra = sorted(set(value) - expected)
+    if missing:
+        problems.append(f"{label}: missing keys {missing}")
+    if extra:
+        problems.append(f"{label}: unknown keys {extra}")
+    return not missing and not extra
+
+
+def _contract_problems(payload: object) -> list[str]:
+    if not isinstance(payload, dict):
+        return ["payload: must be an object"]
+    problems = _json_type_problems(payload)
+    if problems:
+        return problems
+    allowed = _TOP_LEVEL_KEYS | _OPTIONAL_TOP_LEVEL_KEYS
+    extra = sorted(set(payload) - allowed)
+    missing = sorted(_TOP_LEVEL_KEYS - set(payload))
+    if extra:
+        problems.append(f"payload: unknown keys {extra}")
+    if missing:
+        problems.append(f"payload: missing keys {missing}")
+    if extra or missing:
+        return problems
+    if payload.get("schema") != SCHEMA:
+        return [f"schema mismatch: {payload.get('schema')!r}"]
+    if "verify_mismatches" in payload:
+        declared = payload["verify_mismatches"]
+        if not isinstance(declared, list) or not all(isinstance(item, str) for item in declared):
+            problems.append("verify_mismatches: must be a list of strings")
+        elif declared:
+            problems.append("verify_mismatches: prior verification failures are declared")
+
+    config = payload["config"]
+    if _has_exact_keys(config, _CONFIG_KEYS, "config", problems):
+        expected_config = {
+            "channel_shape": list(CHANNEL_SHAPE),
+            "device_type": "cpu",
+            "fp32_steps": list(FP32_STEPS),
+            "fp64_steps": list(FP64_STEPS),
+            "legacy_fd32_step_rule": "eps32**(1/3)",
+            "noise_amplitude": NOISE_AMPLITUDE,
+            "periodic_shape": list(PERIODIC_SHAPE),
+            "seed": SEED,
+            "sphere_radius": SPHERE_RADIUS,
+            "sphere_shape": list(SPHERE_SHAPE),
+            "suboff_l": SUBOFF_L,
+            "suboff_r_over_l": SUBOFF_R_OVER_L,
+            "tau0": TAU0,
+            "u_in": U_IN,
+            "weak_amplitude": WEAK_AMPLITUDE,
+        }
+        for key, expected in expected_config.items():
+            if not _same_json(config[key], expected):
+                if key == "fp32_steps":
+                    problems.append("fp32 step list differs from the predeclared sweep")
+                elif key == "fp64_steps":
+                    problems.append("fp64 step list differs from the predeclared sweep")
+                else:
+                    problems.append(f"config {key} differs from the predeclared value")
+        if not _is_int(config["threads"]) or config["threads"] <= 0:
+            problems.append("config threads: must be a positive integer")
+        if not isinstance(config["torch_version"], str) or not config["torch_version"]:
+            problems.append("config torch_version: must be a non-empty string")
+
+    thresholds = payload["thresholds"]
+    if _has_exact_keys(thresholds, _THRESHOLD_KEYS, "thresholds", problems):
+        expected_thresholds = {
+            "fp64_rtol": FP64_RTOL,
+            "ad32_rtol": AD32_RTOL,
+            "floor_kappa": FLOOR_KAPPA,
+            "fd32_legacy_rtol": FD32_LEGACY_RTOL,
+            "injected_defects": list(INJECTED_DEFECTS),
+            "required_catch": list(REQUIRED_CATCH),
+            "required_miss": list(REQUIRED_MISS),
+        }
+        for key, expected in expected_thresholds.items():
+            if not _same_json(thresholds[key], expected):
+                problems.append(f"threshold {key} differs from the predeclared constant")
+
+    directions = payload["directions"]
+    if not isinstance(directions, list):
+        problems.append("directions: must be a list")
+    elif len(directions) != len(SCENARIOS):
+        problems.append(f"directions: expected {len(SCENARIOS)} entries, got {len(directions)}")
+    else:
+        for index, (direction, scenario) in enumerate(zip(directions, SCENARIOS)):
+            label = f"directions[{index}]"
+            if not _has_exact_keys(direction, _DIRECTION_KEYS, label, problems):
+                continue
+            identity = {
+                "name": scenario.name,
+                "param": scenario.param,
+                "kind": scenario.kind,
+                "steps": scenario.steps,
+                "shape": list(scenario.shape),
+                "informational": scenario.informational,
+                "note": scenario.note,
+            }
+            for key, expected in identity.items():
+                if not _same_json(direction[key], expected):
+                    problems.append(f"{label} {key} differs from the scenario manifest")
+            for key in _DIRECTION_NUMBER_KEYS:
+                if not _is_number(direction[key]):
+                    problems.append(f"{label} {key}: must be a finite number")
+            for key in _DIRECTION_BOOL_KEYS:
+                if not isinstance(direction[key], bool):
+                    problems.append(f"{label} {key}: must be boolean")
+            if not _is_int(direction["steps"]):
+                problems.append(f"{label} steps: must be an integer")
+            if not isinstance(direction["shape"], list) or not all(_is_int(v) for v in direction["shape"]):
+                problems.append(f"{label} shape: must be a list of integers")
+
+            for row_key, expected_steps in (("fp64_rows", FP64_STEPS), ("fp32_rows", FP32_STEPS)):
+                rows = direction[row_key]
+                if not isinstance(rows, list) or len(rows) != len(expected_steps):
+                    problems.append(f"{label} {row_key}: wrong row count")
+                    continue
+                for row_index, row in enumerate(rows):
+                    row_label = f"{label}.{row_key}[{row_index}]"
+                    if _has_exact_keys(row, _FD_ROW_KEYS, row_label, problems):
+                        for key in _FD_ROW_KEYS:
+                            if not _is_number(row[key]):
+                                problems.append(f"{row_label} {key}: must be a finite number")
+
+            samples = direction["noise_samples"]
+            if not isinstance(samples, list) or len(samples) != 5:
+                problems.append(f"{label} noise_samples: expected 5 rows")
+            else:
+                for sample_index, sample in enumerate(samples):
+                    sample_label = f"{label}.noise_samples[{sample_index}]"
+                    if _has_exact_keys(sample, _NOISE_SAMPLE_KEYS, sample_label, problems):
+                        if not isinstance(sample["point"], str):
+                            problems.append(f"{sample_label} point: must be a string")
+                        for key in ("loss32", "loss64", "abs_diff"):
+                            if not _is_number(sample[key]):
+                                problems.append(f"{sample_label} {key}: must be a finite number")
+
+            legacy = direction["fd32_legacy"]
+            if _has_exact_keys(legacy, _LEGACY_KEYS, f"{label}.fd32_legacy", problems):
+                for key in _LEGACY_KEYS - {"saturated"}:
+                    if not _is_number(legacy[key]):
+                        problems.append(f"{label}.fd32_legacy {key}: must be a finite number")
+                if not isinstance(legacy["saturated"], bool):
+                    problems.append(f"{label}.fd32_legacy saturated: must be boolean")
+
+            floor_points = direction["floor_points"]
+            if not isinstance(floor_points, list) or len(floor_points) != len(FP32_STEPS):
+                problems.append(f"{label} floor_points: wrong row count")
+            else:
+                for point_index, point in enumerate(floor_points):
+                    point_label = f"{label}.floor_points[{point_index}]"
+                    if _has_exact_keys(point, _FLOOR_POINT_KEYS, point_label, problems):
+                        for key in _FLOOR_POINT_KEYS - {"pass"}:
+                            if not _is_number(point[key]):
+                                problems.append(f"{point_label} {key}: must be a finite number")
+                        if not isinstance(point["pass"], bool):
+                            problems.append(f"{point_label} pass: must be boolean")
+
+            injected = direction["injected"]
+            if not isinstance(injected, list) or len(injected) != len(INJECTED_DEFECTS):
+                problems.append(f"{label} injected: wrong row count")
+            else:
+                for row_index, row in enumerate(injected):
+                    row_label = f"{label}.injected[{row_index}]"
+                    if _has_exact_keys(row, _INJECTED_KEYS, row_label, problems):
+                        for key in _INJECTED_KEYS - {"ad32_gate_flags", "fd32_gate_flags", "fd32_best_gate_flags"}:
+                            if not _is_number(row[key]):
+                                problems.append(f"{row_label} {key}: must be a finite number")
+                        for key in ("ad32_gate_flags", "fd32_gate_flags", "fd32_best_gate_flags"):
+                            if not isinstance(row[key], bool):
+                                problems.append(f"{row_label} {key}: must be boolean")
+
+    summary = payload["summary"]
+    if _has_exact_keys(summary, _SUMMARY_KEYS, "summary", problems):
+        for key in _SUMMARY_INT_KEYS:
+            if not _is_int(summary[key]):
+                problems.append(f"summary {key}: must be an integer")
+        for key in _SUMMARY_FLOAT_KEYS:
+            if not _is_number(summary[key]):
+                problems.append(f"summary {key}: must be a finite number")
+        if not isinstance(summary["verdict"], str):
+            problems.append("summary verdict: must be a string")
+    return problems
+
+
 # --------------------------------------------------------------------------
 # independent re-derivation from the raw rows
 # --------------------------------------------------------------------------
@@ -868,43 +1288,56 @@ def _verify_direction(d: dict) -> list[str]:
 
 
 def verify(payload: dict) -> list[str]:
-    """Recompute every derived number from the raw rows; return the mismatches."""
-    if payload.get("schema") != SCHEMA:
-        return [f"schema mismatch: {payload.get('schema')!r}"]
-    problems: list[str] = []
-    thresholds = payload["thresholds"]
-    predeclared = {
-        "fp64_rtol": FP64_RTOL,
-        "ad32_rtol": AD32_RTOL,
-        "floor_kappa": FLOOR_KAPPA,
-        "fd32_legacy_rtol": FD32_LEGACY_RTOL,
-        "injected_defects": list(INJECTED_DEFECTS),
-        "required_catch": list(REQUIRED_CATCH),
-        "required_miss": list(REQUIRED_MISS),
-    }
-    for key, value in predeclared.items():
-        if thresholds.get(key) != value:
-            problems.append(f"threshold {key} differs from the predeclared constant")
-    if payload["config"]["fp32_steps"] != list(FP32_STEPS):
-        problems.append("fp32 step list differs from the predeclared sweep")
-    if payload["config"]["fp64_steps"] != list(FP64_STEPS):
-        problems.append("fp64 step list differs from the predeclared sweep")
+    """Validate the evidence contract, then recompute every derived number.
 
-    for d in payload["directions"]:
-        problems.extend(_verify_direction(d))
+    Contract failures are returned as mismatches rather than raised.  Numerical
+    re-derivation only runs after the scenario manifest, configuration,
+    thresholds, row schemas and JSON value types have been validated.
+    """
+    problems = _contract_problems(payload)
+    if problems:
+        return problems
+    try:
+        thresholds = payload["thresholds"]
+        predeclared = {
+            "fp64_rtol": FP64_RTOL,
+            "ad32_rtol": AD32_RTOL,
+            "floor_kappa": FLOOR_KAPPA,
+            "fd32_legacy_rtol": FD32_LEGACY_RTOL,
+            "injected_defects": list(INJECTED_DEFECTS),
+            "required_catch": list(REQUIRED_CATCH),
+            "required_miss": list(REQUIRED_MISS),
+        }
+        for key, value in predeclared.items():
+            if not _same_json(thresholds[key], value):
+                problems.append(f"threshold {key} differs from the predeclared constant")
+        if not _same_json(payload["config"]["fp32_steps"], list(FP32_STEPS)):
+            problems.append("fp32 step list differs from the predeclared sweep")
+        if not _same_json(payload["config"]["fp64_steps"], list(FP64_STEPS)):
+            problems.append("fp64 step list differs from the predeclared sweep")
 
-    expected_summary = summarize(payload["directions"])
-    stored_summary = payload["summary"]
-    for key, value in expected_summary.items():
-        stored = stored_summary.get(key)
-        if isinstance(value, str):
-            if stored != value:
+        for index, direction in enumerate(payload["directions"]):
+            try:
+                problems.extend(_verify_direction(direction))
+            except (ArithmeticError, KeyError, TypeError, ValueError) as exc:
+                problems.append(f"directions[{index}]: malformed numerical evidence ({type(exc).__name__}: {exc})")
+
+        expected_summary = summarize(payload["directions"])
+        stored_summary = payload["summary"]
+        for key, value in expected_summary.items():
+            stored = stored_summary[key]
+            if isinstance(value, str):
+                if not isinstance(stored, str) or stored != value:
+                    problems.append(f"summary {key}: {stored!r} != {value!r}")
+            elif isinstance(value, int):
+                if not _is_int(stored) or stored != value:
+                    problems.append(f"summary {key}: {stored!r} != {value!r}")
+            elif not _is_number(stored) or not _close(stored, value):
                 problems.append(f"summary {key}: {stored!r} != {value!r}")
-        elif isinstance(value, int):
-            if stored != value:
-                problems.append(f"summary {key}: {stored!r} != {value!r}")
-        elif not _close(float(stored), float(value)):
-            problems.append(f"summary {key}: {stored!r} != {value!r}")
+        if stored_summary["verdict"] != "PASS":
+            problems.append(f"summary verdict is not PASS: {stored_summary['verdict']!r}")
+    except (ArithmeticError, KeyError, TypeError, ValueError) as exc:
+        problems.append(f"malformed evidence ({type(exc).__name__}: {exc})")
     return problems
 
 

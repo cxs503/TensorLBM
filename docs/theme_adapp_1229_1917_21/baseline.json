@@ -1,0 +1,314 @@
+{
+  "mutations": [
+    {
+      "description": "rename a gated direction",
+      "exception": null,
+      "first_problem": null,
+      "name": "rename_direction",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "reverse the direction manifest order",
+      "exception": null,
+      "first_problem": null,
+      "name": "reverse_directions",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "drop one direction and recompute summary",
+      "exception": null,
+      "first_problem": null,
+      "name": "drop_direction",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "duplicate another direction and recompute summary",
+      "exception": null,
+      "first_problem": null,
+      "name": "duplicate_direction",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "mark a gated direction informational",
+      "exception": null,
+      "first_problem": null,
+      "name": "flip_informational",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "mark an informational direction gated",
+      "exception": null,
+      "first_problem": null,
+      "name": "restore_informational",
+      "outcome": "ACCEPTED_NONPASS",
+      "problem_count": 0
+    },
+    {
+      "description": "change a direction parameter name",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_param",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "change a direction kind",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_kind",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "change a direction step count",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_steps",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "change a direction shape",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_shape",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "change a direction note",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_note",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "change the declared random seed",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_config_seed",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "use a string thread count",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_config_threads_type",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "change the declared base relaxation time",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_config_tau",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "change a declared scenario shape",
+      "exception": null,
+      "first_problem": null,
+      "name": "change_config_shape",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "add an unknown configuration key",
+      "exception": null,
+      "first_problem": null,
+      "name": "add_config_key",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "add an unknown threshold key",
+      "exception": null,
+      "first_problem": null,
+      "name": "add_threshold_key",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "relax a predeclared threshold",
+      "exception": null,
+      "first_problem": "threshold fp64_rtol differs from the predeclared constant",
+      "name": "relax_threshold",
+      "outcome": "REJECTED",
+      "problem_count": 1
+    },
+    {
+      "description": "add an unknown direction key",
+      "exception": null,
+      "first_problem": null,
+      "name": "add_direction_key",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "add an unknown summary key",
+      "exception": null,
+      "first_problem": null,
+      "name": "add_summary_key",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "add an unknown top-level key",
+      "exception": null,
+      "first_problem": null,
+      "name": "add_top_level_key",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "remove a required configuration key",
+      "exception": null,
+      "first_problem": null,
+      "name": "missing_config_key",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "remove a required direction key",
+      "exception": "KeyError: 'ad64'",
+      "first_problem": null,
+      "name": "missing_direction_key",
+      "outcome": "CRASH",
+      "problem_count": 0
+    },
+    {
+      "description": "replace a numeric value with a string",
+      "exception": "TypeError: unsupported operand type(s) for -: 'float' and 'str'",
+      "first_problem": null,
+      "name": "wrong_numeric_type",
+      "outcome": "CRASH",
+      "problem_count": 0
+    },
+    {
+      "description": "use a boolean as the thread count",
+      "exception": null,
+      "first_problem": null,
+      "name": "bool_as_config_number",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "place NaN in configuration",
+      "exception": null,
+      "first_problem": null,
+      "name": "nonfinite_config",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "place infinity in a numeric result",
+      "exception": null,
+      "first_problem": "periodic_tau: fp64_best_rel mismatch",
+      "name": "nonfinite_numeric",
+      "outcome": "REJECTED",
+      "problem_count": 102
+    },
+    {
+      "description": "replace a direction with null",
+      "exception": "TypeError: 'NoneType' object is not subscriptable",
+      "first_problem": null,
+      "name": "null_direction",
+      "outcome": "CRASH",
+      "problem_count": 0
+    },
+    {
+      "description": "replace the direction list with an object",
+      "exception": "ValueError: max() arg is an empty sequence",
+      "first_problem": null,
+      "name": "wrong_directions_type",
+      "outcome": "CRASH",
+      "problem_count": 0
+    },
+    {
+      "description": "declare prior verification mismatches",
+      "exception": null,
+      "first_problem": null,
+      "name": "nonempty_verify_mismatches",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "add an unknown finite-difference row key",
+      "exception": null,
+      "first_problem": null,
+      "name": "add_nested_row_key",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "remove a required finite-difference row key",
+      "exception": "KeyError: 'loss_plus'",
+      "first_problem": null,
+      "name": "missing_nested_row_key",
+      "outcome": "CRASH",
+      "problem_count": 0
+    },
+    {
+      "description": "encode a summary number as a string",
+      "exception": null,
+      "first_problem": null,
+      "name": "summary_numeric_string",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "encode an integer summary count as float",
+      "exception": null,
+      "first_problem": null,
+      "name": "summary_float_as_int",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "encode an integer configuration count as float",
+      "exception": null,
+      "first_problem": null,
+      "name": "config_float_as_int",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "encode an integer step count as float",
+      "exception": null,
+      "first_problem": null,
+      "name": "direction_steps_float",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    },
+    {
+      "description": "encode a boolean manifest flag as integer",
+      "exception": null,
+      "first_problem": null,
+      "name": "direction_informational_int",
+      "outcome": "ACCEPTED_PASS",
+      "problem_count": 0
+    }
+  ],
+  "schema": "theme-adapp-1229-1917-21-verifier-audit-v1",
+  "source_evidence": "docs/theme_adapp_1229_1738_40/results.json",
+  "source_evidence_sha256": "3566fa505fbbe45efe3c4d31c90b94533f060f4f3765eda85d489aacfe7b9c4c",
+  "summary": {
+    "ACCEPTED_NONPASS": 1,
+    "ACCEPTED_PASS": 29,
+    "CRASH": 5,
+    "REJECTED": 2,
+    "all_rejected_without_crash": false,
+    "mutations": 37
+  },
+  "verifier_schema": "theme-adapp-1229-1738-40-ad-fd-rollout-v1",
+  "verifier_source": "tools/theme_adapp_1229_1738_40_ad_fd_rollout.py",
+  "verifier_source_sha256": "ff36c69dd1c3205681fc9d98ca9308bf434f2b5628215bf302aea47ca4c423ac"
+}
