@@ -1,0 +1,59 @@
+{
+  "baseline_commit": "472a1f023b10c15415a43771dbd549be0badad12",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/theme_adapp_1229_2030_75_collision_rate_contract.py verify --baseline docs/theme_adapp_1229_2030_75/baseline.json --output docs/theme_adapp_1229_2030_75/results.json --markdown docs/theme_adapp_1229_2030_75/results.md",
+      "exit_code": 0,
+      "results": "docs/theme_adapp_1229_2030_75/results.json",
+      "results_sha256": "ee4fc5b68419787c25de20c71737bcdee77b93cdd085c0e658417711b6699064"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_theme_adapp_1229_2030_75_collision_rate_contract.py",
+      "exit_code": 0,
+      "failed": 0,
+      "log": "docs/theme_adapp_1229_2030_75/pytest_new.txt",
+      "log_sha256": "330692b7be73430c97371bea2dfda130d53fa3c6ca1162f732f526c0e527a268",
+      "passed": 90,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_theme_adapp_1229_1635_90_mrt_cumulant_ad.py tests/test_theme_adapp_1229_1825_76_tau_validation.py",
+      "exit_code": 0,
+      "failed": 0,
+      "log": "docs/theme_adapp_1229_2030_75/pytest_related.txt",
+      "log_sha256": "52c1c9ba1e8c8b91310e6eda6a6bce5d3462f9089ef58173dc9b57619f77a62c",
+      "passed": 100,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_gemm_step.py tests/test_differentiable_step_equivalence.py tests/test_mixed_ad.py tests/test_stream_autograd.py",
+      "exit_code": 0,
+      "failed": 0,
+      "log": "docs/theme_adapp_1229_2030_75/pytest_regression.txt",
+      "log_sha256": "a780d3398d536cb4eaa1818ebc624dfb15c7fda4fa207f1201e1e9e6d9f0e2ef",
+      "passed": 93,
+      "skipped": 0
+    }
+  ],
+  "implementation_commit": "4dae5c8bc6d58e117a726a7813398fcc7b7cee81",
+  "independent_review": "pending",
+  "result_summary": {
+    "invalid_cases": 12,
+    "invalid_value_error_rejections": 12,
+    "pass": true,
+    "valid_baseline_gradient_matches": 18,
+    "valid_baseline_output_matches": 18,
+    "valid_cases": 18,
+    "valid_max_relative_error": 1.616222519752564e-09,
+    "valid_pass": 18
+  },
+  "schema": "theme-adapp-collision-rate-verification-v1",
+  "site_gate": "docs/theme_adapp_1229_2030_75/site_gate.txt",
+  "site_gate_sha256": "d69e5a71a3f265001fc0a03042104cb40a49c65f2012b6302c1df7dfe3736ae5",
+  "task_key": "theme-adapp-1229-2030-75",
+  "totals": {
+    "failed": 0,
+    "passed": 283,
+    "skipped": 0
+  }
+}
