@@ -1,0 +1,117 @@
+{
+  "all_pass": true,
+  "counts": {
+    "heavy_ignored": 24,
+    "heavy_paths": 24,
+    "heavy_suffixes": 12,
+    "safe_ignored": 0,
+    "safe_paths": 12,
+    "snapshot_dirs": 7,
+    "snapshot_ignored": 14,
+    "snapshot_paths": 14
+  },
+  "heavy": {
+    "ignored": [
+      "benchmarks/generated/heavy_0.7z",
+      "benchmarks/generated/heavy_0.bin",
+      "benchmarks/generated/heavy_0.dat",
+      "benchmarks/generated/heavy_0.gz",
+      "benchmarks/generated/heavy_0.h5",
+      "benchmarks/generated/heavy_0.hdf5",
+      "benchmarks/generated/heavy_0.npy",
+      "benchmarks/generated/heavy_0.npz",
+      "benchmarks/generated/heavy_0.tar",
+      "benchmarks/generated/heavy_0.tgz",
+      "benchmarks/generated/heavy_0.zip",
+      "benchmarks/generated/heavy_0.zst",
+      "docs/generated/heavy_1.7z",
+      "docs/generated/heavy_1.bin",
+      "docs/generated/heavy_1.dat",
+      "docs/generated/heavy_1.gz",
+      "docs/generated/heavy_1.h5",
+      "docs/generated/heavy_1.hdf5",
+      "docs/generated/heavy_1.npy",
+      "docs/generated/heavy_1.npz",
+      "docs/generated/heavy_1.tar",
+      "docs/generated/heavy_1.tgz",
+      "docs/generated/heavy_1.zip",
+      "docs/generated/heavy_1.zst"
+    ],
+    "not_ignored": [],
+    "suffixes": [
+      ".bin",
+      ".dat",
+      ".h5",
+      ".hdf5",
+      ".npy",
+      ".npz",
+      ".tar",
+      ".tgz",
+      ".zip",
+      ".gz",
+      ".zst",
+      ".7z"
+    ]
+  },
+  "safe": {
+    "ignored": [],
+    "paths": [
+      "src/tensorlbm/theme_siteadapt_1229_2301_90_example.py",
+      "tests/test_theme_siteadapt_1229_2301_90_gitignore_audit.py",
+      "tools/theme-siteadapt-1229-2301-90_gitignore_audit.py",
+      "docs/theme-siteadapt-1229-2301-90_gitignore_audit.md",
+      "docs/theme-siteadapt-1229-2301-90_evidence.json",
+      "benchmarks/theme-siteadapt-1229-2301-90/results.json",
+      "benchmarks/theme-siteadapt-1229-2301-90/config.yaml",
+      "benchmarks/theme-siteadapt-1229-2301-90/plot.png",
+      "benchmarks/theme-siteadapt-1229-2301-90/table.csv",
+      "benchmarks/theme-siteadapt-1229-2301-90/README.md",
+      "examples/theme-siteadapt-1229-2301-90/run.py",
+      "development/audit/snapshot/docs/theme_siteadapt_1229_2301_90_note.md"
+    ]
+  },
+  "schema_version": 1,
+  "snapshots": {
+    "dirs": [
+      "checkpoint",
+      "field_snapshots",
+      "snapshots",
+      "restart",
+      "restarts",
+      "state_dumps",
+      "state_snapshots"
+    ],
+    "ignored": [
+      "benchmarks/generated/checkpoint/state.json",
+      "benchmarks/generated/field_snapshots/state.json",
+      "benchmarks/generated/restart/state.json",
+      "benchmarks/generated/restarts/state.json",
+      "benchmarks/generated/snapshots/state.json",
+      "benchmarks/generated/state_dumps/state.json",
+      "benchmarks/generated/state_snapshots/state.json",
+      "docs/generated/checkpoint/state.json",
+      "docs/generated/field_snapshots/state.json",
+      "docs/generated/restart/state.json",
+      "docs/generated/restarts/state.json",
+      "docs/generated/snapshots/state.json",
+      "docs/generated/state_dumps/state.json",
+      "docs/generated/state_snapshots/state.json"
+    ],
+    "not_ignored": []
+  },
+  "task_key": "theme-siteadapt-1229-2301-90",
+  "tracked": {
+    "count": 23290,
+    "heavy_sample": [
+      "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/out/dhc_ra1e5_N128.npz",
+      "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/out/dhc_ra1e5_N64.npz",
+      "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N128.npz",
+      "benchmarks/LBM-DHC-RA1E5-PR071-UMAX/out/dhc_ra1e5_umax_N64.npz",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/profiles.npz",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/profiles_M0.5.npz",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/profiles_M1.npz",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/profiles_M5.npz"
+    ],
+    "sha256": "d06a8924363f098be54660e13bb4176a730ef4f10dd4ef50be166c343a072c64"
+  }
+}
