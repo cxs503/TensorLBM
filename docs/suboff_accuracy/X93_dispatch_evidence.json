@@ -1,0 +1,355 @@
+{
+  "adapter_model": {
+    "base_overhead_s": 600.0
+  },
+  "expected_node_counts": [
+    1,
+    2,
+    4
+  ],
+  "records": [
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 1482.3641085624695
+      },
+      "archive_sha256": "41603b8b13670abfb7be5c887c1b7bb20ab59c9b25d170f531bd5f86d600f24f",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 148,
+        "sha256": "522707bed2a9d6774e944b4255b7d15837d93b890d0b3a14468a7e9a4698032c"
+      },
+      "label": "shared_148cpu_160gb_07",
+      "ledger_claim": {
+        "cores": 148,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 900,
+        "waited_s": 1482.3641085624695
+      },
+      "report_sha256": "25bf83d3d131a8e3de030e9a421fee8d60b530dd99ef94fd7bc097bca17c02e0",
+      "request": {
+        "cpus": 148,
+        "exclusive": false,
+        "memory_gb": 160.0,
+        "nodes": 1,
+        "timeout_s": 900.0
+      }
+    },
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 1482.1749093532562
+      },
+      "archive_sha256": "38f365ff7afa52bc57777fe20ea526cef63ebf4a43d35614ba55744ae9bdd803",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 148,
+        "sha256": "8cdd11a63dc1b017fa511a8c379aa89289d2db70d8034a8308acb095a8956bf9"
+      },
+      "label": "shared_148cpu_160gb_08",
+      "ledger_claim": {
+        "cores": 148,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 900,
+        "waited_s": 1482.1749093532562
+      },
+      "report_sha256": "b6f3ac499c315afc421f3d56d6e8748b4f3857dd43e634afb8609fd486e8e7ac",
+      "request": {
+        "cpus": 148,
+        "exclusive": false,
+        "memory_gb": 160.0,
+        "nodes": 1,
+        "timeout_s": 900.0
+      }
+    },
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 1488.2297863960266
+      },
+      "archive_sha256": "4dec1a5ec182ac0f05e1e7c1ee32619681cce75276859ea46259655680cdddb5",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 148,
+        "sha256": "7dd38565ae1fddccec7cc95767252b246a1a1417381be01adbd048692a5bc673"
+      },
+      "label": "shared_148cpu_80gb_03",
+      "ledger_claim": {
+        "cores": 148,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 900,
+        "waited_s": 1488.2297863960266
+      },
+      "report_sha256": "53ef09e292768bd1b3ff71b8fe6f7eb528b3b457a4498e67b885f818b9db31a3",
+      "request": {
+        "cpus": 148,
+        "exclusive": false,
+        "memory_gb": 80.0,
+        "nodes": 1,
+        "timeout_s": 900.0
+      }
+    },
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 1488.133204460144
+      },
+      "archive_sha256": "57e0aec10c55adc05846c25dc868eacfe821ba11dbd2ae2043dac0374890e500",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 148,
+        "sha256": "63da5c86f828852915baf53401c365c5655245d717ace289f40816f07e163744"
+      },
+      "label": "shared_148cpu_80gb_04",
+      "ledger_claim": {
+        "cores": 148,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 900,
+        "waited_s": 1488.133204460144
+      },
+      "report_sha256": "78d07a465a6e2f885996f733e2d05a7d4a57655d3e004aa20d12e5c1dc313e35",
+      "request": {
+        "cpus": 148,
+        "exclusive": false,
+        "memory_gb": 80.0,
+        "nodes": 1,
+        "timeout_s": 900.0
+      }
+    },
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 888.6320562362671
+      },
+      "archive_sha256": "1b73adce2795427861c7adbd24a54df0472e8bfead8aa0176bfc501d4ec2f604",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 16,
+        "sha256": "9b87e27d9d5608a6d2ad49b82b785bea3e6047ca6587b52a1acb073c6da5343b"
+      },
+      "label": "shared_16cpu_32gb_09",
+      "ledger_claim": {
+        "cores": 16,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 300,
+        "waited_s": 888.6320562362671
+      },
+      "report_sha256": "34e95c0ca1b805bdd043163520a9e36b8f20efa676248853743128aaa511e75e",
+      "request": {
+        "cpus": 16,
+        "exclusive": false,
+        "memory_gb": 32.0,
+        "nodes": 1,
+        "timeout_s": 300.0
+      }
+    },
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 1488.1921153068542
+      },
+      "archive_sha256": "fcbc98be70e4ac0274da2b41f75ae35fe98f133d5ab31f15cb76aec28153367b",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 296,
+        "sha256": "7206fbfe3e90a0ad2302680cb79e12faf9f6596469c88f67cb2e8cf6507bcfa2"
+      },
+      "label": "shared_296cpu_150gb_01",
+      "ledger_claim": {
+        "cores": 296,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 900,
+        "waited_s": 1488.1921153068542
+      },
+      "report_sha256": "afdad32950e42eb55945c0a5a57d19ef867ad5cb85578582bd28420774474953",
+      "request": {
+        "cpus": 296,
+        "exclusive": false,
+        "memory_gb": 150.0,
+        "nodes": 1,
+        "timeout_s": 900.0
+      }
+    },
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 1482.53582072258
+      },
+      "archive_sha256": "9b6ff64ccc81bd53ef03b7d7e2518e857196bb4f366941ca5c8f46845e3d57f8",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 296,
+        "sha256": "1d864e654b30185b3db4a440cdd0d74466c131b5577d3e0db6480637474eb908"
+      },
+      "label": "shared_296cpu_200gb_05",
+      "ledger_claim": {
+        "cores": 296,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 900,
+        "waited_s": 1482.53582072258
+      },
+      "report_sha256": "40ed858744e70aa2b7d7994429ac1a17af0ae890119b039e997db808a3b05c95",
+      "request": {
+        "cpus": 296,
+        "exclusive": false,
+        "memory_gb": 200.0,
+        "nodes": 1,
+        "timeout_s": 900.0
+      }
+    },
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 1486.5407302379608
+      },
+      "archive_sha256": "c15165f16ac7f800a7c01a68579ea1413d8a331299421c6b7fa3bdbabf2eefb0",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 592,
+        "sha256": "2a1c85419131ced0577e5b3b4b33d005849891a8f27120cb8dde075dce6915b8"
+      },
+      "label": "shared_592cpu_150gb_02",
+      "ledger_claim": {
+        "cores": 592,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 900,
+        "waited_s": 1486.5407302379608
+      },
+      "report_sha256": "f16024c4917a34cad803ccb3ba8567d27f5ba12ef22a3f4e152ccb4d4f5c740f",
+      "request": {
+        "cpus": 592,
+        "exclusive": false,
+        "memory_gb": 150.0,
+        "nodes": 1,
+        "timeout_s": 900.0
+      }
+    },
+    {
+      "adapter": {
+        "error_kind": "adapter_timeout_kill",
+        "fetch_entries": [
+          "job.sh"
+        ],
+        "output_empty": true,
+        "scheduler_reason_present": false,
+        "waited_s": 1481.2133433818817
+      },
+      "archive_sha256": "623b4768249a523187804b6ed2c2fe8babf0743f85ef2b03d2bf71fb53676718",
+      "job_sh": {
+        "submit_directive_count": 3,
+        "has_node_count_directive": false,
+        "has_resource_directive": false,
+        "omp_fallback": 592,
+        "sha256": "88523624b2554e3a3581c316c59533a14be20697ddd043aa6ba4f5dd11508fba"
+      },
+      "label": "shared_592cpu_300gb_06",
+      "ledger_claim": {
+        "cores": 592,
+        "exclusive": false,
+        "node_hours": 0.0,
+        "rc": null,
+        "timeout_s": 900,
+        "waited_s": 1481.2133433818817
+      },
+      "report_sha256": "92900cba9442c0d231752a0e4a7801b5c52321e82d7540b4fabfc81ed6f0cdaf",
+      "request": {
+        "cpus": 592,
+        "exclusive": false,
+        "memory_gb": 300.0,
+        "nodes": 1,
+        "timeout_s": 900.0
+      }
+    }
+  ],
+  "schema": "x93.dispatch-evidence.v1",
+  "unreported_ledger_claims": [
+    {
+      "claimed_exclusive": true,
+      "claimed_timeout_s": 900,
+      "evidence_level": "WITHHELD",
+      "label": "unreported_01",
+      "raw_report_present": false,
+      "raw_script_present": false
+    },
+    {
+      "claimed_exclusive": true,
+      "claimed_timeout_s": 900,
+      "evidence_level": "WITHHELD",
+      "label": "unreported_02",
+      "raw_report_present": false,
+      "raw_script_present": false
+    }
+  ]
+}
