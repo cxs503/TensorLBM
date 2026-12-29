@@ -11,12 +11,6 @@ import torch
 from .constants import D2Q9
 from .lattice import equilibrium, stream
 
-# Pre-compute opposite directions for D2Q9
-_D2Q9_C = D2Q9.c.to(dtype=torch.float64)
-_D2Q9_OPPOSITE = torch.zeros(9, dtype=torch.int64)
-for _i in range(9):
-    _D2Q9_OPPOSITE[_i] = int(torch.argmin(((_D2Q9_C + _D2Q9_C[_i]) ** 2).sum(dim=1)))
-
 
 class LBMSimulation:
     """Minimal D2Q9 BGK simulation on a 2D periodic domain.
@@ -62,11 +56,6 @@ class LBMSimulation:
             u0 = torch.zeros((ny, nx, 2), dtype=torch.float32, device=self.device)
             self.f = equilibrium(rho0, u0)
             self._aa = None
-            # Pre-compute solid mask for bounce-back
-            self._solid = torch.zeros(ny, dtype=torch.bool, device=self.device)
-            self._solid[0] = True
-            self._solid[-1] = True
-            self._opp = _D2Q9_OPPOSITE.to(device=self.device)
         elif layout == "lbt_aa":
             from .aa_layout import AaPopulation, equilibrium_d2q9
 
@@ -81,11 +70,6 @@ class LBMSimulation:
             self.f = torch.tensor(
                 self._aa.to_dense()[0, :, :, 0, :], dtype=torch.float32, device=self.device
             )
-            # Pre-compute solid mask for bounce-back
-            self._solid = torch.zeros(ny, dtype=torch.bool, device=self.device)
-            self._solid[0] = True
-            self._solid[-1] = True
-            self._opp = _D2Q9_OPPOSITE.to(device=self.device)
         else:
             raise ValueError(f"Unknown layout: {layout!r}. Use 'dense' or 'lbt_aa'.")
 
@@ -113,27 +97,27 @@ class LBMSimulation:
         """
         from .job_checkpoint import JobCheckpointManager
 
+        # Retain the original dense periodic signature for published checkpoints.
+        signature = {"nx": self.nx, "ny": self.ny, "tau": self.tau, "lattice": "D2Q9"}
+        if self.layout == "lbt_aa":
+            signature.update(layout=self.layout, boundary="periodic")
+
         manager = JobCheckpointManager(
             directory,
             interval_hours=interval_hours,
             max_steps=max_steps,
             volume_interval=volume_interval,
             dual_backup=dual_backup,
-            config_signature={
-                "nx": self.nx,
-                "ny": self.ny,
-                "tau": self.tau,
-                "lattice": "D2Q9",
-                "layout": self.layout,
-            },
+            config_signature=signature,
             **({} if clock is None else {"clock": clock}),
         )
         state = manager.begin(force_restart=force_restart)
         if state.resumed:
-            self.f = state.fields["f"].to(device=self.f.device, dtype=self.f.dtype)
-            self.step_count = state.step
-        else:
-            self.step_count = state.step
+            populations = state.fields["f"]
+            self.f = populations.to(device=self.f.device, dtype=self.f.dtype)
+            if self._aa is not None:
+                self._aa.from_dense(populations.cpu().numpy())
+        self.step_count = state.step
         self.checkpoints = manager
         self.finished = state.finished
         return state
@@ -174,14 +158,6 @@ class LBMSimulation:
             rho, u = self.macroscopic()
             feq = equilibrium(rho, u)
             f_post_collision = self.f - (self.f - feq) / self.tau
-            # Bounce-back at solid rows (y=0, y=ny-1)
-            # f_post_collision shape: (ny, nx, 9)
-            # For solid rows, swap populations with their opposites
-            # f_post_collision[solid, :, :] shape: (2, nx, 9)
-            # We need to swap the last axis (directions) according to _opp
-            f_post_collision[self._solid, :, :] = f_post_collision[self._solid, :, :].index_select(
-                2, self._opp
-            )
             self.f = stream(f_post_collision)
         else:
             # lbt_aa layout: use AaPopulation methods
@@ -195,12 +171,6 @@ class LBMSimulation:
             # Collision
             feq64 = self._equilibrium_d2q9(rho64, u64[:, :, 0], u64[:, :, 1])
             f_post = f64 - (f64 - feq64) / self.tau
-            # Bounce-back at solid rows (y=0, y=ny-1)
-            # f_post shape: (ny, nx, 9)
-            # For solid rows, swap populations with their opposites
-            f_post[self._solid.numpy(), :, :] = np.take(
-                f_post[self._solid.numpy(), :, :], _D2Q9_OPPOSITE.numpy(), axis=2
-            )
             # Push: AaPopulation.push expects (nz, ny, nx, npop, 9)
             self._aa.push(f_post[np.newaxis, :, :, np.newaxis, :])
             # Update self.f
@@ -209,13 +179,18 @@ class LBMSimulation:
             )
         self.step_count += 1
         if self.checkpoints is not None:
-            self.checkpoints.maybe_checkpoint(self.step_count, {"f": self.f})
+            populations = self.f
+            if self._aa is not None:
+                # Save the native float64 state rather than the public float32 view.
+                populations = torch.from_numpy(self._aa.to_dense()[0, :, :, 0, :])
+            fields = {"f": populations}
+            self.checkpoints.maybe_checkpoint(self.step_count, fields)
             if self.checkpoints.should_stop(self.step_count):
                 self.checkpoints.finish(
                     self.step_count,
                     status="reached_max_step",
                     reason=f"max_steps={self.checkpoints.policy.max_steps}",
-                    fields={"f": self.f},
+                    fields=fields,
                 )
                 self.finished = True
 
