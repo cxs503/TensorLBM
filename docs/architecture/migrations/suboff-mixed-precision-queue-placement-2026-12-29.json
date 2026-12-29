@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "base_main": "b665237c16c9df2a30f2e20932600dd5e9cc15a5",
+  "base_main_tree": "5fc496cbf25c93a59eb87b2167db4353ee76d39d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 109,
+  "scripts_tracked_files_after": 103,
+  "prior_launcher_placement": "docs/architecture/migrations/suboff-mixed-precision-launchers-2026-12-29.json",
+  "moves": [
+    {
+      "old_path": "scripts/run_suboff_mixed_precision_re1m_pilot.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_pilot.sh",
+      "original_git_mode": "100755",
+      "original_git_blob": "b8759c0c733d54693102ee25bf9d6ed1be2f1178",
+      "original_sha256": "c0460deae3166a7fd23a909f32dda058017f67963b97518b52551edfdbb5e12c",
+      "original_bytes": 2348,
+      "candidate_sha256": "7a58405e22736d4e2f86d8884dc21269656b3a680a120ba525ae60fe75f8e36c",
+      "candidate_bytes": 2354,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/b665237c16c9df2a30f2e20932600dd5e9cc15a5/scripts/run_suboff_mixed_precision_re1m_pilot.sh",
+      "compatibility_command": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_pilot.sh PHYSICAL_GPU_UUID"
+    },
+    {
+      "old_path": "scripts/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+      "original_git_mode": "100755",
+      "original_git_blob": "cc2f7574d00c4cc96df9f67f81ceb2d8e79a55a6",
+      "original_sha256": "ce902bb6039574e808602e2df29bfd228c93f0b858481a7fa5accf9dc8d4745d",
+      "original_bytes": 1692,
+      "candidate_sha256": "c4831e8acd206578e52b7692a643a96620aabe5e8dccbbb92397005c95e7f9f4",
+      "candidate_bytes": 1698,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/b665237c16c9df2a30f2e20932600dd5e9cc15a5/scripts/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+      "compatibility_command": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_and_mixed_pilot_then_v40.sh V37_PID MIXED_PILOT_PID PHYSICAL_GPU_UUID"
+    },
+    {
+      "old_path": "scripts/run_suboff_v40_then_v41_re2m.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v40_then_v41_re2m.sh",
+      "original_git_mode": "100755",
+      "original_git_blob": "27323ff96ce1eb761c4ee2072ea937a0041c9145",
+      "original_sha256": "7eae64fe7fe68884592f830bbfb576536b98f418aa1e3eec628437fedf1f7f84",
+      "original_bytes": 3215,
+      "candidate_sha256": "84f8d00894492117eb3f5577c5bc0742ea27673e359083da4022d498cf7a6dda",
+      "candidate_bytes": 3221,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/b665237c16c9df2a30f2e20932600dd5e9cc15a5/scripts/run_suboff_v40_then_v41_re2m.sh",
+      "compatibility_command": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_v40_then_v41_re2m.sh V40_OWNER_PID PHYSICAL_GPU_UUID"
+    },
+    {
+      "old_path": "scripts/run_suboff_v41_then_v42_re4m.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v41_then_v42_re4m.sh",
+      "original_git_mode": "100755",
+      "original_git_blob": "5166e8e718423fabddfa2ae100a1b2421a8e3dda",
+      "original_sha256": "20d9636acf53fc7e411f14e5c8eb372a80813a12082f0914aedde6a926830eb3",
+      "original_bytes": 3394,
+      "candidate_sha256": "e792bf5bfc04f85247a2cf95d241f76a007432bc4827c8fd115d4238f546eed2",
+      "candidate_bytes": 3400,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/b665237c16c9df2a30f2e20932600dd5e9cc15a5/scripts/run_suboff_v41_then_v42_re4m.sh",
+      "compatibility_command": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_v41_then_v42_re4m.sh V41_OWNER_PID PHYSICAL_GPU_UUID"
+    },
+    {
+      "old_path": "scripts/run_suboff_v42_then_v43_re8m.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v42_then_v43_re8m.sh",
+      "original_git_mode": "100755",
+      "original_git_blob": "d32b781d57dded37cf0cff960b26a9ea1144e9c9",
+      "original_sha256": "4fc178399448c4c2dbed34d6e656e257ae5a8da8b1b08534ec7eea2170fe7ee4",
+      "original_bytes": 3202,
+      "candidate_sha256": "4b921b1268365097d88e1d9fe3b35f14a13b56043636376ebfafe7a3715d5ee9",
+      "candidate_bytes": 3208,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/b665237c16c9df2a30f2e20932600dd5e9cc15a5/scripts/run_suboff_v42_then_v43_re8m.sh",
+      "compatibility_command": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_v42_then_v43_re8m.sh V42_OWNER_PID PHYSICAL_GPU_UUID"
+    },
+    {
+      "old_path": "scripts/run_suboff_v43_then_v44_physical_re.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v43_then_v44_physical_re.sh",
+      "original_git_mode": "100755",
+      "original_git_blob": "ed2dc27911a90fc5afdd30c228e4e979e1f3479f",
+      "original_sha256": "ee7d2353ba5000deff257bc48256c69c98e25154a7f575c402d250f2df3f724e",
+      "original_bytes": 3268,
+      "candidate_sha256": "b48e1164f985f2806701840872f914d4389986cc425198a699d2442eab4348f9",
+      "candidate_bytes": 3274,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/b665237c16c9df2a30f2e20932600dd5e9cc15a5/scripts/run_suboff_v43_then_v44_physical_re.sh",
+      "compatibility_command": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_v43_then_v44_physical_re.sh V43_OWNER_PID PHYSICAL_GPU_UUID"
+    }
+  ],
+  "updated_caller": {
+    "old_path": "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+    "new_path": "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+    "original_git_mode": "100755",
+    "original_git_blob": "b1a9b5ddcf7c5410d7fd97902de0c0794fd32398",
+    "original_sha256": "d640c05e25d0f68f7b18e6b8e910dbf3d9f18aba7b8adbcce6b82ba9f9a416b3",
+    "original_bytes": 1657,
+    "candidate_sha256": "c50dc7864008330766e16fb59d6c28ee905b5cb5ceaf138ffa04df08efc8a134",
+    "candidate_bytes": 1706
+  },
+  "updated_discovery_and_test": [
+    {
+      "old_path": "benchmarks/suboff_highre_precision_history/README.md",
+      "new_path": "benchmarks/suboff_highre_precision_history/README.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "8102e40408f6c5f3020688511153251b9e48c4f5",
+      "original_sha256": "e59f7e6e8d7e89d1dc34da2aaf39ebc87a54c738375fe9edaa94c26aaee2a196",
+      "original_bytes": 4344,
+      "candidate_sha256": "b4c430c3cbdda1192dc44559c5885c741e65a428ec1c4a2a2b8797353df3bfaa",
+      "candidate_bytes": 4656
+    },
+    {
+      "old_path": "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "new_path": "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "70791b5218f25cecf788be200aa4d3149e5fad80",
+      "original_sha256": "55a873c1d9a4ee2f3789ce0ce8f1ddef306de9e8f2b1385f347ca74769d4bb6b",
+      "original_bytes": 5089,
+      "candidate_sha256": "858d81a6a468c2cc83b592a16cd826185c7c0b03eaaca0d23c48b2885784b49f",
+      "candidate_bytes": 5735
+    },
+    {
+      "old_path": "tests/test_suboff_v45_flat_plate_gate.py",
+      "new_path": "tests/test_suboff_v45_flat_plate_gate.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "d518b4a058749372ccbdcfc301fce50d4d4ee978",
+      "original_sha256": "2d81a9872de522658b8487dd6442f32f9ddbaccd127672bc900e5be290d5c2f2",
+      "original_bytes": 1182,
+      "candidate_sha256": "f9a3af32dacb4bca775f64d129677c697a0024ab7d2062289a8af167bd2e112f",
+      "candidate_bytes": 1549
+    }
+  ],
+  "required_dependencies": [
+    "Bash and Linux process information for the queues",
+    "TensorLBM source and the existing mixed-precision launchers under the case",
+    "Original V37\u2013V43 results and viscosity gate inputs for the selected queue",
+    "CUDA-enabled PyTorch and a physical GPU UUID for the pilot and each workload"
+  ],
+  "verification": {
+    "before_after_shell_syntax": "Seven real scripts on each side passed bash -n.",
+    "paired_argument_and_missing_input_checks": [
+      {
+        "old_path": "scripts/run_suboff_mixed_precision_re1m_pilot.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_pilot.sh",
+        "args": [],
+        "status": 2,
+        "stderr_sha256": "7f794e50a42fe111a14dbe058a806b4b859b3422dc97b989ccb4fee46f48c30f"
+      },
+      {
+        "old_path": "scripts/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+        "args": [],
+        "status": 2,
+        "stderr_sha256": "2f748b16cfde30541f55e1d371dd52b7b849236d18d185cdee096de89f291c8f"
+      },
+      {
+        "old_path": "scripts/run_suboff_v40_then_v41_re2m.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v40_then_v41_re2m.sh",
+        "args": [],
+        "status": 2,
+        "stderr_sha256": "0247c053f66a60a149a9f2583f864c2f44b3e269ab4a0e41896378be112757aa"
+      },
+      {
+        "old_path": "scripts/run_suboff_v41_then_v42_re4m.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v41_then_v42_re4m.sh",
+        "args": [],
+        "status": 2,
+        "stderr_sha256": "540209487debcb4a60e0509e7326dc5044e94e012241aac70686c24744dd2410"
+      },
+      {
+        "old_path": "scripts/run_suboff_v42_then_v43_re8m.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v42_then_v43_re8m.sh",
+        "args": [],
+        "status": 2,
+        "stderr_sha256": "690bc4b183d4380ef849b3c516a87e88e1bc70b09647af959cae189fe2e58404"
+      },
+      {
+        "old_path": "scripts/run_suboff_v43_then_v44_physical_re.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v43_then_v44_physical_re.sh",
+        "args": [],
+        "status": 2,
+        "stderr_sha256": "32de3feb59b822c1bb77a2f21cfb73498f3046d65fdf9fcce7ca941796899257"
+      },
+      {
+        "old_path": "scripts/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+        "args": [
+          "2147483647",
+          "2147483647",
+          "GPU-routing-check"
+        ],
+        "status": 4,
+        "stderr_sha256": "bdadd6b43aebfdf7a45888285ce96043b8b5578aefe446aaf862d67b279b5d9d"
+      },
+      {
+        "old_path": "scripts/run_suboff_v40_then_v41_re2m.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v40_then_v41_re2m.sh",
+        "args": [
+          "2147483647",
+          "GPU-routing-check"
+        ],
+        "status": 4,
+        "stderr_sha256": "f70e41fde8e45362fe33eaf96084ebd72930e921cea8c133e56faac9a104770f"
+      },
+      {
+        "old_path": "scripts/run_suboff_v41_then_v42_re4m.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v41_then_v42_re4m.sh",
+        "args": [
+          "2147483647",
+          "GPU-routing-check"
+        ],
+        "status": 4,
+        "stderr_sha256": "8ff64e7b5ada082e5c95a1bdf8fceb00e58997741db7bfc232473e04279580b8"
+      },
+      {
+        "old_path": "scripts/run_suboff_v42_then_v43_re8m.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v42_then_v43_re8m.sh",
+        "args": [
+          "2147483647",
+          "GPU-routing-check"
+        ],
+        "status": 4,
+        "stderr_sha256": "a635fa8d999e98a68fdd33528cb7d0621305297bd20fd8285dfa7b13cb708134"
+      },
+      {
+        "old_path": "scripts/run_suboff_v43_then_v44_physical_re.sh",
+        "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v43_then_v44_physical_re.sh",
+        "args": [
+          "2147483647",
+          "GPU-routing-check"
+        ],
+        "status": 4,
+        "stderr_sha256": "3cce9ef4e5b98b0a9f94b93121569c04f837b4b0f44e4d353a1f900e79f0700a"
+      },
+      {
+        "old_path": "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+        "new_path": "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+        "args": [
+          "2147483647",
+          "GPU-routing-check",
+          "outputs/governance/no-launch"
+        ],
+        "status": 4,
+        "stderr_sha256": "e55a35e40c3806f06f50cd07f8eda4539b8a31db320dabcf8627ab44b1182721"
+      }
+    ],
+    "re1m_pilot_expanded_exec_arguments": {
+      "sha256": "28a525845c9ddd367e302ce5f95791b811ba9558f9ce76d03baf133f680e44bc",
+      "exit": 127,
+      "scope": "Both real shell commands reached the same intended GPU workload arguments; an absent interpreter exited before the workload started."
+    },
+    "compatibility_limit": "Tracked callers were updated. No active references to the old paths remain outside historical migration ledgers. External unpinned callers, live process waiting, original admission payloads and GPU replay were not validated.",
+    "scientific_replay": "not_run",
+    "scientific_acceptance": "not_evaluated"
+  }
+}

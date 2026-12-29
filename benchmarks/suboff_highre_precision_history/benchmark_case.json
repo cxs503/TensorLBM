@@ -27,7 +27,13 @@
     "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re2m_long.sh",
     "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re4m_long.sh",
     "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re8m_long.sh",
-    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_physical_re_long.sh"
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_physical_re_long.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_pilot.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v40_then_v41_re2m.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v41_then_v42_re4m.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v42_then_v43_re8m.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v43_then_v44_physical_re.sh"
   ],
   "config": [],
   "documentation": [
@@ -86,6 +92,7 @@
   ],
   "evidence": [
     "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
-    "docs/architecture/migrations/suboff-mixed-precision-launchers-2026-12-29.json"
+    "docs/architecture/migrations/suboff-mixed-precision-launchers-2026-12-29.json",
+    "docs/architecture/migrations/suboff-mixed-precision-queue-placement-2026-12-29.json"
   ]
 }

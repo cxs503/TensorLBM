@@ -16,6 +16,15 @@ V45 = (
 def test_v45_queue_and_parameterised_suboff_runner_are_valid_shell() -> None:
     launchers = sorted(V45.parent.glob("run_suboff_mixed_precision_*long.sh"))
     assert len(launchers) == 6
+    queued = (
+        "run_suboff_mixed_precision_re1m_pilot.sh",
+        "run_suboff_v37_and_mixed_pilot_then_v40.sh",
+        "run_suboff_v40_then_v41_re2m.sh",
+        "run_suboff_v41_then_v42_re4m.sh",
+        "run_suboff_v42_then_v43_re8m.sh",
+        "run_suboff_v43_then_v44_physical_re.sh",
+    )
+    launchers.extend(V45.with_name(name) for name in queued)
     for launcher in (*launchers, V45):
         subprocess.run(
             ["bash", "-n", str(launcher)],

@@ -32,7 +32,7 @@ channel_result=results/canonical_wall/channel3d-retau180-cumulant-spectral-fullb
   --output results/canonical_wall/channel3d-retau180-cumulant-spectral-fullbox-r3-dns-assessment.json
 
 set +e
-scripts/run_suboff_mixed_precision_re1m_pilot.sh "$gpu" \
+"$root/benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_pilot.sh" "$gpu" \
   > results/amr_campaign_20260801/suboff-nested-v39-re1m-mixed-fp64compute-l90-180.wait.log \
   2>&1
 pilot_status=$?

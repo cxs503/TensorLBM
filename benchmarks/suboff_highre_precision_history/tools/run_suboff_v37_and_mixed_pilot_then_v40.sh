@@ -12,7 +12,7 @@ gpu=$3
 [[ $pilot_pid =~ ^[1-9][0-9]*$ ]] || exit 2
 [[ $gpu == GPU-* ]] || exit 2
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 
 wait_for_owned_pid() {
