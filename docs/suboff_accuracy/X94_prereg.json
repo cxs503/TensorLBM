@@ -1,0 +1,57 @@
+{
+  "lane": "X94",
+  "task_key": "theme-suboff-1229-2051-89",
+  "hypothesis": "The quarter-cell diagonal phase is a per-metric heuristic, not a robust minimax choice: on the 8x8 transverse-phase grid, at least three of L=40/60/120/180/240 have a different phase with lower worst absolute relative error across volume ratio, midbody radius ratio, and projected-area ratio; no sampled phase at L=40 or L=60 simultaneously keeps all three errors below 1%.",
+  "predicted_sign": "minimax improvement is nonnegative by construction; quarter-cell is expected to be strictly suboptimal at >=3/5 lengths, while the sign of the best phase shift may vary with L.",
+  "predicted_magnitude": "At >=2 lengths the minimax worst-error improvement over quarter-cell is >=0.001 absolute relative error (0.1 percentage point); at L=40/60 at least one of the three metrics exceeds 0.01 for every sampled phase.",
+  "distinguishing_experiment": "Enumerate the full 8x8 y/z phase grid at five hull lengths with an independently implemented geometry metric, then compare (i) per-metric best phases, (ii) quarter-cell diagonal, and (iii) the minimax phase over the three normalized geometry errors. A diagonal-only or single-metric analysis cannot produce the minimax/Pareto conclusion.",
+  "falsification_condition": "Reject the main hypothesis if quarter-cell is minimax-optimal at >=3 lengths, or if fewer than 2 lengths improve by >=0.001, or if any sampled L=40/60 phase has all three absolute relative errors <0.01.",
+  "planned_runs": [
+    {
+      "run_id": "x94_phase_minimax_v1",
+      "kind": "local deterministic geometry",
+      "lengths": [
+        40,
+        60,
+        120,
+        180,
+        240
+      ],
+      "phase_grid": "8x8",
+      "solver_steps": 0,
+      "remote": false
+    }
+  ],
+  "created_at": "2026-12-29T20:55:20.455115+00:00",
+  "updates": [
+    {
+      "at": "2026-12-29T21:01:11.834624+00:00",
+      "run_ids": [
+        "x94_phase_minimax_v1",
+        "x94_phase_minimax_v2",
+        "x94_phase_minimax_v3"
+      ],
+      "observed": {
+        "max_x91_relative_difference": 0.0,
+        "phase_points": 320,
+        "counterexample_lengths": [
+          40,
+          120,
+          180,
+          240
+        ],
+        "magnitude_lengths": [
+          40,
+          180,
+          240
+        ],
+        "L40_joint_pass_count": 0,
+        "L60_joint_pass_count": 20,
+        "L60_baseline_is_minimax_optimal": true,
+        "acceptance_supported": true,
+        "full_hypothesis_supported": false
+      },
+      "interpretation": "The registered acceptance is met: quarter-cell is strictly minimax-suboptimal at 4/5 lengths and improves by >=0.001 at 3/5 lengths. The additional prediction that no L=40/60 phase jointly passes 1% is falsified at L=60, where 20/64 phases pass and quarter-cell itself is minimax-optimal. Original predictions are unchanged."
+    }
+  ]
+}
