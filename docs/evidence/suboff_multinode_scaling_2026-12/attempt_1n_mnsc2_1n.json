@@ -1,0 +1,17 @@
+{
+ "job_id": "mnsc2_1n",
+ "arm": "rung1",
+ "nodes": 1,
+ "cpus_per_node": 592,
+ "waited_s": 62.2,
+ "wall_s": 113.4,
+ "rc": 255,
+ "node_hours": 0.0315,
+ "batch": "fast",
+ "memtotal_gb": 501,
+ "probe": "PROBE host=0b08b410 memtotal_gb=501 batch=fast",
+ "error": "scheduler errors: fail to schedule resource, all resources can not match the requirement from this job step, required count: 16, total count:1 (sys_exit 10001)",
+ "diagnosis": "the 16-ranks-per-node pattern cannot be scheduled on the 1-node allocation; that pattern is only valid on the full 592-core multi-node allocation used by MN-R3.",
+ "fix": "ladder launcher reworked to one-rank-per-node (the scheduler sees one rank per node) with the launch_fullnode.sh outer part spawning the p_local NUMA-domain processes; not re-validated on the cluster before the loop was flagged.",
+ "status": "failed_no_measurement"
+}
