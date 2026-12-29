@@ -1,0 +1,184 @@
+{
+  "config": {
+    "device": "cpu",
+    "dtype": "float64",
+    "iterations_per_repeat": 20,
+    "max_fd_relative_error": 1e-06,
+    "measurement_order": "rotating deterministic scope order",
+    "min_reduction": 0.03,
+    "repeats": 7,
+    "tau": 0.8,
+    "warmup_per_scope": 5
+  },
+  "environment": {
+    "threads": 1,
+    "torch_version": "2.7.1"
+  },
+  "rows": [
+    {
+      "finite_difference": {
+        "ad_directional": -555.2677842337798,
+        "fd_directional": -555.2677866944578,
+        "relative_error": 4.431515734168729e-09,
+        "step": 1e-06
+      },
+      "gate": {
+        "cached_median_us": 7562.2860342264175,
+        "fd_pass": true,
+        "legacy_median_us": 7994.303852319717,
+        "observed_reduction": 0.05404070524138771,
+        "parity_pass": true,
+        "pass": true,
+        "required_reduction": 0.03
+      },
+      "parity": {
+        "eager_forward_max_abs_diff": 5.329070518200751e-15,
+        "eager_gradient_max_abs_diff": 1.2434497875801753e-14,
+        "forward_bitwise": true,
+        "forward_max_abs_diff": 0.0,
+        "gradient_bitwise": true,
+        "gradient_max_abs_diff": 0.0,
+        "loss_bitwise": true,
+        "probe_bitwise": true,
+        "probe_max_abs_diff": 0.0
+      },
+      "scopes": {
+        "cached_gemm": {
+          "max_us": 7900.728099048138,
+          "median_us": 7562.2860342264175,
+          "min_us": 7544.038072228432,
+          "samples_us": [
+            7739.7119253873825,
+            7562.2860342264175,
+            7562.089525163174,
+            7544.038072228432,
+            7896.369509398937,
+            7900.728099048138,
+            7560.249045491219
+          ]
+        },
+        "eager_reference": {
+          "max_us": 10818.849503993988,
+          "median_us": 10268.943011760712,
+          "min_us": 10254.79193776846,
+          "samples_us": [
+            10254.79193776846,
+            10268.943011760712,
+            10265.3244510293,
+            10261.725075542927,
+            10818.849503993988,
+            10800.762474536896,
+            10672.836005687714
+          ]
+        },
+        "legacy_gemm": {
+          "max_us": 8238.301053643227,
+          "median_us": 7994.303852319717,
+          "min_us": 7851.182483136654,
+          "samples_us": [
+            7994.303852319717,
+            8062.024042010307,
+            7864.638976752758,
+            7858.648523688316,
+            7851.182483136654,
+            8238.301053643227,
+            8177.1595403552055
+          ]
+        }
+      },
+      "seed": 2041,
+      "shape": [
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "finite_difference": {
+        "ad_directional": -2181.9972717670735,
+        "fd_directional": -2181.9972680532373,
+        "relative_error": 1.7020351813639825e-09,
+        "step": 1e-06
+      },
+      "gate": {
+        "cached_median_us": 8289.559930562973,
+        "fd_pass": true,
+        "legacy_median_us": 8691.230043768883,
+        "observed_reduction": 0.04621556571200003,
+        "parity_pass": true,
+        "pass": true,
+        "required_reduction": 0.03
+      },
+      "parity": {
+        "eager_forward_max_abs_diff": 5.329070518200751e-15,
+        "eager_gradient_max_abs_diff": 1.4210854715202004e-14,
+        "forward_bitwise": true,
+        "forward_max_abs_diff": 0.0,
+        "gradient_bitwise": true,
+        "gradient_max_abs_diff": 0.0,
+        "loss_bitwise": true,
+        "probe_bitwise": true,
+        "probe_max_abs_diff": 0.0
+      },
+      "scopes": {
+        "cached_gemm": {
+          "max_us": 8421.46910727024,
+          "median_us": 8289.559930562973,
+          "min_us": 8202.341943979263,
+          "samples_us": [
+            8389.29247111082,
+            8378.908969461918,
+            8421.46910727024,
+            8202.341943979263,
+            8271.051570773125,
+            8289.559930562973,
+            8261.02551072836
+          ]
+        },
+        "eager_reference": {
+          "max_us": 12333.430536091328,
+          "median_us": 12112.346477806568,
+          "min_us": 11989.204585552216,
+          "samples_us": [
+            12333.430536091328,
+            12282.425910234451,
+            12277.882546186447,
+            12112.346477806568,
+            11989.204585552216,
+            11990.980058908463,
+            12050.114385783672
+          ]
+        },
+        "legacy_gemm": {
+          "max_us": 8722.126483917236,
+          "median_us": 8691.230043768883,
+          "min_us": 8534.28803384304,
+          "samples_us": [
+            8691.230043768883,
+            8696.81853801012,
+            8722.126483917236,
+            8720.256015658379,
+            8534.28803384304,
+            8621.843159198761,
+            8536.028861999512
+          ]
+        }
+      },
+      "seed": 2043,
+      "shape": [
+        8,
+        8,
+        8
+      ]
+    }
+  ],
+  "schema": "stream-vjp-table-cache/v1",
+  "summary": {
+    "all_pass": true,
+    "cases": 2,
+    "failed": 0,
+    "max_fd_relative_error": 4.431515734168729e-09,
+    "min_observed_reduction": 0.04621556571200003,
+    "passed": 2
+  }
+}
