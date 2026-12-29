@@ -80,6 +80,7 @@ _PARAM_DEFAULTS = (
     ("ratio", 2),
     ("ghost", 1),
     ("population_dtype", "float32"),
+    ("reflux_rounding", "nearest"),
 )
 
 
@@ -109,6 +110,7 @@ def _params_from_args(args: argparse.Namespace) -> ShellWorkloadParams:
         ratio=args.ratio,
         ghost=args.ghost,
         population_dtype=args.population_dtype,
+        reflux_rounding=args.reflux_rounding,
     )
 
 
