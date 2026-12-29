@@ -1,0 +1,1896 @@
+{
+ "blind_spot": {
+  "advisory_metric_catches_zeroed": true,
+  "auditor_gate_catches_zeroed": false,
+  "declared_gate_passes_zeroed": true,
+  "elementwise_metric_zeroed": 1.0,
+  "floored_element_metric_zeroed": 1.0005576689441423e-14,
+  "operator": [
+   [
+    1.0002555517425873e+30,
+    1.0005576689441423e-20
+   ],
+   [
+    10008133632.0,
+    1.0011156488829358e-40
+   ]
+  ],
+  "reference": [
+   [
+    1.0002555517425873e+30,
+    1.0005576689441423e-20
+   ],
+   [
+    10008133632.0,
+    1.0011156488829358e-40
+   ]
+  ],
+  "scale_metric_zeroed": 1.0005576689441423e-20,
+  "zero_threshold": 1.0002555517425873e+24,
+  "zeroed": [
+   [
+    1.0002555517425873e+30,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "conditioning": {
+  "first_failing_bits_k_chunk_2": 27,
+  "randomized": [
+   {
+    "cancellation_bits": 20,
+    "failure_fraction": 0.0,
+    "gate_failures": 0,
+    "trials": 200
+   },
+   {
+    "cancellation_bits": 26,
+    "failure_fraction": 0.945,
+    "gate_failures": 189,
+    "trials": 200
+   },
+   {
+    "cancellation_bits": 27,
+    "failure_fraction": 1.0,
+    "gate_failures": 200,
+    "trials": 200
+   },
+   {
+    "cancellation_bits": 30,
+    "failure_fraction": 1.0,
+    "gate_failures": 200,
+    "trials": 200
+   },
+   {
+    "cancellation_bits": 40,
+    "failure_fraction": 1.0,
+    "gate_failures": 200,
+    "trials": 200
+   }
+  ],
+  "sweep": [
+   {
+    "cancellation_bits": 4,
+    "exact": 0.125,
+    "k_chunk": 2,
+    "operator": 0.125,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 4,
+    "exact": 0.125,
+    "k_chunk": 4,
+    "operator": 0.125,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 8,
+    "exact": 0.0078125,
+    "k_chunk": 2,
+    "operator": 0.0078125,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 8,
+    "exact": 0.0078125,
+    "k_chunk": 4,
+    "operator": 0.0078125,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 12,
+    "exact": 0.00048828125,
+    "k_chunk": 2,
+    "operator": 0.00048828125,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 12,
+    "exact": 0.00048828125,
+    "k_chunk": 4,
+    "operator": 0.00048828125,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 16,
+    "exact": 3.0517578125e-05,
+    "k_chunk": 2,
+    "operator": 3.0517578125e-05,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 16,
+    "exact": 3.0517578125e-05,
+    "k_chunk": 4,
+    "operator": 3.0517578125e-05,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 20,
+    "exact": 1.9073486328125e-06,
+    "k_chunk": 2,
+    "operator": 1.9073486328125e-06,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 20,
+    "exact": 1.9073486328125e-06,
+    "k_chunk": 4,
+    "operator": 1.9073486328125e-06,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 24,
+    "exact": 1.1920928955078125e-07,
+    "k_chunk": 2,
+    "operator": 1.1920928955078125e-07,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 24,
+    "exact": 1.1920928955078125e-07,
+    "k_chunk": 4,
+    "operator": 1.1920928955078125e-07,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 26,
+    "exact": 2.9802322387695312e-08,
+    "k_chunk": 2,
+    "operator": 2.9802322387695312e-08,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 26,
+    "exact": 2.9802322387695312e-08,
+    "k_chunk": 4,
+    "operator": 2.9802322387695312e-08,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 27,
+    "exact": 1.4901161193847656e-08,
+    "k_chunk": 2,
+    "operator": 0.0,
+    "scale_metric": 1.0
+   },
+   {
+    "cancellation_bits": 27,
+    "exact": 1.4901161193847656e-08,
+    "k_chunk": 4,
+    "operator": 1.4901161193847656e-08,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 28,
+    "exact": 7.450580596923828e-09,
+    "k_chunk": 2,
+    "operator": 0.0,
+    "scale_metric": 1.0
+   },
+   {
+    "cancellation_bits": 28,
+    "exact": 7.450580596923828e-09,
+    "k_chunk": 4,
+    "operator": 7.450580596923828e-09,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 30,
+    "exact": 1.862645149230957e-09,
+    "k_chunk": 2,
+    "operator": 0.0,
+    "scale_metric": 1.0
+   },
+   {
+    "cancellation_bits": 30,
+    "exact": 1.862645149230957e-09,
+    "k_chunk": 4,
+    "operator": 1.862645149230957e-09,
+    "scale_metric": 0.0
+   },
+   {
+    "cancellation_bits": 40,
+    "exact": 1.8189894035458565e-12,
+    "k_chunk": 2,
+    "operator": 0.0,
+    "scale_metric": 1.0
+   },
+   {
+    "cancellation_bits": 40,
+    "exact": 1.8189894035458565e-12,
+    "k_chunk": 4,
+    "operator": 1.8189894035458565e-12,
+    "scale_metric": 0.0
+   }
+  ]
+ },
+ "cross_evidence": {
+  "accumulation_identical": true,
+  "max_forward_abs_diff": 4.5102810375396984e-17,
+  "reference_max_abs_identical": true,
+  "rows_with_forward_diff": 2
+ },
+ "declared_grid": [
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   3,
+   7,
+   5
+  ],
+  [
+   7,
+   19,
+   11
+  ],
+  [
+   19,
+   31,
+   13
+  ],
+  [
+   31,
+   128,
+   17
+  ],
+  [
+   33,
+   19,
+   7
+  ],
+  [
+   5,
+   129,
+   3
+  ],
+  [
+   8,
+   257,
+   4
+  ],
+  [
+   19,
+   19,
+   19
+  ],
+  [
+   2,
+   31,
+   1
+  ],
+  [
+   4,
+   128,
+   9
+  ],
+  [
+   6,
+   63,
+   8
+  ]
+ ],
+ "disposition": "approve_with_notes",
+ "edge_probes": {
+  "negative": [
+   {
+    "exception": "ValueError",
+    "name": "nan_in_left",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "inf_in_right",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "fp64_source_overflow",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "fp64_source_nan",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "TypeError",
+    "name": "float16_source",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "TypeError",
+    "name": "int64_source",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "TypeError",
+    "name": "bf16_source_into_forward_wrapper",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "one_dimensional",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "three_dimensional",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "inner_dimension_mismatch",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "empty_inner_dimension",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "k_chunk_zero",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "k_chunk_negative",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "k_chunk_bool",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "k_chunk_float",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "TypeError",
+    "name": "non_tensor_input",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "meta_device",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "out_non_contiguous",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "TypeError",
+    "name": "out_wrong_dtype",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "ValueError",
+    "name": "out_wrong_shape",
+    "outcome": "rejected"
+   },
+   {
+    "exception": "TypeError",
+    "name": "out_non_tensor",
+    "outcome": "rejected"
+   }
+  ],
+  "positive": [
+   {
+    "bitwise_equal": true,
+    "name": "noncontiguous_inputs_match"
+   },
+   {
+    "bitwise_identical": true,
+    "k_chunks": [
+     1,
+     2,
+     3,
+     7,
+     16,
+     17,
+     18,
+     128,
+     129,
+     130,
+     1000000
+    ],
+    "max_abs_diff_vs_k_chunk_17": 0.0,
+    "name": "k_chunk_sweep",
+    "worst_scale_metric": 0.0
+   }
+  ]
+ },
+ "evidence": {
+  "local": {
+   "extra_top_level_keys": [],
+   "k_chunk": 17,
+   "label": "local",
+   "max_forward_field_abs_diff": 0.0,
+   "path": "docs/evidence/theme_siteadapt_1229_1646_02/bf16_fp64_equivalence.json",
+   "repeats": 7,
+   "rows": [
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0006770420180316897,
+     "published_reference_max_abs": 0.432586669921875,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0006770420180316897,
+     "recomputed_forward_error_exact": 0.0006770420180316897,
+     "recomputed_reference_max_abs": 0.432586669921875,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 1039,
+     "shape": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0006203924590458005,
+     "published_reference_max_abs": 7.80328893661499,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0006203924590458005,
+     "recomputed_forward_error_exact": 0.0006203924590458146,
+     "recomputed_reference_max_abs": 7.80328893661499,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 3229,
+     "shape": [
+      3,
+      7,
+      5
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0028593114479830246,
+     "published_reference_max_abs": 11.150468468666077,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0028593114479830246,
+     "recomputed_forward_error_exact": 0.0028593114479828663,
+     "recomputed_reference_max_abs": 11.150468468666077,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 7607,
+     "shape": [
+      7,
+      19,
+      11
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0022302986463292227,
+     "published_reference_max_abs": 17.698946237564087,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0022302986463292227,
+     "recomputed_forward_error_exact": 0.0022302986463289213,
+     "recomputed_reference_max_abs": 17.698946237564087,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 19981,
+     "shape": [
+      19,
+      31,
+      13
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.002227298856765901,
+     "published_reference_max_abs": 37.73680067062378,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.002227298856765901,
+     "recomputed_forward_error_exact": 0.0022272988567659433,
+     "recomputed_reference_max_abs": 37.73680067062378,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 34992,
+     "shape": [
+      31,
+      128,
+      17
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.002971863335119614,
+     "published_reference_max_abs": 13.590784311294556,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.002971863335119614,
+     "recomputed_forward_error_exact": 0.0029718633351196134,
+     "recomputed_reference_max_abs": 13.590784311294556,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 33603,
+     "shape": [
+      33,
+      19,
+      7
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0021797220505089705,
+     "published_reference_max_abs": 19.682885367423296,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0021797220505089705,
+     "recomputed_forward_error_exact": 0.0021797220505090824,
+     "recomputed_reference_max_abs": 19.682885367423296,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 9009,
+     "shape": [
+      5,
+      129,
+      3
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0018027661641409288,
+     "published_reference_max_abs": 44.07731665670872,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0018027661641409288,
+     "recomputed_forward_error_exact": 0.0018027661641409792,
+     "recomputed_reference_max_abs": 44.07731665670872,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 15978,
+     "shape": [
+      8,
+      257,
+      4
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.003566957785080072,
+     "published_reference_max_abs": 14.087444007396698,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.003566957785080072,
+     "recomputed_forward_error_exact": 0.003566957785080198,
+     "recomputed_reference_max_abs": 14.087444007396698,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 19615,
+     "shape": [
+      19,
+      19,
+      19
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.006089524636709694,
+     "published_reference_max_abs": 2.688025750219822,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.006089524636709694,
+     "recomputed_forward_error_exact": 0.006089524636709737,
+     "recomputed_reference_max_abs": 2.688025750219822,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 2969,
+     "shape": [
+      2,
+      31,
+      1
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0021606059178888646,
+     "published_reference_max_abs": 29.47624111175537,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0021606059178888646,
+     "recomputed_forward_error_exact": 0.0021606059178888863,
+     "recomputed_reference_max_abs": 29.47624111175537,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 7984,
+     "shape": [
+      4,
+      128,
+      9
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.002660187626744592,
+     "published_reference_max_abs": 16.71551203727722,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.002660187626744592,
+     "recomputed_forward_error_exact": 0.0026601876267446987,
+     "recomputed_reference_max_abs": 16.71551203727722,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 7968,
+     "shape": [
+      6,
+      63,
+      8
+     ]
+    }
+   ],
+   "threads": 1,
+   "verdict": "PASS"
+  },
+  "remote": {
+   "extra_top_level_keys": [
+    "node_class"
+   ],
+   "k_chunk": 17,
+   "label": "remote",
+   "max_forward_field_abs_diff": 4.5102810375396984e-17,
+   "path": "docs/evidence/theme_siteadapt_1229_1646_02/remote_equivalence.json",
+   "repeats": 10,
+   "rows": [
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0006770420180316897,
+     "published_reference_max_abs": 0.432586669921875,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0006770420180316897,
+     "recomputed_forward_error_exact": 0.0006770420180316897,
+     "recomputed_reference_max_abs": 0.432586669921875,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 1039,
+     "shape": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0006203924590458005,
+     "published_reference_max_abs": 7.80328893661499,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0006203924590458005,
+     "recomputed_forward_error_exact": 0.0006203924590458146,
+     "recomputed_reference_max_abs": 7.80328893661499,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 3229,
+     "shape": [
+      3,
+      7,
+      5
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0028593114479830246,
+     "published_reference_max_abs": 11.150468468666077,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0028593114479830246,
+     "recomputed_forward_error_exact": 0.0028593114479828663,
+     "recomputed_reference_max_abs": 11.150468468666077,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 7607,
+     "shape": [
+      7,
+      19,
+      11
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0022302986463292227,
+     "published_reference_max_abs": 17.698946237564087,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0022302986463292227,
+     "recomputed_forward_error_exact": 0.0022302986463289213,
+     "recomputed_reference_max_abs": 17.698946237564087,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 19981,
+     "shape": [
+      19,
+      31,
+      13
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.002227298856765901,
+     "published_reference_max_abs": 37.73680067062378,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.002227298856765901,
+     "recomputed_forward_error_exact": 0.0022272988567659433,
+     "recomputed_reference_max_abs": 37.73680067062378,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 34992,
+     "shape": [
+      31,
+      128,
+      17
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.002971863335119614,
+     "published_reference_max_abs": 13.590784311294556,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.002971863335119614,
+     "recomputed_forward_error_exact": 0.0029718633351196134,
+     "recomputed_reference_max_abs": 13.590784311294556,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 33603,
+     "shape": [
+      33,
+      19,
+      7
+     ]
+    },
+    {
+     "forward_field_abs_diff": 4.5102810375396984e-17,
+     "published_forward_error": 0.0021797220505090156,
+     "published_reference_max_abs": 19.682885367423296,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0021797220505089705,
+     "recomputed_forward_error_exact": 0.0021797220505090824,
+     "recomputed_reference_max_abs": 19.682885367423296,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 9009,
+     "shape": [
+      5,
+      129,
+      3
+     ]
+    },
+    {
+     "forward_field_abs_diff": 2.0166160408230382e-17,
+     "published_forward_error": 0.0018027661641409087,
+     "published_reference_max_abs": 44.07731665670872,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0018027661641409288,
+     "recomputed_forward_error_exact": 0.0018027661641409792,
+     "recomputed_reference_max_abs": 44.07731665670872,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 15978,
+     "shape": [
+      8,
+      257,
+      4
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.003566957785080072,
+     "published_reference_max_abs": 14.087444007396698,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.003566957785080072,
+     "recomputed_forward_error_exact": 0.003566957785080198,
+     "recomputed_reference_max_abs": 14.087444007396698,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 19615,
+     "shape": [
+      19,
+      19,
+      19
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.006089524636709694,
+     "published_reference_max_abs": 2.688025750219822,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.006089524636709694,
+     "recomputed_forward_error_exact": 0.006089524636709737,
+     "recomputed_reference_max_abs": 2.688025750219822,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 2969,
+     "shape": [
+      2,
+      31,
+      1
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.0021606059178888646,
+     "published_reference_max_abs": 29.47624111175537,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.0021606059178888646,
+     "recomputed_forward_error_exact": 0.0021606059178888863,
+     "recomputed_reference_max_abs": 29.47624111175537,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 7984,
+     "shape": [
+      4,
+      128,
+      9
+     ]
+    },
+    {
+     "forward_field_abs_diff": 0.0,
+     "published_forward_error": 0.002660187626744592,
+     "published_reference_max_abs": 16.71551203727722,
+     "published_relative_max_error": 0.0,
+     "recomputed_elementwise_error_advisory": 0.0,
+     "recomputed_floored_element_error": 0.0,
+     "recomputed_forward_error_blas": 0.002660187626744592,
+     "recomputed_forward_error_exact": 0.0026601876267446987,
+     "recomputed_reference_max_abs": 16.71551203727722,
+     "recomputed_relative_max_error": 0.0,
+     "seed": 7968,
+     "shape": [
+      6,
+      63,
+      8
+     ]
+    }
+   ],
+   "threads": 8,
+   "verdict": "PASS"
+  }
+ },
+ "findings": [
+  {
+   "detail": "The production validator is a self-consistency check: it accepted 3 of 31 predeclared evidence mutations that this auditor rejects by independent recomputation. Sign, positivity and seed binding close the locally fixable classes.",
+   "evidence": {
+    "fixable_fail_open": [],
+    "production_fail_open": [
+     "consistent_fabrication",
+     "reference_max_abs_fabricated",
+     "forward_error_fabricated"
+    ],
+    "recomputation_only_fail_open": [
+     "consistent_fabrication",
+     "reference_max_abs_fabricated",
+     "forward_error_fabricated"
+    ]
+   },
+   "id": "F1",
+   "severity": "medium",
+   "status": "fixed_in_this_change",
+   "title": "production evidence validator accepted tampered reports"
+  },
+  {
+   "detail": "12 of 12 declared shapes have an exactly zero accumulation error, because BF16 products and all partial sums are exactly representable in FP64. On a wide-dynamic-range grid the operator is not correctly rounded, but stays far inside the declared gate.",
+   "evidence": {
+    "declared_rows_with_zero_error": 12,
+    "wide_grid_cells": 384,
+    "wide_grid_cells_not_correctly_rounded": 68,
+    "wide_grid_max_scale_metric": 1.8948343387493133e-16,
+    "wide_grid_max_ulp_error": 896.0
+   },
+   "id": "F2",
+   "severity": "medium",
+   "status": "documented_limitation",
+   "title": "declared grid never exercises FP64 rounding"
+  },
+  {
+   "detail": "Chunked FP64 accumulation loses the residual when cancelling terms of very different magnitude straddle a chunk boundary; the declared gate then fails on a correct-by-design operator. The declared grid is well conditioned and unaffected.",
+   "evidence": {
+    "first_failing_cancellation_bits": 27,
+    "randomized": [
+     {
+      "cancellation_bits": 20,
+      "failure_fraction": 0.0,
+      "gate_failures": 0,
+      "trials": 200
+     },
+     {
+      "cancellation_bits": 26,
+      "failure_fraction": 0.945,
+      "gate_failures": 189,
+      "trials": 200
+     },
+     {
+      "cancellation_bits": 27,
+      "failure_fraction": 1.0,
+      "gate_failures": 200,
+      "trials": 200
+     },
+     {
+      "cancellation_bits": 30,
+      "failure_fraction": 1.0,
+      "gate_failures": 200,
+      "trials": 200
+     },
+     {
+      "cancellation_bits": 40,
+      "failure_fraction": 1.0,
+      "gate_failures": 200,
+      "trials": 200
+     }
+    ]
+   },
+   "id": "F3",
+   "severity": "medium",
+   "status": "documented_limitation",
+   "title": "accumulation gate is conditioning dependent"
+  },
+  {
+   "detail": "The gate normalises by the largest output magnitude, so an O(1) relative error in an output that is many orders of magnitude smaller stays inside the gate. The auditor records an element-wise advisory metric that exposes the same mutation; it is advisory because an element-wise metric also flags legitimate FP64 rounding under cancellation.",
+   "evidence": {
+    "advisory_metric_catches_zeroed": true,
+    "auditor_gate_catches_zeroed": false,
+    "declared_gate_passes_zeroed": true,
+    "elementwise_metric_zeroed": 1.0,
+    "floored_element_metric_zeroed": 1.0005576689441423e-14,
+    "scale_metric_zeroed": 1.0005576689441423e-20
+   },
+   "id": "F4",
+   "severity": "medium",
+   "status": "documented_limitation",
+   "title": "declared metric is blind to errors in small outputs"
+  },
+  {
+   "detail": "BF16 quantization of an FP64 source is not the correctly rounded BF16 value for sources just below a BF16 tie point; the conversion passes through FP32. FP32 sources are correctly rounded.",
+   "evidence": {
+    "analytic_global_rate": 7.62939453125e-06,
+    "band_mismatch_fraction": 1.0,
+    "fp32_source_mismatches": 0,
+    "global_mismatch_rate": 7.3909759521484375e-06
+   },
+   "id": "F5",
+   "severity": "low",
+   "status": "documented_limitation",
+   "title": "FP64 source quantization double-rounds through FP32"
+  },
+  {
+   "detail": "The published local and remote evidence agree bitwise on the accumulation field but differ in the forward field, because the FP64 reference product carries BLAS rounding noise.",
+   "evidence": {
+    "accumulation_identical": true,
+    "max_forward_abs_diff": 4.5102810375396984e-17,
+    "reference_max_abs_identical": true,
+    "rows_with_forward_diff": 2
+   },
+   "id": "F6",
+   "severity": "informational",
+   "status": "verified",
+   "title": "forward error field is not bit-reproducible across builds"
+  },
+  {
+   "detail": "Operator outputs are compared across 1, 2, 4 and 8 threads on the declared grid and one larger case.",
+   "evidence": [
+    {
+     "bitwise_identical": true,
+     "max_abs_diff_vs_1": 0.0,
+     "threads": 2
+    },
+    {
+     "bitwise_identical": true,
+     "max_abs_diff_vs_1": 0.0,
+     "threads": 4
+    },
+    {
+     "bitwise_identical": true,
+     "max_abs_diff_vs_1": 0.0,
+     "threads": 8
+    }
+   ],
+   "id": "F7",
+   "severity": "informational",
+   "status": "verified",
+   "title": "thread-count determinism"
+  },
+  {
+   "detail": "Some mutations keep every internal consistency relation of the production validator intact, so only an independent recomputation from the declared input contract can reject them. This auditor rejects all of them.",
+   "evidence": {
+    "recomputation_only_fail_open": [
+     "consistent_fabrication",
+     "reference_max_abs_fabricated",
+     "forward_error_fabricated"
+    ]
+   },
+   "id": "F8",
+   "severity": "informational",
+   "status": "closed_by_auditor",
+   "title": "self-consistent fabrication needs independent recomputation"
+  }
+ ],
+ "mutants": {
+  "entries": [
+   {
+    "material": true,
+    "name": "fp32_accumulation",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 7.809386997370446e-08
+   },
+   {
+    "material": true,
+    "name": "bf16_accumulation",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 0.01309781766447091
+   },
+   {
+    "material": true,
+    "name": "fp16_accumulation",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 0.0010451329664076963
+   },
+   {
+    "material": true,
+    "name": "drop_last_chunk",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 1.0843802848671713
+   },
+   {
+    "material": true,
+    "name": "duplicate_first_chunk",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 1.016830134776262
+   },
+   {
+    "material": true,
+    "name": "skip_quantization",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 0.0061035806662450625
+   },
+   {
+    "material": true,
+    "name": "truncate_quantization",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 0.009119670964069952
+   },
+   {
+    "material": true,
+    "name": "fp32_output_cast",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 4.4225531153999405e-08
+   },
+   {
+    "material": true,
+    "name": "scaled_output_1e9",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 1.000000135728146e-09
+   },
+   {
+    "material": true,
+    "name": "last_chunk_subtract",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 2.1687605697343426
+   },
+   {
+    "material": true,
+    "name": "drop_last_inner_index",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 1.0
+   },
+   {
+    "material": true,
+    "name": "shifted_inner_tile",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 1.6517330122156664
+   },
+   {
+    "material": true,
+    "name": "quantize_left_only",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 0.0020056768028971785
+   },
+   {
+    "material": true,
+    "name": "tile_reuse",
+    "rejected_by": null,
+    "verdict": "rejected",
+    "worst_scale_metric": 2.7786183917532172
+   },
+   {
+    "material": false,
+    "name": "reverse_tile_order",
+    "rejected_by": null,
+    "verdict": "accepted",
+    "worst_scale_metric": 0.0
+   },
+   {
+    "material": false,
+    "name": "scaled_output_1e13",
+    "rejected_by": null,
+    "verdict": "accepted",
+    "worst_scale_metric": 9.999567346528405e-14
+   }
+  ],
+  "informational_count": 2,
+  "k_chunk": 17,
+  "material_count": 14
+ },
+ "operator_under_audit": "bf16_forward_fp64_mm",
+ "quantization": {
+  "analytic_global_rate": 7.62939453125e-06,
+  "band_mismatch_fraction": 1.0,
+  "band_mismatches": 50000,
+  "band_samples": 50000,
+  "fp32_source_mismatches": 0,
+  "fp32_source_samples": 1048576,
+  "global_mismatch_rate": 7.3909759521484375e-06,
+  "global_mismatches": 62,
+  "global_samples": 8388608,
+  "probes": [
+   {
+    "correctly_rounded_bits": 16257,
+    "double_rounded": true,
+    "name": "below_tie_normal",
+    "operator_bits": 16258,
+    "source": 1.0117187490686774,
+    "via_fp32_bits": 16258
+   },
+   {
+    "correctly_rounded_bits": 1,
+    "double_rounded": true,
+    "name": "below_tie_subnormal",
+    "operator_bits": 2,
+    "source": 1.3775324355275905e-40,
+    "via_fp32_bits": 2
+   },
+   {
+    "correctly_rounded_bits": 16258,
+    "double_rounded": false,
+    "name": "exact_tie_odd_lower",
+    "operator_bits": 16258,
+    "source": 1.01171875,
+    "via_fp32_bits": 16258
+   },
+   {
+    "correctly_rounded_bits": 16256,
+    "double_rounded": false,
+    "name": "exact_tie_even_lower",
+    "operator_bits": 16256,
+    "source": 1.00390625,
+    "via_fp32_bits": 16256
+   },
+   {
+    "correctly_rounded_bits": 16258,
+    "double_rounded": false,
+    "name": "above_tie_normal",
+    "operator_bits": 16258,
+    "source": 1.0117187509313226,
+    "via_fp32_bits": 16258
+   }
+  ]
+ },
+ "report_mutations": {
+  "auditor_rejected_all": true,
+  "entries": [
+   {
+    "auditor": {
+     "code": "negative_error",
+     "verdict": "reject"
+    },
+    "name": "neg_error_consistent",
+    "production": {
+     "reason": "ValueError: accumulation error values must be non-negative",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "negative_error",
+     "verdict": "reject"
+    },
+    "name": "neg_forward_error",
+    "production": {
+     "reason": "ValueError: BF16 forward error must be non-negative",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "reference_max_abs",
+     "verdict": "reject"
+    },
+    "name": "neg_reference_max_abs",
+    "production": {
+     "reason": "ValueError: reference_max_abs must be positive",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "nonpositive_timing",
+     "verdict": "reject"
+    },
+    "name": "neg_timings",
+    "production": {
+     "reason": "ValueError: timing samples must be positive",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "nonpositive_timing",
+     "verdict": "reject"
+    },
+    "name": "zero_timings",
+    "production": {
+     "reason": "ValueError: timing samples must be positive",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "reference_max_abs_recompute",
+     "verdict": "reject"
+    },
+    "name": "consistent_fabrication",
+    "production": {
+     "reason": null,
+     "verdict": "accept"
+    }
+   },
+   {
+    "auditor": {
+     "code": "seed",
+     "verdict": "reject"
+    },
+    "name": "seed_tampered",
+    "production": {
+     "reason": "ValueError: seed does not match the declared input grid",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "seed",
+     "verdict": "reject"
+    },
+    "name": "seed_dropped",
+    "production": {
+     "reason": "ValueError: seed does not match the declared input grid",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "tolerance",
+     "verdict": "reject"
+    },
+    "name": "relaxed_tolerance",
+    "production": {
+     "reason": "ValueError: relative tolerance was changed",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "forward_tolerance",
+     "verdict": "reject"
+    },
+    "name": "relaxed_forward_tolerance",
+    "production": {
+     "reason": "ValueError: BF16 forward tolerance was changed",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "rows",
+     "verdict": "reject"
+    },
+    "name": "missing_row",
+    "production": {
+     "reason": "ValueError: report must contain every declared shape",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "shape",
+     "verdict": "reject"
+    },
+    "name": "reordered_rows",
+    "production": {
+     "reason": "ValueError: shape order or values do not match the declared grid",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "median",
+     "verdict": "reject"
+    },
+    "name": "median_mismatch",
+    "production": {
+     "reason": "ValueError: median timing does not match raw samples",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "row_passed",
+     "verdict": "reject"
+    },
+    "name": "row_passed_false",
+    "production": {
+     "reason": "ValueError: a shape failed the predeclared error gate",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "overall_passed",
+     "verdict": "reject"
+    },
+    "name": "overall_passed_false",
+    "production": {
+     "reason": "ValueError: overall passed flag is not true",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "schema",
+     "verdict": "reject"
+    },
+    "name": "schema_changed",
+    "production": {
+     "reason": "ValueError: unexpected report schema",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "summary",
+     "verdict": "reject"
+    },
+    "name": "summary_mismatch",
+    "production": {
+     "reason": "ValueError: summary error does not match row errors",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "forward_summary",
+     "verdict": "reject"
+    },
+    "name": "forward_summary_mismatch",
+    "production": {
+     "reason": "ValueError: BF16 forward summary does not match row errors",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "error_type",
+     "verdict": "reject"
+    },
+    "name": "nan_error",
+    "production": {
+     "reason": "ValueError: relative_max_error must be finite",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "max_abs_error_recompute",
+     "verdict": "reject"
+    },
+    "name": "huge_error_consistent",
+    "production": {
+     "reason": "ValueError: a shape failed the FP64 accumulation gate",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "threads",
+     "verdict": "reject"
+    },
+    "name": "threads_zero",
+    "production": {
+     "reason": "ValueError: threads must be a positive integer",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "k_chunk",
+     "verdict": "reject"
+    },
+    "name": "k_chunk_zero",
+    "production": {
+     "reason": "ValueError: k_chunk must be a positive integer",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "shape",
+     "verdict": "reject"
+    },
+    "name": "shape_changed",
+    "production": {
+     "reason": "ValueError: shape order or values do not match the declared grid",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "timed_operator",
+     "verdict": "reject"
+    },
+    "name": "timed_operator_changed",
+    "production": {
+     "reason": "ValueError: unexpected timed operator",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "operator",
+     "verdict": "reject"
+    },
+    "name": "operator_changed",
+    "production": {
+     "reason": "ValueError: unexpected operator",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "error_type",
+     "verdict": "reject"
+    },
+    "name": "string_error",
+    "production": {
+     "reason": "ValueError: relative_max_error must be finite",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "row_passed",
+     "verdict": "reject"
+    },
+    "name": "bool_passed_row",
+    "production": {
+     "reason": "ValueError: a shape failed the predeclared error gate",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "rows",
+     "verdict": "reject"
+    },
+    "name": "rows_not_list",
+    "production": {
+     "reason": "ValueError: report must contain every declared shape",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "shape_count",
+     "verdict": "reject"
+    },
+    "name": "shape_count_mismatch",
+    "production": {
+     "reason": "ValueError: shape_count does not match rows",
+     "verdict": "reject"
+    }
+   },
+   {
+    "auditor": {
+     "code": "reference_max_abs_recompute",
+     "verdict": "reject"
+    },
+    "name": "reference_max_abs_fabricated",
+    "production": {
+     "reason": null,
+     "verdict": "accept"
+    }
+   },
+   {
+    "auditor": {
+     "code": "forward_error_recompute",
+     "verdict": "reject"
+    },
+    "name": "forward_error_fabricated",
+    "production": {
+     "reason": null,
+     "verdict": "accept"
+    }
+   }
+  ],
+  "mutation_count": 31,
+  "production_fail_open": [
+   "consistent_fabrication",
+   "reference_max_abs_fabricated",
+   "forward_error_fabricated"
+  ]
+ },
+ "schema": "tensorlbm.bf16_fp64_gemm_audit.v1",
+ "threads": {
+  "cases": 13,
+  "entries": [
+   {
+    "bitwise_identical": true,
+    "max_abs_diff_vs_1": 0.0,
+    "threads": 2
+   },
+   {
+    "bitwise_identical": true,
+    "max_abs_diff_vs_1": 0.0,
+    "threads": 4
+   },
+   {
+    "bitwise_identical": true,
+    "max_abs_diff_vs_1": 0.0,
+    "threads": 8
+   }
+  ]
+ },
+ "torch_version": "2.7.1",
+ "verdict": "PASS",
+ "wide_grid": {
+  "cells": 384,
+  "cells_not_correctly_rounded": 68,
+  "entries": [
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 0,
+    "exponent_spread": 0,
+    "max_ulp_error": 0.0,
+    "scale_metric": 0.0,
+    "shape": [
+     4,
+     31,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 0,
+    "exponent_spread": 0,
+    "max_ulp_error": 0.0,
+    "scale_metric": 0.0,
+    "shape": [
+     4,
+     128,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 0,
+    "exponent_spread": 0,
+    "max_ulp_error": 0.0,
+    "scale_metric": 0.0,
+    "shape": [
+     4,
+     257,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 0,
+    "exponent_spread": 8,
+    "max_ulp_error": 0.0,
+    "scale_metric": 0.0,
+    "shape": [
+     4,
+     31,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 0,
+    "exponent_spread": 8,
+    "max_ulp_error": 0.0,
+    "scale_metric": 0.0,
+    "shape": [
+     4,
+     128,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 0,
+    "exponent_spread": 8,
+    "max_ulp_error": 0.0,
+    "scale_metric": 0.0,
+    "shape": [
+     4,
+     257,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 2,
+    "exponent_spread": 32,
+    "max_ulp_error": 1.0,
+    "scale_metric": 1.4327233752817588e-17,
+    "shape": [
+     4,
+     31,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 5,
+    "exponent_spread": 32,
+    "max_ulp_error": 2.0,
+    "scale_metric": 1.1129013303146132e-16,
+    "shape": [
+     4,
+     128,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 10,
+    "exponent_spread": 32,
+    "max_ulp_error": 3.0,
+    "scale_metric": 1.2471646573275377e-16,
+    "shape": [
+     4,
+     257,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 1,
+    "exponent_spread": 64,
+    "max_ulp_error": 2.0,
+    "scale_metric": 1.0842024299303297e-19,
+    "shape": [
+     4,
+     31,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 5,
+    "exponent_spread": 64,
+    "max_ulp_error": 1.0,
+    "scale_metric": 5.467579461504192e-17,
+    "shape": [
+     4,
+     128,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 9,
+    "exponent_spread": 64,
+    "max_ulp_error": 3.0,
+    "scale_metric": 9.725431608339169e-17,
+    "shape": [
+     4,
+     257,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 4,
+    "exponent_spread": 96,
+    "max_ulp_error": 896.0,
+    "scale_metric": 1.3132292978444272e-23,
+    "shape": [
+     4,
+     31,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 4,
+    "exponent_spread": 96,
+    "max_ulp_error": 1.0,
+    "scale_metric": 1.7347226421855469e-18,
+    "shape": [
+     4,
+     128,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 11,
+    "exponent_spread": 96,
+    "max_ulp_error": 16.0,
+    "scale_metric": 1.8948343387493133e-16,
+    "shape": [
+     4,
+     257,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 2,
+    "exponent_spread": 128,
+    "max_ulp_error": 1.0,
+    "scale_metric": 1.0587911840698014e-22,
+    "shape": [
+     4,
+     31,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 3,
+    "exponent_spread": 128,
+    "max_ulp_error": 15.0,
+    "scale_metric": 8.623091447536436e-19,
+    "shape": [
+     4,
+     128,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 3,
+    "exponent_spread": 128,
+    "max_ulp_error": 17.0,
+    "scale_metric": 1.3256780626630006e-17,
+    "shape": [
+     4,
+     257,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 0,
+    "exponent_spread": 192,
+    "max_ulp_error": 0.0,
+    "scale_metric": 0.0,
+    "shape": [
+     4,
+     31,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 2,
+    "exponent_spread": 192,
+    "max_ulp_error": 1.0,
+    "scale_metric": 8.470330521820702e-22,
+    "shape": [
+     4,
+     128,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 3,
+    "exponent_spread": 192,
+    "max_ulp_error": 1.0,
+    "scale_metric": 6.938895666905905e-18,
+    "shape": [
+     4,
+     257,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 0,
+    "exponent_spread": 250,
+    "max_ulp_error": 0.0,
+    "scale_metric": 0.0,
+    "shape": [
+     4,
+     31,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 3,
+    "exponent_spread": 250,
+    "max_ulp_error": 1.0,
+    "scale_metric": 1.3989705451425863e-20,
+    "shape": [
+     4,
+     128,
+     4
+    ]
+   },
+   {
+    "cells": 16,
+    "cells_not_correctly_rounded": 1,
+    "exponent_spread": 250,
+    "max_ulp_error": 1.0,
+    "scale_metric": 6.61744490006008e-24,
+    "shape": [
+     4,
+     257,
+     4
+    ]
+   }
+  ],
+  "max_scale_metric": 1.8948343387493133e-16,
+  "max_ulp_error": 896.0
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "suboff-accuracy/x92/verification/v1",
+  "created_at": "2026-12-29T20:45:52.516610+00:00",
+  "commands": {
+    "targeted_pytest": {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x92_test_stationarity_contract_audit.py",
+      "returncode": 0,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "output_tail": "    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n32 passed, 1 warning in 1.06s"
+    },
+    "stationarity_regression": {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/test_x06_stationarity.py tools/suboff_accuracy/test_x06_stationarity_tool.py tools/suboff_accuracy/x53_test_stationarity_audit.py tools/suboff_accuracy/x59_test_stationarity_gate.py tools/suboff_accuracy/x86_test_stationarity_contract.py tools/suboff_accuracy/x92_test_stationarity_contract_audit.py",
+      "returncode": 0,
+      "passed": 194,
+      "failed": 0,
+      "skipped": 0,
+      "output_tail": "    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n194 passed, 1 warning in 4.49s"
+    },
+    "evidence_check": {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x92_stationarity_contract_audit.py --check",
+      "returncode": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "output_tail": "CHECK PASS"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "returncode": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "output_tail": ""
+    }
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x92_stationarity_contract_audit.py": [],
+    "tools/suboff_accuracy/x92_test_stationarity_contract_audit.py": [],
+    "docs/suboff_accuracy/X92_prereg.json": [],
+    "docs/suboff_accuracy/X92_stationarity_contract_audit.json": [],
+    "docs/suboff_accuracy/X92_stationarity_contract_audit.md": []
+  },
+  "all_site_gate_empty": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "node_hours": 0.0
+}

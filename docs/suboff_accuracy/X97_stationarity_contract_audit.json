@@ -1,0 +1,1791 @@
+{
+  "schema": "suboff-accuracy/x97/stationarity-contract-audit/v1",
+  "run_id": "x97_local_contract_audit_v1",
+  "reviewed_commit": "291bd867a6a99fcf33fa56c7473a3824c5471b1d",
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "nonpositive_cases": 4,
+    "legal_input_cases": 5,
+    "duplicate_key_cases": 3,
+    "invalid_calls": 33,
+    "baseline_cases": 13,
+    "archived_runs": 4,
+    "x97_source_sha256": "6130275b9a42d2a952f6c810aea44990f030c5e516aca32bc503d14d8a88b086",
+    "x92_source_sha256": "315f91f19579b4be7764573560c8d542719af74e1c43ad3c18376ed1b6b6c20f",
+    "x86_source_sha256": "a5f40b8aef6cb0a65503d48e45d95763fba864bbf87b38b1a93030b73ab6cb15",
+    "x92_evidence_sha256": "1fe94a3b5c255cf50d034438fdd22d717363425f1bca7cfdb374476c37f7c724",
+    "x92_prereg_sha256": "6646b51c5cf32ca356fd3b6c6ed1dcbc33578ef6708d698af3f853c40944dc87",
+    "x97_prereg_sha256": "f6f8697b3912bfdf46f240f38437cc88a6ab1f0fd70f5d7fe871336c23b566ec"
+  },
+  "summary": {
+    "n_defect_classes_reproduced": 3,
+    "n_nonpositive_cases": 4,
+    "n_nonpositive_x92_false_passes": 4,
+    "n_nonpositive_x97_rejections": 4,
+    "n_legal_input_cases": 5,
+    "n_legal_x92_false_rejections": 5,
+    "n_legal_x97_control_matches": 5,
+    "n_duplicate_key_cases": 3,
+    "n_duplicate_key_x92_false_passes": 3,
+    "n_duplicate_key_strict_rejections": 3,
+    "n_invalid_calls": 33,
+    "n_invalid_x97_rejections": 33,
+    "n_invalid_x97_crashes": 0,
+    "n_baseline_cases": 13,
+    "n_baseline_classification_agreements": 13,
+    "n_baseline_expected_matches": 13,
+    "n_archived_runs": 4,
+    "n_archived_classification_agreements": 4,
+    "n_archived_x46_agreements": 4,
+    "n_archived_x97_rejections": 4
+  },
+  "acceptance": {
+    "three_defect_classes_reproduced": true,
+    "nonpositive_false_passes_at_least_2": true,
+    "legal_false_rejections_at_least_4": true,
+    "duplicate_key_false_passes_at_least_2": true,
+    "strict_rejects_all_nonpositive": true,
+    "strict_matches_all_legal_controls": true,
+    "strict_rejects_all_duplicate_keys": true,
+    "invalid_calls_at_least_20": true,
+    "invalid_calls_all_rejected": true,
+    "invalid_calls_zero_crashes": true,
+    "baseline_13_preserved": true,
+    "archived_4_preserved": true
+  },
+  "all_acceptance_pass": true,
+  "findings": [
+    {
+      "id": "X97-F1",
+      "severity": "high",
+      "likelihood": "high when zero or negative force signals reach the gate",
+      "affected_scope": "any C_T series accepted by X92 without a positivity check",
+      "title": "X92 reports non-positive C_T series as stationary",
+      "evidence": "X92 returned stationary=true for 4/4 predeclared zero/negative cases; X97 rejected 4/4.",
+      "remediation": "Require every finite C_T sample to be strictly positive before statistical assessment."
+    },
+    {
+      "id": "X97-F2",
+      "severity": "medium",
+      "likelihood": "medium for object-array or exact-rational ingestion paths",
+      "affected_scope": "legal real sequences whose container dtype is object or whose elements are Fraction",
+      "title": "X92 falsely rejects valid real object and Fraction inputs",
+      "evidence": "X92 rejected 5/5 legal real inputs that match the positive float control; X97 accepted and matched 5/5.",
+      "remediation": "Validate original element types, then normalize accepted real values to float64 before dtype-specific checks."
+    },
+    {
+      "id": "X97-F3",
+      "severity": "medium",
+      "likelihood": "medium when evidence is parsed by duplicate-key-permitting consumers",
+      "affected_scope": "X92 JSON evidence integrity and downstream first-key/last-key semantics",
+      "title": "X92 evidence check accepts duplicate JSON keys",
+      "evidence": "X92 check_evidence accepted 3/3 duplicate-key mutations; the strict loader rejected 3/3.",
+      "remediation": "Use an object_pairs_hook that rejects duplicate keys and reject non-finite JSON constants."
+    }
+  ],
+  "nonpositive_cases": [
+    {
+      "name": "zero_constant",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x92": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": 0.0,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40
+        },
+        "error_type": null
+      },
+      "x97": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x92_false_pass": true,
+      "x97_rejected": true
+    },
+    {
+      "name": "negative_constant",
+      "values": [
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142
+      ],
+      "x92": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": -0.003142,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40
+        },
+        "error_type": null
+      },
+      "x97": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x92_false_pass": true,
+      "x97_rejected": true
+    },
+    {
+      "name": "zero_post_warmup",
+      "values": [
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x92": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": 0.0,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40
+        },
+        "error_type": null
+      },
+      "x97": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x92_false_pass": true,
+      "x97_rejected": true
+    },
+    {
+      "name": "negative_post_warmup",
+      "values": [
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142,
+        -0.003142
+      ],
+      "x92": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142,
+            -0.003142
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": -0.003142,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40
+        },
+        "error_type": null
+      },
+      "x97": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x92_false_pass": true,
+      "x97_rejected": true
+    }
+  ],
+  "legal_input_cases": [
+    {
+      "name": "object_float",
+      "x92": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x97": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend+x97-positive-real",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": 0.003142,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "input_contract": {
+            "all_samples_finite": true,
+            "all_samples_strictly_positive": true,
+            "normalized_dtype": "float64"
+          }
+        },
+        "error_type": null
+      },
+      "float_control_stationary": true,
+      "x92_false_rejection": true,
+      "x97_matches_control": true
+    },
+    {
+      "name": "object_numpy_float",
+      "x92": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x97": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend+x97-positive-real",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": 0.003142,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "input_contract": {
+            "all_samples_finite": true,
+            "all_samples_strictly_positive": true,
+            "normalized_dtype": "float64"
+          }
+        },
+        "error_type": null
+      },
+      "float_control_stationary": true,
+      "x92_false_rejection": true,
+      "x97_matches_control": true
+    },
+    {
+      "name": "object_fraction",
+      "x92": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x97": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend+x97-positive-real",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": 0.003142,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "input_contract": {
+            "all_samples_finite": true,
+            "all_samples_strictly_positive": true,
+            "normalized_dtype": "float64"
+          }
+        },
+        "error_type": null
+      },
+      "float_control_stationary": true,
+      "x92_false_rejection": true,
+      "x97_matches_control": true
+    },
+    {
+      "name": "fraction_list",
+      "x92": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x97": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend+x97-positive-real",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": 0.003142,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "input_contract": {
+            "all_samples_finite": true,
+            "all_samples_strictly_positive": true,
+            "normalized_dtype": "float64"
+          }
+        },
+        "error_type": null
+      },
+      "float_control_stationary": true,
+      "x92_false_rejection": true,
+      "x97_matches_control": true
+    },
+    {
+      "name": "fraction_tuple",
+      "x92": {
+        "accepted": false,
+        "result": null,
+        "error_type": "StationarityContractError"
+      },
+      "x97": {
+        "accepted": true,
+        "result": {
+          "stationary": true,
+          "stationarity_verdict": "stationary",
+          "protocol_contract": "suboff-stationarity/frozen-v1+x92-full-window-trend+x97-positive-real",
+          "block_count_method": "decimal-exact-no-absolute-tolerance",
+          "flow_through_steps": 10.0,
+          "warmup_steps": 20,
+          "warmup_ftt": 2.0,
+          "window_fraction": 0.8,
+          "n_post_warmup_samples": 80,
+          "n_complete_ftt_blocks": 8,
+          "ftt_block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "ftt_block_means": [
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142,
+            0.003142
+          ],
+          "half_mean_drift_pct": 0.0,
+          "trend_pct": 0.0,
+          "ci95_pct_ftt_blocks": 0.0,
+          "t_critical_975": 2.364624251592784,
+          "standard_error_pct": 0.0,
+          "post_warmup_mean": 0.003142,
+          "precondition_warmup_ge_2ftt": true,
+          "precondition_window_ge_20pct": true,
+          "item2_split_half_le_2pct_and_trend_le_1pct": true,
+          "item3_ci95_ftt_le_1pct": true,
+          "reasons": [],
+          "trend_pct_x86_half_window": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "input_contract": {
+            "all_samples_finite": true,
+            "all_samples_strictly_positive": true,
+            "normalized_dtype": "float64"
+          }
+        },
+        "error_type": null
+      },
+      "float_control_stationary": true,
+      "x92_false_rejection": true,
+      "x97_matches_control": true
+    }
+  ],
+  "duplicate_key_cases": [
+    {
+      "name": "duplicate_top_level_schema",
+      "first_key_value": "attacker-first",
+      "last_key_value": "suboff-accuracy/x92/stationarity-contract-audit/v1",
+      "x92_check_accepted": true,
+      "x97_strict_loader_rejected": true,
+      "x97_strict_loader_error_type": "DuplicateKeyError"
+    },
+    {
+      "name": "duplicate_top_level_summary",
+      "first_key_value": {
+        "n_baseline_cases": 999
+      },
+      "last_key_value": {
+        "n_baseline_cases": 13,
+        "n_x86_baseline_matches": 13,
+        "n_x92_baseline_matches": 13,
+        "n_baseline_classification_agreements": 13,
+        "n_counterexamples": 5,
+        "n_x86_expected_reproductions": 5,
+        "n_x92_contract_holds": 5,
+        "n_defect_classes_reproduced": 2,
+        "defect_classes_reproduced": [
+          "full_window_trend_length",
+          "mixed_boolean_type_promotion"
+        ],
+        "n_invalid_calls": 18,
+        "n_x92_invalid_rejections": 18,
+        "n_x92_invalid_false_accepts": 0,
+        "n_archived_runs": 4,
+        "n_archived_x86_x92_agreements": 4,
+        "n_archived_x92_x46_agreements": 4
+      },
+      "x92_check_accepted": true,
+      "x97_strict_loader_rejected": true,
+      "x97_strict_loader_error_type": "DuplicateKeyError"
+    },
+    {
+      "name": "duplicate_nested_summary_counter",
+      "first_key_value": 1,
+      "last_key_value": 0,
+      "x92_check_accepted": true,
+      "x97_strict_loader_rejected": true,
+      "x97_strict_loader_error_type": "DuplicateKeyError"
+    }
+  ],
+  "invalid_calls": [
+    {
+      "name": "weakened_min_blocks",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "weakened_ci_threshold",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "weakened_half_window_threshold",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "weakened_trend_threshold",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "weakened_window_fraction",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "boolean_flow_through_steps",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "boolean_ci_threshold",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "boolean_window_fraction",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "boolean_values",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "numeric_string_values",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "complex_values",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "nonfinite_values",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "boolean_total_steps",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "boolean_warmup_steps",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "string_flow_through_steps",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "string_ci_threshold",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "two_dimensional_values",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "masked_values",
+      "origin": "x86_invalid_suite",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "zero_constant",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "negative_constant",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "zero_post_warmup",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "negative_post_warmup",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "object_boolean",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "object_complex",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "object_nan",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "object_infinity",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "fraction_overflow",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "two_dimensional_object",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "masked_object",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "string_values",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "complex_values",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "positive_infinity",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    },
+    {
+      "name": "negative_infinity",
+      "origin": "x97_additional",
+      "x97_accepted": false,
+      "x97_rejected": true,
+      "x97_error_type": "StationarityContractError",
+      "x97_crashed": false
+    }
+  ],
+  "baseline_cases": [
+    {
+      "name": "fractional_ftt_false_positive",
+      "expected_stationary": false,
+      "x92_stationary": false,
+      "x97_stationary": false,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "large_dof_normal_approx_false_positive",
+      "expected_stationary": false,
+      "x92_stationary": false,
+      "x97_stationary": false,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "integer_ftt_positive_control",
+      "expected_stationary": true,
+      "x92_stationary": true,
+      "x97_stationary": true,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "seven_blocks_boundary",
+      "expected_stationary": false,
+      "x92_stationary": false,
+      "x97_stationary": false,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "eight_blocks_boundary",
+      "expected_stationary": true,
+      "x92_stationary": true,
+      "x97_stationary": true,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "warmup_below_2ftt",
+      "expected_stationary": false,
+      "x92_stationary": false,
+      "x97_stationary": false,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "window_below_20pct",
+      "expected_stationary": false,
+      "x92_stationary": false,
+      "x97_stationary": false,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "window_exact_20pct",
+      "expected_stationary": true,
+      "x92_stationary": true,
+      "x97_stationary": true,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "half_window_drift",
+      "expected_stationary": false,
+      "x92_stationary": false,
+      "x97_stationary": false,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "second_half_trend",
+      "expected_stationary": false,
+      "x92_stationary": false,
+      "x97_stationary": false,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "integer_ftt_ci_failure",
+      "expected_stationary": false,
+      "x92_stationary": false,
+      "x97_stationary": false,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "fractional_ftt_positive_control",
+      "expected_stationary": true,
+      "x92_stationary": true,
+      "x97_stationary": true,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    },
+    {
+      "name": "large_dof_positive_control",
+      "expected_stationary": true,
+      "x92_stationary": true,
+      "x97_stationary": true,
+      "x92_matches_expected": true,
+      "x97_matches_expected": true,
+      "classification_agrees": true
+    }
+  ],
+  "archived": {
+    "n_runs": 4,
+    "n_x92_x97_classification_agreements": 4,
+    "n_x97_x46_classification_agreements": 4,
+    "n_x97_rejections": 4,
+    "runs": {
+      "S0-A1-G0": {
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "source_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+        "series_sha256": "71628892135f1ceeb83d411687c70fdc79e27944d6714f96a3cb8218e45f751c",
+        "x46_classification": false,
+        "x92_stationary": false,
+        "x97_accepted": false,
+        "x97_rejected": true,
+        "x97_error_type": "StationarityContractError",
+        "x97_stationary": null,
+        "x97_effective_stationary": false,
+        "x92_x97_classification_agrees": true,
+        "x97_x46_classification_agrees": true
+      },
+      "S0-A1": {
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "source_sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+        "series_sha256": "c580dbff539147235030f1e70b7c71fac0017fc1bfc6efc003e07d35c5224f83",
+        "x46_classification": false,
+        "x92_stationary": false,
+        "x97_accepted": false,
+        "x97_rejected": true,
+        "x97_error_type": "StationarityContractError",
+        "x97_stationary": null,
+        "x97_effective_stationary": false,
+        "x92_x97_classification_agrees": true,
+        "x97_x46_classification_agrees": true
+      },
+      "S0-A3": {
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "source_sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+        "series_sha256": "b23e7f1cf4a3958157c1b26d8c632d95463341421cdcbc8ac1961ce5c96a9240",
+        "x46_classification": false,
+        "x92_stationary": false,
+        "x97_accepted": false,
+        "x97_rejected": true,
+        "x97_error_type": "StationarityContractError",
+        "x97_stationary": null,
+        "x97_effective_stationary": false,
+        "x92_x97_classification_agrees": true,
+        "x97_x46_classification_agrees": true
+      },
+      "S0-A5": {
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "source_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+        "series_sha256": "8c646eed2f971fa625a3a3f64628b6c36f042ffd9d51f096517a1f5b358918fc",
+        "x46_classification": false,
+        "x92_stationary": false,
+        "x97_accepted": false,
+        "x97_rejected": true,
+        "x97_error_type": "StationarityContractError",
+        "x97_stationary": null,
+        "x97_effective_stationary": false,
+        "x92_x97_classification_agrees": true,
+        "x97_x46_classification_agrees": true
+      }
+    }
+  },
+  "disposition": "request_changes_to_x92_before_production_use; x97_pending_independent_review",
+  "limitations": [
+    "No flow-solver step, physical C_T accuracy, grid-convergence, or experimental comparison is claimed.",
+    "The positivity requirement is a physical-domain contract for total drag coefficient evidence; the frozen statistical protocol does not itself state the sign check.",
+    "X97 reuses X92 for unchanged block-count, split-half, confidence-interval, and full-window-trend logic; the audit isolates the three new contract defects.",
+    "A numeric ndarray already coerced by its caller cannot reveal whether a boolean was present before coercion; X97 closes the original-sequence and object-array paths.",
+    "All four archived series contain non-positive samples and are rejected by X97; their 4/4 agreement is fail-closed eligibility (effective stationary=false), not a claim that invalid physical evidence was statistically reproduced.",
+    "Same-agent implementation and execution; independent review remains pending."
+  ]
+}

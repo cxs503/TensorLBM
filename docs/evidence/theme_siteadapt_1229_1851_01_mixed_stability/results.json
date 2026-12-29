@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "lattice": "D2Q9",
+      "n": 32,
+      "steps": 500,
+      "tau": 0.8,
+      "viscosity": 0.10000000000000002,
+      "u0": 0.02,
+      "bounds": {
+        "bf16_unit_roundoff": 0.001953125,
+        "single_step": 0.02,
+        "stability_amp": 0.01,
+        "stability_mass": 1e-06,
+        "stability_nu_tol": 0.1
+      },
+      "rows": {
+        "direct": {
+          "finite": true,
+          "elapsed_s": 0.669,
+          "single_step_op_rel_err": 2.8872032392080323e-07,
+          "amplitude": 0.002892208428792204,
+          "analytic_amplitude": 0.0029097732697312296,
+          "relative_amplitude_error": 0.00603649814291138,
+          "relative_mass_drift": 2.9162037880003607e-06,
+          "effective_viscosity": 0.10031410106202084
+        },
+        "gemm_fp32": {
+          "finite": true,
+          "elapsed_s": 0.495,
+          "single_step_op_rel_err": 2.9754847802109874e-07,
+          "amplitude": 0.002892638211941816,
+          "analytic_amplitude": 0.0029097732697312296,
+          "relative_amplitude_error": 0.005888794830738249,
+          "relative_mass_drift": 7.947673956358668e-07,
+          "effective_viscosity": 0.10030639277732845
+        },
+        "mixed_bf16": {
+          "finite": true,
+          "elapsed_s": 0.549,
+          "single_step_op_rel_err": 0.003191440197144854,
+          "amplitude": 0.02007128206767031,
+          "analytic_amplitude": 0.0029097732697312296,
+          "relative_amplitude_error": 5.897885232660846,
+          "relative_mass_drift": 0.0022735514027126366,
+          "effective_viscosity": -0.0001845643086902284
+        },
+        "mixed_bf16_conservative": {
+          "finite": true,
+          "elapsed_s": 0.616,
+          "single_step_op_rel_err": 0.0009064172264758735,
+          "amplitude": 0.0028922863895512003,
+          "analytic_amplitude": 0.0029097732697312296,
+          "relative_amplitude_error": 0.006009705416547628,
+          "relative_mass_drift": 5.00585879776509e-09,
+          "effective_viscosity": 0.1003127027282913
+        }
+      }
+    },
+    {
+      "lattice": "D3Q19",
+      "n": 16,
+      "steps": 300,
+      "tau": 0.8,
+      "viscosity": 0.10000000000000002,
+      "u0": 0.02,
+      "bounds": {
+        "bf16_unit_roundoff": 0.001953125,
+        "single_step": 0.02,
+        "stability_amp": 0.01,
+        "stability_mass": 1e-06,
+        "stability_nu_tol": 0.1
+      },
+      "rows": {
+        "direct": {
+          "finite": true,
+          "elapsed_s": 2.138,
+          "single_step_op_rel_err": 4.2849653976137674e-07,
+          "amplitude": 0.00018682686863754104,
+          "analytic_amplitude": 0.00019580328152371217,
+          "relative_amplitude_error": 0.04584403701673445,
+          "relative_mass_drift": 2.675107641644619e-06,
+          "effective_viscosity": 0.10101436041735574
+        },
+        "gemm_fp32": {
+          "finite": true,
+          "elapsed_s": 1.641,
+          "single_step_op_rel_err": 4.092082820095596e-07,
+          "amplitude": 0.0001869305601354616,
+          "analytic_amplitude": 0.00019580328152371217,
+          "relative_amplitude_error": 0.04531446725103063,
+          "relative_mass_drift": 4.1234306395862487e-07,
+          "effective_viscosity": 0.10100236701798533
+        },
+        "mixed_bf16": {
+          "finite": true,
+          "elapsed_s": 1.998,
+          "single_step_op_rel_err": 0.003191414102636041,
+          "amplitude": 0.01918080841252101,
+          "analytic_amplitude": 0.00019580328152371217,
+          "relative_amplitude_error": 96.95958608690721,
+          "relative_mass_drift": 0.0019531105363059665,
+          "effective_viscosity": 0.000903991518494868
+        },
+        "mixed_bf16_conservative": {
+          "finite": true,
+          "elapsed_s": 2.138,
+          "single_step_op_rel_err": 0.000906438556340255,
+          "amplitude": 0.00018683428353946156,
+          "analytic_amplitude": 0.00019580328152371217,
+          "relative_amplitude_error": 0.04580616787652997,
+          "relative_mass_drift": 3.30619509215837e-08,
+          "effective_viscosity": 0.10101350255732876
+        }
+      }
+    }
+  ]
+}

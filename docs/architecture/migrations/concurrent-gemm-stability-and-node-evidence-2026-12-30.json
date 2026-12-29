@@ -1,0 +1,153 @@
+{
+  "base_main_revision": "a0d9f1862c5147f27c9771009391a38c11dae772",
+  "base_main_tree": "d9ce951deb4d6149d34afead013d27653df1f743",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "root_retirement_ledger": "docs/architecture/migrations/m36052-tmp-root-retirement-2026-12-30.json",
+  "preceding_fluid_weight_ledger": "docs/architecture/migrations/theme_adapp_1229_2015_66-evidence-2026-12-30.json",
+  "scientific_acceptance": "not_evaluated",
+  "entries": [
+    {
+      "path": "docs/theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.md",
+      "manifest": "benchmarks/portable_bf16_fp64_gemm_history/benchmark_case.json",
+      "role": "documentation",
+      "git_mode": "100644",
+      "git_blob": "e668311416ebd27e74fa748487b64f7db17554e7",
+      "sha256": "5b4f89fe3e170f3d632d6ae5d5ee2c795a9ee1bf2ad21967e6f97cce1bd89fc9",
+      "size_bytes": 18151
+    },
+    {
+      "path": "docs/evidence/theme_siteadapt_1229_2030_78/audit.json",
+      "manifest": "benchmarks/portable_bf16_fp64_gemm_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "4acbc2eeb01f50fb93447b1091e16ee6db4038af",
+      "sha256": "dddd4c9d210c6b60e727da0a1f3a11f8afdf190ed12cc58d19cf865c75b8bf94",
+      "size_bytes": 45043
+    },
+    {
+      "path": "docs/evidence/theme_siteadapt_1229_2030_78/audit_pre_fix.json",
+      "manifest": "benchmarks/portable_bf16_fp64_gemm_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "fa2d437b270733916270eb295512de54e4b4446b",
+      "sha256": "6d4303ed0cbe3e76be9a65245d7861517f23c4a37255e3fe7e019dc2d17194eb",
+      "size_bytes": 45140
+    },
+    {
+      "path": "docs/evidence/theme_siteadapt_1229_1851_01_mixed_stability/README.md",
+      "manifest": "benchmarks/theme_siteadapt_1229_1851_01_mixed_stability_history/benchmark_case.json",
+      "role": "documentation",
+      "git_mode": "100644",
+      "git_blob": "2dbac5c2c1b5c942d5ef665aef124dda0cfb19f0",
+      "sha256": "bacbeafb17773d17299de6fddec453f38f657f7cb2c79c4962beb221b04dcc6b",
+      "size_bytes": 2965
+    },
+    {
+      "path": "docs/evidence/theme_siteadapt_1229_1851_01_mixed_stability/results.json",
+      "manifest": "benchmarks/theme_siteadapt_1229_1851_01_mixed_stability_history/benchmark_case.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "48d03acf7b255cd245d82cf8660ff5bbb52efedd",
+      "sha256": "9f0a3e27d9affeaa44cc91c3a827c29b08e646d2ad1e779bb08cc626c9fc3872",
+      "size_bytes": 4123
+    },
+    {
+      "path": "docs/theme_siteadapt_1229_2112_09_node_selection.md",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "documentation",
+      "git_mode": "100644",
+      "git_blob": "2c137277155fb4e2f6dedeb9abbca189c74d982a",
+      "sha256": "5a8179919ff21ee634b2947087022dac991055c0447074474fffb195586ad6d4",
+      "size_bytes": 4665
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2112-09/node_selection_audit.md",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "documentation",
+      "git_mode": "100644",
+      "git_blob": "66835d70fcbe1e9f647d8a195da22ee63eb06d00",
+      "sha256": "f6bfdefa2dcf8299fa7362d7ecf9abe4bee24e0c1cf5ed1e147744444603f239",
+      "size_bytes": 2246
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2112-09/node_selection_audit.json",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "ae70cd0ace108a84901689825448a635335415ed",
+      "sha256": "7a89d7329d7b5177687357d43df9330ab86a3eafd1beec2b76b20a00287d104c",
+      "size_bytes": 10578
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2112-09/audit_rc.txt",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2112-09/audit_run.txt",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "eefb310b18c79dc4df102ccdd6fe1354782c1e38",
+      "sha256": "76a31b03cf927a6debfbe4670d4be3cd5a62fbf89833c21875665764c453a23e",
+      "size_bytes": 270
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2112-09/pytest.txt",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "280f677ca2f9e254388f719578480c21d1718c1a",
+      "sha256": "4ed30c521826e774b1a43c784ed4b76fb8f08f6c41531a12c6bb5f405c186e95",
+      "size_bytes": 908
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2112-09/pytest_rc.txt",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2112-09/site_gate.json",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "8067d89b0e72de677aae98ea46f7f2a79c448be2",
+      "sha256": "ecf9df08f5b76c341915bf025f2234ee72adf1ac435411eb0d363be57b4028ba",
+      "size_bytes": 672
+    }
+  ]
+}

@@ -112,6 +112,22 @@ def _command_hash(argv: list[str]) -> str:
     return _sha256_bytes(payload)
 
 
+def _node_selection_flags(argv: list[str]) -> list[str]:
+    """Return scheduler node-selection tokens, including common attached forms."""
+    bad: list[str] = []
+    for token in argv:
+        if token in NODE_SELECTION_FLAGS:
+            bad.append(token)
+        elif token.startswith("--") and "=" in token:
+            flag = token.split("=", 1)[0]
+            if flag in NODE_SELECTION_FLAGS:
+                bad.append(token)
+        elif token.startswith("-N") and len(token) > 2:
+            # Scheduler short options accept attached values, e.g. -N2 or -N=2.
+            bad.append(token)
+    return sorted(set(bad))
+
+
 def _display_path(path: str | Path) -> str:
     p = Path(path)
     try:
@@ -545,7 +561,7 @@ def validate_receipt(receipt: Any, receipt_dir: str | Path | None = None) -> dic
         findings.append(_finding("ERROR", "invalid_argv", "$.argv", "argv must be a non-empty string list"))
         argv = []
     else:
-        bad = sorted(set(argv) & NODE_SELECTION_FLAGS)
+        bad = _node_selection_flags(argv)
         if bad:
             findings.append(_finding("ERROR", "node_selection_flag", "$.argv", f"node-selection flags are forbidden: {bad}"))
         expected_hash = _command_hash(argv)
@@ -592,7 +608,7 @@ def run_command(argv: list[str], out_dir: str | Path, timeout: float | None = No
     """Execute ``argv`` locally/in-job and write a non-pinned receipt."""
     if not argv or not all(isinstance(x, str) and x for x in argv):
         raise ValueError("argv must be a non-empty list of non-empty strings")
-    bad = sorted(set(argv) & NODE_SELECTION_FLAGS)
+    bad = _node_selection_flags(argv)
     if bad:
         raise ValueError(f"node-selection flags are forbidden: {bad}")
     if timeout is not None and timeout <= 0:

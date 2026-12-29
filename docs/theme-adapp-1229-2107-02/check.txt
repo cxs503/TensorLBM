@@ -1,0 +1,5 @@
+{
+  "check": "docs/theme-adapp-1229-2107-02/results.json",
+  "errors": []
+}
+exit_code=0

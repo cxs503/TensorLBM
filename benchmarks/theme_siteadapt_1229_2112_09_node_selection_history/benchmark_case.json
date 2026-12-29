@@ -1,0 +1,27 @@
+{
+  "scope": "Historical node-selection audit and execution receipts for Benchmark infrastructure.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme_siteadapt_1229_2112_09_node_selection_audit.py",
+    "tests/test_theme_siteadapt_1229_2112_09_node_selection.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_siteadapt_1229_2112_09_node_selection.md",
+    "docs/evidence/theme-siteadapt-1229-2112-09/node_selection_audit.md",
+    "docs/architecture/migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme-siteadapt-1229-2112-09/node_selection_audit.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1229-2112-09/audit_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-2112-09/audit_run.txt",
+    "docs/evidence/theme-siteadapt-1229-2112-09/pytest.txt",
+    "docs/evidence/theme-siteadapt-1229-2112-09/pytest_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-2112-09/site_gate.json"
+  ]
+}

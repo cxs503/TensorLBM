@@ -1,0 +1,93 @@
+{
+  "source_commit": "7d471e31944c",
+  "phase": "pre_fix",
+  "case_count": 12,
+  "accepted_count": 12,
+  "error_count": 0,
+  "cases": [
+    {
+      "case": "cross_grid_same_box",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 0.0
+    },
+    {
+      "case": "empty_with_stale_weights",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 1.8275480992474784
+    },
+    {
+      "case": "w_bb_broadcast",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 1.160971757264417
+    },
+    {
+      "case": "s_bb_broadcast",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 1.7414576358966252
+    },
+    {
+      "case": "dtype_mismatch",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 6.503298788373968e-08
+    },
+    {
+      "case": "negative_bb",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 0.0
+    },
+    {
+      "case": "w_bb_scalar",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 1.160971757264417
+    },
+    {
+      "case": "s_bb_scalar",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 0.0
+    },
+    {
+      "case": "s_shift_dtype",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 2.723258862857847e-08
+    },
+    {
+      "case": "dst_relocated",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 1.8275480992474784
+    },
+    {
+      "case": "bb4_relocated",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 0.564152181324292
+    },
+    {
+      "case": "w_bb_dtype",
+      "status": "accepted",
+      "finite": true,
+      "max_abs": 5.093042923450623,
+      "diff_auto": 6.919930939375263e-08
+    }
+  ]
+}

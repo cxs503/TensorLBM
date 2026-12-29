@@ -1,0 +1,4990 @@
+{
+  "schema": "x73-stage-probe-v1",
+  "run": {
+    "label": "base_instrumented",
+    "status": "FloatingPointError",
+    "failure_message": "hierarchy crossed the population-health floor at root_step=4: 1e-09 < 1e-08",
+    "failure_step": 4,
+    "root_steps_completed": 4,
+    "wall_mode": "frontend",
+    "overrides": {
+      "steps": 4
+    },
+    "argv": [
+      "--device",
+      "cpu",
+      "--hull-type",
+      "bare_hull",
+      "--nx",
+      "100",
+      "--ny",
+      "20",
+      "--nz",
+      "20",
+      "--hull-length",
+      "20",
+      "--center-x-fraction",
+      "0.3",
+      "--speed-knots",
+      "5.92",
+      "--rho-water",
+      "1000.0",
+      "--nu-water",
+      "1.139e-6",
+      "--resolved-reynolds",
+      "33333.333333333336",
+      "--resolved-reynolds-start",
+      "33333.333333333336",
+      "--viscosity-ramp-start-step",
+      "0",
+      "--viscosity-ramp-end-step",
+      "0",
+      "--steps",
+      "4",
+      "--warmup-steps",
+      "0",
+      "--statistics-window-steps",
+      "0",
+      "--ramp-steps",
+      "0",
+      "--outer-wall-margin",
+      "4",
+      "--outer-wake-cells",
+      "50",
+      "--inner-wall-margin",
+      "4",
+      "--inner-wake-cells",
+      "6",
+      "--deep-wall-margin",
+      "3",
+      "--deep-wake-cells",
+      "7",
+      "--cv-margin",
+      "3",
+      "--aux-cv-margins",
+      "2,4",
+      "--interface-filter-width",
+      "0",
+      "--interface-filter-strength",
+      "0",
+      "--stress-exchange-distance",
+      "1.0",
+      "--collision-model",
+      "cumulant_smagorinsky",
+      "--cs-smag",
+      "0.0",
+      "--ghost-interpolation",
+      "trilinear",
+      "--population-storage-dtype",
+      "float32",
+      "--memory-bytes-per-cell",
+      "1100.0",
+      "--wall-law",
+      "musker",
+      "--sponge-width",
+      "18",
+      "--sponge-strength",
+      "0.0",
+      "--report-interval",
+      "10",
+      "--wall-diagnostic-interval",
+      "10",
+      "--surface-force-interval",
+      "10",
+      "--health-interval",
+      "1",
+      "--disable-wall-stress",
+      "--regularize-restriction",
+      "--enforce-transfer-positivity"
+    ],
+    "wall_s": 45.06335961073637,
+    "health": [
+      {
+        "step": 1,
+        "levels": [
+          {
+            "minimum_population": 0.01608208380639553,
+            "maximum_speed": 0.06730266660451889,
+            "minimum_density": 0.9899336099624634,
+            "maximum_density": 1.0126025676727295,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.01761223003268242,
+            "maximum_speed": 0.0726952776312828,
+            "minimum_density": 0.9691904783248901,
+            "maximum_density": 1.0355215072631836,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.016663197427988052,
+            "maximum_speed": 0.08884035050868988,
+            "minimum_density": 0.9517267346382141,
+            "maximum_density": 1.0419843196868896,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.014740059152245522,
+            "maximum_speed": 0.11097877472639084,
+            "minimum_density": 0.9386623501777649,
+            "maximum_density": 1.063918948173523,
+            "finite": true
+          }
+        ],
+        "interfaces": [
+          {
+            "raw_mass_mismatch": 0.0,
+            "raw_momentum_mismatch_norm": 0.0,
+            "maximum_applied_correction_fraction": 0.0
+          },
+          {
+            "raw_mass_mismatch": 0.0,
+            "raw_momentum_mismatch_norm": 0.0,
+            "maximum_applied_correction_fraction": 0.0
+          },
+          {
+            "raw_mass_mismatch": 0.0035957812797278166,
+            "raw_momentum_mismatch_norm": 0.09994851069726633,
+            "maximum_applied_correction_fraction": 3.0385854078129788e-05
+          }
+        ],
+        "finest_peak_speed_context": {
+          "near_wall": true,
+          "solid": false,
+          "cells_from_allocated_boundary": 8,
+          "body_bbox_relative_zyx": [
+            3,
+            2,
+            125
+          ],
+          "bfl_link_count": 8,
+          "minimum_bfl_q": 0.05224609375,
+          "maximum_bfl_q": 0.97216796875
+        },
+        "collision_tau_by_level": [
+          0.500108,
+          0.500216,
+          0.500432,
+          0.500864
+        ]
+      },
+      {
+        "step": 2,
+        "levels": [
+          {
+            "minimum_population": 0.0156553927809,
+            "maximum_speed": 0.07852469384670258,
+            "minimum_density": 0.9859832525253296,
+            "maximum_density": 1.0165380239486694,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.016148541122674942,
+            "maximum_speed": 0.08202866464853287,
+            "minimum_density": 0.9491976499557495,
+            "maximum_density": 1.0338494777679443,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.01647050678730011,
+            "maximum_speed": 0.10670553892850876,
+            "minimum_density": 0.9246352314949036,
+            "maximum_density": 1.039876937866211,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.011243103072047234,
+            "maximum_speed": 0.15578770637512207,
+            "minimum_density": 0.9052889347076416,
+            "maximum_density": 1.0670316219329834,
+            "finite": true
+          }
+        ],
+        "interfaces": [
+          {
+            "raw_mass_mismatch": 0.0,
+            "raw_momentum_mismatch_norm": 0.0,
+            "maximum_applied_correction_fraction": 0.0
+          },
+          {
+            "raw_mass_mismatch": 1.8930062651634216e-05,
+            "raw_momentum_mismatch_norm": 0.00027786604012157245,
+            "maximum_applied_correction_fraction": 2.6776449889420556e-07
+          },
+          {
+            "raw_mass_mismatch": 0.0026475863996893167,
+            "raw_momentum_mismatch_norm": 0.06412093114770652,
+            "maximum_applied_correction_fraction": 2.9876472290762448e-05
+          }
+        ],
+        "finest_peak_speed_context": {
+          "near_wall": true,
+          "solid": false,
+          "cells_from_allocated_boundary": 9,
+          "body_bbox_relative_zyx": [
+            16,
+            15,
+            125
+          ],
+          "bfl_link_count": 8,
+          "minimum_bfl_q": 0.05224609375,
+          "maximum_bfl_q": 0.97216796875
+        },
+        "collision_tau_by_level": [
+          0.500108,
+          0.500216,
+          0.500432,
+          0.500864
+        ]
+      },
+      {
+        "step": 3,
+        "levels": [
+          {
+            "minimum_population": 0.014937806874513626,
+            "maximum_speed": 0.08221840858459473,
+            "minimum_density": 0.9839959144592285,
+            "maximum_density": 1.0173777341842651,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.015409301035106182,
+            "maximum_speed": 0.09037730097770691,
+            "minimum_density": 0.9408290386199951,
+            "maximum_density": 1.0433307886123657,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.01547865942120552,
+            "maximum_speed": 0.12331151217222214,
+            "minimum_density": 0.917417049407959,
+            "maximum_density": 1.0504038333892822,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.004556741565465927,
+            "maximum_speed": 0.19810636341571808,
+            "minimum_density": 0.8980274200439453,
+            "maximum_density": 1.0710803270339966,
+            "finite": true
+          }
+        ],
+        "interfaces": [
+          {
+            "raw_mass_mismatch": 3.4691765904426575e-08,
+            "raw_momentum_mismatch_norm": 4.472880886703338e-07,
+            "maximum_applied_correction_fraction": 3.9229378485261756e-10
+          },
+          {
+            "raw_mass_mismatch": 0.0019661360420286655,
+            "raw_momentum_mismatch_norm": 0.0012518914187812631,
+            "maximum_applied_correction_fraction": 1.5211011472576013e-06
+          },
+          {
+            "raw_mass_mismatch": 0.15740103740245104,
+            "raw_momentum_mismatch_norm": 0.015734379693619488,
+            "maximum_applied_correction_fraction": 1.1556632217638398e-05
+          }
+        ],
+        "finest_peak_speed_context": {
+          "near_wall": true,
+          "solid": false,
+          "cells_from_allocated_boundary": 9,
+          "body_bbox_relative_zyx": [
+            15,
+            16,
+            125
+          ],
+          "bfl_link_count": 8,
+          "minimum_bfl_q": 0.05224609375,
+          "maximum_bfl_q": 0.97216796875
+        },
+        "collision_tau_by_level": [
+          0.500108,
+          0.500216,
+          0.500432,
+          0.500864
+        ]
+      },
+      {
+        "step": 4,
+        "levels": [
+          {
+            "minimum_population": 0.014082301408052444,
+            "maximum_speed": 0.08495922386646271,
+            "minimum_density": 0.9803974628448486,
+            "maximum_density": 1.0206910371780396,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.015123493038117886,
+            "maximum_speed": 0.09784210473299026,
+            "minimum_density": 0.9379648566246033,
+            "maximum_density": 1.050309658050537,
+            "finite": true
+          },
+          {
+            "minimum_population": 0.014383288100361824,
+            "maximum_speed": 0.13820143043994904,
+            "minimum_density": 0.9152530431747437,
+            "maximum_density": 1.05884850025177,
+            "finite": true
+          },
+          {
+            "minimum_population": 9.999999717180685e-10,
+            "maximum_speed": 0.24221883714199066,
+            "minimum_density": 0.8959670066833496,
+            "maximum_density": 1.0838755369186401,
+            "finite": true
+          }
+        ],
+        "interfaces": [
+          {
+            "raw_mass_mismatch": 1.6367994248867035e-06,
+            "raw_momentum_mismatch_norm": 4.507212696228377e-06,
+            "maximum_applied_correction_fraction": 3.492434487544523e-09
+          },
+          {
+            "raw_mass_mismatch": 0.012910918565467,
+            "raw_momentum_mismatch_norm": 0.022306110647269943,
+            "maximum_applied_correction_fraction": 1.376209393666328e-05
+          },
+          {
+            "raw_mass_mismatch": 0.17304796469397843,
+            "raw_momentum_mismatch_norm": 0.027782385445577738,
+            "maximum_applied_correction_fraction": 1.0918904468688496e-05
+          }
+        ],
+        "finest_peak_speed_context": {
+          "near_wall": true,
+          "solid": false,
+          "cells_from_allocated_boundary": 9,
+          "body_bbox_relative_zyx": [
+            3,
+            16,
+            125
+          ],
+          "bfl_link_count": 8,
+          "minimum_bfl_q": 0.05224609375,
+          "maximum_bfl_q": 0.97216796875
+        },
+        "collision_tau_by_level": [
+          0.500108,
+          0.500216,
+          0.500432,
+          0.500864
+        ]
+      }
+    ],
+    "stage_log": [
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 1.0000000037252903,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999998353421718,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307777665555477,
+        "stage": "non_equilibrium_far_field_bc_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 1.0000000037252903,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999998353421718,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307777665555477,
+        "stage": "apply_equilibrium_difference_sponge",
+        "call": 0
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 1.0000000037252903,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999998353421718,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307777665555477,
+        "stage": "non_equilibrium_far_field_bc_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 1.000000011175871,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.05999997563660172,
+        "peak_zyx": [
+          0,
+          0,
+          0
+        ],
+        "minimum_population": 0.02307778038084507,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 1.0,
+        "rho_max": 1.000000011175871,
+        "peak_speed": 0.0599999874830246,
+        "peak_zyx": [
+          7,
+          13,
+          36
+        ],
+        "minimum_population": 0.02307777851819992,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9600000325590372,
+        "rho_max": 1.0599999818950891,
+        "peak_speed": 0.0788251554590038,
+        "peak_zyx": [
+          8,
+          8,
+          38
+        ],
+        "minimum_population": 0.01694505847990513,
+        "stage": "bfl_wall_function_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9600000325590372,
+        "rho_max": 1.0599999818950891,
+        "peak_speed": 0.0788251554590038,
+        "peak_zyx": [
+          8,
+          8,
+          38
+        ],
+        "minimum_population": 0.01694505847990513,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9600000455975533,
+        "rho_max": 1.0599999744445086,
+        "peak_speed": 0.07882517143663578,
+        "peak_zyx": [
+          8,
+          8,
+          38
+        ],
+        "minimum_population": 0.01945783942937851,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9600000455975533,
+        "rho_max": 1.0599999744445086,
+        "peak_speed": 0.07882517143663578,
+        "peak_zyx": [
+          8,
+          8,
+          38
+        ],
+        "minimum_population": 0.01945783942937851,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9623635467141867,
+        "rho_max": 1.0558685660362244,
+        "peak_speed": 0.07344157695021673,
+        "peak_zyx": [
+          9,
+          22,
+          39
+        ],
+        "minimum_population": 0.01945783942937851,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9472658671438694,
+        "rho_max": 1.1102756224572659,
+        "peak_speed": 0.08750551555732156,
+        "peak_zyx": [
+          8,
+          8,
+          130
+        ],
+        "minimum_population": 0.016446325927972794,
+        "stage": "bfl_wall_function_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9472658671438694,
+        "rho_max": 1.1102756224572659,
+        "peak_speed": 0.08750551555732156,
+        "peak_zyx": [
+          8,
+          8,
+          130
+        ],
+        "minimum_population": 0.016446325927972794,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9773560054600239,
+        "rho_max": 1.0367719288915396,
+        "peak_speed": 0.07295413109452183,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.02076941542327404,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9773560054600239,
+        "rho_max": 1.0367719288915396,
+        "peak_speed": 0.07295413109452183,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.02076941542327404,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9763382244855165,
+        "rho_max": 1.0361143704503775,
+        "peak_speed": 0.06848747483048334,
+        "peak_zyx": [
+          9,
+          9,
+          26
+        ],
+        "minimum_population": 0.02076941542327404,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9472659006714821,
+        "rho_max": 1.110275648534298,
+        "peak_speed": 0.08750551087928889,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.018488725647330284,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9472659006714821,
+        "rho_max": 1.110275648534298,
+        "peak_speed": 0.08750551087928889,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.018488725647330284,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9580698423087597,
+        "rho_max": 1.0598990954458714,
+        "peak_speed": 0.07477372105952348,
+        "peak_zyx": [
+          21,
+          22,
+          39
+        ],
+        "minimum_population": 0.018488725647330284,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9576916173100471,
+        "rho_max": 1.093506557866931,
+        "peak_speed": 0.09345621406895721,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.016267118975520134,
+        "stage": "bfl_wall_function_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9576916173100471,
+        "rho_max": 1.093506557866931,
+        "peak_speed": 0.09345621406895721,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.016267118975520134,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9576916359364986,
+        "rho_max": 1.0935064405202866,
+        "peak_speed": 0.09345623916434634,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.017499877139925957,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9576916359364986,
+        "rho_max": 1.0935064405202866,
+        "peak_speed": 0.09345623916434634,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.017499877139925957,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9584177061915398,
+        "rho_max": 1.0698449946939945,
+        "peak_speed": 0.08210153357285215,
+        "peak_zyx": [
+          9,
+          8,
+          39
+        ],
+        "minimum_population": 0.017499877139925957,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9584177061915398,
+        "rho_max": 1.0809984728693962,
+        "peak_speed": 0.09833054561595432,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.01583312824368477,
+        "stage": "bfl_wall_function_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9584177061915398,
+        "rho_max": 1.0809984728693962,
+        "peak_speed": 0.09833054561595432,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.01583312824368477,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.983798636123538,
+        "rho_max": 1.024384055286646,
+        "peak_speed": 0.06860279918756715,
+        "peak_zyx": [
+          9,
+          9,
+          17
+        ],
+        "minimum_population": 0.020448585972189903,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.983798636123538,
+        "rho_max": 1.024384055286646,
+        "peak_speed": 0.06860279918756715,
+        "peak_zyx": [
+          9,
+          9,
+          17
+        ],
+        "minimum_population": 0.020448585972189903,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9684972390532494,
+        "rho_max": 1.0213313903659582,
+        "peak_speed": 0.06642693851970331,
+        "peak_zyx": [
+          10,
+          8,
+          17
+        ],
+        "minimum_population": 0.020448585972189903,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9700992312282324,
+        "rho_max": 1.052370660007,
+        "peak_speed": 0.08107558823680767,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.018598122522234917,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9700992312282324,
+        "rho_max": 1.052370660007,
+        "peak_speed": 0.08107558823680767,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.018598122522234917,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9508849047124386,
+        "rho_max": 1.0443806871771812,
+        "peak_speed": 0.0809590775364017,
+        "peak_zyx": [
+          16,
+          16,
+          27
+        ],
+        "minimum_population": 0.018598122522234917,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9584177173674107,
+        "rho_max": 1.0809984393417835,
+        "peak_speed": 0.09833054124973693,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.017124444246292114,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9584177173674107,
+        "rho_max": 1.0809984393417835,
+        "peak_speed": 0.09833054124973693,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.017124444246292114,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9463602732867002,
+        "rho_max": 1.0680332090705633,
+        "peak_speed": 0.08331491360787224,
+        "peak_zyx": [
+          21,
+          8,
+          39
+        ],
+        "minimum_population": 0.017124444246292114,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9463602732867002,
+        "rho_max": 1.071760656312108,
+        "peak_speed": 0.10154052200937191,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.0153061393648386,
+        "stage": "bfl_wall_function_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9463602732867002,
+        "rho_max": 1.071760656312108,
+        "peak_speed": 0.10154052200937191,
+        "peak_zyx": [
+          22,
+          22,
+          130
+        ],
+        "minimum_population": 0.0153061393648386,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9463604670017958,
+        "rho_max": 1.0717608015984297,
+        "peak_speed": 0.10154051453843468,
+        "peak_zyx": [
+          8,
+          22,
+          130
+        ],
+        "minimum_population": 0.016635712236166,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9463604670017958,
+        "rho_max": 1.0717608015984297,
+        "peak_speed": 0.10154051453843468,
+        "peak_zyx": [
+          8,
+          22,
+          130
+        ],
+        "minimum_population": 0.016635712236166,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9421373195946217,
+        "rho_max": 1.0617183949798346,
+        "peak_speed": 0.08721446230875031,
+        "peak_zyx": [
+          9,
+          8,
+          39
+        ],
+        "minimum_population": 0.016635712236166,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9421373195946217,
+        "rho_max": 1.0617183949798346,
+        "peak_speed": 0.10421935424867412,
+        "peak_zyx": [
+          8,
+          22,
+          130
+        ],
+        "minimum_population": 0.015187596902251244,
+        "stage": "bfl_wall_function_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9421373195946217,
+        "rho_max": 1.0617183949798346,
+        "peak_speed": 0.10421935424867412,
+        "peak_zyx": [
+          8,
+          22,
+          130
+        ],
+        "minimum_population": 0.015187596902251244,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9581634681671858,
+        "rho_max": 1.0579893551766872,
+        "peak_speed": 0.08613188223240516,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.017559146508574486,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9581634681671858,
+        "rho_max": 1.0579893551766872,
+        "peak_speed": 0.08613188223240516,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.017559146508574486,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9550388995558023,
+        "rho_max": 1.041111670434475,
+        "peak_speed": 0.08907203769466278,
+        "peak_zyx": [
+          16,
+          16,
+          27
+        ],
+        "minimum_population": 0.017559146508574486,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.942137349396944,
+        "rho_max": 1.0617184396833181,
+        "peak_speed": 0.10421936706884974,
+        "peak_zyx": [
+          22,
+          8,
+          130
+        ],
+        "minimum_population": 0.016554931178689003,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.942137349396944,
+        "rho_max": 1.0617184396833181,
+        "peak_speed": 0.10421936706884974,
+        "peak_zyx": [
+          22,
+          8,
+          130
+        ],
+        "minimum_population": 0.016554931178689003,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9405896440148354,
+        "rho_max": 1.0615465641021729,
+        "peak_speed": 0.08732962543218671,
+        "peak_zyx": [
+          22,
+          9,
+          39
+        ],
+        "minimum_population": 0.016554931178689003,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9405896440148354,
+        "rho_max": 1.0615465641021729,
+        "peak_speed": 0.10605032869019568,
+        "peak_zyx": [
+          22,
+          8,
+          130
+        ],
+        "minimum_population": 0.01476435735821724,
+        "stage": "bfl_wall_function_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9405896440148354,
+        "rho_max": 1.0615465641021729,
+        "peak_speed": 0.10605032869019568,
+        "peak_zyx": [
+          22,
+          8,
+          130
+        ],
+        "minimum_population": 0.01476435735821724,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9405897092074156,
+        "rho_max": 1.061546416953206,
+        "peak_speed": 0.10605033759528074,
+        "peak_zyx": [
+          22,
+          8,
+          130
+        ],
+        "minimum_population": 0.016204385086894035,
+        "stage": "collide_cumulant_d3q19",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9405897092074156,
+        "rho_max": 1.061546416953206,
+        "peak_speed": 0.10605033759528074,
+        "peak_zyx": [
+          22,
+          8,
+          130
+        ],
+        "minimum_population": 0.016204385086894035,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9386624954640865,
+        "rho_max": 1.0639188643544912,
+        "peak_speed": 0.09026260930931725,
+        "peak_zyx": [
+          8,
+          21,
+          39
+        ],
+        "minimum_population": 0.016204385086894035,
+        "stage": "stream3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9386624954640865,
+        "rho_max": 1.0639188643544912,
+        "peak_speed": 0.11097876046321806,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014740059152245522,
+        "stage": "bfl_wall_function_3d",
+        "call": 0
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9386624954640865,
+        "rho_max": 1.0639188643544912,
+        "peak_speed": 0.11097876046321806,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014740059152245522,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 0
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9899336062371731,
+        "rho_max": 1.012602536007762,
+        "peak_speed": 0.06730266173736656,
+        "peak_zyx": [
+          9,
+          9,
+          24
+        ],
+        "minimum_population": 0.016497554257512093,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9899336062371731,
+        "rho_max": 1.012602536007762,
+        "peak_speed": 0.06730266173736656,
+        "peak_zyx": [
+          9,
+          9,
+          24
+        ],
+        "minimum_population": 0.016497554257512093,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9867849368602037,
+        "rho_max": 1.0120985247194767,
+        "peak_speed": 0.07419889032687031,
+        "peak_zyx": [
+          8,
+          10,
+          26
+        ],
+        "minimum_population": 0.016497554257512093,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9867849368602037,
+        "rho_max": 1.0120985247194767,
+        "peak_speed": 0.07419889032687031,
+        "peak_zyx": [
+          8,
+          10,
+          26
+        ],
+        "minimum_population": 0.016497554257512093,
+        "stage": "non_equilibrium_far_field_bc_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9867849368602037,
+        "rho_max": 1.0120985247194767,
+        "peak_speed": 0.07419889032687031,
+        "peak_zyx": [
+          8,
+          10,
+          26
+        ],
+        "minimum_population": 0.016497554257512093,
+        "stage": "apply_equilibrium_difference_sponge",
+        "call": 4
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9867849368602037,
+        "rho_max": 1.0120985247194767,
+        "peak_speed": 0.07419889032687031,
+        "peak_zyx": [
+          8,
+          10,
+          26
+        ],
+        "minimum_population": 0.016497554257512093,
+        "stage": "non_equilibrium_far_field_bc_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9691904820501804,
+        "rho_max": 1.035521525889635,
+        "peak_speed": 0.07269526443928112,
+        "peak_zyx": [
+          12,
+          12,
+          17
+        ],
+        "minimum_population": 0.017341965809464455,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9691904820501804,
+        "rho_max": 1.035521525889635,
+        "peak_speed": 0.07269526443928112,
+        "peak_zyx": [
+          12,
+          12,
+          17
+        ],
+        "minimum_population": 0.017341965809464455,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9612286761403084,
+        "rho_max": 1.0315923914313316,
+        "peak_speed": 0.08093119270705466,
+        "peak_zyx": [
+          9,
+          12,
+          19
+        ],
+        "minimum_population": 0.017341965809464455,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9517267532646656,
+        "rho_max": 1.0419843848794699,
+        "peak_speed": 0.08884034582545729,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.016899408772587776,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9517267532646656,
+        "rho_max": 1.0419843848794699,
+        "peak_speed": 0.08884034582545729,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.016899408772587776,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9490733873099089,
+        "rho_max": 1.038177914917469,
+        "peak_speed": 0.09259088947588454,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.016899408772587776,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9386623855680227,
+        "rho_max": 1.0639189444482327,
+        "peak_speed": 0.11097877915833045,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.016169555485248566,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9386623855680227,
+        "rho_max": 1.0639189444482327,
+        "peak_speed": 0.11097877915833045,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.016169555485248566,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9278528895229101,
+        "rho_max": 1.065147152170539,
+        "peak_speed": 0.09098586064600019,
+        "peak_zyx": [
+          13,
+          24,
+          37
+        ],
+        "minimum_population": 0.016169555485248566,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9278528895229101,
+        "rho_max": 1.065147152170539,
+        "peak_speed": 0.11718977155453596,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014390762895345688,
+        "stage": "bfl_wall_function_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9278528895229101,
+        "rho_max": 1.065147152170539,
+        "peak_speed": 0.11718977155453596,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014390762895345688,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9278528466820717,
+        "rho_max": 1.065147077664733,
+        "peak_speed": 0.11718977180422935,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.01585683785378933,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9278528466820717,
+        "rho_max": 1.065147077664733,
+        "peak_speed": 0.11718977180422935,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.01585683785378933,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9257903806865215,
+        "rho_max": 1.065828327089548,
+        "peak_speed": 0.09310764485615224,
+        "peak_zyx": [
+          22,
+          21,
+          39
+        ],
+        "minimum_population": 0.01585683785378933,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9257903806865215,
+        "rho_max": 1.065828327089548,
+        "peak_speed": 0.12313137745005917,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014401677995920181,
+        "stage": "bfl_wall_function_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9257903806865215,
+        "rho_max": 1.065828327089548,
+        "peak_speed": 0.12313137745005917,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014401677995920181,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9415164887905121,
+        "rho_max": 1.0371856987476349,
+        "peak_speed": 0.09090780598164064,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.016544237732887268,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9415164887905121,
+        "rho_max": 1.0371856987476349,
+        "peak_speed": 0.09090780598164064,
+        "peak_zyx": [
+          16,
+          16,
+          25
+        ],
+        "minimum_population": 0.016544237732887268,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9429328348487616,
+        "rho_max": 1.0413559954613447,
+        "peak_speed": 0.09608235116698392,
+        "peak_zyx": [
+          16,
+          16,
+          70
+        ],
+        "minimum_population": 0.016544237732887268,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9257903303951025,
+        "rho_max": 1.0658283215016127,
+        "peak_speed": 0.12313136820457324,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.01580013893544674,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9257903303951025,
+        "rho_max": 1.0658283215016127,
+        "peak_speed": 0.12313136820457324,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.01580013893544674,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9209927562624216,
+        "rho_max": 1.0659326519817114,
+        "peak_speed": 0.0935778745473568,
+        "peak_zyx": [
+          13,
+          24,
+          37
+        ],
+        "minimum_population": 0.01580013893544674,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9209927562624216,
+        "rho_max": 1.0659326519817114,
+        "peak_speed": 0.12892288965085333,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014087438583374023,
+        "stage": "bfl_wall_function_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9209927562624216,
+        "rho_max": 1.0659326519817114,
+        "peak_speed": 0.12892288965085333,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014087438583374023,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9209927096962929,
+        "rho_max": 1.0659327153116465,
+        "peak_speed": 0.1289229242285104,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.015485536307096481,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9209927096962929,
+        "rho_max": 1.0659327153116465,
+        "peak_speed": 0.1289229242285104,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.015485536307096481,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9152299333363771,
+        "rho_max": 1.0658662095665932,
+        "peak_speed": 0.09548114911171919,
+        "peak_zyx": [
+          21,
+          8,
+          129
+        ],
+        "minimum_population": 0.015485536307096481,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9152299333363771,
+        "rho_max": 1.0658662095665932,
+        "peak_speed": 0.1344788626477976,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014090867713093758,
+        "stage": "bfl_wall_function_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9152299333363771,
+        "rho_max": 1.0658662095665932,
+        "peak_speed": 0.1344788626477976,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014090867713093758,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9570918828248978,
+        "rho_max": 1.0278399102389812,
+        "peak_speed": 0.07608538955450732,
+        "peak_zyx": [
+          12,
+          9,
+          39
+        ],
+        "minimum_population": 0.016104713082313538,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9570918828248978,
+        "rho_max": 1.0278399102389812,
+        "peak_speed": 0.07608538955450732,
+        "peak_zyx": [
+          12,
+          9,
+          39
+        ],
+        "minimum_population": 0.016104713082313538,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9564440082758665,
+        "rho_max": 1.0382265206426382,
+        "peak_speed": 0.07793584168637335,
+        "peak_zyx": [
+          9,
+          9,
+          17
+        ],
+        "minimum_population": 0.016104713082313538,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9337430112063885,
+        "rho_max": 1.0340128187090158,
+        "peak_speed": 0.09611080260727953,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016477590426802635,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9337430112063885,
+        "rho_max": 1.0340128187090158,
+        "peak_speed": 0.09611080260727953,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016477590426802635,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9362297672778368,
+        "rho_max": 1.0438555553555489,
+        "peak_speed": 0.09735334527178094,
+        "peak_zyx": [
+          16,
+          16,
+          70
+        ],
+        "minimum_population": 0.016477590426802635,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9152298085391521,
+        "rho_max": 1.065866207703948,
+        "peak_speed": 0.13447886158082176,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.015420980751514435,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9152298085391521,
+        "rho_max": 1.065866207703948,
+        "peak_speed": 0.13447886158082176,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.015420980751514435,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.914453936740756,
+        "rho_max": 1.0660299975425005,
+        "peak_speed": 0.09639327310707481,
+        "peak_zyx": [
+          21,
+          8,
+          129
+        ],
+        "minimum_population": 0.015420980751514435,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.914453936740756,
+        "rho_max": 1.0660299975425005,
+        "peak_speed": 0.13991623819609694,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.013672927394509315,
+        "stage": "bfl_wall_function_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.914453936740756,
+        "rho_max": 1.0660299975425005,
+        "peak_speed": 0.13991623819609694,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.013672927394509315,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.914454024285078,
+        "rho_max": 1.0660300496965647,
+        "peak_speed": 0.13991625157870474,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.01514564361423254,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.914454024285078,
+        "rho_max": 1.0660300496965647,
+        "peak_speed": 0.13991625157870474,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.01514564361423254,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9093416314572096,
+        "rho_max": 1.066196970641613,
+        "peak_speed": 0.1023618703850228,
+        "peak_zyx": [
+          22,
+          9,
+          129
+        ],
+        "minimum_population": 0.01514564361423254,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9093416314572096,
+        "rho_max": 1.066196970641613,
+        "peak_speed": 0.1452381688623423,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.012797750532627106,
+        "stage": "bfl_wall_function_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9093416314572096,
+        "rho_max": 1.066196970641613,
+        "peak_speed": 0.1452381688623423,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.012797750532627106,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9287296198308468,
+        "rho_max": 1.0364880543202162,
+        "peak_speed": 0.10092398795403358,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01669333688914776,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9287296198308468,
+        "rho_max": 1.0364880543202162,
+        "peak_speed": 0.10092398795403358,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01669333688914776,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9319410659372807,
+        "rho_max": 1.0469652619212866,
+        "peak_speed": 0.09676795592687165,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01669333688914776,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9093416929244995,
+        "rho_max": 1.0661972276866436,
+        "peak_speed": 0.14523817419360016,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014575093984603882,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9093416929244995,
+        "rho_max": 1.0661972276866436,
+        "peak_speed": 0.14523817419360016,
+        "peak_zyx": [
+          9,
+          8,
+          132
+        ],
+        "minimum_population": 0.014575093984603882,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9096056707203388,
+        "rho_max": 1.0667520985007286,
+        "peak_speed": 0.10346437219533898,
+        "peak_zyx": [
+          22,
+          9,
+          129
+        ],
+        "minimum_population": 0.014575093984603882,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9096056707203388,
+        "rho_max": 1.0667520985007286,
+        "peak_speed": 0.15052341758359414,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.012126840651035309,
+        "stage": "bfl_wall_function_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9096056707203388,
+        "rho_max": 1.0667520985007286,
+        "peak_speed": 0.15052341758359414,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.012126840651035309,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9096057079732418,
+        "rho_max": 1.066752078011632,
+        "peak_speed": 0.15052344622584812,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.01396748423576355,
+        "stage": "collide_cumulant_d3q19",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9096057079732418,
+        "rho_max": 1.066752078011632,
+        "peak_speed": 0.15052344622584812,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.01396748423576355,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9052888825535774,
+        "rho_max": 1.0670315641909838,
+        "peak_speed": 0.1090054420310636,
+        "peak_zyx": [
+          22,
+          21,
+          129
+        ],
+        "minimum_population": 0.01396748423576355,
+        "stage": "stream3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9052888825535774,
+        "rho_max": 1.0670315641909838,
+        "peak_speed": 0.15578769188545347,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.011243103072047234,
+        "stage": "bfl_wall_function_3d",
+        "call": 4
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9052888825535774,
+        "rho_max": 1.0670315641909838,
+        "peak_speed": 0.15578769188545347,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.011243103072047234,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 4
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9859832264482975,
+        "rho_max": 1.0165380891412497,
+        "peak_speed": 0.07852467615891073,
+        "peak_zyx": [
+          10,
+          10,
+          25
+        ],
+        "minimum_population": 0.01749609224498272,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9859832264482975,
+        "rho_max": 1.0165380891412497,
+        "peak_speed": 0.07852467615891073,
+        "peak_zyx": [
+          10,
+          10,
+          25
+        ],
+        "minimum_population": 0.01749609224498272,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9724530838429928,
+        "rho_max": 1.0292760264128447,
+        "peak_speed": 0.07181917722396267,
+        "peak_zyx": [
+          9,
+          10,
+          37
+        ],
+        "minimum_population": 0.01749609224498272,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9724530838429928,
+        "rho_max": 1.0292760264128447,
+        "peak_speed": 0.07181917722396267,
+        "peak_zyx": [
+          9,
+          10,
+          37
+        ],
+        "minimum_population": 0.01749609224498272,
+        "stage": "non_equilibrium_far_field_bc_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9724530838429928,
+        "rho_max": 1.0292760264128447,
+        "peak_speed": 0.07181917722396267,
+        "peak_zyx": [
+          9,
+          10,
+          37
+        ],
+        "minimum_population": 0.01749609224498272,
+        "stage": "apply_equilibrium_difference_sponge",
+        "call": 8
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9724530838429928,
+        "rho_max": 1.0292760264128447,
+        "peak_speed": 0.07181917722396267,
+        "peak_zyx": [
+          9,
+          10,
+          37
+        ],
+        "minimum_population": 0.01749609224498272,
+        "stage": "non_equilibrium_far_field_bc_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9491976033896208,
+        "rho_max": 1.0338494628667831,
+        "peak_speed": 0.0820286534497848,
+        "peak_zyx": [
+          12,
+          12,
+          17
+        ],
+        "minimum_population": 0.016523703932762146,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9491976033896208,
+        "rho_max": 1.0338494628667831,
+        "peak_speed": 0.0820286534497848,
+        "peak_zyx": [
+          12,
+          12,
+          17
+        ],
+        "minimum_population": 0.016523703932762146,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9519683439284563,
+        "rho_max": 1.044573538005352,
+        "peak_speed": 0.08197779021041711,
+        "peak_zyx": [
+          12,
+          12,
+          12
+        ],
+        "minimum_population": 0.016523703932762146,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.924635237082839,
+        "rho_max": 1.0398769788444042,
+        "peak_speed": 0.10670554005477972,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016811249777674675,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.924635237082839,
+        "rho_max": 1.0398769788444042,
+        "peak_speed": 0.10670554005477972,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016811249777674675,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9287482537329197,
+        "rho_max": 1.0507811643183231,
+        "peak_speed": 0.10053155161922747,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016811249777674675,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9052889477461576,
+        "rho_max": 1.0670316386967897,
+        "peak_speed": 0.15578768249853922,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.013378335162997246,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9052889477461576,
+        "rho_max": 1.0670316386967897,
+        "peak_speed": 0.15578768249853922,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.013378335162997246,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9060939643532038,
+        "rho_max": 1.0675962176173925,
+        "peak_speed": 0.10896635737441979,
+        "peak_zyx": [
+          21,
+          22,
+          129
+        ],
+        "minimum_population": 0.013378335162997246,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9060939643532038,
+        "rho_max": 1.0675962176173925,
+        "peak_speed": 0.16105137143185255,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.010532282292842865,
+        "stage": "bfl_wall_function_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9060939643532038,
+        "rho_max": 1.0675962176173925,
+        "peak_speed": 0.16105137143185255,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.010532282292842865,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.906093891710043,
+        "rho_max": 1.0675962306559086,
+        "peak_speed": 0.1610513969292326,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.012763792648911476,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.906093891710043,
+        "rho_max": 1.0675962306559086,
+        "peak_speed": 0.1610513969292326,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.012763792648911476,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024467896670103,
+        "rho_max": 1.0677296984940767,
+        "peak_speed": 0.11199693323411755,
+        "peak_zyx": [
+          21,
+          22,
+          129
+        ],
+        "minimum_population": 0.012763792648911476,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024467896670103,
+        "rho_max": 1.0677296984940767,
+        "peak_speed": 0.1663315358845654,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.009644903242588043,
+        "stage": "bfl_wall_function_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024467896670103,
+        "rho_max": 1.0677296984940767,
+        "peak_speed": 0.1663315358845654,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.009644903242588043,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9216100331395864,
+        "rho_max": 1.042955618351698,
+        "peak_speed": 0.11112549913967554,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016927508637309074,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9216100331395864,
+        "rho_max": 1.042955618351698,
+        "peak_speed": 0.11112549913967554,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016927508637309074,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9264641609042883,
+        "rho_max": 1.0541223138570786,
+        "peak_speed": 0.10441209879276642,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016927508637309074,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024467039853334,
+        "rho_max": 1.0677297413349152,
+        "peak_speed": 0.166331542582721,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.012160375714302063,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024467039853334,
+        "rho_max": 1.0677297413349152,
+        "peak_speed": 0.166331542582721,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.012160375714302063,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9038728717714548,
+        "rho_max": 1.0681861601769924,
+        "peak_speed": 0.11183466707520087,
+        "peak_zyx": [
+          21,
+          22,
+          129
+        ],
+        "minimum_population": 0.012160375714302063,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9038728717714548,
+        "rho_max": 1.0681861601769924,
+        "peak_speed": 0.1716123834722102,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.008900109678506851,
+        "stage": "bfl_wall_function_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9038728717714548,
+        "rho_max": 1.0681861601769924,
+        "peak_speed": 0.1716123834722102,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.008900109678506851,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9038729444146156,
+        "rho_max": 1.0681861974298954,
+        "peak_speed": 0.17161239901660236,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.011527705937623978,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9038729444146156,
+        "rho_max": 1.0681861974298954,
+        "peak_speed": 0.17161239901660236,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.011527705937623978,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9007104821503162,
+        "rho_max": 1.0682241264730692,
+        "peak_speed": 0.11430843589645488,
+        "peak_zyx": [
+          22,
+          21,
+          129
+        ],
+        "minimum_population": 0.011527705937623978,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9007104821503162,
+        "rho_max": 1.0682241264730692,
+        "peak_speed": 0.17691758390197881,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.008006926625967026,
+        "stage": "bfl_wall_function_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9007104821503162,
+        "rho_max": 1.0682241264730692,
+        "peak_speed": 0.17691758390197881,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.008006926625967026,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9440404791384935,
+        "rho_max": 1.0389185193926096,
+        "peak_speed": 0.0864353709428661,
+        "peak_zyx": [
+          12,
+          12,
+          40
+        ],
+        "minimum_population": 0.016145167872309685,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9440404791384935,
+        "rho_max": 1.0389185193926096,
+        "peak_speed": 0.0864353709428661,
+        "peak_zyx": [
+          12,
+          12,
+          40
+        ],
+        "minimum_population": 0.016145167872309685,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9485355913639069,
+        "rho_max": 1.048643123358488,
+        "peak_speed": 0.08494867973337329,
+        "peak_zyx": [
+          12,
+          12,
+          12
+        ],
+        "minimum_population": 0.016145167872309685,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9196841642260551,
+        "rho_max": 1.0457111727446318,
+        "peak_speed": 0.11538875416897837,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01677049696445465,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9196841642260551,
+        "rho_max": 1.0457111727446318,
+        "peak_speed": 0.11538875416897837,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01677049696445465,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9244512505829334,
+        "rho_max": 1.0562834925949574,
+        "peak_speed": 0.10819933792009598,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01677049696445465,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9007103871554136,
+        "rho_max": 1.068224098533392,
+        "peak_speed": 0.17691758088113363,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.010910183191299438,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9007103871554136,
+        "rho_max": 1.068224098533392,
+        "peak_speed": 0.17691758088113363,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.010910183191299438,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024115763604641,
+        "rho_max": 1.0686182137578726,
+        "peak_speed": 0.11415143828575021,
+        "peak_zyx": [
+          21,
+          22,
+          129
+        ],
+        "minimum_population": 0.010910183191299438,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024115763604641,
+        "rho_max": 1.0686182137578726,
+        "peak_speed": 0.18220964607265008,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.007223915308713913,
+        "stage": "bfl_wall_function_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024115763604641,
+        "rho_max": 1.0686182137578726,
+        "peak_speed": 0.18220964607265008,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.007223915308713913,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024114683270454,
+        "rho_max": 1.0686181895434856,
+        "peak_speed": 0.18220964838242987,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.010260654613375664,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9024114683270454,
+        "rho_max": 1.0686181895434856,
+        "peak_speed": 0.18220964838242987,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.010260654613375664,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8993138372898102,
+        "rho_max": 1.0694256573915482,
+        "peak_speed": 0.1162672205234226,
+        "peak_zyx": [
+          22,
+          21,
+          129
+        ],
+        "minimum_population": 0.010260654613375664,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8993138372898102,
+        "rho_max": 1.0694256573915482,
+        "peak_speed": 0.18752128632506312,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.006315365433692932,
+        "stage": "bfl_wall_function_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8993138372898102,
+        "rho_max": 1.0694256573915482,
+        "peak_speed": 0.18752128632506312,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.006315365433692932,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9184140022844076,
+        "rho_max": 1.048128366470337,
+        "peak_speed": 0.11945405322752334,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016663674265146255,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9184140022844076,
+        "rho_max": 1.048128366470337,
+        "peak_speed": 0.11945405322752334,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016663674265146255,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9228148814290762,
+        "rho_max": 1.0584670025855303,
+        "peak_speed": 0.11211976120713806,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.016663674265146255,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8993138372898102,
+        "rho_max": 1.0694255772978067,
+        "peak_speed": 0.18752131045906342,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.009632961824536324,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8993138372898102,
+        "rho_max": 1.0694255772978067,
+        "peak_speed": 0.18752131045906342,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.009632961824536324,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9010795168578625,
+        "rho_max": 1.0705066863447428,
+        "peak_speed": 0.11947273104256372,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.009632961824536324,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9010795168578625,
+        "rho_max": 1.0705066863447428,
+        "peak_speed": 0.19280559235921305,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.005487821996212006,
+        "stage": "bfl_wall_function_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9010795168578625,
+        "rho_max": 1.0705066863447428,
+        "peak_speed": 0.19280559235921305,
+        "peak_zyx": [
+          21,
+          22,
+          132
+        ],
+        "minimum_population": 0.005487821996212006,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9010796081274748,
+        "rho_max": 1.0705068279057741,
+        "peak_speed": 0.19280558298134226,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.008967308327555656,
+        "stage": "collide_cumulant_d3q19",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.9010796081274748,
+        "rho_max": 1.0705068279057741,
+        "peak_speed": 0.19280558298134226,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.008967308327555656,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8980275671929121,
+        "rho_max": 1.0710802767425776,
+        "peak_speed": 0.12244328026219815,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.008967308327555656,
+        "stage": "stream3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8980275671929121,
+        "rho_max": 1.0710802767425776,
+        "peak_speed": 0.19810637439694062,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.004556741565465927,
+        "stage": "bfl_wall_function_3d",
+        "call": 8
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8980275671929121,
+        "rho_max": 1.0710802767425776,
+        "peak_speed": 0.19810637439694062,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.004556741565465927,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 8
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9839959554374218,
+        "rho_max": 1.0173777844756842,
+        "peak_speed": 0.08221841082887692,
+        "peak_zyx": [
+          10,
+          10,
+          25
+        ],
+        "minimum_population": 0.018740320578217506,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9839959554374218,
+        "rho_max": 1.0173777844756842,
+        "peak_speed": 0.08221841082887692,
+        "peak_zyx": [
+          10,
+          10,
+          25
+        ],
+        "minimum_population": 0.018740320578217506,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9633844122290611,
+        "rho_max": 1.038703616708517,
+        "peak_speed": 0.07923795349193595,
+        "peak_zyx": [
+          10,
+          10,
+          27
+        ],
+        "minimum_population": 0.018740320578217506,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9633844122290611,
+        "rho_max": 1.038703616708517,
+        "peak_speed": 0.07923795349193595,
+        "peak_zyx": [
+          10,
+          10,
+          27
+        ],
+        "minimum_population": 0.018740320578217506,
+        "stage": "non_equilibrium_far_field_bc_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9633844122290611,
+        "rho_max": 1.038703616708517,
+        "peak_speed": 0.07923795349193595,
+        "peak_zyx": [
+          10,
+          10,
+          27
+        ],
+        "minimum_population": 0.018740320578217506,
+        "stage": "apply_equilibrium_difference_sponge",
+        "call": 12
+      },
+      {
+        "shape": [
+          20,
+          20,
+          100
+        ],
+        "rho_min": 0.9633844122290611,
+        "rho_max": 1.038703616708517,
+        "peak_speed": 0.07923795349193595,
+        "peak_zyx": [
+          10,
+          10,
+          27
+        ],
+        "minimum_population": 0.018740320578217506,
+        "stage": "non_equilibrium_far_field_bc_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9408290926367044,
+        "rho_max": 1.0433308444917202,
+        "peak_speed": 0.09037730256599437,
+        "peak_zyx": [
+          12,
+          12,
+          40
+        ],
+        "minimum_population": 0.015635471791028976,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9408290926367044,
+        "rho_max": 1.0433308444917202,
+        "peak_speed": 0.09037730256599437,
+        "peak_zyx": [
+          12,
+          12,
+          40
+        ],
+        "minimum_population": 0.015635471791028976,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9470374137163162,
+        "rho_max": 1.0528104770928621,
+        "peak_speed": 0.08683732208138699,
+        "peak_zyx": [
+          12,
+          12,
+          12
+        ],
+        "minimum_population": 0.015635471791028976,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.917417062446475,
+        "rho_max": 1.050403794273734,
+        "peak_speed": 0.1233115154365826,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01589638739824295,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.917417062446475,
+        "rho_max": 1.050403794273734,
+        "peak_speed": 0.1233115154365826,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01589638739824295,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.921692630276084,
+        "rho_max": 1.0607871059328318,
+        "peak_speed": 0.11600554049827921,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01589638739824295,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8980274349451065,
+        "rho_max": 1.0710803233087063,
+        "peak_speed": 0.19810635184901984,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.008328363299369812,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8980274349451065,
+        "rho_max": 1.0710803233087063,
+        "peak_speed": 0.19810635184901984,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.008328363299369812,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8999814577400684,
+        "rho_max": 1.0728781763464212,
+        "peak_speed": 0.12578732548691457,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.008328363299369812,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8999814577400684,
+        "rho_max": 1.0728781763464212,
+        "peak_speed": 0.20337219006765828,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.003686673939228058,
+        "stage": "bfl_wall_function_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8999814577400684,
+        "rho_max": 1.0728781763464212,
+        "peak_speed": 0.20337219006765828,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.003686673939228058,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8999815098941326,
+        "rho_max": 1.072878124192357,
+        "peak_speed": 0.20337218281923367,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.0076430970802903175,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8999815098941326,
+        "rho_max": 1.072878124192357,
+        "peak_speed": 0.20337218281923367,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.0076430970802903175,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8970777243375778,
+        "rho_max": 1.0740687437355518,
+        "peak_speed": 0.12889281440957953,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.0076430970802903175,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8970777243375778,
+        "rho_max": 1.0740687437355518,
+        "peak_speed": 0.20865224959350642,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.0027365870773792267,
+        "stage": "bfl_wall_function_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8970777243375778,
+        "rho_max": 1.0740687437355518,
+        "peak_speed": 0.20865224959350642,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.0027365870773792267,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9165546000003815,
+        "rho_max": 1.0526642203330994,
+        "peak_speed": 0.1270664244547305,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.015046324580907822,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9165546000003815,
+        "rho_max": 1.0526642203330994,
+        "peak_speed": 0.1270664244547305,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.015046324580907822,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9210048094391823,
+        "rho_max": 1.063236778602004,
+        "peak_speed": 0.11983707853787336,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.015046324580907822,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8970776870846748,
+        "rho_max": 1.074068808928132,
+        "peak_speed": 0.208652248520215,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.006989031098783016,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8970776870846748,
+        "rho_max": 1.074068808928132,
+        "peak_speed": 0.208652248520215,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.006989031098783016,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8992541860789061,
+        "rho_max": 1.0754783768206835,
+        "peak_speed": 0.13226730479024057,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.006989031098783016,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8992541860789061,
+        "rho_max": 1.0754783768206835,
+        "peak_speed": 0.21388748491235804,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.0018316656351089478,
+        "stage": "bfl_wall_function_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8992541860789061,
+        "rho_max": 1.0754783768206835,
+        "peak_speed": 0.21388748491235804,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.0018316656351089478,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8992541562765837,
+        "rho_max": 1.0754783395677805,
+        "peak_speed": 0.2138874902304425,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.006280333735048771,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8992541562765837,
+        "rho_max": 1.0754783395677805,
+        "peak_speed": 0.2138874902304425,
+        "peak_zyx": [
+          22,
+          21,
+          132
+        ],
+        "minimum_population": 0.006280333735048771,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.896470969542861,
+        "rho_max": 1.076750934123993,
+        "peak_speed": 0.1354361495269045,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.006280333735048771,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.896470969542861,
+        "rho_max": 1.076750934123993,
+        "peak_speed": 0.2191273814273167,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.0008659437298774719,
+        "stage": "bfl_wall_function_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.896470969542861,
+        "rho_max": 1.076750934123993,
+        "peak_speed": 0.2191273814273167,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.0008659437298774719,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9389497023075819,
+        "rho_max": 1.0471953488886356,
+        "peak_speed": 0.09414511441705199,
+        "peak_zyx": [
+          12,
+          12,
+          40
+        ],
+        "minimum_population": 0.015290793031454086,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9389497023075819,
+        "rho_max": 1.0471953488886356,
+        "peak_speed": 0.09414511441705199,
+        "peak_zyx": [
+          12,
+          12,
+          40
+        ],
+        "minimum_population": 0.015290793031454086,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          24,
+          24,
+          160
+        ],
+        "rho_min": 0.9459275156259537,
+        "rho_max": 1.0574172995984554,
+        "peak_speed": 0.0881866440675841,
+        "peak_zyx": [
+          12,
+          12,
+          12
+        ],
+        "minimum_population": 0.015290793031454086,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9158784002065659,
+        "rho_max": 1.054861107841134,
+        "peak_speed": 0.13071339796868006,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.014153510332107544,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9158784002065659,
+        "rho_max": 1.054861107841134,
+        "peak_speed": 0.13071339796868006,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.014153510332107544,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9205168560147285,
+        "rho_max": 1.065754797309637,
+        "peak_speed": 0.12365719871848203,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.014153510332107544,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.896470820531249,
+        "rho_max": 1.0767510049045086,
+        "peak_speed": 0.21912737007282695,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.00560940895229578,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.896470820531249,
+        "rho_max": 1.0767510049045086,
+        "peak_speed": 0.21912737007282695,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.00560940895229578,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8988180588930845,
+        "rho_max": 1.079552199691534,
+        "peak_speed": 0.13885329343535552,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.00560940895229578,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8988180588930845,
+        "rho_max": 1.079552199691534,
+        "peak_speed": 0.22430549294613186,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": -6.842613220214844e-05,
+        "stage": "bfl_wall_function_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8988180588930845,
+        "rho_max": 1.079552199691534,
+        "peak_speed": 0.22430549871455457,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 9.999999717180685e-10,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8988181743770838,
+        "rho_max": 1.0795521941035986,
+        "peak_speed": 0.2243055469565681,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.004936670884490013,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8988181743770838,
+        "rho_max": 1.0795521941035986,
+        "peak_speed": 0.2243055469565681,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.004936670884490013,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8961261678487062,
+        "rho_max": 1.080589136108756,
+        "peak_speed": 0.14204126082769516,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.004936670884490013,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8961261678487062,
+        "rho_max": 1.080589136108756,
+        "peak_speed": 0.22951318299871776,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": -0.0010564811527729034,
+        "stage": "bfl_wall_function_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8961261678487062,
+        "rho_max": 1.080589136108756,
+        "peak_speed": 0.2295131810335211,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 9.999999717180685e-10,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9154636543244123,
+        "rho_max": 1.0569369737058878,
+        "peak_speed": 0.13421729668624605,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01322855893522501,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9154636543244123,
+        "rho_max": 1.0569369737058878,
+        "peak_speed": 0.13421729668624605,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01322855893522501,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          28,
+          28,
+          112
+        ],
+        "rho_min": 0.9200204648077488,
+        "rho_max": 1.0682424809783697,
+        "peak_speed": 0.12744237684127557,
+        "peak_zyx": [
+          16,
+          16,
+          71
+        ],
+        "minimum_population": 0.01322855893522501,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8961263187229633,
+        "rho_max": 1.0805890150368214,
+        "peak_speed": 0.22951314718652968,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.005029822699725628,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8961263187229633,
+        "rho_max": 1.0805890150368214,
+        "peak_speed": 0.22951314718652968,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.005029822699725628,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8986035995185375,
+        "rho_max": 1.0833358447998762,
+        "peak_speed": 0.14415295900530914,
+        "peak_zyx": [
+          21,
+          21,
+          133
+        ],
+        "minimum_population": 0.004936670884490013,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8986035995185375,
+        "rho_max": 1.0833358447998762,
+        "peak_speed": 0.23538418920371493,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": -0.0021642781794071198,
+        "stage": "bfl_wall_function_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8986035995185375,
+        "rho_max": 1.0833358447998762,
+        "peak_speed": 0.23538418799595864,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 9.999999717180685e-10,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8986036665737629,
+        "rho_max": 1.0833359155803919,
+        "peak_speed": 0.23538421691209474,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.005049314349889755,
+        "stage": "collide_cumulant_d3q19",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8986036665737629,
+        "rho_max": 1.0833359155803919,
+        "peak_speed": 0.23538421691209474,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 0.005049314349889755,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8959669228643179,
+        "rho_max": 1.0838754959404469,
+        "peak_speed": 0.14633263359043722,
+        "peak_zyx": [
+          9,
+          9,
+          133
+        ],
+        "minimum_population": 0.004936670884490013,
+        "stage": "stream3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8959669228643179,
+        "rho_max": 1.0838754959404469,
+        "peak_speed": 0.2422188481690706,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": -0.0031317993998527527,
+        "stage": "bfl_wall_function_3d",
+        "call": 12
+      },
+      {
+        "shape": [
+          32,
+          32,
+          190
+        ],
+        "rho_min": 0.8959669228643179,
+        "rho_max": 1.0838754959404469,
+        "peak_speed": 0.24221883698164692,
+        "peak_zyx": [
+          9,
+          22,
+          132
+        ],
+        "minimum_population": 9.999999717180685e-10,
+        "stage": "limit_nonequilibrium_for_positivity",
+        "call": 12
+      }
+    ]
+  }
+}

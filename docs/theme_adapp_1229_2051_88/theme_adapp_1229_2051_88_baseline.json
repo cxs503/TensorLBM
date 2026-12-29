@@ -1,0 +1,594 @@
+{
+  "invalid_cases": [
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "0.0"
+      },
+      "name": "L_zero"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "-1.0"
+      },
+      "name": "L_negative"
+    },
+    {
+      "accepted": false,
+      "error": "cannot convert float NaN to integer",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "nan"
+      },
+      "name": "L_nan"
+    },
+    {
+      "accepted": false,
+      "error": "cannot convert float infinity to integer",
+      "error_type": "OverflowError",
+      "kwargs": {
+        "L": "inf"
+      },
+      "name": "L_pos_inf"
+    },
+    {
+      "accepted": false,
+      "error": "cannot convert float infinity to integer",
+      "error_type": "OverflowError",
+      "kwargs": {
+        "L": "-inf"
+      },
+      "name": "L_neg_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": true
+      },
+      "name": "L_bool"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "12"
+      },
+      "name": "L_string"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": {
+          "dtype": "torch.float64",
+          "kind": "tensor",
+          "requires_grad": false,
+          "shape": []
+        }
+      },
+      "name": "L_tensor"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "re": "0.0"
+      },
+      "name": "re_zero"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "re": "-1.0"
+      },
+      "name": "re_negative"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "re": "nan"
+      },
+      "name": "re_nan"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "re": "inf"
+      },
+      "name": "re_pos_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "re": "-inf"
+      },
+      "name": "re_neg_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "re": true
+      },
+      "name": "re_bool"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "re": "1000"
+      },
+      "name": "re_string"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "0.0"
+      },
+      "name": "u_in_zero"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "-0.1"
+      },
+      "name": "u_in_negative"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "nan"
+      },
+      "name": "u_in_nan"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "inf"
+      },
+      "name": "u_in_pos_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "-inf"
+      },
+      "name": "u_in_neg_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": true
+      },
+      "name": "u_in_bool"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "0.06"
+      },
+      "name": "u_in_string"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "(0.06+0j)"
+      },
+      "name": "u_in_complex"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "u_in": {
+          "dtype": "torch.float64",
+          "kind": "tensor",
+          "requires_grad": false,
+          "shape": [
+            1
+          ]
+        }
+      },
+      "name": "u_in_vector_tensor"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "0.0"
+      },
+      "name": "rho0_zero"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "-1.0"
+      },
+      "name": "rho0_negative"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "nan"
+      },
+      "name": "rho0_nan"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "inf"
+      },
+      "name": "rho0_pos_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "-inf"
+      },
+      "name": "rho0_neg_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "rho0": true
+      },
+      "name": "rho0_bool"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "0.0"
+      },
+      "name": "epsilon_zero"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "-1.0"
+      },
+      "name": "epsilon_negative"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "nan"
+      },
+      "name": "epsilon_nan"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "inf"
+      },
+      "name": "epsilon_pos_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "-inf"
+      },
+      "name": "epsilon_neg_inf"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": true
+      },
+      "name": "epsilon_bool"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 0
+      },
+      "name": "n_steps_zero"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": -1
+      },
+      "name": "n_steps_negative"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": "1.5"
+      },
+      "name": "n_steps_fractional"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": true
+      },
+      "name": "n_steps_bool"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 2,
+        "probe_start": -1
+      },
+      "name": "probe_start_negative"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 2,
+        "probe_start": "0.5"
+      },
+      "name": "probe_start_fractional"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 2,
+        "probe_start": true
+      },
+      "name": "probe_start_bool"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 2,
+        "probe_start": 2
+      },
+      "name": "probe_start_at_end"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "dtype": "not_a_dtype"
+      },
+      "name": "dtype_unknown"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "dtype": "int64"
+      },
+      "name": "dtype_integer"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "wall_method": "not_a_wall"
+      },
+      "name": "wall_method_unknown"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "device": "not-a-device"
+      },
+      "name": "device_unknown"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "checkpoint": "yes"
+      },
+      "name": "checkpoint_non_bool"
+    },
+    {
+      "accepted": true,
+      "error": null,
+      "error_type": null,
+      "kwargs": {
+        "L": "4.0",
+        "mults": "[]"
+      },
+      "name": "mults_non_mapping"
+    }
+  ],
+  "invalid_summary": {
+    "accepted": 47,
+    "accepted_names": [
+      "L_zero",
+      "L_negative",
+      "L_bool",
+      "L_string",
+      "L_tensor",
+      "re_zero",
+      "re_negative",
+      "re_nan",
+      "re_pos_inf",
+      "re_neg_inf",
+      "re_bool",
+      "re_string",
+      "u_in_zero",
+      "u_in_negative",
+      "u_in_nan",
+      "u_in_pos_inf",
+      "u_in_neg_inf",
+      "u_in_bool",
+      "u_in_string",
+      "u_in_complex",
+      "u_in_vector_tensor",
+      "rho0_zero",
+      "rho0_negative",
+      "rho0_nan",
+      "rho0_pos_inf",
+      "rho0_neg_inf",
+      "rho0_bool",
+      "epsilon_zero",
+      "epsilon_negative",
+      "epsilon_nan",
+      "epsilon_pos_inf",
+      "epsilon_neg_inf",
+      "epsilon_bool",
+      "n_steps_zero",
+      "n_steps_negative",
+      "n_steps_fractional",
+      "n_steps_bool",
+      "probe_start_negative",
+      "probe_start_fractional",
+      "probe_start_bool",
+      "probe_start_at_end",
+      "dtype_unknown",
+      "dtype_integer",
+      "wall_method_unknown",
+      "device_unknown",
+      "checkpoint_non_bool",
+      "mults_non_mapping"
+    ],
+    "other_error_rejected": 2,
+    "total": 50,
+    "value_error_rejected": 1
+  },
+  "schema": "tensorlbm.suboff_ad_config_contract/v1",
+  "task_key": "theme-adapp-1229-2051-88",
+  "tensor_u_in_gradient": {
+    "fd_step": 1e-05,
+    "g_ad": -1705.1485413085468,
+    "g_fd": -1705.1485886767634,
+    "loss_minus": 102.42563651186974,
+    "loss_plus": 102.3915335400962,
+    "parameter": "u_in",
+    "passed": true,
+    "relative_error": 2.777952430087038e-08,
+    "tolerance": 1e-06,
+    "value": 0.06
+  },
+  "valid_float": {
+    "L": 4.0,
+    "all_finite": true,
+    "dtype": "float64",
+    "grid": [
+      24,
+      8,
+      8
+    ],
+    "loss": 102.40858218379543,
+    "state_probe_sha256": "ca20aa98c934341ecf924f12dd1cca94d3a643ebed1552d99dd291f81755116a",
+    "steps": 2
+  }
+}

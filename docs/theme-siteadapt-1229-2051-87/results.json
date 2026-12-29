@@ -1,0 +1,47 @@
+{
+  "base_commit": "3e139db4fb74aafdd8c5c6b8c7679fd8466903dd",
+  "baseline": {
+    "dual_child_failure_returncode": 9,
+    "multinode_without_launcher": {
+      "child_count": 1,
+      "returncode": 0,
+      "world_sizes": [
+        2
+      ]
+    },
+    "script_sha256": "338ad9d073ff0c568f0b30848594afc0206bdca3560435f60af09373738b05a2"
+  },
+  "fixed": {
+    "dual_child_failure_returncode": 7,
+    "invalid_calls": {
+      "returncode_2": 15,
+      "total": 15,
+      "zero_children": 15
+    },
+    "launcher_mode_returncode": 0,
+    "multinode_without_launcher_returncode": 2,
+    "script_sha256": "b6b557be91e0d22dbc6b6b74b818e3bc37863929ef2c55e725310ed84b2b4954",
+    "single_child_failure_returncode": 9,
+    "summary": {
+      "contract_passed": true,
+      "failed": 0,
+      "passed": 20,
+      "total": 20
+    },
+    "valid_local": {
+      "child_count": 2,
+      "local_ranks": [
+        0,
+        1
+      ],
+      "returncode": 0
+    }
+  },
+  "schema": "tensorlbm.siteadapt.launcher-contract-results/v1",
+  "tests": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1229_2051_87_launcher_contract.py tests/test_theme-siteadapt-1229-1651-07_multinode_smoke.py tests/test_suboff_fast_cpu_node_smoke.py",
+    "passed": 36,
+    "returncode": 0,
+    "warnings": 1
+  }
+}

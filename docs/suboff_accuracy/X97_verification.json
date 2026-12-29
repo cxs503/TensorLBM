@@ -1,0 +1,43 @@
+{
+  "schema": "suboff-accuracy/x97/verification/v1",
+  "commands": {
+    "targeted_pytest": {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x97_test_stationarity_contract_audit.py",
+      "returncode": 0,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "output_tail": "42 passed, 1 warning in 4.29s"
+    },
+    "related_stationarity_regression": {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/test_x06_stationarity.py tools/suboff_accuracy/test_x06_stationarity_tool.py tools/suboff_accuracy/x53_test_stationarity_audit.py tools/suboff_accuracy/x59_test_stationarity_gate.py tools/suboff_accuracy/x86_test_stationarity_contract.py tools/suboff_accuracy/x92_test_stationarity_contract_audit.py tools/suboff_accuracy/x97_test_stationarity_contract_audit.py",
+      "returncode": 0,
+      "passed": 236,
+      "failed": 0,
+      "skipped": 0,
+      "output_tail": "236 passed, 1 warning in 8.20s"
+    },
+    "evidence_check": {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x97_stationarity_contract_audit.py --check",
+      "returncode": 0,
+      "output_tail": "CHECK PASS"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "returncode": 0,
+      "output_tail": ""
+    }
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x97_stationarity_contract_audit.py": [],
+    "tools/suboff_accuracy/x97_test_stationarity_contract_audit.py": [],
+    "docs/suboff_accuracy/X97_prereg.json": [],
+    "docs/suboff_accuracy/X97_stationarity_contract_audit.json": [],
+    "docs/suboff_accuracy/X97_stationarity_contract_audit.md": [],
+    "docs/suboff_accuracy/X97_verification.json": []
+  },
+  "all_site_gate_empty": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "node_hours": 0.0
+}

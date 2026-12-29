@@ -1,0 +1,552 @@
+{
+  "contract": {
+    "all_invalid_rejected_with_value_error": true,
+    "gradient_passed": true,
+    "passed": true,
+    "valid_case_finite": true
+  },
+  "invalid_cases": [
+    {
+      "accepted": false,
+      "error": "L must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "0.0"
+      },
+      "name": "L_zero"
+    },
+    {
+      "accepted": false,
+      "error": "L must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "-1.0"
+      },
+      "name": "L_negative"
+    },
+    {
+      "accepted": false,
+      "error": "L must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "nan"
+      },
+      "name": "L_nan"
+    },
+    {
+      "accepted": false,
+      "error": "L must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "inf"
+      },
+      "name": "L_pos_inf"
+    },
+    {
+      "accepted": false,
+      "error": "L must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "-inf"
+      },
+      "name": "L_neg_inf"
+    },
+    {
+      "accepted": false,
+      "error": "L must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": true
+      },
+      "name": "L_bool"
+    },
+    {
+      "accepted": false,
+      "error": "L must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "12"
+      },
+      "name": "L_string"
+    },
+    {
+      "accepted": false,
+      "error": "L must be a real scalar, not a tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": {
+          "dtype": "torch.float64",
+          "kind": "tensor",
+          "requires_grad": false,
+          "shape": []
+        }
+      },
+      "name": "L_tensor"
+    },
+    {
+      "accepted": false,
+      "error": "re must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "re": "0.0"
+      },
+      "name": "re_zero"
+    },
+    {
+      "accepted": false,
+      "error": "re must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "re": "-1.0"
+      },
+      "name": "re_negative"
+    },
+    {
+      "accepted": false,
+      "error": "re must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "re": "nan"
+      },
+      "name": "re_nan"
+    },
+    {
+      "accepted": false,
+      "error": "re must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "re": "inf"
+      },
+      "name": "re_pos_inf"
+    },
+    {
+      "accepted": false,
+      "error": "re must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "re": "-inf"
+      },
+      "name": "re_neg_inf"
+    },
+    {
+      "accepted": false,
+      "error": "re must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "re": true
+      },
+      "name": "re_bool"
+    },
+    {
+      "accepted": false,
+      "error": "re must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "re": "1000"
+      },
+      "name": "re_string"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "0.0"
+      },
+      "name": "u_in_zero"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "-0.1"
+      },
+      "name": "u_in_negative"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "nan"
+      },
+      "name": "u_in_nan"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "inf"
+      },
+      "name": "u_in_pos_inf"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "-inf"
+      },
+      "name": "u_in_neg_inf"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": true
+      },
+      "name": "u_in_bool"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "0.06"
+      },
+      "name": "u_in_string"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": "(0.06+0j)"
+      },
+      "name": "u_in_complex"
+    },
+    {
+      "accepted": false,
+      "error": "u_in must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "u_in": {
+          "dtype": "torch.float64",
+          "kind": "tensor",
+          "requires_grad": false,
+          "shape": [
+            1
+          ]
+        }
+      },
+      "name": "u_in_vector_tensor"
+    },
+    {
+      "accepted": false,
+      "error": "rho0 must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "0.0"
+      },
+      "name": "rho0_zero"
+    },
+    {
+      "accepted": false,
+      "error": "rho0 must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "-1.0"
+      },
+      "name": "rho0_negative"
+    },
+    {
+      "accepted": false,
+      "error": "rho0 must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "nan"
+      },
+      "name": "rho0_nan"
+    },
+    {
+      "accepted": false,
+      "error": "rho0 must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "inf"
+      },
+      "name": "rho0_pos_inf"
+    },
+    {
+      "accepted": false,
+      "error": "rho0 must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "rho0": "-inf"
+      },
+      "name": "rho0_neg_inf"
+    },
+    {
+      "accepted": false,
+      "error": "rho0 must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "rho0": true
+      },
+      "name": "rho0_bool"
+    },
+    {
+      "accepted": false,
+      "error": "epsilon must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "0.0"
+      },
+      "name": "epsilon_zero"
+    },
+    {
+      "accepted": false,
+      "error": "epsilon must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "-1.0"
+      },
+      "name": "epsilon_negative"
+    },
+    {
+      "accepted": false,
+      "error": "epsilon must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "nan"
+      },
+      "name": "epsilon_nan"
+    },
+    {
+      "accepted": false,
+      "error": "epsilon must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "inf"
+      },
+      "name": "epsilon_pos_inf"
+    },
+    {
+      "accepted": false,
+      "error": "epsilon must be finite and positive",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": "-inf"
+      },
+      "name": "epsilon_neg_inf"
+    },
+    {
+      "accepted": false,
+      "error": "epsilon must be a real scalar or 0-dim tensor",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "epsilon": true
+      },
+      "name": "epsilon_bool"
+    },
+    {
+      "accepted": false,
+      "error": "n_steps must be an integer >= 1",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 0
+      },
+      "name": "n_steps_zero"
+    },
+    {
+      "accepted": false,
+      "error": "n_steps must be an integer >= 1",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": -1
+      },
+      "name": "n_steps_negative"
+    },
+    {
+      "accepted": false,
+      "error": "n_steps must be an integer >= 1",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": "1.5"
+      },
+      "name": "n_steps_fractional"
+    },
+    {
+      "accepted": false,
+      "error": "n_steps must be an integer >= 1",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": true
+      },
+      "name": "n_steps_bool"
+    },
+    {
+      "accepted": false,
+      "error": "probe_start must be an integer >= 0",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 2,
+        "probe_start": -1
+      },
+      "name": "probe_start_negative"
+    },
+    {
+      "accepted": false,
+      "error": "probe_start must be an integer >= 0",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 2,
+        "probe_start": "0.5"
+      },
+      "name": "probe_start_fractional"
+    },
+    {
+      "accepted": false,
+      "error": "probe_start must be an integer >= 0",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 2,
+        "probe_start": true
+      },
+      "name": "probe_start_bool"
+    },
+    {
+      "accepted": false,
+      "error": "probe_start must be smaller than n_steps",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "n_steps": 2,
+        "probe_start": 2
+      },
+      "name": "probe_start_at_end"
+    },
+    {
+      "accepted": false,
+      "error": "dtype must name a floating-point torch dtype",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "dtype": "not_a_dtype"
+      },
+      "name": "dtype_unknown"
+    },
+    {
+      "accepted": false,
+      "error": "dtype must name a floating-point torch dtype",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "dtype": "int64"
+      },
+      "name": "dtype_integer"
+    },
+    {
+      "accepted": false,
+      "error": "wall_method must be 'periodic', 'free-slip' or 'freestream', got 'not_a_wall'",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "wall_method": "not_a_wall"
+      },
+      "name": "wall_method_unknown"
+    },
+    {
+      "accepted": false,
+      "error": "invalid device 'not-a-device'",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "device": "not-a-device"
+      },
+      "name": "device_unknown"
+    },
+    {
+      "accepted": false,
+      "error": "checkpoint must be a bool",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "checkpoint": "yes"
+      },
+      "name": "checkpoint_non_bool"
+    },
+    {
+      "accepted": false,
+      "error": "mults must be a dict",
+      "error_type": "ValueError",
+      "kwargs": {
+        "L": "4.0",
+        "mults": "[]"
+      },
+      "name": "mults_non_mapping"
+    }
+  ],
+  "invalid_summary": {
+    "accepted": 0,
+    "accepted_names": [],
+    "other_error_rejected": 0,
+    "total": 50,
+    "value_error_rejected": 50
+  },
+  "schema": "tensorlbm.suboff_ad_config_contract/v1",
+  "task_key": "theme-adapp-1229-2051-88",
+  "tensor_u_in_gradient": {
+    "fd_step": 1e-05,
+    "g_ad": -1705.1485413085468,
+    "g_fd": -1705.1485886767634,
+    "loss_minus": 102.42563651186974,
+    "loss_plus": 102.3915335400962,
+    "parameter": "u_in",
+    "passed": true,
+    "relative_error": 2.777952430087038e-08,
+    "tolerance": 1e-06,
+    "value": 0.06
+  },
+  "valid_float": {
+    "L": 4.0,
+    "all_finite": true,
+    "dtype": "float64",
+    "grid": [
+      24,
+      8,
+      8
+    ],
+    "loss": 102.40858218379543,
+    "state_probe_sha256": "ca20aa98c934341ecf924f12dd1cca94d3a643ebed1552d99dd291f81755116a",
+    "steps": 2
+  }
+}

@@ -1,0 +1,3680 @@
+{
+  "schema": "x73-nested-long-runs-v1",
+  "runs": {
+    "three_populations_ramp0_60": {
+      "label": "nodeep_60",
+      "status": "completed",
+      "failure_message": null,
+      "failure_step": null,
+      "root_steps_completed": 60,
+      "wall_mode": "frontend",
+      "overrides": {
+        "steps": 60,
+        "deep-wall-margin": 0,
+        "deep-wake-cells": 0
+      },
+      "wall_s": 96.69009562209249,
+      "health": [
+        {
+          "step": 1,
+          "levels": [
+            {
+              "minimum_population": 0.021195922046899796,
+              "maximum_speed": 0.06618420779705048,
+              "minimum_density": 0.9878010749816895,
+              "maximum_density": 1.0159311294555664,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.019878700375556946,
+              "maximum_speed": 0.07231779396533966,
+              "minimum_density": 0.9640685319900513,
+              "maximum_density": 1.0324766635894775,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.018101535737514496,
+              "maximum_speed": 0.08269836008548737,
+              "minimum_density": 0.9453731775283813,
+              "maximum_density": 1.052098274230957,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0,
+              "raw_momentum_mismatch_norm": 0.0,
+              "maximum_applied_correction_fraction": 0.0
+            },
+            {
+              "raw_mass_mismatch": 0.0,
+              "raw_momentum_mismatch_norm": 0.0,
+              "maximum_applied_correction_fraction": 0.0
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 10,
+            "body_bbox_relative_zyx": [
+              1,
+              4,
+              2
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.23291015625,
+            "maximum_bfl_q": 0.84716796875
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 2,
+          "levels": [
+            {
+              "minimum_population": 0.01987915299832821,
+              "maximum_speed": 0.07060950249433517,
+              "minimum_density": 0.9848320484161377,
+              "maximum_density": 1.017572283744812,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.018157627433538437,
+              "maximum_speed": 0.07790082693099976,
+              "minimum_density": 0.9493167400360107,
+              "maximum_density": 1.0326436758041382,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017371835187077522,
+              "maximum_speed": 0.09845606237649918,
+              "minimum_density": 0.9296166896820068,
+              "maximum_density": 1.051331639289856,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0,
+              "raw_momentum_mismatch_norm": 0.0,
+              "maximum_applied_correction_fraction": 0.0
+            },
+            {
+              "raw_mass_mismatch": 5.3460244089365005e-06,
+              "raw_momentum_mismatch_norm": 5.886702860953232e-05,
+              "maximum_applied_correction_fraction": 6.237005567798125e-08
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 10,
+            "body_bbox_relative_zyx": [
+              1,
+              4,
+              2
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.23291015625,
+            "maximum_bfl_q": 0.84716796875
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 3,
+          "levels": [
+            {
+              "minimum_population": 0.019598565995693207,
+              "maximum_speed": 0.07379531860351562,
+              "minimum_density": 0.980516791343689,
+              "maximum_density": 1.017482876777649,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01769646629691124,
+              "maximum_speed": 0.08214055746793747,
+              "minimum_density": 0.9389349818229675,
+              "maximum_density": 1.0400229692459106,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016761520877480507,
+              "maximum_speed": 0.10191184282302856,
+              "minimum_density": 0.9197320342063904,
+              "maximum_density": 1.058603286743164,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0,
+              "raw_momentum_mismatch_norm": 0.0,
+              "maximum_applied_correction_fraction": 0.0
+            },
+            {
+              "raw_mass_mismatch": 0.001442344393581152,
+              "raw_momentum_mismatch_norm": 0.0003203885551728642,
+              "maximum_applied_correction_fraction": 5.615697766730971e-07
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              7,
+              4,
+              2
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.23291015625,
+            "maximum_bfl_q": 0.84716796875
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 4,
+          "levels": [
+            {
+              "minimum_population": 0.019328530877828598,
+              "maximum_speed": 0.07580697536468506,
+              "minimum_density": 0.9780670404434204,
+              "maximum_density": 1.0194511413574219,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017455339431762695,
+              "maximum_speed": 0.08537902683019638,
+              "minimum_density": 0.9350898265838623,
+              "maximum_density": 1.0447556972503662,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016634367406368256,
+              "maximum_speed": 0.10191633552312851,
+              "minimum_density": 0.914288341999054,
+              "maximum_density": 1.0639437437057495,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 9.320210665464401e-07,
+              "raw_momentum_mismatch_norm": 2.7251963035248284e-06,
+              "maximum_applied_correction_fraction": 2.1742050166034415e-09
+            },
+            {
+              "raw_mass_mismatch": 0.011549087008461356,
+              "raw_momentum_mismatch_norm": 0.016803517159247414,
+              "maximum_applied_correction_fraction": 1.078985087835094e-05
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              4,
+              7,
+              2
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.23291015625,
+            "maximum_bfl_q": 0.84716796875
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 5,
+          "levels": [
+            {
+              "minimum_population": 0.019009819254279137,
+              "maximum_speed": 0.07746848464012146,
+              "minimum_density": 0.9773412346839905,
+              "maximum_density": 1.0209077596664429,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017431974411010742,
+              "maximum_speed": 0.08764819800853729,
+              "minimum_density": 0.9341092705726624,
+              "maximum_density": 1.0487595796585083,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016724685207009315,
+              "maximum_speed": 0.10207269340753555,
+              "minimum_density": 0.9136492609977722,
+              "maximum_density": 1.069445252418518,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 5.9306155890226364e-05,
+              "raw_momentum_mismatch_norm": 5.526161771476573e-05,
+              "maximum_applied_correction_fraction": 5.017695417552207e-08
+            },
+            {
+              "raw_mass_mismatch": 0.0034056068398058414,
+              "raw_momentum_mismatch_norm": 0.025132135636394454,
+              "maximum_applied_correction_fraction": 1.4627737971818853e-05
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 9,
+            "body_bbox_relative_zyx": [
+              0,
+              2,
+              12
+            ],
+            "bfl_link_count": 9,
+            "minimum_bfl_q": 0.04443359375,
+            "maximum_bfl_q": 0.71630859375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 6,
+          "levels": [
+            {
+              "minimum_population": 0.018847791478037834,
+              "maximum_speed": 0.07831009477376938,
+              "minimum_density": 0.9766090512275696,
+              "maximum_density": 1.0217584371566772,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017437027767300606,
+              "maximum_speed": 0.08866705000400543,
+              "minimum_density": 0.9333910942077637,
+              "maximum_density": 1.050991415977478,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016785696148872375,
+              "maximum_speed": 0.10406862199306488,
+              "minimum_density": 0.9131845235824585,
+              "maximum_density": 1.0753663778305054,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0006649040151387453,
+              "raw_momentum_mismatch_norm": 0.0005343939720784494,
+              "maximum_applied_correction_fraction": 4.987646234381821e-07
+            },
+            {
+              "raw_mass_mismatch": 0.008348117349669337,
+              "raw_momentum_mismatch_norm": 0.004609684752923341,
+              "maximum_applied_correction_fraction": 5.638091632890796e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 9,
+            "body_bbox_relative_zyx": [
+              0,
+              2,
+              12
+            ],
+            "bfl_link_count": 9,
+            "minimum_bfl_q": 0.04443359375,
+            "maximum_bfl_q": 0.71630859375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 7,
+          "levels": [
+            {
+              "minimum_population": 0.018797021359205246,
+              "maximum_speed": 0.07876744866371155,
+              "minimum_density": 0.9759159684181213,
+              "maximum_density": 1.0221214294433594,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017422953620553017,
+              "maximum_speed": 0.08912132680416107,
+              "minimum_density": 0.9329373836517334,
+              "maximum_density": 1.0518457889556885,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016514066606760025,
+              "maximum_speed": 0.1078028678894043,
+              "minimum_density": 0.9127587080001831,
+              "maximum_density": 1.0793532133102417,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.002041905652731657,
+              "raw_momentum_mismatch_norm": 0.0026104226632365003,
+              "maximum_applied_correction_fraction": 2.1327020049637257e-06
+            },
+            {
+              "raw_mass_mismatch": 0.007783473003655672,
+              "raw_momentum_mismatch_norm": 0.008532886458935579,
+              "maximum_applied_correction_fraction": 5.503508915448438e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 8,
+          "levels": [
+            {
+              "minimum_population": 0.018806369975209236,
+              "maximum_speed": 0.07916923612356186,
+              "minimum_density": 0.9754601120948792,
+              "maximum_density": 1.0221939086914062,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01739509217441082,
+              "maximum_speed": 0.08947373181581497,
+              "minimum_density": 0.9326799511909485,
+              "maximum_density": 1.0524234771728516,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016338402405381203,
+              "maximum_speed": 0.11191288381814957,
+              "minimum_density": 0.9126628637313843,
+              "maximum_density": 1.0825109481811523,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0024528808426111937,
+              "raw_momentum_mismatch_norm": 0.00581832580392405,
+              "maximum_applied_correction_fraction": 4.4159967198773984e-06
+            },
+            {
+              "raw_mass_mismatch": 0.008703641826286912,
+              "raw_momentum_mismatch_norm": 0.012018449087712794,
+              "maximum_applied_correction_fraction": 6.058566093971423e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 9,
+          "levels": [
+            {
+              "minimum_population": 0.018806569278240204,
+              "maximum_speed": 0.07962341606616974,
+              "minimum_density": 0.975170373916626,
+              "maximum_density": 1.0219966173171997,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017382703721523285,
+              "maximum_speed": 0.0898900255560875,
+              "minimum_density": 0.9326233267784119,
+              "maximum_density": 1.0528377294540405,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016189172863960266,
+              "maximum_speed": 0.11577688902616501,
+              "minimum_density": 0.9126456379890442,
+              "maximum_density": 1.0855375528335571,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0011557196266949177,
+              "raw_momentum_mismatch_norm": 0.005552133395002628,
+              "maximum_applied_correction_fraction": 4.831803320868745e-06
+            },
+            {
+              "raw_mass_mismatch": 0.00468963198363781,
+              "raw_momentum_mismatch_norm": 0.004483231109967584,
+              "maximum_applied_correction_fraction": 2.981417805003879e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 10,
+          "levels": [
+            {
+              "minimum_population": 0.018748950213193893,
+              "maximum_speed": 0.0801103487610817,
+              "minimum_density": 0.9750587940216064,
+              "maximum_density": 1.0216294527053833,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017361940816044807,
+              "maximum_speed": 0.09038408100605011,
+              "minimum_density": 0.9327526688575745,
+              "maximum_density": 1.0528734922409058,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01604241132736206,
+              "maximum_speed": 0.11945480853319168,
+              "minimum_density": 0.9127634763717651,
+              "maximum_density": 1.0882636308670044,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0005755533929914236,
+              "raw_momentum_mismatch_norm": 0.0022941003607440794,
+              "maximum_applied_correction_fraction": 2.1949800247120562e-06
+            },
+            {
+              "raw_mass_mismatch": 0.005510575836524367,
+              "raw_momentum_mismatch_norm": 0.0026561300698316162,
+              "maximum_applied_correction_fraction": 1.8315703700470275e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 11,
+          "levels": [
+            {
+              "minimum_population": 0.01867988146841526,
+              "maximum_speed": 0.08058096468448639,
+              "minimum_density": 0.975162148475647,
+              "maximum_density": 1.0212961435317993,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01734030805528164,
+              "maximum_speed": 0.09096785634756088,
+              "minimum_density": 0.9329767823219299,
+              "maximum_density": 1.0528005361557007,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015901759266853333,
+              "maximum_speed": 0.12299302965402603,
+              "minimum_density": 0.9130431413650513,
+              "maximum_density": 1.0907946825027466,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0010975634213536978,
+              "raw_momentum_mismatch_norm": 0.000656508718240006,
+              "maximum_applied_correction_fraction": 9.274163993428128e-07
+            },
+            {
+              "raw_mass_mismatch": 0.008121433667838573,
+              "raw_momentum_mismatch_norm": 0.0012449711259540886,
+              "maximum_applied_correction_fraction": 1.663682731511871e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              4,
+              2,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 12,
+          "levels": [
+            {
+              "minimum_population": 0.01860051415860653,
+              "maximum_speed": 0.0810273140668869,
+              "minimum_density": 0.9751695990562439,
+              "maximum_density": 1.0210862159729004,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017328882589936256,
+              "maximum_speed": 0.09176263213157654,
+              "minimum_density": 0.9331201314926147,
+              "maximum_density": 1.0529330968856812,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01578168384730816,
+              "maximum_speed": 0.1264243721961975,
+              "minimum_density": 0.913211464881897,
+              "maximum_density": 1.0935417413711548,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0009568785317242146,
+              "raw_momentum_mismatch_norm": 0.0007457225467844372,
+              "maximum_applied_correction_fraction": 1.0027476989416963e-06
+            },
+            {
+              "raw_mass_mismatch": 0.007754070218652487,
+              "raw_momentum_mismatch_norm": 0.001181266031419028,
+              "maximum_applied_correction_fraction": 2.110241545672851e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 13,
+          "levels": [
+            {
+              "minimum_population": 0.01852770894765854,
+              "maximum_speed": 0.08174807578325272,
+              "minimum_density": 0.9750491380691528,
+              "maximum_density": 1.0210857391357422,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017306743189692497,
+              "maximum_speed": 0.0933149978518486,
+              "minimum_density": 0.9331383109092712,
+              "maximum_density": 1.0531057119369507,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015680452808737755,
+              "maximum_speed": 0.12969619035720825,
+              "minimum_density": 0.913173496723175,
+              "maximum_density": 1.096364974975586,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0012814388610422611,
+              "raw_momentum_mismatch_norm": 0.0012614959826131316,
+              "maximum_applied_correction_fraction": 1.178666085613046e-06
+            },
+            {
+              "raw_mass_mismatch": 0.005122951231896877,
+              "raw_momentum_mismatch_norm": 0.0010581916046826325,
+              "maximum_applied_correction_fraction": 1.8496254106446106e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 14,
+          "levels": [
+            {
+              "minimum_population": 0.018460452556610107,
+              "maximum_speed": 0.08275827020406723,
+              "minimum_density": 0.9749559760093689,
+              "maximum_density": 1.0210877656936646,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017283549532294273,
+              "maximum_speed": 0.0947856679558754,
+              "minimum_density": 0.9331021904945374,
+              "maximum_density": 1.053192138671875,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015421424061059952,
+              "maximum_speed": 0.1327933371067047,
+              "minimum_density": 0.913037121295929,
+              "maximum_density": 1.09907066822052,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0015395365189760923,
+              "raw_momentum_mismatch_norm": 0.0026094878945195116,
+              "maximum_applied_correction_fraction": 2.0400311716418647e-06
+            },
+            {
+              "raw_mass_mismatch": 0.002978194272145629,
+              "raw_momentum_mismatch_norm": 0.0020556413672512867,
+              "maximum_applied_correction_fraction": 1.451480093726797e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              4,
+              2,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 15,
+          "levels": [
+            {
+              "minimum_population": 0.01839657686650753,
+              "maximum_speed": 0.08361397683620453,
+              "minimum_density": 0.9749048948287964,
+              "maximum_density": 1.0210899114608765,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.017266442999243736,
+              "maximum_speed": 0.0958523377776146,
+              "minimum_density": 0.9330597519874573,
+              "maximum_density": 1.0532331466674805,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015155144035816193,
+              "maximum_speed": 0.13566555082798004,
+              "minimum_density": 0.9128668308258057,
+              "maximum_density": 1.1016350984573364,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0012265010736882687,
+              "raw_momentum_mismatch_norm": 0.003050537754747259,
+              "maximum_applied_correction_fraction": 2.609474337074783e-06
+            },
+            {
+              "raw_mass_mismatch": 0.0025777246337383986,
+              "raw_momentum_mismatch_norm": 0.006052129733235806,
+              "maximum_applied_correction_fraction": 3.113962262024913e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 16,
+          "levels": [
+            {
+              "minimum_population": 0.018248334527015686,
+              "maximum_speed": 0.08436209708452225,
+              "minimum_density": 0.9747753143310547,
+              "maximum_density": 1.0210531949996948,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01719648391008377,
+              "maximum_speed": 0.09690575301647186,
+              "minimum_density": 0.9330076575279236,
+              "maximum_density": 1.0532242059707642,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.014905272051692009,
+              "maximum_speed": 0.13830597698688507,
+              "minimum_density": 0.9126683473587036,
+              "maximum_density": 1.1040120124816895,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0005400548689067364,
+              "raw_momentum_mismatch_norm": 0.0024606185325653784,
+              "maximum_applied_correction_fraction": 2.1916326065310945e-06
+            },
+            {
+              "raw_mass_mismatch": 0.004892175551503897,
+              "raw_momentum_mismatch_norm": 0.006772323039432109,
+              "maximum_applied_correction_fraction": 3.145888939873368e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              4,
+              2,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 17,
+          "levels": [
+            {
+              "minimum_population": 0.01799790933728218,
+              "maximum_speed": 0.08497864007949829,
+              "minimum_density": 0.9741085171699524,
+              "maximum_density": 1.0211410522460938,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016843805089592934,
+              "maximum_speed": 0.09775393456220627,
+              "minimum_density": 0.9329431653022766,
+              "maximum_density": 1.0531562566757202,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.014674702659249306,
+              "maximum_speed": 0.14070598781108856,
+              "minimum_density": 0.9124430418014526,
+              "maximum_density": 1.1061664819717407,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 8.078990504145622e-06,
+              "raw_momentum_mismatch_norm": 0.0016595867265071737,
+              "maximum_applied_correction_fraction": 1.494488386990776e-06
+            },
+            {
+              "raw_mass_mismatch": 0.007972045335918665,
+              "raw_momentum_mismatch_norm": 0.0025893468191207736,
+              "maximum_applied_correction_fraction": 2.281177335691727e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 18,
+          "levels": [
+            {
+              "minimum_population": 0.01777222380042076,
+              "maximum_speed": 0.08551909029483795,
+              "minimum_density": 0.9739822149276733,
+              "maximum_density": 1.0191484689712524,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01670510694384575,
+              "maximum_speed": 0.10049678385257721,
+              "minimum_density": 0.9327595829963684,
+              "maximum_density": 1.0530612468719482,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.014462701976299286,
+              "maximum_speed": 0.14285890758037567,
+              "minimum_density": 0.9122076630592346,
+              "maximum_density": 1.1080873012542725,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00024536321870982647,
+              "raw_momentum_mismatch_norm": 0.001078477425454188,
+              "maximum_applied_correction_fraction": 1.0886864674740428e-06
+            },
+            {
+              "raw_mass_mismatch": 0.008858490269631147,
+              "raw_momentum_mismatch_norm": 0.000838884768144571,
+              "maximum_applied_correction_fraction": 2.268463597644391e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 19,
+          "levels": [
+            {
+              "minimum_population": 0.01770671457052231,
+              "maximum_speed": 0.0860588476061821,
+              "minimum_density": 0.9738935828208923,
+              "maximum_density": 1.018434762954712,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016608677804470062,
+              "maximum_speed": 0.10322045534849167,
+              "minimum_density": 0.9328914880752563,
+              "maximum_density": 1.0471785068511963,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.014270296320319176,
+              "maximum_speed": 0.1447482407093048,
+              "minimum_density": 0.9119768142700195,
+              "maximum_density": 1.1097599267959595,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0003530129324644804,
+              "raw_momentum_mismatch_norm": 0.000705783952095001,
+              "maximum_applied_correction_fraction": 7.852389928557337e-07
+            },
+            {
+              "raw_mass_mismatch": 0.008400620892643929,
+              "raw_momentum_mismatch_norm": 0.0017267609062257868,
+              "maximum_applied_correction_fraction": 2.473449649381738e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 20,
+          "levels": [
+            {
+              "minimum_population": 0.017647985368967056,
+              "maximum_speed": 0.08661386370658875,
+              "minimum_density": 0.9736076593399048,
+              "maximum_density": 1.0180015563964844,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016503559425473213,
+              "maximum_speed": 0.10465294122695923,
+              "minimum_density": 0.9336389303207397,
+              "maximum_density": 1.0467561483383179,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.014101602137088776,
+              "maximum_speed": 0.1463734358549118,
+              "minimum_density": 0.9141676425933838,
+              "maximum_density": 1.10576593875885,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.000431346008554101,
+              "raw_momentum_mismatch_norm": 0.0004549747864130597,
+              "maximum_applied_correction_fraction": 5.403414855340091e-07
+            },
+            {
+              "raw_mass_mismatch": 0.008041619788855314,
+              "raw_momentum_mismatch_norm": 0.0020504947548033855,
+              "maximum_applied_correction_fraction": 2.5087640248092387e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 21,
+          "levels": [
+            {
+              "minimum_population": 0.01754211261868477,
+              "maximum_speed": 0.08718395233154297,
+              "minimum_density": 0.9732339382171631,
+              "maximum_density": 1.0178987979888916,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016391752287745476,
+              "maximum_speed": 0.10735052824020386,
+              "minimum_density": 0.9336393475532532,
+              "maximum_density": 1.0466645956039429,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013956326991319656,
+              "maximum_speed": 0.14775151014328003,
+              "minimum_density": 0.9154265522956848,
+              "maximum_density": 1.1065819263458252,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00044850236736238003,
+              "raw_momentum_mismatch_norm": 0.00029119073787620733,
+              "maximum_applied_correction_fraction": 4.224658687607264e-07
+            },
+            {
+              "raw_mass_mismatch": 0.008145306026563048,
+              "raw_momentum_mismatch_norm": 0.002459820166124202,
+              "maximum_applied_correction_fraction": 2.7457995510951584e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 22,
+          "levels": [
+            {
+              "minimum_population": 0.017430787906050682,
+              "maximum_speed": 0.08778028935194016,
+              "minimum_density": 0.9728418588638306,
+              "maximum_density": 1.0178947448730469,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016290433704853058,
+              "maximum_speed": 0.10972295701503754,
+              "minimum_density": 0.9334026575088501,
+              "maximum_density": 1.046653151512146,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013830617070198059,
+              "maximum_speed": 0.14893010258674622,
+              "minimum_density": 0.9155185222625732,
+              "maximum_density": 1.1074341535568237,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00037445290945470333,
+              "raw_momentum_mismatch_norm": 0.00019551878108244159,
+              "maximum_applied_correction_fraction": 3.1888753165577323e-07
+            },
+            {
+              "raw_mass_mismatch": 0.008517735870555043,
+              "raw_momentum_mismatch_norm": 0.002992399396172567,
+              "maximum_applied_correction_fraction": 3.092562764850245e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 23,
+          "levels": [
+            {
+              "minimum_population": 0.017327584326267242,
+              "maximum_speed": 0.0884038582444191,
+              "minimum_density": 0.9724565744400024,
+              "maximum_density": 1.0179139375686646,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016201041638851166,
+              "maximum_speed": 0.1120147779583931,
+              "minimum_density": 0.933135449886322,
+              "maximum_density": 1.0466561317443848,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013723546639084816,
+              "maximum_speed": 0.14994534850120544,
+              "minimum_density": 0.9155399799346924,
+              "maximum_density": 1.1080800294876099,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00022531230933964252,
+              "raw_momentum_mismatch_norm": 0.00014723408954860328,
+              "maximum_applied_correction_fraction": 2.0678959643118755e-07
+            },
+            {
+              "raw_mass_mismatch": 0.008938731625676155,
+              "raw_momentum_mismatch_norm": 0.003636859082661864,
+              "maximum_applied_correction_fraction": 3.519081999665156e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 24,
+          "levels": [
+            {
+              "minimum_population": 0.017232637852430344,
+              "maximum_speed": 0.0890413150191307,
+              "minimum_density": 0.9720715284347534,
+              "maximum_density": 1.0178498029708862,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.0161184873431921,
+              "maximum_speed": 0.11414206027984619,
+              "minimum_density": 0.9328171014785767,
+              "maximum_density": 1.0465971231460571,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013632584363222122,
+              "maximum_speed": 0.15084080398082733,
+              "minimum_density": 0.9155218005180359,
+              "maximum_density": 1.1086149215698242,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0001054997555911541,
+              "raw_momentum_mismatch_norm": 7.744520141925671e-05,
+              "maximum_applied_correction_fraction": 1.0452938587388172e-07
+            },
+            {
+              "raw_mass_mismatch": 0.00942778098396957,
+              "raw_momentum_mismatch_norm": 0.004326689960986871,
+              "maximum_applied_correction_fraction": 3.965457551811318e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 25,
+          "levels": [
+            {
+              "minimum_population": 0.017143450677394867,
+              "maximum_speed": 0.08966486901044846,
+              "minimum_density": 0.9716739654541016,
+              "maximum_density": 1.0177001953125,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01603592187166214,
+              "maximum_speed": 0.11608724296092987,
+              "minimum_density": 0.9324938058853149,
+              "maximum_density": 1.046499490737915,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013555468991398811,
+              "maximum_speed": 0.15162859857082367,
+              "minimum_density": 0.9155275225639343,
+              "maximum_density": 1.1090198755264282,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 7.242383435368538e-05,
+              "raw_momentum_mismatch_norm": 3.748916124334813e-05,
+              "maximum_applied_correction_fraction": 4.2461733895533165e-08
+            },
+            {
+              "raw_mass_mismatch": 0.009879286168143153,
+              "raw_momentum_mismatch_norm": 0.004963469629030241,
+              "maximum_applied_correction_fraction": 4.334870743703672e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 26,
+          "levels": [
+            {
+              "minimum_population": 0.017057519406080246,
+              "maximum_speed": 0.09024658054113388,
+              "minimum_density": 0.9712553024291992,
+              "maximum_density": 1.0175306797027588,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015949999913573265,
+              "maximum_speed": 0.11782067269086838,
+              "minimum_density": 0.9321873188018799,
+              "maximum_density": 1.0463602542877197,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013492386788129807,
+              "maximum_speed": 0.15229718387126923,
+              "minimum_density": 0.9155309200286865,
+              "maximum_density": 1.1092605590820312,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 6.497511640191078e-05,
+              "raw_momentum_mismatch_norm": 0.0001006059616765572,
+              "maximum_applied_correction_fraction": 8.90793840446202e-08
+            },
+            {
+              "raw_mass_mismatch": 0.010206495877355337,
+              "raw_momentum_mismatch_norm": 0.0054945643481313445,
+              "maximum_applied_correction_fraction": 4.697358893556294e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 27,
+          "levels": [
+            {
+              "minimum_population": 0.0169708002358675,
+              "maximum_speed": 0.0907745286822319,
+              "minimum_density": 0.9708304405212402,
+              "maximum_density": 1.0173442363739014,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01586577109992504,
+              "maximum_speed": 0.11932366341352463,
+              "minimum_density": 0.931840181350708,
+              "maximum_density": 1.0461006164550781,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013443071395158768,
+              "maximum_speed": 0.15287959575653076,
+              "minimum_density": 0.915532648563385,
+              "maximum_density": 1.1093333959579468,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 5.599111318588257e-05,
+              "raw_momentum_mismatch_norm": 0.00014334813287839824,
+              "maximum_applied_correction_fraction": 1.2723219062494568e-07
+            },
+            {
+              "raw_mass_mismatch": 0.010383437853306532,
+              "raw_momentum_mismatch_norm": 0.005947453981360518,
+              "maximum_applied_correction_fraction": 4.968728780983699e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 28,
+          "levels": [
+            {
+              "minimum_population": 0.01688326895236969,
+              "maximum_speed": 0.0912528708577156,
+              "minimum_density": 0.970436692237854,
+              "maximum_density": 1.0171095132827759,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01578940823674202,
+              "maximum_speed": 0.12060078978538513,
+              "minimum_density": 0.9314545392990112,
+              "maximum_density": 1.0457241535186768,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013401418924331665,
+              "maximum_speed": 0.15342944860458374,
+              "minimum_density": 0.9155102968215942,
+              "maximum_density": 1.1092973947525024,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 5.019712261855602e-05,
+              "raw_momentum_mismatch_norm": 0.00018385943941027493,
+              "maximum_applied_correction_fraction": 1.6829689691807731e-07
+            },
+            {
+              "raw_mass_mismatch": 0.010499473661184311,
+              "raw_momentum_mismatch_norm": 0.0063741533018449046,
+              "maximum_applied_correction_fraction": 5.184331969642743e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 29,
+          "levels": [
+            {
+              "minimum_population": 0.01680082641541958,
+              "maximum_speed": 0.09169173240661621,
+              "minimum_density": 0.9701021909713745,
+              "maximum_density": 1.0168119668960571,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015723761171102524,
+              "maximum_speed": 0.12171145528554916,
+              "minimum_density": 0.9310531616210938,
+              "maximum_density": 1.0458197593688965,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013364594429731369,
+              "maximum_speed": 0.15393690764904022,
+              "minimum_density": 0.9154093265533447,
+              "maximum_density": 1.1092928647994995,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 3.253971226513386e-05,
+              "raw_momentum_mismatch_norm": 0.00022599391135439366,
+              "maximum_applied_correction_fraction": 2.316375183732664e-07
+            },
+            {
+              "raw_mass_mismatch": 0.010607544099912047,
+              "raw_momentum_mismatch_norm": 0.006791366661545194,
+              "maximum_applied_correction_fraction": 5.393902354919519e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 30,
+          "levels": [
+            {
+              "minimum_population": 0.016728762537240982,
+              "maximum_speed": 0.09209967404603958,
+              "minimum_density": 0.9698339104652405,
+              "maximum_density": 1.0165170431137085,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015668610110878944,
+              "maximum_speed": 0.12268383055925369,
+              "minimum_density": 0.9306276440620422,
+              "maximum_density": 1.045858383178711,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013334915041923523,
+              "maximum_speed": 0.15436133742332458,
+              "minimum_density": 0.9152231812477112,
+              "maximum_density": 1.1092498302459717,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 1.2793345376849174e-05,
+              "raw_momentum_mismatch_norm": 0.00024621627662317484,
+              "maximum_applied_correction_fraction": 2.686235823767547e-07
+            },
+            {
+              "raw_mass_mismatch": 0.010744323721155524,
+              "raw_momentum_mismatch_norm": 0.007154724521196168,
+              "maximum_applied_correction_fraction": 5.5973463779667235e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 31,
+          "levels": [
+            {
+              "minimum_population": 0.016667935997247696,
+              "maximum_speed": 0.09248404949903488,
+              "minimum_density": 0.9696230292320251,
+              "maximum_density": 1.016292691230774,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015621939674019814,
+              "maximum_speed": 0.12349916249513626,
+              "minimum_density": 0.9301995635032654,
+              "maximum_density": 1.0458135604858398,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01329052820801735,
+              "maximum_speed": 0.154719740152359,
+              "minimum_density": 0.9149742722511292,
+              "maximum_density": 1.1090701818466187,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 5.321088247001171e-05,
+              "raw_momentum_mismatch_norm": 0.00022253762952085642,
+              "maximum_applied_correction_fraction": 2.532451663397811e-07
+            },
+            {
+              "raw_mass_mismatch": 0.01091872644610703,
+              "raw_momentum_mismatch_norm": 0.00732438400192821,
+              "maximum_applied_correction_fraction": 5.700302910068031e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              2,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 32,
+          "levels": [
+            {
+              "minimum_population": 0.01661643199622631,
+              "maximum_speed": 0.0928514301776886,
+              "minimum_density": 0.9694507122039795,
+              "maximum_density": 1.0161309242248535,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01558209303766489,
+              "maximum_speed": 0.12418077886104584,
+              "minimum_density": 0.9298169016838074,
+              "maximum_density": 1.0457996129989624,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013215221464633942,
+              "maximum_speed": 0.1550656408071518,
+              "minimum_density": 0.9147313833236694,
+              "maximum_density": 1.1088500022888184,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 9.650061838328838e-05,
+              "raw_momentum_mismatch_norm": 0.00017562573207695572,
+              "maximum_applied_correction_fraction": 2.125226219724466e-07
+            },
+            {
+              "raw_mass_mismatch": 0.011092246510088444,
+              "raw_momentum_mismatch_norm": 0.007087818372694218,
+              "maximum_applied_correction_fraction": 5.664757446709523e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 33,
+          "levels": [
+            {
+              "minimum_population": 0.016571179032325745,
+              "maximum_speed": 0.093206025660038,
+              "minimum_density": 0.9692957997322083,
+              "maximum_density": 1.0160027742385864,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01554676704108715,
+              "maximum_speed": 0.12479516863822937,
+              "minimum_density": 0.9295092821121216,
+              "maximum_density": 1.0458359718322754,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013150524348020554,
+              "maximum_speed": 0.15541929006576538,
+              "minimum_density": 0.9145492315292358,
+              "maximum_density": 1.108717918395996,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00012231129221618176,
+              "raw_momentum_mismatch_norm": 0.00012021691044203982,
+              "maximum_applied_correction_fraction": 1.5483936085953326e-07
+            },
+            {
+              "raw_mass_mismatch": 0.01119117415510118,
+              "raw_momentum_mismatch_norm": 0.006333820091697059,
+              "maximum_applied_correction_fraction": 5.364665061500075e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 34,
+          "levels": [
+            {
+              "minimum_population": 0.016529042273759842,
+              "maximum_speed": 0.09354894608259201,
+              "minimum_density": 0.9691389799118042,
+              "maximum_density": 1.0159038305282593,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01551283709704876,
+              "maximum_speed": 0.12538385391235352,
+              "minimum_density": 0.9292810559272766,
+              "maximum_density": 1.0458835363388062,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013090372085571289,
+              "maximum_speed": 0.15575960278511047,
+              "minimum_density": 0.9144368171691895,
+              "maximum_density": 1.1086792945861816,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00014980998821556568,
+              "raw_momentum_mismatch_norm": 3.36241929934773e-05,
+              "maximum_applied_correction_fraction": 7.709344258691387e-08
+            },
+            {
+              "raw_mass_mismatch": 0.011131371138617396,
+              "raw_momentum_mismatch_norm": 0.005338732930453576,
+              "maximum_applied_correction_fraction": 4.847677630477825e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 35,
+          "levels": [
+            {
+              "minimum_population": 0.016487596556544304,
+              "maximum_speed": 0.09387807548046112,
+              "minimum_density": 0.9689687490463257,
+              "maximum_density": 1.0158405303955078,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015478432178497314,
+              "maximum_speed": 0.1259508728981018,
+              "minimum_density": 0.929115891456604,
+              "maximum_density": 1.0459258556365967,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.013031728565692902,
+              "maximum_speed": 0.15606439113616943,
+              "minimum_density": 0.9143784046173096,
+              "maximum_density": 1.1086920499801636,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00020231655798852444,
+              "raw_momentum_mismatch_norm": 0.00011940470045676415,
+              "maximum_applied_correction_fraction": 1.2306495144630905e-07
+            },
+            {
+              "raw_mass_mismatch": 0.010926512535661459,
+              "raw_momentum_mismatch_norm": 0.004803892921426931,
+              "maximum_applied_correction_fraction": 4.445590333376522e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 36,
+          "levels": [
+            {
+              "minimum_population": 0.01644548587501049,
+              "maximum_speed": 0.09418943524360657,
+              "minimum_density": 0.968782901763916,
+              "maximum_density": 1.0158064365386963,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015443779528141022,
+              "maximum_speed": 0.1264929622411728,
+              "minimum_density": 0.9289839863777161,
+              "maximum_density": 1.0459649562835693,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012974526733160019,
+              "maximum_speed": 0.1563219577074051,
+              "minimum_density": 0.9143363833427429,
+              "maximum_density": 1.1087442636489868,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0002851781900972128,
+              "raw_momentum_mismatch_norm": 0.00036564647964306893,
+              "maximum_applied_correction_fraction": 2.822451437891445e-07
+            },
+            {
+              "raw_mass_mismatch": 0.010555440792813897,
+              "raw_momentum_mismatch_norm": 0.005121248463938383,
+              "maximum_applied_correction_fraction": 4.600596702403327e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 37,
+          "levels": [
+            {
+              "minimum_population": 0.0164027139544487,
+              "maximum_speed": 0.0944802314043045,
+              "minimum_density": 0.9685899615287781,
+              "maximum_density": 1.0157876014709473,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015409650281071663,
+              "maximum_speed": 0.12701134383678436,
+              "minimum_density": 0.9288545846939087,
+              "maximum_density": 1.0459930896759033,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012918684631586075,
+              "maximum_speed": 0.15652205049991608,
+              "minimum_density": 0.914271354675293,
+              "maximum_density": 1.1088383197784424,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00037431088276207447,
+              "raw_momentum_mismatch_norm": 0.0006667662549688564,
+              "maximum_applied_correction_fraction": 4.921132792239077e-07
+            },
+            {
+              "raw_mass_mismatch": 0.010087079601362348,
+              "raw_momentum_mismatch_norm": 0.005867600583572106,
+              "maximum_applied_correction_fraction": 4.914208033808101e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 38,
+          "levels": [
+            {
+              "minimum_population": 0.01635986752808094,
+              "maximum_speed": 0.09475025534629822,
+              "minimum_density": 0.9683988690376282,
+              "maximum_density": 1.0157793760299683,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015376115217804909,
+              "maximum_speed": 0.1275065839290619,
+              "minimum_density": 0.9287072420120239,
+              "maximum_density": 1.0459927320480347,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012863319367170334,
+              "maximum_speed": 0.15665264427661896,
+              "minimum_density": 0.9141560196876526,
+              "maximum_density": 1.1089600324630737,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.000389620428904891,
+              "raw_momentum_mismatch_norm": 0.0008959495922448642,
+              "maximum_applied_correction_fraction": 6.984302870665735e-07
+            },
+            {
+              "raw_mass_mismatch": 0.00958249345421791,
+              "raw_momentum_mismatch_norm": 0.006439162004422467,
+              "maximum_applied_correction_fraction": 5.093339627028829e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 39,
+          "levels": [
+            {
+              "minimum_population": 0.01631731353700161,
+              "maximum_speed": 0.0949995294213295,
+              "minimum_density": 0.9682186245918274,
+              "maximum_density": 1.0157837867736816,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015342922881245613,
+              "maximum_speed": 0.12797598540782928,
+              "minimum_density": 0.9285389184951782,
+              "maximum_density": 1.0459579229354858,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012807678431272507,
+              "maximum_speed": 0.15670767426490784,
+              "minimum_density": 0.9139776825904846,
+              "maximum_density": 1.1090821027755737,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0002980148419737816,
+              "raw_momentum_mismatch_norm": 0.0009295428465973199,
+              "maximum_applied_correction_fraction": 7.643787436609501e-07
+            },
+            {
+              "raw_mass_mismatch": 0.009294342948123813,
+              "raw_momentum_mismatch_norm": 0.006886386014280451,
+              "maximum_applied_correction_fraction": 5.289902614679996e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 40,
+          "levels": [
+            {
+              "minimum_population": 0.016275471076369286,
+              "maximum_speed": 0.0952276736497879,
+              "minimum_density": 0.9680541157722473,
+              "maximum_density": 1.0158016681671143,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015310633927583694,
+              "maximum_speed": 0.12841904163360596,
+              "minimum_density": 0.9283592700958252,
+              "maximum_density": 1.0458993911743164,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012751653790473938,
+              "maximum_speed": 0.15669295191764832,
+              "minimum_density": 0.9137399196624756,
+              "maximum_density": 1.1091890335083008,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00010365829803049564,
+              "raw_momentum_mismatch_norm": 0.0007089374614943356,
+              "maximum_applied_correction_fraction": 6.295882291098026e-07
+            },
+            {
+              "raw_mass_mismatch": 0.00921582616865635,
+              "raw_momentum_mismatch_norm": 0.0074000757013768705,
+              "maximum_applied_correction_fraction": 5.531916724978065e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 41,
+          "levels": [
+            {
+              "minimum_population": 0.01623520441353321,
+              "maximum_speed": 0.09543515741825104,
+              "minimum_density": 0.9679075479507446,
+              "maximum_density": 1.0158278942108154,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015280153602361679,
+              "maximum_speed": 0.12884117662906647,
+              "minimum_density": 0.9281508326530457,
+              "maximum_density": 1.0458295345306396,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01269509270787239,
+              "maximum_speed": 0.15661963820457458,
+              "minimum_density": 0.9134555459022522,
+              "maximum_density": 1.1092826128005981,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00010721269063651562,
+              "raw_momentum_mismatch_norm": 0.0003221246140301221,
+              "maximum_applied_correction_fraction": 3.496967069013239e-07
+            },
+            {
+              "raw_mass_mismatch": 0.009032666217535734,
+              "raw_momentum_mismatch_norm": 0.007597974588125344,
+              "maximum_applied_correction_fraction": 5.572921012144851e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 42,
+          "levels": [
+            {
+              "minimum_population": 0.01619737409055233,
+              "maximum_speed": 0.09562356770038605,
+              "minimum_density": 0.9677755832672119,
+              "maximum_density": 1.0158567428588867,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01525200717151165,
+              "maximum_speed": 0.12924925982952118,
+              "minimum_density": 0.9279172420501709,
+              "maximum_density": 1.0457539558410645,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012637428939342499,
+              "maximum_speed": 0.15649782121181488,
+              "minimum_density": 0.91313636302948,
+              "maximum_density": 1.1093664169311523,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.000290462514385581,
+              "raw_momentum_mismatch_norm": 0.000114812899745654,
+              "maximum_applied_correction_fraction": 1.4514403299471074e-07
+            },
+            {
+              "raw_mass_mismatch": 0.008608521660789847,
+              "raw_momentum_mismatch_norm": 0.007062849193946729,
+              "maximum_applied_correction_fraction": 5.32117321304319e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 43,
+          "levels": [
+            {
+              "minimum_population": 0.016162127256393433,
+              "maximum_speed": 0.095793217420578,
+              "minimum_density": 0.9676564335823059,
+              "maximum_density": 1.0158809423446655,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015226246789097786,
+              "maximum_speed": 0.12964563071727753,
+              "minimum_density": 0.9276952147483826,
+              "maximum_density": 1.0456750392913818,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012578349560499191,
+              "maximum_speed": 0.1563369780778885,
+              "minimum_density": 0.9127895832061768,
+              "maximum_density": 1.109436273574829,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0003753076307475567,
+              "raw_momentum_mismatch_norm": 0.0004005098336022505,
+              "maximum_applied_correction_fraction": 3.4713768633793914e-07
+            },
+            {
+              "raw_mass_mismatch": 0.00814295350573957,
+              "raw_momentum_mismatch_norm": 0.006037983781305274,
+              "maximum_applied_correction_fraction": 4.74004093956288e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 44,
+          "levels": [
+            {
+              "minimum_population": 0.016129355877637863,
+              "maximum_speed": 0.09594450145959854,
+              "minimum_density": 0.9675483703613281,
+              "maximum_density": 1.0158965587615967,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015203273855149746,
+              "maximum_speed": 0.13002771139144897,
+              "minimum_density": 0.9274836182594299,
+              "maximum_density": 1.045594334602356,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012518353760242462,
+              "maximum_speed": 0.15614573657512665,
+              "minimum_density": 0.912418007850647,
+              "maximum_density": 1.1094876527786255,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00038557429797947407,
+              "raw_momentum_mismatch_norm": 0.0005519810208319732,
+              "maximum_applied_correction_fraction": 4.471017862270006e-07
+            },
+            {
+              "raw_mass_mismatch": 0.0077749264892190695,
+              "raw_momentum_mismatch_norm": 0.005089180604376284,
+              "maximum_applied_correction_fraction": 4.151940717679677e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 45,
+          "levels": [
+            {
+              "minimum_population": 0.016099365428090096,
+              "maximum_speed": 0.09607899188995361,
+              "minimum_density": 0.9674513936042786,
+              "maximum_density": 1.0159039497375488,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01518361084163189,
+              "maximum_speed": 0.13038983941078186,
+              "minimum_density": 0.9272799491882324,
+              "maximum_density": 1.0455116033554077,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.0124584399163723,
+              "maximum_speed": 0.1559314727783203,
+              "minimum_density": 0.9120223522186279,
+              "maximum_density": 1.1095134019851685,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0003187130205333233,
+              "raw_momentum_mismatch_norm": 0.0005579990645546089,
+              "maximum_applied_correction_fraction": 4.477400088400739e-07
+            },
+            {
+              "raw_mass_mismatch": 0.007439623354002833,
+              "raw_momentum_mismatch_norm": 0.004471243926181637,
+              "maximum_applied_correction_fraction": 3.7402282843247583e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 46,
+          "levels": [
+            {
+              "minimum_population": 0.016072425991296768,
+              "maximum_speed": 0.09619838744401932,
+              "minimum_density": 0.9673628807067871,
+              "maximum_density": 1.0159064531326294,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01516728661954403,
+              "maximum_speed": 0.13072305917739868,
+              "minimum_density": 0.9270823001861572,
+              "maximum_density": 1.045428991317749,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012400154024362564,
+              "maximum_speed": 0.1557023674249649,
+              "minimum_density": 0.911605715751648,
+              "maximum_density": 1.109506368637085,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00022031343542039394,
+              "raw_momentum_mismatch_norm": 0.00045525563745439635,
+              "maximum_applied_correction_fraction": 3.9230106045506307e-07
+            },
+            {
+              "raw_mass_mismatch": 0.007084753597155213,
+              "raw_momentum_mismatch_norm": 0.004086692646820782,
+              "maximum_applied_correction_fraction": 3.4699692436142303e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 47,
+          "levels": [
+            {
+              "minimum_population": 0.016048315912485123,
+              "maximum_speed": 0.09630335867404938,
+              "minimum_density": 0.967280387878418,
+              "maximum_density": 1.01590895652771,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015153763815760612,
+              "maximum_speed": 0.13101762533187866,
+              "minimum_density": 0.9268880486488342,
+              "maximum_density": 1.0453530550003052,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01234550029039383,
+              "maximum_speed": 0.15546856820583344,
+              "minimum_density": 0.9111748337745667,
+              "maximum_density": 1.109466552734375,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.00011702673509716988,
+              "raw_momentum_mismatch_norm": 0.0003046889028948999,
+              "maximum_applied_correction_fraction": 2.8653638871734426e-07
+            },
+            {
+              "raw_mass_mismatch": 0.006666428409516811,
+              "raw_momentum_mismatch_norm": 0.0038008296893908763,
+              "maximum_applied_correction_fraction": 3.235535602223622e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 48,
+          "levels": [
+            {
+              "minimum_population": 0.016026681289076805,
+              "maximum_speed": 0.09645497053861618,
+              "minimum_density": 0.9672036170959473,
+              "maximum_density": 1.0159106254577637,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01514250598847866,
+              "maximum_speed": 0.13126593828201294,
+              "minimum_density": 0.9266971349716187,
+              "maximum_density": 1.0452866554260254,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012296479195356369,
+              "maximum_speed": 0.1552404910326004,
+              "minimum_density": 0.9107404947280884,
+              "maximum_density": 1.1094005107879639,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 3.7204474210739136e-05,
+              "raw_momentum_mismatch_norm": 0.0001755561382319592,
+              "maximum_applied_correction_fraction": 1.7642492720752659e-07
+            },
+            {
+              "raw_mass_mismatch": 0.006227378733456135,
+              "raw_momentum_mismatch_norm": 0.0035591978437492663,
+              "maximum_applied_correction_fraction": 3.0284209456444813e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 49,
+          "levels": [
+            {
+              "minimum_population": 0.016007516533136368,
+              "maximum_speed": 0.09666268527507782,
+              "minimum_density": 0.9671338796615601,
+              "maximum_density": 1.0159122943878174,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015133341774344444,
+              "maximum_speed": 0.1314621865749359,
+              "minimum_density": 0.9265126585960388,
+              "maximum_density": 1.0452320575714111,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01225469633936882,
+              "maximum_speed": 0.15502697229385376,
+              "minimum_density": 0.9103169441223145,
+              "maximum_density": 1.1093170642852783,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 2.7577392756938934e-05,
+              "raw_momentum_mismatch_norm": 0.00011286527172086732,
+              "maximum_applied_correction_fraction": 1.214434162078876e-07
+            },
+            {
+              "raw_mass_mismatch": 0.0057788933627307415,
+              "raw_momentum_mismatch_norm": 0.00333012692807713,
+              "maximum_applied_correction_fraction": 2.8244834498731777e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 50,
+          "levels": [
+            {
+              "minimum_population": 0.015991054475307465,
+              "maximum_speed": 0.09684882313013077,
+              "minimum_density": 0.9670725464820862,
+              "maximum_density": 1.015913963317871,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015126289799809456,
+              "maximum_speed": 0.1316012740135193,
+              "minimum_density": 0.9263414144515991,
+              "maximum_density": 1.045189619064331,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012221351265907288,
+              "maximum_speed": 0.15483446419239044,
+              "minimum_density": 0.9099182486534119,
+              "maximum_density": 1.1092246770858765,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 5.203206092119217e-05,
+              "raw_momentum_mismatch_norm": 0.00010169609335889997,
+              "maximum_applied_correction_fraction": 1.0703527784696294e-07
+            },
+            {
+              "raw_mass_mismatch": 0.0052997206803411245,
+              "raw_momentum_mismatch_norm": 0.003061944477192971,
+              "maximum_applied_correction_fraction": 2.608003582358813e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 51,
+          "levels": [
+            {
+              "minimum_population": 0.015977218747138977,
+              "maximum_speed": 0.09701375663280487,
+              "minimum_density": 0.9670193791389465,
+              "maximum_density": 1.0159167051315308,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015121204778552055,
+              "maximum_speed": 0.13168035447597504,
+              "minimum_density": 0.9261871576309204,
+              "maximum_density": 1.0451606512069702,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012197237461805344,
+              "maximum_speed": 0.1546669751405716,
+              "minimum_density": 0.909557044506073,
+              "maximum_density": 1.1091302633285522,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 6.123259663581848e-05,
+              "raw_momentum_mismatch_norm": 0.00010981427832320621,
+              "maximum_applied_correction_fraction": 9.847455544702223e-08
+            },
+            {
+              "raw_mass_mismatch": 0.004817327484488487,
+              "raw_momentum_mismatch_norm": 0.0027452829874129838,
+              "maximum_applied_correction_fraction": 2.3612094039628836e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 52,
+          "levels": [
+            {
+              "minimum_population": 0.015965726226568222,
+              "maximum_speed": 0.09715860337018967,
+              "minimum_density": 0.9669750332832336,
+              "maximum_density": 1.0159218311309814,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01511770486831665,
+              "maximum_speed": 0.13170035183429718,
+              "minimum_density": 0.9260510802268982,
+              "maximum_density": 1.0451478958129883,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012182589620351791,
+              "maximum_speed": 0.15452750027179718,
+              "minimum_density": 0.9092420935630798,
+              "maximum_density": 1.1090422868728638,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 6.430409848690033e-05,
+              "raw_momentum_mismatch_norm": 0.00011475252902178394,
+              "maximum_applied_correction_fraction": 1.0547825234706996e-07
+            },
+            {
+              "raw_mass_mismatch": 0.004324371460825205,
+              "raw_momentum_mismatch_norm": 0.0024228696252998894,
+              "maximum_applied_correction_fraction": 2.1070518794499483e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 53,
+          "levels": [
+            {
+              "minimum_population": 0.015956249088048935,
+              "maximum_speed": 0.09728484600782394,
+              "minimum_density": 0.9669379591941833,
+              "maximum_density": 1.0159307718276978,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01511538028717041,
+              "maximum_speed": 0.13166627287864685,
+              "minimum_density": 0.9259335994720459,
+              "maximum_density": 1.045150637626648,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012177050113677979,
+              "maximum_speed": 0.15441803634166718,
+              "minimum_density": 0.9089791178703308,
+              "maximum_density": 1.1089670658111572,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 6.534927524626255e-05,
+              "raw_momentum_mismatch_norm": 0.00011925887349785372,
+              "maximum_applied_correction_fraction": 1.1025257781103127e-07
+            },
+            {
+              "raw_mass_mismatch": 0.0038373908028006554,
+              "raw_momentum_mismatch_norm": 0.002149384160992079,
+              "maximum_applied_correction_fraction": 1.870925569989208e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 54,
+          "levels": [
+            {
+              "minimum_population": 0.01594853401184082,
+              "maximum_speed": 0.09739414602518082,
+              "minimum_density": 0.9669069051742554,
+              "maximum_density": 1.015941858291626,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01511380635201931,
+              "maximum_speed": 0.13158535957336426,
+              "minimum_density": 0.9258356690406799,
+              "maximum_density": 1.0451663732528687,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012179721146821976,
+              "maximum_speed": 0.1543395221233368,
+              "minimum_density": 0.9087709188461304,
+              "maximum_density": 1.1089086532592773,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 6.244494579732418e-05,
+              "raw_momentum_mismatch_norm": 0.00012395139838074372,
+              "maximum_applied_correction_fraction": 1.1569607522588774e-07
+            },
+            {
+              "raw_mass_mismatch": 0.0033522669691592455,
+              "raw_momentum_mismatch_norm": 0.0019396716022142655,
+              "maximum_applied_correction_fraction": 1.6753016721410577e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 55,
+          "levels": [
+            {
+              "minimum_population": 0.015942323952913284,
+              "maximum_speed": 0.09748797118663788,
+              "minimum_density": 0.9668795466423035,
+              "maximum_density": 1.0159543752670288,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015112592838704586,
+              "maximum_speed": 0.13146714866161346,
+              "minimum_density": 0.9257566332817078,
+              "maximum_density": 1.0451914072036743,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01218930259346962,
+              "maximum_speed": 0.15429162979125977,
+              "minimum_density": 0.9086164236068726,
+              "maximum_density": 1.1088699102401733,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 5.931477062404156e-05,
+              "raw_momentum_mismatch_norm": 0.00012104246562865419,
+              "maximum_applied_correction_fraction": 1.1245389800091311e-07
+            },
+            {
+              "raw_mass_mismatch": 0.002862015040591359,
+              "raw_momentum_mismatch_norm": 0.0017902491075048033,
+              "maximum_applied_correction_fraction": 1.5109368806911011e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              4,
+              6,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 56,
+          "levels": [
+            {
+              "minimum_population": 0.015937380492687225,
+              "maximum_speed": 0.097567617893219,
+              "minimum_density": 0.9668546915054321,
+              "maximum_density": 1.0159664154052734,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015111569315195084,
+              "maximum_speed": 0.13132230937480927,
+              "minimum_density": 0.9256963729858398,
+              "maximum_density": 1.0452219247817993,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01220422238111496,
+              "maximum_speed": 0.1542714387178421,
+              "minimum_density": 0.9085123538970947,
+              "maximum_density": 1.1088494062423706,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 4.883832298219204e-05,
+              "raw_momentum_mismatch_norm": 0.0001182609556249628,
+              "maximum_applied_correction_fraction": 1.1264719250701202e-07
+            },
+            {
+              "raw_mass_mismatch": 0.002352530835196376,
+              "raw_momentum_mismatch_norm": 0.0016722446373417306,
+              "maximum_applied_correction_fraction": 1.3606214346884584e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 57,
+          "levels": [
+            {
+              "minimum_population": 0.015933500602841377,
+              "maximum_speed": 0.09763410687446594,
+              "minimum_density": 0.9668318033218384,
+              "maximum_density": 1.0159772634506226,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015110633336007595,
+              "maximum_speed": 0.13116230070590973,
+              "minimum_density": 0.9256521463394165,
+              "maximum_density": 1.0452563762664795,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01222275197505951,
+              "maximum_speed": 0.15427491068840027,
+              "minimum_density": 0.9084520936012268,
+              "maximum_density": 1.1088464260101318,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 3.807432949542999e-05,
+              "raw_momentum_mismatch_norm": 0.00010864127847859192,
+              "maximum_applied_correction_fraction": 1.0523435658797734e-07
+            },
+            {
+              "raw_mass_mismatch": 0.001849187072366476,
+              "raw_momentum_mismatch_norm": 0.0015561709573172883,
+              "maximum_applied_correction_fraction": 1.2097778564517112e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 58,
+          "levels": [
+            {
+              "minimum_population": 0.01592916250228882,
+              "maximum_speed": 0.09768855571746826,
+              "minimum_density": 0.9668104648590088,
+              "maximum_density": 1.0159868001937866,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015109783038496971,
+              "maximum_speed": 0.13099795579910278,
+              "minimum_density": 0.9256220459938049,
+              "maximum_density": 1.0452922582626343,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012243226170539856,
+              "maximum_speed": 0.15429791808128357,
+              "minimum_density": 0.9084283709526062,
+              "maximum_density": 1.1088593006134033,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 2.228585071861744e-05,
+              "raw_momentum_mismatch_norm": 9.517491179106547e-05,
+              "maximum_applied_correction_fraction": 9.500808066130213e-08
+            },
+            {
+              "raw_mass_mismatch": 0.0013184885028749704,
+              "raw_momentum_mismatch_norm": 0.0014304929123310334,
+              "maximum_applied_correction_fraction": 1.0517628572228113e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 59,
+          "levels": [
+            {
+              "minimum_population": 0.015922725200653076,
+              "maximum_speed": 0.09773165732622147,
+              "minimum_density": 0.9667903780937195,
+              "maximum_density": 1.015994906425476,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01510903425514698,
+              "maximum_speed": 0.1308385580778122,
+              "minimum_density": 0.9256039261817932,
+              "maximum_density": 1.0453280210494995,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012264177203178406,
+              "maximum_speed": 0.15433596074581146,
+              "minimum_density": 0.9084327220916748,
+              "maximum_density": 1.108885645866394,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 7.395865395665169e-06,
+              "raw_momentum_mismatch_norm": 7.842149226669433e-05,
+              "maximum_applied_correction_fraction": 7.848484233121048e-08
+            },
+            {
+              "raw_mass_mismatch": 0.0007917177863419056,
+              "raw_momentum_mismatch_norm": 0.0012887681809595724,
+              "maximum_applied_correction_fraction": 8.83142440538423e-07
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 60,
+          "levels": [
+            {
+              "minimum_population": 0.015916500240564346,
+              "maximum_speed": 0.09776472300291061,
+              "minimum_density": 0.9667710661888123,
+              "maximum_density": 1.0160017013549805,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015108494088053703,
+              "maximum_speed": 0.1306917667388916,
+              "minimum_density": 0.9255954027175903,
+              "maximum_density": 1.045363426208496,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.012284334748983383,
+              "maximum_speed": 0.1543845236301422,
+              "minimum_density": 0.9084573984146118,
+              "maximum_density": 1.1089235544204712,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 6.083399057388306e-06,
+              "raw_momentum_mismatch_norm": 7.072976970307097e-05,
+              "maximum_applied_correction_fraction": 6.84684057406333e-08
+            },
+            {
+              "raw_mass_mismatch": 0.000283361179754138,
+              "raw_momentum_mismatch_norm": 0.0011565386681459493,
+              "maximum_applied_correction_fraction": 7.207788046162929e-07
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 12,
+            "body_bbox_relative_zyx": [
+              6,
+              4,
+              73
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.21533203125,
+            "maximum_bfl_q": 0.84521484375
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        }
+      ],
+      "stage_log": []
+    },
+    "three_populations_ramp3000_60": {
+      "label": "nodeep_ramp3000_60",
+      "status": "FloatingPointError",
+      "failure_message": "hierarchy exceeded the weakly-compressible speed gate at root_step=5: 0.452652 > 0.3",
+      "failure_step": 5,
+      "root_steps_completed": 5,
+      "wall_mode": "frontend",
+      "overrides": {
+        "steps": 60,
+        "deep-wall-margin": 0,
+        "deep-wake-cells": 0,
+        "ramp-steps": 3000
+      },
+      "wall_s": 8.919248428195715,
+      "health": [
+        {
+          "step": 1,
+          "levels": [
+            {
+              "minimum_population": 0.020786821842193604,
+              "maximum_speed": 0.06767667829990387,
+              "minimum_density": 0.995320737361908,
+              "maximum_density": 1.004530429840088,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.020137906074523926,
+              "maximum_speed": 0.0741841122508049,
+              "minimum_density": 0.9906948208808899,
+              "maximum_density": 1.0094743967056274,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.016759121790528297,
+              "maximum_speed": 0.08852230757474899,
+              "minimum_density": 0.9824557304382324,
+              "maximum_density": 1.031768798828125,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0,
+              "raw_momentum_mismatch_norm": 0.0,
+              "maximum_applied_correction_fraction": 0.0
+            },
+            {
+              "raw_mass_mismatch": 0.0,
+              "raw_momentum_mismatch_norm": 0.0,
+              "maximum_applied_correction_fraction": 0.0
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 10,
+            "body_bbox_relative_zyx": [
+              1,
+              4,
+              2
+            ],
+            "bfl_link_count": 6,
+            "minimum_bfl_q": 0.23291015625,
+            "maximum_bfl_q": 0.84716796875
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 2,
+          "levels": [
+            {
+              "minimum_population": 0.020048579201102257,
+              "maximum_speed": 0.07385791093111038,
+              "minimum_density": 0.9936081767082214,
+              "maximum_density": 1.007238745689392,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.019091269001364708,
+              "maximum_speed": 0.08097417652606964,
+              "minimum_density": 0.9885101914405823,
+              "maximum_density": 1.0148144960403442,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01626507006585598,
+              "maximum_speed": 0.10399079322814941,
+              "minimum_density": 0.9741048812866211,
+              "maximum_density": 1.0588805675506592,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0,
+              "raw_momentum_mismatch_norm": 0.0,
+              "maximum_applied_correction_fraction": 0.0
+            },
+            {
+              "raw_mass_mismatch": 1.9853468984365463e-06,
+              "raw_momentum_mismatch_norm": 7.572786742511594e-05,
+              "maximum_applied_correction_fraction": 7.733041861150547e-08
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 11,
+            "body_bbox_relative_zyx": [
+              7,
+              7,
+              7
+            ],
+            "bfl_link_count": 7,
+            "minimum_bfl_q": 0.28271484375,
+            "maximum_bfl_q": 0.78564453125
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 3,
+          "levels": [
+            {
+              "minimum_population": 0.01973813772201538,
+              "maximum_speed": 0.07923440635204315,
+              "minimum_density": 0.9925600290298462,
+              "maximum_density": 1.0079731941223145,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.018608175218105316,
+              "maximum_speed": 0.09010501950979233,
+              "minimum_density": 0.9826342463493347,
+              "maximum_density": 1.0274274349212646,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015562938526272774,
+              "maximum_speed": 0.15861107409000397,
+              "minimum_density": 0.9579584002494812,
+              "maximum_density": 1.099958062171936,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 0.0,
+              "raw_momentum_mismatch_norm": 0.0,
+              "maximum_applied_correction_fraction": 0.0
+            },
+            {
+              "raw_mass_mismatch": 0.0005787878762930632,
+              "raw_momentum_mismatch_norm": 0.0026928581930664645,
+              "maximum_applied_correction_fraction": 1.9038519181148572e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 10,
+            "body_bbox_relative_zyx": [
+              1,
+              7,
+              7
+            ],
+            "bfl_link_count": 7,
+            "minimum_bfl_q": 0.28271484375,
+            "maximum_bfl_q": 0.78564453125
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 4,
+          "levels": [
+            {
+              "minimum_population": 0.018981315195560455,
+              "maximum_speed": 0.08403003215789795,
+              "minimum_density": 0.9919502139091492,
+              "maximum_density": 1.0162314176559448,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.015811681747436523,
+              "maximum_speed": 0.11652403324842453,
+              "minimum_density": 0.9705740213394165,
+              "maximum_density": 1.0497246980667114,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.01069333590567112,
+              "maximum_speed": 0.2592395544052124,
+              "minimum_density": 0.9404985904693604,
+              "maximum_density": 1.1752864122390747,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 1.5366822481155396e-08,
+              "raw_momentum_mismatch_norm": 3.139231763723018e-06,
+              "maximum_applied_correction_fraction": 2.99217495170948e-09
+            },
+            {
+              "raw_mass_mismatch": 4.9898168072104454e-05,
+              "raw_momentum_mismatch_norm": 0.010775894221685992,
+              "maximum_applied_correction_fraction": 8.215901177539344e-06
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 10,
+            "body_bbox_relative_zyx": [
+              1,
+              1,
+              7
+            ],
+            "bfl_link_count": 7,
+            "minimum_bfl_q": 0.28271484375,
+            "maximum_bfl_q": 0.78564453125
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        },
+        {
+          "step": 5,
+          "levels": [
+            {
+              "minimum_population": 0.015157204121351242,
+              "maximum_speed": 0.09013316035270691,
+              "minimum_density": 0.983561635017395,
+              "maximum_density": 1.0282106399536133,
+              "finite": true
+            },
+            {
+              "minimum_population": 0.007189987227320671,
+              "maximum_speed": 0.19972175359725952,
+              "minimum_density": 0.9448913335800171,
+              "maximum_density": 1.0969339609146118,
+              "finite": true
+            },
+            {
+              "minimum_population": 9.999999717180685e-10,
+              "maximum_speed": 0.4526524245738983,
+              "minimum_density": 0.9082823991775513,
+              "maximum_density": 1.3644318580627441,
+              "finite": true
+            }
+          ],
+          "interfaces": [
+            {
+              "raw_mass_mismatch": 6.770715117454529e-06,
+              "raw_momentum_mismatch_norm": 9.274476323878546e-06,
+              "maximum_applied_correction_fraction": 1.2213526011733531e-08
+            },
+            {
+              "raw_mass_mismatch": 0.006475371075794101,
+              "raw_momentum_mismatch_norm": 0.017904019600759963,
+              "maximum_applied_correction_fraction": 1.2229390374191344e-05
+            }
+          ],
+          "finest_peak_speed_context": {
+            "near_wall": true,
+            "solid": false,
+            "cells_from_allocated_boundary": 10,
+            "body_bbox_relative_zyx": [
+              7,
+              1,
+              7
+            ],
+            "bfl_link_count": 7,
+            "minimum_bfl_q": 0.28271484375,
+            "maximum_bfl_q": 0.78564453125
+          },
+          "collision_tau_by_level": [
+            0.500108,
+            0.500216,
+            0.500432
+          ]
+        }
+      ],
+      "stage_log": []
+    }
+  }
+}

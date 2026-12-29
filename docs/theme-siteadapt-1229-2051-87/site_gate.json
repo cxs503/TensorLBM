@@ -1,0 +1,38 @@
+{
+  "benchmarks/theme_siteadapt_1229_2051_87_launcher_contract_probe.py": {
+    "returncode": 0,
+    "stdout": "[]"
+  },
+  "docs/theme-siteadapt-1229-2051-87/README.md": {
+    "returncode": 0,
+    "stdout": "[]"
+  },
+  "docs/theme-siteadapt-1229-2051-87/after.json": {
+    "returncode": 0,
+    "stdout": "[]"
+  },
+  "docs/theme-siteadapt-1229-2051-87/before.json": {
+    "returncode": 0,
+    "stdout": "[]"
+  },
+  "docs/theme-siteadapt-1229-2051-87/pytest.txt": {
+    "returncode": 0,
+    "stdout": "[]"
+  },
+  "docs/theme-siteadapt-1229-2051-87/results.json": {
+    "returncode": 0,
+    "stdout": "[]"
+  },
+  "docs/theme-siteadapt-1229-2051-87/site_gate.json": {
+    "returncode": 0,
+    "stdout": "[]"
+  },
+  "examples/suboff_multinode_fast/launch_fullnode.sh": {
+    "returncode": 0,
+    "stdout": "[]"
+  },
+  "tests/test_theme_siteadapt_1229_2051_87_launcher_contract.py": {
+    "returncode": 0,
+    "stdout": "[]"
+  }
+}

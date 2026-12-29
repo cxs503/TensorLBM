@@ -1,0 +1,26 @@
+{
+  "scope": "Historical fluid-weight input contract checks, forward and gradient audit receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/gemm_step.py",
+    "tools/theme_adapp_1229_2015_66_fluid_weight_contract.py",
+    "tests/test_theme_adapp_1229_2015_66_fluid_weight_contract.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/theme_adapp_1229_2015_66_fluid_weight_contract.md",
+    "docs/evidence/theme_adapp_1229_2015_66/results.md",
+    "docs/evidence/theme_adapp_1229_2015_66/pre_fix_results.md",
+    "docs/architecture/migrations/theme_adapp_1229_2015_66-evidence-2026-12-30.json"
+  ],
+  "results": [
+    "docs/evidence/theme_adapp_1229_2015_66/results.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1229_2015_66/pre_fix_results.json",
+    "docs/evidence/theme_adapp_1229_2015_66/test_results.json"
+  ]
+}

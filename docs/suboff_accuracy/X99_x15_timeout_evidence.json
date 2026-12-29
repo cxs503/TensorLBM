@@ -1,0 +1,167 @@
+{
+  "created_at": "2026-12-29T21:17:05.735499+00:00",
+  "driver": {
+    "capture_output": true,
+    "commit": "1143fbd629597b74b877fa04d616b1694044b5b5",
+    "sequential_case_loops": true,
+    "sha256": "68e4e257bbebfddaf36f8a09e71855ba86cf8afaa03e08474a237fb36b25b069",
+    "timeout_argument": true
+  },
+  "dynamic_probe": {
+    "control_elapsed_s": [
+      0.28403760120272636,
+      0.2852327786386013,
+      0.28850795701146126
+    ],
+    "control_status": [
+      "returned",
+      "returned",
+      "returned"
+    ],
+    "descendant_elapsed_s": [
+      0.2879497595131397,
+      0.28753918781876564,
+      0.2863031178712845
+    ],
+    "descendant_status": [
+      "returned",
+      "returned",
+      "returned"
+    ],
+    "hold_s": 5.0,
+    "outer_guard_s": 3.0,
+    "platform": "linux",
+    "python_version": "3.11.6",
+    "requested_timeout_s": 0.2,
+    "schema": "suboff-x99-process-tree-probe/v1",
+    "threshold_s": 2.0,
+    "trials_per_arm": 3
+  },
+  "lane": "X99",
+  "notes": [
+    "Only hashes and generic consistency fields are retained from raw reports and archives.",
+    "Eight sequential case timeouts form a nominal ceiling, not a lower bound on elapsed time.",
+    "Absence of execution artifacts is not a recovered scheduler root cause."
+  ],
+  "records": [
+    {
+      "L_values": [
+        20.0,
+        30.0,
+        40.0,
+        60.0
+      ],
+      "archive_members": [
+        "job.sh"
+      ],
+      "archive_sha256": "791296270c5cc1a3c3b1c3f20cb5bfecbaa794e286d4c2f5fcd427d8138a728c",
+      "case_count": 8,
+      "case_timeout_s": 1500.0,
+      "failure_stage": "adapter_watchdog",
+      "fetch_size_kb": 1,
+      "has_rc": false,
+      "has_waited_s": false,
+      "has_wall_s": false,
+      "init_values": [
+        "uniform",
+        "rest"
+      ],
+      "job_budget_s": 4300.0,
+      "job_id": "x15_w1",
+      "job_sh_sha256": "aeea75b1d7a1afd6eaed57d1bd074ce86f24e4344db53a2001d375afd8e34a98",
+      "output_len": 0,
+      "report_keys": [
+        "error",
+        "fetch",
+        "job_id",
+        "opaque_metadata",
+        "output",
+        "request"
+      ],
+      "report_sha256": "90b62311547dac0a5ec44b6e71ef8f3f511c150172b54c3ed1c2410b19ce62c7",
+      "request_timeout_s": 3600.0,
+      "scheduler_reason_present": false,
+      "watchdog_s": 4184.113689899445
+    },
+    {
+      "L_values": [
+        20.0,
+        30.0,
+        40.0,
+        60.0
+      ],
+      "archive_members": [
+        "job.sh"
+      ],
+      "archive_sha256": "9daaf1090fc0105fefa714f89aaa181605e877d676b9b699ba79c136e6bca85b",
+      "case_count": 8,
+      "case_timeout_s": 1300.0,
+      "failure_stage": "adapter_watchdog",
+      "fetch_size_kb": 1,
+      "has_rc": false,
+      "has_waited_s": false,
+      "has_wall_s": false,
+      "init_values": [
+        "uniform",
+        "rest"
+      ],
+      "job_budget_s": 3300.0,
+      "job_id": "x15_w2",
+      "job_sh_sha256": "d2eabe22b59f9eb9df33ebd44d4f8ca60bf3a1d80d704802378bd3a5f1fb621e",
+      "output_len": 0,
+      "report_keys": [
+        "error",
+        "fetch",
+        "job_id",
+        "opaque_metadata",
+        "output",
+        "request"
+      ],
+      "report_sha256": "433217b508c4971fbdf15ac24a06fdb0e008f2ce707bda99705b1ffb9339ce75",
+      "request_timeout_s": 5400.0,
+      "scheduler_reason_present": false,
+      "watchdog_s": 5984.804675579071
+    },
+    {
+      "L_values": [
+        20.0,
+        30.0,
+        40.0,
+        60.0
+      ],
+      "archive_members": [
+        "job.sh"
+      ],
+      "archive_sha256": "1c85c83d2ed6c4490e184c74f865975db54d7a87fb98c39eaab859881588046e",
+      "case_count": 8,
+      "case_timeout_s": 1000.0,
+      "failure_stage": "adapter_watchdog",
+      "fetch_size_kb": 1,
+      "has_rc": false,
+      "has_waited_s": false,
+      "has_wall_s": false,
+      "init_values": [
+        "uniform",
+        "rest"
+      ],
+      "job_budget_s": 3300.0,
+      "job_id": "x15_w3",
+      "job_sh_sha256": "fba885b581eb7efaf0bd10837b52f3124c023116cd4c2c062e9e7760c31a202e",
+      "output_len": 0,
+      "report_keys": [
+        "error",
+        "fetch",
+        "job_id",
+        "opaque_metadata",
+        "output",
+        "request"
+      ],
+      "report_sha256": "c70c8936fd5ef3a14b1b9aac8461ea7b6782368b0d1f8afcc43891347bb8dd71",
+      "request_timeout_s": 4500.0,
+      "scheduler_reason_present": false,
+      "watchdog_s": 5084.9630081653595
+    }
+  ],
+  "schema": "suboff-x99-timeout-root-cause/v1",
+  "scope": "Static timeout-evidence audit plus a real local process-tree probe; no solver run."
+}

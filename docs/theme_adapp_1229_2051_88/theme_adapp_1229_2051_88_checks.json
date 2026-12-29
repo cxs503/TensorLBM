@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_adapp_1229_2051_88_suboff_ad_config_contract.py -q",
+      "deselected": 0,
+      "duration_s": 5.963,
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "name": "new_contract",
+      "skipped": 0,
+      "tests": 62
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_suboff_ad.py tests/test_differentiable_step_equivalence.py tests/test_theme_adapp_1229_1640_95_drag_normalization_gradient.py -q",
+      "deselected": 0,
+      "duration_s": 70.87,
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "name": "core_regression",
+      "skipped": 0,
+      "tests": 15
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_suboff_ad_shard.py -m 'not slow' -q",
+      "deselected": 10,
+      "duration_s": 8.746,
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "name": "sharded_non_slow",
+      "skipped": 0,
+      "tests": 3
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_adapp_1229_1820_71_launcher_fail_closed.py -q",
+      "deselected": 0,
+      "duration_s": 30.928,
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "name": "launcher_fail_closed",
+      "skipped": 0,
+      "tests": 10
+    }
+  ],
+  "not_run": [
+    "tests/test_suboff_ad_shard.py -m slow (10 deselected; multi-process cases exceed the per-command time budget)",
+    "full repository test suite"
+  ],
+  "schema": "tensorlbm.suboff_ad_config_contract_checks/v1",
+  "task_key": "theme-adapp-1229-2051-88",
+  "totals": {
+    "deselected": 10,
+    "duration_s": 116.50699999999999,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 90
+  }
+}
