@@ -36,8 +36,12 @@ def _as_f64_matrix(matrix: np.ndarray, *, square: bool) -> np.ndarray:
 
 
 def _residual(matrix: np.ndarray, inverse: np.ndarray) -> float:
+    """Return the larger left/right identity residual in the max norm."""
     n = matrix.shape[0]
-    return float(np.abs(matrix @ inverse - np.eye(n)).max())
+    identity = np.eye(n)
+    left = float(np.abs(matrix @ inverse - identity).max())
+    right = float(np.abs(inverse @ matrix - identity).max())
+    return max(left, right)
 
 
 def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
@@ -158,6 +162,10 @@ def _rank_f64_pure_torch(matrix: np.ndarray, tol: float | None = None) -> int:
 def inverse_f64(matrix: np.ndarray, tol: float = _DEFAULT_TOL) -> np.ndarray:
     """Return ``matrix^-1`` in float64, verified to ``tol`` in the max norm.
 
+    Both left and right identity residuals are checked.  A one-sided check can
+    accept a singular matrix when a broken backend returns huge entries whose
+    products cancel only in one multiplication order.
+
     Torch and numpy LAPACK are tried first.  If neither is available or neither
     passes the residual check, a pure-torch Gaussian elimination fallback is
     attempted.  A broken LAPACK can therefore never be silently used.
@@ -206,7 +214,7 @@ def inverse_f64(matrix: np.ndarray, tol: float = _DEFAULT_TOL) -> np.ndarray:
     name, residual, _ = best
     raise RuntimeError(
         f"inverse could not be verified: best backend {name} gives "
-        f"||M M^-1 - I|| = {residual:.3e} > {tol:.1e}"
+        f"two-sided identity residual {residual:.3e} > {tol:.1e}"
     )
 
 
