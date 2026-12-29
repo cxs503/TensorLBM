@@ -278,6 +278,11 @@ def build_info() -> dict[str, bool]:
     }
 
 
+def _shares_storage(a: torch.Tensor, b: torch.Tensor) -> bool:
+    """Conservatively reject views of the same storage, including shifted overlaps."""
+    return a.untyped_storage().data_ptr() == b.untyped_storage().data_ptr()
+
+
 def _launch(A: torch.Tensor, X: torch.Tensor, out: torch.Tensor) -> bool:
     """Run the kernel for ``out = A @ X``; ``False`` when the call is outside its contract."""
     if not isinstance(A, torch.Tensor) or not isinstance(X, torch.Tensor):
@@ -294,12 +299,18 @@ def _launch(A: torch.Tensor, X: torch.Tensor, out: torch.Tensor) -> bool:
         return False
     if A.layout is not torch.strided or X.layout is not torch.strided:
         return False
+    if not isinstance(out, torch.Tensor):
+        return False
+    if out.layout is not torch.strided:
+        return False
     if (
         out.shape != (R, N)
         or out.dtype is not A.dtype
         or out.device.type != "cpu"
         or not out.is_contiguous()
     ):
+        return False
+    if _shares_storage(A, out) or _shares_storage(X, out):
         return False
     lib = library()
     if lib is None:
