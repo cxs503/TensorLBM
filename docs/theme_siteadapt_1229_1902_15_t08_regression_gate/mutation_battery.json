@@ -1,0 +1,311 @@
+{
+  "probe_count": 30,
+  "caught_count": 30,
+  "uncaught": [],
+  "status_mismatch": [],
+  "crashes": [],
+  "all_caught": true,
+  "all_expected": true,
+  "probes": [
+    {
+      "name": "median_only",
+      "description": "multiply one median_ns by 3 without touching samples",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "samples_only",
+      "description": "multiply one samples_ns by 3 without touching the summary",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "min_max",
+      "description": "shrink min_ns and inflate max_ns of one row",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "gflops",
+      "description": "multiply one gflops by 1.5",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "control_ratio",
+      "description": "multiply one control ratio by 1.01",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "order_violation",
+      "description": "set min_ns above max_ns",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "drop_sample",
+      "description": "remove one timing sample",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "repeats_drift",
+      "description": "increment config.repeats without resampling",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "schema_drift",
+      "description": "append a suffix to schema_version",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "unknown_key",
+      "description": "add an unknown top-level key",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "gate_lie",
+      "description": "claim within_tolerance for an out-of-tolerance error",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "summary_key",
+      "description": "drop summary.row_count",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "duplicate_row",
+      "description": "append a duplicate of one row",
+      "side": "candidate",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "availability_flip",
+      "description": "mark one non-control available route unavailable consistently",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "drop_row",
+      "description": "remove one non-control row and its control entry",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "rename_route",
+      "description": "rename one non-control route across its shape group",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "shape_drift",
+      "description": "grow one shape by one cell across its shape group",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "machine_class_drift",
+      "description": "change environment.machine_class",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "torch_drift",
+      "description": "change environment.torch",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "threads_drift",
+      "description": "increment config.threads",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "seed_drift",
+      "description": "increment config.seed",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "tolerance_drift",
+      "description": "multiply one tolerance by 10",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "dtype_drift",
+      "description": "change one output_dtype",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "kernel_flag_drift",
+      "description": "flip one kernel build flag",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "route_order_drift",
+      "description": "reverse one route_order across its shape group",
+      "side": "candidate",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "numerical_gate_failed",
+      "description": "push one error above tolerance and refresh the summary",
+      "side": "candidate",
+      "expected_status": "SIDE_FAILED",
+      "status": "SIDE_FAILED",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "duration_over_budget",
+      "description": "double the duration beyond the budget",
+      "side": "candidate",
+      "expected_status": "SIDE_FAILED",
+      "status": "SIDE_FAILED",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "baseline_median_only",
+      "description": "multiply one baseline median_ns by 3",
+      "side": "baseline",
+      "expected_status": "INVALID",
+      "status": "INVALID",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "baseline_machine_class_drift",
+      "description": "change the baseline machine class",
+      "side": "baseline",
+      "expected_status": "INCOMPARABLE",
+      "status": "INCOMPARABLE",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    },
+    {
+      "name": "uniform_slowdown",
+      "description": "scale every available candidate timing by 3 consistently",
+      "side": "candidate",
+      "expected_status": "REGRESSION",
+      "status": "REGRESSION",
+      "caught": true,
+      "matches_expected": true,
+      "error": null
+    }
+  ]
+}
