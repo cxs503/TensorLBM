@@ -1,0 +1,22 @@
+{
+  "lane": "X109",
+  "hypothesis": "The unmerged X91 long-horizon nested-AMR artifact is internally reproducible for mass and final-moment summaries, but its preregistration fidelity and strong monotonic/systematic-bias claims are not supported by the stored raw evidence.",
+  "predicted_sign": "Mass-drift maxima and final mass drift reproduce exactly; float32 drift histories contain multiple step-to-step decreases; global final momentum drift exceeds the stated 1e-8 gate in more float32 cases than the ledger-residual gate reports.",
+  "predicted_magnitude": "8/8 mass summaries reproduce within 1e-12 relative difference; all 4 float32 histories have 22-25 decreases; 3/4 float32 cases have max global momentum drift >1e-8; prereg root shape 12x12x14 differs from artifact 8x8x8 with no updates array.",
+  "distinguishing_experiment": "Recompute every derivable scalar directly from the archived per-step drift/speed histories and initial/final moments, compare against preregistration and prose claims, and run predeclared semantic mutations against a strict auditor. No solver rerun is needed to test internal consistency; a separate initial-field probe tests the speed norm and seed semantics.",
+  "falsification_condition": "Reject the audit hypothesis if all float32 histories are monotone, if fewer than 2 float32 cases exceed the global momentum gate, if the preregistration matches the artifact, or if the strict auditor accepts any predeclared mutation.",
+  "planned_runs": [
+    "x109_static_replay_v1 (local, 0 solver steps, 0 remote jobs)",
+    "x109_initial_field_probe_v1 (local, 0 solver steps, 0 remote jobs)",
+    "x109_pytest_v1 (local, 0 solver steps, 0 remote jobs)"
+  ],
+  "created_at": "2026-12-29T22:18:00+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-29T22:25:48.220389+00:00",
+      "observed": "8/8 derivable case summaries replay with max relative difference 0.0; prereg root shape 12x12x14 differs from artifact 8x8x8 with no updates; float32 decrease counts [25,24,22,24]; 3/4 float32 global momentum drifts exceed 1e-8; 1 momentum-gate global false accept; initial Euclidean speed is 6.126745% above the archived component metric; seed 23 equals seed 24.",
+      "deviations": "No solver or remote run was performed. The audit used a hash-bound snapshot of the unmerged source artifact because it is absent from main.",
+      "interpretation": "All preregistered audit predictions were confirmed; the X91 monotonicity and preregistered-validation claims are falsified, while the stored mass summaries remain internally reproducible."
+    }
+  ]
+}
