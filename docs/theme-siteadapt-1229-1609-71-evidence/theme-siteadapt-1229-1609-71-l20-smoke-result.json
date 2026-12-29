@@ -1,0 +1,224 @@
+{
+  "config": {
+    "L": 20.0,
+    "P": 2,
+    "eps": 0.5,
+    "geometry_Cb_max": 0.68,
+    "geometry_Cb_min": 0.55,
+    "geometry_L_over_B_max": 8.9,
+    "geometry_L_over_B_min": 8.3,
+    "log_every": 10,
+    "max_repeat_ratio_spread": 0.1,
+    "max_tail_cv": 0.05,
+    "pin": "none",
+    "ratio_max": 2.08,
+    "ratio_min": 1.8,
+    "re": 1000.0,
+    "repeat": 1,
+    "repeats": 1,
+    "steps": 200,
+    "threads": 2,
+    "u_in": 0.06,
+    "warm": 100
+  },
+  "geometry": {
+    "L_over_B": 8.570000086199492,
+    "block_coefficient_voxel": 0.43859649122807015,
+    "grid": [
+      42,
+      42,
+      120
+    ],
+    "hard_bbox_cells": [
+      19,
+      3,
+      3
+    ],
+    "hard_fluid_cells": 211605,
+    "hard_sha256": "acc8e950678e9a9ecb615176f25c39c3ebd917e2587a2066a4ca3b8156487cb8",
+    "hard_solid_cells": 75,
+    "n_cells": 211680,
+    "r_over_l": 0.058343056589365005,
+    "soft_fractional_cells": 9217,
+    "soft_max": 1.0,
+    "soft_mean": 0.9994379878044128,
+    "soft_min": 0.08836834877729416,
+    "soft_sha256": "c814e627fb0fc1835097e9c7eb9f1aab06037fedc145ca2ab53293230686d553",
+    "soft_threshold_mismatch_cells": 0
+  },
+  "python": "3.11.6",
+  "repeats": [
+    {
+      "arms": [
+        {
+          "analysis": {
+            "cd_tail": 0.5957985477946377,
+            "fx_cv_tail": 0.006310183783228313,
+            "fx_max_tail": 0.15824604,
+            "fx_mean_tail": 0.15725374,
+            "fx_min_tail": 0.15626144,
+            "fx_std_tail": 0.0009923000000000015,
+            "fy_mean_tail": 7.6770785e-05,
+            "fz_mean_tail": 7.534027e-05,
+            "n_rows": 21,
+            "n_tail_rows": 2,
+            "sres_fx_mean_tail": 0.15725374221801758,
+            "sres_vs_fx_tail_rel_diff": 1.4104704760356247e-08,
+            "tail_step_first": 190,
+            "tail_step_last": 200,
+            "wetted_area_lu2": 146.63209437529812
+          },
+          "arm": "soft",
+          "command_template": "python -m tensorlbm.suboff_fast_cpu --L 20.0 --P 2 --threads 2 --pin none --steps 200 --warm 100 --log-every 10 --re 1000.0 --u-in 0.06 --eps 0.5 --init rest --wfile <soft.npy> --fx-file <soft_fx.txt> --tag <soft-r1>",
+          "repeat": 1,
+          "returncode": 0,
+          "sres": {
+            "L": 20.0,
+            "P": 2,
+            "bbox_cells": 7030,
+            "cpus": [
+              128
+            ],
+            "eps": 0.5,
+            "finite": true,
+            "fx_last": 0.15824604034423828,
+            "fx_max_tail": 0.15824604034423828,
+            "fx_mean_tail": 0.15725374221801758,
+            "fx_min_tail": 0.15626144409179688,
+            "grid": [
+              42,
+              42,
+              120
+            ],
+            "init": "rest",
+            "mlups": 5.197,
+            "ms_min": 26.57,
+            "ms_per_step": 40.733,
+            "n_cells": 211680,
+            "nzl": [
+              21
+            ],
+            "pin": "none",
+            "r_over_l": 0.058343056589365005,
+            "re": 1000.0,
+            "setup_s_max": 3.9,
+            "steps": 200,
+            "stream": "slice",
+            "tag": "soft-r1",
+            "tau": 0.5036,
+            "threads": [
+              2
+            ],
+            "torch": "2.7.1",
+            "u_in": 0.06,
+            "wall_s": 15.9,
+            "warm": 100
+          },
+          "stderr_bytes": 962,
+          "stderr_sha256": "cec8a41ef5d74bdab8fa66714875c611f2050c12a15804b6545215ae487ebab2",
+          "stdout_sha256": "ecd7bf88e67fb9258c9eb1a99a7d716db128ffbbcaedddc68664200f812b46fc",
+          "wall_external_s": 16.20555568113923
+        },
+        {
+          "analysis": {
+            "cd_tail": 0.11184016032991416,
+            "fx_cv_tail": 0.09064622029132753,
+            "fx_max_tail": 0.032194614,
+            "fx_mean_tail": 0.029518842500000003,
+            "fx_min_tail": 0.026843071,
+            "fx_std_tail": 0.002675771500000002,
+            "fy_mean_tail": 0.0008306503500000001,
+            "fz_mean_tail": 0.0008368491999999999,
+            "n_rows": 21,
+            "n_tail_rows": 2,
+            "sres_fx_mean_tail": 0.029518842697143555,
+            "sres_vs_fx_tail_rel_diff": 6.67856646084926e-09,
+            "tail_step_first": 190,
+            "tail_step_last": 200,
+            "wetted_area_lu2": 146.63209437529812
+          },
+          "arm": "hard",
+          "command_template": "python -m tensorlbm.suboff_fast_cpu --L 20.0 --P 2 --threads 2 --pin none --steps 200 --warm 100 --log-every 10 --re 1000.0 --u-in 0.06 --eps 0.5 --init rest --wfile <hard.npy> --fx-file <hard_fx.txt> --tag <hard-r1>",
+          "repeat": 1,
+          "returncode": 0,
+          "sres": {
+            "L": 20.0,
+            "P": 2,
+            "bbox_cells": 114,
+            "cpus": [
+              128
+            ],
+            "eps": 0.5,
+            "finite": true,
+            "fx_last": 0.02684307098388672,
+            "fx_max_tail": 0.03219461441040039,
+            "fx_mean_tail": 0.029518842697143555,
+            "fx_min_tail": 0.02684307098388672,
+            "grid": [
+              42,
+              42,
+              120
+            ],
+            "init": "rest",
+            "mlups": 7.975,
+            "ms_min": 22.257,
+            "ms_per_step": 26.542,
+            "n_cells": 211680,
+            "nzl": [
+              21
+            ],
+            "pin": "none",
+            "r_over_l": 0.058343056589365005,
+            "re": 1000.0,
+            "setup_s_max": 3.8,
+            "steps": 200,
+            "stream": "slice",
+            "tag": "hard-r1",
+            "tau": 0.5036,
+            "threads": [
+              2
+            ],
+            "torch": "2.7.1",
+            "u_in": 0.06,
+            "wall_s": 12.0,
+            "warm": 100
+          },
+          "stderr_bytes": 962,
+          "stderr_sha256": "cec8a41ef5d74bdab8fa66714875c611f2050c12a15804b6545215ae487ebab2",
+          "stdout_sha256": "588ecc98c9555e0a2e251a7eab3be7d1b5a73ab6149eb8f6e3ba6c40253ee57a",
+          "wall_external_s": 12.322606820613146
+        }
+      ],
+      "repeat": 1
+    }
+  ],
+  "schema": "tensorlbm-suboff-soft-hard-compare/1",
+  "script_sha256": "7e3af9e80297fe849bcce4055ef9ef45d399fc5289c3edda37eb76ec4eaf5da7",
+  "solver_module": "tensorlbm.suboff_fast_cpu",
+  "solver_source_sha256": "ce56c58e1ca183988265a0a3e5cf8954379122d67b8411b1d81b244a6269f30b",
+  "utc_end": "2026-12-29T17:16:36.934850+00:00",
+  "utc_start": "2026-12-29T17:16:02.379633+00:00",
+  "verdict": {
+    "ratio_mean": 5.327232597280871,
+    "ratio_spread": 0.0,
+    "reasons": [
+      "repeat 1 hard tail CV exceeds 0.05",
+      "repeat 1 soft/hard C_D ratio 5.3272326 outside [1.8, 2.08]",
+      "voxel block coefficient outside the preregistered range"
+    ],
+    "soft_over_hard_cd_ratios": [
+      5.327232597280871
+    ],
+    "thresholds": {
+      "geometry_Cb_max": 0.68,
+      "geometry_Cb_min": 0.55,
+      "geometry_L_over_B_max": 8.9,
+      "geometry_L_over_B_min": 8.3,
+      "max_repeat_ratio_spread": 0.1,
+      "max_tail_cv": 0.05,
+      "ratio_max": 2.08,
+      "ratio_min": 1.8
+    },
+    "verdict": "FAIL"
+  }
+}

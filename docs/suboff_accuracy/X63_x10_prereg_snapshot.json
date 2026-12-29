@@ -1,0 +1,23 @@
+{
+  "schema": "suboff-x63-x10-prereg-snapshot/v1",
+  "source_lane": "X10",
+  "source_sha256": "0c5779d2bd1553fa474ecf44bd6146d4d12ee246c3b32cd54427541f6eab7f0c",
+  "snapshot_created_at": "2026-12-29T18:37:13.996417+00:00",
+  "prereg": {
+    "lane": "X10",
+    "hypothesis": "Table 14 裸艇 6 速度点对应的 C_T(Re) 曲线在 Re=2.7e6-1.1e7 范围内单调下降，且与 ITTC-1957 摩擦线偏差随 Re 增大而减小（压差份额下降）。",
+    "predicted_sign": "C_T_exp > C_F_ITTC 对所有 6 点成立（总阻力 > 纯摩擦），且 (C_T - C_F)/C_T 随 Re 增大而减小。",
+    "predicted_magnitude": "最低速 (5.92 节, Re~2.7e6) 偏差最大 ~5-8%；最高速 (17.99 节, Re~8.2e6) 偏差最小 ~2-4%。",
+    "distinguishing_experiment": "若 C_T < C_F_ITTC 或偏差随 Re 增大而增大，则假设被证伪。",
+    "falsification_condition": "任意速度点 C_T_exp <= C_F_ITTC(Re)，或 (C_T-C_F)/C_T 随 Re 增大而非单调减小。",
+    "planned_runs": "x10_reynolds_staircase container micro-smoke: L=12/24, Re=1000/5000/10000, 200-500 steps",
+    "created_at": "2026-12-29T16:30:00Z",
+    "updates": [
+      {
+        "ts": "2026-12-29T16:45:00Z",
+        "note": "Initial computation shows delta NOT monotonically decreasing: 8.98% -> 14.09% -> 14.73% -> 15.31% -> 14.33% -> 11.98%. Hypothesis likely falsified. Need to verify with full solver runs."
+      }
+    ]
+  },
+  "note": "Sanitized snapshot of the shared X10 preregistration; no runtime paths or site metadata."
+}

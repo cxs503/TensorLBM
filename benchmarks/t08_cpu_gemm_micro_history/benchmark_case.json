@@ -8,12 +8,18 @@
     "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
     "tests/test_theme_siteadapt_t08_micro.py",
     "tools/theme_siteadapt_1229_1733_34_t08_audit.py",
-    "tests/test_theme_siteadapt_1229_1733_34_t08_audit.py"
+    "tests/test_theme_siteadapt_1229_1733_34_t08_audit.py",
+    "tools/theme_siteadapt_1229_1902_15_t08_regression_gate.py",
+    "tools/theme_siteadapt_1229_1902_15_t08_regression_evidence.py",
+    "tests/test_theme_siteadapt_1229_1902_15_t08_regression_gate.py",
+    "tests/test_theme_siteadapt_1229_1902_15_t08_regression_evidence.py"
   ],
   "documentation": [
     "docs/evidence/theme_siteadapt_t08/summary.md",
     "benchmarks/t08_cpu_gemm_micro_history/README.md",
-    "docs/theme-siteadapt-1229-1733-34_t08_audit.md"
+    "docs/theme-siteadapt-1229-1733-34_t08_audit.md",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/REPORT.md",
+    "docs/architecture/migrations/concurrent-t08-and-engineering-receipts-2026-12-30.json"
   ],
   "config": [
     "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.schema.json"
@@ -21,7 +27,9 @@
   "reference_files": [],
   "results": [
     "docs/evidence/theme_siteadapt_t08/micro.json",
-    "docs/theme-siteadapt-1229-1733-34_t08_audit.json"
+    "docs/theme-siteadapt-1229-1733-34_t08_audit.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_summary.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_matrix.json"
   ],
   "evidence": [
     "docs/evidence/theme_siteadapt_t08/pytest.txt",
@@ -29,6 +37,32 @@
     "docs/evidence/theme_siteadapt_t08/site_gate.json",
     "docs/evidence/theme_siteadapt_t08/validation.txt",
     "docs/theme-siteadapt-1229-1733-34_t08_baseline.json",
-    "docs/theme-siteadapt-1229-1733-34_t08_pytest.txt"
+    "docs/theme-siteadapt-1229-1733-34_t08_pytest.txt",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/fresh_run_1.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/fresh_run_2.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/fresh_run_3.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_archive_vs_run1.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_archive_vs_run2.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_archive_vs_run3.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_archive_vs_run3.md",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_run1_self.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_run1_vs_run2.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_run1_vs_run3.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_run2_vs_run3.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_summary.md",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/mutation_battery.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_1.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_10.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_11.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_12.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_2.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_3.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_4.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_5.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_6.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_7.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_8.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_9.json",
+    "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/pytest.txt"
   ]
 }

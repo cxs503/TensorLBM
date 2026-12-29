@@ -157,6 +157,25 @@ def _require_number(
     return value
 
 
+def _require_int(
+    findings: list[dict[str, str]], obj: dict[str, Any], key: str, path: str,
+    *, minimum: int | None = None, strictly_positive: bool = False,
+) -> int | None:
+    """Require an actual JSON integer, rejecting booleans and fractional numbers."""
+    if key not in obj:
+        findings.append(_finding("ERROR", "missing_field", f"{path}.{key}", "required field is missing"))
+        return None
+    value = obj.get(key)
+    if isinstance(value, bool) or not isinstance(value, int):
+        findings.append(_finding("ERROR", "invalid_integer", f"{path}.{key}", "field must be an integer"))
+        return None
+    if strictly_positive and value <= 0:
+        findings.append(_finding("ERROR", "nonpositive_number", f"{path}.{key}", "field must be positive"))
+    if minimum is not None and value < minimum:
+        findings.append(_finding("ERROR", "below_minimum", f"{path}.{key}", f"field must be >= {minimum}"))
+    return value
+
+
 def _check_close(
     findings: list[dict[str, str]], path: str, stored: Any, expected: float,
     tolerance: float, code: str, unit: str,
@@ -280,11 +299,11 @@ def validate_metrics(data: Any, source: str = "<memory>") -> dict[str, Any]:
     if not isinstance(node, dict):
         findings.append(_finding("ERROR", "invalid_node", "$.node", "node metadata must be an object"))
         node = {}
-    n_domains = _require_number(findings, node, "n_domains", "$.node", strictly_positive=True)
-    cores = _require_number(findings, node, "cores_per_domain", "$.node", strictly_positive=True)
-    _require_number(findings, node, "slots_per_domain", "$.node", strictly_positive=True)
-    _require_number(findings, node, "threads_per_item", "$.node", strictly_positive=True)
-    affinity = _require_number(findings, node, "affinity", "$.node", minimum=float(MIN_REMOTE_AFFINITY))
+    n_domains = _require_int(findings, node, "n_domains", "$.node", strictly_positive=True)
+    _require_int(findings, node, "cores_per_domain", "$.node", strictly_positive=True)
+    _require_int(findings, node, "slots_per_domain", "$.node", strictly_positive=True)
+    _require_int(findings, node, "threads_per_item", "$.node", strictly_positive=True)
+    _require_int(findings, node, "affinity", "$.node", minimum=MIN_REMOTE_AFFINITY)
 
     counted = data.get("counted_rounds")
     if not isinstance(counted, list) or not counted:
@@ -295,10 +314,10 @@ def validate_metrics(data: Any, source: str = "<memory>") -> dict[str, Any]:
         findings.append(_finding("ERROR", "invalid_ledger", "$.ledger_counted", "ledger_counted must be an object"))
         ledger_counted = {}
 
-    n_counted = _require_number(
+    n_counted = _require_int(
         findings, ledger_counted, "n_rounds_counted", "$.ledger_counted", strictly_positive=True
     )
-    if n_counted is not None and int(n_counted) != len(counted):
+    if n_counted is not None and n_counted != len(counted):
         findings.append(
             _finding(
                 "ERROR", "ledger_count_mismatch", "$.ledger_counted.n_rounds_counted",
@@ -307,31 +326,46 @@ def validate_metrics(data: Any, source: str = "<memory>") -> dict[str, Any]:
         )
 
     all_rounds = data.get("rounds")
-    if isinstance(all_rounds, list):
-        round_ids = {r.get("round") for r in all_rounds if isinstance(r, dict)}
-        for r in counted:
-            if isinstance(r, dict) and r.get("round") not in round_ids:
-                findings.append(
-                    _finding("ERROR", "counted_round_not_in_rounds", "$.counted_rounds", "counted round is absent from rounds")
-                )
-                break
+    if not isinstance(all_rounds, list) or not all_rounds:
+        findings.append(_finding("ERROR", "invalid_rounds", "$.rounds", "rounds must be a non-empty list"))
+        all_rounds = []
+    rounds_by_id: dict[int, dict[str, Any]] = {}
+    for idx, rec in enumerate(all_rounds):
+        path = f"$.rounds[{idx}]"
+        if not isinstance(rec, dict):
+            findings.append(_finding("ERROR", "invalid_round", path, "round must be an object"))
+            continue
+        rid = rec.get("round")
+        if type(rid) is not int or rid <= 0:
+            findings.append(_finding("ERROR", "invalid_round_id", f"{path}.round", "round id must be a positive integer"))
+            continue
+        if rid in rounds_by_id:
+            findings.append(_finding("ERROR", "duplicate_round_id", f"{path}.round", "round id must be unique"))
+            continue
+        rounds_by_id[rid] = rec
 
-    seen_round_ids: set[Any] = set()
+    seen_round_ids: set[int] = set()
     for idx, rec in enumerate(counted):
         path = f"$.counted_rounds[{idx}]"
         if not isinstance(rec, dict):
             findings.append(_finding("ERROR", "invalid_round", path, "round must be an object"))
             continue
         rid = rec.get("round")
-        if not isinstance(rid, int) or rid <= 0 or rid in seen_round_ids:
+        if type(rid) is not int or rid <= 0 or rid in seen_round_ids:
             findings.append(_finding("ERROR", "invalid_round_id", f"{path}.round", "round id must be a unique positive integer"))
         else:
             seen_round_ids.add(rid)
+        if type(rid) is int:
+            source_round = rounds_by_id.get(rid)
+            if source_round is None:
+                findings.append(_finding("ERROR", "counted_round_not_in_rounds", path, "counted round is absent from rounds"))
+            elif rec != source_round:
+                findings.append(_finding("ERROR", "counted_round_mismatch", path, "counted round must exactly match its rounds entry"))
 
-        n_items = _require_number(findings, rec, "n_items", path, strictly_positive=True)
-        n_done = _require_number(findings, rec, "n_done", path, minimum=0.0)
-        n_ok = _require_number(findings, rec, "n_ok", path, minimum=0.0)
-        n_not_run = _require_number(findings, rec, "n_not_run", path, minimum=0.0)
+        n_items = _require_int(findings, rec, "n_items", path, strictly_positive=True)
+        n_done = _require_int(findings, rec, "n_done", path, minimum=0)
+        n_ok = _require_int(findings, rec, "n_ok", path, minimum=0)
+        n_not_run = _require_int(findings, rec, "n_not_run", path, minimum=0)
         if n_items is not None and n_done is not None and n_done != n_items:
             findings.append(_finding("ERROR", "incomplete_round", f"{path}.n_done", "n_done must equal n_items"))
         if n_items is not None and n_ok is not None:
@@ -390,9 +424,9 @@ def validate_metrics(data: Any, source: str = "<memory>") -> dict[str, Any]:
         if not isinstance(comps, dict):
             findings.append(_finding("ERROR", "invalid_components", f"{path}.waste_components_domain_s", "components must be an object"))
             comps = {}
-        idle = _require_number(findings, comps, "idle", f"{path}.waste_components_domain_s")
-        interference = _require_number(findings, comps, "interference", f"{path}.waste_components_domain_s")
-        slack = _require_number(findings, comps, "baseline_slack", f"{path}.waste_components_domain_s")
+        idle = _require_number(findings, comps, "idle", f"{path}.waste_components_domain_s", minimum=0.0)
+        interference = _require_number(findings, comps, "interference", f"{path}.waste_components_domain_s", minimum=0.0)
+        slack = _require_number(findings, comps, "baseline_slack", f"{path}.waste_components_domain_s", minimum=0.0)
         if None not in (idle, interference, slack) and waste is not None:
             expected_waste = float(idle) + float(interference) - float(slack)
             err = _check_close(findings, f"{path}.waste_domain_s", waste, expected_waste, 0.15, "waste_closure", "domain_s")
@@ -412,8 +446,8 @@ def validate_metrics(data: Any, source: str = "<memory>") -> dict[str, Any]:
         expected = {"mean": sum(vals) / len(vals), "min": min(vals), "max": max(vals), "n": len(vals)}
         for stat, exp in expected.items():
             if stat == "n":
-                got = _number(agg.get(stat))
-                if got is None or int(got) != exp:
+                got = agg.get(stat)
+                if type(got) is not int or got != exp:
                     findings.append(_finding("ERROR", "aggregate_count_mismatch", f"$.ledger_counted.{field}.n", f"stored={agg.get(stat)!r}, recomputed={exp}"))
             else:
                 err = _check_close(findings, f"$.ledger_counted.{field}.{stat}", agg.get(stat), float(exp), tol, "aggregate_mismatch", unit)
@@ -422,9 +456,18 @@ def validate_metrics(data: Any, source: str = "<memory>") -> dict[str, Any]:
                     max_errors[key] = max(max_errors.get(key, 0.0), err)
 
     repro = data.get("reproducibility_across_rounds")
-    if isinstance(repro, dict):
-        rel = _number(repro.get("max_rel_diff_fx_last"))
-        if rel is None or rel > 1e-8:
+    if not isinstance(repro, dict):
+        findings.append(_finding("ERROR", "invalid_reproducibility", "$.reproducibility_across_rounds", "reproducibility evidence must be an object"))
+    else:
+        _require_int(
+            findings, repro, "n_items_compared",
+            "$.reproducibility_across_rounds", minimum=0,
+        )
+        rel = _require_number(
+            findings, repro, "max_rel_diff_fx_last",
+            "$.reproducibility_across_rounds", minimum=0.0,
+        )
+        if rel is not None and rel > 1e-8:
             findings.append(_finding("ERROR", "reproducibility", "$.reproducibility_across_rounds.max_rel_diff_fx_last", "cross-round drag reproducibility must be <= 1e-8"))
 
     errors = [f for f in findings if f["severity"] == "ERROR"]

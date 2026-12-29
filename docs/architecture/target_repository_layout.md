@@ -1521,3 +1521,5 @@ The [m36052 report migration ledger](migrations/m36052-tmp-root-retirement-2026-
 records the retirement of the tracked `tmp/` tree reintroduced by #4064.
 The [archived payload](../../development/evidence/m36052/report.json) retains the original bytes.
 The ledger records the original URL and the separate runner temporary path.
+
+The [T08 and engineering evidence ledger](migrations/concurrent-t08-and-engineering-receipts-2026-12-30.json) records the original assets from the cross-run T08 comparison, T14 semantic retest and GEMM adjoint tau validation. T08's replay uses the runner beside its case manifest. The published comparison remains available at its original documentation path.

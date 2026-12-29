@@ -8,3 +8,5 @@ PYTHONPATH=src python benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_
 
 The [JSON schema](theme_siteadapt_t08_micro.schema.json) is stored with the runner.
 The [archived report](../../docs/evidence/theme_siteadapt_t08/summary.md) records the original invocation, measurements and environment.
+
+The [cross-run comparison report](../../docs/theme_siteadapt_1229_1902_15_t08_regression_gate/REPORT.md) records the independent timing comparisons. The [replay command](../../tools/theme_siteadapt_1229_1902_15_t08_regression_evidence.py) now invokes the case-owned runner.

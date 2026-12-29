@@ -1,0 +1,29 @@
+{
+  "scope": "Historical T14 semantic retest audit and supporting receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme-siteadapt-1229-1820-70_retest_gate.py",
+    "tools/theme-siteadapt-1229-1846-92_retest_semantic_audit.py",
+    "tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/theme-siteadapt-1229-1846-92_retest_semantic_audit.md"
+  ],
+  "results": [
+    "docs/evidence/theme-siteadapt-1229-1846-92/semantic_audit.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1229-1846-92/pytest.txt",
+    "docs/evidence/theme-siteadapt-1229-1846-92/pytest_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-1846-92/related_tests.txt",
+    "docs/evidence/theme-siteadapt-1229-1846-92/related_tests_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-1846-92/semantic_audit.md",
+    "docs/evidence/theme-siteadapt-1229-1846-92/site_gate.json",
+    "docs/evidence/theme-siteadapt-1229-1846-92/summary.json",
+    "docs/evidence/theme-siteadapt-1229-1846-92/validation.txt"
+  ]
+}

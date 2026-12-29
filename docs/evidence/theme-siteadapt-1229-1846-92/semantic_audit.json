@@ -1,0 +1,331 @@
+{
+  "schema": "siteadapt-t14-semantic-audit/1",
+  "generated_utc": "2026-12-29T18:51:00.404050+00:00",
+  "baseline_ref": "e16423ac0",
+  "baseline_commit": "e16423ac01c396148ad767d7d43c20f72ec52175",
+  "current_commit": "e872cd4a01604165ec0f7bf9264cb31935832240",
+  "current_tool_sha256": "ae8d217c4c50857777b52b967ececf7421b604e884934432a691b6ba28d9cadf",
+  "n_history": 4,
+  "n_mutations": 16,
+  "baseline_history_passed": 4,
+  "current_history_passed": 4,
+  "baseline_not_rejected": 13,
+  "current_rejected": 16,
+  "current_crashed": 0,
+  "fixed_contract": true,
+  "history": [
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      }
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+      "sha256": "a07b74a8519608380a9a29a74bd0442d4ee71005dc934340faef6af2ab45f272",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      }
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+      "sha256": "fdf9d2a4d33895b8ed1fbd482a9784b746e3552432efaf74251b2699cbefe270",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      }
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+      "sha256": "6291d91b1ab39179a1d9cee4ed95b390856fa79d5b6866928d1edba7910f83ca",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      }
+    }
+  ],
+  "mutations": [
+    {
+      "name": "missing_rounds",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_not_in_rounds",
+          "invalid_rounds"
+        ]
+      }
+    },
+    {
+      "name": "rounds_not_list",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_not_in_rounds",
+          "invalid_rounds"
+        ]
+      }
+    },
+    {
+      "name": "missing_reproducibility",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "invalid_reproducibility"
+        ]
+      }
+    },
+    {
+      "name": "reproducibility_not_object",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "invalid_reproducibility"
+        ]
+      }
+    },
+    {
+      "name": "reproducibility_missing_metric",
+      "baseline": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "reproducibility"
+        ]
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "missing_field"
+        ]
+      }
+    },
+    {
+      "name": "fractional_counts",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_mismatch",
+          "invalid_integer"
+        ]
+      }
+    },
+    {
+      "name": "fractional_n_ok",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_mismatch",
+          "invalid_integer"
+        ]
+      }
+    },
+    {
+      "name": "fractional_round_count",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "invalid_integer"
+        ]
+      }
+    },
+    {
+      "name": "fractional_cores",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "invalid_integer"
+        ]
+      }
+    },
+    {
+      "name": "fractional_slots",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "invalid_integer"
+        ]
+      }
+    },
+    {
+      "name": "fractional_threads",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "invalid_integer"
+        ]
+      }
+    },
+    {
+      "name": "unhashable_round_id",
+      "baseline": {
+        "outcome": "crash",
+        "passed": false,
+        "error_codes": [],
+        "exception_type": "TypeError"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_not_in_rounds",
+          "invalid_round_id"
+        ]
+      }
+    },
+    {
+      "name": "counted_round_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "negative_idle",
+      "baseline": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "waste_closure"
+        ]
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "below_minimum",
+          "counted_round_mismatch",
+          "waste_closure"
+        ]
+      }
+    },
+    {
+      "name": "aggregate_fractional_n",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "aggregate_count_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "duplicate_round_id",
+      "baseline": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_not_in_rounds"
+        ]
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_not_in_rounds",
+          "duplicate_round_id"
+        ]
+      }
+    }
+  ]
+}

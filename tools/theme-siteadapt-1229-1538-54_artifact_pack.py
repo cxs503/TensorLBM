@@ -9,6 +9,7 @@ writing a partially-validated destination tree.
 Usage:
     python tools/..._artifact_pack.py pack work out.tar.gz --json
     python tools/..._artifact_pack.py unpack out.tar.gz dest --json
+    python tools/..._artifact_pack.py unpack out.tar.gz dest --strict-contract --json
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import argparse
 import errno
 import gzip
 import hashlib
+import importlib.util
 import io
 import json
 import os
@@ -51,6 +53,51 @@ class IntegrityError(ArtifactHygieneError):
 
 class ManifestError(ArtifactHygieneError):
     """Raised when a manifest is malformed or missing."""
+
+
+class StrictContractError(ArtifactHygieneError):
+    """Raised when opt-in strict manifest/archive validation fails."""
+
+    def __init__(self, code: str, message: str):
+        super().__init__(f"{code}: {message}")
+        self.code = code
+        self.message = message
+
+
+_STRICT_AUDITOR = None
+
+
+def _load_strict_auditor():
+    """Load the independent schema-1 contract auditor next to this tool."""
+
+    global _STRICT_AUDITOR
+    if _STRICT_AUDITOR is None:
+        path = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "theme-siteadapt-1229-1835-83_artifact_contract_audit.py",
+        )
+        try:
+            spec = importlib.util.spec_from_file_location(
+                "_tensorlbm_artifact_contract_audit", path
+            )
+            if spec is None or spec.loader is None:
+                raise ImportError("cannot create module spec")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+        except Exception as exc:
+            raise ArtifactHygieneError(
+                f"cannot load strict contract auditor: {type(exc).__name__}"
+            ) from exc
+        _STRICT_AUDITOR = module
+    return _STRICT_AUDITOR
+
+
+def _validate_strict_contract(tar_path: str, manifest_path: Optional[str]) -> None:
+    auditor = _load_strict_auditor()
+    try:
+        auditor.audit_archive(tar_path, manifest_path)
+    except auditor.ContractError as exc:
+        raise StrictContractError(exc.code, exc.message) from exc
 
 
 def md5_file(path: str, chunk: int = _CHUNK) -> str:
@@ -445,13 +492,19 @@ def unpack(
     tar_path: str,
     dest: str,
     manifest_path: Optional[str] = None,
+    strict: bool = False,
 ) -> Dict[str, Any]:
     """Verify and extract an artifact archive into ``dest``.
 
     Validation is two-pass: every listed member is hashed before anything is
     written, so a corrupt archive never leaves a partial destination tree.
+    ``strict=True`` first enforces the complete schema-1 manifest/archive
+    contract through the independent auditor; the default preserves legacy
+    behavior for existing callers.
     """
 
+    if strict:
+        _validate_strict_contract(tar_path, manifest_path)
     manifest = _load_manifest(manifest_path, tar_path)
     expected: Dict[str, Dict[str, Any]] = {}
     for entry in manifest["files"]:
@@ -537,7 +590,12 @@ def _cmd_pack(args: argparse.Namespace) -> Dict[str, Any]:
 
 
 def _cmd_unpack(args: argparse.Namespace) -> Dict[str, Any]:
-    return unpack(args.archive, args.dest, manifest_path=args.manifest)
+    return unpack(
+        args.archive,
+        args.dest,
+        manifest_path=args.manifest,
+        strict=args.strict_contract,
+    )
 
 
 def main(argv: Optional[Iterable[str]] = None) -> int:
@@ -557,6 +615,11 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     p_unpack.add_argument("archive")
     p_unpack.add_argument("dest")
     p_unpack.add_argument("--manifest", default=None)
+    p_unpack.add_argument(
+        "--strict-contract",
+        action="store_true",
+        help="enforce the complete schema-1 manifest/archive contract before extraction",
+    )
     p_unpack.add_argument("--json", action="store_true")
     p_unpack.set_defaults(func=_cmd_unpack)
 

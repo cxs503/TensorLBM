@@ -1,0 +1,129 @@
+{
+  "commands": [
+    "python3 benchmarks/theme-siteadapt-1229-1912-19_strict_contract_cases.py",
+    "python3 -m pytest -q tests/test_theme_siteadapt_1229_1912_19_strict_contract.py"
+  ],
+  "contract": "schema-1 artifact manifest/archive semantic consistency",
+  "mode": "opt-in strict production integration",
+  "mutations": [
+    {
+      "error_code": "missing_manifest_hash",
+      "legacy_unpack": "ACCEPT",
+      "name": "missing_hash",
+      "strict_unpack": "REJECT"
+    },
+    {
+      "error_code": "file_count_mismatch",
+      "legacy_unpack": "ACCEPT",
+      "name": "bad_counts",
+      "strict_unpack": "REJECT"
+    },
+    {
+      "error_code": "member_size_mismatch",
+      "legacy_unpack": "ACCEPT",
+      "name": "bad_size",
+      "strict_unpack": "REJECT"
+    },
+    {
+      "error_code": "duplicate_path",
+      "legacy_unpack": "ACCEPT",
+      "name": "duplicate_entry",
+      "strict_unpack": "REJECT"
+    },
+    {
+      "error_code": "unexpected_member",
+      "legacy_unpack": "ACCEPT",
+      "name": "extra_member",
+      "strict_unpack": "REJECT"
+    },
+    {
+      "error_code": "duplicate_member",
+      "legacy_unpack": "ACCEPT",
+      "name": "duplicate_member",
+      "strict_unpack": "REJECT"
+    },
+    {
+      "error_code": "noncanonical_path",
+      "legacy_unpack": "ACCEPT",
+      "name": "noncanonical_path",
+      "strict_unpack": "REJECT"
+    },
+    {
+      "error_code": "invalid_max_bytes",
+      "legacy_unpack": "ACCEPT",
+      "name": "bad_max_bytes",
+      "strict_unpack": "REJECT"
+    },
+    {
+      "error_code": "invalid_skip_reason",
+      "legacy_unpack": "ACCEPT",
+      "name": "bad_skipped",
+      "strict_unpack": "REJECT"
+    }
+  ],
+  "summary": {
+    "legacy_accepted": 9,
+    "mutation_total": 9,
+    "strict_rejected": 9,
+    "valid_passed": 5,
+    "valid_total": 5
+  },
+  "task_key": "theme-siteadapt-1229-1912-19",
+  "valid_cases": [
+    {
+      "case": "empty",
+      "file_count": 0,
+      "manifest_sha256": "7b43e0a61a3b1726cfdf15b532a3304b91e47f0c7242b91525ec8404b0b667ab",
+      "pack_skipped": 0,
+      "status": "PASS",
+      "strict_bytes": 0,
+      "strict_files": 0,
+      "strict_unpack": "PASS",
+      "total_bytes": 0
+    },
+    {
+      "case": "nested",
+      "file_count": 3,
+      "manifest_sha256": "34e62f7512706082bf5d29274725ae9cd11fc42192afb39324ed537f347ce3df",
+      "pack_skipped": 0,
+      "status": "PASS",
+      "strict_bytes": 261,
+      "strict_files": 3,
+      "strict_unpack": "PASS",
+      "total_bytes": 261
+    },
+    {
+      "case": "unicode",
+      "file_count": 1,
+      "manifest_sha256": "9d4eebc59840fc8012796a1a735c4dca0cb7c0b422df46f22d99d4d6281e5ca3",
+      "pack_skipped": 0,
+      "status": "PASS",
+      "strict_bytes": 6,
+      "strict_files": 1,
+      "strict_unpack": "PASS",
+      "total_bytes": 6
+    },
+    {
+      "case": "large_skip",
+      "file_count": 1,
+      "manifest_sha256": "15a6ebe83f9275046acbbddd9e747751b56710697a7692213a384b8c950b8142",
+      "pack_skipped": 1,
+      "status": "PASS",
+      "strict_bytes": 3,
+      "strict_files": 1,
+      "strict_unpack": "PASS",
+      "total_bytes": 3
+    },
+    {
+      "case": "delta",
+      "file_count": 2,
+      "manifest_sha256": "913c6bfab01b5ed53ba8c55ae18d9ef7b63d1ef419ed73493dbbd65cd71e9f83",
+      "pack_skipped": 0,
+      "status": "PASS",
+      "strict_bytes": 8,
+      "strict_files": 2,
+      "strict_unpack": "PASS",
+      "total_bytes": 8
+    }
+  ]
+}

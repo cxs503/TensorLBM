@@ -1,0 +1,19 @@
+{
+  "ratio_mean": 1.9473164082207381,
+  "ratio_spread": 0.0,
+  "reasons": [],
+  "soft_over_hard_cd_ratios": [
+    1.9473164082207381
+  ],
+  "thresholds": {
+    "geometry_Cb_max": 0.68,
+    "geometry_Cb_min": 0.55,
+    "geometry_L_over_B_max": 8.9,
+    "geometry_L_over_B_min": 8.3,
+    "max_repeat_ratio_spread": 0.1,
+    "max_tail_cv": 0.05,
+    "ratio_max": 2.08,
+    "ratio_min": 1.8
+  },
+  "verdict": "PASS"
+}

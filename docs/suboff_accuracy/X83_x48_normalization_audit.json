@@ -1,0 +1,1200 @@
+{
+  "schema": "suboff-x48-normalization-contract-audit/v1",
+  "source_generated_at": "2026-12-29T16:37:33.899514+00:00",
+  "pinned_files": [
+    {
+      "path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+      "expected_sha256": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+      "actual_sha256": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+      "pass": true
+    },
+    {
+      "path": "tools/suboff_accuracy/x48_fast_force_ct.py",
+      "expected_sha256": "954257f7883074ea2979c2dd6cd42a16f6907ac68f6a6ed7abd8f188fa8617f9",
+      "actual_sha256": "954257f7883074ea2979c2dd6cd42a16f6907ac68f6a6ed7abd8f188fa8617f9",
+      "pass": true
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+      "expected_sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+      "actual_sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+      "pass": true
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+      "expected_sha256": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f",
+      "actual_sha256": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f",
+      "pass": true
+    },
+    {
+      "path": "src/tensorlbm/suboff_fast_cpu.py",
+      "expected_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+      "actual_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+      "pass": true
+    },
+    {
+      "path": "src/tensorlbm/suboff_cad.py",
+      "expected_sha256": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+      "actual_sha256": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+      "pass": true
+    }
+  ],
+  "contract": {
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "re": 1000.0,
+    "eps": 0.5,
+    "r_over_l_float32": 0.058343056589365005,
+    "case_lengths": {
+      "L12_uniform": 12.0,
+      "L12_rest": 12.0,
+      "L20_uniform": 20.0,
+      "L20_rest": 20.0
+    },
+    "reference": {
+      "wsa_m2": 5.998,
+      "length_m": 4.356,
+      "ct_ref": 0.0031420662705313055,
+      "sources": {
+        "wsa_m2": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/reference_recomputation_paths/conventions/WSA_m2",
+          "sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414"
+        },
+        "length_m": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/reference_recomputation_paths/conventions/L_max_m",
+          "sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414"
+        },
+        "ct_ref": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+          "pointer": "/criteria/M1_primary_anchor_error/per_anchor/0/CT_ref_S0",
+          "sha256": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f"
+        }
+      }
+    }
+  },
+  "baseline": {
+    "n_cases": 4,
+    "all_pass": true,
+    "max_ct_decimal_rel_err": 2.0760260794581854e-16,
+    "max_cd_decimal_rel_err": 1.208368785358984e-16,
+    "max_area_ratio_decimal_rel_err": 1.9147051187553185e-16,
+    "max_rerun_ct_rel_err": 0.0,
+    "cases": [
+      {
+        "name": "L12_uniform",
+        "saved_x48_integrity_pass": true,
+        "rerun_x48_integrity_pass": true,
+        "x83_contract_pass": true,
+        "saved_ct_tail": 4.2782623421182056,
+        "decimal_ct_tail": "4.27826234211820606868956318772924308102700900300100033344449",
+        "ct_decimal_rel_err": 2.0760260794581854e-16,
+        "saved_cd_tail": 3.6891735372708423,
+        "decimal_cd_tail": "3.68917353727084251432460938151469061340439098447196289097795",
+        "cd_decimal_rel_err": 0.0,
+        "saved_area_ratio": 1.159680426766575,
+        "decimal_area_ratio": "1.15968042676657509215215536566220935919973324441480493497833",
+        "area_ratio_decimal_rel_err": 0.0,
+        "rerun_ct_tail": 4.2782623421182056,
+        "rerun_ct_rel_err": 0.0
+      },
+      {
+        "name": "L12_rest",
+        "saved_x48_integrity_pass": true,
+        "rerun_x48_integrity_pass": true,
+        "x83_contract_pass": true,
+        "saved_ct_tail": 4.2619568681456315,
+        "decimal_ct_tail": "4.26195686814563187729243081027009003001000333444481493831278",
+        "ct_decimal_rel_err": 0.0,
+        "saved_cd_tail": 3.6751132206558275,
+        "decimal_cd_tail": "3.67511322065582714379503170232900790926708614517443716949638",
+        "cd_decimal_rel_err": 1.208368785358984e-16,
+        "saved_area_ratio": 1.159680426766575,
+        "decimal_area_ratio": "1.15968042676657509215215536566220935919973324441480493497833",
+        "area_ratio_decimal_rel_err": 0.0,
+        "rerun_ct_tail": 4.2619568681456315,
+        "rerun_ct_rel_err": 0.0
+      },
+      {
+        "name": "L20_uniform",
+        "saved_x48_integrity_pass": true,
+        "rerun_x48_integrity_pass": true,
+        "x83_contract_pass": true,
+        "saved_ct_tail": 2.3186087300046676,
+        "decimal_ct_tail": "2.31860873000466822274091363787929309769923307769256418806270",
+        "ct_decimal_rel_err": 1.9153262217259425e-16,
+        "saved_cd_tail": 1.9993514389730809,
+        "decimal_cd_tail": "1.99935143897308068314811746110077790826903061219617677518493",
+        "cd_decimal_rel_err": 1.110583165104176e-16,
+        "saved_area_ratio": 1.1596804267665748,
+        "decimal_area_ratio": "1.15968042676657509215215536566220935919973324441480493497833",
+        "area_ratio_decimal_rel_err": 1.9147051187553185e-16,
+        "rerun_ct_tail": 2.3186087300046676,
+        "rerun_ct_rel_err": 0.0
+      },
+      {
+        "name": "L20_rest",
+        "saved_x48_integrity_pass": true,
+        "rerun_x48_integrity_pass": true,
+        "x83_contract_pass": true,
+        "saved_ct_tail": 2.2918253626252914,
+        "decimal_ct_tail": "2.29182536262529176392130710236745581860620206735578526175393",
+        "ct_decimal_rel_err": 1.9377096400633134e-16,
+        "saved_cd_tail": 1.9762559664953276,
+        "decimal_cd_tail": "1.97625596649532753628533222259041078490862415646340519450209",
+        "cd_decimal_rel_err": 0.0,
+        "saved_area_ratio": 1.1596804267665748,
+        "decimal_area_ratio": "1.15968042676657509215215536566220935919973324441480493497833",
+        "area_ratio_decimal_rel_err": 1.9147051187553185e-16,
+        "rerun_ct_tail": 2.2918253626252914,
+        "rerun_ct_rel_err": 0.0
+      }
+    ]
+  },
+  "mutations": [
+    {
+      "mutation_id": "u_in_x2",
+      "severity": "high",
+      "description": "Double SRES u_in; C_T must fall by 75%, but X48 has no independent u_in check.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "u_in_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": -75.0,
+          "cd_tail_rel_drift_pct": -75.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -102120.5945489521,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "u_in_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": -75.0,
+          "cd_tail_rel_drift_pct": -75.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -101731.38870711086,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "u_in_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": -75.0,
+          "cd_tail_rel_drift_pct": -75.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -55344.362523883145,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "u_in_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": -75.0,
+          "cd_tail_rel_drift_pct": -75.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -54705.0531075628,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "rho0_x2",
+      "severity": "high",
+      "description": "Double the rho0 argument; C_T must fall by 50%, but X48 does not bind rho0 to production defaults.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "rho0_matches_production_default",
+            "embedded_rho0_matches_argument"
+          ],
+          "ct_tail_rel_drift_pct": -50.0,
+          "cd_tail_rel_drift_pct": -50.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -68080.39636596806,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "rho0_matches_production_default",
+            "embedded_rho0_matches_argument"
+          ],
+          "ct_tail_rel_drift_pct": -50.0,
+          "cd_tail_rel_drift_pct": -50.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -67820.92580474057,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "rho0_matches_production_default",
+            "embedded_rho0_matches_argument"
+          ],
+          "ct_tail_rel_drift_pct": -50.0,
+          "cd_tail_rel_drift_pct": -50.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -36896.24168258876,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "rho0_matches_production_default",
+            "embedded_rho0_matches_argument"
+          ],
+          "ct_tail_rel_drift_pct": -50.0,
+          "cd_tail_rel_drift_pct": -50.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -36470.03540504187,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "r_over_l_x2",
+      "severity": "high",
+      "description": "Double SRES r_over_l; C_D halves and the piDL/WSA area ratio doubles while X48 remains internally consistent.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "r_over_l_matches_float32_geometry"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": -50.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 100.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "r_over_l_matches_float32_geometry"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": -50.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 100.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "r_over_l_matches_float32_geometry"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": -50.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 100.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "r_over_l_matches_float32_geometry"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": -50.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 100.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "L_plus_0p01",
+      "severity": "high",
+      "description": "Increase L by 0.01 without changing the rounded grid; C_T drifts although all X48 checks pass.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "L_matches_frozen_case"
+          ],
+          "ct_tail_rel_drift_pct": -0.1664585645739458,
+          "cd_tail_rel_drift_pct": -0.1664585645739125,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -226.65130109409802,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "L_matches_frozen_case"
+          ],
+          "ct_tail_rel_drift_pct": -0.1664585645739347,
+          "cd_tail_rel_drift_pct": -0.1664585645739347,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -225.78747915066197,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "L_matches_frozen_case"
+          ],
+          "ct_tail_rel_drift_pct": -0.09992504996877427,
+          "cd_tail_rel_drift_pct": -0.09992504996878537,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 2.220446049250313e-14,
+          "anchor_error_drift_pp": -73.7371758758527,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "L_matches_frozen_case"
+          ],
+          "ct_tail_rel_drift_pct": -0.09992504996879648,
+          "cd_tail_rel_drift_pct": -0.09992504996879648,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 2.220446049250313e-14,
+          "anchor_error_drift_pp": -72.88540220425057,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "L_string_plus_0p01",
+      "severity": "medium",
+      "description": "Use a numeric string for drifted L; X48 coerces it, while the contract requires a strict finite number.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "L_is_strict_finite_number",
+            "L_matches_frozen_case"
+          ],
+          "ct_tail_rel_drift_pct": -0.1664585645739458,
+          "cd_tail_rel_drift_pct": -0.1664585645739125,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -226.65130109409802,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "L_is_strict_finite_number",
+            "L_matches_frozen_case"
+          ],
+          "ct_tail_rel_drift_pct": -0.1664585645739347,
+          "cd_tail_rel_drift_pct": -0.1664585645739347,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -225.78747915066197,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "L_is_strict_finite_number",
+            "L_matches_frozen_case"
+          ],
+          "ct_tail_rel_drift_pct": -0.09992504996877427,
+          "cd_tail_rel_drift_pct": -0.09992504996878537,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 2.220446049250313e-14,
+          "anchor_error_drift_pp": -73.7371758758527,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "L_is_strict_finite_number",
+            "L_matches_frozen_case"
+          ],
+          "ct_tail_rel_drift_pct": -0.09992504996879648,
+          "cd_tail_rel_drift_pct": -0.09992504996879648,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 2.220446049250313e-14,
+          "anchor_error_drift_pp": -72.88540220425057,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "wsa_plus_1pct",
+      "severity": "high",
+      "description": "Increase frozen WSA by 1%; C_T falls by 0.990099%, but X48 does not pin reference values.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_wsa_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": -0.9900990099010132,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": -0.9900990099010132,
+          "anchor_error_drift_pp": -1348.126660712267,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_wsa_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": -0.9900990099010021,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": -0.9900990099010132,
+          "anchor_error_drift_pp": -1342.9886297968624,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_wsa_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": -0.9900990099009799,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": -0.9900990099010021,
+          "anchor_error_drift_pp": -730.6186471799738,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_wsa_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": -0.9900990099010021,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": -0.9900990099010021,
+          "anchor_error_drift_pp": -722.1789189117262,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "reference_length_plus_1pct",
+      "severity": "high",
+      "description": "Increase reference length by 1%; scaled WSA and C_T drift without an X48 identity failure.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_length_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": 2.010000000000023,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 2.010000000000023,
+          "anchor_error_drift_pp": 2736.831933911919,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_length_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": 2.010000000000023,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 2.010000000000023,
+          "anchor_error_drift_pp": 2726.4012173505907,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_length_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": 2.010000000000023,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 2.0100000000000007,
+          "anchor_error_drift_pp": 1483.2289156400802,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_length_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": 2.010000000000023,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 2.0100000000000007,
+          "anchor_error_drift_pp": 1466.0954232826916,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "ct_ref_plus_1pct",
+      "severity": "medium",
+      "description": "Change the experimental C_T reference; integrity stays PASS while the anchor error changes.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 0,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_ct_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -1348.126660712267,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_ct_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -1342.9886297968624,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_ct_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -730.6186471799738,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_ct_matches_pinned_source"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -722.1789189117262,
+          "material_coefficient_drift": false
+        }
+      ]
+    },
+    {
+      "mutation_id": "source_hash_zero",
+      "severity": "medium",
+      "description": "Replace the WSA source hash with zeros; X48 records but never validates source identity.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 0,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_sources_match_pinned_identity"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_sources_match_pinned_identity"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_sources_match_pinned_identity"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_sources_match_pinned_identity"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        }
+      ]
+    },
+    {
+      "mutation_id": "source_path_swap",
+      "severity": "medium",
+      "description": "Point the WSA source at the verdict file; X48 accepts the impossible provenance triple.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 0,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_sources_match_pinned_identity"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_sources_match_pinned_identity"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_sources_match_pinned_identity"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "reference_sources_match_pinned_identity"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        }
+      ]
+    },
+    {
+      "mutation_id": "u_in_string_x2",
+      "severity": "medium",
+      "description": "Encode doubled u_in as a numeric string; X48 coerces it and reports a false coefficient pass.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "u_in_is_strict_finite_number",
+            "u_in_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": -75.0,
+          "cd_tail_rel_drift_pct": -75.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -102120.5945489521,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "u_in_is_strict_finite_number",
+            "u_in_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": -75.0,
+          "cd_tail_rel_drift_pct": -75.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -101731.38870711086,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "u_in_is_strict_finite_number",
+            "u_in_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": -75.0,
+          "cd_tail_rel_drift_pct": -75.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -55344.362523883145,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "u_in_is_strict_finite_number",
+            "u_in_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": -75.0,
+          "cd_tail_rel_drift_pct": -75.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": -54705.0531075628,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "r_over_l_plus_1ppm",
+      "severity": "medium",
+      "description": "Perturb r_over_l by 1 ppm; the area-ratio identity still passes because both sides use the drifted input.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 4,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "r_over_l_matches_float32_geometry"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": -9.999990001618997e-05,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 9.999999999177334e-05,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "r_over_l_matches_float32_geometry"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": -9.999990003839443e-05,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 9.999999999177334e-05,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "r_over_l_matches_float32_geometry"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": -9.999990000508774e-05,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 9.999999999177334e-05,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": true
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "r_over_l_matches_float32_geometry"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": -9.999990000508774e-05,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 9.999999999177334e-05,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": true
+        }
+      ]
+    },
+    {
+      "mutation_id": "tau_plus_0p01",
+      "severity": "medium",
+      "description": "Break tau = 0.5 + 3 u_in L / Re bookkeeping; X48 does not inspect tau.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 0,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "tau_matches_production_bookkeeping"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "tau_matches_production_bookkeeping"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "tau_matches_production_bookkeeping"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "tau_matches_production_bookkeeping"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        }
+      ]
+    },
+    {
+      "mutation_id": "re_x2",
+      "severity": "medium",
+      "description": "Double the resolved Reynolds number; X48 accepts metadata inconsistent with the pinned production run.",
+      "n_cases": 4,
+      "x48_false_pass_cases": 4,
+      "coefficient_drift_cases": 0,
+      "x83_reject_cases": 4,
+      "x83_crash_cases": 0,
+      "cases": [
+        {
+          "name": "L12_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "re_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L12_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "re_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_uniform",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "re_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        },
+        {
+          "name": "L20_rest",
+          "x48_integrity_pass": true,
+          "x48_error": null,
+          "x83_contract_pass": false,
+          "x83_error": null,
+          "x83_failed_checks": [
+            "re_matches_production_default"
+          ],
+          "ct_tail_rel_drift_pct": 0.0,
+          "cd_tail_rel_drift_pct": 0.0,
+          "area_ratio_pi_dl_over_wsa_rel_drift_pct": 0.0,
+          "anchor_error_drift_pp": 0.0,
+          "material_coefficient_drift": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "n_mutations": 14,
+    "x48_false_pass_mutations": 14,
+    "coefficient_drift_mutations": 9,
+    "x83_reject_mutations": 14,
+    "x83_crash_cases": 0,
+    "expectations_met": true
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "physical_accuracy_claim": false,
+    "stationarity_assessed": false,
+    "original_stdout_text_available": false,
+    "stdout_reconstruction": "embedded .7e fx rows formatted to the documented .6e stdout precision",
+    "note": "This is a deterministic audit of archived real X48 evidence. It does not validate the solver, geometry, stationarity, or agreement with the experiment."
+  },
+  "limitations": [
+    "The original SRES/stdout and fx text files are not embedded in X48 evidence; the audit uses its pinned JSON, embedded SRES payload, and embedded raw_fx rows.",
+    "The stdout cross-check is reconstructed from the embedded fx rows, so it is not an independent recovery of the original stdout bytes.",
+    "Coordinated replacement of the entire pinned evidence JSON is outside the gate unless the pinned hash is updated by a reviewed audit.",
+    "No pressure/friction decomposition or physical-accuracy conclusion is made."
+  ]
+}

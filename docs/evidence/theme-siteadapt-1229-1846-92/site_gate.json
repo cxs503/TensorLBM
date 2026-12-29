@@ -1,0 +1,14 @@
+{
+  "tools/theme-siteadapt-1229-1820-70_retest_gate.py": [],
+  "tools/theme-siteadapt-1229-1846-92_retest_semantic_audit.py": [],
+  "tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py": [],
+  "docs/theme-siteadapt-1229-1846-92_retest_semantic_audit.md": [],
+  "docs/evidence/theme-siteadapt-1229-1846-92/semantic_audit.json": [],
+  "docs/evidence/theme-siteadapt-1229-1846-92/semantic_audit.md": [],
+  "docs/evidence/theme-siteadapt-1229-1846-92/pytest.txt": [],
+  "docs/evidence/theme-siteadapt-1229-1846-92/pytest_rc.txt": [],
+  "docs/evidence/theme-siteadapt-1229-1846-92/related_tests.txt": [],
+  "docs/evidence/theme-siteadapt-1229-1846-92/related_tests_rc.txt": [],
+  "docs/evidence/theme-siteadapt-1229-1846-92/summary.json": [],
+  "docs/evidence/theme-siteadapt-1229-1846-92/validation.txt": []
+}

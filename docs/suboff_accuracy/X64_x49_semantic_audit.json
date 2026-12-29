@@ -1,0 +1,511 @@
+{
+  "baseline": {
+    "x49": {
+      "all_checks_pass": true,
+      "build_accepted": true,
+      "cli_rc": 0,
+      "error": null,
+      "overall": "FAIL",
+      "reproduction_all_pass": true,
+      "silent_accept": true
+    },
+    "x64": {
+      "errors": [],
+      "expected_runs": [
+        "S0-A1",
+        "S0-A3",
+        "S0-A5",
+        "S0-A1-G0"
+      ],
+      "n_checks": 8,
+      "ok": true,
+      "stage": "x49",
+      "x49": {
+        "all_checks_pass": true,
+        "max_C_T_relative_difference": 0.0,
+        "max_stationarity_relative_difference": 0.0,
+        "n_primary": 3,
+        "n_runs": 4,
+        "n_stationary": 0,
+        "overall": "FAIL",
+        "overall_without_S1": "FAIL",
+        "reproduction_all_pass": true
+      },
+      "x49_built": true
+    }
+  },
+  "findings": [
+    {
+      "claim": "X49 accepts duplicate or missing run identities and can emit a three-row primary set with only two unique anchors.",
+      "evidence": "M01/M02/M03",
+      "severity": "critical"
+    },
+    {
+      "claim": "X49 coerces string 'false' gate values to True and accepts infinite or weakened M1 thresholds.",
+      "evidence": "M08/M09/M10/M11/M16",
+      "severity": "critical"
+    },
+    {
+      "claim": "X49 ignores extra published/control/artifact rows and accepts duplicate JSON keys.",
+      "evidence": "M04/M05/M06/M07/M12",
+      "severity": "high"
+    },
+    {
+      "claim": "X49 main() returns 0 when reproduction_all_pass is true even if all_checks_pass is false.",
+      "evidence": "M03: all_checks_pass=false, cli_rc=0",
+      "severity": "critical"
+    }
+  ],
+  "generated_utc": "2026-12-29T18:54:21.013912+00:00",
+  "limitations": [
+    "Same-agent implementation and execution; independent review remains pending.",
+    "No solver step, field solution, remote compute, or physical-accuracy claim.",
+    "X49 is not modified; X64 is a scoped fail-closed auditor for the frozen four-run benchmark.",
+    "Hash equality detects changes relative to the recorded source hashes but cannot detect a coordinated rewrite of both data and auditor.",
+    "The semantic validator intentionally freezes the current run, anchor, grid, and core threshold contract; future benchmark extensions require a reviewed update."
+  ],
+  "mutations": [
+    {
+      "description": "Replace the second primary spec with a copy of the first.",
+      "id": "M01_duplicate_primary_id",
+      "severity": "high",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case run ids are not unique across primary and diagnostics",
+          "case primary run set/order does not match the frozen benchmark"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Replace the diagnostic spec with a copy of the first primary spec.",
+      "id": "M02_cross_role_duplicate_id",
+      "severity": "high",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case run ids are not unique across primary and diagnostics",
+          "case diagnostic run set/order does not match the frozen benchmark"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Remove the second primary anchor from the declared run set.",
+      "id": "M03_missing_primary_anchor",
+      "severity": "critical",
+      "x49": {
+        "all_checks_pass": false,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case primary run set/order does not match the frozen benchmark"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Append an undeclared row to the published results.",
+      "id": "M04_extra_published_row",
+      "severity": "high",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "published solver run set does not match the frozen benchmark",
+          "published n_solver_runs does not match solver_runs length"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Append an exact duplicate published run row.",
+      "id": "M05_duplicate_published_row",
+      "severity": "high",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "published solver run ids are not unique",
+          "published solver run set does not match the frozen benchmark",
+          "published n_solver_runs does not match solver_runs length"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Add an undeclared X46 control row.",
+      "id": "M06_extra_x46_control_row",
+      "severity": "high",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "X46 control run set does not match the frozen benchmark"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Add an undeclared solver artifact beside the frozen runs.",
+      "id": "M07_extra_solver_artifact",
+      "severity": "high",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "solver artifact set does not match the frozen benchmark"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Replace the G1 boolean pass value with the string 'false'.",
+      "id": "M08_string_false_g1",
+      "severity": "critical",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "published verdict.criteria.G1_geometry.pass must be a JSON boolean"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Replace the G2 boolean pass value with the string 'false'.",
+      "id": "M09_string_false_g2",
+      "severity": "critical",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "published verdict.criteria.G2_reference_spread.pass must be a JSON boolean"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Set the M1 pass threshold to positive infinity.",
+      "id": "M10_infinite_m1_threshold",
+      "severity": "critical",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case.predeclared_thresholds contains a non-finite number",
+          "case.predeclared_thresholds.M1_pass_pct must be a finite number"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Raise the M1 pass threshold from 5% to 100000%.",
+      "id": "M11_weakened_m1_threshold",
+      "severity": "critical",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case.predeclared_thresholds.M1_pass_pct mismatch: got=100000.0, expected=5.0"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Insert a duplicate case_id key in the raw case JSON.",
+      "id": "M12_duplicate_case_json_key",
+      "severity": "high",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "benchmarks/LBM-SUBOFF-BENCH/case.json: strict JSON parse failed (DuplicateKeyError: duplicate JSON key 'case_id')"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Append a duplicate anchor identifier to the case.",
+      "id": "M13_duplicate_anchor_id",
+      "severity": "high",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case anchor ids are not unique"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Append an undeclared anchor identifier to the case.",
+      "id": "M14_extra_anchor_id",
+      "severity": "medium",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case anchor set does not match the frozen benchmark"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Add an undeclared grid identifier to the case.",
+      "id": "M15_extra_grid_id",
+      "severity": "medium",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case grid set does not match the frozen benchmark"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    },
+    {
+      "description": "Set the strict M1 threshold to positive infinity.",
+      "id": "M16_infinite_strict_threshold",
+      "severity": "critical",
+      "x49": {
+        "all_checks_pass": true,
+        "build_accepted": true,
+        "cli_rc": 0,
+        "error": null,
+        "overall": "FAIL",
+        "reproduction_all_pass": true,
+        "silent_accept": true
+      },
+      "x64": {
+        "crash": false,
+        "errors": [
+          "case.predeclared_thresholds contains a non-finite number",
+          "case.predeclared_thresholds.M1_strict_band_pct must be a finite number"
+        ],
+        "n_checks": 8,
+        "rejected": true
+      }
+    }
+  ],
+  "preregistration": {
+    "mutation_ids": [
+      "M01_duplicate_primary_id",
+      "M02_cross_role_duplicate_id",
+      "M03_missing_primary_anchor",
+      "M04_extra_published_row",
+      "M05_duplicate_published_row",
+      "M06_extra_x46_control_row",
+      "M07_extra_solver_artifact",
+      "M08_string_false_g1",
+      "M09_string_false_g2",
+      "M10_infinite_m1_threshold",
+      "M11_weakened_m1_threshold",
+      "M12_duplicate_case_json_key",
+      "M13_duplicate_anchor_id",
+      "M14_extra_anchor_id",
+      "M15_extra_grid_id",
+      "M16_infinite_strict_threshold"
+    ],
+    "prediction_sha256": "acddb5156178be817b9f7e5a9d9827ac87cffc51c42bc08f8e44a036524542dc",
+    "predictions": {
+      "baseline_ct_max_rel_diff": 0.0,
+      "baseline_primary_runs": 3,
+      "baseline_runs": 4,
+      "crashes": 0,
+      "x49_missing_primary_all_checks_pass": false,
+      "x49_missing_primary_cli_rc": 0,
+      "x49_silent_accepts": 16,
+      "x64_baseline_accept": true,
+      "x64_rejects": 16
+    }
+  },
+  "review": {
+    "checks_not_run": [
+      "No solver step, field solution, physical-accuracy validation, or remote compute.",
+      "No full G1/G2 recomputation and no independent external reproduction.",
+      "No disk-full, permission-denied, concurrent-writer, or resource-exhaustion fault injection."
+    ],
+    "disposition": "Request changes to X49 before production use; X64 scoped evidence is pending independent review.",
+    "independence_limitations": [
+      "Same-agent implementation and execution; no second model or external reviewer.",
+      "The auditor and X49 share the same repository inputs and Python runtime."
+    ],
+    "overstated_claims": "X64 PASS means the scoped auditor detected all predeclared mutations; it does not mean X49 is fixed, production-integrated, or physically validated.",
+    "remediation": [
+      "Reject duplicate/unsafe run IDs and require exact declared/published/control/artifact set equality.",
+      "Parse JSON with duplicate-key rejection and require JSON booleans plus finite frozen thresholds.",
+      "Return nonzero whenever all_checks_pass is false, not only when reproduction_all_pass is false.",
+      "Add the X64 mutation catalogue to the X49 regression suite before integrating the updater."
+    ],
+    "reviewed_x49_tool_sha256": "62011eecf47059e11b2c92b0b5e3b678c4c17fd184427cd021933fceb2db2557",
+    "scope_and_checks": [
+      "Read the X49 contract, implementation, tests, frozen case, published results/verdict, X46 control, and four raw artifacts.",
+      "Reconstructed the X49 build and main() return-code path independently.",
+      "Ran the untouched baseline and all 16 predeclared mutations through the real X49 builder/CLI and the independent X64 validator.",
+      "Checked duplicate identities, missing/extra sets, duplicate JSON keys, boolean coercion, finite/frozen thresholds, and fail-closed CLI behaviour."
+    ]
+  },
+  "schema": "suboff-accuracy/x64/x49-semantic-audit/v1",
+  "scope": "X49 input identity, set completeness, JSON/types/thresholds, and CLI fail-closed behaviour",
+  "semantic_sha256": "9fef0028dbf183e6c8d77dac88950f2c8b2fb52cb9d51255a6b7afed1950fe40",
+  "source_commit": "e16423ac01c396148ad767d7d43c20f72ec52175",
+  "source_hashes": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "benchmarks/LBM-SUBOFF-BENCH/results.json": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "benchmarks/LBM-SUBOFF-BENCH/verdict.json": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f",
+    "benchmarks/pending/suboff_highre_resistance/refs_lock.json": "fe31e9dc414425fa929593444a2d82f57fbf25a9cec764938137c644b08afc3c",
+    "docs/suboff_accuracy/X46_bench_stationarity.json": "eef5037c9656dfc416002603683e824bba4541dd2ac6123751b983fe0c95889b",
+    "tools/suboff_accuracy/x49_bench_update.py": "62011eecf47059e11b2c92b0b5e3b678c4c17fd184427cd021933fceb2db2557"
+  },
+  "summary": {
+    "n_critical": 6,
+    "n_mutations": 16,
+    "n_x49_silent_accepts": 16,
+    "n_x64_crashes": 0,
+    "n_x64_rejects": 16,
+    "predictions_match": true
+  },
+  "verdict": "PASS"
+}

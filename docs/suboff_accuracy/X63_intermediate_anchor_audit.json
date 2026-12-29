@@ -1,0 +1,395 @@
+{
+  "schema": "suboff-x63-intermediate-anchor-audit/v1",
+  "generated_at": "2026-12-29T18:39:25.003397+00:00",
+  "scope": {
+    "configuration": "AFF-1 / S0 bare hull",
+    "n_points": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "ct_normalization": "C_T = R_T / (0.5 rho V^2 S_wetted), WSA from results.conventions"
+  },
+  "sources": {
+    "case": {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+      "sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414"
+    },
+    "results": {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+      "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+    },
+    "x10_prereg_snapshot": {
+      "path": "docs/suboff_accuracy/X63_x10_prereg_snapshot.json",
+      "sha256": "b5859e29c395cb6d677c10ec10df4254462ac839b5b8d3391767a6a706f8691c",
+      "source_sha256": "0c5779d2bd1553fa474ecf44bd6146d4d12ee246c3b32cd54427541f6eab7f0c"
+    }
+  },
+  "conventions": {
+    "rho_kg_m3": 1000.0,
+    "nu_m2_s": 1.139e-06,
+    "kn_to_ms": 0.514444,
+    "WSA_m2": 5.998,
+    "L_max_m": 4.356
+  },
+  "rows": [
+    {
+      "speed_kn": 5.92,
+      "stored": {
+        "V_ms": 3.04550848,
+        "RT_N": 87.4,
+        "Re": 11647265.09120281,
+        "CT": 0.0031420662705313055
+      },
+      "recomputed": {
+        "V_ms": 3.04550848,
+        "Re": 11647265.09120281,
+        "CT": 0.0031420662705313055
+      },
+      "reproduction_rel_error": {
+        "V_ms": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "p1_p2_rel_error": {
+        "V_ms": 0.0,
+        "RT_N": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "ITTC1957_CF": 0.00292208264136114,
+      "ITTC1957_CT_1p075": 0.0031412388394632253,
+      "CT_minus_CF_pct_of_CT": 7.001240910586129,
+      "CT_minus_CF_pct_of_CF": 7.528316484153052,
+      "CT_vs_ITTC_CT_pct": 0.026340915491214714,
+      "reproduced": true
+    },
+    {
+      "speed_kn": 10.0,
+      "stored": {
+        "V_ms": 5.14444,
+        "RT_N": 242.2,
+        "Re": 19674434.275680423,
+        "CT": 0.0030515568154928377
+      },
+      "recomputed": {
+        "V_ms": 5.14444,
+        "Re": 19674434.275680423,
+        "CT": 0.0030515568154928377
+      },
+      "reproduction_rel_error": {
+        "V_ms": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "p1_p2_rel_error": {
+        "V_ms": 0.0,
+        "RT_N": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "ITTC1957_CF": 0.0026761436818346076,
+      "ITTC1957_CT_1p075": 0.002876854457972203,
+      "CT_minus_CF_pct_of_CT": 12.30234782954875,
+      "CT_minus_CF_pct_of_CF": 14.028138182807465,
+      "CT_vs_ITTC_CT_pct": 6.07268668168137,
+      "reproduced": true
+    },
+    {
+      "speed_kn": 11.84,
+      "stored": {
+        "V_ms": 6.09101696,
+        "RT_N": 332.9,
+        "Re": 23294530.18240562,
+        "CT": 0.002991973287928694
+      },
+      "recomputed": {
+        "V_ms": 6.09101696,
+        "Re": 23294530.18240562,
+        "CT": 0.002991973287928694
+      },
+      "reproduction_rel_error": {
+        "V_ms": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "p1_p2_rel_error": {
+        "V_ms": 0.0,
+        "RT_N": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "ITTC1957_CF": 0.0026034963544291252,
+      "ITTC1957_CT_1p075": 0.0027987585810113095,
+      "CT_minus_CF_pct_of_CT": 12.983970647963458,
+      "CT_minus_CF_pct_of_CF": 14.921355001657036,
+      "CT_vs_ITTC_CT_pct": 6.903586048053061,
+      "reproduced": true
+    },
+    {
+      "speed_kn": 13.92,
+      "stored": {
+        "V_ms": 7.16106048,
+        "RT_N": 451.5,
+        "Re": 27386812.511747144,
+        "CT": 0.002935800942613005
+      },
+      "recomputed": {
+        "V_ms": 7.16106048,
+        "Re": 27386812.511747144,
+        "CT": 0.002935800942613005
+      },
+      "reproduction_rel_error": {
+        "V_ms": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "p1_p2_rel_error": {
+        "V_ms": 0.0,
+        "RT_N": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "ITTC1957_CF": 0.002536623993604796,
+      "ITTC1957_CT_1p075": 0.0027268707931251556,
+      "CT_minus_CF_pct_of_CT": 13.596866981482819,
+      "CT_minus_CF_pct_of_CF": 15.7365439266755,
+      "CT_vs_ITTC_CT_pct": 7.661901327140009,
+      "reproduced": true
+    },
+    {
+      "speed_kn": 16.0,
+      "stored": {
+        "V_ms": 8.231104,
+        "RT_N": 576.9,
+        "Re": 31479094.841088675,
+        "CT": 0.002839277854784622
+      },
+      "recomputed": {
+        "V_ms": 8.231104,
+        "Re": 31479094.841088675,
+        "CT": 0.002839277854784622
+      },
+      "reproduction_rel_error": {
+        "V_ms": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "p1_p2_rel_error": {
+        "V_ms": 0.0,
+        "RT_N": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "ITTC1957_CF": 0.002481122913231741,
+      "ITTC1957_CT_1p075": 0.0026672071317241216,
+      "CT_minus_CF_pct_of_CT": 12.614297010394182,
+      "CT_minus_CF_pct_of_CF": 14.435195436826323,
+      "CT_vs_ITTC_CT_pct": 6.451344592396587,
+      "reproduced": true
+    },
+    {
+      "speed_kn": 17.99,
+      "stored": {
+        "V_ms": 9.25484756,
+        "RT_N": 697.0,
+        "Re": 35394307.26194908,
+        "CT": 0.0027134246929704847
+      },
+      "recomputed": {
+        "V_ms": 9.25484756,
+        "Re": 35394307.26194908,
+        "CT": 0.0027134246929704847
+      },
+      "reproduction_rel_error": {
+        "V_ms": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "p1_p2_rel_error": {
+        "V_ms": 0.0,
+        "RT_N": 0.0,
+        "Re": 0.0,
+        "CT": 0.0
+      },
+      "ITTC1957_CF": 0.002435803421370228,
+      "ITTC1957_CT_1p075": 0.002618488677972995,
+      "CT_minus_CF_pct_of_CT": 10.231397698984399,
+      "CT_minus_CF_pct_of_CF": 11.397523673896663,
+      "CT_vs_ITTC_CT_pct": 3.6256034175782976,
+      "reproduced": true
+    }
+  ],
+  "x10_re_estimates": {
+    "5.92": 2700000.0,
+    "17.99": 8199999.999999999
+  },
+  "x10_re_estimate_abs_rel_error_pct": {
+    "5.92": 76.81859235745125,
+    "17.99": 76.83243257365437
+  },
+  "predictions": [
+    {
+      "id": "X10-P1",
+      "statement": "C_T_exp > C_F_ITTC at all six speeds",
+      "status": "PASS",
+      "evidence": {
+        "values": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "X10-P2",
+      "statement": "(C_T-C_F)/C_T decreases monotonically with Re",
+      "status": "FAIL",
+      "evidence": {
+        "values_pct": [
+          7.001240910586129,
+          12.30234782954875,
+          12.983970647963458,
+          13.596866981482819,
+          12.614297010394182,
+          10.231397698984399
+        ],
+        "monotonic_increasing": false
+      }
+    },
+    {
+      "id": "X10-P3",
+      "statement": "lowest-speed (C_T-C_F)/C_T lies in the predicted 5-8% band",
+      "status": "PASS",
+      "evidence": {
+        "value_pct": 7.001240910586129,
+        "band_pct": [
+          5.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "id": "X10-P4",
+      "statement": "highest-speed (C_T-C_F)/C_T lies in the predicted 2-4% band",
+      "status": "FAIL",
+      "evidence": {
+        "value_pct": 10.231397698984399,
+        "band_pct": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "X10-P5",
+      "statement": "lowest-speed Re estimate agrees with frozen case within 10%",
+      "status": "FAIL",
+      "evidence": {
+        "estimate": 2700000.0,
+        "frozen": 11647265.09120281,
+        "abs_rel_error_pct": 76.81859235745125
+      }
+    },
+    {
+      "id": "X10-P6",
+      "statement": "highest-speed Re estimate agrees with frozen case within 10%",
+      "status": "FAIL",
+      "evidence": {
+        "estimate": 8199999.999999999,
+        "frozen": 35394307.26194908,
+        "abs_rel_error_pct": 76.83243257365437
+      }
+    }
+  ],
+  "summary": {
+    "all_reproduced": true,
+    "max_reproduction_rel_error": 0.0,
+    "max_p1_p2_rel_error": 0.0,
+    "all_CT_gt_CF": true,
+    "pressure_share_monotonic_decreasing": false,
+    "pressure_share_monotonic_increasing": false,
+    "pressure_share_pct": [
+      7.001240910586129,
+      12.30234782954875,
+      12.983970647963458,
+      13.596866981482819,
+      12.614297010394182,
+      10.231397698984399
+    ],
+    "x10_prediction_pass_count": 2,
+    "x10_prediction_fail_count": 4,
+    "x10_failed_predictions": [
+      "X10-P2",
+      "X10-P4",
+      "X10-P5",
+      "X10-P6"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "id": "X63-F1",
+      "statement": "All six stored V/Re/C_T triples reproduce from the frozen conventions.",
+      "evidence": {
+        "max_reproduction_rel_error": 0.0,
+        "max_p1_p2_rel_error": 0.0
+      }
+    },
+    {
+      "severity": "HIGH",
+      "id": "X63-F2",
+      "statement": "The X10 Reynolds-number estimates are inconsistent with the frozen case.",
+      "evidence": {
+        "5.92": 76.81859235745125,
+        "17.99": 76.83243257365437
+      }
+    },
+    {
+      "severity": "HIGH",
+      "id": "X63-F3",
+      "statement": "The X10 monotonic-decrease prediction for the pressure share is falsified.",
+      "evidence": {
+        "pressure_share_pct": [
+          7.001240910586129,
+          12.30234782954875,
+          12.983970647963458,
+          13.596866981482819,
+          12.614297010394182,
+          10.231397698984399
+        ]
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "id": "X63-F4",
+      "statement": "The X10 predicted magnitude bands are not reproduced.",
+      "evidence": {
+        "lowest_speed_pct": 7.001240910586129,
+        "highest_speed_pct": 10.231397698984399
+      }
+    }
+  ],
+  "independence_limitations": [
+    "The audit is implemented and executed by the same agent that registered the task.",
+    "No second model or external reviewer has reproduced the result.",
+    "The X10 prereg is audited as preserved in a sanitized repository snapshot; the shared original is not read at check time."
+  ],
+  "checks_not_run": [
+    "Primary-source re-transcription of Table 14",
+    "Any flow-solver run or stationarity analysis",
+    "Independent external review"
+  ],
+  "overstated_claims": [
+    "The X10 Re estimates are not supported by the frozen repository conventions.",
+    "The X10 monotonic-decrease and high-speed 2-4% pressure-share predictions are not supported by the six repository points.",
+    "Algebraic reproduction of stored coefficients is not physical CFD validation."
+  ],
+  "remediation": [
+    "Correct the X10 Re estimates to the frozen case values before any solver staircase is interpreted.",
+    "Replace the monotonic-decrease hypothesis with the observed non-monotonic sequence, or preregister a new discriminating experiment.",
+    "Keep the six-point result labelled as an intermediate-anchor diagnostic, not a replacement for the main anchor."
+  ],
+  "disposition": "request changes to X10 prereg Re estimates and pressure-share prediction; X63 scoped evidence pending independent review"
+}
