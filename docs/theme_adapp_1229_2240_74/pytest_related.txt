@@ -1,0 +1,9 @@
+Command 1: PYTHONPATH=src:. pytest -q tests/test_theme_adapp_1229_1727_26_bf16_vjp_both_operands.py tests/test_theme_adapp_1229_1835_85_bf16_vjp_mrt_cumulant.py
+Exit code: 0
+Result: 42 passed, 1 warning in 12.19s
+
+Command 2: PYTHONPATH=src:. pytest -q tests/test_theme_adapp_1229_2112_06_bf16_long_horizon.py
+Exit code: 0
+Result: 23 passed, 1 warning in 64.56s
+
+Warning in both runs: PytestRemovedIn10Warning for the pytest CallSpec2 alias.

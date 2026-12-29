@@ -1,0 +1,1 @@
+{"all_delivered_checks_pass": true, "control_count": 6, "controls_bitwise_equal": 6, "domain_case_count": 12, "domain_cases_rejected": 12, "normalized_scale_defects_reproduced": 1, "original_tiny_relative_false_pass_reproduced": false}

@@ -1,0 +1,4 @@
+Command: PYTHONPATH=src:. pytest -q tests/test_theme_adapp_1229_2240_74_bf16_error_contract.py
+Exit code: 0
+Result: 31 passed, 1 warning in 4.55s
+Warning: PytestRemovedIn10Warning for the pytest CallSpec2 alias.
