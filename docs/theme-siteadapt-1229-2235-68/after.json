@@ -1,0 +1,963 @@
+{
+  "design": {
+    "dtypes": [
+      "torch.float32",
+      "torch.float64"
+    ],
+    "fallback_expected": 4,
+    "invalid_expected": 42,
+    "invalid_variants": [
+      "neg_a",
+      "neg_x",
+      "neg_out",
+      "neg_a_x",
+      "neg_a_out",
+      "neg_x_out",
+      "neg_all"
+    ],
+    "legal_expected": 12,
+    "legal_layouts": [
+      "contiguous",
+      "strided"
+    ],
+    "legal_seeds": [
+      7000,
+      7001,
+      7002
+    ],
+    "legal_shape": [
+      4,
+      5,
+      3
+    ],
+    "shapes": [
+      [
+        4,
+        5,
+        3
+      ],
+      [
+        19,
+        19,
+        7
+      ],
+      [
+        7,
+        19,
+        11
+      ]
+    ],
+    "vulnerable_error_floor": 0.001
+  },
+  "environment": {
+    "device": "cpu",
+    "python": "3.11.6",
+    "torch": "2.7.1"
+  },
+  "fallback": [
+    {
+      "autograd_bitwise": true,
+      "dtype": "torch.float32",
+      "grad_a_bitwise": true,
+      "grad_a_max_abs_error": 0.0,
+      "grad_x_bitwise": false,
+      "grad_x_max_abs_error": 4.76837158203125e-07,
+      "gradient_tolerance": 2e-06,
+      "gradients_within_tolerance": true,
+      "small_k_mm_none": true,
+      "variant": "neg_a"
+    },
+    {
+      "autograd_bitwise": true,
+      "dtype": "torch.float32",
+      "grad_a_bitwise": true,
+      "grad_a_max_abs_error": 0.0,
+      "grad_x_bitwise": false,
+      "grad_x_max_abs_error": 2.980232238769531e-07,
+      "gradient_tolerance": 2e-06,
+      "gradients_within_tolerance": true,
+      "small_k_mm_none": true,
+      "variant": "neg_x"
+    },
+    {
+      "autograd_bitwise": true,
+      "dtype": "torch.float64",
+      "grad_a_bitwise": true,
+      "grad_a_max_abs_error": 0.0,
+      "grad_x_bitwise": false,
+      "grad_x_max_abs_error": 1.7763568394002505e-15,
+      "gradient_tolerance": 1e-12,
+      "gradients_within_tolerance": true,
+      "small_k_mm_none": true,
+      "variant": "neg_a"
+    },
+    {
+      "autograd_bitwise": true,
+      "dtype": "torch.float64",
+      "grad_a_bitwise": true,
+      "grad_a_max_abs_error": 0.0,
+      "grad_x_bitwise": false,
+      "grad_x_max_abs_error": 1.3322676295501878e-15,
+      "gradient_tolerance": 1e-12,
+      "gradients_within_tolerance": true,
+      "small_k_mm_none": true,
+      "variant": "neg_x"
+    }
+  ],
+  "invalid": [
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_x"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_all"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_x"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_all"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_x"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x_out"
+    },
+    {
+      "dtype": "torch.float32",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_all"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_x"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        4,
+        5,
+        3
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_all"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_x"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        19,
+        19,
+        7
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_all"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_x"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_a_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_x_out"
+    },
+    {
+      "dtype": "torch.float64",
+      "kernel_calls": 0,
+      "launched": false,
+      "library_calls": 0,
+      "max_abs_error_if_launched": null,
+      "returned": false,
+      "returned_false": true,
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "storage_unchanged": true,
+      "variant": "neg_all"
+    }
+  ],
+  "legal": [
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float32",
+      "kernel_calls": 1,
+      "layout": "contiguous",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7000,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float32",
+      "kernel_calls": 1,
+      "layout": "strided",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7000,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float32",
+      "kernel_calls": 1,
+      "layout": "contiguous",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7001,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float32",
+      "kernel_calls": 1,
+      "layout": "strided",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7001,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float32",
+      "kernel_calls": 1,
+      "layout": "contiguous",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7002,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float32",
+      "kernel_calls": 1,
+      "layout": "strided",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7002,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float64",
+      "kernel_calls": 1,
+      "layout": "contiguous",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7000,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float64",
+      "kernel_calls": 1,
+      "layout": "strided",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7000,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float64",
+      "kernel_calls": 1,
+      "layout": "contiguous",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7001,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float64",
+      "kernel_calls": 1,
+      "layout": "strided",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7001,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float64",
+      "kernel_calls": 1,
+      "layout": "contiguous",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7002,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      "bitwise_equal": true,
+      "dtype": "torch.float64",
+      "kernel_calls": 1,
+      "layout": "strided",
+      "library_calls": 1,
+      "returned": true,
+      "seed": 7002,
+      "shape": [
+        4,
+        5,
+        3
+      ]
+    }
+  ],
+  "schema": "tensorlbm.siteadapt.smallk-lazy-view-contract/v1",
+  "summary": {
+    "fallback_passed": 4,
+    "fallback_total": 4,
+    "fixed_contract_passed": true,
+    "invalid_fail_closed": 42,
+    "invalid_max_abs_error_if_launched": null,
+    "invalid_total": 42,
+    "legal_bitwise_equal": 12,
+    "legal_total": 12,
+    "vulnerable_contract_reproduced": false
+  }
+}
