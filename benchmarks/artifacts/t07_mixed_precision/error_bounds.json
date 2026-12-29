@@ -1,0 +1,82 @@
+{
+  "error_bounds": [
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "relative_max_error": 0.002862510215382026,
+      "pass": true
+    },
+    {
+      "shape": [
+        3,
+        7,
+        5
+      ],
+      "relative_max_error": 0.0013302744451585528,
+      "pass": true
+    },
+    {
+      "shape": [
+        7,
+        19,
+        11
+      ],
+      "relative_max_error": 0.005136852203640191,
+      "pass": true
+    },
+    {
+      "shape": [
+        19,
+        31,
+        13
+      ],
+      "relative_max_error": 0.0037410032180148945,
+      "pass": true
+    },
+    {
+      "shape": [
+        33,
+        19,
+        7
+      ],
+      "relative_max_error": 0.0037143036703881807,
+      "pass": true
+    },
+    {
+      "shape": [
+        19,
+        19,
+        19
+      ],
+      "relative_max_error": 0.004817446962039674,
+      "pass": true
+    },
+    {
+      "shape": [
+        2,
+        31,
+        1
+      ],
+      "relative_max_error": 0.006524773904843542,
+      "pass": true
+    },
+    {
+      "shape": [
+        6,
+        63,
+        8
+      ],
+      "relative_max_error": 0.002589791261876461,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "max_error": 0.006524773904843542,
+    "all_pass": true
+  }
+}
