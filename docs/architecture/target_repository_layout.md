@@ -1529,3 +1529,5 @@ The [concurrent Benchmark intake ledger](migrations/concurrent-benchmark-evidenc
 The [concurrent GEMM and node evidence ledger](migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json) records verified source objects and case ownership for archived audit and stability assets. The linked fluid-weight audit preserves both pre-fix and post-fix receipts.
 
 The [X11 compatibility and T12 evidence ledger](migrations/x11-compatibility-and-t12-evidence-2026-12-30.json) records both X11 tool revisions, the preserved X56 caller and CLI contracts, and the original T12 replication evidence.
+
+The [source-conflict and inverse-audit ledger](migrations/concurrent-source-conflicts-and-inverse-evidence-2026-12-30.json) records the main source objects retained during the merge and the exact published files used by the inverse-scaling case.

@@ -1,0 +1,893 @@
+{
+  "task_key": "theme-siteadapt-1229-2204-50",
+  "generated_at": "2026-12-29T22:12:18.344376+00:00",
+  "baseline_commit": "7b0bc683dff",
+  "current_commit": "22e65ad8a134",
+  "source": {
+    "baseline_tool_sha256": "5d5222ec5e8b4648f604970bcb17a677a3ac1caddce9c2cc008f106fa4118df1",
+    "current_tool_sha256": "05dc2e099a4c69c92349ad2a282386223a12fd21c4c50ffeed47d1cb8c0f5a14",
+    "evidence_script_sha256": "da84e7b7b31618b4faf31942b81a6f86157d576db302c4b0a2be93806d4a9ebd"
+  },
+  "predeclared": {
+    "invalid_cases": [
+      "duplicate",
+      "zero",
+      "negative",
+      "non_integer",
+      "unit_missing",
+      "wrong_unit",
+      "extra_token",
+      "plus_sign",
+      "leading_whitespace",
+      "missing_value",
+      "missing_key",
+      "non_numeric",
+      "indented_duplicate",
+      "nul_suffix"
+    ],
+    "valid_cases": [
+      "fast",
+      "slow",
+      "threshold",
+      "below_threshold",
+      "tab_separated",
+      "crlf"
+    ],
+    "required_invalid_api_rejections": 14,
+    "required_invalid_cli_rejections": 14,
+    "required_valid_api_passes": 6,
+    "required_valid_cli_passes": 6,
+    "allowed_unexpected_exceptions": 0
+  },
+  "test_evidence": {
+    "command": "python -m pytest -q tests/test_theme_siteadapt_1229_2204_50_node_class_strict.py tests/test_siteadapt_node_class.py tests/test_theme-siteadapt-1229-1931-28-node-class-contract.py tests/test_t05_node_batch_detect.py tests/test_theme_siteadapt_1229_1640_96_node_batch.py --disable-warnings",
+    "returncode": 0,
+    "passed": 146,
+    "failed": 0,
+    "skipped": 0,
+    "stdout": "........................................................................ [ 49%]\n........................................................................ [ 98%]\n..                                                                       [100%]\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n146 passed, 1 warning in 2.84s\n",
+    "stderr": ""
+  },
+  "summary": {
+    "baseline_invalid_api_accepted": 9,
+    "baseline_invalid_cli_accepted": 9,
+    "current_invalid_api_valueerror": 14,
+    "current_invalid_cli_fail_closed": 14,
+    "current_valid_api_passed": 6,
+    "current_valid_cli_passed": 6,
+    "unexpected_exceptions": 0,
+    "pytest_passed": 146,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "accepted": true
+  },
+  "invalid": [
+    {
+      "name": "duplicate",
+      "meminfo": "MemTotal: 525000000 kB\nMemTotal: 592000000 kB\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "slow",
+          "mem_total_kb": 592000000,
+          "mem_total_gb_decimal": 592.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal must appear exactly once"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 592.0,\n  \"mem_total_kb\": 592000000,\n  \"node_class\": \"slow\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 592.0,
+          "mem_total_kb": 592000000,
+          "node_class": "slow",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal must appear exactly once",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "zero",
+      "meminfo": "MemTotal: 0 kB\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 0,
+          "mem_total_gb_decimal": 0.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal value must be positive"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 0.0,\n  \"mem_total_kb\": 0,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 0.0,
+          "mem_total_kb": 0,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal value must be positive",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "negative",
+      "meminfo": "MemTotal: -1 kB\n",
+      "baseline_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mem_total_kb must be non-negative"
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal value must be an unsigned decimal integer"
+      },
+      "baseline_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: mem_total_kb must be non-negative",
+        "record": null
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal value must be an unsigned decimal integer",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "non_integer",
+      "meminfo": "MemTotal: 525000000.0 kB\n",
+      "baseline_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal is unavailable"
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal value must be an unsigned decimal integer"
+      },
+      "baseline_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal is unavailable",
+        "record": null
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal value must be an unsigned decimal integer",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "unit_missing",
+      "meminfo": "MemTotal: 525000000\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal line must contain exactly key, value, and unit"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal line must contain exactly key, value, and unit",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "wrong_unit",
+      "meminfo": "MemTotal: 525000000 KB\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal unit must be kB"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal unit must be kB",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "extra_token",
+      "meminfo": "MemTotal: 525000000 kB extra\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal line must contain exactly key, value, and unit"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal line must contain exactly key, value, and unit",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "plus_sign",
+      "meminfo": "MemTotal: +525000000 kB\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal value must be an unsigned decimal integer"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal value must be an unsigned decimal integer",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "leading_whitespace",
+      "meminfo": "  MemTotal: 525000000 kB\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal line must start at column zero"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal line must start at column zero",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "missing_value",
+      "meminfo": "MemTotal: kB\n",
+      "baseline_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal is unavailable"
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal line must contain exactly key, value, and unit"
+      },
+      "baseline_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal is unavailable",
+        "record": null
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal line must contain exactly key, value, and unit",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "missing_key",
+      "meminfo": "MemFree: 1000 kB\n",
+      "baseline_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal is unavailable"
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal is unavailable"
+      },
+      "baseline_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal is unavailable",
+        "record": null
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal is unavailable",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "non_numeric",
+      "meminfo": "MemTotal: not-a-number kB\n",
+      "baseline_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal is unavailable"
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal value must be an unsigned decimal integer"
+      },
+      "baseline_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal is unavailable",
+        "record": null
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal value must be an unsigned decimal integer",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "indented_duplicate",
+      "meminfo": "MemTotal: 525000000 kB\n  MemTotal: 592000000 kB\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "slow",
+          "mem_total_kb": 592000000,
+          "mem_total_gb_decimal": 592.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal must appear exactly once"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 592.0,\n  \"mem_total_kb\": 592000000,\n  \"node_class\": \"slow\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 592.0,
+          "mem_total_kb": 592000000,
+          "node_class": "slow",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal must appear exactly once",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    },
+    {
+      "name": "nul_suffix",
+      "meminfo": "MemTotal: 525000000 kB\u0000\n",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "MemTotal unit must be kB"
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr_summary": "ValueError: MemTotal unit must be kB",
+        "record": null
+      },
+      "current_api_valueerror": true,
+      "current_cli_fail_closed": true
+    }
+  ],
+  "valid": [
+    {
+      "name": "fast",
+      "meminfo": "MemTotal: 525000000 kB\n",
+      "expected_mem_total_kb": 525000000,
+      "expected_node_class": "fast",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_api_ok": true,
+      "current_cli_ok": true
+    },
+    {
+      "name": "slow",
+      "meminfo": "MemTotal: 592000000 kB\n",
+      "expected_mem_total_kb": 592000000,
+      "expected_node_class": "slow",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "slow",
+          "mem_total_kb": 592000000,
+          "mem_total_gb_decimal": 592.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "slow",
+          "mem_total_kb": 592000000,
+          "mem_total_gb_decimal": 592.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 592.0,\n  \"mem_total_kb\": 592000000,\n  \"node_class\": \"slow\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 592.0,
+          "mem_total_kb": 592000000,
+          "node_class": "slow",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 592.0,\n  \"mem_total_kb\": 592000000,\n  \"node_class\": \"slow\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 592.0,
+          "mem_total_kb": 592000000,
+          "node_class": "slow",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_api_ok": true,
+      "current_cli_ok": true
+    },
+    {
+      "name": "threshold",
+      "meminfo": "MemTotal: 560000000 kB\n",
+      "expected_mem_total_kb": 560000000,
+      "expected_node_class": "slow",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "slow",
+          "mem_total_kb": 560000000,
+          "mem_total_gb_decimal": 560.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "slow",
+          "mem_total_kb": 560000000,
+          "mem_total_gb_decimal": 560.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 560.0,\n  \"mem_total_kb\": 560000000,\n  \"node_class\": \"slow\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 560.0,
+          "mem_total_kb": 560000000,
+          "node_class": "slow",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 560.0,\n  \"mem_total_kb\": 560000000,\n  \"node_class\": \"slow\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 560.0,
+          "mem_total_kb": 560000000,
+          "node_class": "slow",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_api_ok": true,
+      "current_cli_ok": true
+    },
+    {
+      "name": "below_threshold",
+      "meminfo": "MemTotal: 559999999 kB\n",
+      "expected_mem_total_kb": 559999999,
+      "expected_node_class": "fast",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 559999999,
+          "mem_total_gb_decimal": 559.999999,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 559999999,
+          "mem_total_gb_decimal": 559.999999,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 559.999999,\n  \"mem_total_kb\": 559999999,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 559.999999,
+          "mem_total_kb": 559999999,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 559.999999,\n  \"mem_total_kb\": 559999999,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 559.999999,
+          "mem_total_kb": 559999999,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_api_ok": true,
+      "current_cli_ok": true
+    },
+    {
+      "name": "tab_separated",
+      "meminfo": "MemTotal:\t525000000\tkB\n",
+      "expected_mem_total_kb": 525000000,
+      "expected_node_class": "fast",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "fast",
+          "mem_total_kb": 525000000,
+          "mem_total_gb_decimal": 525.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 525.0,\n  \"mem_total_kb\": 525000000,\n  \"node_class\": \"fast\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_api_ok": true,
+      "current_cli_ok": true
+    },
+    {
+      "name": "crlf",
+      "meminfo": "MemTotal: 592000000 kB\r\n",
+      "expected_mem_total_kb": 592000000,
+      "expected_node_class": "slow",
+      "baseline_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "slow",
+          "mem_total_kb": 592000000,
+          "mem_total_gb_decimal": 592.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "current_api": {
+        "accepted": true,
+        "record": {
+          "node_class": "slow",
+          "mem_total_kb": 592000000,
+          "mem_total_gb_decimal": 592.0,
+          "threshold_kb": 560000000,
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast"
+        }
+      },
+      "baseline_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 592.0,\n  \"mem_total_kb\": 592000000,\n  \"node_class\": \"slow\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 592.0,
+          "mem_total_kb": 592000000,
+          "node_class": "slow",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_cli": {
+        "returncode": 0,
+        "stdout": "{\n  \"affinity_cpus\": 128,\n  \"mem_total_gb_decimal\": 592.0,\n  \"mem_total_kb\": 592000000,\n  \"node_class\": \"slow\",\n  \"rule\": \"MemTotal_kb >= 560000000 -> slow; otherwise fast\",\n  \"threshold_kb\": 560000000\n}\n",
+        "stderr_summary": "",
+        "record": {
+          "affinity_cpus": 128,
+          "mem_total_gb_decimal": 592.0,
+          "mem_total_kb": 592000000,
+          "node_class": "slow",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      },
+      "current_api_ok": true,
+      "current_cli_ok": true
+    }
+  ],
+  "verdict": "PASS"
+}

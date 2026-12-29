@@ -103,8 +103,8 @@ class StaticBlockAMRConfig:
             raise ValueError(
                 "maximum_reflux_correction_fraction must lie in (0,1]",
             )
-        if self.reflux_rounding not in ("nearest", "balanced"):
-            raise ValueError("reflux_rounding must be nearest or balanced")
+        if self.reflux_rounding not in ("nearest", "balanced", "joint"):
+            raise ValueError("reflux_rounding must be nearest, balanced or joint")
         if self.reflux_correction_stencil not in (
             "exterior_cells",
             "crossing_links",

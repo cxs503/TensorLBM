@@ -1,0 +1,19 @@
+{
+  "schema": "tensorlbm.inverse_scale_verdict/v1",
+  "case_id": "theme-siteadapt-1229-2159-45",
+  "verdict": "PASS",
+  "source_sha256": "95da974203b7cba1af1c3625d71ba0274ada677884b0c3cbda2fe033f526fdc6",
+  "audit_sha256": "553ccb028edfdfcea9afca37b037b52deffe42d24f80fb460967090a357b9f40",
+  "metrics": {
+    "lapack_accepted": 100,
+    "fallback_accepted": 100,
+    "lapack_max_relative_frobenius_error": 0.0,
+    "fallback_max_relative_frobenius_error": 1.5240495898921945e-13,
+    "lapack_max_equilibrated_residual": 4.574118861455645e-12,
+    "fallback_max_equilibrated_residual": 1.7053025658242404e-13,
+    "singular_public_rejected": 200,
+    "singular_fallback_rejected": 200,
+    "fixed_singular_public_rejected": true
+  },
+  "independent_review": "pending"
+}

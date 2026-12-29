@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tensorlbm/adapp/t13/ad-step-micro.schema.json",
+  "title": "TensorLBM differentiable D3Q19 step micro benchmark",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "git_sha",
+    "created_utc",
+    "config",
+    "environment",
+    "summary",
+    "workloads",
+    "correctness",
+    "regression"
+  ],
+  "properties": {
+    "schema_version": {"const": "tensorlbm.adapp.t13.ad_step_micro.v1"},
+    "kind": {"const": "differentiable_d3q19_step_micro"},
+    "git_sha": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      ]
+    },
+    "created_utc": {"type": "string", "minLength": 1},
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grid",
+        "cells",
+        "repeats",
+        "warmup",
+        "seed",
+        "threads",
+        "max_duration_s",
+        "max_regression_ratio",
+        "forward_tolerance",
+        "fd_step",
+        "fd_tolerance"
+      ],
+      "properties": {
+        "grid": {"type": "integer", "minimum": 2},
+        "cells": {"type": "integer", "minimum": 8},
+        "repeats": {"type": "integer", "minimum": 3},
+        "warmup": {"type": "integer", "minimum": 0},
+        "seed": {"type": "integer"},
+        "threads": {"type": "integer", "minimum": 1},
+        "max_duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "max_regression_ratio": {"type": "number", "exclusiveMinimum": 1},
+        "forward_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "fd_step": {"type": "number", "exclusiveMinimum": 0},
+        "fd_tolerance": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "torch", "machine_class", "device", "dtype"],
+      "properties": {
+        "python": {"type": "string", "minLength": 1},
+        "torch": {"type": "string", "minLength": 1},
+        "machine_class": {"enum": ["arm64", "x86-64", "other"]},
+        "device": {"const": "cpu"},
+        "dtype": {"const": "float64"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workload_count",
+        "gemm_workload_count",
+        "duration_s",
+        "duration_within_budget",
+        "all_correctness_passed",
+        "max_forward_relative_error",
+        "max_directional_fd_relative_error",
+        "min_negative_control_relative_difference",
+        "peak_rss_mb",
+        "all_gates_passed"
+      ],
+      "properties": {
+        "workload_count": {"const": 6},
+        "gemm_workload_count": {"const": 4},
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "duration_within_budget": {"type": "boolean"},
+        "all_correctness_passed": {"type": "boolean"},
+        "max_forward_relative_error": {"type": "number", "minimum": 0},
+        "max_directional_fd_relative_error": {"type": "number", "minimum": 0},
+        "min_negative_control_relative_difference": {"type": "number", "minimum": 0},
+        "peak_rss_mb": {
+          "anyOf": [
+            {"type": "null"},
+            {"type": "number", "exclusiveMinimum": 0}
+          ]
+        },
+        "all_gates_passed": {"type": "boolean"}
+      }
+    },
+    "workloads": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {"$ref": "#/$defs/workload"}
+    },
+    "correctness": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/correctness"}
+    },
+    "regression": {
+      "anyOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/regression"}
+      ]
+    }
+  },
+  "$defs": {
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["median_ms", "min_ms", "max_ms"],
+      "properties": {
+        "median_ms": {"type": "number", "exclusiveMinimum": 0},
+        "min_ms": {"type": "number", "exclusiveMinimum": 0},
+        "max_ms": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "samples": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["forward", "backward", "total"],
+      "properties": {
+        "forward": {"$ref": "#/$defs/sample_list"},
+        "backward": {"$ref": "#/$defs/sample_list"},
+        "total": {"$ref": "#/$defs/sample_list"}
+      }
+    },
+    "sample_list": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"type": "number", "exclusiveMinimum": 0}
+    },
+    "control": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "control_workload_id",
+            "forward_latency_ratio",
+            "backward_latency_ratio",
+            "total_latency_ratio",
+            "forward_speedup",
+            "backward_speedup",
+            "total_speedup"
+          ],
+          "properties": {
+            "control_workload_id": {"enum": ["eager_periodic", "eager_soft"]},
+            "forward_latency_ratio": {"type": "number", "exclusiveMinimum": 0},
+            "backward_latency_ratio": {"type": "number", "exclusiveMinimum": 0},
+            "total_latency_ratio": {"type": "number", "exclusiveMinimum": 0},
+            "forward_speedup": {"type": "number", "exclusiveMinimum": 0},
+            "backward_speedup": {"type": "number", "exclusiveMinimum": 0},
+            "total_speedup": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      ]
+    },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workload_id",
+        "implementation",
+        "geometry",
+        "form",
+        "cells",
+        "forward_ms",
+        "backward_ms",
+        "total_ms",
+        "forward_mlups",
+        "backward_mlups",
+        "total_mlups",
+        "backward_forward_ratio",
+        "samples_ms",
+        "control"
+      ],
+      "properties": {
+        "workload_id": {
+          "enum": [
+            "eager_periodic",
+            "eager_soft",
+            "gemm_split_periodic",
+            "gemm_split_soft",
+            "gemm_packed_periodic",
+            "gemm_packed_soft"
+          ]
+        },
+        "implementation": {"enum": ["eager", "gemm"]},
+        "geometry": {"enum": ["periodic", "soft"]},
+        "form": {"enum": [null, "split", "packed"]},
+        "cells": {"type": "integer", "minimum": 8},
+        "forward_ms": {"$ref": "#/$defs/timing"},
+        "backward_ms": {"$ref": "#/$defs/timing"},
+        "total_ms": {"$ref": "#/$defs/timing"},
+        "forward_mlups": {"type": "number", "exclusiveMinimum": 0},
+        "backward_mlups": {"type": "number", "exclusiveMinimum": 0},
+        "total_mlups": {"type": "number", "exclusiveMinimum": 0},
+        "backward_forward_ratio": {"type": "number", "exclusiveMinimum": 0},
+        "samples_ms": {"$ref": "#/$defs/samples"},
+        "control": {"$ref": "#/$defs/control"}
+      }
+    },
+    "correctness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workload_id",
+        "reference_id",
+        "forward_relative_max_error",
+        "forward_tolerance",
+        "forward_pass",
+        "directional_ad",
+        "directional_fd",
+        "directional_relative_error",
+        "fd_step",
+        "fd_tolerance",
+        "fd_pass",
+        "negative_control_relative_difference",
+        "negative_control_pass"
+      ],
+      "properties": {
+        "workload_id": {
+          "enum": [
+            "gemm_split_periodic",
+            "gemm_split_soft",
+            "gemm_packed_periodic",
+            "gemm_packed_soft"
+          ]
+        },
+        "reference_id": {"enum": ["eager_periodic", "eager_soft"]},
+        "forward_relative_max_error": {"type": "number", "minimum": 0},
+        "forward_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "forward_pass": {"type": "boolean"},
+        "directional_ad": {"type": "number"},
+        "directional_fd": {"type": "number"},
+        "directional_relative_error": {"type": "number", "minimum": 0},
+        "fd_step": {"type": "number", "exclusiveMinimum": 0},
+        "fd_tolerance": {"type": "number", "exclusiveMinimum": 0},
+        "fd_pass": {"type": "boolean"},
+        "negative_control_relative_difference": {"type": "number", "minimum": 0},
+        "negative_control_pass": {"type": "boolean"}
+      }
+    },
+    "regression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_sha256",
+        "max_allowed_ratio",
+        "compatible",
+        "reason",
+        "passed",
+        "rows"
+      ],
+      "properties": {
+        "baseline_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "max_allowed_ratio": {"type": "number", "exclusiveMinimum": 1},
+        "compatible": {"type": "boolean"},
+        "reason": {"anyOf": [{"type": "null"}, {"type": "string", "minLength": 1}]},
+        "passed": {"type": "boolean"},
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "workload_id",
+              "phase",
+              "baseline_median_ms",
+              "candidate_median_ms",
+              "ratio",
+              "passed"
+            ],
+            "properties": {
+              "workload_id": {
+                "enum": [
+                  "eager_periodic",
+                  "eager_soft",
+                  "gemm_split_periodic",
+                  "gemm_split_soft",
+                  "gemm_packed_periodic",
+                  "gemm_packed_soft"
+                ]
+              },
+              "phase": {"enum": ["forward", "backward", "total"]},
+              "baseline_median_ms": {"type": "number", "exclusiveMinimum": 0},
+              "candidate_median_ms": {"type": "number", "exclusiveMinimum": 0},
+              "ratio": {"type": "number", "exclusiveMinimum": 0},
+              "passed": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "comparison": {
+    "d2q9_step_bitwise_equal": true,
+    "d3q19_inverse_relative_difference": 2.318277689471857e-16,
+    "gemm_bitwise_equal": true,
+    "linalg_inverse_relative_difference": 8.592455771604776e-17,
+    "passed": true,
+    "relative_tolerance": 1e-12
+  },
+  "implementation_commit": "2bcff8337da1",
+  "injection": {
+    "all_probes_passed": true,
+    "patched_functions": 30,
+    "probed_functions": 30,
+    "runtime_calls": {
+      "numpy.linalg.inv": 4,
+      "torch.linalg.inv": 4,
+      "torch.linalg.matrix_rank": 4
+    }
+  },
+  "limitations": [
+    "Fault injection only; no real wheel was built or installed.",
+    "Only the current CPU interpreter was exercised.",
+    "GPU, distributed execution, long-run stability, and throughput were not tested."
+  ],
+  "metrics": {
+    "control": {
+      "d2q9_mass_relative_drift": 2.2231039485792604e-16,
+      "d2q9_reference_max_abs_error": 0.0,
+      "d3q19_mrt_two_sided_residual_max": 4.218847493575595e-15,
+      "gemm_relative_max_error": 1.7935364305017586e-16,
+      "linalg_inverse_residual_max": 4.440892098500626e-16
+    },
+    "no_lapack": {
+      "d2q9_mass_relative_drift": 2.2231039485792604e-16,
+      "d2q9_reference_max_abs_error": 0.0,
+      "d3q19_mrt_two_sided_residual_max": 6.661338147750939e-16,
+      "gemm_relative_max_error": 1.7935364305017586e-16,
+      "linalg_inverse_residual_max": 4.440892098500626e-16
+    }
+  },
+  "overall": {
+    "checks_failed": 0,
+    "checks_passed": 10,
+    "checks_skipped": 0,
+    "comparison_passed": true,
+    "control_overall": "PASS",
+    "no_lapack_overall": "PASS",
+    "overall": "PASS"
+  },
+  "review_status": "pending independent review",
+  "root_cause": {
+    "case": "d2q9_import_time_inverse",
+    "fixed_call": "tensorlbm.solver._invert_d2q9",
+    "fixed_passed": true,
+    "fixed_two_sided_residual_max": 3.3306690738754696e-16,
+    "legacy_call": "numpy.linalg.inv",
+    "legacy_error": {
+      "message": "LAPACK entry point disabled: numpy.linalg.inv",
+      "type": "LapackDisabled"
+    },
+    "runtime_calls": {
+      "numpy.linalg.inv": 2,
+      "torch.linalg.inv": 1
+    },
+    "schema_version": "1.0",
+    "tolerance": 1e-12
+  },
+  "schema_version": "1.0",
+  "task": "no-LAPACK fault-injection compatibility smoke",
+  "tests": {
+    "new": {
+      "failed": 0,
+      "passed": 35,
+      "skipped": 0
+    },
+    "public_api": {
+      "failed": 0,
+      "passed": 10,
+      "skipped": 0
+    },
+    "related": {
+      "failed": 0,
+      "passed": 72,
+      "skipped": 0
+    }
+  }
+}

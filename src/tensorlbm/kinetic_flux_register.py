@@ -222,6 +222,85 @@ def _balanced_fp32_rounding(
     return nearest
 
 
+def _joint_fp32_moment_rounding(
+    states: dict[int, tuple[torch.Tensor, torch.Tensor, torch.Tensor]],
+    applied: torch.Tensor,
+    raw_mismatch: torch.Tensor,
+    maximum_correction_fraction: float,
+) -> tuple[torch.Tensor, dict[int, torch.Tensor]]:
+    """Bounded pair search on adjacent representables after balanced rounding.
+
+    Optimize the actual mass and three momentum residuals, not the independent
+    populations. Each accepted move must improve at least one moment without
+    increasing any other. The original balanced result is a fallback. At most
+    four pairs are applied; no hidden debt or cross-step state is introduced.
+    """
+    c = _lattice_velocities(applied.numel(), applied.device).double()
+    basis = torch.cat((torch.ones_like(c[:, :1]), c), dim=1)
+    baseline = (raw_mismatch - applied) @ basis
+    candidates = []
+    for d, (before, ideal, updated) in states.items():
+        for sign in (-1.0, 1.0):
+            adjacent = torch.nextafter(
+                updated, torch.full_like(updated, float("inf") if sign > 0 else -float("inf"))
+            )
+            a64 = adjacent.double()
+            u64 = updated.double()
+            delta = a64 - u64
+            eligible = (
+                ((ideal - u64) * sign > 0)
+                & ((a64 - ideal) * sign >= 0)
+                & torch.isfinite(a64)
+                & (a64 >= 0)
+                & ((a64 - before).abs() <= before.abs() * maximum_correction_fraction)
+                & (delta.abs() > 0)
+            )
+            if bool(eligible.any()):
+                # Smallest accessible quantum; stable first index on ties.
+                idx = int(torch.where(eligible, delta.abs(), float("inf")).argmin().item())
+                candidates.append((d, idx, adjacent[idx], delta[idx] * basis[d]))
+    if not candidates:
+        return applied, {}
+    # Index zero denotes a no-op, enabling single as well as paired moves.
+    changes = torch.stack([torch.zeros_like(baseline), *(a[3] for a in candidates)])
+    n = len(candidates) + 1
+    pair = changes[:, None, :] + changes[None, :, :]
+    available = torch.ones(n, dtype=torch.bool, device=applied.device)
+    updated_states = {}
+    residual = baseline
+    for _ in range(4):
+        trial = residual - pair
+        feasible = (trial.abs() <= residual.abs()).all(dim=-1)
+        score = trial.abs().sum(dim=-1)
+        feasible &= score < residual.abs().sum()
+        feasible &= available[:, None] & available[None, :]
+        # Do not use one proposal twice.
+        feasible &= ~torch.eye(n, dtype=torch.bool, device=applied.device)
+        if not bool(feasible.any()):
+            break
+        flat = int(torch.where(feasible, score, float("inf")).argmin().item())
+        a, b = divmod(flat, n)
+        residual = trial[a, b]
+        for k in (a, b):
+            if k == 0:
+                continue
+            available[k] = False
+            d, idx, value, _ = candidates[k - 1]
+            if d not in updated_states:
+                updated_states[d] = states[d][2].clone()
+            updated_states[d][idx] = value
+    if not updated_states:
+        return applied, {}
+    measured = applied.clone()
+    for d, values in updated_states.items():
+        measured[d] = (values.double() - states[d][0]).sum()
+    # Independently recompute the actual stored inventory before committing.
+    final = (raw_mismatch - measured) @ basis
+    if bool((final.abs() <= baseline.abs()).all() and final.abs().sum() < baseline.abs().sum()):
+        return measured, updated_states
+    return applied, {}
+
+
 def _apply_population_total(
     populations: torch.Tensor,
     mask: torch.Tensor,
@@ -229,6 +308,7 @@ def _apply_population_total(
     *,
     maximum_correction_fraction: float,
     rounding: str = "nearest",
+    raw_mismatch: torch.Tensor | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, int, int, float, torch.Tensor]:
     """Apply a bounded requested total per direction on interface links."""
     q = populations.shape[0]
@@ -237,6 +317,7 @@ def _apply_population_total(
     limited = 0
     corrected_links = 0
     maximum_applied_fraction = 0.0
+    joint_states = {}
     for direction in range(q):
         selected = mask[direction]
         count = int(selected.sum().item())
@@ -262,7 +343,7 @@ def _apply_population_total(
         ideal = values64 + values64 * limited_factor
         updated = ideal.to(values.dtype)
         if (
-            rounding == "balanced"
+            rounding in ("balanced", "joint")
             and values.dtype == torch.float32
             and bool(limited_factor == factor)
         ):
@@ -273,10 +354,21 @@ def _apply_population_total(
                 desired,
                 maximum_correction_fraction,
             )
+        if rounding == "joint" and values.dtype == torch.float32 and bool(limited_factor == factor):
+            joint_states[direction] = (values64, ideal, updated)
         populations[direction, selected] = updated
         # Measure the actual representable change, not the ideal delta.
         # Rounding in a lower-precision state must remain in the residual.
         applied[direction] = (updated.to(torch.float64) - values64).sum()
+    if rounding == "joint" and limited == 0 and raw_mismatch is not None and joint_states:
+        applied, updates = _joint_fp32_moment_rounding(
+            joint_states,
+            applied,
+            raw_mismatch,
+            maximum_correction_fraction,
+        )
+        for direction, values in updates.items():
+            populations[direction, mask[direction]] = values
     return (
         populations,
         applied,
@@ -399,8 +491,8 @@ def apply_face_local_reflux(
     any unapplied amount remains explicit in ``report.residual`` and fails the
     production conservation gate.
     """
-    if rounding not in ("nearest", "balanced"):
-        raise ValueError("rounding must be nearest or balanced")
+    if rounding not in ("nearest", "balanced", "joint"):
+        raise ValueError("rounding must be nearest, balanced or joint")
     if not 0.0 < maximum_correction_fraction <= 1.0:
         raise ValueError("maximum_correction_fraction must lie in (0,1]")
     if correction_stencil not in ("exterior_cells", "crossing_links"):
@@ -453,6 +545,7 @@ def apply_face_local_reflux(
         requested,
         maximum_correction_fraction=maximum_correction_fraction,
         rounding=rounding,
+        raw_mismatch=raw_mismatch,
     )
     residual = requested - applied
     accuracy = assess_reflux_accuracy(

@@ -1,0 +1,238 @@
+{
+  "invalid": [
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "AttributeError",
+      "expected_error": "TypeError",
+      "message": "'NoneType' object has no attribute 'dtype'",
+      "message_fragment": "torch.Tensor",
+      "name": "none"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "AttributeError",
+      "expected_error": "TypeError",
+      "message": "'list' object has no attribute 'dtype'",
+      "message_fragment": "torch.Tensor",
+      "name": "python_list"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "IndexError",
+      "expected_error": "ValueError",
+      "message": "tuple index out of range",
+      "message_fragment": "shape",
+      "name": "rank0"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "IndexError",
+      "expected_error": "ValueError",
+      "message": "tuple index out of range",
+      "message_fragment": "shape",
+      "name": "rank1"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "IndexError",
+      "expected_error": "ValueError",
+      "message": "tuple index out of range",
+      "message_fragment": "shape",
+      "name": "rank2"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "IndexError",
+      "expected_error": "ValueError",
+      "message": "tuple index out of range",
+      "message_fragment": "shape",
+      "name": "rank3"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_error": "ValueError",
+      "message": null,
+      "message_fragment": "shape",
+      "name": "rank5"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "RuntimeError",
+      "expected_error": "ValueError",
+      "message": "mat1 and mat2 shapes cannot be multiplied (4x19 and 18x8)",
+      "message_fragment": "19",
+      "name": "q18"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "RuntimeError",
+      "expected_error": "ValueError",
+      "message": "mat1 and mat2 shapes cannot be multiplied (4x19 and 20x8)",
+      "message_fragment": "19",
+      "name": "q20"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_error": "ValueError",
+      "message": null,
+      "message_fragment": "positive",
+      "name": "zero_z"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_error": "ValueError",
+      "message": null,
+      "message_fragment": "positive",
+      "name": "zero_y"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_error": "ValueError",
+      "message": null,
+      "message_fragment": "positive",
+      "name": "zero_x"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "RuntimeError",
+      "expected_error": "ValueError",
+      "message": "expected m1 and m2 to have the same dtype, but got: long int != float",
+      "message_fragment": "real floating",
+      "name": "int64"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "RuntimeError",
+      "expected_error": "ValueError",
+      "message": "\"addmm_impl_cpu_\" not implemented for 'Bool'",
+      "message_fragment": "real floating",
+      "name": "bool"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_error": "ValueError",
+      "message": null,
+      "message_fragment": "real floating",
+      "name": "complex64"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_error": "ValueError",
+      "message": null,
+      "message_fragment": "real floating",
+      "name": "complex128"
+    }
+  ],
+  "phase": "baseline",
+  "summary": {
+    "invalid_accepted": 6,
+    "invalid_contract_pass": 0,
+    "invalid_total": 16,
+    "max_tau_ad_fd_rel_error": 3.040825620427801e-10,
+    "tau_ad_fd_limit": 1e-06,
+    "valid_all_finite": true,
+    "valid_cases": 4
+  },
+  "valid": {
+    "float32/packed": {
+      "finite": true,
+      "output": {
+        "dtype": "float32",
+        "sha256": "3f97d1046910f0bfaffbb28630d87f23145035ae7061cd86082b966dfe3cc84d",
+        "shape": [
+          19,
+          4,
+          5,
+          6
+        ]
+      },
+      "tau_grad": {
+        "dtype": "float32",
+        "sha256": "08a9f3590348b52acae1890318f454cc86e7e323ef797a7f7bd3fddcf54c7e31",
+        "shape": []
+      }
+    },
+    "float32/split": {
+      "finite": true,
+      "output": {
+        "dtype": "float32",
+        "sha256": "5fb2943d302805017f734db889e78d592d9690eebba6aa064c49babbbfdae255",
+        "shape": [
+          19,
+          4,
+          5,
+          6
+        ]
+      },
+      "tau_grad": {
+        "dtype": "float32",
+        "sha256": "e87b68e249785669076c1550edad5dab442c6698e41e378cbacf293cabf99f0c",
+        "shape": []
+      }
+    },
+    "float64/packed": {
+      "finite": true,
+      "output": {
+        "dtype": "float64",
+        "sha256": "79ecf246ca51167648b5a43f5b33ae9578ee0039a145580f866d88246a09e1dc",
+        "shape": [
+          19,
+          4,
+          5,
+          6
+        ]
+      },
+      "tau_ad": 1.2894937542179816,
+      "tau_ad_fd_rel_error": 3.040825620427801e-10,
+      "tau_fd": 1.2894937546100942,
+      "tau_grad": {
+        "dtype": "float64",
+        "sha256": "b196b32fc2be023c003e9fac0a8b5834fee3411209bd94d3551e719b1c27efee",
+        "shape": []
+      }
+    },
+    "float64/split": {
+      "finite": true,
+      "output": {
+        "dtype": "float64",
+        "sha256": "1848ba103a2665dd3e742d310de44747d21a3768a091326ac1c88c96eba17173",
+        "shape": [
+          19,
+          4,
+          5,
+          6
+        ]
+      },
+      "tau_ad": 1.2894937542179798,
+      "tau_ad_fd_rel_error": 2.2877420689772202e-10,
+      "tau_fd": 1.2894937545129828,
+      "tau_grad": {
+        "dtype": "float64",
+        "sha256": "cef013616b25c621436f072c2e60f876b93e376ba7780518d900346a9af8e07c",
+        "shape": []
+      }
+    }
+  }
+}

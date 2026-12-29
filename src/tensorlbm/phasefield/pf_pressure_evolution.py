@@ -150,6 +150,25 @@ def _opposite_index(st: Stencil) -> list[int]:
     return [key[tuple(-v for v in row)] for row in st.C.tolist()]
 
 
+def _phase_normal_from_gradient(
+    grad: tuple[torch.Tensor, ...], min_gradient: float = 0.0
+) -> tuple[torch.Tensor, ...]:
+    """Preserve the forward branch while guarding the inactive sqrt in AD.
+
+    For |grad| <= cutoff the existing forward rule is n = grad, not n = 0.
+    A positive cutoff gives a true local derivative at zero. At cutoff=0,
+    the zero branch derivative is a convention, not a classical derivative
+    of normalization; the switching surface is not certified differentiable.
+    """
+    squared = torch.zeros_like(grad[0])
+    for g in grad:
+        squared = squared + g * g
+    positive = squared > 0.0
+    mag = torch.where(positive, squared, torch.ones_like(squared)).sqrt()
+    safe = torch.where(positive & (mag > max(min_gradient, 0.0)), mag, torch.ones_like(mag))
+    return tuple(g / safe for g in grad)
+
+
 def maxwellian(
     st: Stencil, u: tuple[torch.Tensor, ...], ndim: int, *, dtype, device
 ) -> torch.Tensor:
@@ -545,12 +564,7 @@ class PFPressureEvolution:
         else:
             u0 = tuple(v.to(dtype=self.dtype, device=self.device) for v in u0)
         gamma = maxwellian(self.st, u0, ndim, dtype=self.dtype, device=self.device)
-        mag = torch.zeros_like(phi0)
-        for g in grad:
-            mag = mag + g * g
-        mag = mag.sqrt()
-        safe = torch.where(mag > 0.0, mag, torch.ones_like(mag))
-        n = tuple(g / safe for g in grad)
+        n = _phase_normal_from_gradient(grad)
         cdotn = _cdot(self.st, n, ndim, dtype=self.dtype, device=self.device)
         w = _wview(self.st, ndim, dtype=self.dtype, device=self.device)
         avg = 0.5 * (self.phi_h + self.phi_l)
@@ -654,12 +668,7 @@ class PFPressureEvolution:
 
     def _phase_collision(self, phi, grad):
         ndim = phi.dim()
-        mag = torch.zeros_like(phi)
-        for g in grad:
-            mag = mag + g * g
-        mag = mag.sqrt()
-        safe = torch.where(mag > max(self.min_gradient, 0.0), mag, torch.ones_like(mag))
-        n = tuple(g / safe for g in grad)
+        n = _phase_normal_from_gradient(grad, self.min_gradient)
         u = self.velocity(phi, grad=grad)
         gamma = maxwellian(self.st, u, ndim, dtype=self.dtype, device=self.device)
         cdotn = _cdot(self.st, n, ndim, dtype=self.dtype, device=self.device)

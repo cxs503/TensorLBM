@@ -232,7 +232,11 @@ class ShellWorkload:
         signature["reflux_arithmetic"] = (
             "fp64_actual_stored_delta_v1"
             if p.reflux_rounding == "nearest"
-            else "fp64_actual_stored_delta_balanced_fp32_v1"
+            else (
+                "fp64_actual_stored_delta_balanced_fp32_v1"
+                if p.reflux_rounding == "balanced"
+                else "fp64_actual_stored_delta_joint_fp32_v1"
+            )
         )
         signature["population_dtype"] = p.population_dtype
         return signature

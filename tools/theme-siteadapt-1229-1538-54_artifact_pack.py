@@ -3,8 +3,9 @@
 
 Collects only a ``work`` directory, records a manifest (relative path, size,
 md5), skips files above a size limit and symlinks, optionally emits a delta
-against a baseline manifest, and verifies content on unpack without ever
-writing a partially-validated destination tree.
+against a baseline manifest, verifies source stability while packing, and
+verifies content on unpack without ever writing a partially-validated
+destination tree.
 
 Usage:
     python tools/..._artifact_pack.py pack work out.tar.gz --json
@@ -22,9 +23,11 @@ import importlib.util
 import io
 import json
 import os
+import shutil
 import stat
 import sys
 import tarfile
+import tempfile
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 SCHEMA = 1
@@ -49,6 +52,10 @@ class PathTraversalError(ArtifactHygieneError):
 
 class IntegrityError(ArtifactHygieneError):
     """Raised when unpacked content does not match the manifest md5."""
+
+
+class SourceChangedError(ArtifactHygieneError):
+    """Raised when a source file changes while it is being collected or packed."""
 
 
 class ManifestError(ArtifactHygieneError):
@@ -113,6 +120,128 @@ def md5_file(path: str, chunk: int = _CHUNK) -> str:
 
 def md5_bytes(data: bytes) -> str:
     return hashlib.md5(data).hexdigest()
+
+
+def _hash_stream(fh) -> Tuple[str, int]:
+    digest = hashlib.md5()
+    size = 0
+    while True:
+        chunk = fh.read(_CHUNK)
+        if not chunk:
+            break
+        digest.update(chunk)
+        size += len(chunk)
+    return digest.hexdigest(), size
+
+
+def _open_source_fd(root: str, rel: str) -> int:
+    """Open a collected source file without following symbolic links.
+
+    The directory-descriptor path walks every component with ``O_NOFOLLOW``.
+    This closes the race where a collected regular file or one of its parents
+    is replaced by a symlink before ``pack`` reopens it.
+    """
+
+    rel = _safe_relpath(rel)
+    if _HAS_SAFE_DIR_FD:
+        try:
+            parent_fd = os.open(root, _DIR_FLAGS)
+        except OSError as exc:
+            if exc.errno in (errno.ELOOP, errno.ENOTDIR):
+                raise PathTraversalError("source root symlink rejected") from exc
+            raise ArtifactHygieneError(
+                f"cannot open source root: {type(exc).__name__}"
+            ) from exc
+        try:
+            parts = rel.split("/")
+            for part in parts[:-1]:
+                next_fd = os.open(part, _DIR_FLAGS, dir_fd=parent_fd)
+                os.close(parent_fd)
+                parent_fd = next_fd
+            file_fd = os.open(
+                parts[-1],
+                os.O_RDONLY
+                | getattr(os, "O_NOFOLLOW", 0)
+                | getattr(os, "O_NONBLOCK", 0),
+                dir_fd=parent_fd,
+            )
+        except OSError as exc:
+            os.close(parent_fd)
+            if exc.errno in (errno.ELOOP, errno.ENOTDIR):
+                raise PathTraversalError(f"source symlink rejected: {rel}") from exc
+            raise ArtifactHygieneError(
+                f"cannot open source file {rel}: {type(exc).__name__}"
+            ) from exc
+        os.close(parent_fd)
+    else:
+        if os.path.islink(root):
+            raise PathTraversalError("source root symlink rejected")
+        root_real = os.path.realpath(root)
+        current = root
+        for part in rel.split("/"):
+            current = os.path.join(current, part)
+            if os.path.islink(current):
+                raise PathTraversalError(f"source symlink rejected: {rel}")
+        target_real = os.path.realpath(current)
+        if os.path.commonpath([root_real, target_real]) != root_real:
+            raise PathTraversalError(f"source escapes root: {rel}")
+        try:
+            file_fd = os.open(
+                current,
+                os.O_RDONLY
+                | getattr(os, "O_NOFOLLOW", 0)
+                | getattr(os, "O_NONBLOCK", 0),
+            )
+        except OSError as exc:
+            if exc.errno in (errno.ELOOP, errno.ENOTDIR):
+                raise PathTraversalError(f"source symlink rejected: {rel}") from exc
+            raise ArtifactHygieneError(
+                f"cannot open source file {rel}: {type(exc).__name__}"
+            ) from exc
+
+    st = os.fstat(file_fd)
+    if not stat.S_ISREG(st.st_mode):
+        os.close(file_fd)
+        raise ArtifactHygieneError(f"source is not a regular file: {rel}")
+    return file_fd
+
+
+class _HashingReader:
+    """File-like wrapper used by tarfile to hash exactly the archived bytes."""
+
+    def __init__(self, fh):
+        self._fh = fh
+        self.digest = hashlib.md5()
+        self.size = 0
+
+    def read(self, size: int = -1) -> bytes:
+        data = self._fh.read(size)
+        self.digest.update(data)
+        self.size += len(data)
+        return data
+
+
+def _backup_existing(path: str) -> Optional[str]:
+    """Create a same-directory recovery link/copy for an existing output."""
+
+    if not os.path.lexists(path):
+        return None
+    directory = os.path.dirname(path) or "."
+    fd, backup = tempfile.mkstemp(prefix=".artifact-pack-backup-", dir=directory)
+    os.close(fd)
+    os.unlink(backup)
+    try:
+        try:
+            os.link(path, backup, follow_symlinks=False)
+        except (OSError, AttributeError, NotImplementedError):
+            shutil.copy2(path, backup, follow_symlinks=False)
+    except Exception:
+        try:
+            os.unlink(backup)
+        except FileNotFoundError:
+            pass
+        raise
+    return backup
 
 
 def _safe_relpath(path: str) -> str:
@@ -323,11 +452,15 @@ def collect_files(
     ``max_bytes`` and special files are skipped with a reason. When a
     ``baseline`` mapping ``path -> md5`` is given, files whose md5 matches are
     counted as unchanged and omitted from the entries list (delta mode).
+    Files are opened without following symlinks and their size is checked
+    again after hashing, so a changing source fails closed during collection.
     """
 
     if max_bytes <= 0:
         raise ValueError("max_bytes must be positive")
     root = os.path.abspath(root)
+    if os.path.islink(root):
+        raise PathTraversalError("source root symlink rejected")
     if not os.path.isdir(root):
         raise ArtifactHygieneError(f"not a directory: {root}")
 
@@ -348,13 +481,20 @@ def collect_files(
             if not os.path.isfile(full):
                 skipped.append({"path": rel, "reason": "special_file"})
                 continue
-            size = os.path.getsize(full)
-            if size > max_bytes:
-                skipped.append(
-                    {"path": rel, "size": size, "reason": "too_large", "limit": max_bytes}
+            file_fd = _open_source_fd(root, rel)
+            with os.fdopen(file_fd, "rb") as fh:
+                st = os.fstat(fh.fileno())
+                size = st.st_size
+                if size > max_bytes:
+                    skipped.append(
+                        {"path": rel, "size": size, "reason": "too_large", "limit": max_bytes}
+                    )
+                    continue
+                digest, hashed_size = _hash_stream(fh)
+            if hashed_size != size:
+                raise SourceChangedError(
+                    f"source changed while collecting {rel}: size {size} -> {hashed_size}"
                 )
-                continue
-            digest = md5_file(full)
             if baseline is not None and baseline.get(rel) == digest:
                 unchanged += 1
                 continue
@@ -421,7 +561,23 @@ def pack(
     max_bytes: int = DEFAULT_MAX_BYTES,
     baseline: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
-    """Pack ``work_dir`` into ``out_path`` and write a manifest next to it."""
+    """Pack ``work_dir`` into ``out_path`` and write a manifest next to it.
+
+    Collection and archiving are separate reads.  Every archived byte is
+    therefore hashed again and checked against the collected size and MD5.
+    Outputs are built under temporary names and published only after all
+    source checks pass.  Existing outputs are backed up so a failed second
+    publish rolls the archive back instead of leaving a mixed pair.
+    """
+
+    work_dir = os.path.abspath(work_dir)
+    out_path = os.path.abspath(out_path)
+    if manifest_path is None:
+        manifest_path = out_path + "." + MANIFEST_NAME
+    else:
+        manifest_path = os.path.abspath(manifest_path)
+    if out_path == manifest_path:
+        raise ValueError("archive and manifest paths must differ")
 
     entries, skipped, unchanged = collect_files(work_dir, max_bytes=max_bytes, baseline=baseline)
     manifest = build_manifest(entries, skipped, max_bytes)
@@ -429,28 +585,98 @@ def pack(
         json.dumps(manifest, sort_keys=True, indent=2, ensure_ascii=True) + "\n"
     ).encode("utf-8")
 
-    tf, gz, raw = _open_deterministic_tar(out_path)
+    archive_dir = os.path.dirname(out_path) or "."
+    manifest_dir = os.path.dirname(manifest_path) or "."
+    archive_suffix = ".tar.gz" if out_path.endswith((".gz", ".tgz")) else ".tar"
+    archive_fd, tmp_archive = tempfile.mkstemp(
+        prefix=".artifact-pack-", suffix=archive_suffix, dir=archive_dir
+    )
+    os.close(archive_fd)
+    tmp_manifest: Optional[str] = None
     try:
-        for entry in manifest["files"]:
-            src = os.path.join(work_dir, *entry["path"].split("/"))
-            with open(src, "rb") as fh:
-                tf.addfile(_tarinfo(entry["path"], entry["size"]), fh)
-        tf.addfile(_tarinfo(MANIFEST_NAME, len(manifest_bytes)), io.BytesIO(manifest_bytes))
-    finally:
-        tf.close()
-        if gz is not None:
-            gz.close()
-        if raw is not None:
-            raw.close()
+        tf, gz, raw = _open_deterministic_tar(tmp_archive)
+        try:
+            for entry in manifest["files"]:
+                rel = entry["path"]
+                file_fd = _open_source_fd(work_dir, rel)
+                with os.fdopen(file_fd, "rb") as fh:
+                    st = os.fstat(fh.fileno())
+                    if st.st_size != entry["size"]:
+                        raise SourceChangedError(
+                            f"source changed before packing {rel}: "
+                            f"size {entry['size']} -> {st.st_size}"
+                        )
+                    reader = _HashingReader(fh)
+                    try:
+                        tf.addfile(_tarinfo(rel, entry["size"]), reader)
+                    except OSError:
+                        if reader.size != entry["size"]:
+                            raise SourceChangedError(
+                                f"source changed while packing {rel}: archived "
+                                f"{reader.size} of {entry['size']} bytes"
+                            ) from None
+                        raise
+                    if reader.size != entry["size"] or reader.digest.hexdigest() != entry["md5"]:
+                        raise SourceChangedError(
+                            f"source changed while packing {rel}: archived "
+                            f"{reader.size} bytes with md5 {reader.digest.hexdigest()}"
+                        )
+                    if os.fstat(fh.fileno()).st_size != entry["size"]:
+                        raise SourceChangedError(
+                            f"source changed while packing {rel}: size changed after read"
+                        )
+            tf.addfile(_tarinfo(MANIFEST_NAME, len(manifest_bytes)), io.BytesIO(manifest_bytes))
+        finally:
+            tf.close()
+            if gz is not None:
+                gz.close()
+            if raw is not None:
+                raw.close()
 
-    if manifest_path is None:
-        manifest_path = out_path + "." + MANIFEST_NAME
-    with open(manifest_path, "wb") as fh:
-        fh.write(manifest_bytes)
+        manifest_fd, tmp_manifest = tempfile.mkstemp(
+            prefix=".artifact-pack-", suffix=".manifest.json", dir=manifest_dir
+        )
+        with os.fdopen(manifest_fd, "wb") as fh:
+            fh.write(manifest_bytes)
+
+        backup_archive: Optional[str] = None
+        backup_manifest: Optional[str] = None
+        archive_published = False
+        try:
+            backup_archive = _backup_existing(out_path)
+            backup_manifest = _backup_existing(manifest_path)
+            os.replace(tmp_archive, out_path)
+            tmp_archive = ""
+            archive_published = True
+            os.replace(tmp_manifest, manifest_path)
+            tmp_manifest = ""
+        except Exception:
+            if archive_published:
+                if backup_archive:
+                    recovery = backup_archive
+                    backup_archive = ""
+                    os.replace(recovery, out_path)
+                else:
+                    os.unlink(out_path)
+            raise
+        finally:
+            for path in (tmp_archive, tmp_manifest, backup_archive, backup_manifest):
+                if path:
+                    try:
+                        os.unlink(path)
+                    except FileNotFoundError:
+                        pass
+    finally:
+        for path in (tmp_archive, tmp_manifest):
+            if path:
+                try:
+                    os.unlink(path)
+                except FileNotFoundError:
+                    pass
 
     return {
-        "archive": os.path.abspath(out_path),
-        "manifest": os.path.abspath(manifest_path),
+        "archive": out_path,
+        "manifest": manifest_path,
         "files": manifest["file_count"],
         "bytes": manifest["total_bytes"],
         "skipped": len(manifest["skipped"]),

@@ -1,0 +1,99 @@
+{
+  "after": {
+    "counts": {
+      "excluded_bytes": 225218793,
+      "excluded_entries": 5719,
+      "heavy_binaries": 0,
+      "included_bytes": 406346107,
+      "included_entries": 17241,
+      "large_files": 0,
+      "run_artifacts": 0,
+      "snapshot_paths": 0,
+      "total_entries": 22960,
+      "total_findings": 0
+    },
+    "dockerignore_sha256": "bf75f7118e571c4b84cfa9a6bca380b5b460c9fed7c37005ca585d7da8adb8fb",
+    "independent_check": {
+      "mismatch_count": 0,
+      "pass": true
+    }
+  },
+  "before": {
+    "counts": {
+      "excluded_bytes": 74510,
+      "excluded_entries": 26,
+      "heavy_binaries": 494,
+      "included_bytes": 631490390,
+      "included_entries": 22934,
+      "large_files": 0,
+      "run_artifacts": 522,
+      "snapshot_paths": 8,
+      "total_entries": 22960,
+      "total_findings": 1024
+    },
+    "dockerignore_sha256": "d831205ae042661c6b741ac1423844bc42d0729f47c89edc93ffb8bd66c0f31c",
+    "independent_check": {
+      "mismatch_count": 0,
+      "pass": true
+    }
+  },
+  "delta": {
+    "excluded_entries_increase": 5693,
+    "findings_reduction": 1024,
+    "included_bytes_reduction": 225144283,
+    "included_bytes_reduction_percent": 35.65284390155169,
+    "included_entries_reduction": 5693
+  },
+  "policy": {
+    "control_files": [
+      ".dockerignore",
+      "Dockerfile"
+    ],
+    "evidence_scope_exclusion": "docs/theme-siteadapt-1229-2127-14",
+    "heavy_suffixes": [
+      ".bin",
+      ".ckpt",
+      ".dat",
+      ".field.pt",
+      ".gz",
+      ".h5",
+      ".hdf5",
+      ".npy",
+      ".npz",
+      ".onnx",
+      ".pt",
+      ".pth",
+      ".safetensors",
+      ".tar",
+      ".tgz",
+      ".zip"
+    ],
+    "max_bytes": 52428800,
+    "snapshot_directories": [
+      "checkpoint",
+      "checkpoints",
+      "field_snapshots",
+      "snapshot",
+      "snapshots"
+    ]
+  },
+  "remote_jobs": {
+    "count": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    ".dockerignore": "bf75f7118e571c4b84cfa9a6bca380b5b460c9fed7c37005ca585d7da8adb8fb",
+    "tests/test_theme_siteadapt_1229_2127_14_docker_context_audit.py": "02a3872849e5fd9559e357581425cc3796be7934e2cb05f142c7106b4687141f",
+    "tools/theme-siteadapt-1229-2127-14_docker_context_audit.py": "38e6e051523161515da8391fbbc8ee5c0ad8beb33ea8f2892145c9c76ac5671b",
+    "tools/theme-siteadapt-1229-2127-14_verify_context_evidence.py": "a063ddc5ba29dbd215a78d578337ba5da6c8bb293b0d23f16555b0aa3596765d"
+  },
+  "task": "Docker build-context hygiene audit and rule hardening",
+  "tests": {
+    "failed": 0,
+    "new_passed": 46,
+    "regression_passed": 101,
+    "skipped": 0
+  }
+}

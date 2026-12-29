@@ -1,0 +1,36 @@
+{
+  "hypothesis": "X49 candidate payloads are numerically reproducible from the four raw ct_time_series artifacts, but its check mode does not bind the updater source hash and can misreport diagnostic-only stationarity failures as S1 primary failures.",
+  "predicted_sign": "numerical_differences_nonpositive_tiny; provenance_and_scope_mutations_silently_accepted_by_X49_but_rejected_by_X106",
+  "predicted_magnitude": {
+    "max_numeric_relative_difference": "<=1e-12",
+    "X49_check_silent_accept_mutations": ">=4 of 16",
+    "X106_reject_mutations": "16/16"
+  },
+  "distinguishing_experiment": "Independently recompute C_T and every protocol stationarity field from raw solver JSON without importing X49/X46 numerical functions; then apply predeclared mutations to isolated candidate/source trees and compare X49 --check with the X106 strict auditor.",
+  "falsification_condition": "Any baseline numeric relative difference >1e-12, any legal baseline rejection by X106, any X106 acceptance of a predeclared invalid mutation, or fewer than 4 X49 silent accepts refutes the corresponding claim.",
+  "planned_runs": [
+    "x106_local_artifact_audit_v1",
+    "x106_mutation_audit_v1",
+    "x106_pytest_v1"
+  ],
+  "created_at": "2026-12-29T22:01:56.256478+00:00",
+  "scope": "container-only deterministic artifact and source audit; 0 solver steps; 0 remote jobs",
+  "updates": [
+    {
+      "at": "2026-12-29T22:11:56.726993+00:00",
+      "observed": {
+        "n_runs": 4,
+        "max_C_T_relative_difference": 1.1524868439127794e-15,
+        "max_stationarity_relative_difference": 1.4194389814178209e-14,
+        "n_primary_stationary": 0,
+        "n_numerical_M1_pass": 0,
+        "overall_with_S1": "FAIL",
+        "n_mutations": 20,
+        "n_x49_silent_accept": 7,
+        "n_x106_reject": 20
+      },
+      "prediction_update": "The main >=4 silent-accept prediction held. The exact six-ID silent set was falsified by M17_coordinated_ct_rewrite, which X49 also accepted after all derived artifacts were regenerated; X106 rejected it via baseline source-hash drift.",
+      "additional_finding": "X49 audit payload_sha256 uses a pre-overwrite body convention, so standard final-body hash verification fails."
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "schema": "suboff-accuracy-x103-sp0-inventory-audit/v1",
+  "generated_utc": "2026-12-29T21:51:06.828290+00:00",
+  "source_commit": "57007604ee42",
+  "inventory_path": "docs/suboff_accuracy/SP0_inventory.json",
+  "scope": {
+    "saved_file_count": 317,
+    "saved_counts_by_type": {
+      "benchmark_asset": 74,
+      "documentation": 164,
+      "example": 27,
+      "registered_benchmark": 20,
+      "script": 32
+    },
+    "recomputed_counts_by_type": {
+      "benchmark_asset": 74,
+      "documentation": 164,
+      "example": 27,
+      "registered_benchmark": 20,
+      "script": 32
+    },
+    "category_counts_match": true,
+    "declared_patterns": [
+      "examples/suboff_*.py",
+      "examples/dg_suboff_*.py",
+      "examples/hull_fs_wallfn.py",
+      "benchmarks/LBM-SUBOFF-BENCH/**/*",
+      "benchmarks/suboff_*",
+      "benchmarks/two_level_static_refinement/**/*",
+      "benchmarks/tournament_suboff/**/*",
+      "benchmarks/wall_model_les/**/*",
+      "scripts/run_suboff_*.sh",
+      "scripts/_suboff_*",
+      "scripts/s0_suboff_2d_axisymmetric.py",
+      "docs/**/*suboff*",
+      "docs changed by PR #3906, #3973, #3978"
+    ],
+    "implemented_patterns": [
+      "examples/suboff_*.py",
+      "examples/dg_suboff_*.py",
+      "examples/hull_fs_wallfn.py",
+      "benchmarks/LBM-SUBOFF-BENCH/**/*",
+      "benchmarks/suboff_*",
+      "benchmarks/suboff_*/**/*",
+      "benchmarks/two_level_static_refinement/**/*",
+      "benchmarks/tournament_suboff/**/*",
+      "benchmarks/wall_model_les/**/*",
+      "scripts/run_suboff_*.sh",
+      "scripts/_suboff_*",
+      "scripts/s0_suboff_2d_axisymmetric.py",
+      "docs/**/*suboff*"
+    ],
+    "undeclared_patterns": [
+      "benchmarks/suboff_*/**/*"
+    ],
+    "declared_not_implemented": [],
+    "snapshot_expanded_file_count": 317,
+    "missing_from_inventory": [],
+    "extra_in_inventory": [],
+    "undeclared_pattern_file_count": 39,
+    "undeclared_pattern_files": [
+      "benchmarks/suboff_ad_forward_field_history/benchmark_case.json",
+      "benchmarks/suboff_ad_fp32_gradient_history/benchmark_case.json",
+      "benchmarks/suboff_ad_numa_shard_history/benchmark_case.json",
+      "benchmarks/suboff_ad_shard_dist_history/benchmark_case.json",
+      "benchmarks/suboff_fast_cpu_node_history/benchmark_case.json",
+      "benchmarks/suboff_fr02_cpu_route_history/benchmark_case.json",
+      "benchmarks/suboff_highre_precision_history/README.md",
+      "benchmarks/suboff_highre_precision_history/assess_suboff_mixed_precision_pilot.py",
+      "benchmarks/suboff_highre_precision_history/assess_suboff_resolved_reynolds_sensitivity.py",
+      "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_long.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_physical_re_long.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_long.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_pilot.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re2m_long.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re4m_long.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re8m_long.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_and_mixed_pilot_then_v40.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_v40_then_v41_re2m.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_v41_then_v42_re4m.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_v42_then_v43_re8m.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_v43_then_v44_physical_re.sh",
+      "benchmarks/suboff_highre_precision_history/tools/run_suboff_v45_after_physical_re_flat_plate.sh",
+      "benchmarks/suboff_multinode_fast_history/benchmark_case.json",
+      "benchmarks/suboff_multinode_ladder_history/benchmark_case.json",
+      "benchmarks/suboff_nested_amr_history/README.md",
+      "benchmarks/suboff_nested_amr_history/assess_nested_startup.py",
+      "benchmarks/suboff_nested_amr_history/benchmark_case.json",
+      "benchmarks/suboff_nested_amr_history/compare_nested_health_logs.py",
+      "benchmarks/suboff_nested_amr_history/inspect_nested_gradient_sgs_checkpoint.py",
+      "benchmarks/suboff_nested_amr_history/inspect_nested_smagorinsky_checkpoint.py",
+      "benchmarks/suboff_nested_amr_history/inspect_nested_suboff_checkpoint.py",
+      "benchmarks/suboff_nested_amr_history/inspect_nested_suboff_wall_checkpoint.py",
+      "benchmarks/suboff_nested_amr_history/inspect_suboff_checkpoint.py",
+      "benchmarks/suboff_nested_amr_history/inspect_suboff_surface_pressure_checkpoint.py",
+      "benchmarks/suboff_shape_opt_l120_history/benchmark_case.json",
+      "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+      "benchmarks/suboff_single_level_resistance_history/README.md",
+      "benchmarks/suboff_single_level_resistance_history/benchmark_case.json"
+    ]
+  },
+  "source_binding": {
+    "records_checked": 317,
+    "sha256_match": 317,
+    "size_match": 317,
+    "missing_paths": [],
+    "mismatches": []
+  },
+  "semantic": {
+    "authoritative_source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+    "solver_records_checked": 4,
+    "solver_records_with_mismatch": 4,
+    "field_mismatch_count": 16,
+    "fields": [
+      "C_T",
+      "C_T_ref",
+      "rel_err",
+      "ci95_pct"
+    ],
+    "records": [
+      {
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "run_id": "S0-A1-G0",
+        "mismatch_count": 4,
+        "mismatches": [
+          {
+            "field": "C_T",
+            "inventory_value": 0.11180782894106057,
+            "inventory_pointer": "/result/Ct_cv",
+            "authoritative_value": 0.09302989085006451,
+            "authoritative_pointer": "/solver_runs/3/Ct_sim_primary",
+            "legacy_source_match": true,
+            "absolute_difference": 0.018777938090996066,
+            "relative_difference": 0.20184843730774993
+          },
+          {
+            "field": "C_T_ref",
+            "inventory_value": 0.003667,
+            "inventory_pointer": "/result/ct_reference",
+            "authoritative_value": 0.0031420662705313055,
+            "authoritative_pointer": "/solver_runs/3/CT_ref_S0",
+            "legacy_source_match": true,
+            "absolute_difference": 0.0005249337294686946,
+            "relative_difference": 0.1670664092581126
+          },
+          {
+            "field": "rel_err",
+            "inventory_value": 2949.0272413706184,
+            "inventory_pointer": "/result/reference_error_pct",
+            "authoritative_value": 2860.787037580009,
+            "authoritative_pointer": "/solver_runs/3/err_pct_M1",
+            "legacy_source_match": true,
+            "absolute_difference": 88.24020379060948,
+            "relative_difference": 0.030844730010121082
+          },
+          {
+            "field": "ci95_pct",
+            "inventory_value": 53.385749982662304,
+            "inventory_pointer": "/result/drag_stationarity/confidence95_half_width_pct",
+            "authoritative_value": 58.18318335215942,
+            "authoritative_pointer": "/solver_runs/3/stationarity_post_warmup/confidence95_half_width_pct",
+            "legacy_source_match": true,
+            "absolute_difference": -4.797433369497114,
+            "relative_difference": -0.08245395134982866
+          }
+        ]
+      },
+      {
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "run_id": "S0-A1",
+        "mismatch_count": 4,
+        "mismatches": [
+          {
+            "field": "C_T",
+            "inventory_value": 0.07815020425913304,
+            "inventory_pointer": "/result/Ct_cv",
+            "authoritative_value": 0.08798992992151564,
+            "authoritative_pointer": "/solver_runs/0/Ct_sim_primary",
+            "legacy_source_match": true,
+            "absolute_difference": -0.0098397256623826,
+            "relative_difference": -0.11182786111046275
+          },
+          {
+            "field": "C_T_ref",
+            "inventory_value": 0.003667,
+            "inventory_pointer": "/result/ct_reference",
+            "authoritative_value": 0.0031420662705313055,
+            "authoritative_pointer": "/solver_runs/0/CT_ref_S0",
+            "legacy_source_match": true,
+            "absolute_difference": 0.0005249337294686946,
+            "relative_difference": 0.1670664092581126
+          },
+          {
+            "field": "rel_err",
+            "inventory_value": 2031.1754638432787,
+            "inventory_pointer": "/result/reference_error_pct",
+            "authoritative_value": 2700.3842804574915,
+            "authoritative_pointer": "/solver_runs/0/err_pct_M1",
+            "legacy_source_match": true,
+            "absolute_difference": -669.2088166142128,
+            "relative_difference": -0.24781984603348278
+          },
+          {
+            "field": "ci95_pct",
+            "inventory_value": 116.60415644082596,
+            "inventory_pointer": "/result/drag_stationarity/confidence95_half_width_pct",
+            "authoritative_value": 32.600038588372186,
+            "authoritative_pointer": "/solver_runs/0/stationarity_post_warmup/confidence95_half_width_pct",
+            "legacy_source_match": true,
+            "absolute_difference": 84.00411785245377,
+            "relative_difference": 2.5768103809060046
+          }
+        ]
+      },
+      {
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "run_id": "S0-A3",
+        "mismatch_count": 4,
+        "mismatches": [
+          {
+            "field": "C_T",
+            "inventory_value": 0.07492496150260548,
+            "inventory_pointer": "/result/Ct_cv",
+            "authoritative_value": 0.08563190567904623,
+            "authoritative_pointer": "/solver_runs/1/Ct_sim_primary",
+            "legacy_source_match": true,
+            "absolute_difference": -0.010706944176440747,
+            "relative_difference": -0.1250345194531936
+          },
+          {
+            "field": "C_T_ref",
+            "inventory_value": 0.003667,
+            "inventory_pointer": "/result/ct_reference",
+            "authoritative_value": 0.002991973287928694,
+            "authoritative_pointer": "/solver_runs/1/CT_ref_S0",
+            "legacy_source_match": true,
+            "absolute_difference": 0.000675026712071306,
+            "relative_difference": 0.22561254634015085
+          },
+          {
+            "field": "rel_err",
+            "inventory_value": 1943.2222934989222,
+            "inventory_pointer": "/result/reference_error_pct",
+            "authoritative_value": 2762.0544850628708,
+            "authoritative_pointer": "/solver_runs/1/err_pct_M1",
+            "legacy_source_match": true,
+            "absolute_difference": -818.8321915639485,
+            "relative_difference": -0.2964576535300715
+          },
+          {
+            "field": "ci95_pct",
+            "inventory_value": 56.96590812921455,
+            "inventory_pointer": "/result/drag_stationarity/confidence95_half_width_pct",
+            "authoritative_value": 37.51353103573921,
+            "authoritative_pointer": "/solver_runs/1/stationarity_post_warmup/confidence95_half_width_pct",
+            "legacy_source_match": true,
+            "absolute_difference": 19.452377093475334,
+            "relative_difference": 0.5185429512072062
+          }
+        ]
+      },
+      {
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "run_id": "S0-A5",
+        "mismatch_count": 4,
+        "mismatches": [
+          {
+            "field": "C_T",
+            "inventory_value": 0.035875263147258175,
+            "inventory_pointer": "/result/Ct_cv",
+            "authoritative_value": 0.0657192001533202,
+            "authoritative_pointer": "/solver_runs/2/Ct_sim_primary",
+            "legacy_source_match": true,
+            "absolute_difference": -0.02984393700606202,
+            "relative_difference": -0.4541129066762429
+          },
+          {
+            "field": "C_T_ref",
+            "inventory_value": 0.003667,
+            "inventory_pointer": "/result/ct_reference",
+            "authoritative_value": 0.002839277854784622,
+            "authoritative_pointer": "/solver_runs/2/CT_ref_S0",
+            "legacy_source_match": true,
+            "absolute_difference": 0.0008277221452153783,
+            "relative_difference": 0.29152558768439607
+          },
+          {
+            "field": "rel_err",
+            "inventory_value": 2506.030465213586,
+            "inventory_pointer": "/result/reference_error_pct",
+            "authoritative_value": 2214.6449031951274,
+            "authoritative_pointer": "/solver_runs/2/err_pct_M1",
+            "legacy_source_match": true,
+            "absolute_difference": 291.3855620184586,
+            "relative_difference": 0.13157213673310283
+          },
+          {
+            "field": "ci95_pct",
+            "inventory_value": 4.68392158265127,
+            "inventory_pointer": "/result/drag_stationarity/confidence95_half_width_pct",
+            "authoritative_value": 62.05008688704472,
+            "authoritative_pointer": "/solver_runs/2/stationarity_post_warmup/confidence95_half_width_pct",
+            "legacy_source_match": true,
+            "absolute_difference": -57.36616530439345,
+            "relative_difference": -0.9245138594055826
+          }
+        ]
+      }
+    ]
+  },
+  "candidates": {
+    "rows": 11,
+    "unique_run_ids": 4,
+    "duplicate_rows": 7,
+    "rows_with_semantic_mismatch": 4,
+    "rows_matching_authoritative_present_fields": 7,
+    "conflicting_duplicate_run_ids": [
+      "S0-A1",
+      "S0-A1-G0",
+      "S0-A3",
+      "S0-A5"
+    ],
+    "by_run_id": {
+      "S0-A1": 3,
+      "S0-A1-G0": 2,
+      "S0-A3": 3,
+      "S0-A5": 3
+    },
+    "details": [
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "source_pointer": "/solver_runs/0",
+        "run_id": "S0-A1",
+        "C_T": 0.08798992992151564,
+        "C_T_ref": 0.0031420662705313055,
+        "rel_err": 2700.3842804574915,
+        "present_field_mismatches": []
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "source_pointer": "/solver_runs/1",
+        "run_id": "S0-A3",
+        "C_T": 0.08563190567904623,
+        "C_T_ref": 0.002991973287928694,
+        "rel_err": 2762.0544850628708,
+        "present_field_mismatches": []
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "source_pointer": "/solver_runs/2",
+        "run_id": "S0-A5",
+        "C_T": 0.0657192001533202,
+        "C_T_ref": 0.002839277854784622,
+        "rel_err": 2214.6449031951274,
+        "present_field_mismatches": []
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "source_pointer": "/solver_runs/3",
+        "run_id": "S0-A1-G0",
+        "C_T": 0.09302989085006451,
+        "C_T_ref": 0.0031420662705313055,
+        "rel_err": 2860.787037580009,
+        "present_field_mismatches": []
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "source_pointer": "/",
+        "run_id": "S0-A1-G0",
+        "C_T": 0.11180782894106057,
+        "C_T_ref": 0.003667,
+        "rel_err": 2949.0272413706184,
+        "present_field_mismatches": [
+          "C_T",
+          "C_T_ref",
+          "rel_err"
+        ]
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "source_pointer": "/",
+        "run_id": "S0-A1",
+        "C_T": 0.07815020425913304,
+        "C_T_ref": 0.003667,
+        "rel_err": 2031.1754638432787,
+        "present_field_mismatches": [
+          "C_T",
+          "C_T_ref",
+          "rel_err"
+        ]
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "source_pointer": "/",
+        "run_id": "S0-A3",
+        "C_T": 0.07492496150260548,
+        "C_T_ref": 0.003667,
+        "rel_err": 1943.2222934989222,
+        "present_field_mismatches": [
+          "C_T",
+          "C_T_ref",
+          "rel_err"
+        ]
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "source_pointer": "/",
+        "run_id": "S0-A5",
+        "C_T": 0.035875263147258175,
+        "C_T_ref": 0.003667,
+        "rel_err": 2506.030465213586,
+        "present_field_mismatches": [
+          "C_T",
+          "C_T_ref",
+          "rel_err"
+        ]
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+        "source_pointer": "/criteria/M1_primary_anchor_error/per_anchor/0",
+        "run_id": "S0-A1",
+        "C_T": 0.08798992992151564,
+        "C_T_ref": 0.0031420662705313055,
+        "rel_err": 2700.3842804574915,
+        "present_field_mismatches": []
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+        "source_pointer": "/criteria/M1_primary_anchor_error/per_anchor/1",
+        "run_id": "S0-A3",
+        "C_T": 0.08563190567904623,
+        "C_T_ref": 0.002991973287928694,
+        "rel_err": 2762.0544850628708,
+        "present_field_mismatches": []
+      },
+      {
+        "inventory_source_path": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+        "source_pointer": "/criteria/M1_primary_anchor_error/per_anchor/2",
+        "run_id": "S0-A5",
+        "C_T": 0.0657192001533202,
+        "C_T_ref": 0.002839277854784622,
+        "rel_err": 2214.6449031951274,
+        "present_field_mismatches": []
+      }
+    ]
+  },
+  "checks": {
+    "hash_binding_pass": true,
+    "scope_reconstruction_pass": true,
+    "scope_metadata_pass": false,
+    "semantic_pass": false,
+    "candidate_uniqueness_pass": false
+  },
+  "verdict": "REQUEST_CHANGES",
+  "limitations": [
+    "No solver was executed; this audit does not assess physical C_T accuracy or stationarity.",
+    "The authoritative comparison is the saved aggregated results.json at the inventory snapshot, not a new experiment.",
+    "Candidate duplication may be useful provenance, but flattening the rows without run_id canonicalization is unsafe.",
+    "The SP0 analysis report reads results.json directly; this finding concerns the inventory as a machine-readable run table.",
+    "The executor is not an independent reviewer; disposition remains pending independent review.",
+    "Later inventory snapshots were not audited, so counts are not extrapolated beyond source commit 57007604ee42."
+  ]
+}

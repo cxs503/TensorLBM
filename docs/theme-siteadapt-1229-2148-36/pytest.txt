@@ -1,0 +1,10 @@
+Command: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src pytest -q tests/test_theme_siteadapt_1229_2148_36_timing_provenance.py
+Exit code: 0
+Result: 29 passed, 1 warning in 1.14s
+
+Command: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1229-1651-07_multinode_smoke.py tests/test_theme-siteadapt-1229-1651-07_multinode_request_audit.py tests/test_theme_siteadapt_1229_2051_87_launcher_contract.py
+Exit code: 0
+Result: 45 passed, 1 warning in 8.64s
+
+Mutation matrix: 12/12 invalid rejected; 2/2 valid controls accepted; all_match=true.
+Real L=12 smoke: solver rc=0, 4/4 steps finite; strict timing rc=1 as expected for partial coverage.

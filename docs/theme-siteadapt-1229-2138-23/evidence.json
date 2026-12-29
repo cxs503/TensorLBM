@@ -1,0 +1,300 @@
+{
+  "invalid_cases": [
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "complex128_rank_counterexample",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex64",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "complex64_inverse_counterexample",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "python_complex_list",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "python_complex_tuple",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "object",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "object_complex",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "object",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "object_numpy_complex",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "complex_zero_imaginary",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "complex_nan_imaginary",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "complex_infinite_imaginary",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "complex_scalar",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "complex_empty",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    },
+    {
+      "input_dtype": "complex128",
+      "inverse_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      },
+      "name": "complex_non_square",
+      "rank_f64": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "matrix must contain only real values",
+        "warnings": []
+      }
+    }
+  ],
+  "schema": "tensorlbm.siteadapt.linalg-real-contract/v1",
+  "summary": {
+    "invalid_cases": 12,
+    "invalid_cases_rejected_with_value_error_and_no_warning": 12,
+    "passed": true,
+    "valid_cases": 4,
+    "valid_cases_bitwise_match_baseline": true,
+    "warning_count": 0
+  },
+  "valid_cases": [
+    {
+      "input_dtype": "float64",
+      "inverse": [
+        [
+          0.26666666666666666,
+          -0.08484848484848485,
+          -0.024242424242424246
+        ],
+        [
+          6.938893903907228e-18,
+          0.36363636363636365,
+          -0.18181818181818182
+        ],
+        [
+          -0.13333333333333336,
+          -0.048484848484848485,
+          0.5575757575757576
+        ]
+      ],
+      "inverse_residual_max": 5.551115123125783e-17,
+      "name": "float64_dense",
+      "rank": 3
+    },
+    {
+      "input_dtype": "float32",
+      "inverse": [
+        [
+          0.5,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.3333333333333333,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.25
+        ]
+      ],
+      "inverse_residual_max": 0.0,
+      "name": "float32_diagonal",
+      "rank": 3
+    },
+    {
+      "input_dtype": "int64",
+      "inverse": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "inverse_residual_max": 0.0,
+      "name": "int64_identity",
+      "rank": 3
+    },
+    {
+      "input_dtype": "bool",
+      "inverse": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "inverse_residual_max": 0.0,
+      "name": "bool_identity",
+      "rank": 3
+    }
+  ],
+  "valid_cases_sha256": "4d2a3a49c679ad7335696ae4ac1a6f04a72af0918ed32701e89324382b5f25fe"
+}

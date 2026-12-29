@@ -1,0 +1,425 @@
+{
+  "schema": "suboff-accuracy-chsp0-claims/v1",
+  "generated_utc": "2026-12-29T22:00:05.964347+00:00",
+  "lane": "CH-SP0",
+  "reference": {
+    "Re": 11647265.09120281,
+    "C_T_exp": 0.0031420662705313055,
+    "source": "src/tensorlbm/suboff_reference_data.py (Liu & Huang 1998 Table 14, config 1, 5.92 kn)"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "headline": "S0-A1 C_T=0.087989930, err +2700.384%, CI95=32.600%, not stationary",
+      "verdict": "CONFIRMED",
+      "original": {
+        "C_T": 0.08798992992151564,
+        "rel_err_pct": 2700.3842804574915,
+        "ci95_pct": 32.600038588372186,
+        "half_mean_drift_pct": 22.365572222092737,
+        "linear_trend_pct": 17.887122208880594,
+        "warmup_flow_through": 0.44999999999999996,
+        "stationary": false
+      },
+      "independent": {
+        "C_T": 0.08798992992151565,
+        "rel_err_pct": 2700.384280457492,
+        "ci95_pct": 32.600038588372186,
+        "half_mean_drift_pct": 22.365572222092737,
+        "linear_trend_pct": 17.887122208880594,
+        "warmup_flow_through": 0.44999999999999996,
+        "stationary": false
+      },
+      "relative_diff_pct": {
+        "C_T": 1.5772018252762588e-14,
+        "ci95": 0.0
+      },
+      "method": "protocol-4 triple on raw ct_time_series post-warmup window (steps 600-1199), 8 blocks of 75475 samples",
+      "evidence": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "benchmarks/LBM-SUBOFF-BENCH/case.json"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "headline": "S0-A1-G0 C_T=0.093029891, err +2860.787%, CI95=58.183%, not stationary",
+      "verdict": "CONFIRMED",
+      "original": {
+        "C_T": 0.09302989085006451,
+        "rel_err_pct": 2860.787037580009,
+        "ci95_pct": 58.18318335215942,
+        "half_mean_drift_pct": 18.53598751228334,
+        "linear_trend_pct": 44.901696681825925,
+        "warmup_flow_through": 0.6,
+        "stationary": false
+      },
+      "independent": {
+        "C_T": 0.09302989085006458,
+        "rel_err_pct": 2860.787037580011,
+        "ci95_pct": 58.18318335215942,
+        "half_mean_drift_pct": 18.53598751228334,
+        "linear_trend_pct": 44.901696681825925,
+        "warmup_flow_through": 0.6,
+        "stationary": false
+      },
+      "relative_diff_pct": {
+        "C_T": 7.458778937073661e-14,
+        "ci95": 0.0
+      },
+      "method": "protocol-4 triple on raw ct_time_series post-warmup window (steps 600-1199), 8 blocks of 75 samples",
+      "evidence": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "benchmarks/LBM-SUBOFF-BENCH/case/reference_recomputation"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "headline": "S=5.991554684 m2 (0.315764851 L2); piDL +16.093% area, -13.862% CT; case WSA +0.108% reference shift",
+      "verdict": "CONFIRMED",
+      "original": {
+        "S_analytic_m2": 5.991554683620843,
+        "S_analytic_over_L2": 0.31576485088492634,
+        "S_piDL_m2": 6.955763269708959,
+        "piDL_area_excess_pct": 16.09279455838031,
+        "piDL_ct_lower_pct": 13.862009799558649,
+        "case_to_analytic_ct_factor": 1.0010757335482185,
+        "reference_basis_shift_pct": 0.10757335482185493
+      },
+      "independent": {
+        "S_analytic_m2": 5.991554683627802,
+        "S_analytic_over_L2": 0.31576485088529305,
+        "S_piDL_m2": 6.955763269708959,
+        "piDL_area_excess_pct": 16.092794558245483,
+        "piDL_ct_lower_pct": 13.862009799558649,
+        "case_to_analytic_ct_factor": 1.001075733547056,
+        "reference_basis_shift_pct": 0.10757335470557017
+      },
+      "relative_diff_pct": {
+        "S_analytic": 1.1614477853926655e-10,
+        "piDL_excess": 8.378003187784981e-10,
+        "ref_shift": 1.0809810644263196e-07
+      },
+      "method": "independent surface-of-revolution quadrature (200001 samples, trapezoidal) + piDL/L2/case ratios + reference C_T on each area basis",
+      "evidence": [
+        "src/tensorlbm/suboff_cad.py (suboff_radius_profile, r_over_l)",
+        "src/tensorlbm/suboff_wallmodel_les_runner.py (analytic_bare_hull_area)",
+        "src/tensorlbm/suboff_reference_data.py (Table 14 transcription)",
+        "benchmarks/LBM-SUBOFF-BENCH/case.json (conventions)"
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "headline": "v9-16k apparent -0.832% but CI95=9.905% not stationary; 32k extension -13.454%, CI95=32.122%",
+      "verdict": "CONFIRMED",
+      "original": {
+        "16k": {
+          "C_T_case_basis": 0.003115924947559705,
+          "C_T_analytic_basis": 0.003119276852559526,
+          "source_rel_err_pct": -0.8319787273990298,
+          "warmup_flow_through": 3.0,
+          "sample_fraction": 0.625,
+          "half_mean_drift_pct": 0.9038139602808642,
+          "linear_trend_pct": 0.6585814476991456,
+          "ci95_pct": 9.904857416006362,
+          "stationary": false
+        },
+        "32k": {
+          "mean_resistance_n": 75.6413941796247,
+          "rel_err_pct": -13.453782403175406,
+          "warmup_flow_through": 3.0,
+          "sample_fraction": 0.8125,
+          "half_mean_drift_pct": 32.96680308023632,
+          "linear_trend_pct": 71.38725587398585,
+          "ci95_pct": 32.122048951053834,
+          "stationary": false
+        }
+      },
+      "independent": {
+        "16k": {
+          "C_T_case_basis": 0.003115924947559705,
+          "source_rel_err_pct": -0.8319787273990285,
+          "warmup_flow_through": 3.0,
+          "sample_fraction": 0.625,
+          "half_mean_drift_pct": 0.9038139602808642,
+          "linear_trend_pct": 0.6585814476991456,
+          "ci95_pct": 9.904857416006362,
+          "stationary": false
+        },
+        "32k": {
+          "mean_resistance_n": 75.6413941796247,
+          "rel_err_pct": -13.45378240317541,
+          "warmup_flow_through": 3.0,
+          "sample_fraction": 0.8125,
+          "half_mean_drift_pct": 32.96680308023632,
+          "linear_trend_pct": 71.38725587398585,
+          "ci95_pct": 32.122048951053834,
+          "stationary": false
+        }
+      },
+      "relative_diff_pct": {
+        "16k_ci95": 0.0,
+        "32k_mean": 0.0,
+        "32k_ci95": 0.0
+      },
+      "method": "re-derive C_T on case-WSA basis from mean_resistance_n; re-derive warmup/sample fractions from total/sampling convective times; transcribe stationarity triple from the evidence files",
+      "evidence": [
+        "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json",
+        "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json"
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "headline": "throughput rows: s/step x steps = wall clock (at least 3 rows)",
+      "verdict": "CONFIRMED",
+      "original": {
+        "rows": [
+          {
+            "label": "CPU L240 fast 1n P16",
+            "product_s": 489.694,
+            "reported": 489.694
+          },
+          {
+            "label": "CPU L240 slow 1n P16",
+            "product_s": 1256.502,
+            "reported": 1256.502
+          },
+          {
+            "label": "CPU L240 slow 2n P32",
+            "product_s": 769.6579999999999,
+            "reported": 769.7
+          },
+          {
+            "label": "GPU L90 mixed-precision",
+            "product_s": 798.8611890519969,
+            "reported": 798.861
+          },
+          {
+            "label": "GPU L80 cumulant",
+            "product_s": 1983.0771951675415,
+            "reported": 1983.0771951675415
+          }
+        ]
+      },
+      "independent": {
+        "rows": [
+          {
+            "label": "CPU L240 fast 1n P16",
+            "product_s": 489.694,
+            "reported_wall_s": 489.694,
+            "rel_diff_pct": 0.0,
+            "ok_within_rounding": true
+          },
+          {
+            "label": "CPU L240 slow 1n P16",
+            "product_s": 1256.502,
+            "reported_wall_s": 1256.502,
+            "rel_diff_pct": 0.0,
+            "ok_within_rounding": true
+          },
+          {
+            "label": "CPU L240 slow 2n P32",
+            "product_s": 769.6579999999999,
+            "reported_wall_s": 769.7,
+            "rel_diff_pct": 0.005456671430446108,
+            "ok_within_rounding": true
+          },
+          {
+            "label": "CPU L120 AD P16",
+            "product_s": 87.4384,
+            "reported_wall_s": 87.438,
+            "rel_diff_pct": 0.0004574670051911843,
+            "ok_within_rounding": true
+          },
+          {
+            "label": "GPU L120 alloc smoke",
+            "product_s": 27.157058,
+            "reported_wall_s": 27.157,
+            "rel_diff_pct": 0.00021357292778740415,
+            "ok_within_rounding": true
+          },
+          {
+            "label": "GPU L90 mixed-precision pilot",
+            "product_s": 798.8611890519969,
+            "reported_wall_s": 798.861,
+            "rel_diff_pct": 2.366519293425727e-05,
+            "ok_within_rounding": true
+          },
+          {
+            "label": "GPU L80 tournament cumulant",
+            "product_s": 1983.0771951675415,
+            "reported_wall_s": 1983.0771951675415,
+            "rel_diff_pct": 0.0,
+            "ok_within_rounding": true
+          }
+        ]
+      },
+      "relative_diff_pct": {
+        "max_row_rel_diff": 0.005456671430446108
+      },
+      "method": "multiply each row's s/step by its step count and compare with the reported wall clock; the 2-node slow row is 769.658 vs 769.700 (0.0055% rounding of the source t2000_s)",
+      "evidence": [
+        "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+        "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+        "docs/evidence/ad_opt120/timing.json",
+        "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+        "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json"
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "headline": "the 8 'don't-do' items are each supported at their claimed evidence strength",
+      "verdict": "CONFIRMED",
+      "items": [
+        {
+          "item": "H1",
+          "claim": "L90/L120/L150 non-stationary diagnostics are not grid convergence",
+          "grade_claimed": "A",
+          "evidence": [
+            "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json",
+            "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json"
+          ],
+          "check": "both files are single-grid (not a convergence sequence) and declare stationarity_target_met=false; v8-20k half-drift 19.97%, v9-16k CI95 9.90%",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "item": "H2",
+          "claim": "do not fit resistance by moving the exchange height; v23/v29 pressure and shear cancel in opposite directions and y+ is out of policy",
+          "grade_claimed": "A",
+          "evidence": [
+            "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json"
+          ],
+          "check": "signed_effects_relative_to_v23_pct = {total -3.901%, pressure +35.669%, shear -13.521%}; mean y+ 5919.97 vs 30-1000 policy",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "item": "H3",
+          "claim": "low-Re u_in sensitivity cannot be extrapolated to the main-anchor Ma error; fp32 collision viscosity recovery failure must be excluded first",
+          "grade_claimed": "B",
+          "evidence": [
+            "docs/suboff_hullform_campaign_20260824.md",
+            "docs/suboff-cfd-development-log-2026-08-01.md",
+            "docs/suboff_accuracy/SP0_analysis.json (precision_diagnostic)"
+          ],
+          "check": "u_in sensitivity at Re=200 is a lattice-similarity artifact (C_D varies with u_in though it should be invariant); fp32 recovery diagnostic shows force error +28.198% and viscosity recovery error up to 65.485% at Re=1e6 - a separate, non-anchor diagnostic",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "item": "H4",
+          "claim": "48/64/80 domain diagnostics <1% change do not mean the production far-field boundary has converged",
+          "grade_claimed": "A",
+          "evidence": [
+            "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+            "docs/suboff_domain_convergence_study_r1.md"
+          ],
+          "check": "the artifact itself declares status=diagnostic_only, physical_validation=false, convergence_claim=withheld; relative Ct changes -0.974%/-0.692%",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "item": "H5",
+          "claim": "piDL, L2, voxel S, 5.998 m2 and analytic S must not be mixed; area deviation and force deviation must be separated",
+          "grade_claimed": "A",
+          "evidence": [
+            "src/tensorlbm/suboff_ad.py",
+            "examples/suboff_experimental_resistance.py",
+            "benchmarks/LBM-SUBOFF-BENCH/case.json",
+            "scripts/s0_suboff_2d_axisymmetric.py"
+          ],
+          "check": "independent quadrature: piDL is 16.093% larger than analytic S, so the same force gives 13.862% lower C_T on the piDL basis; the 2D axisymmetric script uses a D x 1 reference area, not a wetted surface",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "item": "H6",
+          "claim": "do not report the 16k -0.832% apparent error; the 32k extension turns it into -13.454%",
+          "grade_claimed": "A",
+          "evidence": [
+            "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json",
+            "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json"
+          ],
+          "check": "16k CI95=9.90% (the apparent 0.83% agreement is inside the statistical uncertainty); 32k mean 75.64 N = -13.454%, CI95=32.12% - same configuration, extended statistics",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "item": "H7",
+          "claim": "the conservative-force algebra closure 0.012% is not a physical closure error; the SGS viscosity ratio has reached 3.06",
+          "grade_claimed": "A",
+          "evidence": [
+            "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json",
+            "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json"
+          ],
+          "check": "maximum_relative_closure_error=0.0001197 (0.012%) is a link-force bookkeeping residual, not a physical closure; the v35 audit shows a thousand-newton normal/tangential cancellation; cs=0.20 candidate has mean eddy/molecular viscosity ratio 3.0615 on level 1",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "item": "H8",
+          "claim": "cross-batch / cross-code readings cannot rank hardware; use only same-job A/B or explicitly labelled estimates",
+          "grade_claimed": "A",
+          "evidence": [
+            "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+            "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json"
+          ],
+          "check": "the fast and slow batches are different memory-class batches (fast < 560 GB, slow >= 560 GB); the only same-batch cross-node comparison is slow 1->2 nodes (0.628251 -> 0.384829 s/step, efficiency 0.8160163)",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "method": "re-derive each item's evidence grade from the cited JSON/MD files; check that the cited file actually contains the claimed quantity at the claimed strength",
+      "evidence": [
+        [
+          "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json",
+          "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json"
+        ],
+        [
+          "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json"
+        ],
+        [
+          "docs/suboff_hullform_campaign_20260824.md",
+          "docs/suboff-cfd-development-log-2026-08-01.md",
+          "docs/suboff_accuracy/SP0_analysis.json (precision_diagnostic)"
+        ],
+        [
+          "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "docs/suboff_domain_convergence_study_r1.md"
+        ],
+        [
+          "src/tensorlbm/suboff_ad.py",
+          "examples/suboff_experimental_resistance.py",
+          "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "scripts/s0_suboff_2d_axisymmetric.py"
+        ],
+        [
+          "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json",
+          "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json"
+        ],
+        [
+          "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json",
+          "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json"
+        ],
+        [
+          "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+          "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json"
+        ]
+      ]
+    },
+    {
+      "claim_id": "C7",
+      "headline": "prereg-predicted data-consistency defect (inventory records whole-series C_T / AFF-8 reference) - checked",
+      "verdict": "REFUTED",
+      "note": "the prereg predicted the SP0_inventory.json would record the whole-series C_T (0.078150) and the AFF-8 reference (0.003667) for the bare-hull runs; the inventory actually records the post-warmup C_T (0.08798992992151564) and the AFF-1 reference (0.0031420662705313055), consistent with the analysis - the predicted defect does not exist",
+      "independent": {
+        "inventory_C_T": 0.08798992992151564,
+        "inventory_C_T_ref": 0.0031420662705313055
+      },
+      "method": "read the run_candidates entry for S0-A1 in SP0_inventory.json and compare with the analysis's post-warmup C_T and AFF-1 reference",
+      "evidence": [
+        "docs/suboff_accuracy/SP0_inventory.json"
+      ]
+    }
+  ],
+  "summary": {
+    "n_claims": 7,
+    "n_confirmed": 6,
+    "n_refuted": 1,
+    "n_unverifiable": 0
+  }
+}

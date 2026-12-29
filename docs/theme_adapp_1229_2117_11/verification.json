@@ -1,0 +1,43 @@
+{
+  "code_commit": "85ef6999b5ebce113a9f46f12ef7fa903e7874c4",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1229_2117_11_wall_field_ad.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 31,
+      "skipped": 0,
+      "wall_seconds": 35.64,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/theme_adapp_1229_2117_11_wall_field_probe.py --check --output docs/theme_adapp_1229_2117_11/results.json",
+      "exit_code": 0,
+      "result": "PASS: 6 forward cases; invalid 24/24"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1229_1732_31_implicit_wall_ad.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 88,
+      "skipped": 0,
+      "wall_seconds": 58.36,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1229_1948_43_wall_law_hardened.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 78,
+      "skipped": 0,
+      "wall_seconds": 46.42,
+      "warnings": 1
+    }
+  ],
+  "independent_review": "pending",
+  "notes": [
+    "A combined three-file pytest invocation exceeded the 120 s command limit; the two existing files were rerun individually and passed.",
+    "No remote CPU or GPU jobs were submitted."
+  ],
+  "schema": "tensorlbm.wall_field_ad.verification/v1"
+}

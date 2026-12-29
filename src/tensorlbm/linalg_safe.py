@@ -10,6 +10,8 @@ A torch build may also be supplied without LAPACK.  The pure-torch Gaussian
 elimination and one-sided Jacobi fallbacks below use only elementary tensor
 operations, so importing ``solver3d`` and constructing its MRT matrices does not
 require LAPACK-backed ``torch.linalg`` routines or numpy LAPACK to be available.
+The public helpers accept real-valued matrices only; complex inputs are rejected
+before conversion so imaginary parts cannot be silently discarded.
 """
 
 from __future__ import annotations
@@ -25,7 +27,12 @@ _DEFAULT_TOL = 1e-10
 
 
 def _as_f64_matrix(matrix: np.ndarray, *, square: bool) -> np.ndarray:
-    array = np.asarray(matrix, dtype=np.float64)
+    raw = np.asarray(matrix)
+    if np.iscomplexobj(raw):
+        raise ValueError("matrix must contain only real values")
+    if raw.dtype.kind == "O" and any(np.iscomplexobj(value) for value in raw.flat):
+        raise ValueError("matrix must contain only real values")
+    array = np.asarray(raw, dtype=np.float64)
     if array.ndim != 2:
         raise ValueError("matrix must be two-dimensional")
     if square and array.shape[0] != array.shape[1]:
@@ -35,22 +42,49 @@ def _as_f64_matrix(matrix: np.ndarray, *, square: bool) -> np.ndarray:
     return array
 
 
+def _equilibration_scales(matrix: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Return positive row and column scales with entries bounded by one."""
+    row_scale = np.max(np.abs(matrix), axis=1)
+    row_scale = np.where(row_scale > 0.0, row_scale, 1.0)
+    row_normalized = matrix / row_scale[:, None]
+    column_scale = np.max(np.abs(row_normalized), axis=0)
+    column_scale = np.where(column_scale > 0.0, column_scale, 1.0)
+    return row_scale, column_scale
+
+
 def _residual(matrix: np.ndarray, inverse: np.ndarray) -> float:
-    """Return the larger left/right identity residual in the max norm."""
-    n = matrix.shape[0]
-    identity = np.eye(n)
-    left = float(np.abs(matrix @ inverse - identity).max())
-    right = float(np.abs(inverse @ matrix - identity).max())
-    return max(left, right)
+    """Return the larger left/right identity residual after equilibration.
+
+    An absolute residual is not invariant to diagonal row and column scaling:
+    a correct inverse can have large intermediate products that cancel only
+    after multiplication.  Evaluating both identity residuals in the
+    equilibrated space keeps the check sensitive to singular or garbage
+    inverses while avoiding those false rejections.
+    """
+    row_scale, column_scale = _equilibration_scales(matrix)
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        balanced = matrix / row_scale[:, None] / column_scale[None, :]
+        balanced_inverse = inverse * column_scale[:, None] * row_scale[None, :]
+    if not np.all(np.isfinite(balanced_inverse)):
+        return float("inf")
+    identity = np.eye(matrix.shape[0])
+    with np.errstate(over="ignore", invalid="ignore"):
+        left = balanced @ balanced_inverse - identity
+        right = balanced_inverse @ balanced - identity
+    if not np.all(np.isfinite(left)) or not np.all(np.isfinite(right)):
+        return float("inf")
+    return max(float(np.abs(left).max()), float(np.abs(right).max()))
 
 
 def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
-    """Invert a square matrix with partial-pivoting Gaussian elimination."""
+    """Equilibrate, then invert with partial-pivoting Gaussian elimination."""
     n = matrix.shape[0]
     if n == 0:
         raise ValueError("matrix must be non-empty")
 
-    augmented = torch.tensor(matrix, dtype=torch.float64, device="cpu")
+    row_scale, column_scale = _equilibration_scales(matrix)
+    balanced = matrix / row_scale[:, None] / column_scale[None, :]
+    augmented = torch.tensor(balanced, dtype=torch.float64, device="cpu")
     augmented = torch.cat((augmented, torch.eye(n, dtype=torch.float64, device="cpu")), dim=1)
 
     for column in range(n):
@@ -73,7 +107,8 @@ def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
             inverse[row] -= augmented[row, row + 1 : n] @ inverse[row + 1 :]
         inverse[row] /= augmented[row, row]
 
-    result = inverse.numpy()
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        result = inverse.numpy() / column_scale[:, None] / row_scale[None, :]
     if not np.all(np.isfinite(result)):
         raise RuntimeError("pure-torch inverse produced non-finite values")
     return result
@@ -154,9 +189,10 @@ def _rank_f64_pure_torch(matrix: np.ndarray, tol: float | None = None) -> int:
 def inverse_f64(matrix: np.ndarray, tol: float = _DEFAULT_TOL) -> np.ndarray:
     """Return ``matrix^-1`` in float64, verified to ``tol`` in the max norm.
 
-    Both left and right identity residuals are checked.  A one-sided check can
-    accept a singular matrix when a broken backend returns huge entries whose
-    products cancel only in one multiplication order.
+    Both left and right identity residuals are checked after diagonal row and
+    column equilibration.  A one-sided check can accept a singular matrix when
+    a broken backend returns huge entries whose products cancel only in one
+    multiplication order.
 
     Torch and numpy LAPACK are tried first.  If neither is available or neither
     passes the residual check, a pure-torch Gaussian elimination fallback is
@@ -202,11 +238,13 @@ def inverse_f64(matrix: np.ndarray, tol: float = _DEFAULT_TOL) -> np.ndarray:
             return inverse
 
     if best is None:
-        raise RuntimeError("no finite inverse could be computed")
+        raise RuntimeError(
+            "no finite inverse could be computed; two-sided identity residual check failed"
+        )
     name, residual, _ = best
     raise RuntimeError(
         f"inverse could not be verified: best backend {name} gives "
-        f"two-sided identity residual {residual:.3e} > {tol:.1e}"
+        f"two-sided identity residual (equilibrated) {residual:.3e} > {tol:.1e}"
     )
 
 

@@ -1,0 +1,9 @@
+{
+  "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_adapp_1229_2127_15_population_contract.py tests/test_gemm_step.py tests/test_differentiable_step_equivalence.py tests/test_theme_adapp_1229_1825_76_tau_validation.py tests/test_theme_adapp_1229_1635_90_mrt_cumulant_ad.py tests/test_theme_adapp_1229_2041_84_band_plan_contract.py tests/test_mixed_ad.py -q --tb=no",
+  "exit_code": 0,
+  "failed": 0,
+  "passed": 196,
+  "scope": "new population-contract suite plus GEMM step, differentiable equivalence, tau, MRT/cumulant, band-plan, and mixed-AD regressions",
+  "skipped": 0,
+  "warnings": 1
+}

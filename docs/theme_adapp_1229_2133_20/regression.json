@@ -1,0 +1,153 @@
+{
+  "baseline_sha256": "3104588f453cba51c25e93954de427990df22b7896a07dc2c744e8e945f8d6d4",
+  "max_allowed_ratio": 1.35,
+  "compatible": true,
+  "reason": null,
+  "passed": true,
+  "rows": [
+    {
+      "workload_id": "eager_periodic",
+      "phase": "forward",
+      "baseline_median_ms": 6.50252,
+      "candidate_median_ms": 6.26643,
+      "ratio": 0.9636925376623217,
+      "passed": true
+    },
+    {
+      "workload_id": "eager_periodic",
+      "phase": "backward",
+      "baseline_median_ms": 13.42502,
+      "candidate_median_ms": 13.17363,
+      "ratio": 0.9812745157921552,
+      "passed": true
+    },
+    {
+      "workload_id": "eager_periodic",
+      "phase": "total",
+      "baseline_median_ms": 19.92754,
+      "candidate_median_ms": 19.35753,
+      "ratio": 0.9713958672269632,
+      "passed": true
+    },
+    {
+      "workload_id": "eager_soft",
+      "phase": "forward",
+      "baseline_median_ms": 7.28344,
+      "candidate_median_ms": 7.56106,
+      "ratio": 1.0381166042419516,
+      "passed": true
+    },
+    {
+      "workload_id": "eager_soft",
+      "phase": "backward",
+      "baseline_median_ms": 15.69261,
+      "candidate_median_ms": 15.49236,
+      "ratio": 0.9872392164209778,
+      "passed": true
+    },
+    {
+      "workload_id": "eager_soft",
+      "phase": "total",
+      "baseline_median_ms": 23.38495,
+      "candidate_median_ms": 23.31958,
+      "ratio": 0.9972046123682111,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_split_periodic",
+      "phase": "forward",
+      "baseline_median_ms": 4.9516,
+      "candidate_median_ms": 5.08355,
+      "ratio": 1.026647952177074,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_split_periodic",
+      "phase": "backward",
+      "baseline_median_ms": 5.965,
+      "candidate_median_ms": 5.6932,
+      "ratio": 0.9544341994970662,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_split_periodic",
+      "phase": "total",
+      "baseline_median_ms": 10.82905,
+      "candidate_median_ms": 10.6812,
+      "ratio": 0.9863469094703599,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_split_soft",
+      "phase": "forward",
+      "baseline_median_ms": 6.63541,
+      "candidate_median_ms": 6.80072,
+      "ratio": 1.0249133060353468,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_split_soft",
+      "phase": "backward",
+      "baseline_median_ms": 8.37514,
+      "candidate_median_ms": 8.08252,
+      "ratio": 0.9650608825643512,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_split_soft",
+      "phase": "total",
+      "baseline_median_ms": 14.82858,
+      "candidate_median_ms": 14.74731,
+      "ratio": 0.9945193673298455,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_packed_periodic",
+      "phase": "forward",
+      "baseline_median_ms": 4.88736,
+      "candidate_median_ms": 4.75928,
+      "ratio": 0.9737936227329275,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_packed_periodic",
+      "phase": "backward",
+      "baseline_median_ms": 5.6279,
+      "candidate_median_ms": 5.57255,
+      "ratio": 0.9901650704525665,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_packed_periodic",
+      "phase": "total",
+      "baseline_median_ms": 10.30088,
+      "candidate_median_ms": 10.25258,
+      "ratio": 0.9953110802183892,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_packed_soft",
+      "phase": "forward",
+      "baseline_median_ms": 6.31287,
+      "candidate_median_ms": 6.35339,
+      "ratio": 1.0064186336800853,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_packed_soft",
+      "phase": "backward",
+      "baseline_median_ms": 7.79189,
+      "candidate_median_ms": 7.8292,
+      "ratio": 1.004788311949989,
+      "passed": true
+    },
+    {
+      "workload_id": "gemm_packed_soft",
+      "phase": "total",
+      "baseline_median_ms": 14.3796,
+      "candidate_median_ms": 14.09176,
+      "ratio": 0.9799827533450166,
+      "passed": true
+    }
+  ]
+}

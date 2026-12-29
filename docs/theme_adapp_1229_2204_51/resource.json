@@ -1,0 +1,15 @@
+{
+  "benchmark_duration_s": 1.2434759326279163,
+  "blocked_local_attempts": 1,
+  "finished_utc": "2026-12-29T22:13:35.514098+00:00",
+  "gpu_jobs": 0,
+  "pytest_new_wall_seconds": 41.43,
+  "pytest_related_wall_seconds": 24.15,
+  "remote_jobs": [],
+  "remote_node_hours": 0.0,
+  "schema_version": "tensorlbm.adapp.full_vjp_fd.resource.v1",
+  "started_utc": "2026-12-29T22:06:47.315238+00:00",
+  "tool_call_count_note": "manual count includes individual calls inside parallel wrappers through evidence generation; final report/finish calls may add a small delta",
+  "tool_calls": 78,
+  "wall_seconds": 408.19886
+}

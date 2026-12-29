@@ -106,6 +106,28 @@ do not resume into a different rounding policy. The generic AMR caller must
 also bind its rounding mode in its own checkpoint configuration. Neither the
 legacy certification nor the candidate diagnostic thresholds are changed.
 
+## Opt-in joint four-moment rounding
+
+Use `--population-dtype float32 --reflux-rounding joint` to start from
+balanced rounding and test bounded one- or two-cell adjacent-representable
+moves, at most four accepted pairs per reflux. The target is the raw
+fine-minus-coarse transport minus the actual stored correction, projected
+onto mass and each Cartesian momentum component. A move must decrease the
+sum of absolute moment residuals while increasing none of those four absolute
+residuals. The stored increments are independently recomputed before commit;
+otherwise the balanced result is retained. No new adjustment can violate
+the local stencil, nonnegativity, or per-cell cap. A limited reflux skips
+the joint stage. FP64 and existing nearest/balanced modes are unchanged.
+
+Individual directional errors may increase: this deliberately targets the
+four conserved physical moments rather than nonconserved kinetic modes.
+The rule is per reflux on an identical input, not a guarantee for different
+time-evolved trajectories. The bounded search is heuristic, not a global
+integer optimizer; it may stop with nonzero residual. The extra candidates,
+temporary arrays and pair search have not been GPU/AD/performance validated.
+The joint checkpoint identity is separate. Existing certification remains
+unchanged and a candidate diagnostic pass does not certify stationary drag.
+
 ## Checkpoint/resume twin
 
 The twin reuses `amr_checkpoint.save_amr_checkpoint` /

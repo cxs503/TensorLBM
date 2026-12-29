@@ -1,0 +1,17 @@
+{
+  "benchmarks/theme_adapp_1229_2133_20_ad_step_micro.py": [],
+  "benchmarks/theme_adapp_1229_2133_20_ad_step_micro.schema.json": [],
+  "tests/test_theme_adapp_1229_2133_20_ad_step_micro.py": [],
+  "docs/theme_adapp_1229_2133_20/plan.md": [],
+  "docs/theme_adapp_1229_2133_20/README.md": [],
+  "docs/theme_adapp_1229_2133_20/baseline.json": [],
+  "docs/theme_adapp_1229_2133_20/baseline.table.md": [],
+  "docs/theme_adapp_1229_2133_20/results.json": [],
+  "docs/theme_adapp_1229_2133_20/results.table.md": [],
+  "docs/theme_adapp_1229_2133_20/regression.json": [],
+  "docs/theme_adapp_1229_2133_20/pytest.txt": [],
+  "docs/theme_adapp_1229_2133_20/pytest.exitcode": [],
+  "docs/theme_adapp_1229_2133_20/checks.json": [],
+  "docs/theme_adapp_1229_2133_20/resource.json": [],
+  "docs/theme_adapp_1229_2133_20/site_gate.json": []
+}

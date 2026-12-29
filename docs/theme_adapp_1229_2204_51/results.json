@@ -1,0 +1,348 @@
+{
+  "config": {
+    "cells": 120,
+    "fd_step": 1e-06,
+    "fd_tolerance": 1e-06,
+    "forward_tolerance": 1e-12,
+    "max_duration_s": 10.0,
+    "negative_control_tolerance": 1e-12,
+    "nonzero_tolerance": 1e-12,
+    "seed": 220451,
+    "shape": [
+      4,
+      5,
+      6
+    ],
+    "steps": 4
+  },
+  "created_utc": "2026-12-29T22:10:52.300569+00:00",
+  "environment": {
+    "device": "cpu",
+    "dtype": "float64",
+    "python": "3.11.6",
+    "torch": "2.7.1"
+  },
+  "git_sha": "4adeb8e9c2e476413c0528b888bbaabdb5c3e806",
+  "input_hashes": {
+    "cotangent": "e72d87a19ba86adfb081855fa0414ef4f440be8ea3cb6b36694de84cb4a2577a",
+    "f": "2de207d0ffeecb4b1511d86ef92cd160d2bea88bf89853b13f2cf6c2fe1d9e12",
+    "state_direction": "7809f8e0af0b7bfa0e610961958b335a9286ec0dc2a20b2f5c8971ff3b78867b",
+    "tau": "f8d8e6bcfc6c4e7229aa436f5b681469301c518c69aa416b66601be55b06e3ec",
+    "weight": "0619917c4bc045dd5fe3e3bbbf5790b59a5b600a6179b7be3068a33fa484b87f",
+    "weight_direction": "bd78c69472407bf982929ee77c212c706b186d015ff3592115bb0dc21696cc7c"
+  },
+  "kind": "tensorlbm.adapp.full_vjp_fd",
+  "schema_version": "tensorlbm.adapp.full_vjp_fd.v1",
+  "summary": {
+    "all_directions_passed": true,
+    "all_forward_passed": true,
+    "all_gates_passed": true,
+    "direction_count": 15,
+    "duration_s": 1.2434759326279163,
+    "duration_within_budget": true,
+    "max_fd_relative_error": 3.592005326208952e-08,
+    "max_forward_relative_error": 6.749918924427285e-16,
+    "min_abs_ad": 0.1886919823668988,
+    "min_negative_control_delta": 0.0017847605154397428,
+    "workload_count": 6
+  },
+  "workloads": [
+    {
+      "cells": 120,
+      "directions": [
+        {
+          "ad": -1.107118523097605,
+          "eager_ad": null,
+          "fd": -1.1071185213040735,
+          "gemm_eager_relative_error": null,
+          "negative_control_delta": 0.011348616225451025,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 1.6199995827762621e-09,
+          "target": "state"
+        },
+        {
+          "ad": -0.1886919823668988,
+          "eager_ad": null,
+          "fd": -0.18869198026294498,
+          "gemm_eager_relative_error": null,
+          "negative_control_delta": 0.0017847605154397428,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 1.1150202516990635e-08,
+          "target": "tau"
+        }
+      ],
+      "final_field_sha256": "bd53ffb55aa28c8626fa6b3f29180781b91add5d5f4aa88704638c260839d2aa",
+      "form": null,
+      "forward_pass": true,
+      "forward_reference_id": null,
+      "forward_relative_max_error": 0.0,
+      "geometry": "periodic",
+      "gradient_norms": {
+        "state": 0.36834096615994405,
+        "tau": 0.1886919823668988
+      },
+      "implementation": "eager",
+      "loss": -8.22488096248821,
+      "steps": 4,
+      "workload_id": "eager_periodic"
+    },
+    {
+      "cells": 120,
+      "directions": [
+        {
+          "ad": 0.40415854349525837,
+          "eager_ad": null,
+          "fd": 0.4041585404124248,
+          "gemm_eager_relative_error": null,
+          "negative_control_delta": 0.0038815826626450445,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 7.627782694726963e-09,
+          "target": "state"
+        },
+        {
+          "ad": 1.5498793654512864,
+          "eager_ad": null,
+          "fd": 1.5498793652923837,
+          "gemm_eager_relative_error": null,
+          "negative_control_delta": 0.01572337906995891,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 1.0252583029560584e-10,
+          "target": "tau"
+        },
+        {
+          "ad": -0.8363850737021136,
+          "eager_ad": null,
+          "fd": -0.8363850740877865,
+          "gemm_eager_relative_error": null,
+          "negative_control_delta": 0.00839341568913099,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 4.6111886734816136e-10,
+          "target": "weight"
+        }
+      ],
+      "final_field_sha256": "1ccec3faec55e116848106f03b085ebaa1fc57a8c3a1912e4c04e1c99f723426",
+      "form": null,
+      "forward_pass": true,
+      "forward_reference_id": null,
+      "forward_relative_max_error": 0.0,
+      "geometry": "soft",
+      "gradient_norms": {
+        "state": 0.7310196223465715,
+        "tau": 1.5498793654512864,
+        "weight": 1.3351902197811638
+      },
+      "implementation": "eager",
+      "loss": -8.191097207720146,
+      "steps": 4,
+      "workload_id": "eager_soft"
+    },
+    {
+      "cells": 120,
+      "directions": [
+        {
+          "ad": -1.107118523097605,
+          "eager_ad": -1.107118523097605,
+          "fd": -1.1071185186395383,
+          "gemm_eager_relative_error": 0.0,
+          "negative_control_delta": 0.011348616225449248,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 4.026729488843841e-09,
+          "target": "state"
+        },
+        {
+          "ad": -0.18869198236690288,
+          "eager_ad": -0.1886919823668988,
+          "fd": -0.18869198914472918,
+          "gemm_eager_relative_error": 2.16229092742475e-14,
+          "negative_control_delta": 0.0017847605154415191,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 3.592005326208952e-08,
+          "target": "tau"
+        }
+      ],
+      "final_field_sha256": "a235cc3f4f7119a9b981183b768d4e5434f998463e6be4d063aae968717105d7",
+      "form": "split",
+      "forward_pass": true,
+      "forward_reference_id": "eager_periodic",
+      "forward_relative_max_error": 5.211572121714542e-16,
+      "geometry": "periodic",
+      "gradient_norms": {
+        "state": 0.36834096615994405,
+        "tau": 0.18869198236690288
+      },
+      "implementation": "gemm",
+      "loss": -8.22488096248821,
+      "steps": 4,
+      "workload_id": "gemm_split_periodic"
+    },
+    {
+      "cells": 120,
+      "directions": [
+        {
+          "ad": 0.4041585434952575,
+          "eager_ad": 0.40415854349525837,
+          "fd": 0.4041585430769601,
+          "gemm_eager_relative_error": 2.19759902146061e-15,
+          "negative_control_delta": 0.003881582662646821,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 1.0349834327461127e-09,
+          "target": "state"
+        },
+        {
+          "ad": 1.549879365451285,
+          "eager_ad": 1.5498793654512864,
+          "fd": 1.5498793644042053,
+          "gemm_eager_relative_error": 8.595944040859364e-16,
+          "negative_control_delta": 0.01572337906995891,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 6.755879067584934e-10,
+          "target": "tau"
+        },
+        {
+          "ad": -0.8363850737021131,
+          "eager_ad": -0.8363850737021136,
+          "fd": -0.8363850731996081,
+          "gemm_eager_relative_error": 5.309626197468813e-16,
+          "negative_control_delta": 0.00839341568913099,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 6.008058409703512e-10,
+          "target": "weight"
+        }
+      ],
+      "final_field_sha256": "fb1de81e3f0976dc76e2e4aa1605b35c8eb7ac1e416034cad7a45fbf0626a071",
+      "form": "split",
+      "forward_pass": true,
+      "forward_reference_id": "eager_soft",
+      "forward_relative_max_error": 6.749918924427285e-16,
+      "geometry": "soft",
+      "gradient_norms": {
+        "state": 0.7310196223465713,
+        "tau": 1.549879365451285,
+        "weight": 1.335190219781163
+      },
+      "implementation": "gemm",
+      "loss": -8.191097207720146,
+      "steps": 4,
+      "workload_id": "gemm_split_soft"
+    },
+    {
+      "cells": 120,
+      "directions": [
+        {
+          "ad": -1.107118523097605,
+          "eager_ad": -1.107118523097605,
+          "fd": -1.1071185177513598,
+          "gemm_eager_relative_error": 0.0,
+          "negative_control_delta": 0.011348616225456354,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 4.828972790866367e-09,
+          "target": "state"
+        },
+        {
+          "ad": -0.18869198236690643,
+          "eager_ad": -0.1886919823668988,
+          "fd": -0.18869198914472918,
+          "gemm_eager_relative_error": 4.0451020751142524e-14,
+          "negative_control_delta": 0.0017847605154486246,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 3.592003443397872e-08,
+          "target": "tau"
+        }
+      ],
+      "final_field_sha256": "40ced18e28a6cc4ade00804ec4dbcaba9e2388a0b116069b615591af0676689e",
+      "form": "packed",
+      "forward_pass": true,
+      "forward_reference_id": "eager_periodic",
+      "forward_relative_max_error": 5.211572121714542e-16,
+      "geometry": "periodic",
+      "gradient_norms": {
+        "state": 0.36834096615994405,
+        "tau": 0.18869198236690643
+      },
+      "implementation": "gemm",
+      "loss": -8.224880962488204,
+      "steps": 4,
+      "workload_id": "gemm_packed_periodic"
+    },
+    {
+      "cells": 120,
+      "directions": [
+        {
+          "ad": 0.4041585434952575,
+          "eager_ad": 0.40415854349525837,
+          "fd": 0.4041585439651385,
+          "gemm_eager_relative_error": 2.19759902146061e-15,
+          "negative_control_delta": 0.003881582662643268,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 1.1626155873628273e-09,
+          "target": "state"
+        },
+        {
+          "ad": 1.549879365451285,
+          "eager_ad": 1.5498793654512864,
+          "fd": 1.5498793644042053,
+          "gemm_eager_relative_error": 8.595944040859364e-16,
+          "negative_control_delta": 0.01572337906995358,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 6.755879067584934e-10,
+          "target": "tau"
+        },
+        {
+          "ad": -0.8363850737021125,
+          "eager_ad": -0.8363850737021136,
+          "fd": -0.8363850731996081,
+          "gemm_eager_relative_error": 1.3274065493672032e-15,
+          "negative_control_delta": 0.008393415689134542,
+          "negative_control_pass": true,
+          "nonzero": true,
+          "pass": true,
+          "relative_error": 6.00805044526422e-10,
+          "target": "weight"
+        }
+      ],
+      "final_field_sha256": "a4b8a711000427c6b7297b9cff0262108ad22a4061bc8777e712d798b944dc1d",
+      "form": "packed",
+      "forward_pass": true,
+      "forward_reference_id": "eager_soft",
+      "forward_relative_max_error": 6.749918924427285e-16,
+      "geometry": "soft",
+      "gradient_norms": {
+        "state": 0.7310196223465713,
+        "tau": 1.549879365451285,
+        "weight": 1.3351902197811634
+      },
+      "implementation": "gemm",
+      "loss": -8.191097207720144,
+      "steps": 4,
+      "workload_id": "gemm_packed_soft"
+    }
+  ]
+}

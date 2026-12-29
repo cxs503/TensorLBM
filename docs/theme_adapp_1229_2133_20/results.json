@@ -1,0 +1,587 @@
+{
+  "schema_version": "tensorlbm.adapp.t13.ad_step_micro.v1",
+  "kind": "differentiable_d3q19_step_micro",
+  "git_sha": "677485c1e9978cf79675ec1e951d6bfc1edd69f8",
+  "created_utc": "2026-12-29T21:44:09.401941+00:00",
+  "config": {
+    "grid": 12,
+    "cells": 1728,
+    "repeats": 5,
+    "warmup": 1,
+    "seed": 20261229,
+    "threads": 1,
+    "max_duration_s": 10.0,
+    "max_regression_ratio": 1.35,
+    "forward_tolerance": 1e-12,
+    "fd_step": 1e-06,
+    "fd_tolerance": 1e-06
+  },
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "machine_class": "other",
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "summary": {
+    "workload_count": 6,
+    "gemm_workload_count": 4,
+    "duration_s": 0.7441238984465599,
+    "duration_within_budget": true,
+    "all_correctness_passed": true,
+    "max_forward_relative_error": 4.871931445113398e-16,
+    "max_directional_fd_relative_error": 1.4961636501838704e-08,
+    "min_negative_control_relative_difference": 0.008327269540211096,
+    "peak_rss_mb": 1072.078125,
+    "all_gates_passed": true
+  },
+  "workloads": [
+    {
+      "workload_id": "eager_periodic",
+      "implementation": "eager",
+      "geometry": "periodic",
+      "form": null,
+      "cells": 1728,
+      "forward_ms": {
+        "median_ms": 6.26643,
+        "min_ms": 5.78685,
+        "max_ms": 6.46604
+      },
+      "backward_ms": {
+        "median_ms": 13.17363,
+        "min_ms": 12.73899,
+        "max_ms": 13.5367
+      },
+      "total_ms": {
+        "median_ms": 19.35753,
+        "min_ms": 18.96048,
+        "max_ms": 19.76915
+      },
+      "forward_mlups": 0.27575509500624756,
+      "backward_mlups": 0.13117113506300088,
+      "total_mlups": 0.08926758734198009,
+      "backward_forward_ratio": 2.102254393649973,
+      "samples_ms": {
+        "forward": [
+          5.82083,
+          5.78685,
+          6.45003,
+          6.46604,
+          6.26643
+        ],
+        "backward": [
+          13.5367,
+          13.17363,
+          13.05942,
+          13.30311,
+          12.73899
+        ],
+        "total": [
+          19.35753,
+          18.96048,
+          19.50945,
+          19.76915,
+          19.00542
+        ]
+      },
+      "control": null
+    },
+    {
+      "workload_id": "eager_soft",
+      "implementation": "eager",
+      "geometry": "soft",
+      "form": null,
+      "cells": 1728,
+      "forward_ms": {
+        "median_ms": 7.56106,
+        "min_ms": 6.7988,
+        "max_ms": 7.89523
+      },
+      "backward_ms": {
+        "median_ms": 15.49236,
+        "min_ms": 15.28443,
+        "max_ms": 15.88504
+      },
+      "total_ms": {
+        "median_ms": 23.31958,
+        "min_ms": 22.08323,
+        "max_ms": 23.57063
+      },
+      "forward_mlups": 0.2285393846894483,
+      "backward_mlups": 0.11153884882613108,
+      "total_mlups": 0.07410081999761574,
+      "backward_forward_ratio": 2.0489666792751278,
+      "samples_ms": {
+        "forward": [
+          6.7988,
+          7.18158,
+          7.56106,
+          7.82722,
+          7.89523
+        ],
+        "backward": [
+          15.28443,
+          15.46717,
+          15.88504,
+          15.49236,
+          15.6754
+        ],
+        "total": [
+          22.08323,
+          22.64875,
+          23.4461,
+          23.31958,
+          23.57063
+        ]
+      },
+      "control": null
+    },
+    {
+      "workload_id": "gemm_split_periodic",
+      "implementation": "gemm",
+      "geometry": "periodic",
+      "form": "split",
+      "cells": 1728,
+      "forward_ms": {
+        "median_ms": 5.08355,
+        "min_ms": 4.51906,
+        "max_ms": 5.15905
+      },
+      "backward_ms": {
+        "median_ms": 5.6932,
+        "min_ms": 5.27314,
+        "max_ms": 5.86646
+      },
+      "total_ms": {
+        "median_ms": 10.6812,
+        "min_ms": 10.23157,
+        "max_ms": 10.85225
+      },
+      "forward_mlups": 0.3399199378387151,
+      "backward_mlups": 0.30351998875851893,
+      "total_mlups": 0.16177957532861476,
+      "backward_forward_ratio": 1.1199260359394518,
+      "samples_ms": {
+        "forward": [
+          5.15905,
+          5.11016,
+          4.51906,
+          4.95843,
+          5.08355
+        ],
+        "backward": [
+          5.6932,
+          5.57104,
+          5.86646,
+          5.27314,
+          5.74873
+        ],
+        "total": [
+          10.85225,
+          10.6812,
+          10.38552,
+          10.23157,
+          10.83228
+        ]
+      },
+      "control": {
+        "control_workload_id": "eager_periodic",
+        "forward_latency_ratio": 0.8112354243165566,
+        "backward_latency_ratio": 0.43216638086844705,
+        "total_latency_ratio": 0.5517852742576145,
+        "forward_speedup": 1.2326877870779278,
+        "backward_speedup": 2.3139236281880136,
+        "total_speedup": 1.8122991798674306
+      }
+    },
+    {
+      "workload_id": "gemm_split_soft",
+      "implementation": "gemm",
+      "geometry": "soft",
+      "form": "split",
+      "cells": 1728,
+      "forward_ms": {
+        "median_ms": 6.80072,
+        "min_ms": 6.35593,
+        "max_ms": 7.74189
+      },
+      "backward_ms": {
+        "median_ms": 8.08252,
+        "min_ms": 7.8584,
+        "max_ms": 8.50215
+      },
+      "total_ms": {
+        "median_ms": 14.74731,
+        "min_ms": 14.45769,
+        "max_ms": 16.24404
+      },
+      "forward_mlups": 0.25409074333305887,
+      "backward_mlups": 0.2137947075911968,
+      "total_mlups": 0.11717391171678089,
+      "backward_forward_ratio": 1.1884800432895342,
+      "samples_ms": {
+        "forward": [
+          7.74189,
+          6.35593,
+          6.80072,
+          6.58021,
+          7.42298
+        ],
+        "backward": [
+          8.50215,
+          8.10176,
+          7.94659,
+          8.08252,
+          7.8584
+        ],
+        "total": [
+          16.24404,
+          14.45769,
+          14.74731,
+          14.66273,
+          15.28138
+        ]
+      },
+      "control": {
+        "control_workload_id": "eager_soft",
+        "forward_latency_ratio": 0.8994400256048755,
+        "backward_latency_ratio": 0.5217100557952437,
+        "total_latency_ratio": 0.6324003262494436,
+        "forward_speedup": 1.1118028679316307,
+        "backward_speedup": 1.916773481537936,
+        "total_speedup": 1.5812768565928292
+      }
+    },
+    {
+      "workload_id": "gemm_packed_periodic",
+      "implementation": "gemm",
+      "geometry": "periodic",
+      "form": "packed",
+      "cells": 1728,
+      "forward_ms": {
+        "median_ms": 4.75928,
+        "min_ms": 4.6129,
+        "max_ms": 4.94594
+      },
+      "backward_ms": {
+        "median_ms": 5.57255,
+        "min_ms": 5.16495,
+        "max_ms": 5.64169
+      },
+      "total_ms": {
+        "median_ms": 10.25258,
+        "min_ms": 9.94823,
+        "max_ms": 10.51849
+      },
+      "forward_mlups": 0.36308012976752785,
+      "backward_mlups": 0.31009143031466746,
+      "total_mlups": 0.168542942361825,
+      "backward_forward_ratio": 1.1708808895463179,
+      "samples_ms": {
+        "forward": [
+          4.68007,
+          4.75928,
+          4.6129,
+          4.89863,
+          4.94594
+        ],
+        "backward": [
+          5.26816,
+          5.64169,
+          5.63968,
+          5.16495,
+          5.57255
+        ],
+        "total": [
+          9.94823,
+          10.40097,
+          10.25258,
+          10.06358,
+          10.51849
+        ]
+      },
+      "control": {
+        "control_workload_id": "eager_periodic",
+        "forward_latency_ratio": 0.7594882572692906,
+        "backward_latency_ratio": 0.42300793327275776,
+        "total_latency_ratio": 0.5296429864760638,
+        "forward_speedup": 1.316676051839774,
+        "backward_speedup": 2.364021857139012,
+        "total_speedup": 1.8880642726026036
+      }
+    },
+    {
+      "workload_id": "gemm_packed_soft",
+      "implementation": "gemm",
+      "geometry": "soft",
+      "form": "packed",
+      "cells": 1728,
+      "forward_ms": {
+        "median_ms": 6.35339,
+        "min_ms": 5.9985,
+        "max_ms": 6.54103
+      },
+      "backward_ms": {
+        "median_ms": 7.8292,
+        "min_ms": 7.73837,
+        "max_ms": 7.87769
+      },
+      "total_ms": {
+        "median_ms": 14.09176,
+        "min_ms": 13.8277,
+        "max_ms": 14.36569
+      },
+      "forward_mlups": 0.27198078506120354,
+      "backward_mlups": 0.22071220558933224,
+      "total_mlups": 0.12262485310564471,
+      "backward_forward_ratio": 1.2322870152784577,
+      "samples_ms": {
+        "forward": [
+          5.9985,
+          6.11083,
+          6.39343,
+          6.35339,
+          6.54103
+        ],
+        "backward": [
+          7.8292,
+          7.87769,
+          7.83511,
+          7.73837,
+          7.82466
+        ],
+        "total": [
+          13.8277,
+          13.98852,
+          14.22854,
+          14.09176,
+          14.36569
+        ]
+      },
+      "control": {
+        "control_workload_id": "eager_soft",
+        "forward_latency_ratio": 0.8402776859329247,
+        "backward_latency_ratio": 0.5053587703874685,
+        "total_latency_ratio": 0.604288756487038,
+        "forward_speedup": 1.1900827747076759,
+        "backward_speedup": 1.9787922137638583,
+        "total_speedup": 1.6548380046211402
+      }
+    }
+  ],
+  "correctness": [
+    {
+      "workload_id": "gemm_split_periodic",
+      "reference_id": "eager_periodic",
+      "forward_relative_max_error": 4.503371100211437e-16,
+      "forward_tolerance": 1e-12,
+      "forward_pass": true,
+      "directional_ad": -0.4192071286205703,
+      "directional_fd": -0.4192071312303369,
+      "directional_relative_error": 6.225482418127159e-09,
+      "fd_step": 1e-06,
+      "fd_tolerance": 1e-06,
+      "fd_pass": true,
+      "negative_control_relative_difference": 0.008847837971072473,
+      "negative_control_pass": true
+    },
+    {
+      "workload_id": "gemm_split_soft",
+      "reference_id": "eager_soft",
+      "forward_relative_max_error": 4.871931445113398e-16,
+      "forward_tolerance": 1e-12,
+      "forward_pass": true,
+      "directional_ad": 10.900719763032962,
+      "directional_fd": 10.900719761508526,
+      "directional_relative_error": 1.3984725063413565e-10,
+      "fd_step": 1e-06,
+      "fd_tolerance": 1e-06,
+      "fd_pass": true,
+      "negative_control_relative_difference": 0.008327269540211292,
+      "negative_control_pass": true
+    },
+    {
+      "workload_id": "gemm_packed_periodic",
+      "reference_id": "eager_periodic",
+      "forward_relative_max_error": 4.503371100211437e-16,
+      "forward_tolerance": 1e-12,
+      "forward_pass": true,
+      "directional_ad": -0.4192071286205774,
+      "directional_fd": -0.41920712234855273,
+      "directional_relative_error": 1.4961636501838704e-08,
+      "fd_step": 1e-06,
+      "fd_tolerance": 1e-06,
+      "fd_pass": true,
+      "negative_control_relative_difference": 0.008847837971072322,
+      "negative_control_pass": true
+    },
+    {
+      "workload_id": "gemm_packed_soft",
+      "reference_id": "eager_soft",
+      "forward_relative_max_error": 4.871931445113398e-16,
+      "forward_tolerance": 1e-12,
+      "forward_pass": true,
+      "directional_ad": 10.900719763032958,
+      "directional_fd": 10.900719766837597,
+      "directional_relative_error": 3.490263453699302e-10,
+      "fd_step": 1e-06,
+      "fd_tolerance": 1e-06,
+      "fd_pass": true,
+      "negative_control_relative_difference": 0.008327269540211096,
+      "negative_control_pass": true
+    }
+  ],
+  "regression": {
+    "baseline_sha256": "3104588f453cba51c25e93954de427990df22b7896a07dc2c744e8e945f8d6d4",
+    "max_allowed_ratio": 1.35,
+    "compatible": true,
+    "reason": null,
+    "passed": true,
+    "rows": [
+      {
+        "workload_id": "eager_periodic",
+        "phase": "forward",
+        "baseline_median_ms": 6.50252,
+        "candidate_median_ms": 6.26643,
+        "ratio": 0.9636925376623217,
+        "passed": true
+      },
+      {
+        "workload_id": "eager_periodic",
+        "phase": "backward",
+        "baseline_median_ms": 13.42502,
+        "candidate_median_ms": 13.17363,
+        "ratio": 0.9812745157921552,
+        "passed": true
+      },
+      {
+        "workload_id": "eager_periodic",
+        "phase": "total",
+        "baseline_median_ms": 19.92754,
+        "candidate_median_ms": 19.35753,
+        "ratio": 0.9713958672269632,
+        "passed": true
+      },
+      {
+        "workload_id": "eager_soft",
+        "phase": "forward",
+        "baseline_median_ms": 7.28344,
+        "candidate_median_ms": 7.56106,
+        "ratio": 1.0381166042419516,
+        "passed": true
+      },
+      {
+        "workload_id": "eager_soft",
+        "phase": "backward",
+        "baseline_median_ms": 15.69261,
+        "candidate_median_ms": 15.49236,
+        "ratio": 0.9872392164209778,
+        "passed": true
+      },
+      {
+        "workload_id": "eager_soft",
+        "phase": "total",
+        "baseline_median_ms": 23.38495,
+        "candidate_median_ms": 23.31958,
+        "ratio": 0.9972046123682111,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_split_periodic",
+        "phase": "forward",
+        "baseline_median_ms": 4.9516,
+        "candidate_median_ms": 5.08355,
+        "ratio": 1.026647952177074,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_split_periodic",
+        "phase": "backward",
+        "baseline_median_ms": 5.965,
+        "candidate_median_ms": 5.6932,
+        "ratio": 0.9544341994970662,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_split_periodic",
+        "phase": "total",
+        "baseline_median_ms": 10.82905,
+        "candidate_median_ms": 10.6812,
+        "ratio": 0.9863469094703599,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_split_soft",
+        "phase": "forward",
+        "baseline_median_ms": 6.63541,
+        "candidate_median_ms": 6.80072,
+        "ratio": 1.0249133060353468,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_split_soft",
+        "phase": "backward",
+        "baseline_median_ms": 8.37514,
+        "candidate_median_ms": 8.08252,
+        "ratio": 0.9650608825643512,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_split_soft",
+        "phase": "total",
+        "baseline_median_ms": 14.82858,
+        "candidate_median_ms": 14.74731,
+        "ratio": 0.9945193673298455,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_packed_periodic",
+        "phase": "forward",
+        "baseline_median_ms": 4.88736,
+        "candidate_median_ms": 4.75928,
+        "ratio": 0.9737936227329275,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_packed_periodic",
+        "phase": "backward",
+        "baseline_median_ms": 5.6279,
+        "candidate_median_ms": 5.57255,
+        "ratio": 0.9901650704525665,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_packed_periodic",
+        "phase": "total",
+        "baseline_median_ms": 10.30088,
+        "candidate_median_ms": 10.25258,
+        "ratio": 0.9953110802183892,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_packed_soft",
+        "phase": "forward",
+        "baseline_median_ms": 6.31287,
+        "candidate_median_ms": 6.35339,
+        "ratio": 1.0064186336800853,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_packed_soft",
+        "phase": "backward",
+        "baseline_median_ms": 7.79189,
+        "candidate_median_ms": 7.8292,
+        "ratio": 1.004788311949989,
+        "passed": true
+      },
+      {
+        "workload_id": "gemm_packed_soft",
+        "phase": "total",
+        "baseline_median_ms": 14.3796,
+        "candidate_median_ms": 14.09176,
+        "ratio": 0.9799827533450166,
+        "passed": true
+      }
+    ]
+  }
+}
