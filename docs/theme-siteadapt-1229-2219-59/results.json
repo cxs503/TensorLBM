@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "archive_manifest_consistent": null,
+      "archived_victim_equals_mutated": false,
+      "case": "mutate_after_collect",
+      "old_archive_unchanged": true,
+      "old_manifest_unchanged": true,
+      "outside_bytes_archived": false,
+      "pack_error": "SourceChangedError",
+      "pack_message": "source changed while packing victim.bin: archived 15 bytes with md5 2bee674405aa97af337cbcc7a641a88c",
+      "temp_leaks": []
+    },
+    {
+      "archive_manifest_consistent": null,
+      "archived_victim_equals_mutated": false,
+      "case": "mutate_during_copy",
+      "old_archive_unchanged": true,
+      "old_manifest_unchanged": true,
+      "outside_bytes_archived": false,
+      "pack_error": "SourceChangedError",
+      "pack_message": "source changed while packing victim.bin: archived 15 bytes with md5 2bee674405aa97af337cbcc7a641a88c",
+      "temp_leaks": []
+    },
+    {
+      "archive_manifest_consistent": null,
+      "archived_victim_equals_mutated": false,
+      "case": "symlink_swap_after_collect",
+      "old_archive_unchanged": true,
+      "old_manifest_unchanged": true,
+      "outside_bytes_archived": false,
+      "pack_error": "PathTraversalError",
+      "pack_message": "source symlink rejected: victim.bin",
+      "temp_leaks": []
+    }
+  ],
+  "schema": 1,
+  "summary": {
+    "cases": 3,
+    "fail_closed": 3,
+    "old_outputs_preserved": 3,
+    "outside_bytes_archived": 0
+  },
+  "tool": "theme-siteadapt-1229-1538-54_artifact_pack.py"
+}

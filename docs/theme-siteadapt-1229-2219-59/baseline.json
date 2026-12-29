@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "archive_manifest_consistent": false,
+      "archived_victim_equals_mutated": true,
+      "case": "mutate_after_collect",
+      "old_archive_unchanged": false,
+      "old_manifest_unchanged": false,
+      "outside_bytes_archived": false,
+      "pack_error": null,
+      "pack_message": "",
+      "temp_leaks": []
+    },
+    {
+      "archive_manifest_consistent": false,
+      "archived_victim_equals_mutated": true,
+      "case": "mutate_during_copy",
+      "old_archive_unchanged": false,
+      "old_manifest_unchanged": false,
+      "outside_bytes_archived": false,
+      "pack_error": null,
+      "pack_message": "",
+      "temp_leaks": []
+    },
+    {
+      "archive_manifest_consistent": false,
+      "archived_victim_equals_mutated": false,
+      "case": "symlink_swap_after_collect",
+      "old_archive_unchanged": false,
+      "old_manifest_unchanged": false,
+      "outside_bytes_archived": true,
+      "pack_error": null,
+      "pack_message": "",
+      "temp_leaks": []
+    }
+  ],
+  "schema": 1,
+  "summary": {
+    "cases": 3,
+    "fail_closed": 0,
+    "old_outputs_preserved": 0,
+    "outside_bytes_archived": 1
+  },
+  "tool": "theme-siteadapt-1229-1538-54_artifact_pack.py"
+}
