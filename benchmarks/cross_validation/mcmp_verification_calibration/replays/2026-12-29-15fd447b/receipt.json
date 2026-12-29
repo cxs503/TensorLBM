@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "disposition": "Current full CPU replay. The historical report inputs remain unavailable.",
+  "observed_main": "15fd447b44158ebd927382b71ef5b07cf9d11bbd",
+  "observed_main_tree": "273ad5c149bbcb9f3a3c93c42c9faf345a8d265b",
+  "observed_main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "integration_base": {
+    "pr": 3967,
+    "commit": "2a65a4c0b522fed70f4ce519b0423da449c5a061",
+    "tree": "95a749a86a0aa1f1f778d0111630d6139417f11e"
+  },
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_files_before": 103,
+  "scripts_tracked_files_after": 103,
+  "source_files": [
+    {
+      "path": "benchmarks/mcmp_verify_bench.py",
+      "git_blob": "ca96511139f681ec4425d28612f5ec5928d9aed3"
+    },
+    {
+      "path": "src/tensorlbm/mcmp_verification.py",
+      "git_blob": "adf8504f56f56c9bf17c3e3c96045e480c627d56"
+    },
+    {
+      "path": "src/tensorlbm/mcmp_verify_report.py",
+      "git_blob": "49aa405884dcbd5865b0072259c4550ff2b637e6"
+    },
+    {
+      "path": "src/tensorlbm/multiphase.py",
+      "git_blob": "efba236f91ba1a49ef41968be221e8ddba9cc92a"
+    }
+  ],
+  "compatible_entry": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python benchmarks/mcmp_verify_bench.py --out <fresh-directory> --jobs 4",
+  "execution": {
+    "exit_code": 0,
+    "elapsed_seconds": 178.4,
+    "result_timestamp_as_written": "2026-12-29T16:54:50",
+    "protocol": {
+      "quick": false,
+      "n_laplace": 96,
+      "steps_laplace": 12000,
+      "steps_coex": 12000,
+      "steps_spurious": 12000
+    },
+    "python": "3.12.16",
+    "torch": "2.7.1+cpu",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "device": "CPU",
+    "workers": 4
+  },
+  "outputs": [
+    {
+      "path": "benchmarks/cross_validation/mcmp_verification_calibration/replays/2026-12-29-15fd447b/results.json",
+      "bytes": 33052,
+      "sha256": "476f6b352fb487018d8556fc48a335448d8629f63e53f6fcf3f74f75d385d4ad"
+    },
+    {
+      "path": "benchmarks/cross_validation/mcmp_verification_calibration/replays/2026-12-29-15fd447b/hero_fields.npz",
+      "bytes": 108693,
+      "sha256": "cfc44547ee60aac08987d4d8e4991d503d71a38380f687db536d70a32b9f8075"
+    }
+  ],
+  "field_shapes": {
+    "rho1": [
+      96,
+      96
+    ],
+    "rho2": [
+      96,
+      96
+    ],
+    "ux": [
+      96,
+      96
+    ],
+    "uy": [
+      96,
+      96
+    ],
+    "G_12": [],
+    "n": []
+  },
+  "measurements": {
+    "laplace_case_count": 9,
+    "laplace_relative_error_limit": 0.05,
+    "laplace_levels": [
+      {
+        "G_12": -2.5,
+        "max_rel_err": 0.016635364084295428,
+        "pass": true
+      },
+      {
+        "G_12": -2.75,
+        "max_rel_err": 0.010788159430855098,
+        "pass": true
+      },
+      {
+        "G_12": -3.0,
+        "max_rel_err": 0.013088583869008352,
+        "pass": true
+      }
+    ],
+    "spurious_case_count": 9,
+    "spurious_converged_count": 9
+  },
+  "historic_evidence_gaps": {
+    "source_pr": 3274,
+    "source_head": "7ae3fd5a33dfa8ea97d58c4fab623d937375cf9c",
+    "merge_commit": "48e83e90fa3d076fd8d9c4a8692f23837f5611e3",
+    "absent_paths": [
+      "artifacts/mcmp_verify_bench/results.json",
+      "artifacts/mcmp_verify_bench/oss_consumption_chain.json",
+      "artifacts/mcmp_verify_bench/figures/"
+    ],
+    "published_report": "docs/MCMP_VERIFY_BENCH.md",
+    "scope": "The full-results assertions use the current tracked replay. The historical rendering and OSS manifest assertions retain the original expected inputs."
+  },
+  "scientific_acceptance": {
+    "replay_laplace_gate": "pass",
+    "repository_or_historical_report": "not_evaluated"
+  },
+  "validation": {
+    "focused_ci_baseline": {
+      "run": 52460200725,
+      "job": 162286985823,
+      "all_four_report_or_fixture_checks_failed": true
+    },
+    "candidate_local": {
+      "passed": [
+        "test_acceptance_numbers_in_results_json",
+        "test_committed_sigmas_carry_the_2d_factor"
+      ],
+      "failed_on_missing_historical_inputs": [
+        "test_report_is_rendered_from_json",
+        "test_consumption_chain_manifest_is_actionable"
+      ],
+      "ruff_ratchet": "pass",
+      "repository_layout": "pass",
+      "benchmark_registry": "445 entries; results are owned by xval:mcmp_verification_calibration"
+    }
+  }
+}
