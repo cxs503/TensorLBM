@@ -898,12 +898,23 @@ def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
         if isinstance(value, torch.Tensor):
             if value.ndim != 0:
                 raise ValueError(f"{key} must be a scalar tensor or float")
-            if not bool(torch.isfinite(value.detach()).all()):
+            if value.dtype == torch.bool or value.is_complex():
+                raise ValueError(f"{key} must be real-valued")
+            if value.device.type == "meta" or value.layout != torch.strided:
+                raise ValueError(f"{key} must be a materialized dense tensor")
+            detached = value.detach()
+            if not bool(torch.isfinite(detached).all()):
                 raise ValueError(f"{key} must be finite")
-        elif isinstance(value, bool) or not isinstance(value, (int, float)):
+            if not bool(((detached > 0.0) & (detached < 2.0)).all()):
+                raise ValueError(f"{key} must be greater than 0 and less than 2")
+        elif isinstance(value, bool) or not isinstance(value, numbers.Real):
             raise ValueError(f"{key} must be a scalar tensor or float")
-        elif not (value == value and abs(value) != float("inf")):
-            raise ValueError(f"{key} must be finite")
+        else:
+            numeric = float(value)
+            if not math.isfinite(numeric):
+                raise ValueError(f"{key} must be finite")
+            if not 0.0 < numeric < 2.0:
+                raise ValueError(f"{key} must be greater than 0 and less than 2")
         out[key] = value
     return out
 
