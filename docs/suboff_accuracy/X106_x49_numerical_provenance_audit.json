@@ -1,0 +1,396 @@
+{
+  "schema": "suboff-accuracy/x106/x49-numerical-provenance-audit/v1",
+  "integrity_pass": true,
+  "numeric_reproduction": {
+    "n_runs": 4,
+    "max_C_T_relative_difference": 1.1524868439127794e-15,
+    "max_stationarity_relative_difference": 1.4194389814178209e-14,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  "independent_decision": {
+    "n_primary": 3,
+    "n_primary_stationary": 0,
+    "n_numerical_M1_pass": 0,
+    "S1_pass": false,
+    "overall_without_S1": "FAIL",
+    "overall_with_S1": "FAIL",
+    "primary_not_stationary": [
+      "S0-A1",
+      "S0-A3",
+      "S0-A5"
+    ],
+    "diagnostic_not_stationary": [
+      "S0-A1-G0"
+    ]
+  },
+  "runs": {
+    "S0-A1": {
+      "role": "primary",
+      "C_T": 0.08798992992151565,
+      "C_T_ref": 0.0031420662705313055,
+      "err_pct_M1": 2700.384280457492,
+      "stationarity": {
+        "flow_through_steps": 1333.3333333333335,
+        "warmup_steps": 600,
+        "warmup_ftt": 0.44999999999999996,
+        "window_fraction": 0.5,
+        "n_post_warmup_samples": 600,
+        "n_ftt_blocks": 0,
+        "half_mean_drift_pct": 22.365572222092737,
+        "trend_pct": 15.392834359669683,
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_equal_blocks": 32.60003858837218,
+        "post_warmup_mean": 0.08798992992151565,
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct": false,
+        "item3_ci95_ftt_le_1pct": false
+      },
+      "max_C_T_relative_difference": 1.684009769192635e-16,
+      "max_stationarity_relative_difference": 1.4194389814178209e-14
+    },
+    "S0-A3": {
+      "role": "primary",
+      "C_T": 0.08563190567904631,
+      "C_T_ref": 0.002991973287928694,
+      "err_pct_M1": 2762.054485062874,
+      "stationarity": {
+        "flow_through_steps": 1333.3333333333335,
+        "warmup_steps": 600,
+        "warmup_ftt": 0.44999999999999996,
+        "window_fraction": 0.5,
+        "n_post_warmup_samples": 600,
+        "n_ftt_blocks": 0,
+        "half_mean_drift_pct": 25.00690389063902,
+        "trend_pct": 183.1830062733836,
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_equal_blocks": 37.51353103573921,
+        "post_warmup_mean": 0.08563190567904631,
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct": false,
+        "item3_ci95_ftt_le_1pct": false
+      },
+      "max_C_T_relative_difference": 1.1524868439127794e-15,
+      "max_stationarity_relative_difference": 3.5517328477940934e-15
+    },
+    "S0-A5": {
+      "role": "primary",
+      "C_T": 0.06571920015332022,
+      "C_T_ref": 0.002839277854784621,
+      "err_pct_M1": 2214.644903195129,
+      "stationarity": {
+        "flow_through_steps": 1333.3333333333335,
+        "warmup_steps": 600,
+        "warmup_ftt": 0.44999999999999996,
+        "window_fraction": 0.5,
+        "n_post_warmup_samples": 600,
+        "n_ftt_blocks": 0,
+        "half_mean_drift_pct": 90.82258133524869,
+        "trend_pct": 261.4326310056628,
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_equal_blocks": 62.05008688704472,
+        "post_warmup_mean": 0.06571920015332022,
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct": false,
+        "item3_ci95_ftt_le_1pct": false
+      },
+      "max_C_T_relative_difference": 4.223358706569204e-16,
+      "max_stationarity_relative_difference": 1.2517463834458712e-15
+    },
+    "S0-A1-G0": {
+      "role": "diagnostic",
+      "C_T": 0.09302989085006456,
+      "C_T_ref": 0.0031420662705313055,
+      "err_pct_M1": 2860.7870375800107,
+      "stationarity": {
+        "flow_through_steps": 1000.0,
+        "warmup_steps": 600,
+        "warmup_ftt": 0.6,
+        "window_fraction": 0.5,
+        "n_post_warmup_samples": 600,
+        "n_ftt_blocks": 0,
+        "half_mean_drift_pct": 18.535987512283345,
+        "trend_pct": 80.69394971060922,
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_equal_blocks": 58.18318335215942,
+        "post_warmup_mean": 0.09302989085006456,
+        "stationary": false,
+        "stationarity_verdict": "not_stationary",
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "item2_split_half_le_2pct": false,
+        "item3_ci95_ftt_le_1pct": false
+      },
+      "max_C_T_relative_difference": 6.358353067359292e-16,
+      "max_stationarity_relative_difference": 2.8749860317230423e-15
+    }
+  },
+  "source_hashes": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "benchmarks/pending/suboff_highre_resistance/refs_lock.json": "fe31e9dc414425fa929593444a2d82f57fbf25a9cec764938137c644b08afc3c",
+    "benchmarks/LBM-SUBOFF-BENCH/results.json": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+    "benchmarks/LBM-SUBOFF-BENCH/verdict.json": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f",
+    "docs/suboff_accuracy/X46_bench_stationarity.json": "eef5037c9656dfc416002603683e824bba4541dd2ac6123751b983fe0c95889b",
+    "tools/suboff_accuracy/x49_bench_update.py": "62011eecf47059e11b2c92b0b5e3b678c4c17fd184427cd021933fceb2db2557",
+    "tools/suboff_accuracy/x46_bench_stationarity.py": "232a0124e56d829d70c241b1b89f2831c423101352ea41c79f310373f5f6ce6f",
+    "tools/suboff_accuracy/x06_stationarity.py": "ff905f950256cf91712af4708441446190bcc8ada7524b29fff3147fdbd774eb",
+    "src/tensorlbm/suboff_reference_data.py": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+    "src/tensorlbm/__init__.py": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+    "src/tensorlbm/_version.py": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb",
+    "tools/suboff_accuracy/__init__.py": "42bdb42daedf15fa0f9b75d383e74fe1af108b06b5bd95ec4ca00903795ca496",
+    "tools/suboff_accuracy/x106_x49_numerical_provenance_audit.py": "1c46f97546c8ec4974048e7dcd1990d0709d8e2ad10ce61deac8bc8f9d0c2520",
+    "docs/suboff_accuracy/X106_prereg.json": "d17af9d2cdcd3d6044192a3d4b9b33525045d2c0ca0180c42a8bee189a83dfd4",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19"
+  },
+  "candidate_hashes": {
+    "docs/suboff_accuracy/X49_stationarity_aware_results.json": "d086493e3136a0c1e103c08486503cef03cff68f9484f07bd886ac76d29ecbc0",
+    "docs/suboff_accuracy/X49_stationarity_aware_verdict.json": "e05fb3cda69be03ae419cf9b708cc53fe2a448b8148160a36c36f2a839605a76",
+    "docs/suboff_accuracy/X49_stationarity_aware_audit.json": "3c89ffa82cd26b67e145658368e98135a1d77839a40183477222a188ea49f0e0",
+    "docs/suboff_accuracy/X49_stationarity_aware.md": "fcfb44dfce45997e7be52c9a50f885b3f73fc87f0a57b3747c719e9f0f818920"
+  },
+  "x49_candidate_payload_hashes": {
+    "results": "47767f6bb4ce89db5d60c3ddcb064c3354422a0daea70f28de633fda0fe6f89e",
+    "verdict": "fb05125a4453baa52972e52b91fe9c0803cd5b9f56a42ff10c72139f9a75221f",
+    "audit": "d32226878e4c8c4b164bc821d5b3e3282f3b894e9d2df88f22c85b9b7f0f3a91"
+  },
+  "findings": [
+    {
+      "id": "F00_audit_hash_convention",
+      "severity": "medium",
+      "evidence": {
+        "stored": "d32226878e4c8c4b164bc821d5b3e3282f3b894e9d2df88f22c85b9b7f0f3a91",
+        "standard_final_body_hash": "994c13d2bd91f103e30eb8c8ee5077ff8cc4d380f19015ede02c40b7e2ab2450",
+        "x49_preoverwrite_body_hash": "d32226878e4c8c4b164bc821d5b3e3282f3b894e9d2df88f22c85b9b7f0f3a91",
+        "standard_verification_pass": false
+      },
+      "claim": "X49 audit payload_sha256 hashes a pre-overwrite body containing a nested payload_sha256 object; standard final-body verification fails."
+    },
+    {
+      "id": "F01_provenance_gap",
+      "severity": "high",
+      "evidence": {
+        "omitted_tool_sources": [
+          "src/tensorlbm/suboff_reference_data.py",
+          "tools/suboff_accuracy/x06_stationarity.py",
+          "tools/suboff_accuracy/x46_bench_stationarity.py",
+          "tools/suboff_accuracy/x49_bench_update.py"
+        ]
+      },
+      "claim": "X49 source_files omits the updater, stationarity implementation, and reference transcription source hashes."
+    },
+    {
+      "id": "F02_blocking_scope",
+      "severity": "medium",
+      "evidence": {
+        "diagnostic_in_blocking": [
+          "S0-A1-G0"
+        ],
+        "primary_not_stationary": [
+          "S0-A1",
+          "S0-A3",
+          "S0-A5"
+        ]
+      },
+      "claim": "The blocking message includes diagnostic runs although S1 is defined over primary anchors only."
+    },
+    {
+      "id": "F03_strict_scope",
+      "severity": "low",
+      "evidence": {
+        "diagnostic_in_strict_scope": [
+          "S0-A1-G0"
+        ]
+      },
+      "claim": "The strict-3pct per_anchor object includes a diagnostic run without a separate primary/all-runs scope label."
+    }
+  ],
+  "limitations": [
+    "No solver step is run; this audit recomputes archived artifact semantics only.",
+    "Reference values are bound to the repository transcription, not independently re-read from the literature.",
+    "The independent implementation shares the frozen protocol definitions and t-quantile constants.",
+    "Hash equality detects changes relative to the recorded evidence but cannot detect a coordinated rewrite of both data and evidence."
+  ],
+  "mutation_audit": {
+    "schema": "suboff-accuracy/x106/mutation-audit/v1",
+    "n_mutations": 20,
+    "n_x49_silent_accept": 7,
+    "n_x106_reject": 20,
+    "predictions_match": false,
+    "pass": true,
+    "rows": [
+      {
+        "mutation_id": "M01_x49_comment",
+        "predicted_x49_silent_accept": true,
+        "x49_check_rc": 0,
+        "x49_silent_accept": true,
+        "x106_reject": true,
+        "x106_reason": "evidence_differs_from_baseline"
+      },
+      {
+        "mutation_id": "M02_x49_unused_constant",
+        "predicted_x49_silent_accept": true,
+        "x49_check_rc": 0,
+        "x49_silent_accept": true,
+        "x106_reject": true,
+        "x106_reason": "evidence_differs_from_baseline"
+      },
+      {
+        "mutation_id": "M03_x46_comment",
+        "predicted_x49_silent_accept": true,
+        "x49_check_rc": 0,
+        "x49_silent_accept": true,
+        "x106_reject": true,
+        "x106_reason": "evidence_differs_from_baseline"
+      },
+      {
+        "mutation_id": "M04_reference_comment",
+        "predicted_x49_silent_accept": true,
+        "x49_check_rc": 0,
+        "x49_silent_accept": true,
+        "x106_reject": true,
+        "x106_reason": "evidence_differs_from_baseline"
+      },
+      {
+        "mutation_id": "M05_reference_unused_aff8",
+        "predicted_x49_silent_accept": true,
+        "x49_check_rc": 0,
+        "x49_silent_accept": true,
+        "x106_reject": true,
+        "x106_reason": "evidence_differs_from_baseline"
+      },
+      {
+        "mutation_id": "M06_extra_candidate",
+        "predicted_x49_silent_accept": true,
+        "x49_check_rc": 0,
+        "x49_silent_accept": true,
+        "x106_reject": true,
+        "x106_reason": "AuditError: unexpected or missing X49 candidate file"
+      },
+      {
+        "mutation_id": "M07_results_ct_tamper",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: audit: X49 pre-overwrite payload hash mismatch"
+      },
+      {
+        "mutation_id": "M08_verdict_overall_tamper",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: audit: X49 pre-overwrite payload hash mismatch"
+      },
+      {
+        "mutation_id": "M09_audit_source_hash_tamper",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: audit: X49 pre-overwrite payload hash mismatch"
+      },
+      {
+        "mutation_id": "M10_stationarity_tamper",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: audit: X49 pre-overwrite payload hash mismatch"
+      },
+      {
+        "mutation_id": "M11_role_tamper",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: audit: X49 pre-overwrite payload hash mismatch"
+      },
+      {
+        "mutation_id": "M12_raw_series_tamper",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 2,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: S0-A1: independent stationarity mismatch"
+      },
+      {
+        "mutation_id": "M13_case_threshold_tamper",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: frozen threshold mismatch: M1_pass_pct"
+      },
+      {
+        "mutation_id": "M14_duplicate_case_key",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "DuplicateKeyError: duplicate JSON key 'case_id'"
+      },
+      {
+        "mutation_id": "M15_nonfinite_candidate",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: non-finite JSON constant 'NaN'"
+      },
+      {
+        "mutation_id": "M16_missing_solver_file",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 2,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: missing file: S0-A5.json"
+      },
+      {
+        "mutation_id": "M17_coordinated_ct_rewrite",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 0,
+        "x49_silent_accept": true,
+        "x106_reject": true,
+        "x106_reason": "evidence_differs_from_baseline"
+      },
+      {
+        "mutation_id": "M18_unsafe_source_path",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: audit: X49 pre-overwrite payload hash mismatch"
+      },
+      {
+        "mutation_id": "M19_diagnostic_scope_tamper",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: audit: X49 pre-overwrite payload hash mismatch"
+      },
+      {
+        "mutation_id": "M20_payload_hash_omitted",
+        "predicted_x49_silent_accept": false,
+        "x49_check_rc": 1,
+        "x49_silent_accept": false,
+        "x106_reject": true,
+        "x106_reason": "AuditError: results: missing payload_sha256"
+      }
+    ]
+  },
+  "payload_sha256": "a9a8c7d3b47e7f21346e6e3010290df34166c9310983240363178cb447fdb8e7"
+}
