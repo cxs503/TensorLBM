@@ -1,0 +1,31 @@
+{
+  "scope": "Archived container forward/gradient equivalence and remote submission records for distributed SUBOFF AD. Final remote jobs did not start. Multi-node numerical equivalence, N=1/2/4 scaling and the L=240 step are unmeasured.",
+  "criteria": {
+    "container_l12_fp64_relative_error_limit": 1e-12,
+    "remote_l120_relative_error_limit": 1e-06,
+    "remote_execution_recorded_status": "blocked",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/suboff_ad_shard_dist.py",
+    "examples/suboff_ad_shard_dist.sh",
+    "tools/ad_shard_dist_collect.py",
+    "src/tensorlbm/suboff_ad_shard.py",
+    "tests/test_suboff_ad_shard_tcp.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_ad_shard_dist.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/ad_shard_dist/equivalence_container.json"
+  ],
+  "evidence": [
+    "docs/evidence/ad_shard_dist/checks.json",
+    "docs/evidence/ad_shard_dist/jobs.json",
+    "docs/evidence/ad_shard_dist/manifest.json",
+    "docs/evidence/ad_shard_dist/remote_status.json",
+    "docs/architecture/migrations/concurrent-ad-benchmark-evidence-2026-12-29.json"
+  ]
+}

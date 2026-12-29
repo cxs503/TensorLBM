@@ -23,12 +23,16 @@ def test_pressure_equilibrium_moments_and_vjp(density, pressure, speed):
     cx, cy = st.C.to(torch.float64).T
     a = torch.stack((torch.ones_like(cx), cx, cy, cx**2, cx * cy, cy**2))
     target = torch.stack(
-        (p, rho * ux / 3, rho * uy / 3,
-         (p + rho * ux**2) / 3, rho * ux * uy / 3, (p + rho * uy**2) / 3)
+        (
+            p,
+            rho * ux / 3,
+            rho * uy / 3,
+            (p + rho * ux**2) / 3,
+            rho * ux * uy / 3,
+            (p + rho * uy**2) / 3,
+        )
     )
-    torch.testing.assert_close(
-        torch.einsum("mq,qyx->myx", a, f), target, atol=1e-12, rtol=0
-    )
+    torch.testing.assert_close(torch.einsum("mq,qyx->myx", a, f), target, atol=1e-12, rtol=0)
     if speed == 0:
         torch.testing.assert_close(f.sum(0), p, atol=1e-30, rtol=1e-14)
     v = torch.cos(torch.arange(f.numel(), dtype=f.dtype).reshape(f.shape) * 0.37)
