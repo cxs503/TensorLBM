@@ -306,6 +306,11 @@ def sharded_rollout(
     """
     steps = cfg.n_steps if n_steps is None else n_steps
     ckpt = cfg.checkpoint if checkpoint is None else checkpoint
+    if cfg.solver != "gemm":
+        raise ValueError(
+            "sharded_rollout supports only solver='gemm'; the eager step has no halo-aware "
+            f"slab implementation, got solver={cfg.solver!r}"
+        )
     if geom is None:
         # sdf_dtype: evaluate the SDF -> weight map in another precision than the state (the weight is
         # cast to the state dtype); its derivative is then accumulated in that precision.
@@ -479,6 +484,12 @@ def run_rank(
         raise ValueError("world_size must be positive")
     if rank < 0 or rank >= world_size:
         raise ValueError(f"rank {rank} is outside the world of size {world_size}")
+    if cfg.solver != "gemm":
+        # fail before the process group is created, otherwise the other ranks would block
+        raise ValueError(
+            "the sharded rollout supports only solver='gemm'; "
+            f"got solver={cfg.solver!r}"
+        )
     if threads:
         torch.set_num_threads(int(threads))
     env_names = ("RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT")
@@ -522,6 +533,7 @@ def run_rank(
         "z0": plan.z0,
         "nzl": plan.nzl,
         "dtype": cfg.dtype,
+        "solver": cfg.solver,
         "form": cfg.form,
         "checkpoint": bool(cfg.checkpoint),
         "init": cfg.init,

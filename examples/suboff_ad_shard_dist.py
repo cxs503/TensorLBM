@@ -54,6 +54,17 @@ def main() -> int:
     world_size = int(_required_env("WORLD_SIZE"))
     _required_env("MASTER_ADDR")
     int(_required_env("MASTER_PORT"))
+    env_local = os.environ.get("LOCAL_WORLD_SIZE")
+    if env_local not in (None, ""):
+        try:
+            env_local_ranks = int(env_local)
+        except ValueError:
+            raise SystemExit("LOCAL_WORLD_SIZE must be an integer") from None
+        if env_local_ranks != args.local_ranks:
+            raise SystemExit(
+                f"LOCAL_WORLD_SIZE={env_local_ranks} disagrees with --local-ranks="
+                f"{args.local_ranks}"
+            )
     if args.local_ranks < 1 or args.node_cpus < 1:
         raise SystemExit("--local-ranks and --node-cpus must be positive")
     if args.node_cpus % args.local_ranks:
