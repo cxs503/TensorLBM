@@ -1,0 +1,380 @@
+{
+  "fresh_smoke": {
+    "app": {
+      "arms": 0
+    },
+    "micro": {
+      "available_rows": 9,
+      "blocks": 1,
+      "max_relative_error": 2.3025914980950304e-17,
+      "rows": 12,
+      "threads": [
+        1
+      ],
+      "unavailable_rows": 3
+    },
+    "mode": "micro"
+  },
+  "schema": "theme-siteadapt-1229-2004-60/v1",
+  "sources": [
+    {
+      "metrics": {
+        "app": {
+          "arms": 0
+        },
+        "micro": {
+          "available_rows": 72,
+          "blocks": 3,
+          "max_relative_error": 3.9038245236754674e-15,
+          "rows": 72,
+          "threads": [
+            1,
+            8,
+            256
+          ],
+          "unavailable_rows": 0
+        },
+        "mode": "micro"
+      },
+      "mutations": {
+        "crashes": [],
+        "false_accepts": [],
+        "harness_errors": [],
+        "rejected": 32,
+        "rows": [
+          {
+            "name": "top_extra_field",
+            "reason": "report top-level fields are incomplete or unexpected",
+            "rejected": true
+          },
+          {
+            "name": "top_missing_platform",
+            "reason": "report top-level fields are incomplete or unexpected",
+            "rejected": true
+          },
+          {
+            "name": "nonzero_rc",
+            "reason": "rc must be integer zero",
+            "rejected": true
+          },
+          {
+            "name": "boolean_cpus",
+            "reason": "cpus must be positive",
+            "rejected": true
+          },
+          {
+            "name": "memory_batch_mismatch",
+            "reason": "memory.memory_batch is inconsistent",
+            "rejected": true
+          },
+          {
+            "name": "zero_affinity",
+            "reason": "memory.affinity_cpus must be positive",
+            "rejected": true
+          },
+          {
+            "name": "full_threads_mismatch",
+            "reason": "full_threads differs from memory.affinity_cpus",
+            "rejected": true
+          },
+          {
+            "name": "zero_requested_cpus",
+            "reason": "requested_cpus differs from cpus",
+            "rejected": true
+          },
+          {
+            "name": "micro_block_extra_field",
+            "reason": "micro[0] fields must be exactly ['kernel', 'kind', 'repeats', 'rows', 'system_blas_error', 'threads', 'warmup']",
+            "rejected": true
+          },
+          {
+            "name": "boolean_repeats",
+            "reason": "micro[0].repeats",
+            "rejected": true
+          },
+          {
+            "name": "negative_warmup",
+            "reason": "micro[0].warmup",
+            "rejected": true
+          },
+          {
+            "name": "zero_threads",
+            "reason": "micro[0].threads",
+            "rejected": true
+          },
+          {
+            "name": "kernel_enabled_mismatch",
+            "reason": "micro[0].kernel.available requires enabled",
+            "rejected": true
+          },
+          {
+            "name": "kernel_extra_field",
+            "reason": "micro[0].kernel fields must be exactly ['available', 'enabled', 'error', 'features', 'native_info', 'vector_lanes']",
+            "rejected": true
+          },
+          {
+            "name": "system_blas_error_mismatch",
+            "reason": "micro[0].system_blas_error conflicts with available rows",
+            "rejected": true
+          },
+          {
+            "name": "missing_row",
+            "reason": "micro[0].rows must include every route for every shape",
+            "rejected": true
+          },
+          {
+            "name": "duplicate_row",
+            "reason": "micro[0].rows[24] duplicates shape/route",
+            "rejected": true
+          },
+          {
+            "name": "unknown_route",
+            "reason": "micro[0].rows[0].route is unsupported",
+            "rejected": true
+          },
+          {
+            "name": "unknown_shape_set",
+            "reason": "micro[0].rows[0].gflops is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "row_extra_field",
+            "reason": "micro[0].rows[0] fields must be exactly ['available', 'gflops', 'max_s', 'median_s', 'min_s', 'min_traffic_gb_s', 'relative_max_error', 'route', 'samples_s', 'shape', 'threads']",
+            "rejected": true
+          },
+          {
+            "name": "row_threads_mismatch",
+            "reason": "micro[0].rows[0].threads must match block",
+            "rejected": true
+          },
+          {
+            "name": "short_samples",
+            "reason": "micro[0].rows[0].samples_s must contain 7 samples",
+            "rejected": true
+          },
+          {
+            "name": "nan_sample",
+            "reason": "micro[0].rows[0].samples_s samples must be positive and finite",
+            "rejected": true
+          },
+          {
+            "name": "zero_sample",
+            "reason": "micro[0].rows[0].samples_s samples must be positive and finite",
+            "rejected": true
+          },
+          {
+            "name": "median_mismatch",
+            "reason": "micro[0].rows[0].median_s is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "min_mismatch",
+            "reason": "micro[0].rows[0].min_s is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "max_mismatch",
+            "reason": "micro[0].rows[0].max_s is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "gflops_mismatch",
+            "reason": "micro[0].rows[0].gflops is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "traffic_mismatch",
+            "reason": "micro[0].rows[0].min_traffic_gb_s is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "relative_error_over_limit",
+            "reason": "micro[0].rows[0].relative_max_error",
+            "rejected": true
+          },
+          {
+            "name": "unavailable_row_extra_metric",
+            "reason": "micro[0].rows[2] fields must be exactly ['available', 'error', 'route', 'shape', 'threads']",
+            "rejected": true
+          },
+          {
+            "name": "mixed_system_blas_availability",
+            "reason": "micro[0] system_blas availability is mixed",
+            "rejected": true
+          }
+        ],
+        "total": 32
+      },
+      "path": "docs/evidence/gemm_sme/microbenchmark.json",
+      "sha256": "af7e2eeb2cdeff6dc6caec1f850cd429d7e1e9efba3cc0f4c042014d0a80c50f",
+      "status": "PASS"
+    },
+    {
+      "metrics": {
+        "app": {
+          "arms": 2,
+          "fallback_calls_on": 0,
+          "native_calls_on": 1344,
+          "slowdown_max": 1.445437519525999,
+          "speedup_max": 0.6918320484222169,
+          "speedup_mean": 0.6918277121908187
+        },
+        "micro": {
+          "available_rows": 0,
+          "blocks": 0,
+          "max_relative_error": 0.0,
+          "rows": 0,
+          "threads": [],
+          "unavailable_rows": 0
+        },
+        "mode": "app"
+      },
+      "mutations": {
+        "crashes": [],
+        "false_accepts": [],
+        "harness_errors": [],
+        "rejected": 25,
+        "rows": [
+          {
+            "name": "app_extra_field",
+            "reason": "app[1] fields must be exactly ['L', 'P', 'cells', 'dtype', 'enabled', 'fallback_calls', 'finite', 'grid', 'kind', 'memory', 'ms_min', 'ms_per_step_max', 'ms_per_step_mean', 'native_calls', 'peak_rss_gb', 'requested_cpus', 'setup_s_max', 'sme_available', 'steps', 'tag', 'threads_per_worker', 'wall_s', 'warmup', 'workers']",
+            "rejected": true
+          },
+          {
+            "name": "cells_mismatch",
+            "reason": "app[1].cells",
+            "rejected": true
+          },
+          {
+            "name": "grid_l_mismatch",
+            "reason": "app[1].grid is inconsistent with L",
+            "rejected": true
+          },
+          {
+            "name": "worker_count_mismatch",
+            "reason": "app[1].workers count",
+            "rejected": true
+          },
+          {
+            "name": "duplicate_rank",
+            "reason": "app[1].workers ranks must be unique",
+            "rejected": true
+          },
+          {
+            "name": "partition_gap",
+            "reason": "app[1].workers[7].z0 partition",
+            "rejected": true
+          },
+          {
+            "name": "short_worker_samples",
+            "reason": "app[1].workers[0].samples_s must contain 40 samples",
+            "rejected": true
+          },
+          {
+            "name": "nan_worker_sample",
+            "reason": "app[1].workers[0].samples_s samples must be positive and finite",
+            "rejected": true
+          },
+          {
+            "name": "worker_mean_mismatch",
+            "reason": "app[1].workers[0].ms_per_step is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "worker_min_mismatch",
+            "reason": "app[1].workers[0].ms_min is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "setup_max_mismatch",
+            "reason": "app[1].setup_s_max is inconsistent with raw evidence",
+            "rejected": true
+          },
+          {
+            "name": "false_finite",
+            "reason": "app[1].finite must be true",
+            "rejected": true
+          },
+          {
+            "name": "zero_peak_rss",
+            "reason": "app[1].peak_rss_gb",
+            "rejected": true
+          },
+          {
+            "name": "wrong_dtype",
+            "reason": "app[1].dtype",
+            "rejected": true
+          },
+          {
+            "name": "worker_threads_mismatch",
+            "reason": "app[1].workers[0].threads",
+            "rejected": true
+          },
+          {
+            "name": "memory_mismatch",
+            "reason": "app[1].memory.memory_batch is inconsistent",
+            "rejected": true
+          },
+          {
+            "name": "requested_cpus_mismatch",
+            "reason": "app[1].requested_cpus must equal P * threads_per_worker",
+            "rejected": true
+          },
+          {
+            "name": "wall_shorter_than_samples",
+            "reason": "app[1].wall_s is shorter than measured worker samples",
+            "rejected": true
+          },
+          {
+            "name": "enabled_sme_unavailable",
+            "reason": "app[1] enabled arm requires available SME",
+            "rejected": true
+          },
+          {
+            "name": "native_call_sum_mismatch",
+            "reason": "app[1].native_calls sum",
+            "rejected": true
+          },
+          {
+            "name": "mixed_worker_calls",
+            "reason": "app[1].workers[11] mixed native/fallback calls",
+            "rejected": true
+          },
+          {
+            "name": "pair_warmup_mismatch",
+            "reason": "app[1].workers[0] call total",
+            "rejected": true
+          },
+          {
+            "name": "pair_tag_mismatch",
+            "reason": "app[1].tag/enabled mismatch",
+            "rejected": true
+          },
+          {
+            "name": "boolean_steps",
+            "reason": "app[1].steps must be at least 40",
+            "rejected": true
+          },
+          {
+            "name": "worker_extra_field",
+            "reason": "app[1].workers[0] fields must be exactly ['cpus', 'fallback_calls', 'finite', 'ms_max', 'ms_min', 'ms_per_step', 'native_calls', 'nzl', 'rank', 'samples_s', 'setup_s', 'threads', 'z0']",
+            "rejected": true
+          }
+        ],
+        "total": 25
+      },
+      "path": "docs/evidence/gemm_sme/application.json",
+      "sha256": "6da6921ec59cf531125d7ec66c4a7cb45b0aa474048fa0922107a6d3cdfbe031",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "crashes": 0,
+    "false_accepts": 0,
+    "harness_errors": 0,
+    "rejected": 57,
+    "sources": 2,
+    "status": "PASS",
+    "total": 57
+  }
+}
