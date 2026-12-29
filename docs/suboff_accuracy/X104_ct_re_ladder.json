@@ -1,0 +1,140 @@
+{
+  "schema": "x104-ct-re-ladder/v1",
+  "lane": "X104",
+  "task_key": "theme-suboff-1229-2149-39",
+  "inputs": {
+    "rho_water_kg_m3": 998.2,
+    "nu_water_m2_s": 1.1390259241761827e-06,
+    "length_m": 4.356,
+    "wetted_area_m2": 5.991554683620843,
+    "n_bare_hull_points": 6,
+    "source": "tensorlbm.suboff_reference_data.SUBOFF_TOW_TANK_RESISTANCE_TABLE14",
+    "cf_source": "tensorlbm.suboff_reference_data.compute_ittc1957_cf",
+    "area_source": "tensorlbm.suboff_cad.suboff_analytic_wetted_area"
+  },
+  "points": [
+    {
+      "speed_knots": 5.92,
+      "resistance_n": 87.4,
+      "speed_mps": 3.04550848,
+      "re": 11647000.0,
+      "c_t": 0.003151118309586497,
+      "c_f": 0.0029220940438586395,
+      "form_factor": 1.0783767607374573
+    },
+    {
+      "speed_knots": 10.0,
+      "resistance_n": 242.2,
+      "speed_mps": 5.14444,
+      "re": 19673986.48648649,
+      "c_t": 0.003060348104120976,
+      "c_f": 0.0026761536755120943,
+      "form_factor": 1.1435621698874838
+    },
+    {
+      "speed_knots": 11.84,
+      "resistance_n": 332.9,
+      "speed_mps": 6.09101696,
+      "re": 23294000.0,
+      "c_t": 0.0030005929212281028,
+      "c_f": 0.0026035059439439246,
+      "form_factor": 1.1525200962985513
+    },
+    {
+      "speed_knots": 13.92,
+      "resistance_n": 451.5,
+      "speed_mps": 7.16106048,
+      "re": 27386189.18918919,
+      "c_t": 0.002944258747924129,
+      "c_f": 0.0025366332160333934,
+      "form_factor": 1.160695495633441
+    },
+    {
+      "speed_knots": 16.0,
+      "resistance_n": 576.9,
+      "speed_mps": 8.231104,
+      "re": 31478378.37837838,
+      "c_t": 0.0028474575848785083,
+      "c_f": 0.002481131834643075,
+      "form_factor": 1.147644613285183
+    },
+    {
+      "speed_knots": 17.99,
+      "resistance_n": 697.0,
+      "speed_mps": 9.25484756,
+      "re": 35393501.68918919,
+      "c_t": 0.0027212418502737708,
+      "c_f": 0.0024358120994669814,
+      "form_factor": 1.1171805291833672
+    }
+  ],
+  "form_factor_stats": {
+    "n_points": 6.0,
+    "median": 1.1456033915863335,
+    "mean": 1.133329944170914,
+    "min": 1.0783767607374573,
+    "max": 1.160695495633441,
+    "spread_max_minus_min": 0.08231873489598374,
+    "max_abs_dev_from_median_pct": 5.868229034813399,
+    "std": 0.02801011577510008
+  },
+  "main_anchor": {
+    "speed_knots": 5.92,
+    "c_t_computed": 0.003151118309586497,
+    "c_t_ref": 0.003142,
+    "rel_err_pct": 0.29020717971028953,
+    "re_computed": 11647000.0,
+    "re_ref": 11647000.0,
+    "within_5pct": true
+  },
+  "form_factor_sensitivity": [
+    {
+      "speed_knots": 5.92,
+      "form_factor_base": 1.0783767607374573,
+      "form_factor_min": 1.048343337424501,
+      "form_factor_max": 1.1093608821192649,
+      "form_factor_range_pct": 5.658277043455245
+    },
+    {
+      "speed_knots": 10.0,
+      "form_factor_base": 1.1435621698874838,
+      "form_factor_min": 1.111631800115868,
+      "form_factor_max": 1.176506467969368,
+      "form_factor_range_pct": 5.6730337503104895
+    },
+    {
+      "speed_knots": 11.84,
+      "form_factor_base": 1.1525200962985513,
+      "form_factor_min": 1.1203146283405019,
+      "form_factor_max": 1.1857492024565677,
+      "form_factor_range_pct": 5.677521314050517
+    },
+    {
+      "speed_knots": 13.92,
+      "form_factor_base": 1.160695495633441,
+      "form_factor_min": 1.1282381124629572,
+      "form_factor_max": 1.194185439263034,
+      "form_factor_range_pct": 5.681707825021453
+    },
+    {
+      "speed_knots": 16.0,
+      "form_factor_base": 1.147644613285183,
+      "form_factor_min": 1.1155326918831017,
+      "form_factor_max": 1.1807788650428936,
+      "form_factor_range_pct": 5.685224537674773
+    },
+    {
+      "speed_knots": 17.99,
+      "form_factor_base": 1.1171805291833672,
+      "form_factor_min": 1.085905365057722,
+      "form_factor_max": 1.1494519944259016,
+      "form_factor_range_pct": 5.688125393183389
+    }
+  ],
+  "form_factor_ref": 1.075,
+  "notes": [
+    "Diagnostic only (case.json alternative A3); not a substitute for the primary anchor.",
+    "Frozen primary anchor Re=1.1647e7 implies nu~1.139e-6 m2/s; per-point Re is reported so the viscosity convention is auditable.",
+    "Form-factor consistency (spread) is robust to a uniform viscosity choice."
+  ]
+}
