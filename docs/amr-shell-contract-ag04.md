@@ -45,6 +45,28 @@ exercises both normal reflux and deliberately limited reflux with real solver
 populations. These tests check the conservation gate, not the sphere drag or
 checkpoint certification. Historical failed sphere evidence is not rewritten.
 
+## Reflux arithmetic and population precision
+
+The kinetic register accumulates outgoing/incoming inventory in FP64, projects
+with binary64 lattice weights, and measures the **stored** population increment
+after rounding to the state dtype. Report residuals include representability
+error rather than counting an ideal increment that was never written.
+The existing fixed relative certification threshold is unchanged. For nearly
+zero net mismatch even an FP64 roundoff-scale absolute residual can fail the
+relative gate; this is reported, not silently suppressed.
+
+Use `--population-dtype float64` for an explicit FP64 population state (the
+default is still float32). Both shell and uniform memory-reference phases use
+the selected population dtype; geometry and other temporary fields are not
+promised to be FP64. This changes the workload checkpoint identity:
+checkpoints made with the previous arithmetic or a different precision cannot
+resume into this scheme. Restart those runs rather than silently mixing schemes.
+
+See `tests/test_tis_reflux_state_precision.py` for independent stored-inventory
+verification and a small FP64 checkpoint twin. The accompanying CPU evidence
+is a short nonstationary sphere run, not a drag or production-scale memory
+acceptance result.
+
 ## Checkpoint/resume twin
 
 The twin reuses `amr_checkpoint.save_amr_checkpoint` /
