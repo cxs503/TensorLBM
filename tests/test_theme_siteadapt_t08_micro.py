@@ -11,8 +11,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "benchmarks" / "theme_siteadapt_t08_micro.py"
-SCHEMA = ROOT / "benchmarks" / "theme_siteadapt_t08_micro.schema.json"
+SCRIPT = ROOT / "benchmarks" / "t08_cpu_gemm_micro_history" / "theme_siteadapt_t08_micro.py"
+SCHEMA = (
+    ROOT / "benchmarks" / "t08_cpu_gemm_micro_history" / "theme_siteadapt_t08_micro.schema.json"
+)
 
 SPEC = importlib.util.spec_from_file_location("theme_siteadapt_t08_micro", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None

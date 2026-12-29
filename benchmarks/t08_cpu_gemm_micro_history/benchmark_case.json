@@ -5,14 +5,15 @@
     "measurement_scope": "container microbenchmark"
   },
   "source": [
-    "benchmarks/theme_siteadapt_t08_micro.py",
+    "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
     "tests/test_theme_siteadapt_t08_micro.py"
   ],
   "documentation": [
-    "docs/evidence/theme_siteadapt_t08/summary.md"
+    "docs/evidence/theme_siteadapt_t08/summary.md",
+    "benchmarks/t08_cpu_gemm_micro_history/README.md"
   ],
   "config": [
-    "benchmarks/theme_siteadapt_t08_micro.schema.json"
+    "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.schema.json"
   ],
   "reference_files": [],
   "results": [

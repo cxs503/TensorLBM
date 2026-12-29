@@ -1,0 +1,19 @@
+{
+  "scope": "Split BF16 VJP against the archived FP64 reference on the delivered small CPU benchmark. Industrial or production acceptance remains open.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme_adapp_1229_1559_63_bf16_vjp.py",
+    "tests/test_theme_adapp_1229_1559_63_bf16_vjp.py"
+  ],
+  "documentation": [
+    "docs/theme_adapp_1229_1559_63/README.md"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/theme_adapp_1229_1559_63/theme_adapp_1229_1559_63_results.json"
+  ],
+  "evidence": []
+}

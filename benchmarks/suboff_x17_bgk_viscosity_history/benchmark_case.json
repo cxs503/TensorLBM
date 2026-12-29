@@ -1,0 +1,19 @@
+{
+  "scope": "X17 periodic shear-wave viscosity recovery and precision diagnostics using the production BGK path. Wall-bounded hydrodynamic drag and physical acceptance remain open.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/suboff_accuracy/x17_fp32_viscosity_recovery.py",
+    "tools/suboff_accuracy/x17_test_fp32_viscosity_recovery.py"
+  ],
+  "documentation": [
+    "docs/suboff_accuracy/X17_fp32_viscosity_recovery.md"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/suboff_accuracy/X17_fp32_viscosity_recovery.json"
+  ],
+  "evidence": []
+}
