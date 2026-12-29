@@ -243,5 +243,21 @@
     "repository_layout": "pass",
     "source_authority": "pass",
     "fp64_targeted_regression_tests_passed": 36
+  },
+  "package_runtime_repair": {
+    "prior_ci_failure": "https://github.com/cxs503/TensorLBM/actions/runs/52515093854/job/162470339082",
+    "diagnosis": "Wheel runtime package-data check reported the SME C source missing.",
+    "package_configuration": "pyproject.toml",
+    "original_configuration_sha256": "f2dbfa095636c71333878a44a61b672be0dc58602c2ac8185dd4a34b109342f7",
+    "updated_configuration_sha256": "c5648b99bbf5ebd6baf5915168218ef30eb1e0ab563c76967ea45f037a0bc7a7",
+    "source": "src/tensorlbm/kernels/sme_f64_gemm.c",
+    "wheel_path": "tensorlbm/kernels/sme_f64_gemm.c",
+    "tracked_and_installed_sha256": "0c0592f482f5586c5103b34b3b458f9a8ec00093f3b5aff94362717f35f9f674",
+    "verification": [
+      "Built an sdist and a wheel from that sdist.",
+      "The wheel package-data verifier matched 24 runtime assets to their tracked bytes.",
+      "Installed the wheel and compared the installed SME C source to the tracked source."
+    ],
+    "scope": "Package inclusion only. Native Arm SME execution was not part of this check."
   }
 }
