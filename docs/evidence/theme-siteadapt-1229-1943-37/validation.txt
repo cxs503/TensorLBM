@@ -1,0 +1,15 @@
+Commands and exit codes
+
+1. PYTHONPATH=$PWD/src pytest -q tests/test_theme_siteadapt_1229_1943_37_repro_semantics.py tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py
+   rc=0; 80 passed, 1 warning.
+
+2. PYTHONPATH=$PWD/src pytest -q tests/test_siteadapt_node_class.py tests/test_theme_siteadapt_1229_1625_84_ledger_closure_audit.py tests/test_theme-siteadapt-1229-1651-07_multinode_request_audit.py
+   rc=0; 62 passed, 1 warning.
+
+3. python3 tools/theme-siteadapt-1229-1943-37_repro_semantic_audit.py --out docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.json --md docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.md
+   rc=0; baseline false passes 6/6; current rejected 6/6; current crashes 0; history 4/4.
+
+4. Strict site-information scan on every added/modified source, test, report, and evidence file.
+   result=[]; see site_gate.json.
+
+No remote job was submitted.

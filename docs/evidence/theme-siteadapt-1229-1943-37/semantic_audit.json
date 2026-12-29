@@ -1,0 +1,196 @@
+{
+  "schema": "siteadapt-t14-repro-semantic-audit/1",
+  "generated_utc": "2026-12-29T19:49:52.858Z",
+  "baseline_ref": "d3f68523c",
+  "current_commit": "331adee42b75b69a4450fb6686af31b67b3115ee",
+  "current_tool_sha256": "4c5719d37a1c0baf5ca436bae4943f4a56bf717a353db50091f501c27157a500",
+  "n_history": 4,
+  "n_mutations": 6,
+  "baseline_history_passed": 4,
+  "current_history_passed": 4,
+  "baseline_false_passes": 6,
+  "current_rejected": 6,
+  "current_crashed": 0,
+  "fixed_contract": true,
+  "history": [
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      }
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+      "sha256": "a07b74a8519608380a9a29a74bd0442d4ee71005dc934340faef6af2ab45f272",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      }
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+      "sha256": "fdf9d2a4d33895b8ed1fbd482a9784b746e3552432efaf74251b2699cbefe270",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      }
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+      "sha256": "6291d91b1ab39179a1d9cee4ed95b390856fa79d5b6866928d1edba7910f83ca",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      }
+    }
+  ],
+  "mutations": [
+    {
+      "name": "multi_round_zero_comparisons",
+      "severity": "HIGH",
+      "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4",
+      "expected_code": "reproducibility_no_comparisons",
+      "expected_code_present": true,
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "reproducibility_no_comparisons"
+        ]
+      }
+    },
+    {
+      "name": "multi_round_zero_nonzero_diff",
+      "severity": "HIGH",
+      "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4",
+      "expected_code": "reproducibility_diff_without_comparisons",
+      "expected_code_present": true,
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "reproducibility_diff_without_comparisons",
+          "reproducibility_no_comparisons"
+        ]
+      }
+    },
+    {
+      "name": "single_round_nonzero_comparisons",
+      "severity": "HIGH",
+      "source": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+      "source_sha256": "fdf9d2a4d33895b8ed1fbd482a9784b746e3552432efaf74251b2699cbefe270",
+      "expected_code": "single_round_reproducibility",
+      "expected_code_present": true,
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "single_round_reproducibility"
+        ]
+      }
+    },
+    {
+      "name": "single_round_nonzero_at_threshold",
+      "severity": "HIGH",
+      "source": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+      "source_sha256": "fdf9d2a4d33895b8ed1fbd482a9784b746e3552432efaf74251b2699cbefe270",
+      "expected_code": "single_round_reproducibility",
+      "expected_code_present": true,
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "single_round_reproducibility"
+        ]
+      }
+    },
+    {
+      "name": "full_count_above_items",
+      "severity": "MEDIUM",
+      "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4",
+      "expected_code": "reproducibility_count_exceeds_items",
+      "expected_code_present": true,
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "reproducibility_count_exceeds_items"
+        ]
+      }
+    },
+    {
+      "name": "small_count_above_items",
+      "severity": "MEDIUM",
+      "source": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+      "source_sha256": "6291d91b1ab39179a1d9cee4ed95b390856fa79d5b6866928d1edba7910f83ca",
+      "expected_code": "reproducibility_count_exceeds_items",
+      "expected_code_present": true,
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "reproducibility_count_exceeds_items"
+        ]
+      }
+    }
+  ]
+}
