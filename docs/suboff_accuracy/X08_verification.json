@@ -1,0 +1,79 @@
+{
+  "lane": "X08",
+  "scope": "local deterministic geometry audit; no solver run",
+  "commands": [
+    {
+      "name": "pytest",
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x08_test_voxel_topology.py",
+      "exit_code": 0,
+      "wall_s": 33.78310751914978,
+      "output_tail": ".............................                                            [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n29 passed, 1 warning in 31.56s"
+    },
+    {
+      "name": "evidence_check",
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x08_voxel_topology.py --check",
+      "exit_code": 0,
+      "wall_s": 31.933055579662323,
+      "output_tail": "passed=true all_passed=true"
+    },
+    {
+      "name": "post_rebase_related_pytest",
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x01_geometry_fidelity_test.py tools/suboff_accuracy/x08_test_voxel_topology.py",
+      "exit_code": 0,
+      "wall_s": 33.80582672730088,
+      "output_tail": "..............................................                           [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n46 passed, 1 warning in 32.07s",
+      "parsed_passed": 46
+    },
+    {
+      "name": "post_rebase_evidence_check",
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x08_voxel_topology.py --check",
+      "exit_code": 0,
+      "wall_s": 38.85008408129215,
+      "output_tail": "passed=true all_passed=true"
+    },
+    {
+      "name": "post_rebase_diff_check",
+      "command": "PYTHONPATH=src:. git diff --check HEAD^ HEAD",
+      "exit_code": 0,
+      "wall_s": 0.027011148631572723,
+      "output_tail": ""
+    }
+  ],
+  "pytest": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "returncode": 0
+  },
+  "site_gate": [
+    {
+      "file": "tools/suboff_accuracy/x08_voxel_topology.py",
+      "findings": []
+    },
+    {
+      "file": "tools/suboff_accuracy/x08_test_voxel_topology.py",
+      "findings": []
+    },
+    {
+      "file": "docs/suboff_accuracy/X08_voxel_topology.json",
+      "findings": []
+    },
+    {
+      "file": "docs/suboff_accuracy/X08_voxel_topology.md",
+      "findings": []
+    }
+  ],
+  "all_site_gate_empty": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "GPU_jobs": 0,
+  "C_T": null,
+  "stationary": "not_applicable_no_solver_run",
+  "post_rebase": {
+    "related_pytest_passed": 46,
+    "related_pytest_failed": 0,
+    "related_pytest_skipped": 0,
+    "evidence_check_rc": 0,
+    "diff_check_rc": 0
+  }
+}
