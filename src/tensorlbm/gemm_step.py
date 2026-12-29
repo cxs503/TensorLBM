@@ -40,7 +40,11 @@ from dataclasses import dataclass, fields
 import numpy as np
 import torch
 
-from ._lattice3d_primitives import _copy_pieces, stream_permute, stream_shift_pieces
+from ._lattice3d_primitives import (
+    _copy_pieces,
+    stream_permute,
+    stream_shift_pieces_cached,
+)
 from .autograd_path import InletSpec, OutletSpec, WallSpec, apply_boundaries
 from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
@@ -1114,7 +1118,7 @@ def differentiable_step_gemm(
         f_new = soft_bounce_into(out.clone(), out, plan, k.opp)
         return (f_new, out) if return_probe else f_new
     spec = _SoftStepSpec(
-        tables=stream_shift_pieces(f.shape[1:], SHIFTS),
+        tables=stream_shift_pieces_cached(tuple(f.shape[1:]), tuple(SHIFTS)),
         dst=plan.dst,
         bb=plan.bb,
         bb4=plan.bb4,

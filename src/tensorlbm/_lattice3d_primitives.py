@@ -1,6 +1,7 @@
 """Shared vectorized 3D lattice primitives; direction ordering is caller-owned."""
 
 from collections.abc import Sequence
+from functools import lru_cache
 
 import torch
 
@@ -80,11 +81,34 @@ def stream_shift_pieces(
 def _copy_pieces(dst: torch.Tensor, src: torch.Tensor, tables) -> None:
     for q, pieces in enumerate(tables):
         for d, s in pieces:
-            dst[(q, *d)].copy_(src[(q, *s)])
+            dst[(q, *d)] = src[(q, *s)]
 
 
 def _inverse(tables):
     return [[(s, d) for d, s in pieces] for pieces in tables]
+
+
+@lru_cache(maxsize=128)
+def stream_shift_pieces_cached(shape, shifts):
+    """Cached public-table variant for repeated fixed-grid streaming calls.
+
+    ``shape`` and ``shifts`` must be hashable tuples.  The returned table is
+    private-by-convention and read-only; callers that need a mutable copy should
+    use :func:`stream_shift_pieces`.
+    """
+    return stream_shift_pieces(shape, shifts)
+
+
+@lru_cache(maxsize=128)
+def _stream_tables_cached(shape, shifts):
+    """Build forward and inverse slice tables once per grid/shift contract.
+
+    The returned nested lists are private and read-only to callers.  They contain
+    only Python slices, never tensors or autograd state, so a bounded cache is
+    safe across devices, dtypes and independent graphs.
+    """
+    tables = stream_shift_pieces_cached(shape, shifts)
+    return tables, _inverse(tables)
 
 
 class _StreamPermute(torch.autograd.Function):
@@ -98,20 +122,32 @@ class _StreamPermute(torch.autograd.Function):
     """
 
     @staticmethod
-    def forward(ctx, f, tables):
-        ctx.tables = _inverse(tables)
+    def forward(ctx, f, tables, inverse_tables):
+        ctx.backward_tables = inverse_tables
+        ctx.forward_tables = tables
         out = torch.empty_like(f)
         _copy_pieces(out, f, tables)
         return out
 
     @staticmethod
     def backward(ctx, grad_out):
-        return _StreamPermute.apply(grad_out, ctx.tables), None
+        # Reuse both cached tables.  Keeping the forward table as the second
+        # non-tensor argument also makes the backward permutation differentiable
+        # for double backward without rebuilding Python slice metadata.
+        return _StreamPermute.apply(grad_out, ctx.backward_tables, ctx.forward_tables), None, None
 
 
 def stream_permute(f: torch.Tensor, shifts: Sequence[tuple[int, int, int]]) -> torch.Tensor:
-    """Periodic pull streaming ``out[q] = roll(f[q], shifts[q])``; see :class:`_StreamPermute`."""
-    return _StreamPermute.apply(f, stream_shift_pieces(f.shape[1:], shifts))
+    """Periodic pull streaming ``out[q] = roll(f[q], shifts[q])``; see :class:`_StreamPermute`.
+
+    Slice tables depend only on the spatial shape and shifts, not on tensor
+    values, dtype or device.  A bounded cache removes their Python construction
+    from both the forward call and soft-solid VJP calls that stream a gradient.
+    """
+    shape = tuple(f.shape[1:])
+    shift_key = tuple(tuple(int(s) for s in shift) for shift in shifts)
+    tables, inverse_tables = _stream_tables_cached(shape, shift_key)
+    return _StreamPermute.apply(f, tables, inverse_tables)
 
 
 def roll_stream_3d(f, shifts):

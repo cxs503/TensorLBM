@@ -1,0 +1,8 @@
+src/tensorlbm/_lattice3d_primitives.py: []
+src/tensorlbm/gemm_step.py: []
+tools/theme_adapp_1229_2035_79_stream_vjp_cache.py: []
+tests/test_theme_adapp_1229_2035_79_stream_vjp_cache.py: []
+docs/theme_adapp_1229_2035_79/README.md: []
+docs/theme_adapp_1229_2035_79/results.json: []
+docs/theme_adapp_1229_2035_79/report.md: []
+docs/theme_adapp_1229_2035_79/pytest.txt: []
