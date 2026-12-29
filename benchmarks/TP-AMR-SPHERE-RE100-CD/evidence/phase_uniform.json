@@ -1,0 +1,20 @@
+{
+  "phase": "uniform",
+  "peak_memory_kib": 18116784,
+  "mid_run_peak_memory_kib": null,
+  "steps": 5,
+  "tau": 0.5576,
+  "wall_time_s": 78.61061191558838,
+  "params": {
+    "nx": 320,
+    "ny": 224,
+    "nz": 224,
+    "radius": 16.0,
+    "reynolds": 100.0,
+    "lattice_speed": 0.06,
+    "steps": 5,
+    "sponge_width": 16,
+    "sponge_strength": 0.2,
+    "lattice": "D3Q19"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "phase": "full_grid_stability_probe",
+  "grid": "192x128x128",
+  "radius": 8.0,
+  "lattice": "D3Q19",
+  "collision": "cumulant",
+  "runs": [
+    {
+      "run_id": "cj16771",
+      "step_1": {"force": -212.2772965580225, "nan": 0, "inf": 0},
+      "step_2": {"force": -1189.074672288727, "nan": 16495743, "inf": 778},
+      "step_3": "FloatingPointError (non-finite control-volume force)"
+    },
+    {
+      "run_id": "cj16783",
+      "step_1": {"force": -212.2772965580225, "per_level_nan": [0, 0, 0, 0]},
+      "step_2": {
+        "force": -1189.074672288727,
+        "per_level_nan": [263986, 750050, 3993201, 11488506],
+        "per_level_inf": [0, 0, 0, 778]
+      },
+      "step_3": "FloatingPointError"
+    }
+  ],
+  "conclusion": "The full-grid 3-level shell AMR run is not stable on the compute node: it raises FloatingPointError at step 3 (non-finite control-volume force), and the populations develop NaN across all four levels by step 2 (16.5M NaN total). The small-case (32x24x24) twin and contract tests are stable and pass. The full 8000-step run is therefore not reproducible on the available CPU resources.",
+  "contract_metrics": {
+    "conservation_checks_per_interface": "PASS (small case, 5/5 tests)",
+    "checkpoint_resume_bit_identical": "PASS (small case)",
+    "withheld_metadata_refused": "PASS (probe)"
+  }
+}
