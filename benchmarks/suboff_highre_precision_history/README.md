@@ -33,3 +33,9 @@ requires an admitted V6 flat-plate convergence assessment and the exact-weight
 collision viscosity certificate before it starts the existing SUBOFF
 mixed-precision runner. Both input paths and the former command are recorded in
 the [launcher migration ledger](../../docs/architecture/migrations/flat-plate-launcher-placement-2026-12-27.json).
+
+The [mixed-precision SUBOFF launcher](tools/run_suboff_mixed_precision_long.sh)
+accepts a Reynolds tier and a physical CUDA GPU UUID. Tier-specific wrappers
+live alongside it. The [placement ledger](../../docs/architecture/migrations/suboff-mixed-precision-launchers-2026-12-29.json) records
+the previous paths, caller chain, and shell-level verification. The historical
+GPU campaigns require their original local inputs and runtime environment.

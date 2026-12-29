@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [SUBOFF mixed-precision launcher ledger](migrations/suboff-mixed-precision-launchers-2026-12-29.json)
+places five Reynolds-tier wrappers and their shared launcher with the owning
+Benchmark. It records the preserved caller chain and the scope of shell validation.
+
 The [SUBOFF Fr=0.2 evidence ledger](migrations/suboff-fr02-evidence-ownership-2026-12-28.json)
 registers the original failed force history with its own Benchmark case.
 It records the exact governance failure and distinguishes the recorded

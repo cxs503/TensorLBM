@@ -21,7 +21,13 @@
     "benchmarks/suboff_highre_precision_history/assess_suboff_resolved_reynolds_sensitivity.py",
     "scripts/benchmark_natural_kbc_compile.py",
     "src/tensorlbm/collision_viscosity_audit.py",
-    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v45_after_physical_re_flat_plate.sh"
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v45_after_physical_re_flat_plate.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_long.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_long.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re2m_long.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re4m_long.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re8m_long.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_physical_re_long.sh"
   ],
   "config": [],
   "documentation": [
@@ -79,6 +85,7 @@
     "docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json"
   ],
   "evidence": [
-    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
+    "docs/architecture/migrations/suboff-mixed-precision-launchers-2026-12-29.json"
   ]
 }

@@ -44,4 +44,4 @@ precision=docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json
 "$python" benchmarks/suboff_highre_precision_history/assess_suboff_mixed_precision_pilot.py \
   "$pilot" "$precision" --output "$assessment"
 
-exec scripts/run_suboff_mixed_precision_re1m_long.sh "$gpu"
+exec "$root/benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_long.sh" "$gpu"
