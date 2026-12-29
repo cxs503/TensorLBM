@@ -1,0 +1,43 @@
+{
+  "lane": "X04",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x04_test_longitudinal_phase_audit.py",
+      "exit_code": 0,
+      "wall_s": 14.782275389879942,
+      "passed": 57,
+      "summary": "57 passed, 1 warning in 12.52s"
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x04_longitudinal_phase_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 12.939330097287893,
+      "stdout": "{\"verdict\": \"PASS\", \"max_replay_relative_difference\": 0.0, \"full_grid_rows\": 512, \"x_sweep_rows\": 8, \"counterexamples\": 9}"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "wall_s": 0.033510830253362656
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x01_geometry_fidelity_test.py",
+      "exit_code": 0,
+      "wall_s": 4.2,
+      "passed": 17,
+      "summary": "17 passed, 1 warning in 4.20s"
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x04_longitudinal_phase_audit.py": "[]",
+    "tools/suboff_accuracy/x04_test_longitudinal_phase_audit.py": "[]",
+    "docs/suboff_accuracy/X04_longitudinal_phase_audit.json": "[]",
+    "docs/suboff_accuracy/X04_longitudinal_phase_audit.md": "[]"
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": [],
+    "node_hours": 0.0,
+    "hardware": "generic CPU"
+  },
+  "independent_review": "not_run; executor self-check only"
+}
