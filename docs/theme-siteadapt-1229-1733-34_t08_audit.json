@@ -1,0 +1,217 @@
+{
+  "schema_version": "tensorlbm.siteadapt.t08.audit.v1",
+  "kind": "t08_micro_independent_audit",
+  "report_sha256": "dc403eee54a9295fbe02b45ea3ed8cc4928ef3d1fb1687c3f97f0865d0cc20e9",
+  "baseline": {
+    "status": "PASS",
+    "error": null,
+    "metrics": {
+      "row_count": 18,
+      "available_count": 12,
+      "recomputed_value_count": 38,
+      "max_recompute_relative_error": 0.0
+    },
+    "summary": {
+      "row_count": 18,
+      "available_count": 12,
+      "unavailable_count": 6,
+      "duration_s": 0.06533319130539894,
+      "duration_within_budget": true,
+      "all_numerical_gates_passed": true,
+      "max_relative_error_fp64": 5.4486570600446575e-17,
+      "max_relative_error_bf16": 0.002769489074125886
+    }
+  },
+  "mutation_probes": [
+    {
+      "name": "missing_row",
+      "description": "delete one benchmark row and its control row",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows: expected 18 rows, got 17"
+    },
+    {
+      "name": "duplicate_route",
+      "description": "replace a route with another route from the same group",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[1].route: expected 'small_k', got 'torch_mm'"
+    },
+    {
+      "name": "route_order_drift",
+      "description": "reverse the declared route order",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].route_order: expected ['torch_mm', 'small_k', 'sme_f64'], got ['sme_f64', 'small_k', 'torch_mm']"
+    },
+    {
+      "name": "order_index_drift",
+      "description": "increment order_index",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].order_index: expected 0, got 1"
+    },
+    {
+      "name": "shape_drift",
+      "description": "change one matrix dimension",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].shape: expected [19, 19, 257], got [20, 19, 257]"
+    },
+    {
+      "name": "dtype_drift",
+      "description": "change an available row output dtype",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].output_dtype: expected 'float64'"
+    },
+    {
+      "name": "tolerance_drift",
+      "description": "double a row tolerance",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].tolerance: expected 1e-12"
+    },
+    {
+      "name": "samples_length_drift",
+      "description": "remove one timing sample",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].samples_ns: must contain config.repeats positive integers"
+    },
+    {
+      "name": "min_timing_drift",
+      "description": "increment min_ns without changing samples",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].min_ns: expected 36390"
+    },
+    {
+      "name": "median_timing_drift",
+      "description": "move median_ns outside the sample range",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].median_ns: expected 36560"
+    },
+    {
+      "name": "gflops_drift",
+      "description": "multiply GFLOPs by 1.01",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].gflops: expected 5.075328227571116, got 5.126081509846827"
+    },
+    {
+      "name": "control_ratio_drift",
+      "description": "multiply latency ratio by 1.01",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "control_table[0].latency_ratio_vs_control: expected 1.0, got 1.01"
+    },
+    {
+      "name": "control_speedup_drift",
+      "description": "multiply speedup by 1.01",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "control_table[0].speedup_vs_control: expected 1.0, got 1.01"
+    },
+    {
+      "name": "summary_count_drift",
+      "description": "increment summary row_count",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "summary.row_count: mismatch"
+    },
+    {
+      "name": "summary_max_error_drift",
+      "description": "increment summary max FP64 error",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "summary.max_relative_error_fp64: expected 5.4486570600446575e-17, got 1.0"
+    },
+    {
+      "name": "extra_top_level_key",
+      "description": "add an unexpected top-level key",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "report: keys must be exactly ['config', 'control_table', 'created_utc', 'environment', 'git_sha', 'kernels', 'kind', 'rows', 'schema_version', 'summary']"
+    },
+    {
+      "name": "nonfinite_timing",
+      "description": "replace median_ns with NaN",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].median_ns: must be a positive integer"
+    },
+    {
+      "name": "within_tolerance_drift",
+      "description": "toggle within_tolerance",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].within_tolerance: does not match the numerical gate"
+    },
+    {
+      "name": "control_identity_drift",
+      "description": "change a control row route",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "control_table[0]: identity fields do not match the benchmark row"
+    },
+    {
+      "name": "repeats_drift",
+      "description": "increment config.repeats without adding samples",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "rows[0].samples_ns: must contain config.repeats positive integers"
+    },
+    {
+      "name": "machine_class_drift",
+      "description": "set environment.machine_class to an unsupported value",
+      "expected_status": "INVALID",
+      "observed_status": "INVALID",
+      "caught": true,
+      "error": "environment.machine_class: unsupported machine class"
+    },
+    {
+      "name": "error_over_gate",
+      "description": "set an FP64 error above tolerance and refresh summary",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "caught": true,
+      "error": null
+    },
+    {
+      "name": "duration_over_budget",
+      "description": "set duration above budget and refresh flag",
+      "expected_status": "FAIL",
+      "observed_status": "FAIL",
+      "caught": true,
+      "error": null
+    }
+  ],
+  "mutation_summary": {
+    "total": 23,
+    "caught": 23,
+    "survived": 0
+  },
+  "overall": "PASS"
+}
