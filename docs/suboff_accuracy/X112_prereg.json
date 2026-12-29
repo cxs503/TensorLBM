@@ -1,0 +1,101 @@
+{
+  "lane": "X112",
+  "hypothesis": "X107 的同样本 n_eff 选择欠覆盖来自选择与区间估计共用块；将序列前 25%（至少 4 块）保留为独立校准段估计 lag-1 rho，后 75% 作为评估段，并用评估段 Newey-West Bartlett HAC Student-t CI95，可消除选择偏差，使真实 n_eff>=9 格的条件覆盖恢复。",
+  "predicted_sign": "positive: split-sample conditional coverage exceeds X107 same-sample coverage in the three failing cells and remains >=0.90 in all oracle cells",
+  "predicted_magnitude": {
+    "unit": "coverage probability and percentage points",
+    "comparison": "X112 minus X107 bias-corrected same-sample selected coverage",
+    "expected_minimum_improvement_pp": 2.0,
+    "expected_maximum_improvement_pp": 8.0,
+    "expected_minimum_conditional_coverage": 0.9,
+    "expected_maximum_absolute_selection_deficit": 0.02
+  },
+  "distinguishing_experiment": "Use the identical X107 AR(1) seeds/trials to reproduce all 24 same-sample aggregate cells exactly, then compare three deployable intervals on the same trials: X107 same-sample corrected CI, split-sample naive t CI, and split-sample HAC CI. Only the split-sample HAC interval uses blocks disjoint from the n_eff calibration segment.",
+  "falsification_condition": [
+    "Any of the 8 cells with true evaluation n_eff>=9 has split-sample HAC conditional coverage <0.90.",
+    "Any of the 3 X107 failing cells remains <0.90 or improves by <0.02.",
+    "Maximum absolute difference between split-sample selected coverage and its own unconditional HAC coverage exceeds 0.02.",
+    "The 8% centered-drift arm has acceptance >0.10 in any tested cell.",
+    "The clean-room same-sample implementation fails to reproduce X107 aggregate values within 1e-12."
+  ],
+  "planned_runs": [
+    {
+      "run_id": "x112_monte_carlo_v1",
+      "kind": "local deterministic CPU",
+      "trials_per_seed": 12000,
+      "replicates": 3,
+      "n": [
+        16,
+        32,
+        64
+      ],
+      "phi": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        0.9
+      ],
+      "solver_steps": 0,
+      "remote_jobs": 0
+    },
+    {
+      "run_id": "x112_drift_v1",
+      "kind": "local deterministic CPU",
+      "trials_per_seed": 4000,
+      "replicates": 2,
+      "n": [
+        16,
+        32,
+        64
+      ],
+      "phi": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        0.9
+      ],
+      "drift_pct": [
+        2.0,
+        4.0,
+        8.0
+      ],
+      "solver_steps": 0,
+      "remote_jobs": 0
+    }
+  ],
+  "design": {
+    "data_generating_process": "Gaussian stationary AR(1) block means around 1.0, sigma_block_cv=0.01; centered linear drift added only in drift arms",
+    "same_sample_baseline": "X107 bias-corrected lag-1 rho, AR(1) variance factor floored at 1, sample-variance expectation correction, n_eff>=9",
+    "split_calibration_fraction": 0.25,
+    "split_calibration_min_blocks": 4,
+    "split_evaluation_min_blocks": 8,
+    "split_gate": "n_eff_eval = n_eval*(1-rho_bc_cal)/(1+rho_bc_cal) >= 9",
+    "split_interval": "Newey-West Bartlett long-run variance on evaluation block means; bandwidth=floor(n_eval**(1/3)); Student-t quantile with n_eval-1 df; CI95 halfwidth/abs(mean)*100 <=1.0",
+    "coverage_gate": 0.9,
+    "selection_deficit_gate": 0.02,
+    "drift_acceptance_gate": 0.1,
+    "reproduction_tolerance": 1e-12,
+    "stopping_rule": "Run the registered design once; report PASS or HONEST-FAIL without changing thresholds after observing results."
+  },
+  "created_at": "2026-12-29T22:39:30.946079+00:00",
+  "updates": [
+    {
+      "at": "2026-12-29T22:39:43.776370+00:00",
+      "note": "Pre-run arithmetic correction only: the registered n=16/32/64 and phi=0/0.25/0.5/0.75/0.9 grid contains 9 (not 8) cells with true evaluation n_eff>=9. All 9 will be evaluated; no threshold or design change."
+    },
+    {
+      "at": "2026-12-29T22:40:00.767766+00:00",
+      "note": "Pre-run metric clarification: drift acceptance means selected n_eff>=9 AND HAC CI95<=1% AND evaluation-half mean difference<=2% AND full-evaluation-window linear trend<=1%. Coverage is measured on selected trials regardless of the 1% CI threshold."
+    },
+    {
+      "at": "2026-12-29T22:42:43.082256+00:00",
+      "note": "First build exposed an implementation-only seed-index bug: X112 enumerated its subset grid instead of X107 full 24-cell grid, so the baseline did not reproduce. The registered method and thresholds are unchanged; fix the seed schedule to X107 cell indices and rerun. Also correcting the earlier arithmetic note: true evaluation n_eff>=9 cells are 8, not 9."
+    },
+    {
+      "at": "2026-12-29T22:43:06.943851+00:00",
+      "note": "Final pre-report arithmetic correction after applying the frozen formula exactly: the registered grid has 6 (not 8 or 9) cells with true evaluation n_eff>=9. All 6 are evaluated; no design or threshold change. The three X107 failing cells have evaluation n_eff<9 and are therefore correctly ineligible under the split design, so the restoration count is reported as 0/0 rather than reinterpreted."
+    }
+  ]
+}
