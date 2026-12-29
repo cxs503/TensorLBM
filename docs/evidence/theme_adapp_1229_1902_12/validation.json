@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task_key": "theme-adapp-1229-1902-12",
+  "commands": [
+    "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1229_1902_12_rate_domain.py tests/test_theme_adapp_1229_1635_90_mrt_cumulant_ad.py tests/test_gemm_step.py tests/test_differentiable_step_equivalence.py",
+    "PYTHONPATH=$PWD/src python3 tools/theme_adapp_1229_1902_12_rate_domain.py --output work/after.json --markdown work/after.md --require-fixed"
+  ],
+  "pytest": {
+    "returncode": 0,
+    "passed": 155,
+    "warnings": 3,
+    "duration_s": 12.94
+  },
+  "tool": {
+    "returncode": 0,
+    "summary": {
+      "invalid_cases": 42,
+      "invalid_fail_closed": 42,
+      "invalid_silent_accept": 0,
+      "valid_gradient_cases": 21,
+      "valid_gradient_pass": 21,
+      "max_gradient_relative_error": 1.1951281444339232e-07,
+      "contract_pass": true
+    }
+  },
+  "local_tool_summary": {
+    "invalid_cases": 42,
+    "invalid_fail_closed": 42,
+    "invalid_silent_accept": 0,
+    "valid_gradient_cases": 21,
+    "valid_gradient_pass": 21,
+    "max_gradient_relative_error": 2.0499441654174826e-07,
+    "contract_pass": true
+  },
+  "remote_tool_summary": {
+    "invalid_cases": 42,
+    "invalid_fail_closed": 42,
+    "invalid_silent_accept": 0,
+    "valid_gradient_cases": 21,
+    "valid_gradient_pass": 21,
+    "max_gradient_relative_error": 1.1951281444339232e-07,
+    "contract_pass": true
+  },
+  "independent_environment": true,
+  "notes": [
+    "The independent run used the final committed source and tests in a separate worker.",
+    "Raw logs are not stored because they contain runner-local paths; only sanitized summaries are retained."
+  ]
+}

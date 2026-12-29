@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "task_key": "theme-adapp-1229-1902-12",
+  "config": {
+    "grid": [
+      4,
+      4,
+      4
+    ],
+    "tau": 0.9,
+    "dtype": "float64",
+    "gradient_rtol": 1e-06,
+    "fd_step": 1e-06,
+    "invalid_values": [
+      "negative",
+      "zero",
+      "upper_boundary",
+      "above_upper_boundary",
+      "nan",
+      "positive_infinity"
+    ],
+    "valid_values": [
+      0.2,
+      1.0,
+      1.8
+    ]
+  },
+  "summary": {
+    "invalid_cases": 42,
+    "invalid_fail_closed": 42,
+    "invalid_silent_accept": 0,
+    "valid_gradient_cases": 21,
+    "valid_gradient_pass": 21,
+    "max_gradient_relative_error": 1.1951281444339232e-07,
+    "contract_pass": true
+  },
+  "invalid_cases": [
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_e must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_e must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_e must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_e must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_e must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_e must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_eps must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_eps must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_eps must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_eps must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_eps must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_eps must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_q must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_q must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_q must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_q must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_q must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_q must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_pi must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_pi must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_pi must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_pi must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_pi must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "s_pi must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_b must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_b must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_b must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_b must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_b must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_b must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_odd must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_odd must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_odd must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_odd must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_odd must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_odd must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "negative",
+      "value_repr": "-0.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_even must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "zero",
+      "value_repr": "0.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_even must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "upper_boundary",
+      "value_repr": "2.0",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_even must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "above_upper_boundary",
+      "value_repr": "2.1",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_even must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "nan",
+      "value_repr": "nan",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_even must be a finite real scalar in (0, 2)"
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "case": "positive_infinity",
+      "value_repr": "inf",
+      "accepted": false,
+      "finite_output": false,
+      "max_abs_output": null,
+      "error_type": "ValueError",
+      "error_message": "omega_even must be a finite real scalar in (0, 2)"
+    }
+  ],
+  "valid_gradient_cases": [
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "value": 0.2,
+      "ad": 179.44717885597484,
+      "fd": 179.44717887985462,
+      "relative_error": 1.3307413526331633e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "value": 1.0,
+      "ad": 1440.992791696259,
+      "fd": 1440.9927916858578,
+      "relative_error": 7.21808522788097e-12,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_e",
+      "value": 1.8,
+      "ad": 2702.538404536542,
+      "fd": 2702.53840380974,
+      "relative_error": 2.689331727040327e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "value": 0.2,
+      "ad": 151.65442955433736,
+      "fd": 151.65442948728014,
+      "relative_error": 4.4217115925123004e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "value": 1.0,
+      "ad": 1051.5477248191676,
+      "fd": 1051.547724955526,
+      "relative_error": 1.2967408995107974e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_eps",
+      "value": 1.8,
+      "ad": 1951.4410200839961,
+      "fd": 1951.4410198553378,
+      "relative_error": 1.1717409564673236e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "value": 0.2,
+      "ad": -113.58159427026312,
+      "fd": -113.58159417795832,
+      "relative_error": 8.126739432748557e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "value": 1.0,
+      "ad": 13.386614456240316,
+      "fd": 13.386614455157542,
+      "relative_error": 8.088488410343189e-11,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_q",
+      "value": 1.8,
+      "ad": 140.35482318274373,
+      "fd": 140.3548230882734,
+      "relative_error": 6.730821288585615e-10,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "value": 0.2,
+      "ad": -76.03199125887525,
+      "fd": -76.03199105687963,
+      "relative_error": 2.6567187791111165e-09,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "value": 1.0,
+      "ad": 0.7006737250116633,
+      "fd": 0.7006738087511621,
+      "relative_error": 1.1951281444339232e-07,
+      "pass": true
+    },
+    {
+      "collision": "mrt",
+      "key": "s_pi",
+      "value": 1.8,
+      "ad": 77.43333870889857,
+      "fd": 77.43333867438196,
+      "relative_error": 4.4575912276246957e-10,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "value": 0.2,
+      "ad": 386.95800570595213,
+      "fd": 386.958005606175,
+      "relative_error": 2.578500457258568e-10,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "value": 1.0,
+      "ad": 2514.944418632245,
+      "fd": 2514.944418635423,
+      "relative_error": 1.2637373660408624e-12,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_b",
+      "value": 1.8,
+      "ad": 4642.930831558539,
+      "fd": 4642.930831323611,
+      "relative_error": 5.0599060587164625e-11,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "value": 0.2,
+      "ad": 0.0,
+      "fd": 0.0,
+      "relative_error": 0.0,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "value": 1.0,
+      "ad": 0.0,
+      "fd": 0.0,
+      "relative_error": 0.0,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_odd",
+      "value": 1.8,
+      "ad": 0.0,
+      "fd": 0.0,
+      "relative_error": 0.0,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "value": 0.2,
+      "ad": -355.62592013759297,
+      "fd": -355.6259202923684,
+      "relative_error": 4.35219741004481e-10,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "value": 1.0,
+      "ad": -10.543569199402393,
+      "fd": -10.543569487708737,
+      "relative_error": 2.734428264239917e-08,
+      "pass": true
+    },
+    {
+      "collision": "cumulant",
+      "key": "omega_even",
+      "value": 1.8,
+      "ad": 334.5387817387882,
+      "fd": 334.53878177169827,
+      "relative_error": 9.837444140067582e-11,
+      "pass": true
+    }
+  ]
+}
