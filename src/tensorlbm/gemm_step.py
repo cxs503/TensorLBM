@@ -1008,6 +1008,7 @@ def differentiable_step_gemm(
     backward_precision: str = "float64",
     collision: str = "bgk",
     collision_rates: dict[str, float | torch.Tensor] | None = None,
+    force: torch.Tensor | None = None,
 ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
     """One autograd-clean D3Q19 BGK step in GEMM form — drop-in for :func:`tensorlbm.autograd_path.differentiable_step`.
 
@@ -1038,6 +1039,13 @@ def differentiable_step_gemm(
     ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients.  ``form`` applies to
     the BGK collision only (``"packed"`` with a non-BGK collision raises).
 
+    ``force`` is an optional volumetric body force entering the BGK collision through the Guo
+    second-order forcing of :mod:`tensorlbm.theme_adapp_1229_2056_93_forced_step`: a finite real
+    tensor shaped ``(3,)`` / ``(3, 1, 1, 1)`` / ``(3, nz, ny, nx)`` (lattice units, per cell).
+    The force-free call (``force=None``) is the unchanged path; ``force=0`` reproduces it bit for
+    bit.  ``force`` stays graph-connected, so gradients with respect to a control force are exact.
+    With the ``"mrt"`` / ``"cumulant"`` collisions a force raises.
+
     Returns the stepped distribution; with ``return_probe=True`` the pair ``(f_new, f_probe)`` where
     the probe is the post-stream / post-boundary / pre-bounce-back state — the sampling point for
     :func:`soft_force` (or :func:`tensorlbm.autograd_path.obstacle_force` with ``1 - w``, same value).
@@ -1065,16 +1073,33 @@ def differentiable_step_gemm(
         raise ValueError(
             "form='packed' selects the BGK GEMM form; use form='split' with collision="
         )
+    if force is not None:
+        if collision != "bgk":
+            raise ValueError("force is supported only with the 'bgk' collision")
+        from .theme_adapp_1229_2056_93_forced_step import collide_gemm_forced, validate_force
+
+        force = validate_force(force, tuple(f.shape[1:]), f.dtype, f.device)
     k = kernels(tau, dtype=f.dtype, device=f.device)
-    f_col = _collide_step(
-        f,
-        tau,
-        k,
-        collision=collision,
-        rates=rates,
-        form=form,
-        backward_precision=backward_precision,
-    )
+    if force is None:
+        f_col = _collide_step(
+            f,
+            tau,
+            k,
+            collision=collision,
+            rates=rates,
+            form=form,
+            backward_precision=backward_precision,
+        )
+    else:
+        f_col = collide_gemm_forced(
+            f,
+            k.P,
+            k.M,
+            force,
+            tau,
+            split=form == "split",
+            backward_precision=backward_precision,
+        )
     w = None
     if weight is not None:
         w = weight.to(dtype=f.dtype, device=f.device)
