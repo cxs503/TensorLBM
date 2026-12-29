@@ -67,7 +67,8 @@
     "src/tensorlbm/kinetic_flux_register.py": "ca5dc736ffde4f81cb54f0a9d4a3bccde54205d9",
     "src/tensorlbm/amr_shell_workload.py": "15a25a75fff7f568b669a999a66f1d05fd67bedd",
     "tests/test_tis_reflux_state_precision.py": "7f12cb561af5a388a5a715d03d75d93e9dcf3791",
-    "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py": "7c40f8ab929648c85c58d5067fff7a533f8f1d4a"
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py": "6437d1d5b4f0846bb645c4a5b8a4510b0c76c57a",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_reflux_precision.py": "605ab3bd472958c3c8e7d3a86064810a3ab87c5b"
   },
   "device": "cpu",
   "threads": 2,
@@ -77,8 +78,8 @@
     "nx": 32,
     "ny": 24,
     "nz": 24,
-    "radius": 2.0,
-    "reynolds": 100.0,
+    "radius": 2,
+    "reynolds": 100,
     "lattice_speed": 0.06,
     "steps": 20,
     "warmup_steps": 5,
@@ -104,51 +105,51 @@
     ],
     "all_passed": true,
     "errors": {
-      "relative_mass_error": 5.977314742880336e-07,
-      "relative_momentum_error": 1.0005065426257388e-07
+      "relative_mass_error": 5.977314742880336e-7,
+      "relative_momentum_error": 1.0005065426257388e-7
     },
     "limited_directions": 0,
     "max_fraction": 0.00032454481697641313,
     "cd": 6.329474845586287,
     "finite": true,
-    "max_absolute_mass_residual": 9.25592757994309e-09,
-    "max_absolute_momentum_residual": 1.210719347000122e-08,
+    "max_absolute_mass_residual": 9.25592757994309e-9,
+    "max_absolute_momentum_residual": 1.210719347000122e-8,
     "worst_relative_mass_check": {
       "interface": 2,
       "step": 4,
       "mass_exchange": 0.004589077434502542,
-      "mass_residual": 2.7430360205471516e-09,
+      "mass_residual": 2.7430360205471516e-9,
       "momentum_exchange": [
         0.3666820526123047,
         0.01053046784363687,
         0.01056480163242668
       ],
       "momentum_residual": [
-        2.153683453798294e-09,
-        1.2587406672537327e-09,
+        2.153683453798294e-9,
+        1.2587406672537327e-9,
         3.41970007866621e-10
       ],
-      "relative_mass_error": 5.977314742880336e-07,
-      "relative_momentum_error": 5.873435687552992e-09,
+      "relative_mass_error": 5.977314742880336e-7,
+      "relative_momentum_error": 5.873435687552992e-9,
       "passed": true
     },
     "worst_relative_momentum_check": {
       "interface": 0,
       "step": 1,
-      "mass_exchange": 4.29153437053742e-06,
+      "mass_exchange": 0.00000429153437053742,
       "mass_residual": 1.2079226507921703e-13,
       "momentum_exchange": [
         1.4210854715202004e-14,
-        1.4305113786861057e-06,
-        3.3378600896583066e-06
+        0.0000014305113786861057,
+        0.0000033378600896583066
       ],
       "momentum_residual": [
         1.1368683772161603e-13,
         4.973799150320701e-14,
         3.339550858072471e-13
       ],
-      "relative_mass_error": 2.8146638160115787e-08,
-      "relative_momentum_error": 1.0005065426257388e-07,
+      "relative_mass_error": 2.8146638160115787e-8,
+      "relative_momentum_error": 1.0005065426257388e-7,
       "passed": true
     }
   },
@@ -170,22 +171,22 @@
     "max_fraction": 0.0003245421545050806,
     "cd": 6.329475710358404,
     "finite": true,
-    "max_absolute_mass_residual": 8.35475511848844e-05,
-    "max_absolute_momentum_residual": 2.4883775040502085e-05,
+    "max_absolute_mass_residual": 0.0000835475511848844,
+    "max_absolute_momentum_residual": 0.000024883775040502085,
     "worst_relative_mass_check": {
       "interface": 0,
       "step": 2,
-      "mass_exchange": 1.7400830984115604e-05,
-      "mass_residual": 1.2293457984924318e-05,
+      "mass_exchange": 0.000017400830984115604,
+      "mass_residual": 0.000012293457984924318,
       "momentum_exchange": [
-        3.8792844861745834e-05,
-        4.38862480223179e-06,
-        4.275934770703316e-06
+        0.000038792844861745834,
+        0.00000438862480223179,
+        0.000004275934770703316
       ],
       "momentum_residual": [
-        1.338776201009749e-06,
-        9.837094694376009e-07,
-        8.710194379091261e-07
+        0.000001338776201009749,
+        9.837094694376009e-7,
+        8.710194379091261e-7
       ],
       "relative_mass_error": 0.7064868336544636,
       "relative_momentum_error": 0.03451090544612094,
@@ -194,17 +195,17 @@
     "worst_relative_momentum_check": {
       "interface": 0,
       "step": 2,
-      "mass_exchange": 1.7400830984115604e-05,
-      "mass_residual": 1.2293457984924318e-05,
+      "mass_exchange": 0.000017400830984115604,
+      "mass_residual": 0.000012293457984924318,
       "momentum_exchange": [
-        3.8792844861745834e-05,
-        4.38862480223179e-06,
-        4.275934770703316e-06
+        0.000038792844861745834,
+        0.00000438862480223179,
+        0.000004275934770703316
       ],
       "momentum_residual": [
-        1.338776201009749e-06,
-        9.837094694376009e-07,
-        8.710194379091261e-07
+        0.000001338776201009749,
+        9.837094694376009e-7,
+        8.710194379091261e-7
       ],
       "relative_mass_error": 0.7064868336544636,
       "relative_momentum_error": 0.03451090544612094,
@@ -222,8 +223,8 @@
     ],
     "all_passed": false,
     "errors": {
-      "relative_mass_error": 1.0,
-      "relative_momentum_error": 1.0
+      "relative_mass_error": 1,
+      "relative_momentum_error": 1
     },
     "limited_directions": 0,
     "max_fraction": 0.0003245427935075255,
@@ -246,8 +247,8 @@
         1.7763568394002505e-15,
         8.881784197001252e-15
       ],
-      "relative_mass_error": 1.0,
-      "relative_momentum_error": 1.0,
+      "relative_mass_error": 1,
+      "relative_momentum_error": 1,
       "passed": false
     },
     "worst_relative_momentum_check": {
@@ -265,8 +266,8 @@
         1.7763568394002505e-15,
         8.881784197001252e-15
       ],
-      "relative_mass_error": 1.0,
-      "relative_momentum_error": 1.0,
+      "relative_mass_error": 1,
+      "relative_momentum_error": 1,
       "passed": false
     }
   },
@@ -276,5 +277,7 @@
     "prior_gate_regressions": "4/4 passed",
     "fp64_checkpoint_twin": "1/1 passed, split after one of three root steps, actual population hash and force history equal"
   },
-  "scope": "Verified source subset from base commit; 20-step transient sphere workload, three AMR interfaces; base FP32 reported theoretical increment, not actual stored increment; patched states finite in both cases. Absolute residuals from new actual-increment ledger; relative gate unchanged and withheld for both. FP64 startup near-zero denominator triggers 1.0 relative error. No stationary drag, full repo CI, GPU, or production memory certification. Timings non-comparable: patched runs overlapped."
+  "scope": "Verified source subset from base commit; 20-step transient sphere workload, three AMR interfaces; base FP32 reported theoretical increment, not actual stored increment; patched states finite in both cases. Absolute residuals from new actual-increment ledger; relative gate unchanged and withheld for both. FP64 startup near-zero denominator triggers 1.0 relative error. No stationary drag, full repo CI, GPU, or production memory certification. Timings non-comparable: patched runs overlapped.",
+  "local_runner_blob": "7c40f8ab929648c85c58d5067fff7a533f8f1d4a",
+  "local_runner_note": "Local --help smoke used identical source plus trailing newline from extraction; delivered Git blob recorded above. Diagnostic numerical runs use ShellWorkload directly."
 }
