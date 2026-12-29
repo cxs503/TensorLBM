@@ -1,0 +1,36 @@
+{
+  "lane": "X101",
+  "hypothesis": "X95 accepts Fraction values but converts them to float before threshold comparison; a one-sided 1e-30 rational perturbation at each frozen threshold is therefore rounded onto the boundary and reported steady. An exact rational reference gate should correct all five cases without changing the X95 legal and invalid control classifications.",
+  "predicted_sign": "X95 returns STEADY for all five out-of-domain exact rationals; the exact reference gate returns NOT_STEADY for all five.",
+  "predicted_magnitude": "boundary_false_passes=5/5; exact_corrections=5/5; X95 legal controls unchanged=20/20; X95 invalid controls rejected=20/20; predeclared evidence/input mutations rejected>=12/12; targeted pytest>=20 passed.",
+  "distinguishing_experiment": "Call the unchanged X95 gate and the X101 exact gate on the same five single-defect Fraction perturbations; record the normalized float, exact fraction, threshold direction, and status, then replay the X95 legal and invalid controls.",
+  "falsification_condition": "Falsify the corresponding prediction if X95 returns NOT_STEADY or INVALID for any boundary case, if the exact gate does not return NOT_STEADY for all five, if any control classification changes unexpectedly, or if the evidence gate accepts any predeclared mutation.",
+  "planned_runs": [
+    {
+      "run_id": "x101_exact_boundary_v1",
+      "kind": "local deterministic function audit",
+      "solver_steps": 0,
+      "remote_jobs": 0
+    },
+    {
+      "run_id": "x101_mutation_v1",
+      "kind": "local evidence mutation audit",
+      "solver_steps": 0,
+      "remote_jobs": 0
+    },
+    {
+      "run_id": "x101_pytest_v1",
+      "kind": "local pytest",
+      "solver_steps": 0,
+      "remote_jobs": 0
+    }
+  ],
+  "created_at": "2026-12-29T21:37:36.891766+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-29T21:37:36.891783+00:00",
+      "kind": "registration_transparency",
+      "note": "An informal local feasibility probe preceded formal artifact generation; no remote run was performed."
+    }
+  ]
+}
