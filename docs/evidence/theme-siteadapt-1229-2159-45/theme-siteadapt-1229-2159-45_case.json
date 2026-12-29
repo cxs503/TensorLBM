@@ -1,0 +1,20 @@
+{
+  "schema": "tensorlbm.inverse_scale_case/v1",
+  "case_id": "theme-siteadapt-1229-2159-45",
+  "decision": "Accept well-conditioned diagonally scaled matrices without weakening singular-matrix rejection.",
+  "reference": "torch.linalg.inv float64 on the CPU runner",
+  "seed": 126,
+  "scaled_cases": 100,
+  "singular_cases": 200,
+  "scale_exponent_range": [
+    -12,
+    12
+  ],
+  "thresholds": {
+    "relative_frobenius_error_max": 1e-12,
+    "equilibrated_residual_max": 1e-10,
+    "scaled_acceptance_min": 100,
+    "singular_rejection_min": 200
+  },
+  "run": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/theme-siteadapt-1229-2159-45_inverse_scale_audit.py --output docs/evidence/theme-siteadapt-1229-2159-45/theme-siteadapt-1229-2159-45_after.json --check"
+}

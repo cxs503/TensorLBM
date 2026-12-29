@@ -1,0 +1,2890 @@
+{
+  "schema": "tensorlbm.inverse_scale_audit/v1",
+  "source_commit": "cf564a956405",
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "torch": "2.7.1",
+    "device": "cpu"
+  },
+  "design": {
+    "seed": 126,
+    "scaled_cases": 100,
+    "singular_cases": 200,
+    "relative_frobenius_tolerance": 1e-12,
+    "equilibrated_residual_tolerance": 1e-10,
+    "scale_exponent_range": [
+      -12,
+      12
+    ]
+  },
+  "scaled": {
+    "count": 100,
+    "lapack": {
+      "count": 100,
+      "accepted": 5,
+      "rejected": 95,
+      "max_relative_frobenius_error": 8.111652117868001e-16,
+      "max_equilibrated_residual": 7.545940355650005e-11,
+      "failures": [
+        {
+          "index": 0,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 1,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 2,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 3,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 4,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 5,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 6,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 7,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 8,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 9,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 10,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 11,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 13,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 14,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 15,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 16,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 17,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 18,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 19,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 20,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 22,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 23,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 24,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 25,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 26,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 27,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 28,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 29,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 30,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 31,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 32,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 33,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 34,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 35,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 36,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 37,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 38,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 40,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 41,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 42,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 43,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 44,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 45,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 46,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 47,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 48,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 49,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 50,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 51,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 52,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 53,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 54,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 55,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 56,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 57,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 58,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 59,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 60,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 61,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 62,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 64,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 65,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 66,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 67,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 68,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 69,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 70,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 71,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 72,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 73,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 74,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 75,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 76,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 77,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 78,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 79,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 80,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 81,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 82,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 83,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 84,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 85,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 86,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 87,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 88,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 89,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 90,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 91,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 92,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 93,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 94,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 95,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 96,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 98,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        {
+          "index": 99,
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        }
+      ]
+    },
+    "fallback": {
+      "count": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "max_relative_frobenius_error": 1.8023592593244964e-13,
+      "max_equilibrated_residual": 215748851.62737373,
+      "failures": [
+        {
+          "index": 0,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.0069757405452405e-16,
+          "equilibrated_residual": 0.10989835551692065
+        },
+        {
+          "index": 1,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4719297225853785e-16,
+          "equilibrated_residual": 0.07178860840542575
+        },
+        {
+          "index": 2,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.721047222004312e-14,
+          "equilibrated_residual": 10016.9622338775
+        },
+        {
+          "index": 3,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.2478949198322884e-15,
+          "equilibrated_residual": 218.3622053199558
+        },
+        {
+          "index": 4,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.451326954524267e-16,
+          "equilibrated_residual": 127055.92177218803
+        },
+        {
+          "index": 5,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.059212451023978e-15,
+          "equilibrated_residual": 1739.5169227005483
+        },
+        {
+          "index": 6,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.9937800337728014e-36,
+          "equilibrated_residual": 9480.215861829325
+        },
+        {
+          "index": 7,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.1047461638574862e-14,
+          "equilibrated_residual": 17388732.836166106
+        },
+        {
+          "index": 8,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.057445839707629e-16,
+          "equilibrated_residual": 0.00095560968878175
+        },
+        {
+          "index": 9,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.660200594629809e-15,
+          "equilibrated_residual": 11105466.672265243
+        },
+        {
+          "index": 10,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.055679693957363e-16,
+          "equilibrated_residual": 47.432152271516884
+        },
+        {
+          "index": 11,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.325234948866765e-20,
+          "equilibrated_residual": 0.7109905556691639
+        },
+        {
+          "index": 13,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.134770793886675e-15,
+          "equilibrated_residual": 22.498637887756054
+        },
+        {
+          "index": 14,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.625497231402813e-28,
+          "equilibrated_residual": 75578.13706390366
+        },
+        {
+          "index": 15,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7186855868267289e-18,
+          "equilibrated_residual": 0.057729282467447574
+        },
+        {
+          "index": 16,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9657560311557862e-16,
+          "equilibrated_residual": 0.00019213143383013317
+        },
+        {
+          "index": 17,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.568891976585641e-15,
+          "equilibrated_residual": 32825.41853908299
+        },
+        {
+          "index": 18,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.608240265013245e-16,
+          "equilibrated_residual": 5.178388357102701
+        },
+        {
+          "index": 19,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.981694483042155e-15,
+          "equilibrated_residual": 344840.65967668116
+        },
+        {
+          "index": 20,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.102780558995554e-21,
+          "equilibrated_residual": 15580.438382722112
+        },
+        {
+          "index": 22,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2150711619030426e-16,
+          "equilibrated_residual": 8.294250353728117e-06
+        },
+        {
+          "index": 23,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.249797265446881e-16,
+          "equilibrated_residual": 0.27447947786559446
+        },
+        {
+          "index": 24,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.069263064069761e-19,
+          "equilibrated_residual": 18.760356941779726
+        },
+        {
+          "index": 25,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.586931455948426e-13,
+          "equilibrated_residual": 0.10896804481317612
+        },
+        {
+          "index": 26,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.3097424152881086e-14,
+          "equilibrated_residual": 24.766384384468893
+        },
+        {
+          "index": 27,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.33493574026827e-16,
+          "equilibrated_residual": 1.251340752434727e-08
+        },
+        {
+          "index": 28,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9706238183101073e-16,
+          "equilibrated_residual": 0.028566194208484826
+        },
+        {
+          "index": 29,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.800549293748155e-16,
+          "equilibrated_residual": 215748851.62737373
+        },
+        {
+          "index": 30,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7424223690395705e-29,
+          "equilibrated_residual": 948344.4852430522
+        },
+        {
+          "index": 31,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.1647884889314396e-16,
+          "equilibrated_residual": 1254525.5674216799
+        },
+        {
+          "index": 32,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.3325536250448336e-16,
+          "equilibrated_residual": 29386.71806301584
+        },
+        {
+          "index": 33,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9153195823969229e-16,
+          "equilibrated_residual": 2.0507665621898723
+        },
+        {
+          "index": 34,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.839450347991533e-15,
+          "equilibrated_residual": 3.101788807931573
+        },
+        {
+          "index": 35,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.913083223253322e-15,
+          "equilibrated_residual": 94928.55797892297
+        },
+        {
+          "index": 36,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.030274832550105e-20,
+          "equilibrated_residual": 1561.8596154120544
+        },
+        {
+          "index": 37,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.701599297818053e-15,
+          "equilibrated_residual": 1827.144379534886
+        },
+        {
+          "index": 38,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.887516316353408e-16,
+          "equilibrated_residual": 325720.4696727904
+        },
+        {
+          "index": 40,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.835860289144807e-16,
+          "equilibrated_residual": 5.927006877545502e-08
+        },
+        {
+          "index": 41,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.6444475426748708e-14,
+          "equilibrated_residual": 17813.681195529225
+        },
+        {
+          "index": 42,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0496601809234733e-46,
+          "equilibrated_residual": 0.8913825938818891
+        },
+        {
+          "index": 43,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.2946429172423286e-29,
+          "equilibrated_residual": 3.291102306090909e-06
+        },
+        {
+          "index": 44,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.2713899114897834e-16,
+          "equilibrated_residual": 0.0008982772761123993
+        },
+        {
+          "index": 45,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.462206401890479e-15,
+          "equilibrated_residual": 1524.2040185664193
+        },
+        {
+          "index": 46,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.7650503213146863e-16,
+          "equilibrated_residual": 2.1182187424694607
+        },
+        {
+          "index": 47,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.174533619037081e-16,
+          "equilibrated_residual": 428.2711466270447
+        },
+        {
+          "index": 48,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.652397409962064e-15,
+          "equilibrated_residual": 29103.988193144476
+        },
+        {
+          "index": 49,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.1260910664180513e-15,
+          "equilibrated_residual": 24763317.9595064
+        },
+        {
+          "index": 50,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9608078227460023e-16,
+          "equilibrated_residual": 0.5738899586890803
+        },
+        {
+          "index": 51,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0328033005044047e-15,
+          "equilibrated_residual": 0.6883550117782278
+        },
+        {
+          "index": 52,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3445975772355614e-16,
+          "equilibrated_residual": 2.2019726119798477
+        },
+        {
+          "index": 53,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.5361094984488254e-18,
+          "equilibrated_residual": 0.039223106314719515
+        },
+        {
+          "index": 54,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.537058800340864e-16,
+          "equilibrated_residual": 12924777.30614199
+        },
+        {
+          "index": 55,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.8023592593244964e-13,
+          "equilibrated_residual": 385350.73103806743
+        },
+        {
+          "index": 56,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3712289249391605e-15,
+          "equilibrated_residual": 0.041996000959761526
+        },
+        {
+          "index": 57,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.355694260333878e-16,
+          "equilibrated_residual": 68042581.91074589
+        },
+        {
+          "index": 58,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4248397428966132e-16,
+          "equilibrated_residual": 0.00016679130387381598
+        },
+        {
+          "index": 59,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2616537652987957e-15,
+          "equilibrated_residual": 775.557808840899
+        },
+        {
+          "index": 60,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.657493323227539e-15,
+          "equilibrated_residual": 0.37214447067912465
+        },
+        {
+          "index": 61,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3177149165584514e-16,
+          "equilibrated_residual": 1197.4884513256548
+        },
+        {
+          "index": 62,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.756486378140222e-15,
+          "equilibrated_residual": 62.477381772987286
+        },
+        {
+          "index": 64,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.315714019110223e-20,
+          "equilibrated_residual": 1.811117911209844e-08
+        },
+        {
+          "index": 65,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.427877964014555e-16,
+          "equilibrated_residual": 0.7262025218905732
+        },
+        {
+          "index": 66,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.5159211259689803e-15,
+          "equilibrated_residual": 1419686.8880690932
+        },
+        {
+          "index": 67,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.861305577100516e-16,
+          "equilibrated_residual": 1836.964599084209
+        },
+        {
+          "index": 68,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0437712966601944e-15,
+          "equilibrated_residual": 3119888.91414664
+        },
+        {
+          "index": 69,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.6155054616610525e-15,
+          "equilibrated_residual": 0.9148352069769035
+        },
+        {
+          "index": 70,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.336680708935541e-15,
+          "equilibrated_residual": 1209675.7989789133
+        },
+        {
+          "index": 71,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.349990645100631e-16,
+          "equilibrated_residual": 1678689.0053396143
+        },
+        {
+          "index": 72,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.785423965535285e-16,
+          "equilibrated_residual": 168.34336539381835
+        },
+        {
+          "index": 73,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.4344644583238206e-16,
+          "equilibrated_residual": 333.3232258156773
+        },
+        {
+          "index": 74,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7149282827289167e-14,
+          "equilibrated_residual": 389.1905633595351
+        },
+        {
+          "index": 75,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.6609070175531064e-16,
+          "equilibrated_residual": 5.019482081999991
+        },
+        {
+          "index": 76,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.618531372261583e-16,
+          "equilibrated_residual": 428613.5692714042
+        },
+        {
+          "index": 77,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.354307668981586e-14,
+          "equilibrated_residual": 679102.3232751285
+        },
+        {
+          "index": 78,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.0550939913175124e-14,
+          "equilibrated_residual": 10372.221846873937
+        },
+        {
+          "index": 79,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.779389360174787e-15,
+          "equilibrated_residual": 321766.9227506788
+        },
+        {
+          "index": 80,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.1015339059123092e-15,
+          "equilibrated_residual": 0.0001473583104037292
+        },
+        {
+          "index": 81,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.1960410239705308e-15,
+          "equilibrated_residual": 5.7067512291072015e-08
+        },
+        {
+          "index": 82,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4641786722439027e-15,
+          "equilibrated_residual": 13255.541178254376
+        },
+        {
+          "index": 83,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0801465281331094e-15,
+          "equilibrated_residual": 105.40254306755035
+        },
+        {
+          "index": 84,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.047270263122739e-16,
+          "equilibrated_residual": 108735.3367028763
+        },
+        {
+          "index": 85,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3419109181888807e-15,
+          "equilibrated_residual": 9058.250025629997
+        },
+        {
+          "index": 86,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.93682638843045e-16,
+          "equilibrated_residual": 4962.930193540861
+        },
+        {
+          "index": 87,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.222038357193964e-16,
+          "equilibrated_residual": 54105.94680236676
+        },
+        {
+          "index": 88,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.41010251934313e-15,
+          "equilibrated_residual": 2.9367513592261607e-05
+        },
+        {
+          "index": 89,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.2731494895404817e-16,
+          "equilibrated_residual": 32547.864468056345
+        },
+        {
+          "index": 90,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.5766100746682846e-14,
+          "equilibrated_residual": 21220732.01575842
+        },
+        {
+          "index": 91,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.311118901968266e-16,
+          "equilibrated_residual": 1302.021626700552
+        },
+        {
+          "index": 92,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.709866372126166e-15,
+          "equilibrated_residual": 0.7503149206667427
+        },
+        {
+          "index": 93,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.8526731281739143e-17,
+          "equilibrated_residual": 3.1742698751715064e-08
+        },
+        {
+          "index": 94,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.63641629434827e-15,
+          "equilibrated_residual": 11072262.972564608
+        },
+        {
+          "index": 95,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.012659552541274e-15,
+          "equilibrated_residual": 38.592651912027925
+        },
+        {
+          "index": 96,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.569858400240467e-16,
+          "equilibrated_residual": 0.50741889565452
+        },
+        {
+          "index": 98,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.1847501593789474e-16,
+          "equilibrated_residual": 228.31048416419253
+        },
+        {
+          "index": 99,
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.944750213375385e-16,
+          "equilibrated_residual": 35056544.14298664
+        }
+      ]
+    },
+    "rows": [
+      {
+        "index": 0,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.0069757405452405e-16,
+          "equilibrated_residual": 0.10989835551692065
+        }
+      },
+      {
+        "index": 1,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4719297225853785e-16,
+          "equilibrated_residual": 0.07178860840542575
+        }
+      },
+      {
+        "index": 2,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.721047222004312e-14,
+          "equilibrated_residual": 10016.9622338775
+        }
+      },
+      {
+        "index": 3,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.2478949198322884e-15,
+          "equilibrated_residual": 218.3622053199558
+        }
+      },
+      {
+        "index": 4,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.451326954524267e-16,
+          "equilibrated_residual": 127055.92177218803
+        }
+      },
+      {
+        "index": 5,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.059212451023978e-15,
+          "equilibrated_residual": 1739.5169227005483
+        }
+      },
+      {
+        "index": 6,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.9937800337728014e-36,
+          "equilibrated_residual": 9480.215861829325
+        }
+      },
+      {
+        "index": 7,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.1047461638574862e-14,
+          "equilibrated_residual": 17388732.836166106
+        }
+      },
+      {
+        "index": 8,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.057445839707629e-16,
+          "equilibrated_residual": 0.00095560968878175
+        }
+      },
+      {
+        "index": 9,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.660200594629809e-15,
+          "equilibrated_residual": 11105466.672265243
+        }
+      },
+      {
+        "index": 10,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.055679693957363e-16,
+          "equilibrated_residual": 47.432152271516884
+        }
+      },
+      {
+        "index": 11,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.325234948866765e-20,
+          "equilibrated_residual": 0.7109905556691639
+        }
+      },
+      {
+        "index": 12,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.1283253663560012e-11
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3585088144557382e-16,
+          "equilibrated_residual": 1.3292726335059107e-11
+        }
+      },
+      {
+        "index": 13,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.134770793886675e-15,
+          "equilibrated_residual": 22.498637887756054
+        }
+      },
+      {
+        "index": 14,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.625497231402813e-28,
+          "equilibrated_residual": 75578.13706390366
+        }
+      },
+      {
+        "index": 15,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7186855868267289e-18,
+          "equilibrated_residual": 0.057729282467447574
+        }
+      },
+      {
+        "index": 16,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9657560311557862e-16,
+          "equilibrated_residual": 0.00019213143383013317
+        }
+      },
+      {
+        "index": 17,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.568891976585641e-15,
+          "equilibrated_residual": 32825.41853908299
+        }
+      },
+      {
+        "index": 18,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.608240265013245e-16,
+          "equilibrated_residual": 5.178388357102701
+        }
+      },
+      {
+        "index": 19,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.981694483042155e-15,
+          "equilibrated_residual": 344840.65967668116
+        }
+      },
+      {
+        "index": 20,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.102780558995554e-21,
+          "equilibrated_residual": 15580.438382722112
+        }
+      },
+      {
+        "index": 21,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.111652117868001e-16,
+          "equilibrated_residual": 7.545940355650005e-11
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.0432738360611554e-15,
+          "equilibrated_residual": 1.658749809149903e-11
+        }
+      },
+      {
+        "index": 22,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2150711619030426e-16,
+          "equilibrated_residual": 8.294250353728117e-06
+        }
+      },
+      {
+        "index": 23,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.249797265446881e-16,
+          "equilibrated_residual": 0.27447947786559446
+        }
+      },
+      {
+        "index": 24,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.069263064069761e-19,
+          "equilibrated_residual": 18.760356941779726
+        }
+      },
+      {
+        "index": 25,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.586931455948426e-13,
+          "equilibrated_residual": 0.10896804481317612
+        }
+      },
+      {
+        "index": 26,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.3097424152881086e-14,
+          "equilibrated_residual": 24.766384384468893
+        }
+      },
+      {
+        "index": 27,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.33493574026827e-16,
+          "equilibrated_residual": 1.251340752434727e-08
+        }
+      },
+      {
+        "index": 28,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9706238183101073e-16,
+          "equilibrated_residual": 0.028566194208484826
+        }
+      },
+      {
+        "index": 29,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.800549293748155e-16,
+          "equilibrated_residual": 215748851.62737373
+        }
+      },
+      {
+        "index": 30,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7424223690395705e-29,
+          "equilibrated_residual": 948344.4852430522
+        }
+      },
+      {
+        "index": 31,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.1647884889314396e-16,
+          "equilibrated_residual": 1254525.5674216799
+        }
+      },
+      {
+        "index": 32,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.3325536250448336e-16,
+          "equilibrated_residual": 29386.71806301584
+        }
+      },
+      {
+        "index": 33,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9153195823969229e-16,
+          "equilibrated_residual": 2.0507665621898723
+        }
+      },
+      {
+        "index": 34,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.839450347991533e-15,
+          "equilibrated_residual": 3.101788807931573
+        }
+      },
+      {
+        "index": 35,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.913083223253322e-15,
+          "equilibrated_residual": 94928.55797892297
+        }
+      },
+      {
+        "index": 36,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.030274832550105e-20,
+          "equilibrated_residual": 1561.8596154120544
+        }
+      },
+      {
+        "index": 37,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.701599297818053e-15,
+          "equilibrated_residual": 1827.144379534886
+        }
+      },
+      {
+        "index": 38,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.887516316353408e-16,
+          "equilibrated_residual": 325720.4696727904
+        }
+      },
+      {
+        "index": 39,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 6.407807688081279e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7701747943005031e-16,
+          "equilibrated_residual": 1.0820555827971953e-14
+        }
+      },
+      {
+        "index": 40,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.835860289144807e-16,
+          "equilibrated_residual": 5.927006877545502e-08
+        }
+      },
+      {
+        "index": 41,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.6444475426748708e-14,
+          "equilibrated_residual": 17813.681195529225
+        }
+      },
+      {
+        "index": 42,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0496601809234733e-46,
+          "equilibrated_residual": 0.8913825938818891
+        }
+      },
+      {
+        "index": 43,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.2946429172423286e-29,
+          "equilibrated_residual": 3.291102306090909e-06
+        }
+      },
+      {
+        "index": 44,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.2713899114897834e-16,
+          "equilibrated_residual": 0.0008982772761123993
+        }
+      },
+      {
+        "index": 45,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.462206401890479e-15,
+          "equilibrated_residual": 1524.2040185664193
+        }
+      },
+      {
+        "index": 46,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.7650503213146863e-16,
+          "equilibrated_residual": 2.1182187424694607
+        }
+      },
+      {
+        "index": 47,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.174533619037081e-16,
+          "equilibrated_residual": 428.2711466270447
+        }
+      },
+      {
+        "index": 48,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.652397409962064e-15,
+          "equilibrated_residual": 29103.988193144476
+        }
+      },
+      {
+        "index": 49,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.1260910664180513e-15,
+          "equilibrated_residual": 24763317.9595064
+        }
+      },
+      {
+        "index": 50,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9608078227460023e-16,
+          "equilibrated_residual": 0.5738899586890803
+        }
+      },
+      {
+        "index": 51,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0328033005044047e-15,
+          "equilibrated_residual": 0.6883550117782278
+        }
+      },
+      {
+        "index": 52,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3445975772355614e-16,
+          "equilibrated_residual": 2.2019726119798477
+        }
+      },
+      {
+        "index": 53,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.5361094984488254e-18,
+          "equilibrated_residual": 0.039223106314719515
+        }
+      },
+      {
+        "index": 54,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.537058800340864e-16,
+          "equilibrated_residual": 12924777.30614199
+        }
+      },
+      {
+        "index": 55,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.8023592593244964e-13,
+          "equilibrated_residual": 385350.73103806743
+        }
+      },
+      {
+        "index": 56,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3712289249391605e-15,
+          "equilibrated_residual": 0.041996000959761526
+        }
+      },
+      {
+        "index": 57,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.355694260333878e-16,
+          "equilibrated_residual": 68042581.91074589
+        }
+      },
+      {
+        "index": 58,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4248397428966132e-16,
+          "equilibrated_residual": 0.00016679130387381598
+        }
+      },
+      {
+        "index": 59,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2616537652987957e-15,
+          "equilibrated_residual": 775.557808840899
+        }
+      },
+      {
+        "index": 60,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.657493323227539e-15,
+          "equilibrated_residual": 0.37214447067912465
+        }
+      },
+      {
+        "index": 61,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3177149165584514e-16,
+          "equilibrated_residual": 1197.4884513256548
+        }
+      },
+      {
+        "index": 62,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.756486378140222e-15,
+          "equilibrated_residual": 62.477381772987286
+        }
+      },
+      {
+        "index": 63,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.5530367053373346e-11
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.93834079986777e-19,
+          "equilibrated_residual": 3.103324205282993e-12
+        }
+      },
+      {
+        "index": 64,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.315714019110223e-20,
+          "equilibrated_residual": 1.811117911209844e-08
+        }
+      },
+      {
+        "index": 65,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.427877964014555e-16,
+          "equilibrated_residual": 0.7262025218905732
+        }
+      },
+      {
+        "index": 66,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.5159211259689803e-15,
+          "equilibrated_residual": 1419686.8880690932
+        }
+      },
+      {
+        "index": 67,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.861305577100516e-16,
+          "equilibrated_residual": 1836.964599084209
+        }
+      },
+      {
+        "index": 68,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0437712966601944e-15,
+          "equilibrated_residual": 3119888.91414664
+        }
+      },
+      {
+        "index": 69,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.6155054616610525e-15,
+          "equilibrated_residual": 0.9148352069769035
+        }
+      },
+      {
+        "index": 70,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.336680708935541e-15,
+          "equilibrated_residual": 1209675.7989789133
+        }
+      },
+      {
+        "index": 71,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.349990645100631e-16,
+          "equilibrated_residual": 1678689.0053396143
+        }
+      },
+      {
+        "index": 72,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.785423965535285e-16,
+          "equilibrated_residual": 168.34336539381835
+        }
+      },
+      {
+        "index": 73,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.4344644583238206e-16,
+          "equilibrated_residual": 333.3232258156773
+        }
+      },
+      {
+        "index": 74,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7149282827289167e-14,
+          "equilibrated_residual": 389.1905633595351
+        }
+      },
+      {
+        "index": 75,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.6609070175531064e-16,
+          "equilibrated_residual": 5.019482081999991
+        }
+      },
+      {
+        "index": 76,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.618531372261583e-16,
+          "equilibrated_residual": 428613.5692714042
+        }
+      },
+      {
+        "index": 77,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.354307668981586e-14,
+          "equilibrated_residual": 679102.3232751285
+        }
+      },
+      {
+        "index": 78,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.0550939913175124e-14,
+          "equilibrated_residual": 10372.221846873937
+        }
+      },
+      {
+        "index": 79,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.779389360174787e-15,
+          "equilibrated_residual": 321766.9227506788
+        }
+      },
+      {
+        "index": 80,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.1015339059123092e-15,
+          "equilibrated_residual": 0.0001473583104037292
+        }
+      },
+      {
+        "index": 81,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.1960410239705308e-15,
+          "equilibrated_residual": 5.7067512291072015e-08
+        }
+      },
+      {
+        "index": 82,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4641786722439027e-15,
+          "equilibrated_residual": 13255.541178254376
+        }
+      },
+      {
+        "index": 83,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0801465281331094e-15,
+          "equilibrated_residual": 105.40254306755035
+        }
+      },
+      {
+        "index": 84,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.047270263122739e-16,
+          "equilibrated_residual": 108735.3367028763
+        }
+      },
+      {
+        "index": 85,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3419109181888807e-15,
+          "equilibrated_residual": 9058.250025629997
+        }
+      },
+      {
+        "index": 86,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.93682638843045e-16,
+          "equilibrated_residual": 4962.930193540861
+        }
+      },
+      {
+        "index": 87,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.222038357193964e-16,
+          "equilibrated_residual": 54105.94680236676
+        }
+      },
+      {
+        "index": 88,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.41010251934313e-15,
+          "equilibrated_residual": 2.9367513592261607e-05
+        }
+      },
+      {
+        "index": 89,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.2731494895404817e-16,
+          "equilibrated_residual": 32547.864468056345
+        }
+      },
+      {
+        "index": 90,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.5766100746682846e-14,
+          "equilibrated_residual": 21220732.01575842
+        }
+      },
+      {
+        "index": 91,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.311118901968266e-16,
+          "equilibrated_residual": 1302.021626700552
+        }
+      },
+      {
+        "index": 92,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.709866372126166e-15,
+          "equilibrated_residual": 0.7503149206667427
+        }
+      },
+      {
+        "index": 93,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.8526731281739143e-17,
+          "equilibrated_residual": 3.1742698751715064e-08
+        }
+      },
+      {
+        "index": 94,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.63641629434827e-15,
+          "equilibrated_residual": 11072262.972564608
+        }
+      },
+      {
+        "index": 95,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.012659552541274e-15,
+          "equilibrated_residual": 38.592651912027925
+        }
+      },
+      {
+        "index": 96,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.569858400240467e-16,
+          "equilibrated_residual": 0.50741889565452
+        }
+      },
+      {
+        "index": 97,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.747227191158394e-12
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.928811723151644e-21,
+          "equilibrated_residual": 1.4587796883799313e-12
+        }
+      },
+      {
+        "index": 98,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.1847501593789474e-16,
+          "equilibrated_residual": 228.31048416419253
+        }
+      },
+      {
+        "index": 99,
+        "lapack": {
+          "accepted": false,
+          "error_type": "RuntimeError",
+          "relative_frobenius_error": null,
+          "equilibrated_residual": null
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.944750213375385e-16,
+          "equilibrated_residual": 35056544.14298664
+        }
+      }
+    ]
+  },
+  "singular": {
+    "count": 200,
+    "public_rejected": 200,
+    "fallback_rejected": 200,
+    "accepted": []
+  },
+  "fixed_singular": {
+    "reference_rank": 1,
+    "public_rejected": true
+  },
+  "summary": {
+    "scaled_passed": false,
+    "singular_passed": true,
+    "fixed_singular_passed": true,
+    "passed": false
+  }
+}

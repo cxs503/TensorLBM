@@ -1,0 +1,1559 @@
+{
+  "schema": "tensorlbm.inverse_scale_audit/v1",
+  "source_sha256": "95da974203b7cba1af1c3625d71ba0274ada677884b0c3cbda2fe033f526fdc6",
+  "audit_sha256": "553ccb028edfdfcea9afca37b037b52deffe42d24f80fb460967090a357b9f40",
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "torch": "2.7.1",
+    "device": "cpu"
+  },
+  "design": {
+    "seed": 126,
+    "scaled_cases": 100,
+    "singular_cases": 200,
+    "relative_frobenius_tolerance": 1e-12,
+    "equilibrated_residual_tolerance": 1e-10,
+    "scale_exponent_range": [
+      -12,
+      12
+    ]
+  },
+  "scaled": {
+    "count": 100,
+    "lapack": {
+      "count": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "max_relative_frobenius_error": 0.0,
+      "max_equilibrated_residual": 4.574118861455645e-12,
+      "failures": []
+    },
+    "fallback": {
+      "count": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "max_relative_frobenius_error": 1.5240495898921945e-13,
+      "max_equilibrated_residual": 1.7053025658242404e-13,
+      "failures": []
+    },
+    "rows": [
+      {
+        "index": 0,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.1858739540394328e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.880555840029383e-19,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 1,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4719297227587418e-16,
+          "equilibrated_residual": 1.1102230246251565e-16
+        }
+      },
+      {
+        "index": 2,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.749889287973929e-12
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.6664502192057807e-14,
+          "equilibrated_residual": 7.460698725481052e-14
+        }
+      },
+      {
+        "index": 3,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7796389676635155e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.362510158976005e-15,
+          "equilibrated_residual": 5.440092820663267e-15
+        }
+      },
+      {
+        "index": 4,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7763568394002505e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.1030445595021057e-15,
+          "equilibrated_residual": 2.220446049250313e-15
+        }
+      },
+      {
+        "index": 5,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 6.637052019087264e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.647581318490957e-15,
+          "equilibrated_residual": 9.159339953157541e-16
+        }
+      },
+      {
+        "index": 6,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.208995998178247e-16,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 7,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.5440213959046066e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2342515658695575e-14,
+          "equilibrated_residual": 4.440892098500626e-15
+        }
+      },
+      {
+        "index": 8,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.0274027507187943e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.706611845721007e-16,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 9,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.4046997787112054e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.973913528940185e-15,
+          "equilibrated_residual": 8.881784197001252e-15
+        }
+      },
+      {
+        "index": 10,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 9.325873406851315e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.3706959810799975e-16,
+          "equilibrated_residual": 6.661338147750939e-16
+        }
+      },
+      {
+        "index": 11,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.9984014443252818e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.6532515719399774e-20,
+          "equilibrated_residual": 8.881784197001252e-16
+        }
+      },
+      {
+        "index": 12,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3585088144557382e-16,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 13,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 6.217248937900877e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.768954143670124e-16,
+          "equilibrated_residual": 7.993605777301127e-15
+        }
+      },
+      {
+        "index": 14,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.952146635930093e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2910004363323787e-16,
+          "equilibrated_residual": 6.661338147750939e-16
+        }
+      },
+      {
+        "index": 15,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7186855868267289e-18,
+          "equilibrated_residual": 2.0397055768465818e-20
+        }
+      },
+      {
+        "index": 16,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9657560311557724e-16,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 17,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.4210854715202004e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 5.229498065627361e-16,
+          "equilibrated_residual": 7.327471962526033e-15
+        }
+      },
+      {
+        "index": 18,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.608212658450254e-16,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 19,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.552713678800501e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.247459946311598e-16,
+          "equilibrated_residual": 4.440892098500626e-15
+        }
+      },
+      {
+        "index": 20,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.6645352591003757e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.051483398762911e-21,
+          "equilibrated_residual": 3.552713678800501e-15
+        }
+      },
+      {
+        "index": 21,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7486012637846216e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.289083366265621e-16,
+          "equilibrated_residual": 1.7763568394002505e-15
+        }
+      },
+      {
+        "index": 22,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.3306690738754696e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2150711619030426e-16,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 23,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.4995003753662286e-16,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 24,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 5.974485316043588e-17
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 9.418150345034919e-34,
+          "equilibrated_residual": 1.8111489736992507e-17
+        }
+      },
+      {
+        "index": 25,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 6.371993559999502e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.4950896965578214e-14,
+          "equilibrated_residual": 5.329070518200751e-15
+        }
+      },
+      {
+        "index": 26,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.0658141036401503e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0431094778720707e-14,
+          "equilibrated_residual": 7.105427357601002e-15
+        }
+      },
+      {
+        "index": 27,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.3306690738754696e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.445513362098522e-16,
+          "equilibrated_residual": 3.1410265825479265e-16
+        }
+      },
+      {
+        "index": 28,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.440892098500626e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 9.513633839506467e-17,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 29,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.275029938208306e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.2001538423601177e-16,
+          "equilibrated_residual": 2.6645352591003757e-15
+        }
+      },
+      {
+        "index": 30,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.53265092420481e-16,
+          "equilibrated_residual": 3.3306690738754696e-16
+        }
+      },
+      {
+        "index": 31,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7763568394002505e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.0821721336365223e-16,
+          "equilibrated_residual": 8.881784197001252e-16
+        }
+      },
+      {
+        "index": 32,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 6.661338147750939e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.3323248754757476e-16,
+          "equilibrated_residual": 8.334016752861255e-16
+        }
+      },
+      {
+        "index": 33,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 8.881784197001252e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.918901823446995e-26,
+          "equilibrated_residual": 8.881784197001252e-16
+        }
+      },
+      {
+        "index": 34,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 7.958078640513122e-13
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.719374792401665e-15,
+          "equilibrated_residual": 1.7053025658242404e-13
+        }
+      },
+      {
+        "index": 35,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.1419419165761918e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9130823665356845e-15,
+          "equilibrated_residual": 1.110156372822996e-15
+        }
+      },
+      {
+        "index": 36,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.970645868709653e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.989593884014173e-16,
+          "equilibrated_residual": 6.661338147750939e-16
+        }
+      },
+      {
+        "index": 37,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.4210854715202004e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.8496958711787824e-15,
+          "equilibrated_residual": 2.1316282072803006e-14
+        }
+      },
+      {
+        "index": 38,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.55351295663786e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.9698763688352245e-16,
+          "equilibrated_residual": 2.6645352591003757e-15
+        }
+      },
+      {
+        "index": 39,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.1102230246251565e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2517598892805535e-16,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 40,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7763568394002505e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.298801690323986e-16,
+          "equilibrated_residual": 3.552713678800501e-15
+        }
+      },
+      {
+        "index": 41,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7053025658242404e-13
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.021352593203452e-15,
+          "equilibrated_residual": 1.1368683772161603e-13
+        }
+      },
+      {
+        "index": 42,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.84658171862211e-33,
+          "equilibrated_residual": 2.1957411551982143e-17
+        }
+      },
+      {
+        "index": 43,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.0184508506933534e-16,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 44,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.689179706027522e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.41201592016015e-16,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 45,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.552713678800501e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.1848826285295779e-16,
+          "equilibrated_residual": 8.881784197001252e-16
+        }
+      },
+      {
+        "index": 46,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.76762097559009e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.1679362575615484e-16,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 47,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.440892098500626e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3915112063456937e-16,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 48,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.4229898134834566e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7598361072306664e-15,
+          "equilibrated_residual": 1.1183740637965135e-14
+        }
+      },
+      {
+        "index": 49,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.936228954946273e-13
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.9058853344202615e-15,
+          "equilibrated_residual": 4.796163466380676e-14
+        }
+      },
+      {
+        "index": 50,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.552713678800501e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.9629491446050035e-16,
+          "equilibrated_residual": 1.4210854715202004e-14
+        }
+      },
+      {
+        "index": 51,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.440892098500626e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.0328088860529646e-15,
+          "equilibrated_residual": 2.4868995751603507e-14
+        }
+      },
+      {
+        "index": 52,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 5.329070518200751e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 4.033792731684876e-16,
+          "equilibrated_residual": 1.7763568394002505e-15
+        }
+      },
+      {
+        "index": 53,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.6653345369377348e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.339342893205431e-16,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 54,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 7.771561172376096e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.5123631897192803e-16,
+          "equilibrated_residual": 7.105427357601002e-15
+        }
+      },
+      {
+        "index": 55,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.574118861455645e-12
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.5240495898921945e-13,
+          "equilibrated_residual": 4.4271535093758616e-14
+        }
+      },
+      {
+        "index": 56,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.608224830031759e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.904484649893941e-17,
+          "equilibrated_residual": 7.105427357601002e-15
+        }
+      },
+      {
+        "index": 57,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.9976021664879227e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.6733218693818564e-16,
+          "equilibrated_residual": 5.350468439284975e-16
+        }
+      },
+      {
+        "index": 58,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7763568394002505e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3914450615852161e-19,
+          "equilibrated_residual": 1.7763568394002505e-15
+        }
+      },
+      {
+        "index": 59,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.4210854715202004e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.151919011211993e-16,
+          "equilibrated_residual": 3.907985046680551e-14
+        }
+      },
+      {
+        "index": 60,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.440892098500626e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.1264627332088697e-16,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 61,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.440892098500626e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.317707376626696e-16,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 62,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.2565900889152803e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 8.864554394593524e-15,
+          "equilibrated_residual": 1.0989415270611745e-14
+        }
+      },
+      {
+        "index": 63,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.1102230246251565e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.3941815276608005e-25,
+          "equilibrated_residual": 5.3667961042395884e-17
+        }
+      },
+      {
+        "index": 64,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3581165026630448e-16,
+          "equilibrated_residual": 3.168914389556957e-19
+        }
+      },
+      {
+        "index": 65,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 9.920186596305525e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 9.284518942433905e-16,
+          "equilibrated_residual": 8.881784197001252e-16
+        }
+      },
+      {
+        "index": 66,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7763568394002505e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 9.474507760153621e-16,
+          "equilibrated_residual": 2.6645352591003757e-15
+        }
+      },
+      {
+        "index": 67,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 7.216449660063518e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.2637908952985903e-25,
+          "equilibrated_residual": 8.881784197001252e-16
+        }
+      },
+      {
+        "index": 68,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.4868995751603507e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.6236300993246748e-15,
+          "equilibrated_residual": 4.263256414560601e-14
+        }
+      },
+      {
+        "index": 69,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.552713678800501e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7543268264442565e-16,
+          "equilibrated_residual": 1.7763568394002505e-15
+        }
+      },
+      {
+        "index": 70,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.84297022087776e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.671420450468275e-15,
+          "equilibrated_residual": 6.217248937900877e-15
+        }
+      },
+      {
+        "index": 71,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.0658141036401503e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7743845071023503e-16,
+          "equilibrated_residual": 1.7763568394002505e-14
+        }
+      },
+      {
+        "index": 72,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 5.329070518200751e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 9.493790205351451e-16,
+          "equilibrated_residual": 1.5987211554602254e-14
+        }
+      },
+      {
+        "index": 73,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.0644864602088116e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.358650650633745e-16,
+          "equilibrated_residual": 1.1102230246251565e-15
+        }
+      },
+      {
+        "index": 74,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.884981308350689e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4911592548482106e-15,
+          "equilibrated_residual": 3.1086244689504383e-15
+        }
+      },
+      {
+        "index": 75,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.699103447562411e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.661561283840877e-16,
+          "equilibrated_residual": 5.10702591327572e-15
+        }
+      },
+      {
+        "index": 76,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 9.103828801926284e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.4458290145371537e-15,
+          "equilibrated_residual": 4.884981308350689e-15
+        }
+      },
+      {
+        "index": 77,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 8.526512829121202e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2505907432604396e-14,
+          "equilibrated_residual": 6.572520305780927e-14
+        }
+      },
+      {
+        "index": 78,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.3322676295501878e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.0606796223935055e-14,
+          "equilibrated_residual": 5.2327755064264045e-16
+        }
+      },
+      {
+        "index": 79,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.440892098500626e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.509284945799233e-15,
+          "equilibrated_residual": 3.552713678800501e-15
+        }
+      },
+      {
+        "index": 80,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.7763568394002505e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 9.179449237517455e-16,
+          "equilibrated_residual": 4.814115169889816e-17
+        }
+      },
+      {
+        "index": 81,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.4210854715202004e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3395659468469946e-14,
+          "equilibrated_residual": 0.0
+        }
+      },
+      {
+        "index": 82,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 7.930847965188068e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 6.275054090282788e-16,
+          "equilibrated_residual": 2.0194598747329326e-15
+        }
+      },
+      {
+        "index": 83,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.57901827366433e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.8703191232277015e-15,
+          "equilibrated_residual": 8.881784197001252e-16
+        }
+      },
+      {
+        "index": 84,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.552713678800501e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.678608010590769e-18,
+          "equilibrated_residual": 4.0306848775890314e-15
+        }
+      },
+      {
+        "index": 85,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.3235206876903502e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3902834993881101e-15,
+          "equilibrated_residual": 8.43769498715119e-15
+        }
+      },
+      {
+        "index": 86,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.6645352591003757e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.2360157971995338e-16,
+          "equilibrated_residual": 5.329070518200751e-15
+        }
+      },
+      {
+        "index": 87,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 5.160330112986831e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.222038292632289e-16,
+          "equilibrated_residual": 1.3322676295501878e-15
+        }
+      },
+      {
+        "index": 88,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.7102928127959626e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.976152419227178e-15,
+          "equilibrated_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "index": 89,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.220446049250313e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.2601543336580523e-20,
+          "equilibrated_residual": 8.881784197001252e-16
+        }
+      },
+      {
+        "index": 90,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 3.907985046680551e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.1766668230936105e-15,
+          "equilibrated_residual": 2.842170943040401e-14
+        }
+      },
+      {
+        "index": 91,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.394578203134675e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 3.946423038233787e-16,
+          "equilibrated_residual": 1.921188941637063e-15
+        }
+      },
+      {
+        "index": 92,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.5543122344752192e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.28337140890634e-21,
+          "equilibrated_residual": 7.81846787258675e-16
+        }
+      },
+      {
+        "index": 93,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.440892098500626e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.965724052762732e-16,
+          "equilibrated_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "index": 94,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.509903313490213e-14
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 2.684070462387688e-15,
+          "equilibrated_residual": 4.973799150320701e-14
+        }
+      },
+      {
+        "index": 95,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 2.1490874900289086e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.5766669979775119e-15,
+          "equilibrated_residual": 5.107074790096448e-15
+        }
+      },
+      {
+        "index": 96,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 8.881784197001252e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.7135534030496897e-15,
+          "equilibrated_residual": 6.661338147750939e-16
+        }
+      },
+      {
+        "index": 97,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.1102230246251565e-16
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 1.3965662589796276e-27,
+          "equilibrated_residual": 1.1102230246251565e-16
+        }
+      },
+      {
+        "index": 98,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 4.9387123807238624e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 7.964790030369552e-16,
+          "equilibrated_residual": 2.7748826037952534e-15
+        }
+      },
+      {
+        "index": 99,
+        "lapack": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 0.0,
+          "equilibrated_residual": 1.5053463505549764e-15
+        },
+        "fallback": {
+          "accepted": true,
+          "error_type": null,
+          "relative_frobenius_error": 9.533700256048772e-16,
+          "equilibrated_residual": 2.0132703618272823e-15
+        }
+      }
+    ]
+  },
+  "singular": {
+    "count": 200,
+    "public_rejected": 200,
+    "fallback_rejected": 200,
+    "accepted": []
+  },
+  "fixed_singular": {
+    "reference_rank": 1,
+    "public_rejected": true
+  },
+  "summary": {
+    "scaled_passed": true,
+    "singular_passed": true,
+    "fixed_singular_passed": true,
+    "passed": true
+  }
+}
