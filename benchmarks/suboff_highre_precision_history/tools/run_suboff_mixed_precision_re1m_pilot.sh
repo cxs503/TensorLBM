@@ -7,7 +7,7 @@ if [[ $# != 1 ]]; then
 fi
 gpu=$1
 [[ $gpu == GPU-* ]] || exit 2
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python}
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"

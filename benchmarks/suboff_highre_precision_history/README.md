@@ -39,3 +39,7 @@ accepts a Reynolds tier and a physical CUDA GPU UUID. Tier-specific wrappers
 live alongside it. The [placement ledger](../../docs/architecture/migrations/suboff-mixed-precision-launchers-2026-12-29.json) records
 the previous paths, caller chain, and shell-level verification. The historical
 GPU campaigns require their original local inputs and runtime environment.
+
+The [Re1M pilot](tools/run_suboff_mixed_precision_re1m_pilot.sh) and the V40–V44
+queue commands live with the case. The [queue migration ledger](../../docs/architecture/migrations/suboff-mixed-precision-queue-placement-2026-12-29.json)
+lists the old commands, required admission inputs and destination paths.

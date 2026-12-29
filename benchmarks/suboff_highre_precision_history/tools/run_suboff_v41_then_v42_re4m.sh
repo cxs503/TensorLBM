@@ -9,7 +9,7 @@ owner_pid=$1
 gpu=$2
 [[ $owner_pid =~ ^[1-9][0-9]*$ ]] || exit 2
 [[ $gpu == GPU-* ]] || exit 2
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 
 while [[ -r /proc/$owner_pid/cmdline ]]; do
