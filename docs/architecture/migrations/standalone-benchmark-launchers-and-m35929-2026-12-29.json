@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "observed_main": "3e880bea9c08203e8caa9b0964e5131a740631d1",
+  "observed_main_tree": "b4924fcc32bd5a03066e828f790d546a820249d6",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 100,
+  "scripts_tracked_after": 98,
+  "launchers": [
+    {
+      "old_path": "scripts/run_antibb_wetnode_verification.py",
+      "new_path": "benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py",
+      "original_git_blob": "7e1b2fb205a78b8dbfad9486079189acd11548db",
+      "original_sha256": "9d7aea72fbfcd2b96975f72c19e59fb617dc92acf97d26a3375e7583f14babe3",
+      "current_sha256": "2448d9ce7e71b50c13f5076740c70034efbed633f5af0971fa436c71e6e09203",
+      "original_mode": "100644",
+      "pinned_original": "https://github.com/cxs503/TensorLBM/blob/3e880bea9c08203e8caa9b0964e5131a740631d1/scripts/run_antibb_wetnode_verification.py",
+      "benchmark_owner": "xval:antibb_wetnode_m29704",
+      "runtime_dependencies": [
+        "Python",
+        "PyTorch",
+        "NumPy",
+        "Matplotlib",
+        "canonical ABB channel benchmark"
+      ],
+      "compatibility": "The direct module path now belongs to the registered case. --quick, --out, --fig and relative output behavior are retained."
+    },
+    {
+      "old_path": "scripts/benchmark_natural_kbc_compile.py",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/benchmark_natural_kbc_compile.py",
+      "original_git_blob": "93a3a7fc2523cadf3f09d70ab8edd404b6d5f3c3",
+      "original_sha256": "63e188d2f4fba68cdbd1a3280e0f7a3437707f618f20e4b5a8c3c983a8f3c27f",
+      "current_sha256": "20ca98263101c8846f31fdc202f85010e9db14398e984aa53313a4dedfe406b2",
+      "original_mode": "100644",
+      "pinned_original": "https://github.com/cxs503/TensorLBM/blob/3e880bea9c08203e8caa9b0964e5131a740631d1/scripts/benchmark_natural_kbc_compile.py",
+      "benchmark_owner": "campaign:suboff_highre_precision_history",
+      "runtime_dependencies": [
+        "Python",
+        "PyTorch",
+        "CUDA",
+        "torch.compile"
+      ],
+      "compatibility": "The repository-root lookup accounts for the new directory depth. The CUDA compile benchmark still requires a CUDA runtime."
+    }
+  ],
+  "updated_maintained_consumers": [
+    {
+      "old_path": "benchmarks/cross_validation/antibb_wetnode_m29704/benchmark_case.json",
+      "new_path": "benchmarks/cross_validation/antibb_wetnode_m29704/benchmark_case.json",
+      "original_git_blob": "cdbefb649c140392986872dfa8ba499bc92fbc0f",
+      "original_sha256": "d4f642137be40acd7202d646586905be85a7721faaf8eebb1fe42e75bbd84ccd",
+      "current_sha256": "93f64572aafb8272d2120c6ed3abf9e36175c9f132911df0db52cca9b92776a4"
+    },
+    {
+      "old_path": "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "new_path": "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "original_git_blob": "ec8bab076b6614601ff7909c5efc97461ebe594b",
+      "original_sha256": "858d81a6a468c2cc83b592a16cd826185c7c0b03eaaca0d23c48b2885784b49f",
+      "current_sha256": "427ffdaac7fc9cd7d03aa487103b9e01c9bfe50f6d4e63616deaac1f598910b0"
+    },
+    {
+      "old_path": "docs/antibb_wetnode_verification_20261113.md",
+      "new_path": "docs/antibb_wetnode_verification_20261113.md",
+      "original_git_blob": "6887e97d47aa64cc52c5b3f34a388e7239b1ffe8",
+      "original_sha256": "8fabd0b2ed960f375abbe239c0270632edeee79b91e84c83a63ca19ac5ea858b",
+      "current_sha256": "bf3bcc50e98f4026e13d19a53946b0a4c60bce690869c98b860f8fd76a1e7fd0"
+    },
+    {
+      "old_path": "docs/xval_abb_inamuro_wetnode_evidence_manifest.md",
+      "new_path": "docs/xval_abb_inamuro_wetnode_evidence_manifest.md",
+      "original_git_blob": "741df14a43c6219170bbac785676093bc370bda6",
+      "original_sha256": "6d7613dde852d76683e675dd7c1825abc4d8a94c21160eb4fc38d92801de3989",
+      "current_sha256": "1e949eaffd274258210f35ac160a428556bb5f7b557629b4a48e0d8f877d81a0"
+    },
+    {
+      "old_path": "docs/xval_abb_inamuro_wetnode_r2_report.md",
+      "new_path": "docs/xval_abb_inamuro_wetnode_r2_report.md",
+      "original_git_blob": "cc14bac4a4993dfd2e302edd2dc8ddfeb501ed41",
+      "original_sha256": "25ac37064ae7329176afa84bd69b16eb655eadb585ba02dbd1c618e8f1116fc6",
+      "current_sha256": "b9f30d96e2300b056bf2f439e8f625df7ed8dfc1f91bfc7c1f6fb98ac4678d0f"
+    },
+    {
+      "old_path": "src/tensorlbm/boundary/antibb_channel_benchmark.py",
+      "new_path": "src/tensorlbm/boundary/antibb_channel_benchmark.py",
+      "original_git_blob": "70eeff78a867548ada694e991c6517b1e27782fd",
+      "original_sha256": "dca63459788437d7127f35726b18851c843d498772d40be36da767c5d00bcb2b",
+      "current_sha256": "0c28d65c71b69db7062bd3261bbbd39fa38451f789fcbc768920f976db4765b5"
+    }
+  ],
+  "historical_command_receipts": [
+    "docs/m29720/audit_m29704_abb_inamuro_wetnode.md",
+    "docs/m29871/board_audit_m29787.md",
+    "docs/architecture/migrations/antibb-wetnode-m29704-evidence-handoff-2026-12-03.json"
+  ],
+  "m35929": {
+    "delivery_pr": 3984,
+    "benchmark_owner": "campaign:suboff_multinode_ladder_m35929_history",
+    "original_assets": [
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_1n_queue_timeout.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_1n_queue_timeout.json",
+        "original_git_blob": "d1b410f2d439937fac4fd5471f33d32b9e6245fc",
+        "original_sha256": "665249552656752c46b92a5ff73ab8d8e3b073a96915d6d498a4d7ea2de0b092",
+        "current_sha256": "665249552656752c46b92a5ff73ab8d8e3b073a96915d6d498a4d7ea2de0b092"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_2n_queue_timeout.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_2n_queue_timeout.json",
+        "original_git_blob": "a89ca5438916a16a24424356a48e50015c237d63",
+        "original_sha256": "26172966326b64ad80118c86945157e12c86d36bf9f3bc459e5f2bf64af32834",
+        "current_sha256": "26172966326b64ad80118c86945157e12c86d36bf9f3bc459e5f2bf64af32834"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_4n_queue_timeout.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/attempt_mnsc3_4n_queue_timeout.json",
+        "original_git_blob": "66b7c67cea541cb9bfaa4ef4ed0d963082584bad",
+        "original_sha256": "ae80e223a7c5e92c7daabb2bb18b9bc39ed226e1a83f731800df7ad620963cb2",
+        "current_sha256": "ae80e223a7c5e92c7daabb2bb18b9bc39ed226e1a83f731800df7ad620963cb2"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/ladder_summary.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/ladder_summary.json",
+        "original_git_blob": "63dcfd355db6beea845f00b33e34683697c92822",
+        "original_sha256": "cc33d768f123977e894de5b0b1f6f546862ecbe17002419b79118cda1d2b22c7",
+        "current_sha256": "cc33d768f123977e894de5b0b1f6f546862ecbe17002419b79118cda1d2b22c7"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/smoke_container_l12_w1_w2.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/smoke_container_l12_w1_w2.json",
+        "original_git_blob": "9068f004334c32b01326b7cc667a3688022f5349",
+        "original_sha256": "cf44fa53bec9ab83ed511cbeeb31a670848cb48f0173a2f41c223bc1c9b63d81",
+        "current_sha256": "cf44fa53bec9ab83ed511cbeeb31a670848cb48f0173a2f41c223bc1c9b63d81"
+      },
+      {
+        "old_path": "docs/evidence/suboff_multinode_ladder_2026-12/submission_ledger.json",
+        "new_path": "docs/evidence/suboff_multinode_ladder_2026-12/submission_ledger.json",
+        "original_git_blob": "73d44a063977388dbc1e3ee7740c56f6df1b0eca",
+        "original_sha256": "7eb47567d9a5f2ba439f6de8814c45560cccd6572b0f48b1d77dddd6417a9205",
+        "current_sha256": "7eb47567d9a5f2ba439f6de8814c45560cccd6572b0f48b1d77dddd6417a9205"
+      },
+      {
+        "old_path": "docs/suboff_multinode_ladder_2026-12.md",
+        "new_path": "docs/suboff_multinode_ladder_2026-12.md",
+        "original_git_blob": "a8555b3dcb920ed1679d7634c66d94add6514b28",
+        "original_sha256": "c3f49b77b3e3fb082b46bdb1fc10404622abbfc793bb91f3dd8c090d12e5a261",
+        "current_sha256": "c3f49b77b3e3fb082b46bdb1fc10404622abbfc793bb91f3dd8c090d12e5a261"
+      }
+    ],
+    "status": "Original cluster queue-timeout evidence and L=12 container smoke. The 1/2/4-node time, efficiency and 2000-step arrival remain unmeasured."
+  },
+  "concurrent_format_regression": {
+    "pr": 3982,
+    "scope": "Ruff formatting only. Full parsed AST parity on both files.",
+    "files": [
+      {
+        "old_path": "src/tensorlbm/phasefield/pf_pressure_evolution.py",
+        "new_path": "src/tensorlbm/phasefield/pf_pressure_evolution.py",
+        "original_git_blob": "e9060a92af39ff77a457a0da21b22eba05ef383b",
+        "original_sha256": "dde321b28e3d45ed746ad581f262bcc43a9bc078c39cf872476546139642dae2",
+        "current_sha256": "3f52e4a99c27b9e9d4f61f1c52feb144257cbb749132d729187d037c88735bd5"
+      },
+      {
+        "old_path": "tests/test_pf_interface_fp64_precision.py",
+        "new_path": "tests/test_pf_interface_fp64_precision.py",
+        "original_git_blob": "3f90884397cb5d3e734ff1a968594faf261d9ecc",
+        "original_sha256": "23939a45c2525d48ef4cec74d1eff1f9a6f0ae9eaca9f8e8ab1a8e5b75ee5f1d",
+        "current_sha256": "bff6703d87e685c1e4f48ce8c1bdcd443a8fdbb740ff21b9a710c5bfe9df85a1"
+      }
+    ]
+  },
+  "validation_scope": {
+    "runtime_entrypoint_check": "Original and relocated --help commands load the same options. The ABB help text now uses the new command path.",
+    "scientific_replay": "not_run",
+    "remaining_roots": "scripts/ retains launchers whose consumers are still being audited. models/ retains the published SUBOFF checkpoint until original-input inference and public compatibility are verified."
+  }
+}

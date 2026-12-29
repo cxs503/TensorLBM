@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [standalone Benchmark launcher and m35929 ledger](migrations/standalone-benchmark-launchers-and-m35929-2026-12-29.json)
+places the ABB wet-node and natural-KBC commands with their existing cases and
+registers the unchanged m35929 queue receipts and L=12 container smoke.
+
 The [AG-04 shell AMR intake ledger](migrations/ag04-shell-amr-intake-2026-12-29.json)
 links the case, its four original result files and both published documents. The
 delivery records coarse checkpoint/resume evidence and full-grid stability and memory failures.

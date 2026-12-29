@@ -19,7 +19,7 @@
     "tools/assess_collision_viscosity_schedule.py",
     "benchmarks/suboff_highre_precision_history/assess_suboff_mixed_precision_pilot.py",
     "benchmarks/suboff_highre_precision_history/assess_suboff_resolved_reynolds_sensitivity.py",
-    "scripts/benchmark_natural_kbc_compile.py",
+    "benchmarks/suboff_highre_precision_history/tools/benchmark_natural_kbc_compile.py",
     "src/tensorlbm/collision_viscosity_audit.py",
     "benchmarks/suboff_highre_precision_history/tools/run_suboff_v45_after_physical_re_flat_plate.sh",
     "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_long.sh",

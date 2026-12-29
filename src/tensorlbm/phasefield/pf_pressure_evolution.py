@@ -633,9 +633,7 @@ class PFPressureEvolution:
         dc = directional_centred(phi, self.st, nb)
         dm = directional_mixed(phi, self.st, nb)
         if mu.dtype == torch.float64:
-            int_pre = interface_term_from_velocity(
-                self.st, dc, mu, u, grad, self.rho_h, self.rho_l
-            )
+            int_pre = interface_term_from_velocity(self.st, dc, mu, u, grad, self.rho_h, self.rho_l)
             int_post = interface_term_from_velocity(
                 self.st, dm, mu, u, grad, self.rho_h, self.rho_l
             )

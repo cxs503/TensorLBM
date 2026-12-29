@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Measure eager/compiled natural-KBC equivalence, memory and tau reuse."""
+
 from __future__ import annotations
 
 import argparse
@@ -10,7 +11,7 @@ from pathlib import Path
 
 import torch
 
-SOURCE_ROOT = Path(__file__).resolve().parents[1] / "src"
+SOURCE_ROOT = Path(__file__).resolve().parents[3] / "src"
 if str(SOURCE_ROOT) not in sys.path:
     sys.path.insert(0, str(SOURCE_ROOT))
 
@@ -28,7 +29,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--ny", type=int, default=128)
     parser.add_argument("--nz", type=int, default=16)
     parser.add_argument(
-        "--taus", default="0.50324,0.50162,0.500324,0.500162",
+        "--taus",
+        default="0.50324,0.50162,0.500324,0.500162",
         help="comma-separated relaxation times used to detect float specialization",
     )
     parser.add_argument("--repeats", type=int, default=3)
@@ -73,7 +75,9 @@ def main() -> None:
     populations = populations + 1.0e-5 * torch.randn_like(populations)
 
     _, eager_seconds, eager_peak = _timed(
-        collide_natural_kbc_d3q19, populations, taus[0],
+        collide_natural_kbc_d3q19,
+        populations,
+        taus[0],
     )
     compile_target = (
         collide_natural_kbc_d3q19
@@ -97,20 +101,25 @@ def main() -> None:
                 else torch.tensor(tau, device=device, dtype=populations.dtype)
             )
             result, seconds, peak = _timed(
-                compiled_collision, populations, tau_argument,
+                compiled_collision,
+                populations,
+                tau_argument,
             )
             difference = float((result - reference).abs().max().item())
             maximum_difference = max(maximum_difference, difference)
-            calls.append({
-                "tau": tau,
-                "repeat": repeat,
-                "seconds": seconds,
-                "peak_allocated_bytes": peak,
-                "maximum_absolute_difference": difference,
-            })
+            calls.append(
+                {
+                    "tau": tau,
+                    "repeat": repeat,
+                    "seconds": seconds,
+                    "peak_allocated_bytes": peak,
+                    "maximum_absolute_difference": difference,
+                }
+            )
 
     try:
         from torch._dynamo.utils import counters
+
         unique_graphs = int(counters["stats"]["unique_graphs"])
     except (ImportError, KeyError, TypeError, ValueError):
         unique_graphs = None

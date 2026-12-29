@@ -13,7 +13,7 @@ boundary rule, and writes
 
 Usage
 -----
-    PYTHONPATH=src python scripts/run_antibb_wetnode_verification.py [--quick]
+    PYTHONPATH=src python benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py [--quick]
 
 ``--quick`` trades resolution for runtime (~10 s instead of ~6 min) and is what
 the unit tests exercise.
@@ -42,10 +42,10 @@ from tensorlbm.boundary.antibb_channel_benchmark import (  # noqa: E402
     run_channel,
 )
 
-NU = 0.1          # kinematic viscosity (lattice units)
-NX = 4            # streamwise cells (flow is x-invariant)
-UMAX = 0.02       # target Poiseuille centre-line velocity (low Mach)
-UWALL = 0.05      # Couette wall velocity
+NU = 0.1  # kinematic viscosity (lattice units)
+NX = 4  # streamwise cells (flow is x-invariant)
+UMAX = 0.02  # target Poiseuille centre-line velocity (low Mach)
+UWALL = 0.05  # Couette wall velocity
 
 
 # ---------------------------------------------------------------------------
@@ -90,7 +90,7 @@ def fit_wall_offset(
     lo = deltas[max(best - 1, 0)]
     hi = deltas[min(best + 1, len(deltas) - 1)]
     # golden-section search
-    phi = (5 ** 0.5 - 1) / 2
+    phi = (5**0.5 - 1) / 2
     c, d = hi - phi * (hi - lo), lo + phi * (hi - lo)
     fc, fd = err(c), err(d)
     while hi - lo > tol:
@@ -121,16 +121,28 @@ def run_case(
     if mode == "poiseuille":
         force = 8.0 * NU * UMAX / H**2
         setup = ChannelSetup(
-            ny=ny, nx=NX, tau=3 * NU + 0.5, force=force,
-            steps=max_steps, steady_tol=steady_tol, check_every=500,
-            wall_mode=wall_mode, rho_mode=rho_mode,
+            ny=ny,
+            nx=NX,
+            tau=3 * NU + 0.5,
+            force=force,
+            steps=max_steps,
+            steady_tol=steady_tol,
+            check_every=500,
+            wall_mode=wall_mode,
+            rho_mode=rho_mode,
         )
         exact = poiseuille_profile(setup)
     elif mode == "couette":
         setup = ChannelSetup(
-            ny=ny, nx=NX, tau=3 * NU + 0.5, u_wall_bottom=UWALL,
-            steps=max_steps, steady_tol=steady_tol, check_every=500,
-            wall_mode=wall_mode, rho_mode=rho_mode,
+            ny=ny,
+            nx=NX,
+            tau=3 * NU + 0.5,
+            u_wall_bottom=UWALL,
+            steps=max_steps,
+            steady_tol=steady_tol,
+            check_every=500,
+            wall_mode=wall_mode,
+            rho_mode=rho_mode,
         )
         exact = couette_profile(setup)
     else:
@@ -186,12 +198,12 @@ def run_case(
 
 def uniform_flow_fixed_point() -> dict:
     """A uniform flow with matching wall velocities must be an exact fixed point."""
-    from tensorlbm.d2q9 import C, equilibrium
     from tensorlbm.boundary.antibb_wetnode import (
         antibb_unknown_mask,
         apply_antibb_wetnode,
         bottom_top_normals,
     )
+    from tensorlbm.d2q9 import C, equilibrium
 
     out = {}
     ny, nx = 5, 4
@@ -240,7 +252,12 @@ def no_bc_control() -> dict:
     # collision equilibrium, or the collision pins the wet-node velocity and the
     # channel equilibrates to Poiseuille instead of running away.
     setup = ChannelSetup(
-        ny=17, nx=NX, tau=3 * NU + 0.5, force=force, steps=2000, wall_mode="none",
+        ny=17,
+        nx=NX,
+        tau=3 * NU + 0.5,
+        force=force,
+        steps=2000,
+        wall_mode="none",
         prescribe_wall_in_collision=False,
     )
     res = run_channel(setup)
@@ -265,7 +282,11 @@ def collision_ablation() -> dict:
     H = 16
     force = 8.0 * NU * UMAX / H**2
     setup = ChannelSetup(
-        ny=17, nx=NX, tau=3 * NU + 0.5, force=force, steps=6000,
+        ny=17,
+        nx=NX,
+        tau=3 * NU + 0.5,
+        force=force,
+        steps=6000,
         prescribe_wall_in_collision=False,
     )
     res = run_channel(setup)
@@ -295,20 +316,34 @@ def tau_sweep(resolutions=(17,), taus=(0.6, 0.7, 0.8, 1.0, 1.2, 1.5)) -> list[di
         for tau in taus:
             for wall_mode in ("antibb", "halfway"):
                 setup = ChannelSetup(
-                    ny=ny, nx=NX, tau=tau, force=force, steps=200000,
-                    steady_tol=1e-12, check_every=500, wall_mode=wall_mode,
+                    ny=ny,
+                    nx=NX,
+                    tau=tau,
+                    force=force,
+                    steps=200000,
+                    steady_tol=1e-12,
+                    check_every=500,
+                    wall_mode=wall_mode,
                 )
                 res = run_channel(setup)
                 prof = res.ux[:, NX // 2].double()
                 delta, err = fit_wall_offset(prof, setup)
-                rows.append({
-                    "ny": ny, "tau": tau, "wall_mode": wall_mode, "nu": setup.nu,
-                    "wall_offset_fit": delta, "err_at_fit": err,
-                    "err_delta0": l2_relative_error(prof[1:-1], analytic_profile(setup, 0.0)[1:-1]),
-                })
+                rows.append(
+                    {
+                        "ny": ny,
+                        "tau": tau,
+                        "wall_mode": wall_mode,
+                        "nu": setup.nu,
+                        "wall_offset_fit": delta,
+                        "err_at_fit": err,
+                        "err_delta0": l2_relative_error(
+                            prof[1:-1], analytic_profile(setup, 0.0)[1:-1]
+                        ),
+                    }
+                )
                 print(
                     f"tau={tau:4.2f} {wall_mode:8s} delta={delta:+.4f} "
-                    f"err@fit={err:.2e} err@0={(rows[-1]['err_delta0'])*100:6.3f}%",
+                    f"err@fit={err:.2e} err@0={(rows[-1]['err_delta0']) * 100:6.3f}%",
                     flush=True,
                 )
     return rows
@@ -377,7 +412,9 @@ def make_figure(results: list[dict], path: Path, tau_rows: list[dict] | None = N
         ny = finest["ny"]
         prof = torch.tensor(finest["profile"], dtype=torch.float64)
         setup = ChannelSetup(
-            ny=ny, nx=NX, tau=3 * NU + 0.5,
+            ny=ny,
+            nx=NX,
+            tau=3 * NU + 0.5,
             force=8.0 * NU * UMAX / ((ny - 1) if finest["wall_mode"] == "antibb" else ny) ** 2,
             wall_mode=finest["wall_mode"],
         )
@@ -386,7 +423,7 @@ def make_figure(results: list[dict], path: Path, tau_rows: list[dict] | None = N
         ax.plot(poiseuille_profile(setup).numpy(), y.numpy(), "-", lw=1.2, label="exact Poiseuille")
         ax.set_xlabel("$u_x$ [lu]")
         ax.set_ylabel("y [lu]")
-        ax.set_title(f"(a) Poiseuille, err={finest['err_delta0']*100:.2f}%")
+        ax.set_title(f"(a) Poiseuille, err={finest['err_delta0'] * 100:.2f}%")
         ax.legend(fontsize=8)
         ax.grid(alpha=0.3)
 
@@ -395,7 +432,8 @@ def make_figure(results: list[dict], path: Path, tau_rows: list[dict] | None = N
     for mode, marker in (("poiseuille", "o"), ("couette", "s")):
         for wall_mode, ls in (("antibb", "-"), ("halfway", "--")):
             sel = [
-                r for r in results
+                r
+                for r in results
                 if r["mode"] == mode and r["wall_mode"] == wall_mode and r["closure"] == "exact"
             ]
             if not sel:
@@ -477,8 +515,8 @@ def main(argv: list[str] | None = None) -> int:
                 r = run_case(ny=ny, mode=mode, wall_mode=wall_mode, steady_tol=tol)
                 results.append(r)
                 print(
-                    f"{mode:10s} {wall_mode:8s} ny={ny:3d} err={r['err_delta0']*100:7.3f}% "
-                    f"delta={r['wall_offset_fit']:+.3f} err@fit={r['err_at_fit']*100:6.3f}% "
+                    f"{mode:10s} {wall_mode:8s} ny={ny:3d} err={r['err_delta0'] * 100:7.3f}% "
+                    f"delta={r['wall_offset_fit']:+.3f} err@fit={r['err_at_fit'] * 100:6.3f}% "
                     f"steps={r['steps_used']}",
                     flush=True,
                 )
@@ -486,11 +524,12 @@ def main(argv: list[str] | None = None) -> int:
     # closure comparison (Couette is the discriminator: it exercises u_w)
     closure_rows = []
     for closure in ("linear", "none"):
-        r = run_case(ny=33 if not args.quick else 17, mode="couette", closure=closure,
-                     steady_tol=tol)
+        r = run_case(
+            ny=33 if not args.quick else 17, mode="couette", closure=closure, steady_tol=tol
+        )
         closure_rows.append(r)
         print(
-            f"couette    antibb   closure={closure:6s} err={r['err_delta0']*100:7.3f}% "
+            f"couette    antibb   closure={closure:6s} err={r['err_delta0'] * 100:7.3f}% "
             f"wall_ux={r['wall_node_ux']:.5f} (target {UWALL})",
             flush=True,
         )

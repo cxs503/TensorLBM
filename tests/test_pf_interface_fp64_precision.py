@@ -23,8 +23,7 @@ def test_interface_source_vjp(density, speed, chemical):
     gx = (0.03 * scale).requires_grad_()
     gy = (-0.02 * scale).requires_grad_()
     dphi = torch.stack(
-        [scale * (0.03 * x - 0.02 * y + 0.001 * x**3 - 0.002 * y**3)
-         for x, y in st.C.tolist()]
+        [scale * (0.03 * x - 0.02 * y + 0.001 * x**3 - 0.002 * y**3) for x, y in st.C.tolist()]
     ).requires_grad_()
     out = interface_term_from_velocity(st, dphi, mu, (ux, uy), (gx, gy), density, 1.0)
     v = torch.cos(torch.arange(out.numel(), dtype=out.dtype).reshape(out.shape) * 0.37)

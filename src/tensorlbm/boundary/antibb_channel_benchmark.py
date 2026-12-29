@@ -15,7 +15,7 @@ This module provides a minimal, self-contained D2Q9 BGK solver with
 plus the exact analytic references (plane Poiseuille, plane Couette) and the
 error metrics used by the verification study
 (``docs/antibb_wetnode_verification_20261113.md``,
-``scripts/run_antibb_wetnode_verification.py``, ``tests/test_antibb_wetnode.py``).
+``benchmarks/cross_validation/antibb_wetnode_m29704/tools/run_antibb_wetnode_verification.py``, ``tests/test_antibb_wetnode.py``).
 
 The solver is deliberately small (a few thousand lattice cells) so the whole
 verification study runs in seconds on one core.  It is a *verification*
