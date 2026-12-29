@@ -1,0 +1,344 @@
+{
+  "schema": "suboff-accuracy/x55-normalization-provenance/v1",
+  "canonical_normalization": {
+    "formula": "C_T = R_T / (0.5 * rho * V^2 * S_analytic_bare_hull)",
+    "analytic_area_m2": 5.991554691192238,
+    "length_m": 4.356,
+    "source": "independent derivative-free frustum integration with Richardson extrapolation"
+  },
+  "inputs": [
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+      "sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414"
+    },
+    {
+      "path": "docs/suboff_accuracy/X01_geometry_fidelity.json",
+      "sha256": "3f12845372adc1555c990e5a8bf780155892558397d324806f9d94df17917112"
+    },
+    {
+      "path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+      "sha256": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63"
+    },
+    {
+      "path": "tools/suboff_accuracy/x48_fast_force_ct.py",
+      "sha256": "954257f7883074ea2979c2dd6cd42a16f6907ac68f6a6ed7abd8f188fa8617f9"
+    }
+  ],
+  "integration": {
+    "length_m": 4.356,
+    "samples_coarse": 100001,
+    "samples_fine": 200001,
+    "frustum_coarse_m2": 5.991554674715083,
+    "frustum_fine_m2": 5.9915546870729495,
+    "analytic_richardson_m2": 5.991554691192238,
+    "production_helper_m2": 5.991554683620843,
+    "production_relative_difference": 1.2636778693840033e-09
+  },
+  "x01_area_m2": 5.991554691526388,
+  "conventions": {
+    "analytic_bare_hull_m2": 5.991554691192238,
+    "experimental_wsa_m2": 5.998,
+    "pi_dl_solver_radius_m2": 6.955763269708958,
+    "pi_dl_darpa_diameter_m2": 6.951867020310866,
+    "l_squared_m2": 18.974736,
+    "wsa_excess_over_analytic_pct": 0.10757322831813632,
+    "ct_wsa_relative_bias_pct": -0.10745763267359099,
+    "ct_correction_increase_pct": 0.10757322831813632
+  },
+  "x48_source_claims_protocol_basis": true,
+  "x48_cases": [
+    {
+      "name": "L12_uniform",
+      "hull_length_lu": 12.0,
+      "recorded_area_lu2": 45.5190522808855,
+      "expected_experimental_wsa_lu2": 45.5190522808855,
+      "expected_analytic_area_lu2": 45.47013858488901,
+      "area_matches_experimental_wsa": true,
+      "area_matches_analytic": false,
+      "experimental_wsa_relative_error": 0.0,
+      "analytic_relative_error": 0.0010757322831812287,
+      "ct_over_cd_identity_relative_error": 0.0,
+      "ct_tail_recorded": 4.2782623421182056,
+      "ct_tail_analytic_basis": 4.282864607035541,
+      "ct_correction_increase_pct": 0.10757322831813632,
+      "ct_recorded_relative_bias_pct": -0.10745763267359099,
+      "claims_protocol_basis": true,
+      "ct_normalization": "C_T = fx / (0.5 * rho0 * u_in^2 * S_WSA); S_WSA uses the frozen experimental area"
+    },
+    {
+      "name": "L12_rest",
+      "hull_length_lu": 12.0,
+      "recorded_area_lu2": 45.5190522808855,
+      "expected_experimental_wsa_lu2": 45.5190522808855,
+      "expected_analytic_area_lu2": 45.47013858488901,
+      "area_matches_experimental_wsa": true,
+      "area_matches_analytic": false,
+      "experimental_wsa_relative_error": 0.0,
+      "analytic_relative_error": 0.0010757322831812287,
+      "ct_over_cd_identity_relative_error": 1.9147051187553183e-16,
+      "ct_tail_recorded": 4.2619568681456315,
+      "ct_tail_analytic_basis": 4.266541592738222,
+      "ct_correction_increase_pct": 0.10757322831813632,
+      "ct_recorded_relative_bias_pct": -0.10745763267359099,
+      "claims_protocol_basis": true,
+      "ct_normalization": "C_T = fx / (0.5 * rho0 * u_in^2 * S_WSA); S_WSA uses the frozen experimental area"
+    },
+    {
+      "name": "L20_uniform",
+      "hull_length_lu": 20.0,
+      "recorded_area_lu2": 126.4418118913486,
+      "expected_experimental_wsa_lu2": 126.4418118913486,
+      "expected_analytic_area_lu2": 126.30594051358058,
+      "area_matches_experimental_wsa": true,
+      "area_matches_analytic": false,
+      "experimental_wsa_relative_error": 0.0,
+      "analytic_relative_error": 0.0010757322831812287,
+      "ct_over_cd_identity_relative_error": 1.9147051187553185e-16,
+      "ct_tail_recorded": 2.3186087300046676,
+      "ct_tail_analytic_basis": 2.3211029322676,
+      "ct_correction_increase_pct": 0.10757322831813632,
+      "ct_recorded_relative_bias_pct": -0.10745763267359099,
+      "claims_protocol_basis": true,
+      "ct_normalization": "C_T = fx / (0.5 * rho0 * u_in^2 * S_WSA); S_WSA uses the frozen experimental area"
+    },
+    {
+      "name": "L20_rest",
+      "hull_length_lu": 20.0,
+      "recorded_area_lu2": 126.4418118913486,
+      "expected_experimental_wsa_lu2": 126.4418118913486,
+      "expected_analytic_area_lu2": 126.30594051358058,
+      "area_matches_experimental_wsa": true,
+      "area_matches_analytic": false,
+      "experimental_wsa_relative_error": 0.0,
+      "analytic_relative_error": 0.0010757322831812287,
+      "ct_over_cd_identity_relative_error": 0.0,
+      "ct_tail_recorded": 2.2918253626252914,
+      "ct_tail_analytic_basis": 2.294290753155281,
+      "ct_correction_increase_pct": 0.10757322831813632,
+      "ct_recorded_relative_bias_pct": -0.10745763267357988,
+      "claims_protocol_basis": true,
+      "ct_normalization": "C_T = fx / (0.5 * rho0 * u_in^2 * S_WSA); S_WSA uses the frozen experimental area"
+    }
+  ],
+  "benchmark_runs": [
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "hull_length_lu": 40.0,
+      "reference_area_convention": "analytic bare hull (refs_lock)",
+      "benchmark_meta_wsa_m2": 5.998,
+      "recorded_reference_area_lu2": 505.2237614158821,
+      "expected_analytic_area_lu2": 505.2237620543223,
+      "expected_experimental_wsa_lu2": 505.7672475653944,
+      "analytic_relative_error": 1.2636781177925517e-09,
+      "experimental_wsa_relative_error": 0.001074577589056016,
+      "uses_analytic_area": true,
+      "uses_experimental_wsa": false
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "hull_length_lu": 30.0,
+      "reference_area_convention": "analytic bare hull (refs_lock)",
+      "benchmark_meta_wsa_m2": 5.998,
+      "recorded_reference_area_lu2": 284.1883657964337,
+      "expected_analytic_area_lu2": 284.18836615555625,
+      "expected_experimental_wsa_lu2": 284.4940767555343,
+      "analytic_relative_error": 1.2636779302735979e-09,
+      "experimental_wsa_relative_error": 0.0010745775890558162,
+      "uses_analytic_area": true,
+      "uses_experimental_wsa": false
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "hull_length_lu": 40.0,
+      "reference_area_convention": "analytic bare hull (refs_lock)",
+      "benchmark_meta_wsa_m2": 5.998,
+      "recorded_reference_area_lu2": 505.2237614158821,
+      "expected_analytic_area_lu2": 505.2237620543223,
+      "expected_experimental_wsa_lu2": 505.7672475653944,
+      "analytic_relative_error": 1.2636781177925517e-09,
+      "experimental_wsa_relative_error": 0.001074577589056016,
+      "uses_analytic_area": true,
+      "uses_experimental_wsa": false
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "hull_length_lu": 40.0,
+      "reference_area_convention": "analytic bare hull (refs_lock)",
+      "benchmark_meta_wsa_m2": 5.998,
+      "recorded_reference_area_lu2": 505.2237614158821,
+      "expected_analytic_area_lu2": 505.2237620543223,
+      "expected_experimental_wsa_lu2": 505.7672475653944,
+      "analytic_relative_error": 1.2636781177925517e-09,
+      "experimental_wsa_relative_error": 0.001074577589056016,
+      "uses_analytic_area": true,
+      "uses_experimental_wsa": false
+    }
+  ],
+  "hypothesis_checks": [
+    {
+      "name": "independent_area_matches_x01",
+      "pass": true,
+      "actual": 5.991554691192238,
+      "expected": 5.991554691526388
+    },
+    {
+      "name": "production_helper_crosscheck",
+      "pass": true,
+      "actual": 1.2636778693840033e-09,
+      "expected": 0.0
+    },
+    {
+      "name": "L12_uniform:area_matches_case_wsa",
+      "pass": true,
+      "actual": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "L12_uniform:ct_cd_identity",
+      "pass": true,
+      "actual": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "L12_rest:area_matches_case_wsa",
+      "pass": true,
+      "actual": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "L12_rest:ct_cd_identity",
+      "pass": true,
+      "actual": 1.9147051187553183e-16,
+      "expected": 0.0
+    },
+    {
+      "name": "L20_uniform:area_matches_case_wsa",
+      "pass": true,
+      "actual": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "L20_uniform:ct_cd_identity",
+      "pass": true,
+      "actual": 1.9147051187553185e-16,
+      "expected": 0.0
+    },
+    {
+      "name": "L20_rest:area_matches_case_wsa",
+      "pass": true,
+      "actual": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "L20_rest:ct_cd_identity",
+      "pass": true,
+      "actual": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json:reference_area_matches_analytic",
+      "pass": true,
+      "actual": 1.2636781177925517e-09,
+      "expected": 0.0
+    },
+    {
+      "name": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json:reference_area_matches_analytic",
+      "pass": true,
+      "actual": 1.2636779302735979e-09,
+      "expected": 0.0
+    },
+    {
+      "name": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json:reference_area_matches_analytic",
+      "pass": true,
+      "actual": 1.2636781177925517e-09,
+      "expected": 0.0
+    },
+    {
+      "name": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json:reference_area_matches_analytic",
+      "pass": true,
+      "actual": 1.2636781177925517e-09,
+      "expected": 0.0
+    }
+  ],
+  "compliance_checks": [
+    {
+      "name": "x48_cases_use_canonical_analytic_area",
+      "pass": false,
+      "actual": 0,
+      "expected": 4
+    },
+    {
+      "name": "benchmark_runs_use_canonical_analytic_area",
+      "pass": true,
+      "actual": 4,
+      "expected": 4
+    }
+  ],
+  "findings": [
+    {
+      "id": "X55-F1",
+      "severity": "major",
+      "blocking": true,
+      "scope": "X48 four force-history cases",
+      "finding": "X48 labels its WSA-normalized coefficients as protocol-basis C_T, but the frozen protocol/SP0 and all four raw benchmark runs use the analytic bare-hull area.",
+      "evidence": {
+        "x48_cases_using_experimental_wsa": 4,
+        "x48_cases_using_analytic_area": 0,
+        "ct_correction_increase_pct": 0.10757322831813632,
+        "ct_recorded_relative_bias_pct": -0.10745763267359099
+      },
+      "remediation": "Relabel X48 coefficients as experimental-WSA diagnostics or recompute them with the analytic bare-hull area before any protocol comparison."
+    },
+    {
+      "id": "X55-N1",
+      "severity": "note",
+      "blocking": false,
+      "scope": "four raw benchmark runs",
+      "finding": "benchmark_meta.wsa_m2 remains 5.998 m2 while configuration.reference_area_convention and result.reference_area use the analytic area; downstream consumers must use result.reference_area.",
+      "evidence": {
+        "runs_with_analytic_reference_area": 4,
+        "runs_with_wsa_metadata": 4
+      },
+      "remediation": "Document the metadata field as experimental reference data, not solver normalization."
+    }
+  ],
+  "summary": {
+    "analytic_area_m2": 5.991554691192238,
+    "analytic_vs_x01_relative_error": 5.5770098761467637e-11,
+    "wsa_area_excess_pct": 0.10757322831813632,
+    "ct_correction_increase_pct": 0.10757322831813632,
+    "ct_recorded_relative_bias_pct": -0.10745763267359099,
+    "x48_cases": 4,
+    "x48_cases_using_experimental_wsa": 4,
+    "x48_cases_using_analytic_area": 0,
+    "benchmark_runs": 4,
+    "benchmark_runs_using_analytic_area": 4,
+    "hypothesis_checks_passed": 14,
+    "hypothesis_checks_total": 14,
+    "blocking_findings": 1,
+    "gate_pass": false
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "stationarity_assessed": false,
+    "physical_accuracy_claim": false,
+    "note": "Area provenance and coefficient conversion only; no C_T accuracy or stationarity claim."
+  }
+}
