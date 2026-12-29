@@ -12,22 +12,26 @@
     "src/tensorlbm/gemm_collision.py",
     "src/tensorlbm/kernels/sme_f64_gemm.py",
     "src/tensorlbm/kernels/sme_f64_gemm.c",
-    "tests/test_sme_f64_gemm.py"
+    "tests/test_sme_f64_gemm.py",
+    "tools/review_sme_gemm.py"
   ],
   "config": [],
   "documentation": [
     "docs/gemm_sme.md",
-    "benchmarks/sme_f64_gemm_cpu_history/README.md"
+    "benchmarks/sme_f64_gemm_cpu_history/README.md",
+    "docs/gemm_sme_cross_model_review.md"
   ],
   "reference_files": [],
   "results": [
     "docs/evidence/gemm_sme/equivalence.json",
     "docs/evidence/gemm_sme/microbenchmark.json",
-    "docs/evidence/gemm_sme/application.json"
+    "docs/evidence/gemm_sme/application.json",
+    "docs/evidence/gemm_sme/review_evidence_recompute.json"
   ],
   "evidence": [
     "docs/evidence/gemm_sme/ledger.json",
     "docs/evidence/gemm_sme/site_gate.json",
-    "docs/architecture/migrations/m35916-sme-evidence-ownership-2026-12-29.json"
+    "docs/architecture/migrations/m35916-sme-evidence-ownership-2026-12-29.json",
+    "docs/evidence/gemm_sme/review_remote.json"
   ]
 }

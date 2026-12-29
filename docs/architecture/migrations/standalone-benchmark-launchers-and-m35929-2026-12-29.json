@@ -440,5 +440,38 @@
       ]
     },
     "scientific_scope": "SP0 is an analysis of existing assets. AMR adds short-run diagnostics. The BF16 Arm native campaign and full-grid scientific acceptance have no pass claim."
+  },
+  "concurrent_sme_f64_review_intake": {
+    "pr": 3992,
+    "main_commit": "4a93c995ee9d45364f537a657c647653403036bc",
+    "main_tree": "fe5471b7b5e250ea554cd5a3a6ff46d606f819a4",
+    "benchmark_owner": "campaign:sme_f64_gemm_cpu_history",
+    "original_assets": [
+      {
+        "old_path": "docs/evidence/gemm_sme/review_evidence_recompute.json",
+        "new_path": "docs/evidence/gemm_sme/review_evidence_recompute.json",
+        "original_sha256": "46fb29bfcbbe19c6b9ceaaee887a1d03f95c12f17372be0bce539c13f1f49934",
+        "original_git_blob": "87a99f4e016e2419b093ab6be56ac4cd1e267d8c"
+      },
+      {
+        "old_path": "docs/evidence/gemm_sme/review_remote.json",
+        "new_path": "docs/evidence/gemm_sme/review_remote.json",
+        "original_sha256": "6bd6742f49cab510baa1eacd93724d9242d7c04508034824d08b3ef70098d5c3",
+        "original_git_blob": "1d10e358d7fbbc2fb582ddc14a57c3f51f043309"
+      },
+      {
+        "old_path": "docs/gemm_sme_cross_model_review.md",
+        "new_path": "docs/gemm_sme_cross_model_review.md",
+        "original_sha256": "dae8203ae554cb5390acd12812ccaed77f0f20af5faa1c98018bd071bea514c1",
+        "original_git_blob": "dd50737b10241b430b3fdf6e4bd027c1689dd149"
+      },
+      {
+        "old_path": "tools/review_sme_gemm.py",
+        "new_path": "tools/review_sme_gemm.py",
+        "original_sha256": "dd80410a3eb1f833ba0b14041253a9bbd585a32f27934136e1bea90804f40b53",
+        "original_git_blob": "741e7ad05dbf881d58734b8c4feace3ab79293cf"
+      }
+    ],
+    "scope": "Archived result recompute and queue-blocked native rerun. Historical application speed ratio remains below acceptance."
   }
 }

@@ -1,0 +1,56 @@
+{
+  "remote_rerun": {
+    "status": "BLOCKED",
+    "reason": "remote queue unavailable: the shared HPC queue reported its node limit exceeded (runningNodes 927/512 at first check, 422 running + 462 pending jobs), and both re-run jobs remained PENDING for their full wait deadlines (69 min each) before being killed by the lease guard",
+    "attempts": [
+      {
+        "job_id": "rvsme1_eq_1",
+        "cpus": 16,
+        "timeout_s": 999,
+        "remote_job_id": "2805838",
+        "outcome": "killed after 1560 s PENDING (queue limit exceeded)",
+        "rc": null
+      },
+      {
+        "job_id": "rvsme1_mb_1",
+        "cpus": 256,
+        "timeout_s": 999,
+        "remote_job_id": "2805865",
+        "outcome": "killed after 1564 s PENDING (queue limit exceeded)",
+        "rc": null
+      },
+      {
+        "job_id": "rvsme1_eq_2",
+        "cpus": 16,
+        "timeout_s": 3600,
+        "remote_job_id": "2806539",
+        "outcome": "killed after 4166 s PENDING (queue limit exceeded)",
+        "rc": null
+      },
+      {
+        "job_id": "rvsme1_mb_2",
+        "cpus": 256,
+        "timeout_s": 3600,
+        "remote_job_id": "2806542",
+        "outcome": "killed after 4136 s PENDING (queue limit exceeded)",
+        "rc": null
+      }
+    ],
+    "queue_evidence": {
+      "running_jobs_count": 422,
+      "pending_jobs_count": 462,
+      "queue_node_limit": "shared HPC queue runningNodes 927/512 (over limit)",
+      "main_state_reason": "The queue limit has been exceeded"
+    },
+    "stage_prepared": true,
+    "stage_contents": "repo at PR #3973 head (src/, benchmarks/, tests/, pyproject.toml) + run_eq.sh (14-case equivalence) + run_mb.sh (microbenchmark --threads 8 16 256)",
+    "note": "The remote lane (tunnel, token, staging) was functional; the block is queue-level congestion, not a tunnel or staging failure. The committed evidence (equivalence.json, microbenchmark.json, application.json, ledger.json) is internally consistent and was fully recomputed in review_evidence_recompute.json; the remote reproduction is not required for the other seven judgments."
+  },
+  "container_rerun": {
+    "status": "PASSED",
+    "job_id": "cj16804",
+    "rc": 0,
+    "result": "6 passed, 8 skipped in 4.62s (SME-required tests skipped on a non-SME container; fallback path covered by the 6 non-SME tests)",
+    "note": "matches the PR's container validation claim (61 passed, 8 skipped across the broader GEMM suite)"
+  }
+}
