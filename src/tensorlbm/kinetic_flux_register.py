@@ -12,6 +12,8 @@ from dataclasses import dataclass
 
 import torch
 
+from .reflux_accuracy import RefluxAccuracy, assess_reflux_accuracy
+
 
 def _lattice_velocities(q: int, device: torch.device) -> torch.Tensor:
     if q == 19:
@@ -81,6 +83,7 @@ class FaceLocalRefluxReport:
     corrected_links: int
     limited_directions: int
     maximum_applied_correction_fraction: float
+    accuracy: RefluxAccuracy | None = None
 
     @property
     def mass_residual(self) -> float:
@@ -169,10 +172,11 @@ def _apply_population_total(
     requested: torch.Tensor,
     *,
     maximum_correction_fraction: float,
-) -> tuple[torch.Tensor, torch.Tensor, int, int, float]:
+) -> tuple[torch.Tensor, torch.Tensor, int, int, float, torch.Tensor]:
     """Apply a bounded requested total per direction on interface links."""
     q = populations.shape[0]
     applied = torch.zeros_like(requested)
+    correction_inventory = torch.zeros_like(requested)
     limited = 0
     corrected_links = 0
     maximum_applied_fraction = 0.0
@@ -185,6 +189,7 @@ def _apply_population_total(
         values = populations[direction, selected]
         values64 = values.to(torch.float64)
         inventory = values64.sum()
+        correction_inventory[direction] = values64.abs().sum()
         desired = requested[direction]
         factor = desired / inventory.clamp_min(1e-30)
         limited_factor = factor.clamp(
@@ -208,6 +213,7 @@ def _apply_population_total(
         corrected_links,
         limited,
         maximum_applied_fraction,
+        correction_inventory,
     )
 
 
@@ -368,6 +374,7 @@ def apply_face_local_reflux(
         corrected_links,
         limited,
         maximum_applied_fraction,
+        correction_inventory,
     ) = _apply_population_total(
         coarse_populations,
         correction_mask,
@@ -375,6 +382,11 @@ def apply_face_local_reflux(
         maximum_correction_fraction=maximum_correction_fraction,
     )
     residual = requested - applied
+    accuracy = assess_reflux_accuracy(
+        (coarse_transfer.outgoing, coarse_transfer.incoming,
+         fine_transfer.outgoing, fine_transfer.incoming),
+        raw_mismatch, applied, correction_inventory, c, limited,
+    )
     return corrected, FaceLocalRefluxReport(
         raw_mismatch,
         requested,
@@ -383,6 +395,7 @@ def apply_face_local_reflux(
         corrected_links,
         limited,
         maximum_applied_fraction,
+        accuracy,
     )
 
 
