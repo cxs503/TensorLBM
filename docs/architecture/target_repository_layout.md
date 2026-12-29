@@ -1531,3 +1531,5 @@ The [concurrent GEMM and node evidence ledger](migrations/concurrent-gemm-stabil
 The [X11 compatibility and T12 evidence ledger](migrations/x11-compatibility-and-t12-evidence-2026-12-30.json) records both X11 tool revisions, the preserved X56 caller and CLI contracts, and the original T12 replication evidence.
 
 The [source-conflict and inverse-audit ledger](migrations/concurrent-source-conflicts-and-inverse-evidence-2026-12-30.json) records the main source objects retained during the merge and the exact published files used by the inverse-scaling case.
+
+The [AD step Schema placement ledger](migrations/ad-step-schema-placement-2026-12-30.json) records the case-owned Schema, its unchanged Git object and the published command and evidence paths for the original microbenchmark.
