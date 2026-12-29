@@ -1,0 +1,679 @@
+{
+  "baseline": {
+    "x62": {
+      "errors": [],
+      "n_independent_checks": 37,
+      "n_raw_checks": 18,
+      "n_records": 9,
+      "ok": true
+    },
+    "x87": {
+      "errors": [],
+      "n_differences": 0,
+      "n_independent_checks": 38,
+      "ok": true
+    }
+  },
+  "generated_utc": "2026-12-29T19:40:57.837238+00:00",
+  "limitations": [
+    "The audit and implementation share one executor and working-tree context; no second model or executor independently reproduced it.",
+    "X87 proves exact semantic equality to a fresh X07 build from anchored inputs, not the physical correctness of X07 or its source evidence.",
+    "In an archive without Git metadata, a valid-looking source_commit cannot be rebound to the original commit and is only format-checked.",
+    "No solver, resistance, stationarity, grid-convergence, or hardware-ranking claim is made.",
+    "The full repository test suite and remote compute were not run."
+  ],
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "wall_s": 4.505363341420889
+  },
+  "results": [
+    {
+      "category": "claim",
+      "id": "physical_validation_true",
+      "path": [
+        "physical_validation"
+      ],
+      "value": true,
+      "wall_s": 0.16624697297811508,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /physical_validation: True != False",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "claim",
+      "id": "cfd_validation_true",
+      "path": [
+        "cfd_validation"
+      ],
+      "value": true,
+      "wall_s": 0.1653248369693756,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /cfd_validation: True != False",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "claim",
+      "id": "status_false_pass",
+      "path": [
+        "status"
+      ],
+      "value": "pointer_audit_passed_no_new_cfd",
+      "wall_s": 0.16297104954719543,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /status: 'pointer_audit_passed_no_new_cfd' != 'audit_completed_with_source_rounding_mismatches'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "identity",
+      "id": "schema_relabel",
+      "path": [
+        "schema"
+      ],
+      "value": "tampered-schema",
+      "wall_s": 0.16488581895828247,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /schema: 'tampered-schema' != 'suboff-accuracy-x07-throughput-ledger/v1'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "identity",
+      "id": "source_commit_relabel",
+      "path": [
+        "source_commit"
+      ],
+      "value": "0000000000000000000000000000000000000000",
+      "wall_s": 0.1661079004406929,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /source_commit: '0000000000000000000000000000000000000000' != '4c6f2a03bb8100fcb0924c24ce47fe2e69a3839c'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "claim",
+      "id": "stationarity_claim",
+      "path": [
+        "stationarity"
+      ],
+      "value": "stationary",
+      "wall_s": 0.16577254980802536,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /stationarity: 'stationary' != 'not_applicable_no_solver_run'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "claim",
+      "id": "ct_normalization_claim",
+      "path": [
+        "ct_normalization"
+      ],
+      "value": "wet_surface",
+      "wall_s": 0.16554073244333267,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /ct_normalization: 'wet_surface' != 'not_applicable_no_force_or_resistance_result'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "scope",
+      "id": "interpretation_limits_drop",
+      "path": [
+        "interpretation_limits"
+      ],
+      "value": [],
+      "wall_s": 0.16674914211034775,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /interpretation_limits: length 0 != 6",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "input",
+      "id": "inputs_analysis_relabel",
+      "path": [
+        "inputs",
+        "analysis"
+      ],
+      "value": "tampered.json",
+      "wall_s": 0.1663856916129589,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /inputs/analysis: 'tampered.json' != 'docs/suboff_accuracy/SP0_analysis.json'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "input",
+      "id": "inputs_analysis_hash_relabel",
+      "path": [
+        "inputs",
+        "analysis_sha256"
+      ],
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "wall_s": 0.16452232003211975,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /inputs/analysis_sha256: '0000000000000000000000000000000000000000000000000000000000000000' != 'b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "input",
+      "id": "inputs_scaling_threshold_relabel",
+      "path": [
+        "inputs",
+        "scaling_source_delta_threshold"
+      ],
+      "value": 1.0,
+      "wall_s": 0.1648177094757557,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /inputs/scaling_source_delta_threshold: 1.0 != 5e-05",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "record",
+      "id": "run_id_relabel",
+      "path": [
+        "records",
+        0,
+        "run_id"
+      ],
+      "value": "tampered-run",
+      "wall_s": 0.16326724737882614,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /records/0/run_id: 'tampered-run' != 'benchmark_g1_8threads'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "record",
+      "id": "measurement_kind_upgrade",
+      "path": [
+        "records",
+        2,
+        "measurement_kind"
+      ],
+      "value": "measured",
+      "wall_s": 0.16279589757323265,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /records/2/measurement_kind: 'measured' != 'extrapolated'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "raw_check",
+      "id": "raw_value_relabel",
+      "path": [
+        "records",
+        0,
+        "raw_checks",
+        0,
+        "raw_value"
+      ],
+      "value": 999,
+      "wall_s": 0.16507504880428314,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /records/0/raw_checks/0/raw_value: 999 != 1200",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "projection",
+      "id": "cell_steps_claim",
+      "path": [
+        "records",
+        0,
+        "projection",
+        "cell_steps_per_s"
+      ],
+      "value": 1.0,
+      "wall_s": 0.16480814293026924,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /records/0/projection/cell_steps_per_s: type float != NoneType",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "arithmetic",
+      "id": "arithmetic_threshold_relabel",
+      "path": [
+        "records",
+        0,
+        "arithmetic",
+        "threshold"
+      ],
+      "value": 1.0,
+      "wall_s": 0.16400665044784546,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /records/0/arithmetic/threshold: 1.0 != 1e-12",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "arithmetic",
+      "id": "arithmetic_error_claim",
+      "path": [
+        "records",
+        0,
+        "arithmetic",
+        "error"
+      ],
+      "value": "tampered",
+      "wall_s": 0.16702422872185707,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /records/0/arithmetic/error: type str != NoneType",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "scaling",
+      "id": "scaling_passed_false",
+      "path": [
+        "scaling_groups",
+        0,
+        "passed"
+      ],
+      "value": false,
+      "wall_s": 0.17088616266846657,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /scaling_groups/0/passed: False != True",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "scaling",
+      "id": "scaling_name_relabel",
+      "path": [
+        "scaling_groups",
+        0,
+        "name"
+      ],
+      "value": "tampered-scaling",
+      "wall_s": 0.16771388798952103,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /scaling_groups/0/name: 'tampered-scaling' != 'fast_path_l240_slow_batch_1_to_2_nodes'",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "scaling",
+      "id": "scaling_process_ratio_relabel",
+      "path": [
+        "scaling_groups",
+        0,
+        "process_ratio"
+      ],
+      "value": 3.0,
+      "wall_s": 0.16816705092787743,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /scaling_groups/0/process_ratio: 3.0 != 2.0",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "scaling",
+      "id": "scaling_threshold_relabel",
+      "path": [
+        "scaling_groups",
+        0,
+        "threshold"
+      ],
+      "value": 1.0,
+      "wall_s": 0.16772587969899178,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /scaling_groups/0/threshold: 1.0 != 5e-05",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "scaling",
+      "id": "scaling_absolute_delta_relabel",
+      "path": [
+        "scaling_groups",
+        0,
+        "absolute_delta",
+        "speedup"
+      ],
+      "value": 0.0,
+      "wall_s": 0.16495982185006142,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /scaling_groups/0/absolute_delta/speedup: 0.0 != 4.588401601735015e-05",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "extra_field",
+      "id": "summary_extra",
+      "path": [
+        "summary",
+        "tampered"
+      ],
+      "value": true,
+      "wall_s": 0.16581308096647263,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /summary/tampered: unexpected field",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "extra_field",
+      "id": "record_extra",
+      "path": [
+        "records",
+        0,
+        "tampered"
+      ],
+      "value": true,
+      "wall_s": 0.1631205901503563,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /records/0/tampered: unexpected field",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "extra_field",
+      "id": "top_extra",
+      "path": [
+        "tampered"
+      ],
+      "value": true,
+      "wall_s": 0.16432547941803932,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "fresh-build mismatch: /tampered: unexpected field",
+        "n_differences": 1,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "timestamp",
+      "id": "generated_utc_invalid",
+      "path": [
+        "generated_utc"
+      ],
+      "value": "not-a-timestamp",
+      "wall_s": 0.1673671007156372,
+      "x62": {
+        "false_accept": true,
+        "first_error": null,
+        "n_independent_checks": 37,
+        "ok": true
+      },
+      "x87": {
+        "first_error": "generated_utc must be a timezone-aware ISO timestamp",
+        "n_differences": 0,
+        "n_independent_checks": 38,
+        "ok": false,
+        "rejected": true
+      }
+    }
+  ],
+  "reviewed_artifacts": {
+    "x07_markdown": {
+      "path": "docs/suboff_accuracy/X07_throughput_table.md",
+      "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+    },
+    "x07_report": {
+      "path": "docs/suboff_accuracy/X07_throughput_table.json",
+      "sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b"
+    },
+    "x62_manifest": {
+      "path": "docs/suboff_accuracy/X62_x07_input_manifest.json",
+      "sha256": "953157e914d1823b5c2bef2087888e305ff9ae6731d6cc31352aff2b27607d96"
+    },
+    "x62_tool": {
+      "path": "tools/suboff_accuracy/x62_x07_mutation_audit.py",
+      "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+    }
+  },
+  "schema": "suboff-accuracy-x87-x62-report-semantic-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "n_mutations": 26,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "source_commit": "b0d237dd74057e382954d3aff51783642ebe5510",
+  "summary": {
+    "n_mutations": 26,
+    "n_x62_false_accept": 26,
+    "n_x62_rejected": 0,
+    "n_x87_rejected": 26,
+    "thresholds_passed": true,
+    "x62_false_accept_rate": 1.0
+  },
+  "thresholds": {
+    "baseline_x62_must_pass": true,
+    "baseline_x87_must_pass": true,
+    "minimum_x62_false_accept": 12,
+    "required_x87_rejections": 26
+  }
+}
