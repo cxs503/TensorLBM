@@ -1,0 +1,48 @@
+{
+ "schema": "tensorlbm.site_gate.v1",
+ "base_commit": "f497018c7",
+ "file_count": 10,
+ "all_clean": true,
+ "files": [
+  {
+   "path": "docs/theme_siteadapt_1229_1959_55/REPORT.md",
+   "findings": []
+  },
+  {
+   "path": "docs/theme_siteadapt_1229_1959_55/after.json",
+   "findings": []
+  },
+  {
+   "path": "docs/theme_siteadapt_1229_1959_55/before.json",
+   "findings": []
+  },
+  {
+   "path": "docs/theme_siteadapt_1229_1959_55/pytest_new.json",
+   "findings": []
+  },
+  {
+   "path": "docs/theme_siteadapt_1229_1959_55/pytest_regression.json",
+   "findings": []
+  },
+  {
+   "path": "docs/theme_siteadapt_1229_1959_55/site_gate.json",
+   "findings": []
+  },
+  {
+   "path": "docs/theme_siteadapt_1229_1959_55_prereg.md",
+   "findings": []
+  },
+  {
+   "path": "src/tensorlbm/kernels/small_k_gemm.py",
+   "findings": []
+  },
+  {
+   "path": "tests/test_theme_siteadapt_1229_1959_55_out_contract.py",
+   "findings": []
+  },
+  {
+   "path": "tools/theme_siteadapt_1229_1959_55_out_contract.py",
+   "findings": []
+  }
+ ]
+}

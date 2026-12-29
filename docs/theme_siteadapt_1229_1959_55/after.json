@@ -1,0 +1,202 @@
+{
+ "schema": "tensorlbm.smallk_out_contract.v1",
+ "source_commit": "cac5d2ae7a66f129f038a10e0e556fb3b49723e7",
+ "python_version": "3.11.6",
+ "torch_version": "2.7.1",
+ "seed": 1959,
+ "kernel_available": true,
+ "invalid_cases": [
+  {
+   "case": "float32:out_equals_a",
+   "dtype": "torch.float32",
+   "kind": "out_equals_a",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 6.932179927825928
+  },
+  {
+   "case": "float32:out_equals_x",
+   "dtype": "torch.float32",
+   "kind": "out_equals_x",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 5.180500030517578
+  },
+  {
+   "case": "float32:overlap_a_view",
+   "dtype": "torch.float32",
+   "kind": "overlap_a_view",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 2.858741283416748
+  },
+  {
+   "case": "float32:overlap_x_view",
+   "dtype": "torch.float32",
+   "kind": "overlap_x_view",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 6.989114284515381
+  },
+  {
+   "case": "float32:non_tensor_out",
+   "dtype": "torch.float32",
+   "kind": "non_tensor_out",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": null
+  },
+  {
+   "case": "float32:noncontiguous_out",
+   "dtype": "torch.float32",
+   "kind": "noncontiguous_out",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 2.72491455078125
+  },
+  {
+   "case": "float64:out_equals_a",
+   "dtype": "torch.float64",
+   "kind": "out_equals_a",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 3.3472144780900734
+  },
+  {
+   "case": "float64:out_equals_x",
+   "dtype": "torch.float64",
+   "kind": "out_equals_x",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 3.8136231141923873
+  },
+  {
+   "case": "float64:overlap_a_view",
+   "dtype": "torch.float64",
+   "kind": "overlap_a_view",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 3.427608698318738
+  },
+  {
+   "case": "float64:overlap_x_view",
+   "dtype": "torch.float64",
+   "kind": "overlap_x_view",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 6.590337151241555
+  },
+  {
+   "case": "float64:non_tensor_out",
+   "dtype": "torch.float64",
+   "kind": "non_tensor_out",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": null
+  },
+  {
+   "case": "float64:noncontiguous_out",
+   "dtype": "torch.float64",
+   "kind": "noncontiguous_out",
+   "returned": false,
+   "exception": null,
+   "library_calls": 0,
+   "input_a_unchanged": true,
+   "input_x_unchanged": true,
+   "max_abs_error": 2.8651859718259596
+  }
+ ],
+ "valid_cases": [
+  {
+   "case": "float32:4x4x4",
+   "dtype": "torch.float32",
+   "shape": [
+    4,
+    4,
+    4
+   ],
+   "returned": true,
+   "library_calls": 1,
+   "bitwise_equal": true,
+   "max_abs_error": 0.0
+  },
+  {
+   "case": "float32:19x19x64",
+   "dtype": "torch.float32",
+   "shape": [
+    19,
+    19,
+    64
+   ],
+   "returned": true,
+   "library_calls": 1,
+   "bitwise_equal": true,
+   "max_abs_error": 0.0
+  },
+  {
+   "case": "float64:4x4x4",
+   "dtype": "torch.float64",
+   "shape": [
+    4,
+    4,
+    4
+   ],
+   "returned": true,
+   "library_calls": 1,
+   "bitwise_equal": true,
+   "max_abs_error": 0.0
+  },
+  {
+   "case": "float64:19x19x64",
+   "dtype": "torch.float64",
+   "shape": [
+    19,
+    19,
+    64
+   ],
+   "returned": true,
+   "library_calls": 1,
+   "bitwise_equal": true,
+   "max_abs_error": 0.0
+  }
+ ],
+ "gate": {
+  "expect": "fixed",
+  "passed": true,
+  "invalid_fail_closed": 12,
+  "valid_bitwise_equal": 4
+ }
+}
