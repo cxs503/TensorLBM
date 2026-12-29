@@ -1,0 +1,141 @@
+{
+  "is_performance_measurement": false,
+  "rows": [
+    {
+      "case": "complete_control",
+      "expected_pass": true,
+      "matches_expectation": true,
+      "returncode": 0,
+      "status": "complete",
+      "strict_timing_passed": true,
+      "t2000_basis": "measured"
+    },
+    {
+      "case": "complete_with_extra_steps",
+      "expected_pass": true,
+      "matches_expectation": true,
+      "returncode": 0,
+      "status": "complete",
+      "strict_timing_passed": true,
+      "t2000_basis": "measured"
+    },
+    {
+      "case": "partial_20",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "partial",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_steady"
+    },
+    {
+      "case": "missing_first",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "partial",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_steady"
+    },
+    {
+      "case": "missing_middle",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "invalid",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "duplicate",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "invalid",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "reordered",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "invalid",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "malformed_timestamp",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "invalid",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "nonfinite_nan",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "invalid",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "nonfinite_inf",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "invalid",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "nonpositive_step",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "invalid",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "timestamp_regression",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "invalid",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "empty_present",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "missing",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    },
+    {
+      "case": "absent",
+      "expected_pass": false,
+      "matches_expectation": true,
+      "returncode": 1,
+      "status": "absent",
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean"
+    }
+  ],
+  "schema": "theme-siteadapt-1229-2148-36-timing-matrix/v1",
+  "source_sres": "docs/evidence/mn_r3/sres_mnr3a_p2.json",
+  "summary": {
+    "all_match": true,
+    "invalid_cases": 12,
+    "invalid_rejected": 12,
+    "total": 14,
+    "valid_accepted": 2,
+    "valid_controls": 2
+  }
+}

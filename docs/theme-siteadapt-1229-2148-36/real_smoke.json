@@ -1,0 +1,39 @@
+{
+  "case": {
+    "L": 12.0,
+    "nodes": 1,
+    "p_local": 1,
+    "shape": [
+      25,
+      25,
+      72
+    ],
+    "steps": 4,
+    "threads": 1
+  },
+  "commands": [
+    "PYTHONPATH=$PWD/src bash examples/suboff_multinode_ladder.sh --nodes 1 --p-local 1 --threads 1 --L 12 --steps 4 --warm 0 --tag timing_smoke --out-dir <temporary-output> --no-probe -- python -m tensorlbm.suboff_fast_dist",
+    "PYTHONPATH=$PWD/src python3 examples/suboff_multinode_fast/analyse_ladder.py --fetch <temporary-output> --out <temporary-analysis> --job-id timing_smoke --tag timing_smoke --nodes 1 --cpus-per-node 1 --ref-ms 0 --ref-batch slow --strict-timing"
+  ],
+  "hashes": {
+    "sres_timing_smoke.json": "6013465bf821a4d0b1e9b057616d2083bdb2ea8766bf91302e8ff34b06e79e55",
+    "timed_timing_smoke.log": "df4effe36c212a1c1d931158a0f0f6518f0c3861547e6619fc42f658ebdadd50"
+  },
+  "is_performance_measurement": false,
+  "purpose": "end-to-end pipeline smoke only; four steps cannot establish a 2000-step performance claim",
+  "schema": "theme-siteadapt-1229-2148-36-real-smoke/v1",
+  "solver": {
+    "finite_all": true,
+    "n_ranks": 1,
+    "steps_done": 4
+  },
+  "timing": {
+    "missing_step_count": 1996,
+    "n_fx_lines": 4,
+    "status": "partial",
+    "strict_returncode": 1,
+    "strict_timing_passed": false,
+    "t2000_basis": "extrapolated_from_mean",
+    "t2000_source": "solver_mean"
+  }
+}

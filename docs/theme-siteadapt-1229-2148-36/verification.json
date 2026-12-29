@@ -1,0 +1,127 @@
+{
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 benchmarks/theme-siteadapt-1229-2148-36_timing_provenance_probe.py --output docs/theme-siteadapt-1229-2148-36/before.json",
+      "exit_code": 0,
+      "stage": "legacy reproduction"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 benchmarks/theme-siteadapt-1229-2148-36_timing_provenance_probe.py --output docs/theme-siteadapt-1229-2148-36/after.json",
+      "exit_code": 0,
+      "stage": "fixed non-strict"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 benchmarks/theme-siteadapt-1229-2148-36_timing_provenance_probe.py --strict --output docs/theme-siteadapt-1229-2148-36/after_strict.json",
+      "exit_code": 0,
+      "stage": "probe harness; embedded analyser exit recorded separately"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 benchmarks/theme-siteadapt-1229-2148-36_timing_mutation_matrix.py --output docs/theme-siteadapt-1229-2148-36/mutation_matrix.json",
+      "exit_code": 0,
+      "stage": "mutation matrix"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src pytest -q tests/test_theme_siteadapt_1229_2148_36_timing_provenance.py",
+      "exit_code": 0,
+      "result": {
+        "exit_code": 0,
+        "passed": 29,
+        "seconds": 1.14,
+        "warnings": 1
+      },
+      "stage": "new tests"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1229-1651-07_multinode_smoke.py tests/test_theme-siteadapt-1229-1651-07_multinode_request_audit.py tests/test_theme_siteadapt_1229_2051_87_launcher_contract.py",
+      "exit_code": 0,
+      "result": {
+        "exit_code": 0,
+        "passed": 45,
+        "seconds": 8.64,
+        "warnings": 1
+      },
+      "stage": "related regression tests"
+    }
+  ],
+  "counterexample": {
+    "fixed_missing_step_count": 1980,
+    "fixed_status": "partial",
+    "fixed_t2000_basis": "extrapolated_from_steady",
+    "legacy_t2000_basis": "measured",
+    "sres_steps_done": 2000,
+    "strict_analyser_returncode": 1,
+    "strict_timing_passed": false,
+    "timestamp_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "independent_review": "pending",
+  "mutation_matrix": {
+    "all_match": true,
+    "invalid_cases": 12,
+    "invalid_rejected": 12,
+    "total": 14,
+    "valid_accepted": 2,
+    "valid_controls": 2
+  },
+  "real_smoke": {
+    "case": {
+      "L": 12.0,
+      "nodes": 1,
+      "p_local": 1,
+      "shape": [
+        25,
+        25,
+        72
+      ],
+      "steps": 4,
+      "threads": 1
+    },
+    "commands": [
+      "PYTHONPATH=$PWD/src bash examples/suboff_multinode_ladder.sh --nodes 1 --p-local 1 --threads 1 --L 12 --steps 4 --warm 0 --tag timing_smoke --out-dir <temporary-output> --no-probe -- python -m tensorlbm.suboff_fast_dist",
+      "PYTHONPATH=$PWD/src python3 examples/suboff_multinode_fast/analyse_ladder.py --fetch <temporary-output> --out <temporary-analysis> --job-id timing_smoke --tag timing_smoke --nodes 1 --cpus-per-node 1 --ref-ms 0 --ref-batch slow --strict-timing"
+    ],
+    "hashes": {
+      "sres_timing_smoke.json": "6013465bf821a4d0b1e9b057616d2083bdb2ea8766bf91302e8ff34b06e79e55",
+      "timed_timing_smoke.log": "df4effe36c212a1c1d931158a0f0f6518f0c3861547e6619fc42f658ebdadd50"
+    },
+    "is_performance_measurement": false,
+    "purpose": "end-to-end pipeline smoke only; four steps cannot establish a 2000-step performance claim",
+    "schema": "theme-siteadapt-1229-2148-36-real-smoke/v1",
+    "solver": {
+      "finite_all": true,
+      "n_ranks": 1,
+      "steps_done": 4
+    },
+    "timing": {
+      "missing_step_count": 1996,
+      "n_fx_lines": 4,
+      "status": "partial",
+      "strict_returncode": 1,
+      "strict_timing_passed": false,
+      "t2000_basis": "extrapolated_from_mean",
+      "t2000_source": "solver_mean"
+    }
+  },
+  "remote_jobs": [],
+  "schema": "theme-siteadapt-1229-2148-36-verification/v1"
+}
