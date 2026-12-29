@@ -1,0 +1,48 @@
+{
+ "lane": "X97",
+ "task_key": "theme-suboff-1229-2056-94",
+ "title": "Production wall-law friction delivery map and archived wall-audit inversion (T02 supplement; T11 already covered by X11/X88)",
+ "hypothesis": "The friction stress delivered by the production D3Q19 wall-model path is a deterministic, strongly nonlinear function of the sampled first-cell tangential velocity u_tan/U and of the wall-law Reynolds convention. Around the frozen anchor Re=1.1647e7, log/musker/reichardt deliver C_f=C_f_ITTC when u_tan/U is close to 0.9, with local exponent dlnC_f/dlnu_tan ~ 2. A ~13% local velocity deficit therefore already explains a ~25% friction deficit; no kernel or floor effect is required. Separately, the nested-AMR example family default water viscosity maps the 5.92 kn anchor to Re=1.3213e7 (+13.45%) instead of the frozen 1.1647e7, shifting the target ITTC C_F by about -2.1%.",
+ "predicted_sign": [
+  "delivered C_f increases monotonically with u_tan and decreases monotonically with exchange distance y at fixed u_tan",
+  "at fixed u_tan/U, delivered C_f ordering across laws at y+=O(1e3): musker > log > reichardt > hybrid(=log branch) >> gradient",
+  "archived nested-AMR wall audits carry physical Re 1.3213e7 (drifted), not 1.1647e7",
+  "default nu_water=1.004e-6 gives a lower target C_F than frozen nu_water=1.139e-6 (negative relative shift)"
+ ],
+ "predicted_magnitude": [
+  "anchor (Re=1.1647e7, y=0.5, log, L=120): C_f at u_tan/U=0.90 within 0..+5% of ITTC C_F=0.002922",
+  "local sensitivity dlnC_f/dlnu_tan at the anchor point in [1.9, 2.2]",
+  "C_f(y=1.0)/C_f(y=0.5) at fixed u_tan in [0.93,0.97]",
+  "required u_tan/U window for +-5% delivery at anchor y=0.5, log: half-width <= 0.04",
+  "production inversion vs independent high-precision solver max relative difference <= 1e-9",
+  "archived y_plus_mean reproduced from (u_tau_mean, distance_mean, nu) within 2% relative because a mean of products is compared with a product of means",
+  "at least 8 archived evidence files carry physical Re=1.3213e7"
+ ],
+ "distinguishing_experiment": "Evaluate the exact production _solve_wall_law inversion on a deterministic (law, Re, y, u_tan/U) grid and validate it against an independent high-precision bisection solver and against the archived per-run (y_plus, u_tau, nu) wall diagnostics. This separates 'friction delivery is set by the sampled first-cell velocity through the wall law' (predicted: 2.0 exponent, exact agreement with archive y+ and u_tau) from 'friction delivery is set by the collision viscosity floor or kernel' (alternative: same sampled velocity would give different delivered friction across floors). No solver run is performed, so no causal claim about flow-side u_tan changes is made.",
+ "falsification_condition": [
+  "if the production inversion disagrees with the independent high-precision solver by more than 1e-9 relative on any grid point, the map tool is wrong",
+  "if dlnC_f/dlnu_tan at the anchor lies outside [1.5, 2.6], the predicted sensitivity magnitude is falsified",
+  "if C_f at u_tan/U=0.90 falls outside +-15% of ITTC C_F, the '0.9U delivers anchor friction' prediction is falsified",
+  "if fewer than 8 archived evidence files carry Re=1.3213e7, the Re-drift prevalence prediction is falsified",
+  "if archived y_plus_mean is not reproducible within 2% from recorded (u_tau, distance, nu), the archive diagnostic convention differs from the map and no inversion may be reported"
+ ],
+ "planned_runs": [
+  {
+   "run_id": "x97_container_map",
+   "kind": "container deterministic wall-law inversion, no solver steps"
+  },
+  {
+   "run_id": "x97_archive_inversion",
+   "kind": "container static inversion of archived wall diagnostics"
+  },
+  {
+   "run_id": "x97_re_convention_audit",
+   "kind": "container static scan of archived Re conventions"
+  },
+  {
+   "run_id": "x97_pytest",
+   "kind": "container unit tests"
+  }
+ ],
+ "created_at": "2026-12-29T21:11:12.531222+00:00"
+}
