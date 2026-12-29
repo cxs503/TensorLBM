@@ -1,0 +1,36 @@
+{
+  "schema_version": "tensorlbm.adapp.t13.checks.v1",
+  "commands": [
+    {
+      "command": "python3 -m py_compile benchmarks/theme_adapp_1229_2133_20_ad_step_micro.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 benchmarks/theme_adapp_1229_2133_20_ad_step_micro.py --out docs/theme_adapp_1229_2133_20/baseline.json --git-sha <HEAD>",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 benchmarks/theme_adapp_1229_2133_20_ad_step_micro.py --out docs/theme_adapp_1229_2133_20/results.json --baseline docs/theme_adapp_1229_2133_20/baseline.json --git-sha <HEAD>",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1229_2133_20_ad_step_micro.py tests/test_differentiable_step_equivalence.py tests/test_gemm_step.py",
+      "exit_code": 0,
+      "passed": 93,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "jsonschema.Draft202012Validator.validate(results.json, schema.json)",
+      "exit_code": 0
+    }
+  ],
+  "key_values": {
+    "duration_s": 0.7441238984465599,
+    "max_forward_relative_error": 4.871931445113398e-16,
+    "max_directional_fd_relative_error": 1.4961636501838704e-08,
+    "min_negative_control_relative_difference": 0.008327269540211096,
+    "worst_baseline_ratio": 1.0381166042419516,
+    "peak_rss_mb": 1072.078125
+  }
+}

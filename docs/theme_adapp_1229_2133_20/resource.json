@@ -1,0 +1,13 @@
+{
+  "schema_version": "tensorlbm.adapp.t13.resource.v1",
+  "started_utc": "2026-12-29T21:38:27.278028+00:00",
+  "finished_utc": "2026-12-29T21:45:25.447694+00:00",
+  "wall_seconds": 418.169666,
+  "tool_calls": 75,
+  "tool_call_count_note": "count includes each call inside parallel tool wrappers; final count includes report publication and finish",
+  "remote_jobs": [],
+  "remote_node_hours": 0.0,
+  "gpu_jobs": 0,
+  "benchmark_duration_s": 0.7441238984465599,
+  "pytest_wall_seconds": 23.52
+}
