@@ -1,0 +1,45 @@
+{
+  "hypothesis": "X02 文献对照表作为 T14 误差预算入口，至少遗漏 10 条仓内显式总阻力系数候选，且其汇总/门资格语义可被预声明变异绕过或导致崩溃。",
+  "predicted_sign": "positive: omitted_candidate_count > 10 and accepted_mutation_count > 0",
+  "predicted_magnitude": {
+    "omitted_candidate_count_min": 10,
+    "mutation_classes": 24,
+    "expected_original_accepted_or_crashed_min": 8,
+    "unit": "count"
+  },
+  "distinguishing_experiment": "独立递归扫描 docs/benchmarks/runs/artifacts 下路径或内容含 suboff 的 JSON，仅接受有限正数且键名属于显式总系数集合；逐 pointer 与 X02 行对账，记录排除原因；随后对 X02 真实表施加 24 类语义变异，比较原 --check 与 X65 fail-closed 审计器。",
+  "falsification_condition": "若显式总系数候选全部被 X02 覆盖或逐条有可复核排除依据，且 24/24 变异均被原校验拒绝，则假设证伪；若扫描产生大量无法分类候选，则只报告可审计子集，不宣称完备。",
+  "planned_runs": [
+    {
+      "run_id": "x65_local_scan_and_mutation_audit",
+      "scope": "container read-only JSON scan and pytest",
+      "solver_steps": 0,
+      "remote_jobs": 0
+    }
+  ],
+  "created_at": "2026-12-29T18:55:33.539972+00:00",
+  "updates": [
+    {
+      "at": "2026-12-29T18:58:20.790300+00:00",
+      "note": "Pre-implementation refinement after read-only probing: add two high-impact X02 stationarity failure modes (all-NaN and boolean diagnostics) and keep exactly 24 predeclared table mutations. Completeness counts will distinguish raw pointers, same-file exact-value duplicates, and suboff-named result-like files; no threshold changed after seeing final audit output."
+    },
+    {
+      "at": "2026-12-29T19:09:12.124116+00:00",
+      "note": "Final adjudication at commit 4e70da576eec2adeabdfeae95844ed22ae8e49ac: completeness hypothesis confirmed for the predeclared result-like subset (67 pointers in 19 files); X02 exact-artifact --check rejected 24/24 mutated artifacts, so the predicted original-checker acceptance count is falsified (0/24); X65 semantic validator rejected 24/24 with 0 crashes; two latent X02 stationarity false-PASS paths reproduced (NaN and boolean). Combined regression 54 passed, 1 warning.",
+      "results": {
+        "files_scanned": 439,
+        "x02_rows_valid": 26,
+        "primary_result_like_pointers": 67,
+        "primary_result_like_files": 19,
+        "x02_checker_rejected": 24,
+        "x65_rejected": 24,
+        "pytest_passed": 54,
+        "pytest_failed": 0,
+        "pytest_skipped": 0,
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "node_hours": 0
+      }
+    }
+  ]
+}
