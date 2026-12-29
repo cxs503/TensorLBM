@@ -28,6 +28,7 @@ from ._collision_primitives import trt_relax, regularized_relax, mrt_relax
 from ._lattice3d_primitives import bgk_3d, roll_stream_3d
 
 from ._lattice3d_primitives import equilibrium_3d, moments_3d
+from .linalg_safe import rank_f64
 
 # Cache for streaming index tensors keyed by (nz, ny, nx, device_type, device_index)
 _stream27_cache: dict[
@@ -635,9 +636,7 @@ def _build_d3q27_mrt_matrices() -> tuple[list[list[float]], list[list[float]]]:
         orth_rows.append(v / norm)
 
     matrix = torch.stack(orth_rows, dim=0)
-    assert (
-        int(torch.linalg.matrix_rank(matrix)) == 27
-    ), "D3Q27 MRT matrix is rank-deficient"
+    assert rank_f64(matrix.numpy()) == 27, "D3Q27 MRT matrix is rank-deficient"
     eye_err = float((matrix @ matrix.T - torch.eye(27)).abs().max())
     assert eye_err < 1e-10, f"D3Q27 MRT basis is not orthonormal (err {eye_err:.2e})"
     matrix_inv = matrix.T
