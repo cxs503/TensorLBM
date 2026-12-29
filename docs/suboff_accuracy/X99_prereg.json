@@ -1,0 +1,21 @@
+{
+  "lane": "X99",
+  "task_key": "theme-suboff-1229-2107-01",
+  "title": "X15 zero-data timeout root-cause audit (lane corrected from colliding X97 to X99)",
+  "hypothesis": "X15 三次零数据返回存在两个可分离机制：外层 watchdog 在请求 timeout 后固定约 585 s 杀作业；内层 subprocess.run(capture_output=True, timeout=case_timeout) 在求解器后代仍继承 stdout/stderr 管道时可能杀死直接父进程后仍阻塞在 communicate，因而 case-timeout/job-budget 不能保证按时收口。",
+  "predicted_sign": "有后代持有管道的探针实际耗时应显著大于请求超时；无后代对照应在请求超时附近返回。三次 watchdog 减请求 timeout 的差值应近似常数且跨度小于 1 s。",
+  "predicted_magnitude": "请求超时 0.2 s 时，有后代探针 3/3 均超过 2.0 s（3.0 s 外层保护），无后代对照 3/3 均小于 1.0 s；X15 watchdog 开销预测范围 580–590 s。",
+  "distinguishing_experiment": "同一 Python subprocess.run 调用分别运行（a）无后代的短 sleep 子进程与（b）父进程退出但后代继承 stdout/stderr 并继续持有管道的进程树；只改变后代管道持有，其他超时参数一致。另独立从三份报告/回传包复算外层 watchdog 开销。",
+  "falsification_condition": "有后代探针未超过 2.0 s，或无后代对照超过 1.0 s；或三次 watchdog 开销跨度不小于 1.0 s；则相应机制预测被证伪。",
+  "planned_runs": "无远端作业。容器内真实进程树探针 6 次（3 有后代、3 无后代），每次外层保护 3 s；本地取证/测试。",
+  "created_at": "2026-12-29T21:18:37.447960+00:00",
+  "notes": "静态报告与 tar 内容已在预注册前检查，故静态数值复算属于探索性取证；本预注册先于最终工具化动态复现与变异测试。原 X97 预注册文件发生并发车道碰撞，本车道改用 X99；原始预测不事後改写。",
+  "updates": [
+    {
+      "at": "2026-12-29T21:18:37.447960+00:00",
+      "kind": "prediction_falsified",
+      "observation": "最终工具化探针：无后代对照 0.284037601/0.285232779/0.288507957 s；有后代持有继承管道 0.287949760/0.287539188/0.286303118 s；6/6 均在 1 s 内返回，0/3 超过 2 s。",
+      "interpretation": "本环境不支持“capture_output 在 TimeoutExpired 后因后代管道无限阻塞”的预测；不得把该机制写成 X15 根因。静态零数据按无执行证据处理，精确调度原因 WITHHELD。"
+    }
+  ]
+}
