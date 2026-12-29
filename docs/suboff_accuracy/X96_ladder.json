@@ -1,0 +1,734 @@
+{
+ "schema": "tensorlbm-x96-von-neumann/v1",
+ "part": "ladder",
+ "scope": "linear stability of the production D3Q19 collision kernels; no C_T, no hull, no experimental reference",
+ "grid": [
+  80,
+  32,
+  32
+ ],
+ "uniform_state": {
+  "rho": 1.0,
+  "u": [
+   0.06,
+   0.0,
+   0.0
+  ]
+ },
+ "ladder": [
+  {
+   "kernel": "bgk",
+   "nu": 0.001,
+   "tau": 0.503,
+   "u": 0.06,
+   "cs": 0.0,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0000000000161553,
+   "max_growth_per_step": 1.6155299320530503e-11,
+   "dominant_k_index": [
+    40,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    3.141592653589793,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    -1.0000000000161553,
+    3.933701398435935e-17
+   ],
+   "dominant_phase_rad": 3.141592653589793,
+   "nyquist_half_zone_max_abs": 1.0000000000161553,
+   "nyquist_half_zone_k_index": [
+    40,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 0,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.0000000000161553,
+    "growth_per_step": 1.6155299320530503e-11,
+    "phase_rad": 3.141592653589793,
+    "lambda": [
+     -1.0000000000161553,
+     3.933701398435935e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 7,
+    "slow_alternating_modes": 1,
+    "second_abs": 0.9940178924907429
+   },
+   "wedge": true,
+   "jacobian_fd_vs_analytic_max_abs": 6.182698797374542e-11,
+   "nyquist_x_mode_analytic": {
+    "abs": 1.0000000000000004,
+    "growth_per_step": 4.440892098500626e-16,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000000004,
+     -2.9064702779147974e-19
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 7,
+    "slow_alternating_modes": 1,
+    "second_abs": 0.9940178924830991
+   }
+  },
+  {
+   "kernel": "bgk",
+   "nu": 0.0005,
+   "tau": 0.5015,
+   "u": 0.06,
+   "cs": 0.0,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0000000000139178,
+   "max_growth_per_step": 1.3917755836700962e-11,
+   "dominant_k_index": [
+    40,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    3.141592653589793,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    -1.0000000000139178,
+    -1.1102230246251565e-16
+   ],
+   "dominant_phase_rad": -3.141592653589793,
+   "nyquist_half_zone_max_abs": 1.0000000000139178,
+   "nyquist_half_zone_k_index": [
+    40,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 0,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.0000000000139178,
+    "growth_per_step": 1.3917755836700962e-11,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000139178,
+     -1.1102230246251565e-16
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 19,
+    "slow_alternating_modes": 7,
+    "second_abs": 0.9970044865373914
+   },
+   "wedge": true,
+   "jacobian_fd_vs_analytic_max_abs": 5.800393498844869e-11,
+   "nyquist_x_mode_analytic": {
+    "abs": 1.0000000000000007,
+    "growth_per_step": 6.661338147750939e-16,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000000007,
+     -2.2204460259332608e-16
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 19,
+    "slow_alternating_modes": 7,
+    "second_abs": 0.9970044865302852
+   }
+  },
+  {
+   "kernel": "bgk",
+   "nu": 0.00025,
+   "tau": 0.50075,
+   "u": 0.06,
+   "cs": 0.0,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0000000000236808,
+   "max_growth_per_step": 2.3680835070649664e-11,
+   "dominant_k_index": [
+    40,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    3.141592653589793,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    -1.0000000000236808,
+    1.1102230246251565e-16
+   ],
+   "dominant_phase_rad": 3.141592653589793,
+   "nyquist_half_zone_max_abs": 1.0000000000236808,
+   "nyquist_half_zone_k_index": [
+    40,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 0,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.0000000000236808,
+    "growth_per_step": 2.3680835070649664e-11,
+    "phase_rad": 3.141592653589793,
+    "lambda": [
+     -1.0000000000236808,
+     1.1102230246251565e-16
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 19,
+    "slow_alternating_modes": 7,
+    "second_abs": 0.9985011233229765
+   },
+   "wedge": true,
+   "jacobian_fd_vs_analytic_max_abs": 8.225753411750247e-11,
+   "nyquist_x_mode_analytic": {
+    "abs": 0.9999999999999993,
+    "growth_per_step": -6.661338147750939e-16,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -0.9999999999999993,
+     -1.1102230246110054e-16
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 19,
+    "slow_alternating_modes": 7,
+    "second_abs": 0.998501123314396
+   }
+  },
+  {
+   "kernel": "bgk_smag",
+   "nu": 0.001,
+   "tau": 0.503,
+   "u": 0.06,
+   "cs": 0.05,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0000000000139253,
+   "max_growth_per_step": 1.3925305353268413e-11,
+   "dominant_k_index": [
+    40,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    3.141592653589793,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    -1.0000000000139253,
+    -1.1102230246251565e-16
+   ],
+   "dominant_phase_rad": -3.141592653589793,
+   "nyquist_half_zone_max_abs": 1.0000000000139253,
+   "nyquist_half_zone_k_index": [
+    40,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 0,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.0000000000139253,
+    "growth_per_step": 1.3925305353268413e-11,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000139253,
+     -1.1102230246251565e-16
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 7,
+    "slow_alternating_modes": 1,
+    "second_abs": 0.9940178367611268
+   },
+   "wedge": true
+  },
+  {
+   "kernel": "bgk_smag",
+   "nu": 0.0005,
+   "tau": 0.5015,
+   "u": 0.06,
+   "cs": 0.05,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0000000000206273,
+   "max_growth_per_step": 2.0627277663720633e-11,
+   "dominant_k_index": [
+    40,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    3.141592653589793,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    -1.0000000000206273,
+    -1.1102230246251565e-16
+   ],
+   "dominant_phase_rad": -3.141592653589793,
+   "nyquist_half_zone_max_abs": 1.0000000000206273,
+   "nyquist_half_zone_k_index": [
+    40,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 0,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.0000000000206273,
+    "growth_per_step": 2.0627277663720633e-11,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000206273,
+     -1.1102230246251565e-16
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 19,
+    "slow_alternating_modes": 7,
+    "second_abs": 0.9970044304727594
+   },
+   "wedge": true
+  },
+  {
+   "kernel": "bgk_smag",
+   "nu": 0.00025,
+   "tau": 0.50075,
+   "u": 0.06,
+   "cs": 0.05,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.000000000014759,
+   "max_growth_per_step": 1.4759082844761906e-11,
+   "dominant_k_index": [
+    40,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    3.141592653589793,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    -1.000000000014759,
+    -2.220446049250313e-16
+   ],
+   "dominant_phase_rad": -3.141592653589793,
+   "nyquist_half_zone_max_abs": 1.000000000014759,
+   "nyquist_half_zone_k_index": [
+    40,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 0,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.000000000014759,
+    "growth_per_step": 1.4759082844761906e-11,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.000000000014759,
+     -2.220446049250313e-16
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 19,
+    "slow_alternating_modes": 7,
+    "second_abs": 0.9985010670853228
+   },
+   "wedge": true
+  },
+  {
+   "kernel": "mrt",
+   "nu": 0.001,
+   "tau": 0.503,
+   "u": 0.06,
+   "cs": 0.0,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0039445789635988,
+   "max_growth_per_step": 0.003944578963598788,
+   "dominant_k_index": [
+    10,
+    7,
+    7
+   ],
+   "dominant_k_rad": [
+    0.7853981633974483,
+    1.3744467859455345,
+    1.3744467859455345
+   ],
+   "dominant_lambda": [
+    1.002884992395936,
+    -0.04611300963286789
+   ],
+   "dominant_phase_rad": -0.04594799391054676,
+   "nyquist_half_zone_max_abs": 1.0035892393419554,
+   "nyquist_half_zone_k_index": [
+    9,
+    8,
+    8
+   ],
+   "unstable_eigenvalues": 253,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 0.9999999999978477,
+    "growth_per_step": -2.1522783555383285e-12,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -0.9999999999978477,
+     -2.1925302511440734e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 1,
+    "slow_alternating_modes": 1,
+    "second_abs": 0.9880715705907024
+   },
+   "wedge": true,
+   "jacobian_fd_vs_analytic_max_abs": 9.977552117845789e-11,
+   "nyquist_x_mode_analytic": {
+    "abs": 0.9999999999999996,
+    "growth_per_step": -4.440892098500626e-16,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -0.9999999999999996,
+     -1.6556473813732055e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 1,
+    "slow_alternating_modes": 1,
+    "second_abs": 0.9880715705765417
+   }
+  },
+  {
+   "kernel": "mrt",
+   "nu": 0.0005,
+   "tau": 0.5015,
+   "u": 0.06,
+   "cs": 0.0,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0069511081478082,
+   "max_growth_per_step": 0.006951108147808194,
+   "dominant_k_index": [
+    10,
+    8,
+    8
+   ],
+   "dominant_k_rad": [
+    0.7853981633974483,
+    1.5707963267948966,
+    1.5707963267948966
+   ],
+   "dominant_lambda": [
+    1.0059976614995463,
+    -0.04380912299445404
+   ],
+   "dominant_phase_rad": -0.04352044005485885,
+   "nyquist_half_zone_max_abs": 1.0069511081478082,
+   "nyquist_half_zone_k_index": [
+    10,
+    8,
+    8
+   ],
+   "unstable_eigenvalues": 965,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.0000000000022233,
+    "growth_per_step": 2.2233326291143385e-12,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000022233,
+     -2.1925321800101657e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 4,
+    "slow_alternating_modes": 2,
+    "second_abs": 0.9940179461732181
+   },
+   "wedge": true,
+   "jacobian_fd_vs_analytic_max_abs": 9.977552117845789e-11,
+   "nyquist_x_mode_analytic": {
+    "abs": 1.0000000000000007,
+    "growth_per_step": 6.661338147750939e-16,
+    "phase_rad": 3.141592653589793,
+    "lambda": [
+     -1.0000000000000007,
+     2.4832912637890838e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 4,
+    "slow_alternating_modes": 2,
+    "second_abs": 0.9940179461615172
+   }
+  },
+  {
+   "kernel": "mrt",
+   "nu": 0.00025,
+   "tau": 0.50075,
+   "u": 0.06,
+   "cs": 0.0,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.00868527063047,
+   "max_growth_per_step": 0.008685270630470088,
+   "dominant_k_index": [
+    10,
+    8,
+    8
+   ],
+   "dominant_k_rad": [
+    0.7853981633974483,
+    1.5707963267948966,
+    1.5707963267948966
+   ],
+   "dominant_lambda": [
+    1.0077286856159167,
+    -0.04391891817521895
+   ],
+   "dominant_phase_rad": -0.04355452409287951,
+   "nyquist_half_zone_max_abs": 1.00868527063047,
+   "nyquist_half_zone_k_index": [
+    10,
+    8,
+    8
+   ],
+   "unstable_eigenvalues": 1542,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 0.9999999999997251,
+    "growth_per_step": -2.7489122089718876e-13,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -0.9999999999997251,
+     -2.1925211744497692e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 4,
+    "slow_alternating_modes": 2,
+    "second_abs": 0.9970044932733245
+   },
+   "wedge": true,
+   "jacobian_fd_vs_analytic_max_abs": 9.977552117845789e-11,
+   "nyquist_x_mode_analytic": {
+    "abs": 1.0000000000000007,
+    "growth_per_step": 6.661338147750939e-16,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000000007,
+     -1.9446083944944173e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 4,
+    "slow_alternating_modes": 2,
+    "second_abs": 0.9970044932601109
+   }
+  },
+  {
+   "kernel": "cumulant",
+   "nu": 0.001,
+   "tau": 0.503,
+   "u": 0.06,
+   "cs": 0.05,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0000000000110376,
+   "max_growth_per_step": 1.1037615266218381e-11,
+   "dominant_k_index": [
+    40,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    3.141592653589793,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    -1.0000000000110376,
+    -2.339559001529604e-17
+   ],
+   "dominant_phase_rad": -3.141592653589793,
+   "nyquist_half_zone_max_abs": 1.0000000000110376,
+   "nyquist_half_zone_k_index": [
+    40,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 0,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.0000000000110376,
+    "growth_per_step": 1.1037615266218381e-11,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000110376,
+     -2.339559001529604e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 1,
+    "slow_alternating_modes": 1,
+    "second_abs": 0.9880714171633604
+   },
+   "wedge": true
+  },
+  {
+   "kernel": "cumulant",
+   "nu": 0.0005,
+   "tau": 0.5015,
+   "u": 0.06,
+   "cs": 0.05,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0025661092546385,
+   "max_growth_per_step": 0.0025661092546385156,
+   "dominant_k_index": [
+    28,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    2.199114857512855,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    0.9972882071667616,
+    -0.10273770131791976
+   ],
+   "dominant_phase_rad": -0.10265494189539534,
+   "nyquist_half_zone_max_abs": 1.0025661092546385,
+   "nyquist_half_zone_k_index": [
+    28,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 301,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.0000000000106224,
+    "growth_per_step": 1.0622391855008573e-11,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.0000000000106224,
+     -2.192567940400459e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 4,
+    "slow_alternating_modes": 2,
+    "second_abs": 0.9940177913680265
+   },
+   "wedge": true
+  },
+  {
+   "kernel": "cumulant",
+   "nu": 0.00025,
+   "tau": 0.50075,
+   "u": 0.06,
+   "cs": 0.05,
+   "grid": [
+    80,
+    32,
+    32
+   ],
+   "n_wavevectors": 6273,
+   "max_abs": 1.0043862342845014,
+   "max_growth_per_step": 0.004386234284501356,
+   "dominant_k_index": [
+    29,
+    0,
+    0
+   ],
+   "dominant_k_rad": [
+    2.2776546738526,
+    0.0,
+    0.0
+   ],
+   "dominant_lambda": [
+    0.9992886800814083,
+    -0.1010635516957452
+   ],
+   "dominant_phase_rad": -0.10079277453459409,
+   "nyquist_half_zone_max_abs": 1.0043862342845014,
+   "nyquist_half_zone_k_index": [
+    29,
+    0,
+    0
+   ],
+   "unstable_eigenvalues": 516,
+   "unstable_tolerance": 1e-09,
+   "nyquist_x_mode": {
+    "abs": 1.000000000006575,
+    "growth_per_step": 6.574962796435102e-12,
+    "phase_rad": -3.141592653589793,
+    "lambda": [
+     -1.000000000006575,
+     -2.1925290014523275e-17
+    ],
+    "slow_threshold": 0.99,
+    "slow_modes": 4,
+    "slow_alternating_modes": 2,
+    "second_abs": 0.9970043377679696
+   },
+   "wedge": true
+  }
+ ],
+ "wedge_equivalence": {
+  "wedge_max_abs": 1.0000000000139178,
+  "full_max_abs": 1.0000000000139178,
+  "abs_difference": 0.0
+ },
+ "bgk_ghost_mode_factor_nu5e-4": 0.9940179461615157
+}
