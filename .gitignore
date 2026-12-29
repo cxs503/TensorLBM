@@ -107,6 +107,29 @@ agent_work/
 agent_memory/
 agent_memory_context_update.md
 
+# Large generated arrays and archives (regenerable; keep out of Git)
+*.bin
+*.dat
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.tar
+*.tgz
+*.zip
+*.gz
+*.zst
+*.7z
+
+# Regenerable solver state and field snapshot directories
+checkpoint/
+field_snapshots/
+snapshots/
+restart/
+restarts/
+state_dumps/
+state_snapshots/
+
 # LBM field snapshots (large binaries, keep on disk only)
 *.field.pt
 *.pt
