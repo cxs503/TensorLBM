@@ -27,4 +27,6 @@ def test_scmp_guo_fp64_moments(shape, tau, g):
         + F[:, None] * u[None, :]
         + (1 - 1 / (4 * tau)) * F[:, None] * F[None, :] / rho
     )
-    torch.testing.assert_close(torch.einsum("qa,qb,qyx->abyx", c, c, d), expected, atol=1e-14, rtol=0)
+    torch.testing.assert_close(
+        torch.einsum("qa,qb,qyx->abyx", c, c, d), expected, atol=1e-14, rtol=0
+    )

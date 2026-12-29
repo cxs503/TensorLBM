@@ -181,7 +181,9 @@ def build(*, force: bool = False) -> Path:
             os.unlink(tmp_name)
             _attempts.append(" ".join(cmd) + "\n" + proc.stderr[-2000:])
             continue
-        fd, flags_name = tempfile.mkstemp(prefix=".sme_f64_gemm_", suffix=".flags", dir=str(out_dir))
+        fd, flags_name = tempfile.mkstemp(
+            prefix=".sme_f64_gemm_", suffix=".flags", dir=str(out_dir)
+        )
         with os.fdopen(fd, "w") as handle:
             handle.write(" ".join(flags) + "\n")
         os.replace(flags_name, sidecar)
@@ -283,9 +285,7 @@ def try_sme_f64_mm(
     out = torch.empty((M, N), dtype=torch.float64, device="cpu")
     if threads is None:
         threads = int(os.environ.get("TENSORLBM_SME_F64_THREADS", "0") or 0)
-    rc = lib.sme_f64_gemm(
-        A.data_ptr(), X.data_ptr(), out.data_ptr(), M, K, N, int(threads)
-    )
+    rc = lib.sme_f64_gemm(A.data_ptr(), X.data_ptr(), out.data_ptr(), M, K, N, int(threads))
     return out if rc == 0 else None
 
 

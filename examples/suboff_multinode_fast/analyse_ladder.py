@@ -18,7 +18,6 @@ slowest rank's mean timed step against the same-batch single-node reference.
 from __future__ import annotations
 
 import argparse
-import glob
 import json
 import os
 import re
@@ -123,13 +122,9 @@ def main() -> int:
         # steady state (rank 0 per-step wall, first 10 timed steps dropped)
         "steady": ss,
         # comm / compute profile (per step, ms): mean over ranks and slowest rank
-        "halo_ms_step_mean": round(
-            sum(r["t_halo"] for r in ranks) / len(ranks) / steps * 1e3, 3
-        ),
+        "halo_ms_step_mean": round(sum(r["t_halo"] for r in ranks) / len(ranks) / steps * 1e3, 3),
         "halo_ms_step_max": round(max(r["t_halo"] for r in ranks) / steps * 1e3, 3),
-        "red_ms_step_mean": round(
-            sum(r["t_red"] for r in ranks) / len(ranks) / steps * 1e3, 3
-        ),
+        "red_ms_step_mean": round(sum(r["t_red"] for r in ranks) / len(ranks) / steps * 1e3, 3),
         "compute_ms_step_mean": round(
             sum(r["t_compute"] for r in ranks) / len(ranks) / steps * 1e3, 3
         ),

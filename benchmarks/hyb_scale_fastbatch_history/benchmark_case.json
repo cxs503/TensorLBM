@@ -1,0 +1,25 @@
+{
+  "scope": "Historical hybrid CPU utilization and effective efficiency on fast and slow batches. The small run landed on the slow batch. Independent hardware replay is outstanding.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/hybrid_compute_demo/analyze_scale.py",
+    "examples/hybrid_compute_demo/hyb_scale_orch.py",
+    "examples/hybrid_compute_demo/hyb_scale_run.sh"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/hybrid_scale_fastbatch.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+    "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+    "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+    "docs/evidence/hyb_scale_fastbatch/small_metrics.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/concurrent-rank-and-benchmark-evidence-2026-12-29.json"
+  ]
+}

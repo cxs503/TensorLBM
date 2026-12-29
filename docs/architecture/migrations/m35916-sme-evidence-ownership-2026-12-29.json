@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "source_pr": 3973,
+  "observed_main": "0c1cc736c242494373e2e57e8a35ddc225e4f616",
+  "observed_main_tree": "d58304b29ca8b5684913e8837813cad7f049cc1d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_before": 103,
+  "scripts_tracked_after_in_integrated_candidate": 100,
+  "failed_main_governance": {
+    "run": 52503283714,
+    "job": 162430356795,
+    "test": "test_historical_engineering_receipts_have_exact_owners_without_promotion"
+  },
+  "case_path": "benchmarks/sme_f64_gemm_cpu_history",
+  "original_assets": [
+    {
+      "path": "docs/evidence/gemm_sme/equivalence.json",
+      "git_blob": "24fda25803e11cc586923c9a4024cd4bd87569f5",
+      "original_sha256": "2af52c10c617123ac6f7728c543d04ed7eeba1396753399965109c2a6244dbd5",
+      "bytes": 603
+    },
+    {
+      "path": "docs/evidence/gemm_sme/microbenchmark.json",
+      "git_blob": "0a7dd1075f53b41bb4b9ac6d32dee23b18600fb9",
+      "original_sha256": "af7e2eeb2cdeff6dc6caec1f850cd429d7e1e9efba3cc0f4c042014d0a80c50f",
+      "bytes": 53922
+    },
+    {
+      "path": "docs/evidence/gemm_sme/application.json",
+      "git_blob": "5e5b65edffde94e8fa201dd4a2a24e9e96513f10",
+      "original_sha256": "6da6921ec59cf531125d7ec66c4a7cb45b0aa474048fa0922107a6d3cdfbe031",
+      "bytes": 55038
+    },
+    {
+      "path": "docs/evidence/gemm_sme/ledger.json",
+      "git_blob": "4e3da2f562ef841b0aade24a3d5327df133685ea",
+      "original_sha256": "5e0a3476bc0db7e1a3e0467deb2f5e06ce0e728d3f3b4bfb439c3a7874c0380a",
+      "bytes": 3650
+    },
+    {
+      "path": "docs/evidence/gemm_sme/site_gate.json",
+      "git_blob": "66c3568ef0635d0d9dfbbfef0bbd1c07e43dc128",
+      "original_sha256": "40329e238c110f9cea40706bc15b14511f916b4ec52ccc7a731bbdc3f80b26d4",
+      "bytes": 988
+    },
+    {
+      "path": "docs/gemm_sme.md",
+      "git_blob": "8c79f22507ed4dcbd063e3b63907334a28afe7f9",
+      "original_sha256": "4befaa69080670746dd78ced8021dc5200ddcde4c3b39a07b3d2cbc818725cf8",
+      "bytes": 10351
+    }
+  ],
+  "asset_placement": "Preserve all six paths and exact bytes. Register their roles in the SME case manifest.",
+  "compatibility": "Keep docs/gemm_sme.md and benchmarks/sme_f64_gemm_benchmark.py at their existing paths.",
+  "runner_repair": "Bind the same microbenchmark functions using partial and release the bound calls after each shape. Keep solver math, routes, inputs and tolerances. Format the loader without changing its AST.",
+  "native_sme_replay": "not_run_on_x86_64",
+  "validation": {
+    "existing_evidence_ownership_test": "pass",
+    "ruff_findings_before_after": [
+      3019,
+      3007
+    ],
+    "ruff_unformatted_files_before_after": [
+      2185,
+      2183
+    ],
+    "directory_layout": "pass",
+    "portable_cpu_smoke": {
+      "architecture": "x86_64",
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python benchmarks/sme_f64_gemm_benchmark.py --mode micro --smoke --threads 1 --repeats 3 --warmup 1 --out <scratch>/result.json",
+      "portable_comparisons": 9,
+      "worst_relative_max_error": 2.5360882641678966e-16,
+      "native_sme_unavailable_rows": 3,
+      "parity": "Available route identifiers, equivalence errors and unavailable reason fields match the main version. Timings are not compared."
+    }
+  },
+  "updated_paths": [
+    {
+      "path": "benchmarks/sme_f64_gemm_benchmark.py",
+      "original_sha256": "425af16c2542486d2da1c0e3fbdcedb2e5faf8b45b8a1bcd37567a90f463cae7",
+      "candidate_sha256": "d8df3c142dfca4d9617fdd82259f9792bd3b54d4455bbbcae7e777d49ef1299a"
+    },
+    {
+      "path": "src/tensorlbm/kernels/sme_f64_gemm.py",
+      "original_sha256": "9344c4246c24aa7e558c3708612e16cb971b95746799a135706051cb5adde08b",
+      "candidate_sha256": "824440582e45df06ddcf1da2a91bb71c9c8182ffcacef0224bc6aae01cdeda15"
+    }
+  ]
+}

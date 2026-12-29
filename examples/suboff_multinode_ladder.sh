@@ -58,7 +58,11 @@ done
 SELF_DIR=$(cd "$(dirname "$0")" && pwd)
 FULLNODE=$SELF_DIR/suboff_multinode_fast/launch_fullnode.sh
 [ -f "$FULLNODE" ] || { echo "ladder: missing $FULLNODE" >&2; exit 2; }
-mkdir -p "$OUTDIR"
+mkdir -p "$OUTDIR" || exit 2
+# The checkout is shared by all ranks. Allocate fresh markers in its ignored output tree.
+REG_ROOT=$PWD/outputs/suboff-multinode-registry
+mkdir -p "$REG_ROOT" || exit 2
+REG=$(mktemp -d "$REG_ROOT/rung.XXXXXXXX") || exit 2
 
 # the interpreter is the first token after `--` (used by the read-only timestamp filter)
 PYBIN=$1
@@ -74,7 +78,7 @@ fi
 # ---- per-node MemTotal probe (one process per node, through the launcher) ----
 PROBE_OUT=$OUTDIR/probe_mem_${TAG}.txt
 if [ "$PROBE" = "1" ] && [ -n "$LAUNCHER" ]; then
-  PROBE_SCRIPT=$PWD/.mnsc2_probe_${TAG}.sh
+  PROBE_SCRIPT=$REG/probe.sh
   cat > "$PROBE_SCRIPT" <<'PROBE'
 #!/bin/bash
 export LC_ALL=C
@@ -84,7 +88,7 @@ if [ "$MEMTOTAL_GB" -ge 560 ]; then BATCH=slow; else BATCH=fast; fi
 echo "PROBE host=$(hostname 2>/dev/null | md5sum | cut -c1-8) memtotal_gb=$MEMTOTAL_GB batch=$BATCH"
 PROBE
   echo "ladder: probing node memory (one process per node)"
-  eval "$LAUNCHER -N $NODES -nn $NODES -rpn 1 bash $PROBE_SCRIPT" > "$PROBE_OUT" 2>&1
+  eval "$LAUNCHER -N $NODES -nn $NODES -rpn 1 bash $(printf '%q' "$PROBE_SCRIPT")" > "$PROBE_OUT" 2>&1
   grep -a '^PROBE ' "$PROBE_OUT" | sort | head -n 32
 fi
 
@@ -92,10 +96,11 @@ fi
 SOLVER_ARGS=$(printf '%q' "$PYBIN")
 for a in "$@"; do SOLVER_ARGS="$SOLVER_ARGS $(printf '%q' "$a")"; done
 [ -n "$OVERLAP" ] && SOLVER_ARGS="$SOLVER_ARGS --overlap"
-REG=$PWD/.mnrank_${TAG}
-INNER="bash $FULLNODE --inner --nodes $NODES --procs-per-node $PPN --threads $THREADS --registry $REG -- $SOLVER_ARGS --mode fullnode --L $L --n-nodes $NODES --p-local $PPN --steps $STEPS --warm $WARM --log-every 1 --init $INIT --pin numa --threads $THREADS --tag $TAG --fx-file $OUTDIR/fx_${TAG}.txt --out-dir $OUTDIR"
+REG_ARG=$(printf '%q' "$REG")
+INNER="bash $FULLNODE --inner --nodes $NODES --procs-per-node $PPN --threads $THREADS --registry $REG_ARG -- $SOLVER_ARGS --mode fullnode --L $L --n-nodes $NODES --p-local $PPN --steps $STEPS --warm $WARM --log-every 1 --init $INIT --pin numa --threads $THREADS --tag $TAG --fx-file $OUTDIR/fx_${TAG}.txt --out-dir $OUTDIR"
 echo "ladder: nodes=$NODES p_local=$PPN threads=$THREADS L=$L steps=$STEPS warm=$WARM tag=$TAG overlap=${OVERLAP:-0} launcher=${LAUNCHER:-local}"
 TIMED_LOG=$OUTDIR/timed_${TAG}.log
+touch "$REG/rung-start" || exit 2
 # read-only timestamp filter: prefix each stdout line with epoch seconds (no physics change)
 TS_FILTER="$PYBIN -u -c 'import sys,time
 for _l in sys.stdin:
@@ -103,7 +108,7 @@ for _l in sys.stdin:
 if [ -n "$LAUNCHER" ]; then
   # one process per node through the launcher; the outer part of launch_fullnode.sh spawns
   # the p_local NUMA-domain processes on each node (the scheduler sees one rank per node)
-  OUTER="bash $FULLNODE --nodes $NODES --procs-per-node $PPN --threads $THREADS --registry $REG -- $SOLVER_ARGS --mode fullnode --L $L --n-nodes $NODES --p-local $PPN --steps $STEPS --warm $WARM --log-every 1 --init $INIT --pin numa --threads $THREADS --tag $TAG --fx-file $OUTDIR/fx_${TAG}.txt --out-dir $OUTDIR"
+  OUTER="bash $FULLNODE --nodes $NODES --procs-per-node $PPN --threads $THREADS --registry $REG_ARG -- $SOLVER_ARGS --mode fullnode --L $L --n-nodes $NODES --p-local $PPN --steps $STEPS --warm $WARM --log-every 1 --init $INIT --pin numa --threads $THREADS --tag $TAG --fx-file $OUTDIR/fx_${TAG}.txt --out-dir $OUTDIR"
   eval "$LAUNCHER -N $NODES -nn $NODES -rpn 1 $OUTER" 2>&1 | eval "$TS_FILTER" > "$TIMED_LOG"
 else
   bash "$FULLNODE" --nodes "$NODES" --procs-per-node "$PPN" --threads "$THREADS" --registry "$REG" -- \
@@ -117,8 +122,8 @@ echo "ladder: rung rc=$RC"
 
 # ---- stamp the batch fields into the SRES JSON written by rank 0 ----
 SRES=$OUTDIR/sres_${TAG}.json
-if [ -f "$SRES" ]; then
-  python3 - "$SRES" "$BATCH" "$MEMTOTAL_GB" "$PROBE_OUT" <<'STAMP'
+if [ "$RC" -eq 0 ] && [ -s "$SRES" ] && [ "$SRES" -nt "$REG/rung-start" ]; then
+  python3 - "$SRES" "$BATCH" "$MEMTOTAL_GB" "$PROBE_OUT" <<'STAMP' || RC=$?
 import json, sys
 path, batch, memtotal_gb, probe = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
 with open(path) as fh:
@@ -144,6 +149,7 @@ with open(path, "w") as fh:
 print("STAMPED batch=%s memtotal_gb=%d probe_nodes=%d" % (batch, memtotal_gb, len(nodes)))
 STAMP
 else
-  echo "ladder: SRES $SRES not found (rung rc=$RC); skipping stamp"
+  echo "ladder: no successful fresh SRES at $SRES (rung rc=$RC)" >&2
+  [ "$RC" -ne 0 ] || RC=1
 fi
 exit $RC

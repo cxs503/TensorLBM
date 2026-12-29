@@ -20,6 +20,7 @@ import queue
 import resource
 import statistics
 import time
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -181,12 +182,12 @@ def run_micro(threads: int, repeats: int, warmup: int, smoke: bool = False) -> d
         out = torch.empty(M, N, dtype=torch.float64)
         ref = torch.matmul(A, X)
         routes = {
-            "portable": lambda: _portable_mm_out(A, X, out),
-            "torch_wheel": lambda: torch.mm(A, X, out=out),
-            "sme": lambda: _sme_mm_out(A, X, out, threads),
+            "portable": partial(_portable_mm_out, A, X, out),
+            "torch_wheel": partial(torch.mm, A, X, out=out),
+            "sme": partial(_sme_mm_out, A, X, out, threads),
         }
         if blas.dgemm is not None:
-            routes["system_blas"] = lambda: blas.mm(A, X, out)
+            routes["system_blas"] = partial(blas.mm, A, X, out)
         for name, fn in routes.items():
             available = True
             error = None
@@ -228,7 +229,7 @@ def run_micro(threads: int, repeats: int, warmup: int, smoke: bool = False) -> d
                     **timing,
                 }
             )
-        del A, X, out, ref
+        del fn, routes, A, X, out, ref
     return {
         "kind": "micro",
         "threads": threads,
@@ -341,7 +342,8 @@ def _app_worker(rank, cfg, barrier, q, names: dict, threads: int, enabled: bool)
 
 
 def run_app_once(
-    *, L: float,
+    *,
+    L: float,
     P: int,
     threads: int,
     steps: int,

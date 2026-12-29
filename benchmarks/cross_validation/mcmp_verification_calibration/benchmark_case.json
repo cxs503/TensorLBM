@@ -1,0 +1,28 @@
+{
+  "scope": "Full CPU replay of the maintained two-component Shan-Chen MCMP verification and calibration protocol. The original report, the replay, and its acceptance checks are recorded separately.",
+  "criteria": {
+    "laplace_law": "2-D circular droplet: delta p = sigma / R. Three coupling levels with three radii at n=96. Existing tests require each level to have max relative residual below 5%, no specified hard guardrails, and nondecreasing fitted sigma.",
+    "spurious_currents": "A 3 by 3 grid–coupling matrix reports the measured velocity, capillary number, convergence and guardrails.",
+    "scientific_acceptance": "See the current receipt for measured coverage and explicit remaining evidence gaps."
+  },
+  "source": [
+    "benchmarks/mcmp_verify_bench.py",
+    "src/tensorlbm/mcmp_verification.py",
+    "tests/benchmarks/test_mcmp_verify_bench.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/mcmp_verification_calibration/README.md",
+    "docs/MCMP_VERIFY_BENCH.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/cross_validation/mcmp_verification_calibration/replays/2026-12-29-15fd447b/results.json"
+  ],
+  "evidence": [
+    "benchmarks/cross_validation/mcmp_verification_calibration/replays/2026-12-29-15fd447b/hero_fields.npz",
+    "benchmarks/cross_validation/mcmp_verification_calibration/replays/2026-12-29-15fd447b/receipt.json",
+    "docs/architecture/migrations/m29883-mcmp-generator-handoff-2026-12-04.json"
+  ],
+  "references": []
+}

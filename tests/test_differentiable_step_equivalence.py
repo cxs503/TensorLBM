@@ -12,11 +12,11 @@ The negative control is written into the test (not a separate file) so that a fu
 silently re-associates the GEMM step, re-orders the closures, or moves the probe sampling point is
 caught here.
 """
+
 from __future__ import annotations
 
 import os
 
-import pytest
 import torch
 
 from tensorlbm.autograd_path import (
@@ -48,10 +48,12 @@ def _rel(a: torch.Tensor, b: torch.Tensor) -> float:
 
 
 def _build(mults=None, **cfg):
-    config = SuboffAdConfig(L=L, n_steps=STEPS, device=DEVICE,
-                            dtype=str(DTYPE).split(".")[-1], mults=mults or {}, **cfg)
-    geom = SuboffAdGeometry(config.grid, config.mults, device=DEVICE, dtype=DTYPE,
-                            weight_dtype="float64")
+    config = SuboffAdConfig(
+        L=L, n_steps=STEPS, device=DEVICE, dtype=str(DTYPE).split(".")[-1], mults=mults or {}, **cfg
+    )
+    geom = SuboffAdGeometry(
+        config.grid, config.mults, device=DEVICE, dtype=DTYPE, weight_dtype="float64"
+    )
     nz, ny, nx = config.grid.nz, config.grid.ny, config.grid.nx
     w = geom.fluid_weight(nz, ny, nx, dtype=DTYPE, device=DEVICE).detach()
     f0 = initial_field(w, config).detach().clone()
@@ -65,8 +67,9 @@ def _rollout(step_fn, config, geom, w, f0, inlet, outlet, walls, **kw):
     f = f0.clone()
     forces = []
     for _ in range(STEPS):
-        f, probe = step_fn(f, config.tau, return_probe=True,
-                           inlet=inlet, outlet=outlet, walls=walls, **kw)
+        f, probe = step_fn(
+            f, config.tau, return_probe=True, inlet=inlet, outlet=outlet, walls=walls, **kw
+        )
         forces.append(float(obstacle_force(probe, 1.0 - w)[0]))
     return f, forces
 
@@ -74,10 +77,26 @@ def _rollout(step_fn, config, geom, w, f0, inlet, outlet, walls, **kw):
 def test_gemm_step_matches_production_forward_field() -> None:
     """The GEMM differentiable step reproduces the production (eager) forward field to <= 1e-12."""
     config, geom, w, f0, inlet, outlet, walls = _build()
-    f_e, forc_e = _rollout(lambda f, tau, **k: differentiable_step(f, tau, soft=geom, **k),
-                          config, geom, w, f0, inlet, outlet, walls)
-    f_g, forc_g = _rollout(lambda f, tau, **k: differentiable_step_gemm(f, tau, weight=w, form="split", **k),
-                          config, geom, w, f0, inlet, outlet, walls)
+    f_e, forc_e = _rollout(
+        lambda f, tau, **k: differentiable_step(f, tau, soft=geom, **k),
+        config,
+        geom,
+        w,
+        f0,
+        inlet,
+        outlet,
+        walls,
+    )
+    f_g, forc_g = _rollout(
+        lambda f, tau, **k: differentiable_step_gemm(f, tau, weight=w, form="split", **k),
+        config,
+        geom,
+        w,
+        f0,
+        inlet,
+        outlet,
+        walls,
+    )
     # final distribution and the per-step force history must agree to the forward-field target
     assert _rel(f_g, f_e) <= TOL, f"final f rel {_rel(f_g, f_e):.3e} > {TOL}"
     for i, (a, b) in enumerate(zip(forc_g, forc_e)):
@@ -94,11 +113,27 @@ def test_negative_control_perturbed_tau_is_red() -> None:
     """
     config, geom, w, f0, inlet, outlet, walls = _build()
     # eager at the nominal tau, GEMM at a perturbed tau (1% off): the forward fields must diverge
-    f_e, _ = _rollout(lambda f, tau, **k: differentiable_step(f, tau, soft=geom, **k),
-                      config, geom, w, f0, inlet, outlet, walls)
+    f_e, _ = _rollout(
+        lambda f, tau, **k: differentiable_step(f, tau, soft=geom, **k),
+        config,
+        geom,
+        w,
+        f0,
+        inlet,
+        outlet,
+        walls,
+    )
     tau_pert = config.tau * 1.01
-    f_g, _ = _rollout(lambda f, tau, **k: differentiable_step_gemm(f, tau_pert, weight=w, form="split", **k),
-                      config, geom, w, f0, inlet, outlet, walls)
+    f_g, _ = _rollout(
+        lambda f, tau, **k: differentiable_step_gemm(f, tau_pert, weight=w, form="split", **k),
+        config,
+        geom,
+        w,
+        f0,
+        inlet,
+        outlet,
+        walls,
+    )
     # the perturbation must be visible (well above the 1e-12 gate) — if this is <= TOL the negative
     # control itself is broken (the perturbation had no effect)
     assert _rel(f_g, f_e) > TOL, "negative control: perturbed tau did not change the GEMM field"
@@ -110,20 +145,52 @@ def test_negative_control_perturbed_weight_is_red() -> None:
     The weight is the geometry mask; perturbing it on the GEMM side only must diverge the fields.
     """
     config, geom, w, f0, inlet, outlet, walls = _build()
-    f_e, _ = _rollout(lambda f, tau, **k: differentiable_step(f, tau, soft=geom, **k),
-                      config, geom, w, f0, inlet, outlet, walls)
+    f_e, _ = _rollout(
+        lambda f, tau, **k: differentiable_step(f, tau, soft=geom, **k),
+        config,
+        geom,
+        w,
+        f0,
+        inlet,
+        outlet,
+        walls,
+    )
     # perturb the weight by 1% on the GEMM side only
     w_pert = (w * 1.01).clamp(max=1.0)
-    f_g, _ = _rollout(lambda f, tau, **k: differentiable_step_gemm(f, tau, weight=w_pert, form="split", **k),
-                      config, geom, w, f0, inlet, outlet, walls)
+    f_g, _ = _rollout(
+        lambda f, tau, **k: differentiable_step_gemm(f, tau, weight=w_pert, form="split", **k),
+        config,
+        geom,
+        w,
+        f0,
+        inlet,
+        outlet,
+        walls,
+    )
     assert _rel(f_g, f_e) > TOL, "negative control: perturbed weight did not change the GEMM field"
 
 
 def test_packed_form_matches_split_form() -> None:
     """The packed and split collision forms agree with each other (and with production) to the target."""
     config, geom, w, f0, inlet, outlet, walls = _build()
-    f_sp, _ = _rollout(lambda f, tau, **k: differentiable_step_gemm(f, tau, weight=w, form="split", **k),
-                       config, geom, w, f0, inlet, outlet, walls)
-    f_pk, _ = _rollout(lambda f, tau, **k: differentiable_step_gemm(f, tau, weight=w, form="packed", **k),
-                       config, geom, w, f0, inlet, outlet, walls)
+    f_sp, _ = _rollout(
+        lambda f, tau, **k: differentiable_step_gemm(f, tau, weight=w, form="split", **k),
+        config,
+        geom,
+        w,
+        f0,
+        inlet,
+        outlet,
+        walls,
+    )
+    f_pk, _ = _rollout(
+        lambda f, tau, **k: differentiable_step_gemm(f, tau, weight=w, form="packed", **k),
+        config,
+        geom,
+        w,
+        f0,
+        inlet,
+        outlet,
+        walls,
+    )
     assert _rel(f_pk, f_sp) <= TOL, f"packed-vs-split rel {_rel(f_pk, f_sp):.3e} > {TOL}"

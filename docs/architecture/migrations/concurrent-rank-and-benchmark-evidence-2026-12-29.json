@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "observed_main": "d7ac7f59a54c0046aaa4e3354c09630f533e62b3",
+  "observed_main_tree": "e15cabccbea0f462173dd3cc9cf9531db795006a",
+  "top_level_directories_before": [
+    ".github",
+    ".mnrank_mnsc2_ct1",
+    ".mnrank_mnsc2_ct2",
+    ".mnrank_mnsc2_ct3",
+    ".mnrank_mnsc2_ct4",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    ".mnrank_mnsc2_ct1",
+    ".mnrank_mnsc2_ct2",
+    ".mnrank_mnsc2_ct3",
+    ".mnrank_mnsc2_ct4"
+  ],
+  "scripts_tracked_before": 103,
+  "scripts_tracked_after_in_integrated_candidate": 100,
+  "blocking_governance": {
+    "run": 52512011910,
+    "job": 162459850848,
+    "failing_tests": [
+      "test_concurrent_root_recovery_preserves_trees_and_files",
+      "test_xval_root_retirement_preserves_assets_and_rewrites_only_paths"
+    ]
+  },
+  "file_moves": [
+    {
+      "path": ".mnrank_mnsc2_ct1/lr_d41d8cd98f00",
+      "bytes": 2,
+      "original_git_blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+      "original_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "old_path": ".mnrank_mnsc2_ct1/lr_d41d8cd98f00",
+      "new_path": "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct1/lr_d41d8cd98f00",
+      "candidate_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "path": ".mnrank_mnsc2_ct1/node_d41d8cd98f00",
+      "bytes": 0,
+      "original_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "old_path": ".mnrank_mnsc2_ct1/node_d41d8cd98f00",
+      "new_path": "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct1/node_d41d8cd98f00",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".mnrank_mnsc2_ct2/lr_d41d8cd98f00",
+      "bytes": 2,
+      "original_git_blob": "1e8b314962144c26d5e0e50fd29d2ca327864913",
+      "original_sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "old_path": ".mnrank_mnsc2_ct2/lr_d41d8cd98f00",
+      "new_path": "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct2/lr_d41d8cd98f00",
+      "candidate_sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7"
+    },
+    {
+      "path": ".mnrank_mnsc2_ct2/node_d41d8cd98f00",
+      "bytes": 0,
+      "original_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "old_path": ".mnrank_mnsc2_ct2/node_d41d8cd98f00",
+      "new_path": "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct2/node_d41d8cd98f00",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".mnrank_mnsc2_ct3/lr_d41d8cd98f00",
+      "bytes": 2,
+      "original_git_blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+      "original_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "old_path": ".mnrank_mnsc2_ct3/lr_d41d8cd98f00",
+      "new_path": "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct3/lr_d41d8cd98f00",
+      "candidate_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "path": ".mnrank_mnsc2_ct3/node_d41d8cd98f00",
+      "bytes": 0,
+      "original_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "old_path": ".mnrank_mnsc2_ct3/node_d41d8cd98f00",
+      "new_path": "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct3/node_d41d8cd98f00",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".mnrank_mnsc2_ct4/lr_d41d8cd98f00",
+      "bytes": 2,
+      "original_git_blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+      "original_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "old_path": ".mnrank_mnsc2_ct4/lr_d41d8cd98f00",
+      "new_path": "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct4/lr_d41d8cd98f00",
+      "candidate_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "path": ".mnrank_mnsc2_ct4/node_d41d8cd98f00",
+      "bytes": 0,
+      "original_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "old_path": ".mnrank_mnsc2_ct4/node_d41d8cd98f00",
+      "new_path": "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct4/node_d41d8cd98f00",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "retained_evidence_and_report_paths": [
+    {
+      "pr": 3974,
+      "owner": "campaign:suboff_multinode_ladder_history",
+      "path": "docs/evidence/suboff_multinode_scaling_2026-12/attempt_1n_mnsc2_1n.json",
+      "bytes": 876,
+      "original_git_blob": "1a012974343cedf1e5ba01275ab3b6bef12c68b1",
+      "original_sha256": "53c7c2026c96eaa75b2b12a1c6fd6db127f3b0dcd86a9c324cc57382c0635f94"
+    },
+    {
+      "pr": 3974,
+      "owner": "campaign:suboff_multinode_ladder_history",
+      "path": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+      "bytes": 583,
+      "original_git_blob": "2c96f84fa3db42ffab01692be7b6411a24f8226d",
+      "original_sha256": "491075f69cd102e49e6130b2a53c53a91c8826555c1f161b600adf1a4707b3cf"
+    },
+    {
+      "pr": 3974,
+      "owner": "campaign:suboff_multinode_ladder_history",
+      "path": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+      "bytes": 928,
+      "original_git_blob": "8b18c6836562eed2f2b7fdfac1a54fb2a380a494",
+      "original_sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf"
+    },
+    {
+      "pr": 3974,
+      "owner": "campaign:suboff_multinode_ladder_history",
+      "path": "docs/suboff_multinode_scaling_2026-12.md",
+      "bytes": 6812,
+      "original_git_blob": "8fc6a23899bbc34002416d299504cf6305857421",
+      "original_sha256": "01af92e9e393a352cc896d870e56305793825468961d8e648c8dd2683034d4c6"
+    },
+    {
+      "pr": 3976,
+      "owner": "campaign:suboff_ad_forward_field_history",
+      "path": "docs/evidence/ad_forward_field/grad_cmp_L12.json",
+      "bytes": 1270,
+      "original_git_blob": "5b6baad6b9bd1bbf3def79bcb050567768f83a2d",
+      "original_sha256": "3eb9d5060e7faa59ba02982febe2d42064a222f84eb07ff711a8bf4f1f21b604"
+    },
+    {
+      "pr": 3976,
+      "owner": "campaign:suboff_ad_forward_field_history",
+      "path": "docs/evidence/ad_forward_field/l120_align.json",
+      "bytes": 358,
+      "original_git_blob": "39932141220dc55120edc94900dc7902e25dc42f",
+      "original_sha256": "dc1d2368ebebb3dfaefea1d9551f6a19615942bb4783d905d0130e245d6dcfab"
+    },
+    {
+      "pr": 3976,
+      "owner": "campaign:suboff_ad_forward_field_history",
+      "path": "docs/evidence/ad_forward_field/l12_fp32_split.json",
+      "bytes": 990,
+      "original_git_blob": "02a8e904b2b5258167f541dad1a8166dcdaabb09",
+      "original_sha256": "cc96f4e371a5fa4d4a324d97eb560f4c6e515173696b2fc969b8fa61885690b4"
+    },
+    {
+      "pr": 3976,
+      "owner": "campaign:suboff_ad_forward_field_history",
+      "path": "docs/evidence/ad_forward_field/l12_fp64_packed.json",
+      "bytes": 989,
+      "original_git_blob": "8132eff6f2263db33ada9e9a6574385a5715f066",
+      "original_sha256": "c0f1b767de2f59afe83787309b2cded60f0f6a3c82e01fa596c8ca619df1eaeb"
+    },
+    {
+      "pr": 3976,
+      "owner": "campaign:suboff_ad_forward_field_history",
+      "path": "docs/evidence/ad_forward_field/l12_fp64_split.json",
+      "bytes": 995,
+      "original_git_blob": "d053a569cfb0ae4428558209ff7b9e33772a4b3f",
+      "original_sha256": "e2ba02cbc8b8633f7b5ad0758f3c22205d9bda4dd0133efaa49b38f90a5d6bc6"
+    },
+    {
+      "pr": 3976,
+      "owner": "campaign:suboff_ad_forward_field_history",
+      "path": "docs/ad_forward_field_equivalence.md",
+      "bytes": 10961,
+      "original_git_blob": "093168bb4b71d37ee18c98303a7a2f92c3b6ae81",
+      "original_sha256": "cd1e70de5b1d226c77a0da2a77f1842511f21d2d9ead4650254379066a3064ab"
+    },
+    {
+      "pr": 3977,
+      "owner": "campaign:hyb_scale_fastbatch_history",
+      "path": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "bytes": 23519,
+      "original_git_blob": "aa0988285fa1b99b0df8a6c5265f9cfb3a283ea1",
+      "original_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+    },
+    {
+      "pr": 3977,
+      "owner": "campaign:hyb_scale_fastbatch_history",
+      "path": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+      "bytes": 20967,
+      "original_git_blob": "b3694d56904d206bf76a117cf133a35b16c6ceb1",
+      "original_sha256": "a07b74a8519608380a9a29a74bd0442d4ee71005dc934340faef6af2ab45f272"
+    },
+    {
+      "pr": 3977,
+      "owner": "campaign:hyb_scale_fastbatch_history",
+      "path": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+      "bytes": 21950,
+      "original_git_blob": "70b4ff90acaf43e96f24186c8c78641c044f2193",
+      "original_sha256": "fdf9d2a4d33895b8ed1fbd482a9784b746e3552432efaf74251b2699cbefe270"
+    },
+    {
+      "pr": 3977,
+      "owner": "campaign:hyb_scale_fastbatch_history",
+      "path": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+      "bytes": 19993,
+      "original_git_blob": "a21970e90f1353796f5e367c92b722b5b244aa3f",
+      "original_sha256": "6291d91b1ab39179a1d9cee4ed95b390856fa79d5b6866928d1edba7910f83ca"
+    },
+    {
+      "pr": 3977,
+      "owner": "campaign:hyb_scale_fastbatch_history",
+      "path": "docs/hybrid_scale_fastbatch.md",
+      "bytes": 24832,
+      "original_git_blob": "53e3814771eb03747030070535283674f14e7920",
+      "original_sha256": "056ada3181aab8ff92df5d7f9e605a09ab77fb9618f9c236f3035d29797750c4"
+    }
+  ],
+  "launcher": {
+    "path": "examples/suboff_multinode_ladder.sh",
+    "original_sha256": "5dfce329ca55f247d49af83a5588c486489ca89c33a8019c13055577138528a0",
+    "candidate_sha256": "53b272c8b6a6d9c01a1ff6339b25692d24aaf44077601725deb105f6f45ebbf6",
+    "scope": "Allocate new rank markers and the optional memory probe under ignored outputs/suboff-multinode-registry. Stamp only a successful fresh SRES. The existing user-selected output directory and solver arguments are retained.",
+    "compatibility": "The working checkout must be shared between participating hosts; output registry allocation remains within that shared checkout."
+  },
+  "retained_roots": {
+    "scripts/": "Further owner and compatibility review remains open.",
+    "models/": "Published checkpoint retained pending original data inference and public consumer compatibility."
+  },
+  "scientific_acceptance": "Historical outcomes remain scoped to the original runs. Current HPC scientific and performance replay is not evaluated.",
+  "local_launch_adapter": {
+    "path": "examples/suboff_multinode_fast/launch_fullnode.sh",
+    "original_sha256": "3f5bc5f124a7c69901101b8718823cc62bc490423f88925e0874c47218e0137c",
+    "candidate_sha256": "338ad9d073ff0c568f0b30848594afc0206bdca3560435f60af09373738b05a2",
+    "scope": "Propagate a local worker failure and quote the registry path."
+  },
+  "concurrent_lint_repair": {
+    "paths": [
+      {
+        "path": "examples/suboff_multinode_fast/analyse_ladder.py",
+        "original_sha256": "b0fa34ae263fd8a53e930e634acac350b7add998cab37c8d10ecdc071c1438a9",
+        "candidate_sha256": "70b23b38ceaea11586ebf035b26f04f2c35bfdabd9fb82ac5050ee8e073b8af4"
+      },
+      {
+        "path": "tests/test_differentiable_step_equivalence.py",
+        "original_sha256": "befc86b8581a06ee11e014a848582b683d850172057869b3cfc3f9819351b6df",
+        "candidate_sha256": "dde20ebce44d7de0f812c43084973ce5d1f1bcc154364d85e182372f62270d6f"
+      }
+    ],
+    "scope": "Ruff formatting and unused imports only. ASTs agree after removing the unused imports."
+  },
+  "local_ladder_probe": {
+    "command": "PYTHONPATH=src GLOO_SOCKET_IFNAME=lo OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 bash examples/suboff_multinode_ladder.sh --nodes 1 --p-local 1 --threads 1 --L 12 --steps 2 --warm 0 --tag mnsc2_layout_check --no-probe --out-dir <scratch> -- python -u -m tensorlbm.suboff_fast_dist",
+    "verified": "Two real launches with the same tag wrote marker files in different ignored registry directories without recreating root markers.",
+    "scientific_status": "blocked_before_time_marching",
+    "blocker": "Gloo TCP device setup returned Operation not permitted; no SRES result file.",
+    "original_wrapper_exit_for_this_failure": 0,
+    "corrected_wrapper_exit": 1
+  },
+  "local_static_verification": {
+    "registry": "449 entries",
+    "exact_evidence_owners": 12,
+    "raw_artifacts_and_reports_hash_verified": 15,
+    "rank_markers_byte_identical": 8,
+    "ruff": "pass",
+    "existing_governance_tests": "Three targeted assertions passed after the repair."
+  }
+}
