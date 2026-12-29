@@ -1,0 +1,91 @@
+{
+ "schema": "ad-shard-dist-container-equivalence/1",
+ "L": 12.0,
+ "steps": 4,
+ "dtype": "float64",
+ "sdf_dtype": "float64",
+ "entrypoint": "environment",
+ "reference": "single-process bare-hull rollout",
+ "rows": [
+  {
+   "world_size": 2,
+   "slabs": [
+    [
+     0,
+     12
+    ],
+    [
+     12,
+     25
+    ]
+   ],
+   "rel_fx": [
+    0.0,
+    1.2629929034427686e-15,
+    7.206250895011637e-16,
+    2.896204675239334e-16
+   ],
+   "rel_fx_max": 1.2629929034427686e-15,
+   "rel_loss": 2.7327527288240613e-16,
+   "rel_grad": {
+    "r_over_l": 1.6385918696017204e-16,
+    "sail_scale": 0.0,
+    "fin_scale": 0.0,
+    "l_over_d_mult": 1.4130239470716836e-16,
+    "nose_len_mult": 2.338631367108713e-16,
+    "stern_len_mult": 5.398215662277063e-16,
+    "sail_x_mult": 0.0
+   },
+   "rel_grad_max": 5.398215662277063e-16,
+   "tolerance": 1e-12,
+   "pass": true,
+   "ad_s": 0.324235949665308,
+   "halo_s": 0.016005143523216248,
+   "halo_fraction": 0.04936264328411926
+  },
+  {
+   "world_size": 4,
+   "slabs": [
+    [
+     0,
+     6
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     18,
+     25
+    ]
+   ],
+   "rel_fx": [
+    4.398256795863732e-16,
+    1.0825653458080874e-15,
+    2.402083631670546e-16,
+    0.0
+   ],
+   "rel_fx_max": 1.0825653458080874e-15,
+   "rel_loss": 5.465505457648123e-16,
+   "rel_grad": {
+    "r_over_l": 0.0,
+    "sail_scale": 0.0,
+    "fin_scale": 0.0,
+    "l_over_d_mult": 0.0,
+    "nose_len_mult": 2.338631367108713e-16,
+    "stern_len_mult": 3.598810441518042e-16,
+    "sail_x_mult": 0.0
+   },
+   "rel_grad_max": 3.598810441518042e-16,
+   "tolerance": 1e-12,
+   "pass": true,
+   "ad_s": 0.34623241052031517,
+   "halo_s": 0.06268884986639023,
+   "halo_fraction": 0.18106002777782113
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "ad-shard-dist-manifest/1",
+  "code_commit": "66651e9de",
+  "measurement_code_commit": "664937da4",
+  "scope": "environment-initialised gloo ranks for the z-slab differentiable SUBOFF step",
+  "tolerances": {
+    "container_fp64_relative": 1e-12,
+    "remote_fp32_state_relative": 1e-6
+  },
+  "evidence": [
+    "docs/evidence/ad_shard_dist/equivalence_container.json",
+    "docs/evidence/ad_shard_dist/checks.json",
+    "docs/evidence/ad_shard_dist/remote_status.json",
+    "docs/evidence/ad_shard_dist/jobs.json"
+  ],
+  "remote_status": "blocked",
+  "independent_review": "pending"
+}

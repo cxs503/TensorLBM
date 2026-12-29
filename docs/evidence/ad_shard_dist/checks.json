@@ -1,0 +1,27 @@
+{
+  "schema": "ad-shard-dist-checks/1",
+  "commands": [
+    {
+      "command": "python3 -m pytest tests/test_suboff_ad_shard_tcp.py -q --disable-warnings --maxfail=1",
+      "result": "3 passed, 1 warning"
+    },
+    {
+      "command": "python3 -m pytest tests/test_suboff_ad_shard.py -q --disable-warnings --maxfail=1 -k 'not fp64_gradient and not checkpointed and not halo_pad'",
+      "result": "9 passed, 1 xfailed, 3 deselected, 1 warning"
+    },
+    {
+      "command": "python3 -m pytest tests/test_suboff_ad_shard.py -q --disable-warnings --maxfail=1 -k 'fp64_gradient or checkpointed or halo_pad'",
+      "result": "3 passed, 10 deselected, 1 warning"
+    },
+    {
+      "command": "ruff check src/tensorlbm/suboff_ad_shard.py examples/suboff_ad_shard_dist.py tests/test_suboff_ad_shard_tcp.py tools/ad_shard_dist_collect.py",
+      "result": "All checks passed"
+    },
+    {
+      "command": "ruff format --check src/tensorlbm/suboff_ad_shard.py examples/suboff_ad_shard_dist.py tests/test_suboff_ad_shard_tcp.py tools/ad_shard_dist_collect.py",
+      "result": "4 files already formatted"
+    }
+  ],
+  "site_gate": "all changed repository files returned []",
+  "independent_review": "pending"
+}
