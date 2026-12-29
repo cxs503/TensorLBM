@@ -1,0 +1,41 @@
+{
+  "all_clear": true,
+  "files": [
+    {
+      "file": "benchmarks/theme_siteadapt_1229_1948_46_candidate_fixture.py",
+      "findings": [],
+      "sha256": "a8bead9ea748ed81a598fb59b98df03ebfad8b121efa62996606e888761aa1a4"
+    },
+    {
+      "file": "benchmarks/theme_siteadapt_1229_1948_46_rank_fallback_audit.py",
+      "findings": [],
+      "sha256": "a38e274040ea57b71e1c462c4cf3c3d46031ba81f174170b067a1746e0000727"
+    },
+    {
+      "file": "tests/test_theme_siteadapt_1229_1948_46_rank_fallback_audit.py",
+      "findings": [],
+      "sha256": "7638e62c57fca128770dab64c9d8391f9f65c50efee1c81215725445cb095746"
+    },
+    {
+      "file": "docs/theme-siteadapt-1229-1948-46/README.md",
+      "findings": [],
+      "sha256": "fad1b442c225368691531d06b1605c97c691bf5a4c5788fa7a20c987e8f9cb1d"
+    },
+    {
+      "file": "docs/theme-siteadapt-1229-1948-46/results.json",
+      "findings": [],
+      "sha256": "d48c9aab80458b5d0f4ef1e07ba0010d8c7c4b7c3b301e5efa6d4956aa0764a2"
+    },
+    {
+      "file": "docs/theme-siteadapt-1229-1948-46/pytest_audit.txt",
+      "findings": [],
+      "sha256": "9e1832d2d127e89535a49a4436cb672f0d7bbe16e67156887db19c54565cc8cc"
+    },
+    {
+      "file": "docs/theme-siteadapt-1229-1948-46/pytest_candidate.txt",
+      "findings": [],
+      "sha256": "49d1b14bf3c0a51108882cdcb4262cd58b41524dc3db1ba66681f38e8e80b6a7"
+    }
+  ],
+  "schema": "tensorlbm.siteadapt.site-gate/v1"
+}
