@@ -1,0 +1,9 @@
+New files:
+  python3 -m ruff check examples/theme-adapp-1229-1846-94_precision_contract.py tests/test_theme_adapp_1229_1846_94_precision_contract.py
+  rc=0: All checks passed!
+
+Modified source:
+  python3 -m ruff check src/tensorlbm/gemm_step.py
+  rc=1: I001 import-order finding at the existing import block.
+  The same command on the HEAD version of src/tensorlbm/gemm_step.py returns rc=1 with the same I001 finding.
+  No formatter or import-fix tool was run; the pre-existing import order was left unchanged.
