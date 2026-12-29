@@ -1,0 +1,10 @@
+# step fx fy fz
+1 nan nan nan
+100 nan nan nan
+200 nan nan nan
+300 nan nan nan
+400 nan nan nan
+500 nan nan nan
+600 nan nan nan
+700 nan nan nan
+800 nan nan nan

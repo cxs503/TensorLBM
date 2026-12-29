@@ -1,0 +1,21 @@
+{
+  "config": {
+    "L": 60.0,
+    "P": 8,
+    "eps": 0.5,
+    "re": 100000.0,
+    "requested_sample_steps": 12000,
+    "threads": 7,
+    "u_in": 0.06,
+    "warm": 6000
+  },
+  "disposition": "aborted; not used as drag evidence",
+  "first_logged_step": 1,
+  "fx_sha256": "2e7899c086a69e2a93d365aaaeabbccf865506cb71831b01fbae7f9b954d32c9",
+  "last_logged_step": 800,
+  "nonfinite_fx_rows": 9,
+  "purpose": "exclude the Re=1e5 regime after non-finite soft-arm forces appeared",
+  "returncode": -15,
+  "rows_logged": 9,
+  "schema": "tensorlbm-suboff-re-screen/1"
+}
