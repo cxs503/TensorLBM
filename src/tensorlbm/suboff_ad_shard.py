@@ -27,8 +27,10 @@ Design
   (adjoint of a sum = the upstream gradient copied to every rank); the parameter gradients are
   partial sums over ranks and are summed once after ``backward()``.
 
-Nothing here is specific to a machine: ranks are ordinary processes of one ``gloo`` group on the
-loopback interface, optionally pinned to a NUMA domain by the launcher.
+Nothing here is specific to a machine: ranks are ordinary processes of one ``gloo`` group.  The
+in-process launcher uses loopback; a per-rank launcher may instead export the four standard
+PyTorch distributed environment variables, in which case ``run_rank`` joins the supplied TCP
+rendezvous and the same halo/autograd path is used across nodes.
 """
 
 from __future__ import annotations
@@ -455,14 +457,39 @@ def run_rank(
     """
     if threads:
         torch.set_num_threads(int(threads))
+    env_names = ("RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT")
+    env_values = {name: os.environ.get(name) for name in env_names}
+    env_initialized = all(value is not None for value in env_values.values())
+    if env_initialized:
+        try:
+            env_rank = int(env_values["RANK"])
+            env_world_size = int(env_values["WORLD_SIZE"])
+            env_port = int(env_values["MASTER_PORT"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError("RANK, WORLD_SIZE and MASTER_PORT must be integers") from exc
+        if env_rank < 0 or env_world_size < 1 or not 0 < env_port < 65536:
+            raise ValueError("invalid distributed environment rank, world size or port")
+        if rank != env_rank or world_size != env_world_size:
+            raise ValueError(
+                f"rank/world_size arguments {(rank, world_size)} disagree with "
+                f"environment {(env_rank, env_world_size)}"
+            )
+        if not env_values["MASTER_ADDR"]:
+            raise ValueError("MASTER_ADDR must not be empty")
+        rank, world_size = env_rank, env_world_size
+        master_addr = env_values["MASTER_ADDR"]
+        master_port = env_port
     plan = plan_shards(cfg.grid.nz, world_size)[rank]
     comm: HaloExchange | None = None
-    if world_size > 1:
+    pg_initialized = False
+    if world_size > 1 or env_initialized:
         port = master_port or free_port()
         dist.init_process_group(
             "gloo", rank=rank, world_size=world_size, init_method=f"tcp://{master_addr}:{port}"
         )
-        comm = HaloExchange(plan)
+        pg_initialized = True
+        if world_size > 1:
+            comm = HaloExchange(plan)
     out: dict[str, Any] = {
         "rank": rank,
         "world_size": world_size,
@@ -551,7 +578,7 @@ def run_rank(
             out["fd"] = fd
         out["peak_rss_mb"] = _peak_rss_mb()
     finally:
-        if comm is not None:
+        if pg_initialized:
             dist.destroy_process_group()
     return out
 

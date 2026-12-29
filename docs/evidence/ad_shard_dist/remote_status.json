@@ -1,0 +1,42 @@
+{
+  "schema": "ad-shard-dist-remote-status/1",
+  "status": "blocked",
+  "reason": "The scheduler queue limit prevented both final jobs from starting before the 5400 s job timeout plus 581 s safety window elapsed.",
+  "tunnel_available": true,
+  "queue_available": false,
+  "jobs": [
+    {
+      "job_id": "asd1_eq1n_r6",
+      "nodes": 1,
+      "ranks_per_node": 16,
+      "world_size": 16,
+      "timeout_s": 5400,
+      "safety_s": 581,
+      "observed_wait_s": 5984.2041602134705,
+      "started": false,
+      "output_files": 0,
+      "rc": null
+    },
+    {
+      "job_id": "asd1_eq2n_r6",
+      "nodes": 2,
+      "ranks_per_node": 8,
+      "world_size": 16,
+      "timeout_s": 5400,
+      "safety_s": 581,
+      "observed_wait_s": 5973.796649217606,
+      "started": false,
+      "output_files": 0,
+      "rc": null
+    }
+  ],
+  "measurements": {
+    "remote_equivalence": false,
+    "scaling_n1_n2_n4": false,
+    "l240_multinode_ad": false
+  },
+  "container_equivalence": {
+    "completed": true,
+    "evidence": "docs/evidence/ad_shard_dist/equivalence_container.json"
+  }
+}
