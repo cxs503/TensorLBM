@@ -1,0 +1,38 @@
+{
+  "attempt_id": "two_node_smoke",
+  "notes": [
+    "The job remained pending in every scheduler query and was cancelled before any solver output was produced.",
+    "No completion report was available, so waited_s, wall_s and rc are recorded as null rather than inferred.",
+    "The elapsed lower bound comes from the live watcher process age observed before cancellation."
+  ],
+  "observations": {
+    "elapsed_before_cancel_s": 1886,
+    "node_batch": null,
+    "scheduler_state_last_seen": "PENDING",
+    "solver_output_seen": false,
+    "sres_present": false,
+    "steps_done": 0
+  },
+  "outcome": "cancelled_pending_no_measurement",
+  "rc": null,
+  "request": {
+    "case": {
+      "L": 12,
+      "init": "uniform",
+      "steps": 4,
+      "warm": 1
+    },
+    "cpus_per_node": 592,
+    "exclusive": true,
+    "local_processes_per_node": 1,
+    "memory_gb_per_node": 300,
+    "nodes": 2,
+    "scheduler_ranks_per_node": 1,
+    "threads_per_process": 1,
+    "timeout_s": 1800
+  },
+  "schema": "multinode-remote-attempt/v1",
+  "waited_s": null,
+  "waited_s_lower_bound_s": 1886.0,
+  "wall_s": null
+}
