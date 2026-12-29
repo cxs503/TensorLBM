@@ -1,0 +1,109 @@
+{
+  "baseline_verdict": "PASS",
+  "missed": 0,
+  "records": [
+    {
+      "mutation": "nan_tail_cv",
+      "reasons": [
+        "repeat 1 soft analysis fx_cv_tail is not finite"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "nan_sres_fx_mismatch",
+      "reasons": [
+        "repeat 1 hard analysis sres_vs_fx_tail_rel_diff is not finite"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "duplicate_hard_masks_failure",
+      "reasons": [
+        "repeat 1 must contain exactly one soft and one hard arm",
+        "repeat 1 hard returncode is not zero"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "missing_hard_arm",
+      "reasons": [
+        "repeat 1 must contain exactly one soft and one hard arm",
+        "no valid soft/hard C_D ratio"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "nonzero_returncode",
+      "reasons": [
+        "repeat 1 soft returncode is not zero"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "timed_out_arm",
+      "reasons": [
+        "repeat 1 hard timed out or has invalid timed_out"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "string_finite_flag",
+      "reasons": [
+        "repeat 1 soft field is not strictly finite"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "cd_identity_mismatch",
+      "reasons": [
+        "repeat 1 soft C_D is not reproducible from fx/SRES"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "tail_row_count_mismatch",
+      "reasons": [
+        "repeat 1 hard tail row count does not match the 10% floor rule"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "ratio_out_of_range",
+      "reasons": [
+        "repeat 1 soft/hard C_D ratio 2.5 outside [1.8, 2.08]"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "repeat_count_mismatch",
+      "reasons": [
+        "repeat count does not match config"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    },
+    {
+      "mutation": "geometry_threshold_mismatch",
+      "reasons": [
+        "geometry soft/hard threshold mismatch is not zero"
+      ],
+      "rejected": true,
+      "verdict": "FAIL"
+    }
+  ],
+  "rejected": 12,
+  "schema": "tensorlbm-soft-hard-mutation-audit/1",
+  "total": 12,
+  "utc": "2026-12-29T18:08:21.061890+00:00",
+  "verdict": "PASS"
+}

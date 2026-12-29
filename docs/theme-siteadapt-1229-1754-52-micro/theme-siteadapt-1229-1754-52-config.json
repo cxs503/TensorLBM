@@ -1,0 +1,56 @@
+{
+  "config": {
+    "L": 20.0,
+    "P": 1,
+    "eps": 0.5,
+    "geometry_Cb_max": 0.68,
+    "geometry_Cb_min": 0.55,
+    "geometry_L_over_B_max": 8.9,
+    "geometry_L_over_B_min": 8.3,
+    "log_every": 1,
+    "max_repeat_ratio_spread": 0.1,
+    "max_tail_cv": 0.05,
+    "pin": "none",
+    "ratio_max": 2.08,
+    "ratio_min": 1.8,
+    "re": 1000.0,
+    "repeats": 1,
+    "steps": 5,
+    "threads": 1,
+    "u_in": 0.06,
+    "warm": 2
+  },
+  "geometry": {
+    "L_over_B": 8.570000086199492,
+    "block_coefficient_voxel": 0.43859649122807015,
+    "grid": [
+      42,
+      42,
+      120
+    ],
+    "hard_bbox_cells": [
+      19,
+      3,
+      3
+    ],
+    "hard_fluid_cells": 211605,
+    "hard_sha256": "acc8e950678e9a9ecb615176f25c39c3ebd917e2587a2066a4ca3b8156487cb8",
+    "hard_solid_cells": 75,
+    "n_cells": 211680,
+    "r_over_l": 0.058343056589365005,
+    "soft_fractional_cells": 9217,
+    "soft_max": 1.0,
+    "soft_mean": 0.9994379878044128,
+    "soft_min": 0.08836834877729416,
+    "soft_production_max_abs_diff": 0.0,
+    "soft_sha256": "c814e627fb0fc1835097e9c7eb9f1aab06037fedc145ca2ab53293230686d553",
+    "soft_threshold_mismatch_cells": 0
+  },
+  "python": "3.11.6",
+  "repeats": [],
+  "schema": "tensorlbm-suboff-soft-hard-audit/1",
+  "script_sha256": "6ad2a557c609b55c87ee3be02c77a24cbd543ac551380ef20f805537b804771a",
+  "solver_module": "tensorlbm.suboff_fast_cpu",
+  "solver_source_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+  "utc_start": "2026-12-29T18:10:52.014777+00:00"
+}
