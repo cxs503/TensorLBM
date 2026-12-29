@@ -7,12 +7,14 @@ D3Q19 MRT matrix while torch's LAPACK remains correct.  ``solver3d`` therefore
 uses torch for its MRT transform and verifies the inverse against the identity.
 
 A torch build may also be supplied without LAPACK.  The pure-torch Gaussian
-elimination fallbacks below use only elementary tensor operations, so importing
-``solver3d`` and constructing its MRT matrices does not require ``torch.linalg``
-or numpy LAPACK to be available.
+elimination and one-sided Jacobi fallbacks below use only elementary tensor
+operations, so importing ``solver3d`` and constructing its MRT matrices does not
+require LAPACK-backed ``torch.linalg`` routines or numpy LAPACK to be available.
 """
 
 from __future__ import annotations
+
+import math
 
 import numpy as np
 import torch
@@ -79,39 +81,78 @@ def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
     return result
 
 
-def _rank_f64_pure_torch(matrix: np.ndarray, tol: float | None = None) -> int:
-    """Compute matrix rank with partial-pivoting Gaussian elimination."""
+def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
+    """Return singular values using one-sided Jacobi rotations.
+
+    The implementation uses only elementary tensor operations and therefore
+    remains available when the wheel has no LAPACK-backed ``torch.linalg``
+    routines.  All nonzero columns participate in the rotations so the result
+    follows singular-value threshold semantics rather than elimination-pivot
+    semantics.
+    """
     rows, columns = matrix.shape
     if rows == 0 or columns == 0:
-        return 0
+        return torch.empty(0, dtype=torch.float64)
 
     work = torch.tensor(matrix, dtype=torch.float64, device="cpu")
     scale = float(work.abs().max().item())
     if scale == 0.0:
-        return 0
-    if tol is None:
-        tolerance = max(rows, columns) * torch.finfo(torch.float64).eps * scale
-    else:
-        tolerance = float(tol)
-        if not np.isfinite(tolerance) or tolerance < 0.0:
-            raise ValueError("tol must be finite and non-negative")
+        return torch.zeros(min(rows, columns), dtype=torch.float64)
+    work = work / scale
 
-    rank = 0
-    for column in range(columns):
-        if rank == rows:
+    eps = torch.finfo(torch.float64).eps
+    norms = torch.linalg.vector_norm(work, dim=0)
+    active = torch.nonzero(norms > 0.0, as_tuple=False).flatten().tolist()
+
+    for _ in range(50):
+        rotations = 0
+        for index, left in enumerate(active[:-1]):
+            for right in active[index + 1 :]:
+                left_column = work[:, left]
+                right_column = work[:, right]
+                alpha = float(torch.dot(left_column, left_column).item())
+                beta = float(torch.dot(right_column, right_column).item())
+                gamma = float(torch.dot(left_column, right_column).item())
+                if alpha == 0.0 or beta == 0.0 or gamma == 0.0:
+                    continue
+                denominator = math.sqrt(alpha) * math.sqrt(beta)
+                if denominator == 0.0 or abs(gamma) <= eps * denominator:
+                    continue
+
+                tau = (beta - alpha) / (2.0 * gamma)
+                tangent = math.copysign(1.0, tau) / (
+                    abs(tau) + math.sqrt(1.0 + tau * tau)
+                )
+                cosine = 1.0 / math.sqrt(1.0 + tangent * tangent)
+                sine = cosine * tangent
+                # Compute both replacements before writing either column: the
+                # slices are views, so an in-place write would alias the second.
+                new_left = cosine * left_column - sine * right_column
+                new_right = sine * left_column + cosine * right_column
+                work[:, left] = new_left
+                work[:, right] = new_right
+                rotations += 1
+        if rotations == 0:
             break
-        pivot_row = rank + int(torch.argmax(torch.abs(work[rank:, column])).item())
-        if abs(float(work[pivot_row, column].item())) <= tolerance:
-            continue
-        if pivot_row != rank:
-            work[[rank, pivot_row]] = work[[pivot_row, rank]]
 
-        if rank + 1 < rows:
-            factors = work[rank + 1 :, column] / work[rank, column]
-            work[rank + 1 :, column:] -= factors[:, None] * work[rank, column:]
-            work[rank + 1 :, column] = 0.0
-        rank += 1
-    return rank
+    values = torch.linalg.vector_norm(work, dim=0) * scale
+    return torch.sort(values, descending=True).values[: min(rows, columns)]
+
+
+def _rank_f64_pure_torch(matrix: np.ndarray, tol: float | None = None) -> int:
+    """Compute matrix rank with a pure-torch singular-value threshold."""
+    rows, columns = matrix.shape
+    if rows == 0 or columns == 0:
+        return 0
+    values = _singular_values_f64_pure_torch(matrix)
+    if values.numel() == 0:
+        return 0
+    threshold = (
+        max(rows, columns) * torch.finfo(torch.float64).eps * float(values[0].item())
+        if tol is None
+        else float(tol)
+    )
+    return int((values > threshold).sum().item())
 
 
 def inverse_f64(matrix: np.ndarray, tol: float = _DEFAULT_TOL) -> np.ndarray:
@@ -172,9 +213,9 @@ def inverse_f64(matrix: np.ndarray, tol: float = _DEFAULT_TOL) -> np.ndarray:
 def rank_f64(matrix: np.ndarray, tol: float | None = None) -> int:
     """Return matrix rank, falling back to pure torch without LAPACK.
 
-    The default fallback tolerance mirrors the usual scale-aware matrix-rank
-    tolerance: ``max(shape) * eps * max(abs(matrix))``.  An explicit ``tol`` is
-    forwarded to the fallback for callers that need a different rank cutoff.
+    The default fallback tolerance mirrors ``torch.linalg.matrix_rank``:
+    ``max(shape) * eps * largest_singular_value``.  An explicit ``tol`` is an
+    absolute singular-value cutoff forwarded to the fallback.
     """
     matrix = _as_f64_matrix(matrix, square=False)
     if tol is not None:
