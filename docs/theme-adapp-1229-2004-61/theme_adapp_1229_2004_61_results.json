@@ -1,0 +1,535 @@
+{
+  "config": {
+    "device": "cpu",
+    "dtype": "torch.float64",
+    "grid": [
+      5,
+      6,
+      7
+    ],
+    "python_version": "3.11.6",
+    "seed": 20261229,
+    "threads": 1,
+    "torch_version": "2.7.1"
+  },
+  "rows": [
+    {
+      "cotangent_sha256": "159a27f75b4f4a1a61c2ec03fff737f47589b220583234fd8850750e7dacd22d",
+      "fd": -0.8660349987525683,
+      "fd_step": 1e-05,
+      "input_sha256": "c47dacd50f82cfd20a76c9a0726c2b94e1caf636d2c6fed330de8ab2da2af939",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": []
+        }
+      ],
+      "jvp_fd_rel": 8.919023251608395e-09,
+      "jvp_norm": 3.6976994405099157,
+      "jvp_vjp_lhs": -0.866034991028382,
+      "jvp_vjp_rel": 1.28196093244086e-16,
+      "jvp_vjp_rhs": -0.8660349910283819,
+      "loss_minus": 0.00972558808262191,
+      "loss_plus": 0.009708267382646858,
+      "name": "periodic_bgk_split",
+      "note": "periodic BGK split form; state and tau directions",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "f2d6ea5b885ca2744dcf38c255aec5a065533a2b7578b4214d99dcf09bc6853f",
+      "vjp_norm": 0.03075089136252139
+    },
+    {
+      "cotangent_sha256": "92a2b8dc78929245c830063e5f44789f031721b4be1afcbe7d5350aa53c9a0a3",
+      "fd": 0.7792954626148484,
+      "fd_step": 1e-05,
+      "input_sha256": "f6f75fc8321d53bb95347eb3273d510294bca003d2a6a7cc9f774cd03295c3f3",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": []
+        }
+      ],
+      "jvp_fd_rel": 6.5640215030617415e-09,
+      "jvp_norm": 4.472772608393304,
+      "jvp_vjp_lhs": 0.7792954574995362,
+      "jvp_vjp_rel": 4.27394904182083e-16,
+      "jvp_vjp_rhs": 0.7792954574995365,
+      "loss_minus": 0.1388664722653634,
+      "loss_plus": 0.13888205817461569,
+      "name": "periodic_bgk_packed",
+      "note": "periodic BGK packed form; state and tau directions",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "ccbb3da3fea786cbef56c2bb191b5fcfd56c1d4ecba61bd26ba2957ca5e9dc2f",
+      "vjp_norm": 0.043008978767892836
+    },
+    {
+      "cotangent_sha256": "137155b3792908542a0621c700766a1201bb414f2d080a664a21cc26ac6b83da",
+      "fd": -0.21190050918939993,
+      "fd_step": 1e-05,
+      "input_sha256": "7407a791044d6fbce39942872b3f989772768c68ce2b4bd339664d577cd91a08",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": []
+        }
+      ],
+      "jvp_fd_rel": 1.7601279730493021e-09,
+      "jvp_norm": 4.553189522632369,
+      "jvp_vjp_lhs": -0.21190050956237194,
+      "jvp_vjp_rel": 2.6196799312046184e-16,
+      "jvp_vjp_rhs": -0.211900509562372,
+      "loss_minus": -0.0414819198033554,
+      "loss_plus": -0.04148615781353919,
+      "name": "periodic_mrt_rate",
+      "note": "periodic MRT; state and s_e directions",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "17a50ce3512a1fb099cdb2539b492f03d40ed7be133261fe87470b938639bf63",
+      "vjp_norm": 0.036227130425868385
+    },
+    {
+      "cotangent_sha256": "8bdf950efa5af4729e641e7242a92334c82d7d42af3165235276b15bae88d096",
+      "fd": -0.6562758160286175,
+      "fd_step": 1e-05,
+      "input_sha256": "dd56f6d04bca84f4a9a5b60848f5b1f6f585e8a933944f22860bfa7e9ff445f4",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": []
+        }
+      ],
+      "jvp_fd_rel": 1.553381726651274e-09,
+      "jvp_norm": 4.868211862593374,
+      "jvp_vjp_lhs": -0.6562758150091706,
+      "jvp_vjp_rel": 3.383403743469177e-16,
+      "jvp_vjp_rhs": -0.6562758150091704,
+      "loss_minus": -0.09342440063163884,
+      "loss_plus": -0.09343752614795942,
+      "name": "periodic_cumulant_rate",
+      "note": "periodic cumulant; state and omega_b directions",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "9ce3ef882de2db55a1411b07b958d8400ae66ec2e8db4daf889960da951b3b60",
+      "vjp_norm": 0.035499108984259134
+    },
+    {
+      "cotangent_sha256": "1ed1a4ae91bd5d41d7202177864edf519b885b7704f829e4aae9446feddb24e8",
+      "fd": 0.6497496404800351,
+      "fd_step": 1e-05,
+      "input_sha256": "3f97bd0b9b9674967a9edf42a0f994a93d15c3617783e4c1e9053fc020ebe1f4",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "jvp_fd_rel": 2.0577559003622357e-09,
+      "jvp_norm": 4.846951384593755,
+      "jvp_vjp_lhs": 0.649749639143009,
+      "jvp_vjp_rel": 8.543467804687745e-16,
+      "jvp_vjp_rhs": 0.6497496391430095,
+      "loss_minus": -0.09314446129009105,
+      "loss_plus": -0.09313146629728145,
+      "name": "soft_band_multioutput",
+      "note": "interior soft band; state/weight directions; f_new and probe outputs",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "b0a5571b4357b60698685335eeccfde6bbc61d559b70aca82e31a6c8f13a15ce",
+      "vjp_norm": 0.060732225915928216
+    },
+    {
+      "cotangent_sha256": "26b9911a822c9d13ae2e7903af1351d410e639d413f1d2b7027af634bb3fecf7",
+      "fd": 0.32963940100258493,
+      "fd_step": 1e-05,
+      "input_sha256": "1ffe4343117ca3940327abf29f0ac23f76b520c346c7e95997a300bdd06cf3b7",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "jvp_fd_rel": 3.0326475245146968e-09,
+      "jvp_norm": 4.653779653397616,
+      "jvp_vjp_lhs": 0.32963940200226505,
+      "jvp_vjp_rel": 1.515596612682508e-15,
+      "jvp_vjp_rhs": 0.32963940200226455,
+      "loss_minus": -0.10056987246071038,
+      "loss_plus": -0.10056327967269033,
+      "name": "soft_full_weight",
+      "note": "boundary-touching soft solid; full-field mix; state/weight directions",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "154f2c68bce57f34898f053bc7450c82744d1cbe99502540d64fb08b965e37be",
+      "vjp_norm": 0.04377542375347359
+    },
+    {
+      "cotangent_sha256": "b8f8871cb2a95e284ab77563282b522e53be14986d3fa699cd8c7d9683d88043",
+      "fd": 1.3785623755471417,
+      "fd_step": 1e-05,
+      "input_sha256": "a578d82e68eddf6890acd22509531d69403282f80dad80cb505455442c20301d",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": []
+        }
+      ],
+      "jvp_fd_rel": 2.3153253129380836e-09,
+      "jvp_norm": 4.743921385741782,
+      "jvp_vjp_lhs": 1.3785623723553213,
+      "jvp_vjp_rel": 1.6106968344541455e-16,
+      "jvp_vjp_rhs": 1.378562372355321,
+      "loss_minus": -0.0015796055521601331,
+      "loss_plus": -0.0015520343046491903,
+      "name": "suboff_closures_inlet",
+      "note": "free-slip walls, equilibrium inlet and copy outlet; state/ux directions",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "9e7a43c9a18afb56ea48f5184977d771ac90cca7d1469c7e78e5b33f49cd4aa4",
+      "vjp_norm": 0.03460984755727532
+    },
+    {
+      "cotangent_sha256": "4d0ec277bf854677c8cf7f4cbe0780abd37f2cdebf312997794563d51c193ffb",
+      "fd": -0.3708965338106162,
+      "fd_step": 1e-05,
+      "input_sha256": "b6eaacd82bd19432ce348497a12039309a9bef109062d0c25f03fc38629ceb03",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            1
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": []
+        }
+      ],
+      "jvp_fd_rel": 7.416477050926861e-09,
+      "jvp_norm": 4.855419170893509,
+      "jvp_vjp_lhs": -0.3708965310598706,
+      "jvp_vjp_rel": 2.9933497125265453e-16,
+      "jvp_vjp_rhs": -0.37089653105987047,
+      "loss_minus": -0.11767564387541837,
+      "loss_plus": -0.11768306180609459,
+      "name": "convective_outlet_history",
+      "note": "convective outlet with explicit previous face; state/history/u_conv directions",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "86d2d74d9d9e6785336a7dbc5060761bdc88e0b25e6be897b55eae2b2f0e142e",
+      "vjp_norm": 0.052022229555316345
+    },
+    {
+      "cotangent_sha256": "d6c05d052c0e603483c0d2930e0db0638ddc7d11eeedc699ad1a8c53318ae0ff",
+      "fd": -0.1588921068006871,
+      "fd_step": 1e-05,
+      "input_sha256": "beec7d2faf11f46fd5f83764e7ba36ed60c17fffb81dc77497513fa936f71713",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": []
+        }
+      ],
+      "jvp_fd_rel": 2.966419073743606e-09,
+      "jvp_norm": 1.2342033037579587,
+      "jvp_vjp_lhs": -0.15889210727202768,
+      "jvp_vjp_rel": 3.4936380531615206e-16,
+      "jvp_vjp_rhs": -0.15889210727202763,
+      "loss_minus": -0.05098862099865066,
+      "loss_plus": -0.050991798840786674,
+      "name": "rollout_plain",
+      "note": "three-step periodic rollout without checkpointing",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "30680e7dde63b5f1e855ca4c88169ad37c49678cb9ee033119f7b35203666d99",
+      "vjp_norm": 0.009549366612975533
+    },
+    {
+      "cotangent_sha256": "d6c05d052c0e603483c0d2930e0db0638ddc7d11eeedc699ad1a8c53318ae0ff",
+      "fd": -0.1588921068006871,
+      "fd_step": 1e-05,
+      "input_sha256": "beec7d2faf11f46fd5f83764e7ba36ed60c17fffb81dc77497513fa936f71713",
+      "input_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": []
+        }
+      ],
+      "jvp_fd_rel": 2.966419073743606e-09,
+      "jvp_norm": 1.2342033037579587,
+      "jvp_vjp_lhs": -0.15889210727202768,
+      "jvp_vjp_rel": 3.4936380531615206e-16,
+      "jvp_vjp_rhs": -0.15889210727202763,
+      "loss_minus": -0.05098862099865066,
+      "loss_plus": -0.050991798840786674,
+      "name": "rollout_checkpoint",
+      "note": "three-step periodic rollout with activation checkpointing",
+      "output_spec": [
+        {
+          "device": "cpu",
+          "dtype": "torch.float64",
+          "shape": [
+            19,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "pass": true,
+      "tangent_sha256": "30680e7dde63b5f1e855ca4c88169ad37c49678cb9ee033119f7b35203666d99",
+      "vjp_norm": 0.009549366612975533
+    }
+  ],
+  "schema": "theme-adapp-1229-2004-61-forward-reverse-duality-v1",
+  "summary": {
+    "all_pass": true,
+    "cases": 10,
+    "exit_code": 0,
+    "failed": 0,
+    "max_jvp_fd_rel": 8.919023251608395e-09,
+    "max_jvp_vjp_rel": 1.515596612682508e-15,
+    "passed": 10
+  },
+  "task_key": "theme-adapp-1229-2004-61",
+  "thresholds": {
+    "jvp_fd_rel": 1e-06,
+    "jvp_vjp_rel": 1e-10,
+    "min_norm": 1e-12
+  },
+  "verdict": {
+    "pass": true,
+    "review_status": "pending_independent_review"
+  }
+}
