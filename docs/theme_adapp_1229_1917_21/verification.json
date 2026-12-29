@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "ACCEPTED_NONPASS": 1,
+    "ACCEPTED_PASS": 29,
+    "CRASH": 5,
+    "REJECTED": 2,
+    "all_rejected_without_crash": false,
+    "mutations": 37
+  },
+  "fixed": {
+    "ACCEPTED_NONPASS": 0,
+    "ACCEPTED_PASS": 0,
+    "CRASH": 0,
+    "REJECTED": 37,
+    "all_rejected_without_crash": true,
+    "mutations": 37
+  },
+  "generated_at": "2026-12-29T19:26:01.187443+00:00",
+  "gpu_jobs": 0,
+  "numerical_evidence": {
+    "ad32_max_rel": 1.2036437559050836e-05,
+    "floor_max_ratio": 2.289137571893267,
+    "floor_points": 110,
+    "fp64_best_max_rel": 3.784449739068803e-09,
+    "gated_directions": 10,
+    "verdict": "PASS"
+  },
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src:$PWD python3 -m pytest -q tests/test_theme_adapp_1229_1917_21_verifier_contract.py tests/test_theme_adapp_1229_1738_40_ad_fd_rollout.py",
+    "duration_seconds": 48.77,
+    "exit_code": 0,
+    "failed": 0,
+    "log": "docs/theme_adapp_1229_1917_21/pytest.txt",
+    "passed": 72,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "remote_jobs": 0,
+  "schema": "theme-adapp-1229-1917-21-verification-v1",
+  "site_gate": {
+    "docs/theme_adapp_1229_1917_21/baseline.json": [],
+    "docs/theme_adapp_1229_1917_21/baseline.md": [],
+    "docs/theme_adapp_1229_1917_21/fixed.json": [],
+    "docs/theme_adapp_1229_1917_21/fixed.md": [],
+    "docs/theme_adapp_1229_1917_21/pytest.txt": [],
+    "tests/test_theme_adapp_1229_1917_21_verifier_contract.py": [],
+    "tools/theme_adapp_1229_1738_40_ad_fd_rollout.py": [],
+    "tools/theme_adapp_1229_1917_21_verify_audit.py": []
+  },
+  "task_key": "theme-adapp-1229-1917-21",
+  "tool_calls": "not instrumented",
+  "wall_seconds_from_claim": 411.215304
+}
