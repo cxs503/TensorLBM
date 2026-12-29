@@ -1,0 +1,82 @@
+{
+ "command": "/usr/bin/python3 -m pytest tests/test_theme_adapp_1229_2133_21_dist_contract.py -v --tb=short",
+ "exit_code": 0,
+ "summary_line": "======================== 18 passed, 1 warning in 30.16s ========================",
+ "n_tests": 18,
+ "n_passed": 18,
+ "n_failed": 0,
+ "tests": [
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_halo_ledger_formula_fp64_two_and_four_ranks",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_halo_ledger_checkpoint_and_float32_scaling",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_halo_ledger_single_rank_has_no_exchange",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_evidence_complete_matrix_passes",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_evidence_covers_world_sizes_and_config_axes",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_evidence_float64_rows_hold_the_structural_gate",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_evidence_float32_rows_hold_the_calibrated_gate",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_evidence_archived_fp32_gate_violators_are_exactly_the_packed_rows",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_evidence_halo_ledger_matches_every_rank_of_every_row",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_evidence_reproduces_archived_container_equivalence",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_evidence_invalid_contracts_all_pass",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_sharded_rollout_rejects_eager_solver",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_env_solver_eager_fails_before_process_group",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_entrypoint_rejects_local_world_size_mismatch",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_entrypoint_eager_two_ranks_fail_fast_without_rendezvous_hang",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_run_rank_records_the_solver_contract",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_live_two_rank_float32_packed_checkpoint_gate_and_ledger",
+   "outcome": "PASSED"
+  },
+  {
+   "test": "tests/test_theme_adapp_1229_2133_21_dist_contract.py::test_live_sixteen_rank_float64_matches_single_process",
+   "outcome": "PASSED"
+  }
+ ]
+}
