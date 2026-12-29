@@ -86,6 +86,26 @@ signed residuals. A ratio-2 three-interface hierarchy must report 1, 2 and 4
 samples per root step respectively. The diagnostic is exposed in phase A
 evidence, not used to promote the existing certification gate.
 
+## Opt-in balanced FP32 rounding
+
+The default `nearest` mode and its checkpoint identity remain unchanged.
+Use `--population-dtype float32 --reflux-rounding balanced` to try an
+inventory-aware rounding correction. On each non-limited direction, choose
+among adjacent FP32 representable values bracketing the FP64 ideal. Rank
+eligible cells by relative rounding cost and choose a deterministic prefix
+that reduces the actual directional inventory residual. Each new adjustment
+is limited to one ULP, stays within the selected correction stencil, preserves
+nonnegativity, and respects the per-cell correction cap. Limited directions
+and FP64 populations retain the previous arithmetic; the reported residual
+is still the measured stored correction, never a compensated bookkeeping value.
+
+This is an opt-in CPU-validated numerical experiment, not a guarantee of global
+moment or drag accuracy, GPU speedup, or differentiability. The additional sort
+has a cost. The balanced shell checkpoint identity is distinct from nearest;
+do not resume into a different rounding policy. The generic AMR caller must
+also bind its rounding mode in its own checkpoint configuration. Neither the
+legacy certification nor the candidate diagnostic thresholds are changed.
+
 ## Checkpoint/resume twin
 
 The twin reuses `amr_checkpoint.save_amr_checkpoint` /

@@ -166,12 +166,67 @@ def observe_kinetic_interface_transfer(
     )
 
 
+def _balanced_fp32_rounding(
+    original: torch.Tensor,
+    ideal: torch.Tensor,
+    nearest: torch.Tensor,
+    desired: torch.Tensor,
+    maximum_correction_fraction: float,
+) -> torch.Tensor:
+    """Reduce directional inventory error using adjacent FP32 representables.
+
+    Only cells rounded to the undesired side of their exact ideal are eligible.
+    Prefer cells nearest their rounding midpoint, then select a deterministic
+    prefix whose total ULP change best closes the inventory residual. Never
+    increase the absolute directional residual or exceed the per-cell cap.
+    No compensation is carried across time steps or hidden from the ledger.
+    """
+    actual = (nearest.double() - original).sum()
+    remainder = desired - actual
+    if not bool(torch.isfinite(remainder)) or float(remainder) == 0.0:
+        return nearest
+    sign = 1.0 if float(remainder) > 0.0 else -1.0
+    toward = torch.full_like(nearest, float("inf") if sign > 0 else -float("inf"))
+    adjacent = torch.nextafter(nearest, toward)
+    adjacent64 = adjacent.double()
+    nearest64 = nearest.double()
+    ulp = (adjacent64 - nearest64).abs()
+    cap = original.abs() * maximum_correction_fraction
+    eligible = (
+        ((ideal - nearest64) * sign > 0)
+        & ((adjacent64 - ideal) * sign >= 0)
+        & (adjacent64 >= 0)
+        & torch.isfinite(adjacent64)
+        & ((adjacent64 - original).abs() <= cap)
+        & (ulp > 0)
+    )
+    indices = eligible.nonzero(as_tuple=False).flatten()
+    if indices.numel() == 0:
+        return nearest
+    # Relative rounding cost prioritizes near-ties rather than arbitrarily
+    # concentrating all compensation in one spatial corner.
+    cost = (adjacent64[indices] - ideal[indices]).abs() / ulp[indices]
+    order = indices[torch.argsort(cost, stable=True)]
+    prefix = ulp[order].cumsum(0)
+    error = (prefix - remainder.abs()).abs()
+    k = int(error.argmin().item())
+    if not bool(error[k] < remainder.abs()):
+        return nearest
+    candidate = nearest.clone()
+    candidate[order[:k + 1]] = adjacent[order[:k + 1]]
+    # Check the actually stored result, including FP64 summation roundoff.
+    if bool((desired - (candidate.double() - original).sum()).abs() < remainder.abs()):
+        return candidate
+    return nearest
+
+
 def _apply_population_total(
     populations: torch.Tensor,
     mask: torch.Tensor,
     requested: torch.Tensor,
     *,
     maximum_correction_fraction: float,
+    rounding: str = "nearest",
 ) -> tuple[torch.Tensor, torch.Tensor, int, int, float, torch.Tensor]:
     """Apply a bounded requested total per direction on interface links."""
     q = populations.shape[0]
@@ -202,7 +257,12 @@ def _apply_population_total(
             maximum_applied_fraction,
             abs(float(limited_factor.item())),
         )
-        updated = (values64 + values64 * limited_factor).to(values.dtype)
+        ideal = values64 + values64 * limited_factor
+        updated = ideal.to(values.dtype)
+        if rounding == "balanced" and values.dtype == torch.float32 and bool(limited_factor == factor):
+            updated = _balanced_fp32_rounding(
+                values64, ideal, updated, desired, maximum_correction_fraction,
+            )
         populations[direction, selected] = updated
         # Measure the actual representable change, not the ideal delta.
         # Rounding in a lower-precision state must remain in the residual.
@@ -319,6 +379,7 @@ def apply_face_local_reflux(
     *,
     maximum_correction_fraction: float = 0.2,
     correction_stencil: str = "exterior_cells",
+    rounding: str = "nearest",
 ) -> tuple[torch.Tensor, FaceLocalRefluxReport]:
     """Correct exterior links without unbounded removal or injection.
 
@@ -328,6 +389,8 @@ def apply_face_local_reflux(
     any unapplied amount remains explicit in ``report.residual`` and fails the
     production conservation gate.
     """
+    if rounding not in ("nearest", "balanced"):
+        raise ValueError("rounding must be nearest or balanced")
     if not 0.0 < maximum_correction_fraction <= 1.0:
         raise ValueError("maximum_correction_fraction must lie in (0,1]")
     if correction_stencil not in ("exterior_cells", "crossing_links"):
@@ -380,6 +443,7 @@ def apply_face_local_reflux(
         correction_mask,
         requested,
         maximum_correction_fraction=maximum_correction_fraction,
+        rounding=rounding,
     )
     residual = requested - applied
     accuracy = assess_reflux_accuracy(
