@@ -14,6 +14,9 @@ The report (`docs/MCMP_VERIFY_BENCH.md`) is rendered from
 `artifacts/mcmp_verify_bench/results.json`; `test_report_is_rendered_from_json`
 re-renders it and fails if the two disagree, which is the machine check behind
 the "zero hand-copied numbers" requirement.
+The full-protocol acceptance and 2-D factor tests use the tracked current replay
+under the cross-validation case. The historical report still requires its own
+original rendering inputs.
 
 Runtime: the analytic tests are milliseconds. The solver-backed ones are marked
 `slow` (they relax real droplets); `pytest -m "not slow"` runs the fast set.
@@ -41,6 +44,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 torch.set_num_threads(1)
 ARTIFACTS = REPO_ROOT / "artifacts" / "mcmp_verify_bench"
 DOC = REPO_ROOT / "docs" / "MCMP_VERIFY_BENCH.md"
+CURRENT_RESULTS = (
+    REPO_ROOT
+    / "benchmarks/cross_validation/mcmp_verification_calibration"
+    / "replays/2026-12-29-15fd447b/results.json"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -302,8 +310,8 @@ def test_report_is_rendered_from_json(tmp_path):
 
 
 def test_acceptance_numbers_in_results_json():
-    """The committed (full-protocol) results must satisfy the mission criteria."""
-    res = json.loads((ARTIFACTS / "results.json").read_text())
+    """The current full-protocol replay must satisfy the mission criteria."""
+    res = json.loads(CURRENT_RESULTS.read_text())
     assert res["protocol"]["quick"] is False, "acceptance numbers require a full run"
     lap = res["laplace"]
     assert len(lap["levels"]) >= 3, "at least three surface-tension levels are required"
@@ -418,8 +426,8 @@ def test_factor_scaling_leaves_the_acceptance_metric_invariant():
 
 
 def test_committed_sigmas_carry_the_2d_factor():
-    """Every committed case sigma must equal ``dp * R`` (2D), never ``dp R/2``."""
-    res = json.loads((ARTIFACTS / "results.json").read_text())
+    """Every current replay case sigma must equal ``dp * R`` (2D), never ``dp R/2``."""
+    res = json.loads(CURRENT_RESULTS.read_text())
     lap = res["laplace"]
     assert lap["protocol"]["laplace_dims"] == 2, "the protocol must pin the dimension"
     for case in lap["cases"]:

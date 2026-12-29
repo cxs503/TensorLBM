@@ -217,7 +217,8 @@ def test_round1_archive_binding_preserves_committed_reference():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    script = root / "scripts/xval_phasefield_mcmp_poiseuille_r2.py"
+    case_dir = root / "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit"
+    script = case_dir / "xval_phasefield_mcmp_poiseuille_r2.py"
     spec = importlib.util.spec_from_file_location("phasefield_round2_pathcheck", script)
     assert spec is not None and spec.loader is not None
     round2 = importlib.util.module_from_spec(spec)

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "observed_main": "eaf75501af66c48c6d9c941d6b97fd7dc3be945e",
+  "observed_main_tree": "b663b72f226d6e88c612868965757286091bb1a2",
+  "retired_root_observed_on_main": {
+    "path": "papers/",
+    "before_merge": 12,
+    "after_merge": 11,
+    "merge_pr": 3967,
+    "merge_commit": "eaf75501af66c48c6d9c941d6b97fd7dc3be945e",
+    "pr_head_full_ci": {
+      "run": 52460200725,
+      "job": 162286985823,
+      "failed": 187,
+      "errors": 9
+    },
+    "main_governance_run": 52488424488,
+    "main_governance": "success"
+  },
+  "feature_integration_parent": "11aca9b725cdeeb2293fb6f4b9e1ad153ea748d7",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_before": 103,
+  "scripts_tracked_after": 100,
+  "feature_only_merges": [
+    {
+      "pr": 3969,
+      "merge_commit": "714427d4b9b7ec284454b0c887157a285e32fd32",
+      "original_ledger": "docs/architecture/migrations/phasefield-poiseuille-round2-entrypoints-2026-12-29.json",
+      "full_ci_run": 52468975728,
+      "full_ci_state_when_observed": "failure",
+      "notes": "The separate shared water-entry gate (52468975961) failed at post-collision step 2.",
+      "full_ci_result": {
+        "job": 162315790340,
+        "failed": 187,
+        "errors": 9,
+        "new_failing_test_ids_versus_3967": 0
+      }
+    },
+    {
+      "pr": 3970,
+      "merge_commit": "58fedf71a22b322f65cf469111fb87fcbdc9c83e",
+      "original_ledger": "docs/architecture/migrations/acoustic-impedance-lining-m8462-placement-2026-12-29.json",
+      "full_ci_run": 52476602403,
+      "full_ci_state_when_observed": "in_progress",
+      "notes": "Repository governance passed."
+    },
+    {
+      "pr": 3971,
+      "merge_commit": "11aca9b725cdeeb2293fb6f4b9e1ad153ea748d7",
+      "original_ledger": "benchmarks/cross_validation/mcmp_verification_calibration/replays/2026-12-29-15fd447b/receipt.json",
+      "full_ci_run": 52486208358,
+      "full_ci_state_when_observed": "in_progress",
+      "notes": "Repository governance passed."
+    }
+  ],
+  "file_moves": [
+    {
+      "pr": 3969,
+      "old_path": "scripts/xval_phasefield_mcmp_poiseuille_r2.py",
+      "new_path": "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/xval_phasefield_mcmp_poiseuille_r2.py",
+      "original_git_blob": "f9e267e971afbe081ff84a91b0258f3b966c6fbb",
+      "original_sha256": "d302263153670329f5df36bee1c6a0713ad66c694a7b41bc636cb52048014320",
+      "candidate_sha256": "318dcd92aaab299f046065eb194e4d1672cd4b9e3b0aab3e0508d9897a79e212",
+      "compatibility_original_ledger": "docs/architecture/migrations/phasefield-poiseuille-round2-entrypoints-2026-12-29.json"
+    },
+    {
+      "pr": 3969,
+      "old_path": "scripts/render_phasefield_mcmp_poiseuille_r2_doc.py",
+      "new_path": "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/render_phasefield_mcmp_poiseuille_r2_doc.py",
+      "original_git_blob": "57a38015fb11917ea500d5d7efd6340498a49a27",
+      "original_sha256": "49a8f7f1cff71b9a857998636532d7840cd5ea450ebab490f9548307835ed365",
+      "candidate_sha256": "43dfe6fe9ddefd2bcc844a547e875626a69ee5b45ef9805ba980899453269fdd",
+      "compatibility_original_ledger": "docs/architecture/migrations/phasefield-poiseuille-round2-entrypoints-2026-12-29.json"
+    },
+    {
+      "pr": 3970,
+      "old_path": "scripts/run_acoustic_lining_m8462.py",
+      "new_path": "development/verification/acoustic-impedance-lining-m8462/run_acoustic_lining_m8462.py",
+      "original_git_blob": "49d62ef6e88b2cf88c0823a316e961332d965f8e",
+      "original_sha256": "b9d31a17d77b5bdfd28793a5d2859e5851ff9adfbfe0d9f828af5dc4b114d41f",
+      "candidate_sha256": "b2b352bd6c5f6158e32469ecd707a1444b2535ff2119c0ed389fc44d4cadb70f",
+      "compatibility_original_ledger": "docs/architecture/migrations/acoustic-impedance-lining-m8462-placement-2026-12-29.json"
+    }
+  ],
+  "concurrent_format_repair": {
+    "source_pr": 3965,
+    "failing_lint_job": 162349941838,
+    "path": "tests/test_scmp_guo_fp64_moments.py",
+    "main_sha256": "153c5de4fb794cb79f3fd8a151d92c06cb3c0d1fbb1ca7aa2b9ff3396c868f6a",
+    "candidate_sha256": "c6b58aa7912b9d16a779afe89d892985d5f9d369f23ea03d4e29dbb92901cf49",
+    "scope": "Ruff format only. Python AST equivalent; the single-component solver change already on main is retained byte for byte."
+  },
+  "retained_roots": {
+    "scripts/": "100 files on the integration candidate. Review their owners and compatibility before retirement.",
+    "models/": "Retain the published SUBOFF checkpoint while original inference snapshots and public compatibility remain unverified."
+  },
+  "historical_evidence_gaps": [
+    "Full Round 2 Poiseuille input and m29466 results or figures remain unavailable.",
+    "m8462 raw results and figures remain unavailable.",
+    "The original MCMP report JSON and OSS consumption manifest remain unavailable. The previous CPU replay and post-merge revalidation have their own receipts."
+  ],
+  "scientific_acceptance": "See each benchmark receipt. Repository-wide acceptance remains open.",
+  "local_verification": {
+    "governance": [
+      "Ruff formatting ratchet passed at 2183/2183; source authority, directory layout and registry (445 entries) passed.",
+      "Phase-field historical-byte provenance, case ownership and all three case README link checks passed.",
+      "All four relocated NEBB destination hashes match main."
+    ],
+    "cpu_focused": {
+      "passed": 62,
+      "scope": "SCMP FP64, Poiseuille, acoustics and two MCMP current-result checks, run on the integrated code."
+    },
+    "tagged_water_entry": {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python benchmarks/water_entry/single_drop/colorg_water_entry.py --tagged-probe --n-cells 40 --rho-a0 1000 --rho-b0 1 --steps 500 --out <scratch>/receipt.json",
+      "exit_code": 1,
+      "step": 2,
+      "stage": "post_collision",
+      "min_population_b": -0.005047295025006126,
+      "disposition": "The shared gate failure remains. The candidate does not change the algorithm, thresholds or workflow."
+    }
+  },
+  "mcmp_post_merge_cpu_revalidation": {
+    "base": "eaf75501af66c48c6d9c941d6b97fd7dc3be945e",
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python benchmarks/mcmp_verify_bench.py --out <fresh-directory> --jobs 4",
+    "exit_code": 0,
+    "protocol": {
+      "quick": false,
+      "n_laplace": 96,
+      "steps_laplace": 12000,
+      "steps_coex": 12000,
+      "steps_spurious": 12000
+    },
+    "cpu_workers": 4,
+    "runtime_metadata": {
+      "generated_at": "2026-12-29T18:00:29",
+      "elapsed_s": 509.4
+    },
+    "result_sha256": "a58aeccb1d33200a109c95b9edd9341c4ad071a30b391577edb950a9ebd962e1",
+    "hero_sha256": "cfc44547ee60aac08987d4d8e4991d503d71a38380f687db536d70a32b9f8075",
+    "tracked_reference_results": "benchmarks/cross_validation/mcmp_verification_calibration/replays/2026-12-29-15fd447b/results.json",
+    "tracked_reference_hero": "benchmarks/cross_validation/mcmp_verification_calibration/replays/2026-12-29-15fd447b/hero_fields.npz",
+    "reproduction": "Replace generated_at and elapsed_s in the tracked current replay with runtime_metadata and encode as JSON with indent=1 and no final newline. The resulting bytes match the rerun output. The NPZ is byte-identical.",
+    "max_laplace_relative_residual": 0.016635364084295428,
+    "spurious_currents_converged": 9,
+    "solver_subtree": "2d925e55b6640fe58e3f778f25d7ffa163e2b2d7"
+  }
+}

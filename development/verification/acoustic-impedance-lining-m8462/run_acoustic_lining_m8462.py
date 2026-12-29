@@ -6,7 +6,7 @@ programmatically generated -- no hand-copied values) and the figures in
 
 Usage
 -----
-    python scripts/run_acoustic_lining_m8462.py [--quick]
+    python development/verification/acoustic-impedance-lining-m8462/run_acoustic_lining_m8462.py [--quick]
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import matplotlib
 
@@ -42,7 +42,7 @@ from tensorlbm.acoustics_porous_absorber import (  # noqa: E402
 
 RHO0, C0 = DEFAULT_RHO0, DEFAULT_C0
 Z0 = RHO0 * C0
-OUT = Path(__file__).resolve().parents[1] / "artifacts" / "acoustic_lining_m8462"
+OUT = Path(__file__).resolve().parents[3] / "artifacts" / "acoustic_lining_m8462"
 FIGS = OUT / "figs"
 BAND = (100.0, 5000.0)
 
@@ -56,13 +56,14 @@ def first_interior_peak(f: np.ndarray, alpha: np.ndarray, prominence: float = 0.
         return float(f[int(np.argmax(alpha))])
     i = int(idx[0])
     # parabolic refinement in log-frequency
-    x = np.log(f[i - 1:i + 2])
-    y = alpha[i - 1:i + 2]
-    denom = (y[0] - 2 * y[1] + y[2])
+    x = np.log(f[i - 1 : i + 2])
+    y = alpha[i - 1 : i + 2]
+    denom = y[0] - 2 * y[1] + y[2]
     if denom == 0:
         return float(f[i])
     dx = 0.5 * (y[0] - y[2]) / denom
     return float(np.exp(x[1] + dx))
+
 
 # Case definitions (mission parameter box: sigma 5e3..5e4, d 0.02..0.1)
 SINGLE = Lining([Layer(0.05, 20000.0)])
@@ -230,8 +231,10 @@ def main() -> int:
     sweeps = {}
     for name, lining in (("single", SINGLE), ("double", DOUBLE)):
         sweeps[name] = sweep_absorption(lining, freqs, **duct_kwargs)
-        print(f"[sweep] {name}: alpha err max "
-              f"{np.max(np.abs(sweeps[name]['alpha_lbm'] - sweeps[name]['alpha_tmm'])):.4f}")
+        print(
+            f"[sweep] {name}: alpha err max "
+            f"{np.max(np.abs(sweeps[name]['alpha_lbm'] - sweeps[name]['alpha_tmm'])):.4f}"
+        )
 
     figures.append(figure_lbm_vs_tmm(sweeps["single"], sweeps["double"]))
 
@@ -270,9 +273,11 @@ def main() -> int:
             "alpha_lbm_sub": a_lbm_sub.tolist(),
             "alpha_tmm_sub": a_tmm_sub.tolist(),
         }
-        print(f"[peak] {name}: centroid TMM {c_tmm:.1f} Hz vs LBM {c_lbm:.1f} Hz "
-              f"({100*peak_refinement[name]['centroid_rel_err']:.2f} %), "
-              f"argmax {f_tmm:.0f}/{sub[int(np.argmax(a_lbm_sub))]:.0f} Hz")
+        print(
+            f"[peak] {name}: centroid TMM {c_tmm:.1f} Hz vs LBM {c_lbm:.1f} Hz "
+            f"({100 * peak_refinement[name]['centroid_rel_err']:.2f} %), "
+            f"argmax {f_tmm:.0f}/{sub[int(np.argmax(a_lbm_sub))]:.0f} Hz"
+        )
 
     # --- absorption-curve metrics ----------------------------------------
     f_fine = np.arange(100.0, 5000.0 + 0.5, 5.0)
@@ -317,18 +322,28 @@ def main() -> int:
         np.abs(Lining([Layer(0.05, 20000.0)]).reflection(np.geomspace(20.0, 6000.0, 400))).max()
     )
     controls["max_abs_R_db_correlation"] = worst_R
-    controls["passivity_excess_percent"] = (worst_R ** 2 - 1.0) * 100.0
+    controls["passivity_excess_percent"] = (worst_R**2 - 1.0) * 100.0
 
     # --- optimisation -----------------------------------------------------
     opt = optimize_lining(
-        (250.0, 2000.0), d_max=0.10, d_min=0.02,
-        sigma_range=(5000.0, 50000.0), mass_limit=2.0,
-        n_d=17, n_sigma=15, n_freq=41,
+        (250.0, 2000.0),
+        d_max=0.10,
+        d_min=0.02,
+        sigma_range=(5000.0, 50000.0),
+        mass_limit=2.0,
+        n_d=17,
+        n_sigma=15,
+        n_freq=41,
     )
     opt_nomass = optimize_lining(
-        (250.0, 2000.0), d_max=0.10, d_min=0.02,
-        sigma_range=(5000.0, 50000.0), mass_limit=None,
-        n_d=17, n_sigma=15, n_freq=41,
+        (250.0, 2000.0),
+        d_max=0.10,
+        d_min=0.02,
+        sigma_range=(5000.0, 50000.0),
+        mass_limit=None,
+        n_d=17,
+        n_sigma=15,
+        n_freq=41,
     )
     figures.append(figure_optimisation(opt))
 
@@ -340,8 +355,13 @@ def main() -> int:
         ax.plot(sub, pr["alpha_lbm_sub"], "o", ms=4, label="LBM wall")
         lo, hi = pr["plateau_alpha_max_minus_0p005"]
         ax.axvspan(lo, hi, color="0.9", zorder=0, label=r"$\alpha_{max}-0.005$ plateau")
-        ax.axvline(pr["centroid_tmm"], color="k", ls=":", lw=1,
-                   label=f"centroid {pr['centroid_tmm']:.0f} Hz")
+        ax.axvline(
+            pr["centroid_tmm"],
+            color="k",
+            ls=":",
+            lw=1,
+            label=f"centroid {pr['centroid_tmm']:.0f} Hz",
+        )
         ax.set_xlabel("frequency [Hz]")
         ax.set_ylabel(r"$\alpha$")
         ax.set_title(f"first resonance — {name} layer")
@@ -351,12 +371,16 @@ def main() -> int:
     path = FIGS / "fig5_resonance_peak.png"
     fig.savefig(path, dpi=130)
     plt.close(fig)
-    figures.append({
-        "path": str(path.relative_to(OUT)),
-        "caption": ("Fig. 5 — first absorption resonance: the plateau of a nearly "
-                    "total absorber makes the argmax ill-conditioned, so the band "
-                    "centroid (dotted) is used as the resonance locator."),
-    })
+    figures.append(
+        {
+            "path": str(path.relative_to(OUT)),
+            "caption": (
+                "Fig. 5 — first absorption resonance: the plateau of a nearly "
+                "total absorber makes the argmax ill-conditioned, so the band "
+                "centroid (dotted) is used as the resonance locator."
+            ),
+        }
+    )
 
     # --- assemble ---------------------------------------------------------
     report = {
@@ -369,18 +393,25 @@ def main() -> int:
         "band": list(BAND),
         "ambient": {"rho0": RHO0, "c0": C0, "Z0": Z0},
         "cases": {
-            "single": {"layers": [[0.05, 20000.0, "delany_bazley"]],
-                       "total_thickness": SINGLE.total_thickness,
-                       "areal_mass": SINGLE.areal_mass},
-            "double": {"layers": [[0.02, 8000.0, "delany_bazley"],
-                                  [0.03, 30000.0, "delany_bazley"]],
-                       "total_thickness": DOUBLE.total_thickness,
-                       "areal_mass": DOUBLE.areal_mass},
-            "cavity": {"layers": [[0.02, 8000.0, "delany_bazley"],
-                                  [0.05, None, "air"],
-                                  [0.02, 30000.0, "delany_bazley"]],
-                       "total_thickness": CAVITY.total_thickness,
-                       "areal_mass": CAVITY.areal_mass},
+            "single": {
+                "layers": [[0.05, 20000.0, "delany_bazley"]],
+                "total_thickness": SINGLE.total_thickness,
+                "areal_mass": SINGLE.areal_mass,
+            },
+            "double": {
+                "layers": [[0.02, 8000.0, "delany_bazley"], [0.03, 30000.0, "delany_bazley"]],
+                "total_thickness": DOUBLE.total_thickness,
+                "areal_mass": DOUBLE.areal_mass,
+            },
+            "cavity": {
+                "layers": [
+                    [0.02, 8000.0, "delany_bazley"],
+                    [0.05, None, "air"],
+                    [0.02, 30000.0, "delany_bazley"],
+                ],
+                "total_thickness": CAVITY.total_thickness,
+                "areal_mass": CAVITY.areal_mass,
+            },
         },
         "curve_metrics": curve_metrics,
         "lbm_vs_tmm": peak_check,
@@ -423,7 +454,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps({k: report[k] for k in ("lbm_vs_tmm", "negative_controls")}, indent=2)[:2000])
-    print(f"wrote {OUT/'report.json'} in {report['runtime_s']} s")
+    print(f"wrote {OUT / 'report.json'} in {report['runtime_s']} s")
     return 0
 
 

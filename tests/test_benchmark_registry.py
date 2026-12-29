@@ -1621,9 +1621,29 @@ class BenchmarkRegistryTests(unittest.TestCase):
 
         followup = ledger["concurrent_followup"]
         self.assertEqual(followup["acceptance"], "not_evaluated")
+        migration = (
+            "docs/architecture/migrations/phasefield-poiseuille-round2-entrypoints-2026-12-29.json"
+        )
+        self.assertIn(migration, variant["evidence"])
+        moves = json.loads((ROOT / migration).read_text())["file_moves"]
+        self.assertEqual(len(moves), 2)
+        original_moves = {}
+        for move in moves:
+            self.assertIn(move["new_path"], variant["source"])
+            self.assertFalse((ROOT / move["old_path"]).exists())
+            data = (ROOT / move["new_path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), move["candidate_sha256"])
+            original_moves[move["old_path"]] = move
         for asset in followup["reference_and_report_files"]:
-            self.assertIn(asset["path"], declared)
-            data = (ROOT / asset["path"]).read_bytes()
+            path = asset["path"]
+            if path in original_moves:
+                source = original_moves[path]
+                self.assertEqual(source["original_size_bytes"], asset["size_bytes"])
+                self.assertEqual(source["original_git_blob"], asset["git_blob"])
+                self.assertEqual(source["original_sha256"], asset["sha256"])
+                continue
+            self.assertIn(path, declared)
+            data = (ROOT / path).read_bytes()
             self.assertEqual(len(data), asset["size_bytes"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
         self.assertNotIn(followup["reported_result_path"], variant["results"])

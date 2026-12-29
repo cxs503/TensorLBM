@@ -18,7 +18,7 @@ D. round-1 binding: the round-1 kernel as shipped is re-run to reproduce its
    kernel to isolate its contribution;
 E. curved-interface (Laplace) attempt with a windowed bulk sampler.
 
-Run: ``python3 scripts/xval_phasefield_mcmp_poiseuille_r2.py``
+Run: ``python3 benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/xval_phasefield_mcmp_poiseuille_r2.py``
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ import time
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -47,13 +48,13 @@ from tensorlbm.phasefield.soy_two_phase import (
     surface_tension_from_kappa,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "runs" / "phasefield_mcmp_poiseuille_r2"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SIGMA, XI = 0.01, 4.0
 GX = 1e-5
-GATE = 0.15                      # owner precision standard
+GATE = 0.15  # owner precision standard
 FIGURES: list[dict] = []
 
 
@@ -68,14 +69,16 @@ def save_fig(fig, name: str, caption: str) -> None:
     fig.savefig(path, dpi=140, bbox_inches="tight")
     buf = io.BytesIO()
     fig.savefig(buf, format="png", dpi=140, bbox_inches="tight")
-    FIGURES.append({"name": name, "caption": caption,
-                    "png_base64": base64.b64encode(buf.getvalue()).decode()})
+    FIGURES.append(
+        {"name": name, "caption": caption, "png_base64": base64.b64encode(buf.getvalue()).decode()}
+    )
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
 # A. parameterisation + rest-state invariants
 # ---------------------------------------------------------------------------
+
 
 def arm_a() -> dict:
     kappa = kappa_from_sigma_xi(SIGMA, XI)
@@ -93,8 +96,13 @@ def arm_a() -> dict:
     for n in range(1, 3001):
         sim.step()
         if n % 250 == 0:
-            hist.append({"step": n, "max_velocity": sim.max_velocity(),
-                         "mass_rel_drift": (sim.psi_mass() - m0) / abs(m0)})
+            hist.append(
+                {
+                    "step": n,
+                    "max_velocity": sim.max_velocity(),
+                    "mass_rel_drift": (sim.psi_mass() - m0) / abs(m0),
+                }
+            )
     out["rest_history"] = hist
     out["rest_mass_rel_drift_final"] = hist[-1]["mass_rel_drift"]
     out["rest_max_velocity_final"] = hist[-1]["max_velocity"]
@@ -111,8 +119,11 @@ def arm_a() -> dict:
     ax[1].set_ylabel(r"$\Delta M_\psi / |M_\psi|$")
     ax[1].set_title("order-parameter mass")
     ax[1].grid(alpha=0.3)
-    save_fig(fig, "fig1_rest_invariants.png",
-             "Rest state: parasitic-current decay and conservation of the order-parameter mass")
+    save_fig(
+        fig,
+        "fig1_rest_invariants.png",
+        "Rest state: parasitic-current decay and conservation of the order-parameter mass",
+    )
 
     # interface profile vs the tanh the parameterisation claims
     prof = sim.psi[1:-1, 0].cpu().numpy()
@@ -125,8 +136,11 @@ def arm_a() -> dict:
     ax.set_title(f"equilibrium interface, fitted width {out['interface_width_fit']:.3f} (xi={XI})")
     ax.legend()
     ax.grid(alpha=0.3)
-    save_fig(fig, "fig2_interface_profile.png",
-             "Equilibrium phase-field profile against tanh((y-y_i)/xi); the fitted width recovers xi")
+    save_fig(
+        fig,
+        "fig2_interface_profile.png",
+        "Equilibrium phase-field profile against tanh((y-y_i)/xi); the fitted width recovers xi",
+    )
     return out
 
 
@@ -134,9 +148,9 @@ def arm_a() -> dict:
 # B/C. channel ladders
 # ---------------------------------------------------------------------------
 
+
 def run_channel(ny: int, tau_a: float, tau_b: float | None, steps: int) -> dict:
-    cfg = SOYConfig(ny=ny, nx=2, sigma=SIGMA, xi=XI, tau_a=tau_a, tau_b=tau_b,
-                    tau_g=0.8, Gx=GX)
+    cfg = SOYConfig(ny=ny, nx=2, sigma=SIGMA, xi=XI, tau_a=tau_a, tau_b=tau_b, tau_g=0.8, Gx=GX)
     sim = SOYTwoPhase(cfg)
     sim.set_planar(interface_y=1.0 + 0.5 * (ny - 2))
     mass0 = sim.psi_mass()
@@ -145,15 +159,22 @@ def run_channel(ny: int, tau_a: float, tau_b: float | None, steps: int) -> dict:
         sim.step()
     ref = sim.layered_reference()
     res = sim.poiseuille_error(ref)
-    res.update({
-        "ny": ny, "H": ny - 2, "tau_a": tau_a, "tau_b": tau_b,
-        "nu_low": ref.nu_low, "nu_up": ref.nu_up,
-        "steps": steps, "wall_seconds": time.time() - t0,
-        "mass_rel_drift": (sim.psi_mass() - mass0) / abs(mass0),
-        "Ma": res["u_max_sim"] / math.sqrt(CS2),
-        "Re": res["u_max_sim"] * (ny - 2) / ref.nu_up,
-        "Cn": XI / (ny - 2),
-    })
+    res.update(
+        {
+            "ny": ny,
+            "H": ny - 2,
+            "tau_a": tau_a,
+            "tau_b": tau_b,
+            "nu_low": ref.nu_low,
+            "nu_up": ref.nu_up,
+            "steps": steps,
+            "wall_seconds": time.time() - t0,
+            "mass_rel_drift": (sim.psi_mass() - mass0) / abs(mass0),
+            "Ma": res["u_max_sim"] / math.sqrt(CS2),
+            "Re": res["u_max_sim"] * (ny - 2) / ref.nu_up,
+            "Cn": XI / (ny - 2),
+        }
+    )
     return res
 
 
@@ -180,18 +201,23 @@ def arm_bc(subset=None) -> dict:
         y = torch.arange(0.5, H, dtype=torch.float64)
         contrast = LayeredPoiseuille(H=H, h=H / 2, G=GX, nu_low=0.3, nu_up=0.1).profile(y)
         single = LayeredPoiseuille(H=H, h=H / 2, G=GX, nu_low=0.1, nu_up=0.1).profile(y)
-        out.setdefault("analytic_separation", []).append({
-            "H": H,
-            "l2_single_vs_contrast": float((single - contrast).norm() / contrast.norm()),
-        })
+        out.setdefault("analytic_separation", []).append(
+            {
+                "H": H,
+                "l2_single_vs_contrast": float((single - contrast).norm() / contrast.norm()),
+            }
+        )
 
     # profiles
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     for ax, key, title in zip(
-            axes,
-            ("uniform", "contrast_3to1"),
-            ("uniform viscosity ($\\nu_{low}=\\nu_{up}$)",
-             "viscosity contrast ($\\nu_{low}=3\\nu_{up}$)")):
+        axes,
+        ("uniform", "contrast_3to1"),
+        (
+            "uniform viscosity ($\\nu_{low}=\\nu_{up}$)",
+            "viscosity contrast ($\\nu_{low}=3\\nu_{up}$)",
+        ),
+    ):
         if not out.get(key):
             continue
         rec = max(out[key], key=lambda r: r["ny"])
@@ -204,13 +230,18 @@ def arm_bc(subset=None) -> dict:
         ax.set_title(f"{title}\n$H={rec['H']}$, L2={100 * rec['l2_rel']:.2f}%")
         ax.legend(fontsize=8)
         ax.grid(alpha=0.3)
-    save_fig(fig, "fig3_velocity_profiles.png",
-             "Steady channel profiles against the exact layered Poiseuille solution (uniform and 3:1 viscosity contrast)")
+    save_fig(
+        fig,
+        "fig3_velocity_profiles.png",
+        "Steady channel profiles against the exact layered Poiseuille solution (uniform and 3:1 viscosity contrast)",
+    )
 
     fig, ax = plt.subplots(figsize=(6, 3.8))
-    marks = {"uniform": ("uniform viscosity", "o-"),
-             "contrast_3to1": (r"$\nu_{low}=3\nu_{up}$", "s-"),
-             "contrast_1to3": (r"$\nu_{low}=\nu_{up}/3$", "^-")}
+    marks = {
+        "uniform": ("uniform viscosity", "o-"),
+        "contrast_3to1": (r"$\nu_{low}=3\nu_{up}$", "s-"),
+        "contrast_1to3": (r"$\nu_{low}=\nu_{up}/3$", "^-"),
+    }
     for key, recs in out.items():
         if key not in marks or not isinstance(recs, list) or not recs:
             continue
@@ -222,8 +253,11 @@ def arm_bc(subset=None) -> dict:
     ax.set_title("channel ladder: error vs exact solution")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3, which="both")
-    save_fig(fig, "fig4_error_ladder.png",
-             "Relative L2 error against the exact layered solution versus channel height, both viscosity arms, with the 15% acceptance gate")
+    save_fig(
+        fig,
+        "fig4_error_ladder.png",
+        "Relative L2 error against the exact layered solution versus channel height, both viscosity arms, with the 15% acceptance gate",
+    )
     return out
 
 
@@ -231,11 +265,14 @@ def arm_bc(subset=None) -> dict:
 # D. round-1 binding
 # ---------------------------------------------------------------------------
 
+
 def _load_round1():
     spec = importlib.util.spec_from_file_location(
-        "r1_phasefield", ROOT / "benchmarks" / "phasefield_mcmp_poiseuille" / "reference" / "round1.py")
+        "r1_phasefield",
+        ROOT / "benchmarks" / "phasefield_mcmp_poiseuille" / "reference" / "round1.py",
+    )
     mod = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = mod          # dataclasses need a registered module
+    sys.modules[spec.name] = mod  # dataclasses need a registered module
     spec.loader.exec_module(mod)
     return mod
 
@@ -246,16 +283,27 @@ def arm_d() -> dict:
     ny, nx, steps, h_frac = 48, 4, 5000, 0.5
     H, h = ny - 2, h_frac * (ny - 2)
     nu = (1.0 - 0.5) / 3.0
-    sim = r1.SOYFreeEnergyLBM(ny, nx, sigma=SIGMA, xi=XI, tau_f=1.0, tau_g=0.8,
-                              gamma=(0.8 - 0.5) / 3.0, dtype=torch.float64)
+    sim = r1.SOYFreeEnergyLBM(
+        ny,
+        nx,
+        sigma=SIGMA,
+        xi=XI,
+        tau_f=1.0,
+        tau_g=0.8,
+        gamma=(0.8 - 0.5) / 3.0,
+        dtype=torch.float64,
+    )
     sim._psi_wall = None
     sim.init_poiseuille(h_frac=h_frac, psi_wall=0.0, Gx=GX)
     for _ in range(steps):
         sim.step()
     u = np.array(sim.measure_poiseuille()["u_profile"])
-    ana = np.array(r1.analytical_stratified_poiseuille(ny, float(H), h, GX, nu, nu)["profile"][1:-1])
+    ana = np.array(
+        r1.analytical_stratified_poiseuille(ny, float(H), h, GX, nu, nu)["profile"][1:-1]
+    )
     out["r1_kernel_as_shipped"] = {
-        "ny": ny, "steps": steps,
+        "ny": ny,
+        "steps": steps,
         "l2_rel": float(np.linalg.norm(u - ana) / np.linalg.norm(ana)),
         "u_max": float(np.max(np.abs(u))),
         "u_max_ana": float(np.max(np.abs(ana))),
@@ -263,21 +311,30 @@ def arm_d() -> dict:
 
     # same grid, round-2 kernel, round-1 wall schedule vs corrected walls
     for legacy in (True, False):
-        cfg = SOYConfig(ny=ny, nx=2, sigma=SIGMA, xi=XI, tau_a=1.0, tau_g=0.8,
-                        Gx=GX, legacy_walls=legacy)
+        cfg = SOYConfig(
+            ny=ny, nx=2, sigma=SIGMA, xi=XI, tau_a=1.0, tau_g=0.8, Gx=GX, legacy_walls=legacy
+        )
         s2 = SOYTwoPhase(cfg)
         s2.set_planar(interface_y=1.0 + h)
         for _ in range(4000):
             s2.step()
         res = s2.poiseuille_error(s2.layered_reference())
         out["r2_kernel_round1_walls" if legacy else "r2_kernel_corrected_walls"] = {
-            "ny": ny, "steps": 4000, "l2_rel": res["l2_rel"], "linf_rel": res["linf_rel"],
-            "u_max_sim": res["u_max_sim"], "u_max_ana": res["u_max_ana"],
+            "ny": ny,
+            "steps": 4000,
+            "l2_rel": res["l2_rel"],
+            "linf_rel": res["linf_rel"],
+            "u_max_sim": res["u_max_sim"],
+            "u_max_ana": res["u_max_ana"],
         }
 
     fig, ax = plt.subplots(figsize=(6, 3.4))
     keys = ["r1_kernel_as_shipped", "r2_kernel_round1_walls", "r2_kernel_corrected_walls"]
-    labels = ["R1 kernel\n(as shipped)", "R2 kernel,\nR1 wall schedule", "R2 kernel,\ncorrected walls"]
+    labels = [
+        "R1 kernel\n(as shipped)",
+        "R2 kernel,\nR1 wall schedule",
+        "R2 kernel,\ncorrected walls",
+    ]
     vals = [100 * out[k]["l2_rel"] for k in keys]
     bars = ax.bar(range(3), vals, color=["0.55", "tab:orange", "tab:green"])
     ax.axhline(100 * GATE, color="r", ls="--", lw=1, label="owner gate 15%")
@@ -289,14 +346,18 @@ def arm_d() -> dict:
     ax.set_title("same physics, three wall treatments (H=46)")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3, axis="y")
-    save_fig(fig, "fig5_wall_defect_binding.png",
-             "Error at H=46 for the round-1 kernel, the round-1 wall schedule inside the round-2 kernel, and corrected half-way bounce-back")
+    save_fig(
+        fig,
+        "fig5_wall_defect_binding.png",
+        "Error at H=46 for the round-1 kernel, the round-1 wall schedule inside the round-2 kernel, and corrected half-way bounce-back",
+    )
     return out
 
 
 # ---------------------------------------------------------------------------
 # E. curved interface (Laplace)
 # ---------------------------------------------------------------------------
+
 
 def arm_e() -> dict:
     out = {"radii": []}
@@ -313,14 +374,19 @@ def arm_e() -> dict:
             sim.step()
         rho = sim.macroscopic()["rho"]
         dp = CS2 * (float(rho[inner].mean()) - float(rho[outer].mean()))
-        out["radii"].append({
-            "R": R, "ny": ny, "x_extent": 1.9, "steps": 4000,
-            "wall_seconds": time.time() - t0,
-            "dP_measured": dp,
-            "dP_laplace_sigma_over_R": SIGMA / R,
-            "ratio": dp / (SIGMA / R),
-            "max_velocity": sim.max_velocity(),
-        })
+        out["radii"].append(
+            {
+                "R": R,
+                "ny": ny,
+                "x_extent": 1.9,
+                "steps": 4000,
+                "wall_seconds": time.time() - t0,
+                "dP_measured": dp,
+                "dP_laplace_sigma_over_R": SIGMA / R,
+                "ratio": dp / (SIGMA / R),
+                "max_velocity": sim.max_velocity(),
+            }
+        )
 
     fig, ax = plt.subplots(figsize=(5.5, 3.6))
     inv = [1.0 / r["R"] for r in out["radii"]]
@@ -331,8 +397,11 @@ def arm_e() -> dict:
     ax.set_title("curved interface: pressure jump unreadable at the parasitic-current floor")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
-    save_fig(fig, "fig6_laplace_attempt.png",
-             "Attempted Laplace-law read-out: the density jump is not resolvable above the parasitic-current floor of the uniform-density SOY scheme")
+    save_fig(
+        fig,
+        "fig6_laplace_attempt.png",
+        "Attempted Laplace-law read-out: the density jump is not resolvable above the parasitic-current floor of the uniform-density SOY scheme",
+    )
     return out
 
 
@@ -340,8 +409,18 @@ def arm_e() -> dict:
 
 ARMS = [
     ("A_parameterisation_and_rest", lambda: arm_a()),
-    ("BC_channel_ladders", lambda: arm_bc(
-        [k for k in (__import__("os").environ.get("ARM_BC_SUBSET") or ",".join(LADDERS)).split(",") if k])),
+    (
+        "BC_channel_ladders",
+        lambda: arm_bc(
+            [
+                k
+                for k in (__import__("os").environ.get("ARM_BC_SUBSET") or ",".join(LADDERS)).split(
+                    ","
+                )
+                if k
+            ]
+        ),
+    ),
     ("D_round1_binding", lambda: arm_d()),
     ("E_laplace", lambda: arm_e()),
 ]
@@ -349,6 +428,7 @@ ARMS = [
 
 def main(argv=None) -> int:
     import os
+
     argv = sys.argv[1:] if argv is None else argv
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
     t0 = time.time()
