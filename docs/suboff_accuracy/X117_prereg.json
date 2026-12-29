@@ -1,0 +1,37 @@
+{
+  "lane": "X117",
+  "hypothesis": "X57 指出的三个 X50 指标缺陷可用一个最小加固 API 修复；加固后 X50 四条真实力史的负结论不变，且纯趋势、单点触碰、非密集步号等伪通过序列被拒绝。",
+  "predicted_sign": "negative_for_transient_removal; invalid_inputs_rejected",
+  "predicted_magnitude": {
+    "x50_history_sha_matches": "4/4",
+    "independent_recompute_max_rel_diff": "<=1e-12",
+    "cases_not_stationary": "2/2",
+    "cases_supporting_transient_removal": "0/2",
+    "x57_defects_reproduced": "3/3",
+    "predeclared_invalid_cases_rejected": ">=12/12",
+    "detrended_parity_ratios_expected": "L12=0.6034975113415655, L20=0.3254072945228815"
+  },
+  "distinguishing_experiment": "同一组输入分别调用 X50 与 X117：非密集双步号、单点触碰、纯线性趋势、零分母、错形、非有限值、步号不一致；并对 X50 嵌入的四条力史做标量独立复算与哈希核验。",
+  "falsification_condition": "X117 接受任一预声明非法输入；四条力史哈希不匹配；独立复算最大相对差>1e-12；或加固指标把任一 X50 案例翻为支持瞬态移除/定常。",
+  "planned_runs": [
+    {
+      "run_id": "x117_static_replay_v1",
+      "kind": "local_static",
+      "solver_steps": 0,
+      "remote": false
+    },
+    {
+      "run_id": "x117_adversarial_pytest_v1",
+      "kind": "local_test",
+      "solver_steps": 0,
+      "remote": false
+    }
+  ],
+  "created_at": "2026-12-29T23:18:18.147950+00:00",
+  "updates": [
+    {
+      "at": "2026-12-29T23:21:00.984080+00:00",
+      "note": "Static cross-check corrected the estimator labels before accepting the replay: X57 detrended-parity ratios are 0.7223570410461374 (L12) and 0.469199657989 (L20); 0.6034975113415655/0.3254072945228815 are X50 second-difference ratios. The frozen hypothesis, rejection gate, and 0/2 support prediction are unchanged."
+    }
+  ]
+}

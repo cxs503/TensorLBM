@@ -1,0 +1,463 @@
+{
+  "schema": "suboff-initial-field-hardened-metrics/v1",
+  "lane": "X117",
+  "generated_utc": "2026-12-29T23:22:21.112217+00:00",
+  "base_commit": "433f7fef32bbf6a6c86d2321fbbb3edf9f443295",
+  "scope": "Static replay of four embedded X50 force histories plus synthetic adversarial probes; 0 solver steps, 0 remote jobs, no C_T accuracy claim",
+  "source_artifacts": [
+    {
+      "path": "docs/suboff_accuracy/X50_initial_field.json",
+      "sha256": "1b96fa0aaf519f90632fa5c8c15ef1d0bb25bcbaa52dafa7f88834cb59571012"
+    },
+    {
+      "path": "docs/suboff_accuracy/X57_initial_field_audit.json",
+      "sha256": "a3a6f622bab81f836629e62a89e4177ef7d2d72b752365a62c85f4ef6499dba1"
+    },
+    {
+      "path": "docs/suboff_accuracy/X117_prereg.json",
+      "sha256": "d5726e383495521b2359655ea97b66efc9f4eabe000ea2a5c1135298b66c9e30"
+    }
+  ],
+  "preregistration": {
+    "lane": "X117",
+    "hypothesis": "X57 指出的三个 X50 指标缺陷可用一个最小加固 API 修复；加固后 X50 四条真实力史的负结论不变，且纯趋势、单点触碰、非密集步号等伪通过序列被拒绝。",
+    "predicted_sign": "negative_for_transient_removal; invalid_inputs_rejected",
+    "predicted_magnitude": {
+      "x50_history_sha_matches": "4/4",
+      "independent_recompute_max_rel_diff": "<=1e-12",
+      "cases_not_stationary": "2/2",
+      "cases_supporting_transient_removal": "0/2",
+      "x57_defects_reproduced": "3/3",
+      "predeclared_invalid_cases_rejected": ">=12/12",
+      "detrended_parity_ratios_expected": "L12=0.6034975113415655, L20=0.3254072945228815"
+    },
+    "distinguishing_experiment": "同一组输入分别调用 X50 与 X117：非密集双步号、单点触碰、纯线性趋势、零分母、错形、非有限值、步号不一致；并对 X50 嵌入的四条力史做标量独立复算与哈希核验。",
+    "falsification_condition": "X117 接受任一预声明非法输入；四条力史哈希不匹配；独立复算最大相对差>1e-12；或加固指标把任一 X50 案例翻为支持瞬态移除/定常。",
+    "planned_runs": [
+      {
+        "run_id": "x117_static_replay_v1",
+        "kind": "local_static",
+        "solver_steps": 0,
+        "remote": false
+      },
+      {
+        "run_id": "x117_adversarial_pytest_v1",
+        "kind": "local_test",
+        "solver_steps": 0,
+        "remote": false
+      }
+    ],
+    "created_at": "2026-12-29T23:18:18.147950+00:00",
+    "updates": [
+      {
+        "at": "2026-12-29T23:21:00.984080+00:00",
+        "note": "Static cross-check corrected the estimator labels before accepting the replay: X57 detrended-parity ratios are 0.7223570410461374 (L12) and 0.469199657989 (L20); 0.6034975113415655/0.3254072945228815 are X50 second-difference ratios. The frozen hypothesis, rejection gate, and 0/2 support prediction are unchanged."
+      }
+    ]
+  },
+  "metric_definitions": {
+    "startup_l1": "mean absolute early-window deviation from pooled tail mean",
+    "period2_primary": "half the absolute even/odd mean difference after least-squares linear detrending of the early window",
+    "first_entry": "start of the first run of at least 5 consecutive samples inside the +/-5% band",
+    "support_rule": "startup ratio<=0.50 AND detrended-parity ratio<=0.20 AND sustained-entry comparison is true",
+    "ct_normalization": "not_applicable_no_C_T_reported"
+  },
+  "thresholds": {
+    "early_steps": 40,
+    "tail_fraction": 0.2,
+    "band_fraction": 0.05,
+    "min_sustained": 5,
+    "startup_l1_rest_over_uniform_max": 0.5,
+    "period2_detrended_parity_rest_over_uniform_max": 0.2,
+    "independent_recompute_rel_tol": 1e-12
+  },
+  "cases": [
+    {
+      "L": 12.0,
+      "config": {
+        "Re": 1000.0,
+        "u_in": 0.06,
+        "eps": 0.5,
+        "steps": 80,
+        "warmup_steps": 0,
+        "collision": "BGK D3Q19",
+        "stream": "slice"
+      },
+      "histories": {
+        "uniform": {
+          "fx_sha256": "6a3e1bd3320e9305ecd80a95857ef23fc5ca306275fbe7a4eb28bf36604bf9ea",
+          "source_fx_sha256": "6a3e1bd3320e9305ecd80a95857ef23fc5ca306275fbe7a4eb28bf36604bf9ea",
+          "sha_match": true,
+          "n_samples": 80,
+          "first_step": 1,
+          "last_step": 80,
+          "finite": true
+        },
+        "rest": {
+          "fx_sha256": "3d6237658f4637f0276957b5d3ecd25e17bf03add6353ca5dfb38e01fd9365d8",
+          "source_fx_sha256": "3d6237658f4637f0276957b5d3ecd25e17bf03add6353ca5dfb38e01fd9365d8",
+          "sha_match": true,
+          "n_samples": 80,
+          "first_step": 1,
+          "last_step": 80,
+          "finite": true
+        }
+      },
+      "metrics": {
+        "common_tail_mean": 0.2382170475,
+        "tail_samples_per_arm": 16,
+        "early_samples": 40,
+        "uniform": {
+          "tail_mean": 0.238916918125,
+          "last": 0.22469902,
+          "startup_l1": 0.6130730744999999,
+          "startup_l1_relative": 2.5735902654070126,
+          "period2_alt_projection_diagnostic": 0.07927025200000001,
+          "period2_second_difference_diagnostic": 0.017521541315789476,
+          "period2_detrended_parity_amplitude": 0.053871934138836716,
+          "first_inside_band_step": 69,
+          "first_sustained_inside_band_step": 69
+        },
+        "rest": {
+          "tail_mean": 0.237517176875,
+          "last": 0.2243526,
+          "startup_l1": 0.552463938,
+          "startup_l1_relative": 2.3191620574509892,
+          "period2_alt_projection_diagnostic": 0.060599905999999995,
+          "period2_second_difference_diagnostic": 0.010574206578947368,
+          "period2_detrended_parity_amplitude": 0.038914770939962484,
+          "first_inside_band_step": 68,
+          "first_sustained_inside_band_step": 68
+        },
+        "ratios": {
+          "startup_l1_rest_over_uniform": 0.9011388054361538,
+          "period2_projection_rest_over_uniform_diagnostic": 0.7644722259745054,
+          "period2_second_difference_rest_over_uniform_diagnostic": 0.6034975113415655,
+          "period2_detrended_parity_rest_over_uniform": 0.7223570410461374
+        },
+        "hypothesis_checks": {
+          "startup_l1_ratio_pass": false,
+          "period2_detrended_parity_ratio_pass": false,
+          "sustained_entry_pass": true
+        },
+        "transient_removal_supported": false
+      },
+      "independent_recompute": {
+        "max_relative_diff": 5.152140174529149e-16,
+        "mismatches": [],
+        "pass": true
+      },
+      "x50_metric_comparison": {
+        "max_relative_diff": 0.0,
+        "mismatches": [],
+        "pass": true
+      },
+      "flow_through": 0.39999999999999997,
+      "warmup_flow_through": 0.0,
+      "stationary": false,
+      "stationarity_reason": "未定常: warmup<2 flow-through, total flow-through<5, and no valid eight-block CI95",
+      "C_T": null
+    },
+    {
+      "L": 20.0,
+      "config": {
+        "Re": 1000.0,
+        "u_in": 0.06,
+        "eps": 0.5,
+        "steps": 80,
+        "warmup_steps": 0,
+        "collision": "BGK D3Q19",
+        "stream": "slice"
+      },
+      "histories": {
+        "uniform": {
+          "fx_sha256": "25960a0aa2fa116b2447c2ebebcf5cab13be91b0f0d21df44ba1b315f9370efe",
+          "source_fx_sha256": "25960a0aa2fa116b2447c2ebebcf5cab13be91b0f0d21df44ba1b315f9370efe",
+          "sha_match": true,
+          "n_samples": 80,
+          "first_step": 1,
+          "last_step": 80,
+          "finite": true
+        },
+        "rest": {
+          "fx_sha256": "a19fa5537055d3003285bd463a1d2ab0ab592544ed0efdf7f24fd56c3df2f8f8",
+          "source_fx_sha256": "a19fa5537055d3003285bd463a1d2ab0ab592544ed0efdf7f24fd56c3df2f8f8",
+          "sha_match": true,
+          "n_samples": 80,
+          "first_step": 1,
+          "last_step": 80,
+          "finite": true
+        }
+      },
+      "metrics": {
+        "common_tail_mean": 0.36409303531250004,
+        "tail_samples_per_arm": 16,
+        "early_samples": 40,
+        "uniform": {
+          "tail_mean": 0.364608585625,
+          "last": 0.34218979,
+          "startup_l1": 1.1867491984375,
+          "startup_l1_relative": 3.2594669036141175,
+          "period2_alt_projection_diagnostic": 0.32997476975,
+          "period2_second_difference_diagnostic": 0.10485719171052633,
+          "period2_detrended_parity_amplitude": 0.2758870287495311,
+          "first_inside_band_step": 60,
+          "first_sustained_inside_band_step": 60
+        },
+        "rest": {
+          "tail_mean": 0.363577485,
+          "last": 0.33740377,
+          "startup_l1": 1.0144559606875,
+          "startup_l1_relative": 2.786254781876823,
+          "period2_alt_projection_diagnostic": 0.17226599400000003,
+          "period2_second_difference_diagnostic": 0.03412129506578949,
+          "period2_detrended_parity_amplitude": 0.12944609953283304,
+          "first_inside_band_step": 60,
+          "first_sustained_inside_band_step": 60
+        },
+        "ratios": {
+          "startup_l1_rest_over_uniform": 0.8548191665291665,
+          "period2_projection_rest_over_uniform_diagnostic": 0.5220580777448971,
+          "period2_second_difference_rest_over_uniform_diagnostic": 0.3254072945228815,
+          "period2_detrended_parity_rest_over_uniform": 0.46919965798882474
+        },
+        "hypothesis_checks": {
+          "startup_l1_ratio_pass": false,
+          "period2_detrended_parity_ratio_pass": false,
+          "sustained_entry_pass": true
+        },
+        "transient_removal_supported": false
+      },
+      "independent_recompute": {
+        "max_relative_diff": 4.0241943583113965e-16,
+        "mismatches": [],
+        "pass": true
+      },
+      "x50_metric_comparison": {
+        "max_relative_diff": 0.0,
+        "mismatches": [],
+        "pass": true
+      },
+      "flow_through": 0.24,
+      "warmup_flow_through": 0.0,
+      "stationary": false,
+      "stationarity_reason": "未定常: warmup<2 flow-through, total flow-through<5, and no valid eight-block CI95",
+      "C_T": null
+    }
+  ],
+  "x57_defect_projection": {
+    "non_dense_steps": {
+      "x50_accepted": true,
+      "x50_error": null,
+      "x117_rejected": true,
+      "x117_error": "uniform force steps must be dense integers and start at one",
+      "defect_reproduced": true
+    },
+    "single_touch_entry": {
+      "x50_uniform_first_step": 1,
+      "x50_rest_first_step": 1,
+      "x50_first_entry_pass": true,
+      "x117_uniform_first_touch": 1,
+      "x117_uniform_sustained_step": 61,
+      "x117_rest_sustained_step": 61,
+      "defect_reproduced": true
+    },
+    "linear_trend_projection": {
+      "x50_ratio": 0.10000000000001065,
+      "x50_period2_ratio_pass": true,
+      "x117_detrended_ratio": null,
+      "x117_period2_ratio_pass": false,
+      "x117_transient_removal_supported": false,
+      "defect_reproduced": true
+    },
+    "n_defects_reproduced": 3
+  },
+  "adversarial_cases": [
+    {
+      "name": "shape_1d",
+      "expected": "reject",
+      "rejected": true,
+      "error": "uniform history must have shape (n, 4)",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "mismatched_shapes",
+      "expected": "reject",
+      "rejected": true,
+      "error": "uniform and rest histories must have matching shape",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "wrong_columns",
+      "expected": "reject",
+      "rejected": true,
+      "error": "uniform history must have shape (n, 4)",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "too_few_samples",
+      "expected": "reject",
+      "rejected": true,
+      "error": "at least eight samples are required",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "nonfinite_uniform",
+      "expected": "reject",
+      "rejected": true,
+      "error": "non-finite force history",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "nonfinite_rest",
+      "expected": "reject",
+      "rejected": true,
+      "error": "non-finite force history",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "complex_uniform",
+      "expected": "reject",
+      "rejected": true,
+      "error": "uniform history must be real-valued",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "nondense_uniform_steps",
+      "expected": "reject",
+      "rejected": true,
+      "error": "uniform force steps must be dense integers and start at one",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "nondense_rest_steps",
+      "expected": "reject",
+      "rejected": true,
+      "error": "rest force steps must be dense integers and start at one",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "differing_step_columns",
+      "expected": "reject",
+      "rejected": true,
+      "error": "rest force steps must be dense integers and start at one",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "noninteger_uniform_step",
+      "expected": "reject",
+      "rejected": true,
+      "error": "uniform force steps must be dense integers and start at one",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "zero_common_tail",
+      "expected": "reject",
+      "rejected": true,
+      "error": "common tail mean is zero",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "overflow_metric",
+      "expected": "reject",
+      "rejected": true,
+      "error": "non-finite common tail mean",
+      "transient_removal_supported": null,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "pure_linear_trend_false_pass",
+      "expected": "block_false_pass",
+      "rejected": false,
+      "error": null,
+      "transient_removal_supported": false,
+      "first_touch": 33,
+      "first_sustained": 33,
+      "pass": true
+    },
+    {
+      "name": "single_touch_not_sustained",
+      "expected": "correct_metric",
+      "rejected": false,
+      "error": null,
+      "transient_removal_supported": false,
+      "first_touch": 1,
+      "first_sustained": 61,
+      "pass": true
+    },
+    {
+      "name": "no_sustained_entry",
+      "expected": "block_false_pass",
+      "rejected": false,
+      "error": null,
+      "transient_removal_supported": false,
+      "first_touch": null,
+      "first_sustained": null,
+      "pass": true
+    },
+    {
+      "name": "constant_zero_transient",
+      "expected": "block_false_pass",
+      "rejected": false,
+      "error": null,
+      "transient_removal_supported": false,
+      "first_touch": 1,
+      "first_sustained": 1,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "n_cases": 2,
+    "n_force_histories": 4,
+    "n_history_sha_matches": 4,
+    "max_independent_recompute_rel_diff": 5.152140174529149e-16,
+    "max_x50_metric_rel_diff": 0.0,
+    "n_not_stationary": 2,
+    "n_transient_removal_supported": 0,
+    "n_x57_defects_reproduced": 3,
+    "n_adversarial_cases": 17,
+    "n_adversarial_passed": 17,
+    "all_adversarial_passed": true,
+    "all_independent_recomputes_pass": true,
+    "all_x50_comparisons_pass": true
+  },
+  "disposition": "X117 delivers a replacement API that corrects the three X57 metric defects without changing the X50 negative micro-run conclusion; caller migration and physical drag accuracy remain untested"
+}
