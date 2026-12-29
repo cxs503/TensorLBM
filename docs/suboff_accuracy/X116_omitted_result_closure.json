@@ -1,0 +1,5504 @@
+{
+  "schema": "suboff-accuracy-x116-omitted-result-closure/v1",
+  "generated_utc": "2026-12-29T23:16:59.045977+00:00",
+  "reference": {
+    "gate_C_T": 0.003142,
+    "gate_Re": 11647000.0,
+    "gate_relative_tolerance_pct": 5.0,
+    "strict_report_tolerance_pct": 3.0,
+    "ct_normalization": "analytic bare-hull wetted area"
+  },
+  "scope": {
+    "kind": "local deterministic pointer closure and duplicate adjudication",
+    "x65_evidence": "docs/suboff_accuracy/X65_x02_completeness_audit.json",
+    "x65_evidence_sha256": "5dcbe2dec02e5350d37d059ffe9662de29ce247bf8c2e9559e5a19e4ad3641c0",
+    "x02_evidence": "docs/suboff_accuracy/X02_literature_table.json",
+    "x02_evidence_sha256": "2e876512658140c23fde052df6d6b9252bb620743268a3d1d614c6b46465d136",
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "summary": {
+    "n_files": 19,
+    "n_pointers": 67,
+    "n_unique_run_units": 20,
+    "n_run_summary_rows": 20,
+    "n_duplicate_archive_summary_rows": 3,
+    "n_subwindow_rows": 44,
+    "n_cross_file_duplicate_groups": 3,
+    "n_within_run_duplicate_groups": 14,
+    "n_exact_duplicate_groups": 17,
+    "n_unique_numeric_values": 50,
+    "n_x65_hash_matches": 19,
+    "n_x65_value_matches": 67,
+    "n_x02_covered_pointers": 0,
+    "n_comparable_main_anchor_rows": 0,
+    "n_stationary_unique_run_units": 0,
+    "n_withheld_unique_run_units": 4,
+    "n_not_stationary_unique_run_units": 16,
+    "n_gate_eligible_rows": 0,
+    "n_arithmetic_within_5pct": 0,
+    "n_arithmetic_within_3pct": 0,
+    "closest_arithmetic_row": {
+      "row_id": "x116:066",
+      "run_unit_id": "tau_ladder_L16:C",
+      "C_T": 1.8626451492309565e-07,
+      "rel_err_pct": -99.994071785012,
+      "stationarity": "未定常",
+      "comparable": false
+    }
+  },
+  "source_files": [
+    {
+      "path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+      "sha256": "8a8cf4b96934d57d72d37a442fc4771d62e3bb550ffb1cea07e44939a6f155ef",
+      "x65_sha256": "8a8cf4b96934d57d72d37a442fc4771d62e3bb550ffb1cea07e44939a6f155ef",
+      "x65_hash_match": true,
+      "n_pointers": 3,
+      "run_unit_ids": [
+        "sail_e2:L112:mix50",
+        "sail_e2:L128:mix50",
+        "sail_e2:L96:mix50"
+      ],
+      "n_unique_run_units": 3
+    },
+    {
+      "path": "benchmarks/verified/suboff_re1000/result.json",
+      "sha256": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6",
+      "x65_sha256": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6",
+      "x65_hash_match": true,
+      "n_pointers": 1,
+      "run_unit_ids": [
+        "re1000:L80:mix50"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json",
+      "sha256": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2",
+      "x65_sha256": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:matched_re120_u0.050"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json",
+      "sha256": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a",
+      "x65_sha256": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:matched_re120_u0.060"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json",
+      "sha256": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d",
+      "x65_sha256": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:matched_re120_u0.070"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json",
+      "sha256": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f",
+      "x65_sha256": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:matched_u_0.050"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json",
+      "sha256": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b",
+      "x65_sha256": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:matched_u_0.065"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json",
+      "sha256": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0",
+      "x65_sha256": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:matched_u_0.080"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json",
+      "sha256": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac",
+      "x65_sha256": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:replay_tau_0.50036"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json",
+      "sha256": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45",
+      "x65_sha256": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:replay_tau_1.00000"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json",
+      "sha256": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f",
+      "x65_sha256": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:replay_tau_1.50000"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json",
+      "sha256": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d",
+      "x65_sha256": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d",
+      "x65_hash_match": true,
+      "n_pointers": 4,
+      "run_unit_ids": [
+        "amr_arm:replay_tau_4.00000"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json",
+      "sha256": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76",
+      "x65_sha256": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76",
+      "x65_hash_match": true,
+      "n_pointers": 5,
+      "run_unit_ids": [
+        "amr_resladder:L128"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json",
+      "sha256": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03",
+      "x65_sha256": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03",
+      "x65_hash_match": true,
+      "n_pointers": 5,
+      "run_unit_ids": [
+        "amr_resladder:L160"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json",
+      "sha256": "7397d8413c3ac55cad28b87da126eb270f36632a29d4bf27a779739573b68162",
+      "x65_sha256": "7397d8413c3ac55cad28b87da126eb270f36632a29d4bf27a779739573b68162",
+      "x65_hash_match": true,
+      "n_pointers": 3,
+      "run_unit_ids": [
+        "amr_resladder:L64"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json",
+      "sha256": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e",
+      "x65_sha256": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e",
+      "x65_hash_match": true,
+      "n_pointers": 5,
+      "run_unit_ids": [
+        "amr_resladder:L96"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/result.json",
+      "sha256": "1026ba7ec8441b127083a7bec5a9a336678a9552bc1a8071109b328410400173",
+      "x65_sha256": "1026ba7ec8441b127083a7bec5a9a336678a9552bc1a8071109b328410400173",
+      "x65_hash_match": true,
+      "n_pointers": 3,
+      "run_unit_ids": [
+        "sail_e2:L112:mix50",
+        "sail_e2:L128:mix50",
+        "sail_e2:L96:mix50"
+      ],
+      "n_unique_run_units": 3
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_C/result_L16.json",
+      "sha256": "41b4d32ee13f7ca32618a9a11af09ba3f65b47114b83b5002673ab4bd9577236",
+      "x65_sha256": "41b4d32ee13f7ca32618a9a11af09ba3f65b47114b83b5002673ab4bd9577236",
+      "x65_hash_match": true,
+      "n_pointers": 1,
+      "run_unit_ids": [
+        "tau_ladder_L16:C"
+      ],
+      "n_unique_run_units": 1
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_E/result_L16.json",
+      "sha256": "243e04830c684c43da838f76ebc510c266d92fe10629d2ae83bacd475624492c",
+      "x65_sha256": "243e04830c684c43da838f76ebc510c266d92fe10629d2ae83bacd475624492c",
+      "x65_hash_match": true,
+      "n_pointers": 1,
+      "run_unit_ids": [
+        "tau_ladder_L16:E"
+      ],
+      "n_unique_run_units": 1
+    }
+  ],
+  "rows": [
+    {
+      "row_id": "x116:001",
+      "source": {
+        "path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/96/Cd_total",
+        "sha256": "8a8cf4b96934d57d72d37a442fc4771d62e3bb550ffb1cea07e44939a6f155ef"
+      },
+      "key": "Cd_total",
+      "C_T": 0.042648661292759835,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1257.3730519656217,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "sail_e2:L96:mix50",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L96/mix50",
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "pi*D*L plus sail own area",
+      "Re": 1000.0,
+      "Re_provenance": {
+        "pointer": "/reference/formula"
+      },
+      "steps": 14400,
+      "steps_provenance": {
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/96/steps"
+      },
+      "stationarity": {
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": 2.2916666666666665,
+          "sample_fraction": 0.6944444444444444,
+          "half_mean_drift_pct": 1.820902394106814,
+          "linear_trend_pct": null,
+          "ci95_pct": null
+        },
+        "checked_metrics": {
+          "warmup_flow_through": 2.2916666666666665,
+          "sample_fraction": 0.6944444444444444,
+          "half_mean_drift_pct": 1.820902394106814
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/96/steps",
+              "/e2_standard_verdict_PASS/tiers/L96/window_samples",
+              "/configuration/boundary_misc",
+              "/configuration/lattice_collision"
+            ]
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/96/steps",
+              "/e2_standard_verdict_PASS/tiers/L96/window_samples",
+              "/configuration/boundary_misc"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "pointer": "/formal_mix50_verdict_FAIL/tiers/96/drift_pct"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The archive stores drift but not the protocol trend and block CI95; status is WITHHELD."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup001",
+      "canonical_row_id": "x116:001"
+    },
+    {
+      "row_id": "x116:002",
+      "source": {
+        "path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/112/Cd_total",
+        "sha256": "8a8cf4b96934d57d72d37a442fc4771d62e3bb550ffb1cea07e44939a6f155ef"
+      },
+      "key": "Cd_total",
+      "C_T": 0.04448487172275888,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1315.8138676880612,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "sail_e2:L112:mix50",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L112/mix50",
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "pi*D*L plus sail own area",
+      "Re": 1000.0,
+      "Re_provenance": {
+        "pointer": "/reference/formula"
+      },
+      "steps": 16800,
+      "steps_provenance": {
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/112/steps"
+      },
+      "stationarity": {
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": 3.0357142857142856,
+          "sample_fraction": 0.5952380952380952,
+          "half_mean_drift_pct": 0.35168675238565555,
+          "linear_trend_pct": null,
+          "ci95_pct": null
+        },
+        "checked_metrics": {
+          "warmup_flow_through": 3.0357142857142856,
+          "sample_fraction": 0.5952380952380952,
+          "half_mean_drift_pct": 0.35168675238565555
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/112/steps",
+              "/e2_standard_verdict_PASS/tiers/L112/window_samples",
+              "/configuration/boundary_misc",
+              "/configuration/lattice_collision"
+            ]
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/112/steps",
+              "/e2_standard_verdict_PASS/tiers/L112/window_samples",
+              "/configuration/boundary_misc"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "pointer": "/formal_mix50_verdict_FAIL/tiers/112/drift_pct"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The archive stores drift but not the protocol trend and block CI95; status is WITHHELD."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup002",
+      "canonical_row_id": "x116:002"
+    },
+    {
+      "row_id": "x116:003",
+      "source": {
+        "path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/128/Cd_total",
+        "sha256": "8a8cf4b96934d57d72d37a442fc4771d62e3bb550ffb1cea07e44939a6f155ef"
+      },
+      "key": "Cd_total",
+      "C_T": 0.045862176545034064,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1359.6491580214536,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "sail_e2:L128:mix50",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L128/mix50",
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "pi*D*L plus sail own area",
+      "Re": 1000.0,
+      "Re_provenance": {
+        "pointer": "/reference/formula"
+      },
+      "steps": 19200,
+      "steps_provenance": {
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/128/steps"
+      },
+      "stationarity": {
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": 3.59375,
+          "sample_fraction": 0.5208333333333334,
+          "half_mean_drift_pct": 0.1371801850843779,
+          "linear_trend_pct": null,
+          "ci95_pct": null
+        },
+        "checked_metrics": {
+          "warmup_flow_through": 3.59375,
+          "sample_fraction": 0.5208333333333334,
+          "half_mean_drift_pct": 0.1371801850843779
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/128/steps",
+              "/e2_standard_verdict_PASS/tiers/L128/window_samples",
+              "/configuration/boundary_misc",
+              "/configuration/lattice_collision"
+            ]
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/128/steps",
+              "/e2_standard_verdict_PASS/tiers/L128/window_samples",
+              "/configuration/boundary_misc"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "pointer": "/formal_mix50_verdict_FAIL/tiers/128/drift_pct"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The archive stores drift but not the protocol trend and block CI95; status is WITHHELD."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup003",
+      "canonical_row_id": "x116:003"
+    },
+    {
+      "row_id": "x116:004",
+      "source": {
+        "path": "benchmarks/verified/suboff_re1000/result.json",
+        "pointer": "/primary_config/Cd_total",
+        "sha256": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6"
+      },
+      "key": "Cd_total",
+      "C_T": 0.04151330249437245,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1221.2381443148456,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "re1000:L80:mix50",
+      "family": "RE1000_BARE",
+      "configuration": "bare_hull/L80/mix50",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted area",
+      "Re": 1000.0,
+      "Re_provenance": {
+        "pointer": "/reference/Re"
+      },
+      "steps": 12000,
+      "steps_provenance": {
+        "pointer": "/primary_config/n_steps"
+      },
+      "stationarity": {
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.8333333333333334,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.8333333333333334
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source does not store lattice speed and hull length together"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/primary_config/window_steps",
+              "/primary_config/n_steps"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source convergence windows are not the protocol split-half diagnostic"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The source verdict uses a Blasius comparison; the frozen protocol triple is incomplete."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:005",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2"
+      },
+      "key": "ct",
+      "C_T": 1.4311215410366338,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 45448.10760778593,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:matched_re120_u0.050",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.050/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 119.9999999999999,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.044642857142857144
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup004",
+      "canonical_row_id": "x116:005"
+    },
+    {
+      "row_id": "x116:006",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2"
+      },
+      "key": "ct",
+      "C_T": 1.8037971676438649,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 57309.20329865898,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.050",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.050/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 119.9999999999999,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:007",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2"
+      },
+      "key": "ct",
+      "C_T": 1.5350512518368957,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 48755.86415776244,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.050",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.050/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 119.9999999999999,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:008",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2"
+      },
+      "key": "ct",
+      "C_T": 1.4311215410366338,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 45448.10760778593,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.050",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.050/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 119.9999999999999,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup004",
+      "canonical_row_id": "x116:005"
+    },
+    {
+      "row_id": "x116:009",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a"
+      },
+      "key": "ct",
+      "C_T": 1.1302451932069384,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 35872.157645033054,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:matched_re120_u0.060",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.060/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 120.00000000000006,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.05357142857142857
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup005",
+      "canonical_row_id": "x116:009"
+    },
+    {
+      "row_id": "x116:010",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a"
+      },
+      "key": "ct",
+      "C_T": 1.4030551839871412,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 44554.84353873779,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.060",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.060/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 120.00000000000006,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:011",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a"
+      },
+      "key": "ct",
+      "C_T": 1.2057390195518727,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 38274.88922825821,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.060",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.060/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 120.00000000000006,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:012",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a"
+      },
+      "key": "ct",
+      "C_T": 1.1302451932069384,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 35872.157645033054,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.060",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.060/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 120.00000000000006,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup005",
+      "canonical_row_id": "x116:009"
+    },
+    {
+      "row_id": "x116:013",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d"
+      },
+      "key": "ct",
+      "C_T": 0.9278705006448983,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 29431.206258590017,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:matched_re120_u0.070",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.070/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 120.00000000000004,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.06250000000000001
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup006",
+      "canonical_row_id": "x116:013"
+    },
+    {
+      "row_id": "x116:014",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d"
+      },
+      "key": "ct",
+      "C_T": 1.136787697012747,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 36080.38500995376,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.070",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.070/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 120.00000000000004,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:015",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d"
+      },
+      "key": "ct",
+      "C_T": 0.9852979697822292,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 31258.942386449053,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.070",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.070/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 120.00000000000004,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:016",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d"
+      },
+      "key": "ct",
+      "C_T": 0.9278705006448983,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 29431.206258590017,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_re120_u0.070",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.070/Re=120",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 120.00000000000004,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup006",
+      "canonical_row_id": "x116:013"
+    },
+    {
+      "row_id": "x116:017",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f"
+      },
+      "key": "ct",
+      "C_T": 2.828519166349416,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 89922.88880806544,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:matched_u_0.050",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.050/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1199.999999999999,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.044642857142857144
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup007",
+      "canonical_row_id": "x116:017"
+    },
+    {
+      "row_id": "x116:018",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f"
+      },
+      "key": "ct",
+      "C_T": 3.915685985983851,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 124523.99700776102,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.050",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.050/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1199.999999999999,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:019",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f"
+      },
+      "key": "ct",
+      "C_T": 3.1706012651186466,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 100810.28851427902,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.050",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.050/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1199.999999999999,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:020",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f"
+      },
+      "key": "ct",
+      "C_T": 2.828519166349416,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 89922.88880806544,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.050",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.050/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1199.999999999999,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup007",
+      "canonical_row_id": "x116:017"
+    },
+    {
+      "row_id": "x116:021",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b"
+      },
+      "key": "ct",
+      "C_T": 1.9986292103188588,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 63510.09580900251,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:matched_u_0.065",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.065/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1200.0000000000005,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.05803571428571429
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup008",
+      "canonical_row_id": "x116:021"
+    },
+    {
+      "row_id": "x116:022",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b"
+      },
+      "key": "ct",
+      "C_T": 2.744984594764309,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 87264.24553673805,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.065",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.065/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1200.0000000000005,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:023",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b"
+      },
+      "key": "ct",
+      "C_T": 2.2270337585050815,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 70779.4958149294,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.065",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.065/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1200.0000000000005,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:024",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b"
+      },
+      "key": "ct",
+      "C_T": 1.9986292103188588,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 63510.09580900251,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.065",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.065/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1200.0000000000005,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup008",
+      "canonical_row_id": "x116:021"
+    },
+    {
+      "row_id": "x116:025",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0"
+      },
+      "key": "ct",
+      "C_T": 1.525988583971114,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 48467.42787941165,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:matched_u_0.080",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.080/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1200.0000000000014,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.07142857142857142
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup009",
+      "canonical_row_id": "x116:025"
+    },
+    {
+      "row_id": "x116:026",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0"
+      },
+      "key": "ct",
+      "C_T": 2.0724834288285865,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 65860.64382013325,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.080",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.080/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1200.0000000000014,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:027",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0"
+      },
+      "key": "ct",
+      "C_T": 1.688886706460438,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 53651.96392299293,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.080",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.080/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1200.0000000000014,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:028",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0"
+      },
+      "key": "ct",
+      "C_T": 1.525988583971114,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 48467.42787941165,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:matched_u_0.080",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.080/Re=1200",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 1200.0000000000014,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup009",
+      "canonical_row_id": "x116:025"
+    },
+    {
+      "row_id": "x116:029",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac"
+      },
+      "key": "ct",
+      "C_T": 6.1180974284639,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 194619.84177160723,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:replay_tau_0.50036",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_0.50036/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.044642857142857144
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup010",
+      "canonical_row_id": "x116:029"
+    },
+    {
+      "row_id": "x116:030",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac"
+      },
+      "key": "ct",
+      "C_T": 7.377136815970361,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 234691.114448452,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_0.50036",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_0.50036/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:031",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac"
+      },
+      "key": "ct",
+      "C_T": 6.61829679439419,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 210539.6178992422,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_0.50036",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_0.50036/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:032",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac"
+      },
+      "key": "ct",
+      "C_T": 6.1180974284639,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 194619.84177160723,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_0.50036",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_0.50036/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup010",
+      "canonical_row_id": "x116:029"
+    },
+    {
+      "row_id": "x116:033",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45"
+      },
+      "key": "ct",
+      "C_T": 0.9188954765095483,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 29145.559405141576,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:replay_tau_1.00000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.00000/Re=16.8",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 16.800000000000004,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.044642857142857144
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup011",
+      "canonical_row_id": "x116:033"
+    },
+    {
+      "row_id": "x116:034",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45"
+      },
+      "key": "ct",
+      "C_T": 1.0148149940788322,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 32198.37664159237,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_1.00000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.00000/Re=16.8",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 16.800000000000004,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:035",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45"
+      },
+      "key": "ct",
+      "C_T": 0.94439791704225,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 29957.222057359962,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_1.00000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.00000/Re=16.8",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 16.800000000000004,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:036",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45"
+      },
+      "key": "ct",
+      "C_T": 0.9188954765095483,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 29145.559405141576,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_1.00000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.00000/Re=16.8",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 16.800000000000004,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup011",
+      "canonical_row_id": "x116:033"
+    },
+    {
+      "row_id": "x116:037",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f"
+      },
+      "key": "ct",
+      "C_T": 0.7723569058900158,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 24481.69655919847,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:replay_tau_1.50000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.50000/Re=8.4",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 8.400000000000002,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.044642857142857144
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup012",
+      "canonical_row_id": "x116:037"
+    },
+    {
+      "row_id": "x116:038",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f"
+      },
+      "key": "ct",
+      "C_T": 0.812726045485925,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 25766.519588985524,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_1.50000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.50000/Re=8.4",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 8.400000000000002,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:039",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f"
+      },
+      "key": "ct",
+      "C_T": 0.7816710433655916,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 24778.13632608503,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_1.50000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.50000/Re=8.4",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 8.400000000000002,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:040",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f"
+      },
+      "key": "ct",
+      "C_T": 0.7723569058900158,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 24481.69655919847,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_1.50000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.50000/Re=8.4",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 8.400000000000002,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup012",
+      "canonical_row_id": "x116:037"
+    },
+    {
+      "row_id": "x116:041",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d"
+      },
+      "key": "ct",
+      "C_T": 0.45999467546098416,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 14540.186997485176,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_arm:replay_tau_4.00000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_4.00000/Re=2.4",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 2.4,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.6666666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.044642857142857144
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.6666666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup013",
+      "canonical_row_id": "x116:041"
+    },
+    {
+      "row_id": "x116:042",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d"
+      },
+      "key": "ct",
+      "C_T": 0.4517222686980592,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 14276.902250097368,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_4.00000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_4.00000/Re=2.4",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 2.4,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:043",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d"
+      },
+      "key": "ct",
+      "C_T": 0.4596665495537665,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 14529.743779559725,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_4.00000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_4.00000/Re=2.4",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 2.4,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:044",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d"
+      },
+      "key": "ct",
+      "C_T": 0.45999467546098416,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 14540.186997485176,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_arm:replay_tau_4.00000",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_4.00000/Re=2.4",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 2.4,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 300,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup013",
+      "canonical_row_id": "x116:041"
+    },
+    {
+      "row_id": "x116:045",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76"
+      },
+      "key": "ct",
+      "C_T": 6.060753183402292,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 192794.75440491064,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_resladder:L128",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L128/Re=31111.1",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 31111.111111108785,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.9166666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.13392857142857142
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.9166666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup014",
+      "canonical_row_id": "x116:045"
+    },
+    {
+      "row_id": "x116:046",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json",
+        "pointer": "/window/windows/0-25%/ct",
+        "sha256": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76"
+      },
+      "key": "ct",
+      "C_T": 7.018712454639932,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 223283.59180903668,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L128",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L128/Re=31111.1",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 31111.111111108785,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:047",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76"
+      },
+      "key": "ct",
+      "C_T": 5.871067972955693,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 186757.66941297558,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L128",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L128/Re=31111.1",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 31111.111111108785,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:048",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76"
+      },
+      "key": "ct",
+      "C_T": 5.474115191255514,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 174123.90806032828,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L128",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L128/Re=31111.1",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 31111.111111108785,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:049",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76"
+      },
+      "key": "ct",
+      "C_T": 6.060753183402292,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 192794.75440491064,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L128",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L128/Re=31111.1",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 31111.111111108785,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup014",
+      "canonical_row_id": "x116:045"
+    },
+    {
+      "row_id": "x116:050",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03"
+      },
+      "key": "ct",
+      "C_T": 6.3282033470876655,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 201306.85382201354,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_resladder:L160",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L160/Re=38888.9",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 38888.88888888598,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.9166666666666666,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.10714285714285714
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.9166666666666666
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup015",
+      "canonical_row_id": "x116:050"
+    },
+    {
+      "row_id": "x116:051",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json",
+        "pointer": "/window/windows/0-25%/ct",
+        "sha256": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03"
+      },
+      "key": "ct",
+      "C_T": 7.519399209368885,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 239218.8799926443,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L160",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L160/Re=38888.9",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 38888.88888888598,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:052",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03"
+      },
+      "key": "ct",
+      "C_T": 6.320433176662184,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 201059.55368116437,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L160",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L160/Re=38888.9",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 38888.88888888598,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:053",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03"
+      },
+      "key": "ct",
+      "C_T": 5.906768672805376,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 187893.91065580447,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L160",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L160/Re=38888.9",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 38888.88888888598,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:054",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03"
+      },
+      "key": "ct",
+      "C_T": 6.3282033470876655,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 201306.85382201354,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L160",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L160/Re=38888.9",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 38888.88888888598,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 1200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup015",
+      "canonical_row_id": "x116:050"
+    },
+    {
+      "row_id": "x116:055",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "7397d8413c3ac55cad28b87da126eb270f36632a29d4bf27a779739573b68162"
+      },
+      "key": "ct",
+      "C_T": 7.008128964552431,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 222946.7525319042,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_resladder:L64",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L64/Re=15555.6",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 15555.555555554392,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.5,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.044642857142857144
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.5
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup016",
+      "canonical_row_id": "x116:055"
+    },
+    {
+      "row_id": "x116:056",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "7397d8413c3ac55cad28b87da126eb270f36632a29d4bf27a779739573b68162"
+      },
+      "key": "ct",
+      "C_T": 7.86172304442945,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 250113.9734064115,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L64",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L64/Re=15555.6",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 15555.555555554392,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:057",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "7397d8413c3ac55cad28b87da126eb270f36632a29d4bf27a779739573b68162"
+      },
+      "key": "ct",
+      "C_T": 7.008128964552431,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 222946.7525319042,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L64",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L64/Re=15555.6",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 15555.555555554392,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 200,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup016",
+      "canonical_row_id": "x116:055"
+    },
+    {
+      "row_id": "x116:058",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json",
+        "pointer": "/window/mean/ct",
+        "sha256": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e"
+      },
+      "key": "ct",
+      "C_T": 5.174529759845711,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 164589.04391615884,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "amr_resladder:L96",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L96/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 800,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": 0.875,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.11904761904761904
+        },
+        "checked_metrics": {
+          "sample_fraction": 0.875
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source stores total flow passes, not post-warmup flow passes"
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/window/steps",
+              "/steps_completed"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "pointer": "/flow_passes"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup017",
+      "canonical_row_id": "x116:058"
+    },
+    {
+      "row_id": "x116:059",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json",
+        "pointer": "/window/windows/0-25%/ct",
+        "sha256": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e"
+      },
+      "key": "ct",
+      "C_T": 6.997716805182275,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 222615.36617384708,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L96",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L96/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 800,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:060",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json",
+        "pointer": "/window/windows/25-50%/ct",
+        "sha256": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e"
+      },
+      "key": "ct",
+      "C_T": 5.945995219519891,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 189142.36853978012,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L96",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L96/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 800,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:061",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json",
+        "pointer": "/window/windows/50-75%/ct",
+        "sha256": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e"
+      },
+      "key": "ct",
+      "C_T": 5.439063399012956,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 173008.31951027867,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L96",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L96/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 800,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:062",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json",
+        "pointer": "/window/windows/75-100%/ct",
+        "sha256": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e"
+      },
+      "key": "ct",
+      "C_T": 5.174529759845711,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 164589.04391615884,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "subwindow_diagnostic",
+      "run_unit_id": "amr_resladder:L96",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L96/Re=23333.3",
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "amr_fine_wetted_area",
+      "ct_normalization": "AMR fine-grid wetted area in lattice units",
+      "Re": 23333.33333333159,
+      "Re_provenance": {
+        "pointer": "/reynolds_coarse"
+      },
+      "steps": 800,
+      "steps_provenance": {
+        "pointer": "/steps_completed"
+      },
+      "stationarity": {
+        "status": "not_applicable_subwindow",
+        "failed_checks": [],
+        "missing_checks": [],
+        "metrics": {},
+        "checked_metrics": {},
+        "provenance": {},
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "A subwindow is a diagnostic partition, not an independent C_T run."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup017",
+      "canonical_row_id": "x116:058"
+    },
+    {
+      "row_id": "x116:063",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/result.json",
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/96/Cd_total",
+        "sha256": "1026ba7ec8441b127083a7bec5a9a336678a9552bc1a8071109b328410400173"
+      },
+      "key": "Cd_total",
+      "C_T": 0.042648661292759835,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1257.3730519656217,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "duplicate_archive_summary",
+      "run_unit_id": "sail_e2:L96:mix50",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L96/mix50",
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "pi*D*L plus sail own area",
+      "Re": 1000.0,
+      "Re_provenance": {
+        "pointer": "/reference/formula"
+      },
+      "steps": 14400,
+      "steps_provenance": {
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/96/steps"
+      },
+      "stationarity": {
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": 2.2916666666666665,
+          "sample_fraction": 0.6944444444444444,
+          "half_mean_drift_pct": 1.820902394106814,
+          "linear_trend_pct": null,
+          "ci95_pct": null
+        },
+        "checked_metrics": {
+          "warmup_flow_through": 2.2916666666666665,
+          "sample_fraction": 0.6944444444444444,
+          "half_mean_drift_pct": 1.820902394106814
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/96/steps",
+              "/e2_standard_verdict_PASS/tiers/L96/window_samples",
+              "/configuration/boundary_misc",
+              "/configuration/lattice_collision"
+            ]
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/96/steps",
+              "/e2_standard_verdict_PASS/tiers/L96/window_samples",
+              "/configuration/boundary_misc"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "pointer": "/formal_mix50_verdict_FAIL/tiers/96/drift_pct"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The archive stores drift but not the protocol trend and block CI95; status is WITHHELD."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup001",
+      "canonical_row_id": "x116:001"
+    },
+    {
+      "row_id": "x116:064",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/result.json",
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/112/Cd_total",
+        "sha256": "1026ba7ec8441b127083a7bec5a9a336678a9552bc1a8071109b328410400173"
+      },
+      "key": "Cd_total",
+      "C_T": 0.04448487172275888,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1315.8138676880612,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "duplicate_archive_summary",
+      "run_unit_id": "sail_e2:L112:mix50",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L112/mix50",
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "pi*D*L plus sail own area",
+      "Re": 1000.0,
+      "Re_provenance": {
+        "pointer": "/reference/formula"
+      },
+      "steps": 16800,
+      "steps_provenance": {
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/112/steps"
+      },
+      "stationarity": {
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": 3.0357142857142856,
+          "sample_fraction": 0.5952380952380952,
+          "half_mean_drift_pct": 0.35168675238565555,
+          "linear_trend_pct": null,
+          "ci95_pct": null
+        },
+        "checked_metrics": {
+          "warmup_flow_through": 3.0357142857142856,
+          "sample_fraction": 0.5952380952380952,
+          "half_mean_drift_pct": 0.35168675238565555
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/112/steps",
+              "/e2_standard_verdict_PASS/tiers/L112/window_samples",
+              "/configuration/boundary_misc",
+              "/configuration/lattice_collision"
+            ]
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/112/steps",
+              "/e2_standard_verdict_PASS/tiers/L112/window_samples",
+              "/configuration/boundary_misc"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "pointer": "/formal_mix50_verdict_FAIL/tiers/112/drift_pct"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The archive stores drift but not the protocol trend and block CI95; status is WITHHELD."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup002",
+      "canonical_row_id": "x116:002"
+    },
+    {
+      "row_id": "x116:065",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/result.json",
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/128/Cd_total",
+        "sha256": "1026ba7ec8441b127083a7bec5a9a336678a9552bc1a8071109b328410400173"
+      },
+      "key": "Cd_total",
+      "C_T": 0.045862176545034064,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1359.6491580214536,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "duplicate_archive_summary",
+      "run_unit_id": "sail_e2:L128:mix50",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L128/mix50",
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "pi*D*L plus sail own area",
+      "Re": 1000.0,
+      "Re_provenance": {
+        "pointer": "/reference/formula"
+      },
+      "steps": 19200,
+      "steps_provenance": {
+        "pointer": "/formal_mix50_verdict_FAIL/tiers/128/steps"
+      },
+      "stationarity": {
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": 3.59375,
+          "sample_fraction": 0.5208333333333334,
+          "half_mean_drift_pct": 0.1371801850843779,
+          "linear_trend_pct": null,
+          "ci95_pct": null
+        },
+        "checked_metrics": {
+          "warmup_flow_through": 3.59375,
+          "sample_fraction": 0.5208333333333334,
+          "half_mean_drift_pct": 0.1371801850843779
+        },
+        "provenance": {
+          "warmup_flow_through": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/128/steps",
+              "/e2_standard_verdict_PASS/tiers/L128/window_samples",
+              "/configuration/boundary_misc",
+              "/configuration/lattice_collision"
+            ]
+          },
+          "sample_fraction": {
+            "derived_from": [
+              "/formal_mix50_verdict_FAIL/tiers/128/steps",
+              "/e2_standard_verdict_PASS/tiers/L128/window_samples",
+              "/configuration/boundary_misc"
+            ]
+          },
+          "half_mean_drift_pct": {
+            "pointer": "/formal_mix50_verdict_FAIL/tiers/128/drift_pct"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The archive stores drift but not the protocol trend and block CI95; status is WITHHELD."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor",
+        "record is not the canonical run summary"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": "dup003",
+      "canonical_row_id": "x116:003"
+    },
+    {
+      "row_id": "x116:066",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_C/result_L16.json",
+        "pointer": "/cd_total",
+        "sha256": "41b4d32ee13f7ca32618a9a11af09ba3f65b47114b83b5002673ab4bd9577236"
+      },
+      "key": "cd_total",
+      "C_T": 1.8626451492309565e-07,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": -99.994071785012,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "tau_ladder_L16:C",
+      "family": "TAU_LADDER_L16",
+      "configuration": "with_sail/L16/tau=0.6/Re=24",
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "voxel_or_fallback_wetted_area",
+      "ct_normalization": "geometry wetted area with resolution-squared fallback",
+      "Re": 24.000000000000007,
+      "Re_provenance": {
+        "pointer": "/re_lattice_actual"
+      },
+      "steps": 200,
+      "steps_provenance": {
+        "pointer": "/n_steps_done"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "sample_fraction",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": null,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.625
+        },
+        "checked_metrics": {},
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source does not separate warm-up from sampling"
+          },
+          "sample_fraction": {
+            "missing": "source does not store a protocol sampling window"
+          },
+          "half_mean_drift_pct": {
+            "missing": "source does not store the protocol split-half diagnostic"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "derived_from": [
+              "/n_steps_done",
+              "/u_lb_actual",
+              "/domain_lu"
+            ]
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The 200-step L16 run has only 0.625 total flow passes and no protocol sampling diagnostics."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    },
+    {
+      "row_id": "x116:067",
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_E/result_L16.json",
+        "pointer": "/cd_total",
+        "sha256": "243e04830c684c43da838f76ebc510c266d92fe10629d2ae83bacd475624492c"
+      },
+      "key": "cd_total",
+      "C_T": 1.8626451492309568e-07,
+      "C_T_ref": 0.003142,
+      "rel_err_pct": -99.994071785012,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "record_role": "run_summary",
+      "run_unit_id": "tau_ladder_L16:E",
+      "family": "TAU_LADDER_L16",
+      "configuration": "with_sail/L16/tau=1/Re=4.8",
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "voxel_or_fallback_wetted_area",
+      "ct_normalization": "geometry wetted area with resolution-squared fallback",
+      "Re": 4.800000000000001,
+      "Re_provenance": {
+        "pointer": "/re_lattice_actual"
+      },
+      "steps": 200,
+      "steps_provenance": {
+        "pointer": "/n_steps_done"
+      },
+      "stationarity": {
+        "status": "未定常",
+        "failed_checks": [
+          "total_flow_passes<2.0"
+        ],
+        "missing_checks": [
+          "warmup_flow_through",
+          "sample_fraction",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "metrics": {
+          "warmup_flow_through": null,
+          "sample_fraction": null,
+          "half_mean_drift_pct": null,
+          "linear_trend_pct": null,
+          "ci95_pct": null,
+          "total_flow_passes": 0.625
+        },
+        "checked_metrics": {},
+        "provenance": {
+          "warmup_flow_through": {
+            "missing": "source does not separate warm-up from sampling"
+          },
+          "sample_fraction": {
+            "missing": "source does not store a protocol sampling window"
+          },
+          "half_mean_drift_pct": {
+            "missing": "source does not store the protocol split-half diagnostic"
+          },
+          "linear_trend_pct": {
+            "missing": "source does not store the protocol trend diagnostic"
+          },
+          "ci95_pct": {
+            "missing": "source does not store the protocol block CI95 diagnostic"
+          },
+          "total_flow_passes": {
+            "derived_from": [
+              "/n_steps_done",
+              "/u_lb_actual",
+              "/domain_lu"
+            ]
+          }
+        },
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        },
+        "note": "The 200-step L16 run has only 0.625 total flow passes and no protocol sampling diagnostics."
+      },
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "covered_by_x02": false,
+      "x65_value_match": true,
+      "duplicate_group_id": null,
+      "canonical_row_id": null
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "duplicate_group_id": "dup001",
+      "kind": "cross_file_archive_duplicate",
+      "C_T": 0.042648661292759835,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:001",
+        "x116:063"
+      ],
+      "canonical_row_id": "x116:001",
+      "source_pointers": [
+        "benchmarks/anchors/evidence/suboff_w30/inputs/result.json#/formal_mix50_verdict_FAIL/tiers/96/Cd_total",
+        "benchmarks/verified/suboff_sail_resistance/result.json#/formal_mix50_verdict_FAIL/tiers/96/Cd_total"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup002",
+      "kind": "cross_file_archive_duplicate",
+      "C_T": 0.04448487172275888,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:002",
+        "x116:064"
+      ],
+      "canonical_row_id": "x116:002",
+      "source_pointers": [
+        "benchmarks/anchors/evidence/suboff_w30/inputs/result.json#/formal_mix50_verdict_FAIL/tiers/112/Cd_total",
+        "benchmarks/verified/suboff_sail_resistance/result.json#/formal_mix50_verdict_FAIL/tiers/112/Cd_total"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup003",
+      "kind": "cross_file_archive_duplicate",
+      "C_T": 0.045862176545034064,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:003",
+        "x116:065"
+      ],
+      "canonical_row_id": "x116:003",
+      "source_pointers": [
+        "benchmarks/anchors/evidence/suboff_w30/inputs/result.json#/formal_mix50_verdict_FAIL/tiers/128/Cd_total",
+        "benchmarks/verified/suboff_sail_resistance/result.json#/formal_mix50_verdict_FAIL/tiers/128/Cd_total"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup004",
+      "kind": "within_run_repeated_window",
+      "C_T": 1.4311215410366338,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:005",
+        "x116:008"
+      ],
+      "canonical_row_id": "x116:005",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup005",
+      "kind": "within_run_repeated_window",
+      "C_T": 1.1302451932069384,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:009",
+        "x116:012"
+      ],
+      "canonical_row_id": "x116:009",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup006",
+      "kind": "within_run_repeated_window",
+      "C_T": 0.9278705006448983,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:013",
+        "x116:016"
+      ],
+      "canonical_row_id": "x116:013",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup007",
+      "kind": "within_run_repeated_window",
+      "C_T": 2.828519166349416,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:017",
+        "x116:020"
+      ],
+      "canonical_row_id": "x116:017",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup008",
+      "kind": "within_run_repeated_window",
+      "C_T": 1.9986292103188588,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:021",
+        "x116:024"
+      ],
+      "canonical_row_id": "x116:021",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup009",
+      "kind": "within_run_repeated_window",
+      "C_T": 1.525988583971114,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:025",
+        "x116:028"
+      ],
+      "canonical_row_id": "x116:025",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup010",
+      "kind": "within_run_repeated_window",
+      "C_T": 6.1180974284639,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:029",
+        "x116:032"
+      ],
+      "canonical_row_id": "x116:029",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup011",
+      "kind": "within_run_repeated_window",
+      "C_T": 0.9188954765095483,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:033",
+        "x116:036"
+      ],
+      "canonical_row_id": "x116:033",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup012",
+      "kind": "within_run_repeated_window",
+      "C_T": 0.7723569058900158,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:037",
+        "x116:040"
+      ],
+      "canonical_row_id": "x116:037",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup013",
+      "kind": "within_run_repeated_window",
+      "C_T": 0.45999467546098416,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:041",
+        "x116:044"
+      ],
+      "canonical_row_id": "x116:041",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup014",
+      "kind": "within_run_repeated_window",
+      "C_T": 6.060753183402292,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:045",
+        "x116:049"
+      ],
+      "canonical_row_id": "x116:045",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup015",
+      "kind": "within_run_repeated_window",
+      "C_T": 6.3282033470876655,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:050",
+        "x116:054"
+      ],
+      "canonical_row_id": "x116:050",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup016",
+      "kind": "within_run_repeated_window",
+      "C_T": 7.008128964552431,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:055",
+        "x116:057"
+      ],
+      "canonical_row_id": "x116:055",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json#/window/windows/75-100%/ct"
+      ]
+    },
+    {
+      "duplicate_group_id": "dup017",
+      "kind": "within_run_repeated_window",
+      "C_T": 5.174529759845711,
+      "n_rows": 2,
+      "row_ids": [
+        "x116:058",
+        "x116:062"
+      ],
+      "canonical_row_id": "x116:058",
+      "source_pointers": [
+        "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json#/window/mean/ct",
+        "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json#/window/windows/75-100%/ct"
+      ]
+    }
+  ],
+  "unique_run_units": [
+    {
+      "run_unit_id": "amr_arm:matched_re120_u0.050",
+      "canonical_row_id": "x116:005",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.050/Re=120",
+      "C_T": 1.4311215410366338,
+      "Re": 119.9999999999999,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 45448.10760778593
+    },
+    {
+      "run_unit_id": "amr_arm:matched_re120_u0.060",
+      "canonical_row_id": "x116:009",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.060/Re=120",
+      "C_T": 1.1302451932069384,
+      "Re": 120.00000000000006,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 35872.157645033054
+    },
+    {
+      "run_unit_id": "amr_arm:matched_re120_u0.070",
+      "canonical_row_id": "x116:013",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_re120_u0.070/Re=120",
+      "C_T": 0.9278705006448983,
+      "Re": 120.00000000000004,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 29431.206258590017
+    },
+    {
+      "run_unit_id": "amr_arm:matched_u_0.050",
+      "canonical_row_id": "x116:017",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.050/Re=1200",
+      "C_T": 2.828519166349416,
+      "Re": 1199.999999999999,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 89922.88880806544
+    },
+    {
+      "run_unit_id": "amr_arm:matched_u_0.065",
+      "canonical_row_id": "x116:021",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.065/Re=1200",
+      "C_T": 1.9986292103188588,
+      "Re": 1200.0000000000005,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 63510.09580900251
+    },
+    {
+      "run_unit_id": "amr_arm:matched_u_0.080",
+      "canonical_row_id": "x116:025",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/matched_u_0.080/Re=1200",
+      "C_T": 1.525988583971114,
+      "Re": 1200.0000000000014,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 48467.42787941165
+    },
+    {
+      "run_unit_id": "amr_arm:replay_tau_0.50036",
+      "canonical_row_id": "x116:029",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_0.50036/Re=23333.3",
+      "C_T": 6.1180974284639,
+      "Re": 23333.33333333159,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 194619.84177160723
+    },
+    {
+      "run_unit_id": "amr_arm:replay_tau_1.00000",
+      "canonical_row_id": "x116:033",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.00000/Re=16.8",
+      "C_T": 0.9188954765095483,
+      "Re": 16.800000000000004,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 29145.559405141576
+    },
+    {
+      "run_unit_id": "amr_arm:replay_tau_1.50000",
+      "canonical_row_id": "x116:037",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_1.50000/Re=8.4",
+      "C_T": 0.7723569058900158,
+      "Re": 8.400000000000002,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 24481.69655919847
+    },
+    {
+      "run_unit_id": "amr_arm:replay_tau_4.00000",
+      "canonical_row_id": "x116:041",
+      "family": "AMR_ARM",
+      "configuration": "bare_hull_AMR/replay_tau_4.00000/Re=2.4",
+      "C_T": 0.45999467546098416,
+      "Re": 2.4,
+      "steps": 300,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 14540.186997485176
+    },
+    {
+      "run_unit_id": "amr_resladder:L128",
+      "canonical_row_id": "x116:045",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L128/Re=31111.1",
+      "C_T": 6.060753183402292,
+      "Re": 31111.111111108785,
+      "steps": 1200,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 192794.75440491064
+    },
+    {
+      "run_unit_id": "amr_resladder:L160",
+      "canonical_row_id": "x116:050",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L160/Re=38888.9",
+      "C_T": 6.3282033470876655,
+      "Re": 38888.88888888598,
+      "steps": 1200,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 201306.85382201354
+    },
+    {
+      "run_unit_id": "amr_resladder:L64",
+      "canonical_row_id": "x116:055",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L64/Re=15555.6",
+      "C_T": 7.008128964552431,
+      "Re": 15555.555555554392,
+      "steps": 200,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 222946.7525319042
+    },
+    {
+      "run_unit_id": "amr_resladder:L96",
+      "canonical_row_id": "x116:058",
+      "family": "AMR_RESLADDER",
+      "configuration": "bare_hull_AMR/resladder_L96/Re=23333.3",
+      "C_T": 5.174529759845711,
+      "Re": 23333.33333333159,
+      "steps": 800,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 164589.04391615884
+    },
+    {
+      "run_unit_id": "re1000:L80:mix50",
+      "canonical_row_id": "x116:004",
+      "family": "RE1000_BARE",
+      "configuration": "bare_hull/L80/mix50",
+      "C_T": 0.04151330249437245,
+      "Re": 1000.0,
+      "steps": 12000,
+      "stationarity": "WITHHELD",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 1221.2381443148456
+    },
+    {
+      "run_unit_id": "sail_e2:L112:mix50",
+      "canonical_row_id": "x116:002",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L112/mix50",
+      "C_T": 0.04448487172275888,
+      "Re": 1000.0,
+      "steps": 16800,
+      "stationarity": "WITHHELD",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 1315.8138676880612
+    },
+    {
+      "run_unit_id": "sail_e2:L128:mix50",
+      "canonical_row_id": "x116:003",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L128/mix50",
+      "C_T": 0.045862176545034064,
+      "Re": 1000.0,
+      "steps": 19200,
+      "stationarity": "WITHHELD",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 1359.6491580214536
+    },
+    {
+      "run_unit_id": "sail_e2:L96:mix50",
+      "canonical_row_id": "x116:001",
+      "family": "SAIL_E2_ARCHIVE",
+      "configuration": "with_sail/L96/mix50",
+      "C_T": 0.042648661292759835,
+      "Re": 1000.0,
+      "steps": 14400,
+      "stationarity": "WITHHELD",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": 1257.3730519656217
+    },
+    {
+      "run_unit_id": "tau_ladder_L16:C",
+      "canonical_row_id": "x116:066",
+      "family": "TAU_LADDER_L16",
+      "configuration": "with_sail/L16/tau=0.6/Re=24",
+      "C_T": 1.8626451492309565e-07,
+      "Re": 24.000000000000007,
+      "steps": 200,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": -99.994071785012
+    },
+    {
+      "run_unit_id": "tau_ladder_L16:E",
+      "canonical_row_id": "x116:067",
+      "family": "TAU_LADDER_L16",
+      "configuration": "with_sail/L16/tau=1/Re=4.8",
+      "C_T": 1.8626451492309568e-07,
+      "Re": 4.800000000000001,
+      "steps": 200,
+      "stationarity": "未定常",
+      "comparable_to_main_anchor": false,
+      "gate_eligible": false,
+      "rel_err_pct": -99.994071785012
+    }
+  ],
+  "findings": [
+    {
+      "severity": "HIGH",
+      "title": "Pointer count is not independent-run count",
+      "evidence": "67 pointers reduce to 20 unique run units; 44 are subwindows and 3 are duplicate archive summaries."
+    },
+    {
+      "severity": "HIGH",
+      "title": "No omitted result supports a main-anchor accuracy pass",
+      "evidence": "0/67 rows are comparable to the frozen AFF-1 main anchor and 0/67 are gate eligible."
+    },
+    {
+      "severity": "MEDIUM",
+      "title": "X02 must be labelled a curated subset",
+      "evidence": "0/67 omitted pointers are covered by X02; flattening both tables without canonicalization can mislead coverage claims."
+    },
+    {
+      "severity": "MEDIUM",
+      "title": "Cross-file archives can double-count three sail tiers",
+      "evidence": "3 exact duplicate groups link the W30 input archive to the verified sail aggregate."
+    },
+    {
+      "severity": "LOW",
+      "title": "Repeated final-quarter windows are not new evidence",
+      "evidence": "14 within-run exact duplicate groups repeat the run mean as the final-quarter subwindow."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step or new C_T computation.",
+    "No remote job or GPU job.",
+    "No physical validation of the archived force histories.",
+    "No second-model review."
+  ],
+  "disposition": "Approve as a supplemental closure table only; do not use it to rank main-anchor accuracy. Pending independent review."
+}
