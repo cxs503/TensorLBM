@@ -1,0 +1,280 @@
+{
+  "schema": "tis-amr-state-precision-cpu-v1",
+  "base_commit": "e0216fbe5bf9d1d39e2e8813745fc1c435ba0c64",
+  "source_blobs": {
+    "src/tensorlbm/_collision_primitives.py": "02341bf8d9511e3bbb0c7fad9e8a966250839463",
+    "src/tensorlbm/amr_checkpoint.py": "6ffa669f8aa5acdd67f6910f6c040774894338d2",
+    "src/tensorlbm/_lattice3d_primitives.py": "49543b3e7cf6c434e6c44fac82455cff2c1f9c09",
+    "src/tensorlbm/_boundary_primitives.py": "d632c5d09c3f7240fa4a065ee364a8d3c2c06a7d",
+    "src/tensorlbm/amr_population_transfer.py": "01b3bfbfea0ebed6550574703cdfbd467a26905d",
+    "src/tensorlbm/amr_shell_contract.py": "8c97e1416623e0f98d01f2582b4909ccde880480",
+    "src/tensorlbm/amr_interface_filter.py": "1ee91d241ab5dcfb23a5d41275b67966147723f0",
+    "src/tensorlbm/amr_capability_contract.py": "6bf27b63bb8afa8fc9f5d3d14bdd508fc4ffa2ec",
+    "src/tensorlbm/boundaries.py": "fd6a746f79c5de79e207ea5ad48d16c41f8b8cb5",
+    "src/tensorlbm/boundaries3d.py": "7fb7bf829d2b363c51e6f24d775b9ced509eaee7",
+    "src/tensorlbm/amr_shell_planning.py": "4578112c84614630b50d207203d3fdfe599c198f",
+    "src/tensorlbm/amr_shell_workload.py": "6e991f2222d4f5ada8ad5d43ddf9c988d0866e99",
+    "src/tensorlbm/checkpoint_io.py": "e3295cb6981026787fd6d18ef1203bfba81be27c",
+    "src/tensorlbm/bfl_common.py": "4619107cd9470be51a1f33186eb9fccebce7e9be",
+    "src/tensorlbm/bfl_d3q19.py": "e475efbfcded9d1e5d87454d15bbeb03e159f921",
+    "src/tensorlbm/cumulant.py": "6bcbed868aee74002c68d3e5cfe876f901b19dd8",
+    "src/tensorlbm/d2q9.py": "c1590f13125ed11a05363b1227e30e117c61d9d2",
+    "src/tensorlbm/d3q27.py": "920114739d95cd77d41e605a51a78b080978ac75",
+    "src/tensorlbm/diff3d.py": "c6db8c511b8ee8d08a869d57fa6940e5a3eb599e",
+    "src/tensorlbm/fused_push_pull.py": "eb30bddb9d351d8ea06462e733acb12e8cfdd299",
+    "src/tensorlbm/fused_push_pull3d.py": "4c8e52c084bfa6bb1c67d6ba225aa7b17e39c733",
+    "src/tensorlbm/fixed_nested_transfer.py": "2db8522ed6d081bc411566083d85e088800b2e34",
+    "src/tensorlbm/d3q19.py": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+    "src/tensorlbm/external_open_boundary.py": "24312bc3ba54ae66fd753641e13904fa1d44b5a3",
+    "src/tensorlbm/kinetic_flux_register.py": "07498b798868b5e1ce3707be84b0f1b6e3396bc7",
+    "src/tensorlbm/input_contract.py": "29d5885b6b735068691304e61b8ed978d384fdff",
+    "src/tensorlbm/interpolated_bc.py": "68adcdd26991fa3b63a0ea8c1900159378515629",
+    "src/tensorlbm/gemm_collision.py": "cea78d2ee9676f3082ee4be534b80f16c129b86d",
+    "src/tensorlbm/population_positivity.py": "bf36f88931d5ec1b76cf687148ed8b3c15be99fe",
+    "src/tensorlbm/les_bptt.py": "712b31ccb3c038dbb950a44881351acd0127e7fb",
+    "src/tensorlbm/refinement.py": "fa565282fd2fcb6ff584d4dadf5b9c0e132626b8",
+    "src/tensorlbm/linalg_safe.py": "fee52200a553bceb8fcf7dd458c56793726422f8",
+    "src/tensorlbm/sponge_layer.py": "5b054307d7ab35070331bf2cf1e4ee122806753a",
+    "src/tensorlbm/sphere_amr_common.py": "3ac6438448d6a4c45e49a804202bce797e16262a",
+    "src/tensorlbm/solver.py": "25c6d9b19d315072a06021de8e1a5c28b2a26886",
+    "src/tensorlbm/static_block_amr.py": "3eb929f86cb60bb6692d5c76e64be42e57a7c560",
+    "src/tensorlbm/control_volume_force.py": "7b25823714ddbec93109902d359438721b8a5d11",
+    "src/tensorlbm/solver3d.py": "5fb31e44de45632ebc5a437615a7b225ef58e806",
+    "src/tensorlbm/registry.py": "b38c359f3e1d43cc30bf802079f92e08b09a6699",
+    "src/tensorlbm/evidence_io.py": "7599bc5e9838b5b3de1baeda238dda678114d487",
+    "tests/test_kinetic_flux_register.py": "62bae6e57e15611071ca4213ad2e04e52ea07cc4",
+    "src/tensorlbm/boundary/boundaries3d.py": "51bd12644e8e9142f0d0b3f53caebff713d6243d",
+    "src/tensorlbm/force_convergence.py": "7ed25e1e0a3ac7d19d2ff2037ddcfe80ff843d55",
+    "tests/test_amr_shell_contract.py": "6abce9ce8e3284c39589847165f36a0c2d96d319",
+    "src/tensorlbm/boundary/__init__.py": "85c7158fc062f776a07b6899e1a21a9f5b43d7eb",
+    "src/tensorlbm/sphere_bfl_control_volume.py": "e7f55c8858f1c1d62e7279e2754adcd68a61430f",
+    "src/tensorlbm/boundary/nebb.py": "c6b0d6f47b303f6837a31487c75b55794efbd3dc",
+    "src/tensorlbm/boundary/solver2d.py": "2afbf5758db9f9fce1495a7bdac7ebd7e73d60c0",
+    "src/tensorlbm/boundary/d2q9.py": "5bacd49a56a7d05089a098e82ce9fb4f352487df",
+    "src/tensorlbm/boundary/wall_normal_iso8.py": "2e1bc18a6700a1e6d4892db42f6d5293ad31ddf7",
+    "src/tensorlbm/boundary/equilibrium_extrapolation.py": "461cc6695e71c30ae3353243289e04d2daa7522e",
+    "src/tensorlbm/boundary/wall_normal_preprocess.py": "850d27b83264bad56b3c45dd467b3cae28cbaf93",
+    "src/tensorlbm/boundary/suction.py": "2e4cfa98643ccbae8a1cb98c4a7af53100cd6f48",
+    "src/tensorlbm/boundary/zou_he_3d.py": "7fc056ba1f171c4e3752afb5fb85fa9e96c1db58",
+    "src/tensorlbm/chunked_collision.py": "6396d9a3b44329e22608f222e198d944bac872bd",
+    "src/tensorlbm/cuda_memory_budget.py": "4554d1682404967aed47d245dfac544a4a440f82",
+    "src/tensorlbm/open_boundary_audit.py": "14bf2fd585f0f5f337a6bb87789397837be1dc0b",
+    "src/tensorlbm/drag_pressure.py": "f0cbf45ef7175485a195729a7b7814405a8d27c8",
+    "src/tensorlbm/entropic_kbc.py": "1e006344ee0dc94c7616b81c29a2062c8d2cfa96",
+    "src/tensorlbm/boundary/sponge_layer.py": "1eec7f9379b14e0a9a75195f4ce03cb11a283aee"
+  },
+  "modified_blobs": {
+    "src/tensorlbm/kinetic_flux_register.py": "ca5dc736ffde4f81cb54f0a9d4a3bccde54205d9",
+    "src/tensorlbm/amr_shell_workload.py": "15a25a75fff7f568b669a999a66f1d05fd67bedd",
+    "tests/test_tis_reflux_state_precision.py": "7f12cb561af5a388a5a715d03d75d93e9dcf3791",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py": "7c40f8ab929648c85c58d5067fff7a533f8f1d4a"
+  },
+  "device": "cpu",
+  "threads": 2,
+  "python": "3.12.16",
+  "torch": "2.7.1+cpu",
+  "parameters": {
+    "nx": 32,
+    "ny": 24,
+    "nz": 24,
+    "radius": 2.0,
+    "reynolds": 100.0,
+    "lattice_speed": 0.06,
+    "steps": 20,
+    "warmup_steps": 5,
+    "ramp_steps": 3,
+    "shell_margin": 4,
+    "wake_cells": 10,
+    "l2_margin": 2,
+    "wall_margin": 1,
+    "cv_margin": 2,
+    "sponge_width": 4,
+    "sponge_strength": 0.2,
+    "lattice": "D3Q19",
+    "collision": "cumulant"
+  },
+  "base_fp32": {
+    "dtype": "32",
+    "steps": 20,
+    "seconds": 32.644965103994764,
+    "counts": [
+      20,
+      20,
+      20
+    ],
+    "all_passed": true,
+    "errors": {
+      "relative_mass_error": 5.977314742880336e-07,
+      "relative_momentum_error": 1.0005065426257388e-07
+    },
+    "limited_directions": 0,
+    "max_fraction": 0.00032454481697641313,
+    "cd": 6.329474845586287,
+    "finite": true,
+    "max_absolute_mass_residual": 9.25592757994309e-09,
+    "max_absolute_momentum_residual": 1.210719347000122e-08,
+    "worst_relative_mass_check": {
+      "interface": 2,
+      "step": 4,
+      "mass_exchange": 0.004589077434502542,
+      "mass_residual": 2.7430360205471516e-09,
+      "momentum_exchange": [
+        0.3666820526123047,
+        0.01053046784363687,
+        0.01056480163242668
+      ],
+      "momentum_residual": [
+        2.153683453798294e-09,
+        1.2587406672537327e-09,
+        3.41970007866621e-10
+      ],
+      "relative_mass_error": 5.977314742880336e-07,
+      "relative_momentum_error": 5.873435687552992e-09,
+      "passed": true
+    },
+    "worst_relative_momentum_check": {
+      "interface": 0,
+      "step": 1,
+      "mass_exchange": 4.29153437053742e-06,
+      "mass_residual": 1.2079226507921703e-13,
+      "momentum_exchange": [
+        1.4210854715202004e-14,
+        1.4305113786861057e-06,
+        3.3378600896583066e-06
+      ],
+      "momentum_residual": [
+        1.1368683772161603e-13,
+        4.973799150320701e-14,
+        3.339550858072471e-13
+      ],
+      "relative_mass_error": 2.8146638160115787e-08,
+      "relative_momentum_error": 1.0005065426257388e-07,
+      "passed": true
+    }
+  },
+  "patched_fp32": {
+    "dtype": "32",
+    "steps": 20,
+    "seconds": 38.311874656996224,
+    "counts": [
+      20,
+      20,
+      20
+    ],
+    "all_passed": false,
+    "errors": {
+      "relative_mass_error": 0.7064868336544636,
+      "relative_momentum_error": 0.03451090544612094
+    },
+    "limited_directions": 0,
+    "max_fraction": 0.0003245421545050806,
+    "cd": 6.329475710358404,
+    "finite": true,
+    "max_absolute_mass_residual": 8.35475511848844e-05,
+    "max_absolute_momentum_residual": 2.4883775040502085e-05,
+    "worst_relative_mass_check": {
+      "interface": 0,
+      "step": 2,
+      "mass_exchange": 1.7400830984115604e-05,
+      "mass_residual": 1.2293457984924318e-05,
+      "momentum_exchange": [
+        3.8792844861745834e-05,
+        4.38862480223179e-06,
+        4.275934770703316e-06
+      ],
+      "momentum_residual": [
+        1.338776201009749e-06,
+        9.837094694376009e-07,
+        8.710194379091261e-07
+      ],
+      "relative_mass_error": 0.7064868336544636,
+      "relative_momentum_error": 0.03451090544612094,
+      "passed": false
+    },
+    "worst_relative_momentum_check": {
+      "interface": 0,
+      "step": 2,
+      "mass_exchange": 1.7400830984115604e-05,
+      "mass_residual": 1.2293457984924318e-05,
+      "momentum_exchange": [
+        3.8792844861745834e-05,
+        4.38862480223179e-06,
+        4.275934770703316e-06
+      ],
+      "momentum_residual": [
+        1.338776201009749e-06,
+        9.837094694376009e-07,
+        8.710194379091261e-07
+      ],
+      "relative_mass_error": 0.7064868336544636,
+      "relative_momentum_error": 0.03451090544612094,
+      "passed": false
+    }
+  },
+  "patched_fp64": {
+    "dtype": "64",
+    "steps": 20,
+    "seconds": 58.978709394999896,
+    "counts": [
+      20,
+      20,
+      20
+    ],
+    "all_passed": false,
+    "errors": {
+      "relative_mass_error": 1.0,
+      "relative_momentum_error": 1.0
+    },
+    "limited_directions": 0,
+    "max_fraction": 0.0003245427935075255,
+    "cd": 6.329472904829068,
+    "finite": true,
+    "max_absolute_mass_residual": 8.169920089843435e-14,
+    "max_absolute_momentum_residual": 1.850323144486285e-14,
+    "worst_relative_mass_check": {
+      "interface": 0,
+      "step": 1,
+      "mass_exchange": 9.769962616701378e-15,
+      "mass_residual": 9.769962616701378e-15,
+      "momentum_exchange": [
+        1.7763568394002505e-15,
+        1.7763568394002505e-15,
+        8.881784197001252e-15
+      ],
+      "momentum_residual": [
+        1.7763568394002505e-15,
+        1.7763568394002505e-15,
+        8.881784197001252e-15
+      ],
+      "relative_mass_error": 1.0,
+      "relative_momentum_error": 1.0,
+      "passed": false
+    },
+    "worst_relative_momentum_check": {
+      "interface": 0,
+      "step": 1,
+      "mass_exchange": 9.769962616701378e-15,
+      "mass_residual": 9.769962616701378e-15,
+      "momentum_exchange": [
+        1.7763568394002505e-15,
+        1.7763568394002505e-15,
+        8.881784197001252e-15
+      ],
+      "momentum_residual": [
+        1.7763568394002505e-15,
+        1.7763568394002505e-15,
+        8.881784197001252e-15
+      ],
+      "relative_mass_error": 1.0,
+      "relative_momentum_error": 1.0,
+      "passed": false
+    }
+  },
+  "tests": {
+    "prepatch_stored_delta": "2/4 passed, FP32 both stencils failed",
+    "postpatch_stored_delta": "4/4 passed",
+    "prior_gate_regressions": "4/4 passed",
+    "fp64_checkpoint_twin": "1/1 passed, split after one of three root steps, actual population hash and force history equal"
+  },
+  "scope": "Verified source subset from base commit; 20-step transient sphere workload, three AMR interfaces; base FP32 reported theoretical increment, not actual stored increment; patched states finite in both cases. Absolute residuals from new actual-increment ledger; relative gate unchanged and withheld for both. FP64 startup near-zero denominator triggers 1.0 relative error. No stationary drag, full repo CI, GPU, or production memory certification. Timings non-comparable: patched runs overlapped."
+}
