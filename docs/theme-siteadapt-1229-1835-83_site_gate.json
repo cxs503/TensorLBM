@@ -1,0 +1,12 @@
+{
+  "all_clear": true,
+  "files": {
+    "benchmarks/theme-siteadapt-1229-1835-83_artifact_contract_cases.py": [],
+    "docs/theme-siteadapt-1229-1835-83_artifact_contract_audit.md": [],
+    "docs/theme-siteadapt-1229-1835-83_artifact_contract_evidence.json": [],
+    "docs/theme-siteadapt-1229-1835-83_pytest.txt": [],
+    "tests/test_theme_siteadapt_1229_1835_83_artifact_contract_audit.py": [],
+    "tools/theme-siteadapt-1229-1835-83_artifact_contract_audit.py": []
+  },
+  "task_key": "theme-siteadapt-1229-1835-83"
+}
