@@ -1,0 +1,72 @@
+{
+  "schema": "suboff-accuracy-x114-verification/v1",
+  "generated_at": "2026-12-29T23:17:04.562358+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=. pytest -q tools/suboff_accuracy/x114_test_x10_normalization_audit.py",
+      "exit_code": 0,
+      "wall_s": 8.603067874908447,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=. pytest -q tools/suboff_accuracy/x10_reynolds_staircase_test.py",
+      "exit_code": 0,
+      "wall_s": 85.41046738624573,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x114_x10_normalization_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 4.214802503585815,
+      "pass": true,
+      "n_runs": 6,
+      "n_not_stationary": 6,
+      "mutations_rejected": 25,
+      "mutations_total": 25
+    },
+    {
+      "command": "git diff --check HEAD^ HEAD",
+      "exit_code": 0,
+      "wall_s": 0.02557206153869629
+    }
+  ],
+  "site_scans": [
+    {
+      "path": "docs/suboff_accuracy/X114_prereg.json",
+      "exit_code": 0,
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X114_review.md",
+      "exit_code": 0,
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X114_x10_normalization_audit.json",
+      "exit_code": 0,
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X114_x10_normalization_audit.md",
+      "exit_code": 0,
+      "result": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x114_test_x10_normalization_audit.py",
+      "exit_code": 0,
+      "result": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x114_x10_normalization_audit.py",
+      "exit_code": 0,
+      "result": []
+    }
+  ],
+  "all_checks_pass": true
+}
