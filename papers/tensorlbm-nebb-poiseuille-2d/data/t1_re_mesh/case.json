@@ -1,0 +1,84 @@
+{
+  "code": "TENSORLBM-NEBB-POISEUILLE-2D-T1",
+  "title": "Force-corrected NEBB body-force driven 2D Poiseuille: Re × mesh ladder + force correction ablation",
+  "physics": "Body-force-driven plane channel flow (D2Q9 BGK, periodic in x, no-slip top/bottom). The steady solution of the incompressible momentum equation is the exact parabola u_x(y) = Gx/(2ν) · y · (H - y), where H = ny - 1 is the channel height in lattice units. The NEBB (non-equilibrium bounce-back) wall boundary condition with force correction applies: (1) wall velocity shifted by -Gx/(2ρ_w), (2) shear-reconstruction NEBB kernel, (3) post-processing velocity correction +Gx/(2ρ). Two forcing schemes available: Guo (2002) and EDM (exact difference method).",
+  "params": {
+    "lattice": "D2Q9 BGK",
+    "forcing": "Guo (2002) body force, Gx = 1e-3",
+    "walls": "force_corrected_nebb (bottom + top)",
+    "periodic": "x-direction",
+    "nu": 0.2,
+    "gx": 1.0e-3,
+    "re_ladder": [50, 100, 200],
+    "mesh_ladder_ny": [10, 20, 40],
+    "nx": 8,
+    "init": "force_shifted",
+    "steady_tol": 1e-13,
+    "check_every": 200,
+    "max_steps": 500000,
+    "force_correction_ablation": true,
+    "conservation_check": true
+  },
+  "ref": [
+    {
+      "unit": "lattice_velocity",
+      "value_formula": "Gx * H^2 / (8 * nu)",
+      "source": "closed-form Hagen-Poiseuille solution, Batchelor (1967) §4.2",
+      "locator": "u_max = Gx * H^2 / (8 * nu), H = ny - 1",
+      "quantity": "u_max (centerline velocity)"
+    },
+    {
+      "unit": "lattice_velocity * length",
+      "value_formula": "Gx * H^3 / (12 * nu)",
+      "source": "closed-form Hagen-Poiseuille solution, Batchelor (1967) §4.2",
+      "locator": "Q = Gx * H^3 / (12 * nu), volumetric flow rate per unit depth",
+      "quantity": "Q (volumetric flow rate)"
+    },
+    {
+      "unit": "lattice_velocity / length",
+      "value_formula": "Gx * H / (2 * nu)",
+      "source": "closed-form Hagen-Poiseuille solution, Batchelor (1967) §4.2",
+      "locator": "du/dy|_wall = Gx * H / (2 * nu), wall velocity gradient",
+      "quantity": "du/dy|_wall (wall shear rate)"
+    },
+    {
+      "unit": "dimensionless",
+      "value_formula": "u_max * H / nu",
+      "source": "definition, Batchelor (1967) §4.2",
+      "locator": "Re = u_max * H / nu = Gx * H^3 / (8 * nu^2)",
+      "quantity": "Re (Reynolds number based on H and u_max)"
+    }
+  ],
+  "tolerance": {
+    "center_velocity_rel_err": 0.03,
+    "flow_rate_rel_err": 0.03,
+    "wall_shear_rel_err": 0.05,
+    "mass_drift": 1e-10,
+    "momentum_residual": 1e-10,
+    "force_correction_error_threshold": 0.01,
+    "quantity": "relative error vs closed-form"
+  },
+  "pass_rule": "Finest grid (ny=40): center_velocity_rel_err < 3% AND flow_rate_rel_err < 3% AND wall_shear_rel_err < 5% AND mass_drift < 1e-10 AND momentum_residual < 1e-10. Force correction ablation: error with correction < error without correction by factor > 10.",
+  "suggested_command": "PYTHONPATH=src python3 papers/tensorlbm-nebb-poiseuille-2d/data/t1_re_mesh/run.py --out runs/t1_nebb_poiseuille",
+  "compute_estimate": "~30-60 min CPU (9 Re × 3 mesh + 3 ablation cases, ~500k steps each; submit to cluster queue)",
+  "predeclared_thresholds": {
+    "center_velocity_rel_err": 0.03,
+    "flow_rate_rel_err": 0.03,
+    "wall_shear_rel_err": 0.05,
+    "mass_drift": 1e-10,
+    "momentum_residual": 1e-10,
+    "force_correction_error_threshold": 0.01
+  },
+  "stopping_rules": {
+    "max_steps": 500000,
+    "steady_tol": 1e-13,
+    "check_every": 200
+  },
+  "confounding_factors": [
+    "Lattice Mach number must be small (Ma < 0.1) for incompressible limit",
+    "Body force Gx must be small enough to keep Ma < 0.1 at all Re",
+    "Finite box effects negligible for nx >> 1 (nx=8 sufficient)",
+    "Force correction error is O(Δy^2) for NEBB, O(Δy) for halfway bounce-back"
+  ],
+  "independent_verification": "Closed-form reference computed independently in run.py using analytic_poiseuille() from tensorlbm.nebb_bodyforce; all reference values derived from Gx, nu, ny via closed-form formulas, no hand-copying."
+}
