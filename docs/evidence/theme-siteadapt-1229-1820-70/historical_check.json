@@ -1,0 +1,176 @@
+{
+  "schema_version": "siteadapt-retest-gate/1",
+  "generated_utc": "2026-12-29T18:26:22.068Z",
+  "n_metrics": 4,
+  "n_receipts": 0,
+  "files": [
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "passed": true,
+      "n_counted_rounds": 2,
+      "max_errors": {
+        "allocated_domain_s": 0.039999999999054126,
+        "utilisation": 3.61659759300359e-05,
+        "effective_efficiency": 2.7202678015592063e-05,
+        "waste_domain_s": 0.0,
+        "waste_pct_of_allocated": 0.002769864708852765,
+        "waste_closure": 0.1000000000003638,
+        "aggregate_utilisation_mean": 4.999999999999449e-05,
+        "aggregate_utilisation_min": 0.0,
+        "aggregate_utilisation_max": 0.0,
+        "aggregate_effective_efficiency_mean": 4.999999999999449e-05,
+        "aggregate_effective_efficiency_min": 0.0,
+        "aggregate_effective_efficiency_max": 0.0,
+        "aggregate_waste_pct_of_allocated_mean": 0.0,
+        "aggregate_waste_pct_of_allocated_min": 0.0,
+        "aggregate_waste_pct_of_allocated_max": 0.0,
+        "aggregate_waste_domain_s_mean": 0.0,
+        "aggregate_waste_domain_s_min": 0.0,
+        "aggregate_waste_domain_s_max": 0.0,
+        "aggregate_wall_s_mean": 0.0,
+        "aggregate_wall_s_min": 0.0,
+        "aggregate_wall_s_max": 0.0,
+        "aggregate_idle_slot_fraction_mean": 3.469446951953614e-18,
+        "aggregate_idle_slot_fraction_min": 0.0,
+        "aggregate_idle_slot_fraction_max": 0.0
+      },
+      "findings": []
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+      "passed": true,
+      "n_counted_rounds": 2,
+      "max_errors": {
+        "allocated_domain_s": 0.020000000000436557,
+        "utilisation": 4.895005005112196e-05,
+        "effective_efficiency": 3.192112456074092e-05,
+        "waste_domain_s": 9.094947017729282e-13,
+        "waste_pct_of_allocated": 0.003192112456062546,
+        "waste_closure": 0.1000000000003638,
+        "aggregate_utilisation_mean": 4.999999999999449e-05,
+        "aggregate_utilisation_min": 0.0,
+        "aggregate_utilisation_max": 0.0,
+        "aggregate_effective_efficiency_mean": 0.0,
+        "aggregate_effective_efficiency_min": 0.0,
+        "aggregate_effective_efficiency_max": 0.0,
+        "aggregate_waste_pct_of_allocated_mean": 0.0,
+        "aggregate_waste_pct_of_allocated_min": 0.0,
+        "aggregate_waste_pct_of_allocated_max": 0.0,
+        "aggregate_waste_domain_s_mean": 9.094947017729282e-13,
+        "aggregate_waste_domain_s_min": 0.0,
+        "aggregate_waste_domain_s_max": 0.0,
+        "aggregate_wall_s_mean": 0.0,
+        "aggregate_wall_s_min": 0.0,
+        "aggregate_wall_s_max": 0.0,
+        "aggregate_idle_slot_fraction_mean": 4.999999999999449e-05,
+        "aggregate_idle_slot_fraction_min": 0.0,
+        "aggregate_idle_slot_fraction_max": 0.0
+      },
+      "findings": []
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+      "passed": true,
+      "n_counted_rounds": 1,
+      "max_errors": {
+        "allocated_domain_s": 0.0,
+        "utilisation": 3.9015528702668334e-05,
+        "effective_efficiency": 1.928573350923335e-05,
+        "waste_domain_s": 7.275957614183426e-12,
+        "waste_pct_of_allocated": 0.0019285733509093461,
+        "waste_closure": 0.0,
+        "aggregate_utilisation_mean": 0.0,
+        "aggregate_utilisation_min": 0.0,
+        "aggregate_utilisation_max": 0.0,
+        "aggregate_effective_efficiency_mean": 0.0,
+        "aggregate_effective_efficiency_min": 0.0,
+        "aggregate_effective_efficiency_max": 0.0,
+        "aggregate_waste_pct_of_allocated_mean": 0.0,
+        "aggregate_waste_pct_of_allocated_min": 0.0,
+        "aggregate_waste_pct_of_allocated_max": 0.0,
+        "aggregate_waste_domain_s_mean": 0.0,
+        "aggregate_waste_domain_s_min": 0.0,
+        "aggregate_waste_domain_s_max": 0.0,
+        "aggregate_wall_s_mean": 0.0,
+        "aggregate_wall_s_min": 0.0,
+        "aggregate_wall_s_max": 0.0,
+        "aggregate_idle_slot_fraction_mean": 0.0,
+        "aggregate_idle_slot_fraction_min": 0.0,
+        "aggregate_idle_slot_fraction_max": 0.0
+      },
+      "findings": []
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+      "passed": true,
+      "n_counted_rounds": 2,
+      "max_errors": {
+        "allocated_domain_s": 0.020000000000436557,
+        "utilisation": 5.1403887688983296e-05,
+        "effective_efficiency": 4.4476390578307434e-05,
+        "waste_domain_s": 0.1000000000003638,
+        "waste_pct_of_allocated": 0.0028509719222427066,
+        "waste_closure": 9.094947017729282e-13,
+        "aggregate_utilisation_mean": 4.999999999999449e-05,
+        "aggregate_utilisation_min": 0.0,
+        "aggregate_utilisation_max": 0.0,
+        "aggregate_effective_efficiency_mean": 5.551115123125783e-17,
+        "aggregate_effective_efficiency_min": 0.0,
+        "aggregate_effective_efficiency_max": 0.0,
+        "aggregate_waste_pct_of_allocated_mean": 0.0,
+        "aggregate_waste_pct_of_allocated_min": 0.0,
+        "aggregate_waste_pct_of_allocated_max": 0.0,
+        "aggregate_waste_domain_s_mean": 4.547473508864641e-13,
+        "aggregate_waste_domain_s_min": 0.0,
+        "aggregate_waste_domain_s_max": 0.0,
+        "aggregate_wall_s_mean": 0.0,
+        "aggregate_wall_s_min": 0.0,
+        "aggregate_wall_s_max": 0.0,
+        "aggregate_idle_slot_fraction_mean": 4.999999999999449e-05,
+        "aggregate_idle_slot_fraction_min": 0.0,
+        "aggregate_idle_slot_fraction_max": 0.0
+      },
+      "findings": [
+        {
+          "severity": "WARNING",
+          "code": "items_not_ok",
+          "path": "$.counted_rounds[0].n_ok",
+          "message": "1 item(s) executed but failed their internal check; execution/ledger gate passes, correctness acceptance remains separate"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "severity": "WARNING",
+      "code": "items_not_ok",
+      "path": "$.counted_rounds[0].n_ok",
+      "message": "1 item(s) executed but failed their internal check; execution/ledger gate passes, correctness acceptance remains separate",
+      "source": "docs/evidence/hyb_scale_fastbatch/small_metrics.json"
+    }
+  ],
+  "ledger_definition": {
+    "units": {
+      "allocated_domain_s": "domain-seconds",
+      "busy_domain_s": "domain-seconds",
+      "t_serial_list_s": "domain-seconds on one domain",
+      "waste_domain_s": "domain-seconds",
+      "utilisation": "ratio",
+      "effective_efficiency": "ratio",
+      "waste_pct_of_allocated": "percent"
+    },
+    "formulas": {
+      "allocated_domain_s": "n_domains * wall_s",
+      "busy_domain_s": "sum(item_cpu_s) / cores_per_domain",
+      "utilisation": "busy_domain_s / allocated_domain_s",
+      "speedup_vs_single_domain": "t_serial_list_s / wall_s",
+      "effective_efficiency": "speedup_vs_single_domain / n_domains",
+      "waste_domain_s": "allocated_domain_s - t_serial_list_s",
+      "waste_pct_of_allocated": "100 * waste_domain_s / allocated_domain_s",
+      "waste_closure": "waste_domain_s = idle + interference - baseline_slack"
+    },
+    "counting_rule": "Only complete, non-truncated rounds with n_done == n_items and n_not_run == 0 count; n_ok is reported separately.",
+    "execution_rule": "The in-job command must not contain node-selection flags."
+  },
+  "passed": true
+}
