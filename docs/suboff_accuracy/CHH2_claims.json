@@ -1,0 +1,1220 @@
+{
+ "schema": "chh2-claims/v1",
+ "lane": "CH-H2",
+ "audited_lane": "H2",
+ "generated_by": "tools/suboff_accuracy/chh2_recompute.py",
+ "container_only": true,
+ "remote_runs": 0,
+ "reference": {
+  "anchor_speed_kn": 5.92,
+  "resistance_n": 87.4,
+  "speed_mps": 3.04550848,
+  "wsa_m2": 5.998,
+  "rho_kg_m3": 1000.0,
+  "kn_to_ms": 0.514444,
+  "ct_exp_recomputed": 0.0031420662705313055,
+  "re_anchor": 11647000.0,
+  "ittc_cf_at_anchor": 0.0029220940438586395,
+  "form_factor_at_anchor": 1.0752789689075823,
+  "source": "src/tensorlbm/suboff_reference_data.py + benchmarks/LBM-SUBOFF-BENCH/case.json"
+ },
+ "area": {
+  "60": {
+   "length_lu": 60.0,
+   "radius_lu": 3.500583430571762,
+   "routes_lu2": {
+    "simpson": 1136.7549904069122,
+    "gauss_legendre": 1136.7676161012569,
+    "mesh": 1136.7489777509413,
+    "repository": 1136.7534631857347
+   },
+   "route_spread_pct": 0.0016396101598700177,
+   "area_over_length_squared": 0.31576527511303115,
+   "voxel": [
+    {
+     "offset": 0.0,
+     "grid": [
+      66,
+      16,
+      16
+     ],
+     "solid_cells": 1596,
+     "faces_total": 1328,
+     "faces_axial": 64,
+     "faces_lateral": 1264,
+     "area_total_lu2": 1328.0,
+     "area_lateral_lu2": 1264.0
+    },
+    {
+     "offset": 0.5,
+     "grid": [
+      66,
+      16,
+      16
+     ],
+     "solid_cells": 1780,
+     "faces_total": 1514,
+     "faces_axial": 74,
+     "faces_lateral": 1440,
+     "area_total_lu2": 1514.0,
+     "area_lateral_lu2": 1440.0
+    }
+   ],
+   "voxel_over_analytic": [
+    1.168237668809028,
+    1.331861318205473
+   ],
+   "voxel_lateral_over_analytic": [
+    1.1119370582640145,
+    1.2667637372628013
+   ]
+  },
+  "120": {
+   "length_lu": 120.0,
+   "radius_lu": 7.001166861143524,
+   "routes_lu2": {
+    "simpson": 4547.019961627649,
+    "gauss_legendre": 4547.070464405027,
+    "mesh": 4546.995911003765,
+    "repository": 4547.013852742939
+   },
+   "route_spread_pct": 0.0016396101598700177,
+   "area_over_length_squared": 0.31576527511303115,
+   "voxel": [
+    {
+     "offset": 0.0,
+     "grid": [
+      126,
+      23,
+      23
+     ],
+     "solid_cells": 14248,
+     "faces_total": 6218,
+     "faces_axial": 298,
+     "faces_lateral": 5920,
+     "area_total_lu2": 6218.0,
+     "area_lateral_lu2": 5920.0
+    },
+    {
+     "offset": 0.5,
+     "grid": [
+      126,
+      23,
+      23
+     ],
+     "solid_cells": 14780,
+     "faces_total": 6048,
+     "faces_axial": 312,
+     "faces_lateral": 5736,
+     "area_total_lu2": 6048.0,
+     "area_lateral_lu2": 5736.0
+    }
+   ],
+   "voxel_over_analytic": [
+    1.3674890483159894,
+    1.3301019241259415
+   ],
+   "voxel_lateral_over_analytic": [
+    1.3019516188534348,
+    1.2614855550242063
+   ]
+  }
+ },
+ "derived_u_in": 0.059999868298469816,
+ "flow_steps": {
+  "60": 1000.0021950303212,
+  "120": 2000.0043900606424
+ },
+ "records": [
+  {
+   "run_id": "wm60_re12e6",
+   "L": 60.0,
+   "nu_floor": 0.001,
+   "area_lu2_used": 1136.7549904069122,
+   "flow_steps": 1000.0021950303212,
+   "C_T_reported": 0.010824051070723387,
+   "C_T_from_force_mean_and_area": 0.010824051070723388,
+   "implied_dynamic_pressure_times_area": 2.04615,
+   "implied_u_in": 0.059999868298469816,
+   "rel_err_reported": 2.4449557831710336,
+   "rel_err_recomputed": 2.4449557831710336,
+   "closure_residual_recomputed": 1.6813081967270715e-05,
+   "closure_residual_reported": 1.6813081967270715e-05,
+   "closure_residual_abs_pct_of_total": 0.07591367732948391,
+   "cancellation_amplification": 39.49224941678589,
+   "ci95_half_width_force": 5.343948941395615e-06,
+   "t_critical": 2.0452296421327034,
+   "implied_block_sd": 1.431135810405155e-05,
+   "implied_block_sd_pct": 0.06461800539440449,
+   "linear_trend_block_sd_pct": 0.013062596904679003,
+   "oscillation_over_linear_sd": 4.946796250847978,
+   "split_half_pct": 0.01800152149439552,
+   "trend_pct": 0.04525016303539196,
+   "linear_model_split_half_pct": 0.02262508151769598,
+   "split_over_linear_prediction": 0.7956444921675004,
+   "ci95_pct": 0.024128759759338644,
+   "block_count": 30,
+   "warmup_flow_throughs": 24.0,
+   "sample_window_flow_throughs": 30.0,
+   "sample_window_fraction": 0.5555555555555556,
+   "stationary_reported": true,
+   "C_T_relative_difference": 1.6026564034503148e-16
+  },
+  {
+   "run_id": "wm60_re12e6_nf5",
+   "L": 60.0,
+   "nu_floor": 0.0005,
+   "area_lu2_used": 1136.7549904069122,
+   "flow_steps": 1000.0021950303212,
+   "C_T_reported": 0.2013655896740099,
+   "C_T_from_force_mean_and_area": 0.20136558967400994,
+   "implied_dynamic_pressure_times_area": 2.04615,
+   "implied_u_in": 0.059999868298469816,
+   "rel_err_reported": 63.088348082116454,
+   "rel_err_recomputed": 63.088348082116454,
+   "closure_residual_recomputed": 1.6568196721244988e-06,
+   "closure_residual_reported": 1.6568196721244988e-06,
+   "closure_residual_abs_pct_of_total": 0.0004021170763394074,
+   "cancellation_amplification": 3.0822925436560427,
+   "ci95_half_width_force": 0.02141346967580282,
+   "t_critical": 2.0452296421327034,
+   "implied_block_sd": 0.0573463250007455,
+   "implied_block_sd_pct": 13.918193353257363,
+   "linear_trend_block_sd_pct": 6.407179181375462,
+   "oscillation_over_linear_sd": 2.1722809615993093,
+   "split_half_pct": 7.606210706610164,
+   "trend_pct": 22.195119750679734,
+   "linear_model_split_half_pct": 11.097559875339867,
+   "split_over_linear_prediction": 0.685394878878923,
+   "ci95_pct": 5.197138810692097,
+   "block_count": 30,
+   "warmup_flow_throughs": 24.0,
+   "sample_window_flow_throughs": 30.0,
+   "sample_window_fraction": 0.5555555555555556,
+   "stationary_reported": false,
+   "C_T_relative_difference": 2.756734719230066e-16
+  },
+  {
+   "run_id": "wm120_re12e6_archived_partial",
+   "L": 120.0,
+   "nu_floor": 0.001,
+   "area_lu2_used": 4547.019961627649,
+   "flow_steps": 2000.0043900606424,
+   "C_T_reported": -0.02387290553434055,
+   "C_T_from_force_mean_and_area": -0.023872905534340554,
+   "implied_dynamic_pressure_times_area": 8.1846,
+   "implied_u_in": 0.059999868298469816,
+   "rel_err_reported": 8.597996669109023,
+   "rel_err_recomputed": 8.597996669109023,
+   "closure_residual_recomputed": 3.2723909091147974e-05,
+   "closure_residual_reported": 3.2723909091147974e-05,
+   "closure_residual_abs_pct_of_total": 0.016747980195120506,
+   "cancellation_amplification": 7.013789022094669,
+   "ci95_half_width_force": 0.036114995583228005,
+   "t_critical": 2.119905299221222,
+   "implied_block_sd": 0.07024178934458399,
+   "implied_block_sd_pct": 35.949497767402896,
+   "linear_trend_block_sd_pct": 6.074122620106342,
+   "oscillation_over_linear_sd": 5.918467573967664,
+   "split_half_pct": 2.127939951473259,
+   "trend_pct": 21.04137797885515,
+   "linear_model_split_half_pct": 10.520688989427574,
+   "split_over_linear_prediction": 0.20226241395517566,
+   "ci95_pct": 18.48352619150821,
+   "block_count": 17,
+   "warmup_flow_throughs": 15.0,
+   "sample_window_flow_throughs": 16.25,
+   "sample_window_fraction": 0.52,
+   "stationary_reported": false,
+   "C_T_relative_difference": 1.4532989907587517e-16
+  }
+ ],
+ "warmup_window_consistency": {
+  "wm60_re12e6": {
+   "declared_warmup_steps": 24000.05268072771,
+   "analysed_window_steps": 30000.065850909636,
+   "branch_a_file_starts_at_step_zero": {
+    "post_warmup_flow_throughs": 5.999999999999999,
+    "post_warmup_blocks": 6,
+    "meets_frozen_min_blocks": false
+   },
+   "branch_b_file_is_pretrimmed": {
+    "post_warmup_flow_throughs": 30.0,
+    "meets_frozen_min_blocks": true,
+    "requires_run_length_steps": 54000.118531637345
+   },
+   "audited_tool_filters_warmup": false,
+   "note": "The audited stationarity routine computes every statistic on the whole file and only reports the declared warm-up; the two branches are therefore indistinguishable from the committed artifacts."
+  },
+  "wm60_re12e6_nf5": {
+   "declared_warmup_steps": 24000.05268072771,
+   "analysed_window_steps": 30000.065850909636,
+   "branch_a_file_starts_at_step_zero": {
+    "post_warmup_flow_throughs": 5.999999999999999,
+    "post_warmup_blocks": 6,
+    "meets_frozen_min_blocks": false
+   },
+   "branch_b_file_is_pretrimmed": {
+    "post_warmup_flow_throughs": 30.0,
+    "meets_frozen_min_blocks": true,
+    "requires_run_length_steps": 54000.118531637345
+   },
+   "audited_tool_filters_warmup": false,
+   "note": "The audited stationarity routine computes every statistic on the whole file and only reports the declared warm-up; the two branches are therefore indistinguishable from the committed artifacts."
+  },
+  "wm120_re12e6_archived_partial": {
+   "declared_warmup_steps": 30000.065850909636,
+   "analysed_window_steps": 32500.07133848544,
+   "branch_a_file_starts_at_step_zero": {
+    "post_warmup_flow_throughs": 1.2500000000000002,
+    "post_warmup_blocks": 1,
+    "meets_frozen_min_blocks": false
+   },
+   "branch_b_file_is_pretrimmed": {
+    "post_warmup_flow_throughs": 16.25,
+    "meets_frozen_min_blocks": true,
+    "requires_run_length_steps": 62500.13718939507
+   },
+   "audited_tool_filters_warmup": false,
+   "note": "The audited stationarity routine computes every statistic on the whole file and only reports the declared warm-up; the two branches are therefore indistinguishable from the committed artifacts."
+  }
+ },
+ "threshold_sweeps": {
+  "wm60_re12e6": {
+   "rows": [
+    {
+     "tolerance_scale": 0.01,
+     "stationary": false,
+     "failed_checks": [
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.05,
+     "stationary": true,
+     "failed_checks": []
+    },
+    {
+     "tolerance_scale": 0.1,
+     "stationary": true,
+     "failed_checks": []
+    },
+    {
+     "tolerance_scale": 0.25,
+     "stationary": true,
+     "failed_checks": []
+    },
+    {
+     "tolerance_scale": 0.5,
+     "stationary": true,
+     "failed_checks": []
+    },
+    {
+     "tolerance_scale": 1.0,
+     "stationary": true,
+     "failed_checks": []
+    },
+    {
+     "tolerance_scale": 2.5,
+     "stationary": true,
+     "failed_checks": []
+    },
+    {
+     "tolerance_scale": 5.0,
+     "stationary": true,
+     "failed_checks": []
+    },
+    {
+     "tolerance_scale": 10.0,
+     "stationary": true,
+     "failed_checks": []
+    }
+   ],
+   "tightest_scale_stationary": 0.05,
+   "loosest_scale_non_stationary": 0.01,
+   "binding_diagnostics_pct": {
+    "split_half": 0.01800152149439552,
+    "trend": 0.04525016303539196,
+    "ci95": 0.024128759759338644
+   }
+  },
+  "wm60_re12e6_nf5": {
+   "rows": [
+    {
+     "tolerance_scale": 0.01,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.05,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.1,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.25,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.5,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 1.0,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 2.5,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 5.0,
+     "stationary": false,
+     "failed_checks": [
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 10.0,
+     "stationary": false,
+     "failed_checks": [
+      "trend_within_tolerance"
+     ]
+    }
+   ],
+   "tightest_scale_stationary": null,
+   "loosest_scale_non_stationary": 10.0,
+   "binding_diagnostics_pct": {
+    "split_half": 7.606210706610164,
+    "trend": 22.195119750679734,
+    "ci95": 5.197138810692097
+   }
+  },
+  "wm120_re12e6_archived_partial": {
+   "rows": [
+    {
+     "tolerance_scale": 0.01,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.05,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.1,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.25,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 0.5,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 1.0,
+     "stationary": false,
+     "failed_checks": [
+      "split_half_within_tolerance",
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 2.5,
+     "stationary": false,
+     "failed_checks": [
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 5.0,
+     "stationary": false,
+     "failed_checks": [
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    },
+    {
+     "tolerance_scale": 10.0,
+     "stationary": false,
+     "failed_checks": [
+      "trend_within_tolerance",
+      "ci95_within_tolerance"
+     ]
+    }
+   ],
+   "tightest_scale_stationary": null,
+   "loosest_scale_non_stationary": 10.0,
+   "binding_diagnostics_pct": {
+    "split_half": 2.127939951473259,
+    "trend": 21.04137797885515,
+    "ci95": 18.48352619150821
+   }
+  }
+ },
+ "tail_vs_full": {
+  "ratio_tail_over_tail": 19.33763848229149,
+  "ratio_full_over_full": 18.603532850898894,
+  "ratio_original_tail_over_full": 19.34138605615528,
+  "convention_mixing_effect_pct": 0.019379687272680357,
+  "window_choice_effect_pct": 3.9460549631954667,
+  "arm_shift_tail_vs_full_pct": {
+   "nu_floor_1e-3": 0.01937968727270256,
+   "nu_floor_5e-4": 3.966199383579627
+  },
+  "tail_window_internal_range_pct": {
+   "nu_floor_1e-3": 0.13776476666092646,
+   "nu_floor_5e-4": 0.06411759642128823
+  },
+  "tail_window_length_documented": false,
+  "provenance": "committed tail C_T; tail min/max from the audited lane's container-local run summaries (not in the repository)"
+ },
+ "normalisation_variants": {
+  "rows": [
+   {
+    "run_id": "wm60_re12e6",
+    "nu_floor": 0.001,
+    "C_T_wetted_area": 0.010824051070723387,
+    "C_T_length_squared": 0.0034178594641844705,
+    "C_T_over_ittc_at_nominal_re": 3.723196780053624,
+    "C_T_over_ittc_at_effective_re": 0.3495554420993844,
+    "L": 60.0,
+    "re_nominal": 12000000.0,
+    "re_effective_bulk": 3599.992097908189,
+    "area_over_length_squared": 0.31576527511303115
+   },
+   {
+    "run_id": "wm60_re12e6_nf5",
+    "nu_floor": 0.0005,
+    "C_T_wetted_area": 0.2013655896740099,
+    "C_T_length_squared": 0.0635842608217115,
+    "C_T_over_ittc_at_nominal_re": 69.26461360808858,
+    "C_T_over_ittc_at_effective_re": 9.261959203293285,
+    "L": 60.0,
+    "re_nominal": 12000000.0,
+    "re_effective_bulk": 7199.984195816378,
+    "area_over_length_squared": 0.31576527511303115
+   },
+   {
+    "run_id": "wm120_re12e6_archived_partial",
+    "nu_floor": 0.001,
+    "C_T_wetted_area": -0.02387290553434055,
+    "C_T_length_squared": -0.007538234583798449,
+    "C_T_over_ittc_at_nominal_re": -8.211669035486256,
+    "C_T_over_ittc_at_effective_re": -1.0980519436368983,
+    "L": 120.0,
+    "re_nominal": 12000000.0,
+    "re_effective_bulk": 7199.984195816378,
+    "area_over_length_squared": 0.31576527511303115
+   }
+  ],
+  "swing_ratio_by_normalisation": {
+   "C_T_wetted_area": 18.603532850898894,
+   "C_T_length_squared": 18.603532850898898,
+   "C_T_over_ittc_at_nominal_re": 18.603532850898894,
+   "C_T_over_ittc_at_effective_re": 26.496395386285982
+  },
+  "reference_ittc_cf_at_anchor": 0.0029220940438586395,
+  "note": "Any constant area factor cancels in the arm-to-arm ratio, so the swing is invariant to the wetted-area versus length-squared choice; the effective-Reynolds normalisation changes it because the two arms have different bulk viscosities."
+ },
+ "repository_evidence_scan": {
+  "sp0_inventory": {
+   "records": 317,
+   "with_viscosity_floor": 0,
+   "with_ct": 8,
+   "with_stationary_true": 0,
+   "source_paths_with_fx": []
+  },
+  "numeric_table_files": 22,
+  "fx_like_files": [
+   "docs/evidence/ad_opt1/fx_base_4000_W20job.txt",
+   "docs/evidence/ad_opt1/fx_base_4000_W4job.txt",
+   "docs/evidence/ad_opt1/fx_base_4004.txt",
+   "docs/evidence/mn_r3/fx_mnr3a_p2.txt",
+   "docs/evidence/w1p11/L60_Re5.025e6_fx_history.txt",
+   "docs/theme-siteadapt-1229-1754-52-micro/theme-siteadapt-1229-1754-52-hard-r1_fx.txt",
+   "docs/theme-siteadapt-1229-1754-52-micro/theme-siteadapt-1229-1754-52-soft-r1_fx.txt"
+  ],
+  "fx_like_count": 7,
+  "audited_artifacts_documenting_fx_source": [],
+  "fx_path_mentions": {
+   "H2_wall_nu_floor.md": [
+    "results/<id>/fx.txt"
+   ]
+  },
+  "ledger": {
+   "rows_total": 324,
+   "rows_lane_H2": 0,
+   "lanes": [
+    "H1",
+    "H8",
+    "X01",
+    "X02",
+    "X03",
+    "X05",
+    "X06",
+    "X07",
+    "X11",
+    "X12",
+    "X17",
+    "X19",
+    "X21",
+    "X46",
+    "X47",
+    "X48",
+    "X49",
+    "X50",
+    "X51",
+    "X52",
+    "X53",
+    "X54",
+    "X55",
+    "X56",
+    "X57",
+    "X58",
+    "X59",
+    "X60",
+    "X61",
+    "X62",
+    "X63",
+    "X64",
+    "X65",
+    "X81",
+    "X82",
+    "X83",
+    "X84",
+    "X85"
+   ]
+  }
+ },
+ "headline_summary": {
+  "C1": {
+   "headline": "Archived L=60, nu_floor=1e-3: C_T=0.010824 and stationary (CI95=0.0241%).",
+   "counts": {
+    "CONFIRMED": 1,
+    "REFUTED": 0,
+    "UNVERIFIABLE": 1
+   }
+  },
+  "C2": {
+   "headline": "Archived L=60, nu_floor=5e-4: C_T=0.201366 and non-stationary (7.61% / 22.20% / 5.20%, 30 blocks).",
+   "counts": {
+    "CONFIRMED": 1,
+    "REFUTED": 0,
+    "UNVERIFIABLE": 1
+   }
+  },
+  "C3": {
+   "headline": "The original 19x comparison compared a stationary value with a non-stationary tail mean, so the swing is a statistical artefact.",
+   "counts": {
+    "CONFIRMED": 0,
+    "REFUTED": 1,
+    "UNVERIFIABLE": 1
+   }
+  },
+  "C4": {
+   "headline": "Archived L=120, nu_floor=1e-3: C_T=-0.02387, CI95=18.48%, trend 21.04%, 17 blocks, non-stationary.",
+   "counts": {
+    "CONFIRMED": 1,
+    "REFUTED": 1,
+    "UNVERIFIABLE": 1
+   }
+  },
+  "C5": {
+   "headline": "The new ladder, bounce-back control, L=120 and 3x-window points, and the application of the preregistered thresholds.",
+   "counts": {
+    "CONFIRMED": 2,
+    "REFUTED": 1,
+    "UNVERIFIABLE": 0
+   }
+  },
+  "C1-C4": {
+   "headline": "Cross-cutting assertions on provenance and on the C_T normalisation.",
+   "counts": {
+    "CONFIRMED": 1,
+    "REFUTED": 1,
+    "UNVERIFIABLE": 0
+   }
+  }
+ },
+ "assertions": [
+  {
+   "id": "A1",
+   "headline": "C1",
+   "assertion": "Archived L=60, nu_floor=1e-3: C_T = 0.010824.",
+   "verdict": "CONFIRMED",
+   "recomputed": {
+    "C_T_from_force_mean_and_area": 0.010824051070723388,
+    "C_T_relative_difference": 1.6026564034503148e-16,
+    "implied_u_in": 0.059999868298469816,
+    "rel_err_reported": 2.4449557831710336,
+    "rel_err_with_repository_reference": 2.444883124280221,
+    "rel_err_relative_difference": 2.971787519126038e-05,
+    "ct_exp_recomputed_from_repository_table": 0.0031420662705313055
+   },
+   "reported": {
+    "C_T": 0.010824051070723387,
+    "rel_err": 2.4449557831710336
+   },
+   "rel_diff": 1.6026564034503148e-16,
+   "method": "C_T = mean total x force / (0.5 * u_in^2 * S) with S from an independent Simpson quadrature of the repository hull profile and u_in derived from the same record's implied denominator.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "src/tensorlbm/suboff_cad.py",
+    "src/tensorlbm/suboff_reference_data.py"
+   ],
+   "evidence_grade": "A",
+   "notes": "Confirms the audited lane's arithmetic chain, not the raw force history: the archived force mean divided by the independent wetted area and the implied inlet speed reproduces the reported C_T, and the reported relative error reproduces when the reference C_T is recomputed from the repository tow-tank table instead of taken from the audited artifact. The force mean itself remains unverifiable (A13)."
+  },
+  {
+   "id": "A2",
+   "headline": "C1",
+   "assertion": "The nu_floor=1e-3 arm is stationary (split-half 0.018%, trend 0.045%, CI95 0.0241%, 30 blocks).",
+   "verdict": "UNVERIFIABLE",
+   "recomputed": null,
+   "reported": {
+    "split_half_pct": 0.01800152149439552,
+    "trend_pct": 0.04525016303539196,
+    "ci95_pct": 0.024128759759338644,
+    "block_count": 30
+   },
+   "rel_diff": null,
+   "method": "The raw FX series is not in the repository, so the independent stationarity implementation could not be applied. Internal consistency and threshold robustness were checked instead.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json"
+   ],
+   "evidence_grade": "B",
+   "notes": "Internally consistent: the reported CI95 half-width reproduces from the reported percentage and mean, and the decision survives a 0.05x tightening of all three tolerances but not a 100x tightening of the CI criterion. The verdict also depends on the warm-up question in A10."
+  },
+  {
+   "id": "A3",
+   "headline": "C2",
+   "assertion": "Archived L=60, nu_floor=5e-4: C_T = 0.201366.",
+   "verdict": "CONFIRMED",
+   "recomputed": {
+    "C_T_from_force_mean_and_area": 0.20136558967400994,
+    "C_T_relative_difference": 2.756734719230066e-16,
+    "implied_u_in": 0.059999868298469816,
+    "rel_err_reported": 63.088348082116454,
+    "rel_err_with_repository_reference": 63.086996370054315,
+    "rel_err_relative_difference": 2.142570067580919e-05,
+    "ct_exp_recomputed_from_repository_table": 0.0031420662705313055
+   },
+   "reported": {
+    "C_T": 0.2013655896740099,
+    "rel_err": 63.088348082116454
+   },
+   "rel_diff": 2.756734719230066e-16,
+   "method": "Same chain as A1 with the same derived u_in and wetted area.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "src/tensorlbm/suboff_cad.py",
+    "src/tensorlbm/suboff_reference_data.py"
+   ],
+   "evidence_grade": "A",
+   "notes": "The implied u_in of this record agrees with the 1e-3 arm to 0.00e+00 %, which cross-checks the shared normalisation."
+  },
+  {
+   "id": "A4",
+   "headline": "C2",
+   "assertion": "The nu_floor=5e-4 arm is non-stationary (split-half 7.61%, trend 22.20%, CI95 5.20%, 30 blocks).",
+   "verdict": "UNVERIFIABLE",
+   "recomputed": null,
+   "reported": {
+    "split_half_pct": 7.606210706610164,
+    "trend_pct": 22.195119750679734,
+    "ci95_pct": 5.197138810692097,
+    "block_count": 30
+   },
+   "rel_diff": null,
+   "method": "Raw series unavailable. The frozen decision rule was re-applied to the reported diagnostics under scaled tolerances.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json"
+   ],
+   "evidence_grade": "B",
+   "notes": "The decision itself is robust: every reported diagnostic exceeds the frozen threshold by more than a factor of five, so the arm stays non-stationary even at a 5x loosening (loosest non-stationary scale 10.0). The implied block-mean scatter is 13.92% of the mean, 2.17x what a pure linear drift of the reported size would produce, so the non-stationarity is not a slow drift alone."
+  },
+  {
+   "id": "A5",
+   "headline": "C3",
+   "assertion": "The original 19x comparison is a statistical artefact of comparing a stationary value with a non-stationary tail mean.",
+   "verdict": "REFUTED",
+   "recomputed": {
+    "ratio_tail_over_tail": 19.33763848229149,
+    "ratio_full_over_full": 18.603532850898894,
+    "ratio_original_tail_over_full": 19.34138605615528,
+    "convention_mixing_effect_pct": 0.019379687272680357,
+    "window_choice_effect_pct": 3.9460549631954667,
+    "arm_shift_tail_vs_full_pct": {
+     "nu_floor_1e-3": 0.01937968727270256,
+     "nu_floor_5e-4": 3.966199383579627
+    },
+    "tail_window_internal_range_pct": {
+     "nu_floor_1e-3": 0.13776476666092646,
+     "nu_floor_5e-4": 0.06411759642128823
+    }
+   },
+   "reported": {
+    "ratio_full_over_full": 18.603532850898894
+   },
+   "rel_diff": null,
+   "method": "Both arms re-expressed under a single window convention (tail versus tail, full versus full) using the audited lane's own committed tail and full-window values.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "docs/suboff_accuracy/H2_force_closure_audit.json"
+   ],
+   "evidence_grade": "A",
+   "notes": "A uniform tail-versus-tail comparison reproduces the original ratio to 0.019%, so mixing conventions is not what produces the swing; the whole difference between the original 19.34x and the reanalysed 18.60x comes from the window chosen for the 5e-4 arm. The audited lane never tested the tail window's own stationarity, and its archived tail window is internally flat to 0.064% of its mean (container-local evidence), so calling it a non-stationary tail mean is not supported. What remains valid is that the full-window value of the 5e-4 arm is not a converged C_T."
+  },
+  {
+   "id": "A6",
+   "headline": "C3",
+   "assertion": "The tail-based C_T of the 5e-4 arm (0.2094) is a valid converged value.",
+   "verdict": "UNVERIFIABLE",
+   "recomputed": null,
+   "reported": {
+    "C_T_tail": 0.20935215045040195
+   },
+   "rel_diff": null,
+   "method": "The tail window length is not recorded in any committed artifact, so the frozen eight-block rule cannot be applied to it.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_force_closure_audit.json"
+   ],
+   "evidence_grade": "C",
+   "notes": "The tail-versus-full shift of this arm is 3.97%, which is below the audited lane's own preregistered 5% materiality threshold for window drift."
+  },
+  {
+   "id": "A7",
+   "headline": "C4",
+   "assertion": "Archived L=120, nu_floor=1e-3: C_T = -0.02387.",
+   "verdict": "CONFIRMED",
+   "recomputed": {
+    "C_T_from_force_mean_and_area": -0.023872905534340554,
+    "C_T_relative_difference": 1.4532989907587517e-16,
+    "implied_u_in": 0.059999868298469816,
+    "rel_err_reported": 8.597996669109023,
+    "rel_err_with_repository_reference": 8.597836416831456,
+    "rel_err_relative_difference": 1.863832747723117e-05,
+    "ct_exp_recomputed_from_repository_table": 0.0031420662705313055
+   },
+   "reported": {
+    "C_T": -0.02387290553434055,
+    "rel_err": 8.597996669109023
+   },
+   "rel_diff": 1.4532989907587517e-16,
+   "method": "Same chain as A1 with the L=120 wetted area from the independent quadrature.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "src/tensorlbm/suboff_cad.py",
+    "src/tensorlbm/suboff_reference_data.py"
+   ],
+   "evidence_grade": "A",
+   "notes": "A negative total-resistance coefficient is unphysical for a towed body and is a symptom of the near-cancellation documented in the supplementary findings."
+  },
+  {
+   "id": "A8",
+   "headline": "C4",
+   "assertion": "The L=120 arm is non-stationary (CI95 18.48%, trend 21.04%, 17 blocks).",
+   "verdict": "UNVERIFIABLE",
+   "recomputed": null,
+   "reported": {
+    "split_half_pct": 2.127939951473259,
+    "trend_pct": 21.04137797885515,
+    "ci95_pct": 18.48352619150821,
+    "block_count": 17
+   },
+   "rel_diff": null,
+   "method": "Raw series unavailable; decision rule re-applied under scaled tolerances.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json"
+   ],
+   "evidence_grade": "B",
+   "notes": "The trend and CI95 criteria fail by a wide margin at every tolerance scale tested; only the split-half criterion (2.13%) is marginal. The implied block-mean scatter is 35.9% of the mean."
+  },
+  {
+   "id": "A9",
+   "headline": "C4",
+   "assertion": "The declared warm-up of the archived records is consistent with the analysed window.",
+   "verdict": "REFUTED",
+   "recomputed": {
+    "wm60_re12e6": {
+     "declared_warmup_steps": 24000.05268072771,
+     "analysed_window_steps": 30000.065850909636,
+     "post_warmup_blocks_if_file_starts_at_zero": 6,
+     "meets_frozen_min_blocks": false
+    },
+    "wm60_re12e6_nf5": {
+     "declared_warmup_steps": 24000.05268072771,
+     "analysed_window_steps": 30000.065850909636,
+     "post_warmup_blocks_if_file_starts_at_zero": 6,
+     "meets_frozen_min_blocks": false
+    },
+    "wm120_re12e6_archived_partial": {
+     "declared_warmup_steps": 30000.065850909636,
+     "analysed_window_steps": 32500.07133848544,
+     "post_warmup_blocks_if_file_starts_at_zero": 1,
+     "meets_frozen_min_blocks": false
+    }
+   },
+   "reported": {
+    "wm60_re12e6": {
+     "warmup_flow_throughs": 24.0,
+     "sample_window_flow_throughs": 30.0
+    },
+    "wm60_re12e6_nf5": {
+     "warmup_flow_throughs": 24.0,
+     "sample_window_flow_throughs": 30.0
+    },
+    "wm120_re12e6_archived_partial": {
+     "warmup_flow_throughs": 15.0,
+     "sample_window_flow_throughs": 16.25
+    }
+   },
+   "rel_diff": null,
+   "method": "The declared warm-up and the analysed window were converted to steps with the derived flow-through length and compared.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json"
+   ],
+   "evidence_grade": "B",
+   "notes": "If the archived files start at step zero - the natural reading of the archived run length - only 6.0 (L=60) and 1.25 (L=120) post-warm-up flow-throughs exist, far below the frozen minimum of eight blocks. The audited stationarity routine computes every statistic on the whole file and only reports the declared warm-up, so it cannot distinguish this from a pre-trimmed file. Every archived stationarity verdict therefore rests on an undocumented window convention."
+  },
+  {
+   "id": "A10",
+   "headline": "C5",
+   "assertion": "No production result exists for the four-point wall-model ladder, the pure-bounce-back controls, the L=120 resolution point or the 3x-window point, and no preregistered threshold was applied to a new result.",
+   "verdict": "CONFIRMED",
+   "recomputed": {
+    "result_rows": 0,
+    "non_null_comparisons": 0,
+    "manifest_statuses": [
+     "blocked_no_production_run"
+    ],
+    "mechanism_disposition": "inconclusive",
+    "ledger_rows_lane_H2": 0
+   },
+   "reported": {
+    "production_status": "blocked_closed_after_2h"
+   },
+   "rel_diff": null,
+   "method": "Direct inspection of the committed results, manifest and ledger.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_results.json",
+    "docs/suboff_accuracy/H2_run_manifest.json"
+   ],
+   "evidence_grade": "A",
+   "notes": "All eight planned runs carry a blocked status with an empty job list; the mechanism disposition is inconclusive and every comparison field is null."
+  },
+  {
+   "id": "A11",
+   "headline": "C5",
+   "assertion": "The preregistered thresholds that were applied to archived evidence were applied correctly.",
+   "verdict": "CONFIRMED",
+   "recomputed": {
+    "wall_law_friction_change_pct": 0.29247630938842306,
+    "yplus_mean_change_pct": 0.2270399084337127,
+    "tangential_momentum_exchange_ratio": 1.8755789947398,
+    "total_ct_ratio": 18.603532850898894
+   },
+   "reported": {
+    "thresholds": ">10 swing, <2 bounce-back, <5% invariance, >5% window drift, >10% resolution shift"
+   },
+   "rel_diff": null,
+   "method": "Ratios recomputed from the audited lane's committed force means and diagnostics, then compared with the preregistered thresholds.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "docs/suboff_accuracy/H2_force_closure_audit.json",
+    "docs/suboff_accuracy/H2_prereg.json"
+   ],
+   "evidence_grade": "A",
+   "notes": "The invariance threshold (<5%) is met by the wall-law friction and by the mean y+, and the >10x tangential-force prediction is correctly declared falsified at a ratio of 1.876. The bounce-back, window-drift and resolution-shift thresholds were never exercised because no new run exists."
+  },
+  {
+   "id": "A12",
+   "headline": "C5",
+   "assertion": "The planned ladder, long-window and resolution points are clean distinguishing experiments against the archived arms.",
+   "verdict": "REFUTED",
+   "recomputed": {
+    "planned_warm_steps_L60": [
+     2000
+    ],
+    "archived_declared_warmup_steps_L60": 24000.05268072771,
+    "planned_L120_nu_floor": [
+     0.0005
+    ],
+    "archived_L120_nu_floor": 0.001
+   },
+   "reported": null,
+   "rel_diff": null,
+   "method": "Comparison of the committed run manifest with the archived records.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_run_manifest.json",
+    "docs/suboff_accuracy/H2_archived_reanalysis.json"
+   ],
+   "evidence_grade": "A",
+   "notes": "The planned L=60 points warm up for two flow-throughs while the archived arms declare twenty-four, so a new-versus-archived comparison confounds warm-up length with the viscosity floor. The planned L=120 point uses nu_floor=5e-4 while the archived L=120 record uses 1e-3, so the archived record cannot serve as the resolution baseline."
+  },
+  {
+   "id": "A13",
+   "headline": "C1-C4",
+   "assertion": "The archived evidence behind the reanalysis is reproducible from the repository.",
+   "verdict": "REFUTED",
+   "recomputed": {
+    "audited_artifacts_documenting_fx_source": [],
+    "fx_like_files_in_repository": 7,
+    "sp0_records_with_viscosity_floor": 0,
+    "committed_records_with_area_or_inlet_speed": 0
+   },
+   "reported": null,
+   "rel_diff": null,
+   "method": "Repository-wide scan for force-history files and for any committed record of the normalisation inputs.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "docs/suboff_accuracy/H2_results.json",
+    "docs/suboff_accuracy/H2_prereg.json",
+    "docs/suboff_accuracy/SP0_inventory.json"
+   ],
+   "evidence_grade": "A",
+   "notes": "No committed audited artifact names a force-history source, the committed records do not carry the wetted area or the inlet speed, and the inventory contains no record with a viscosity floor. The archived reanalysis is therefore not reproducible from the repository, which is what makes A2, A4, A6 and A8 unverifiable."
+  },
+  {
+   "id": "A14",
+   "headline": "C1-C4",
+   "assertion": "The archived C_T values use the frozen wetted-area normalisation.",
+   "verdict": "CONFIRMED",
+   "recomputed": {
+    "implied_u_in_per_record": {
+     "wm60_re12e6": 0.059999868298469816,
+     "wm60_re12e6_nf5": 0.059999868298469816,
+     "wm120_re12e6_archived_partial": 0.059999868298469816
+    },
+    "area_lu2_per_length": {
+     "60.0": 1136.7549904069122,
+     "120.0": 4547.019961627649
+    },
+    "archived_area_lu2": {
+     "L60": 1136.75,
+     "L120": 4547.0
+    },
+    "area_relative_difference": {
+     "L60": 4.390046187851195e-06,
+     "L120": 4.390046187851195e-06
+    },
+    "ct_exp_recomputed_from_repository_table": 0.0031420662705313055,
+    "ct_ref_used_by_audited_lane": 0.003142
+   },
+   "reported": {
+    "ct_normalization": "mean_total_x_force/(0.5*rho0*u_in^2*wetted_area_lu2)"
+   },
+   "rel_diff": null,
+   "method": "Independent wetted-area quadratures on the repository hull profile, plus the implied denominator of each record.",
+   "evidence": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "src/tensorlbm/suboff_cad.py",
+    "src/tensorlbm/suboff_reference_data.py",
+    "benchmarks/LBM-SUBOFF-BENCH/case.json"
+   ],
+   "evidence_grade": "A",
+   "notes": "The implied inlet speed is identical across the three records and equals 0.06, and the archived wetted areas match the independent quadrature to a few parts per million. The reference C_T recomputed from the repository tow-tank table agrees with the value the audited lane used."
+  }
+ ],
+ "supplementary_findings": [
+  {
+   "id": "S1",
+   "title": "Near-cancellation amplification of the total force",
+   "provenance": "committed force means",
+   "evidence_grade": "A",
+   "rows": [
+    {
+     "run_id": "wm60_re12e6",
+     "cancellation_amplification": 39.49224941678589,
+     "closure_residual_abs_pct_of_total": 0.07591367732948391
+    },
+    {
+     "run_id": "wm60_re12e6_nf5",
+     "cancellation_amplification": 3.0822925436560427,
+     "closure_residual_abs_pct_of_total": 0.0004021170763394074
+    },
+    {
+     "run_id": "wm120_re12e6_archived_partial",
+     "cancellation_amplification": 7.013789022094669,
+     "closure_residual_abs_pct_of_total": 0.016747980195120506
+    }
+   ],
+   "note": "The total force is the residual of a much larger tangential and normal momentum-exchange pair, so a small relative change of the tangential component is amplified into a large relative change of C_T. This is the mechanism behind the 18.6x total-force swing at a 1.88x tangential ratio."
+  },
+  {
+   "id": "S2",
+   "title": "The viscosity floor is the bulk collision viscosity",
+   "provenance": "container-local run summaries (not in the repository)",
+   "evidence_grade": "C",
+   "rows": [
+    {
+     "record": "wm60_re12e6_nf5_summary.json",
+     "nu_floor": 0.0005,
+     "tau_bulk": 0.5015,
+     "nu_bulk_from_tau": 0.0004999999999999819,
+     "nu_bulk_equals_nu_floor": true,
+     "re_effective_bulk": 7199.984195816639,
+     "re_nominal": 12000000.0
+    },
+    {
+     "record": "wm60_re12e6_summary.json",
+     "nu_floor": 0.001,
+     "tau_bulk": 0.503,
+     "nu_bulk_from_tau": 0.0010000000000000009,
+     "nu_bulk_equals_nu_floor": true,
+     "re_effective_bulk": 3599.9920979081858,
+     "re_nominal": 12000000.0
+    }
+   ],
+   "note": "The archived relaxation time satisfies tau = 0.5 + 3*nu_floor, so the two arms are not a single-parameter comparison: they run at two different effective bulk Reynolds numbers, both three orders of magnitude below the nominal Reynolds number. Any viscosity-floor ladder that does not decouple the bulk viscosity from the wall-model floor confounds the two."
+  },
+  {
+   "id": "S3",
+   "title": "The confidence interval is centred on a different estimator than the reported C_T",
+   "provenance": "container-local analysis files (not in the repository)",
+   "evidence_grade": "C",
+   "rows": [
+    {
+     "record": "wm60_re12e6_analysis.json",
+     "sample_mean_force": 0.022147632098360657,
+     "block_mean_force": 0.02214749660555556,
+     "block_vs_sample_pct": 0.0006117710665203424,
+     "n_samples": 61
+    },
+    {
+     "record": "wm60_re12e6_nf5_analysis.json",
+     "sample_mean_force": 0.4120242013114753,
+     "block_mean_force": 0.4170014703333333,
+     "block_vs_sample_pct": 1.2080040458825698,
+     "n_samples": 61
+    },
+    {
+     "record": "wm120_archived_analysis.json",
+     "sample_mean_force": -0.19539018263636365,
+     "block_mean_force": -0.18657442135294117,
+     "block_vs_sample_pct": 4.511875245968373,
+     "n_samples": 66
+    }
+   ],
+   "note": "The block-mean centre differs from the reported sample mean by more than one percent on the drifting arms, so the reported CI95 percentage is not the interval of the reported C_T. The classification of the arms is unaffected."
+  },
+  {
+   "id": "S4",
+   "title": "Swing ratio under alternative normalisations",
+   "provenance": "committed values plus the repository friction line",
+   "evidence_grade": "B",
+   "rows": [
+    {
+     "run_id": "wm60_re12e6",
+     "nu_floor": 0.001,
+     "C_T_wetted_area": 0.010824051070723387,
+     "C_T_length_squared": 0.0034178594641844705,
+     "C_T_over_ittc_at_nominal_re": 3.723196780053624,
+     "C_T_over_ittc_at_effective_re": 0.3495554420993844,
+     "L": 60.0,
+     "re_nominal": 12000000.0,
+     "re_effective_bulk": 3599.992097908189,
+     "area_over_length_squared": 0.31576527511303115
+    },
+    {
+     "run_id": "wm60_re12e6_nf5",
+     "nu_floor": 0.0005,
+     "C_T_wetted_area": 0.2013655896740099,
+     "C_T_length_squared": 0.0635842608217115,
+     "C_T_over_ittc_at_nominal_re": 69.26461360808858,
+     "C_T_over_ittc_at_effective_re": 9.261959203293285,
+     "L": 60.0,
+     "re_nominal": 12000000.0,
+     "re_effective_bulk": 7199.984195816378,
+     "area_over_length_squared": 0.31576527511303115
+    },
+    {
+     "run_id": "wm120_re12e6_archived_partial",
+     "nu_floor": 0.001,
+     "C_T_wetted_area": -0.02387290553434055,
+     "C_T_length_squared": -0.007538234583798449,
+     "C_T_over_ittc_at_nominal_re": -8.211669035486256,
+     "C_T_over_ittc_at_effective_re": -1.0980519436368983,
+     "L": 120.0,
+     "re_nominal": 12000000.0,
+     "re_effective_bulk": 7199.984195816378,
+     "area_over_length_squared": 0.31576527511303115
+    }
+   ],
+   "swing_ratio_by_normalisation": {
+    "C_T_wetted_area": 18.603532850898894,
+    "C_T_length_squared": 18.603532850898898,
+    "C_T_over_ittc_at_nominal_re": 18.603532850898894,
+    "C_T_over_ittc_at_effective_re": 26.496395386285982
+   },
+   "note": "Any constant area factor cancels in the arm-to-arm ratio, so the swing is invariant to the wetted-area versus length-squared choice; the effective-Reynolds normalisation changes it because the two arms have different bulk viscosities."
+  }
+ ]
+}
