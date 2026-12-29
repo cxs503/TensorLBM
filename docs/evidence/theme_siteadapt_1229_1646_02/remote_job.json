@@ -1,0 +1,15 @@
+{
+ "cores": 8,
+ "max_bf16_forward_relative_max_error": 0.006089524636709694,
+ "max_relative_max_error": 0.0,
+ "node_class": "slow",
+ "passed": true,
+ "rc": 0,
+ "run_index": 1,
+ "shape_count": 12,
+ "state": "succeeded",
+ "timeout_s": 1800,
+ "waited_s": null,
+ "wall_s": 72,
+ "wall_s_source": "scheduler age_min=1.2 at completion"
+}

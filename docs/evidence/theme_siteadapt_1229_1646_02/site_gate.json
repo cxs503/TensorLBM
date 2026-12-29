@@ -1,0 +1,46 @@
+{
+ "all_clear": true,
+ "files": [
+  {
+   "findings": [],
+   "path": "src/tensorlbm/kernels/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py"
+  },
+  {
+   "findings": [],
+   "path": "tests/test_theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py"
+  },
+  {
+   "findings": [],
+   "path": "benchmarks/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py"
+  },
+  {
+   "findings": [],
+   "path": "tests/test_theme_siteadapt_1229_1646_02_bf16_fp64_benchmark.py"
+  },
+  {
+   "findings": [],
+   "path": "docs/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.md"
+  },
+  {
+   "findings": [],
+   "path": "docs/evidence/theme_siteadapt_1229_1646_02/bf16_fp64_equivalence.json"
+  },
+  {
+   "findings": [],
+   "path": "docs/evidence/theme_siteadapt_1229_1646_02/container_tests.txt"
+  },
+  {
+   "findings": [],
+   "path": "docs/evidence/theme_siteadapt_1229_1646_02/regression_tests.txt"
+  },
+  {
+   "findings": [],
+   "path": "docs/evidence/theme_siteadapt_1229_1646_02/remote_equivalence.json"
+  },
+  {
+   "findings": [],
+   "path": "docs/evidence/theme_siteadapt_1229_1646_02/remote_job.json"
+  }
+ ],
+ "schema": "tensorlbm.site_gate.v1"
+}
