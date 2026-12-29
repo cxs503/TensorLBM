@@ -1,0 +1,191 @@
+{
+  "schema": "suboff-accuracy-x116-verification/v1",
+  "generated_utc": "2026-12-29T23:18:16.097020+00:00",
+  "ok": true,
+  "n_semantic_findings": 0,
+  "semantic_findings": [],
+  "mutation_audit": {
+    "n_cases": 22,
+    "n_rejected": 22,
+    "n_crashes": 0,
+    "results": [
+      {
+        "mutation_id": "ct_value_drift",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "source_hash",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "source_pointer",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "source_path_traversal",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "record_role",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "run_unit_id",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "re_value",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "stationarity_status",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "comparable_true",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "gate_eligible_true",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "rel_err_drift",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "summary_count",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "missing_row",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "extra_row",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "nonfinite_ct",
+        "rejected": true,
+        "n_findings": 2,
+        "crash": null
+      },
+      {
+        "mutation_id": "boolean_ct",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "x65_hash_match_false",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "duplicate_group_membership",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "normalization_class",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "missing_source",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "threshold_direction",
+        "rejected": true,
+        "n_findings": 1,
+        "crash": null
+      },
+      {
+        "mutation_id": "row_order",
+        "rejected": true,
+        "n_findings": 42,
+        "crash": null
+      }
+    ]
+  },
+  "summary": {
+    "n_files": 19,
+    "n_pointers": 67,
+    "n_unique_run_units": 20,
+    "n_run_summary_rows": 20,
+    "n_duplicate_archive_summary_rows": 3,
+    "n_subwindow_rows": 44,
+    "n_cross_file_duplicate_groups": 3,
+    "n_within_run_duplicate_groups": 14,
+    "n_exact_duplicate_groups": 17,
+    "n_unique_numeric_values": 50,
+    "n_x65_hash_matches": 19,
+    "n_x65_value_matches": 67,
+    "n_x02_covered_pointers": 0,
+    "n_comparable_main_anchor_rows": 0,
+    "n_stationary_unique_run_units": 0,
+    "n_withheld_unique_run_units": 4,
+    "n_not_stationary_unique_run_units": 16,
+    "n_gate_eligible_rows": 0,
+    "n_arithmetic_within_5pct": 0,
+    "n_arithmetic_within_3pct": 0,
+    "closest_arithmetic_row": {
+      "row_id": "x116:066",
+      "run_unit_id": "tau_ladder_L16:C",
+      "C_T": 1.8626451492309565e-07,
+      "rel_err_pct": -99.994071785012,
+      "stationarity": "未定常",
+      "comparable": false
+    }
+  },
+  "reviewed": {
+    "tool": "tools/suboff_accuracy/x116_omitted_results.py",
+    "tool_sha256": "3b1ef46767f355682b91a386427e97dcf0896695866170f16500cd0897551090",
+    "evidence": "docs/suboff_accuracy/X116_omitted_result_closure.json",
+    "evidence_sha256": "9504d0f87137c84b3941b89231684c6484bb761f70e6a0565483e1d9e8e8f6eb",
+    "markdown": "docs/suboff_accuracy/X116_omitted_result_closure.md",
+    "markdown_sha256": "b44bc1738109dbd44581d0d4b5494d6a33df6a7b6b54d0d28531d99e5044a29c",
+    "test": "tools/suboff_accuracy/x116_test_omitted_results.py",
+    "test_sha256": "2d973376bfa8e2164c465adc786f00f35b3d40da83aacae6df1779301ca796c1"
+  },
+  "checks_not_run": [
+    "No solver step or new C_T computation.",
+    "No remote job or GPU job.",
+    "No second-model review."
+  ]
+}
