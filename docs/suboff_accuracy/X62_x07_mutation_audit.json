@@ -1,0 +1,991 @@
+{
+  "archive_portability": {
+    "wall_s": 0.24964065849781036,
+    "x07_rc": 1,
+    "x07_tail": "    raise SystemExit(main())\n                     ^^^^^^\n  File \"<archive>/tools/suboff_accuracy/x07_throughput_ledger.py\", line 586, in main\n    check_outputs(args.repo_root, args.output, args.markdown, target_steps=args.target_steps)\n  File \"<archive>/tools/suboff_accuracy/x07_throughput_ledger.py\", line 571, in check_outputs\n    raise ValueError(\"JSON output does not match a fresh build\")\nValueError: JSON output does not match a fresh build\n",
+    "x62_rc": 0,
+    "x62_tail": "{\n  \"errors\": [],\n  \"n_independent_checks\": 37,\n  \"n_raw_checks\": 18,\n  \"n_records\": 9,\n  \"ok\": true\n}\n"
+  },
+  "baseline": {
+    "discrepancy_signature": {
+      "max_arithmetic_relative_error": 5.4566714304313383e-05,
+      "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+      "n_arithmetic_failed": 1,
+      "n_raw_failed": 1
+    },
+    "x07_check_ok": true,
+    "x07_summary": {
+      "all_checks_passed": false,
+      "max_arithmetic_relative_error": 5.4566714304313383e-05,
+      "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+      "n_arithmetic_failed": 1,
+      "n_arithmetic_passed": 8,
+      "n_raw_checks": 18,
+      "n_raw_failed": 1,
+      "n_raw_passed": 17,
+      "n_records": 9,
+      "n_scaling_groups": 1
+    },
+    "x62_check": {
+      "errors": [],
+      "n_independent_checks": 37,
+      "n_raw_checks": 18,
+      "n_records": 9,
+      "ok": true
+    }
+  },
+  "generated_utc": "2026-12-29T18:29:05.393184+00:00",
+  "limitations": [
+    "The audit challenges one reviewed X07 input snapshot; it is not a solver benchmark.",
+    "X07 silent acceptance means no new arithmetic/raw-pointer discrepancy relative to the two known rounding failures.",
+    "The X62 manifest is a trust anchor; coordinated replacement of data and manifest requires independent review.",
+    "No C_T, stationarity, grid convergence, or hardware ranking claim is made."
+  ],
+  "python_version": "3.11.6",
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "wall_s": 0.7747177630662918
+  },
+  "results": [
+    {
+      "category": "source",
+      "changes": [
+        {
+          "field": "source",
+          "index": 0,
+          "value": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json"
+        }
+      ],
+      "id": "source_b1",
+      "wall_s": 0.015952449291944504,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "source",
+      "changes": [
+        {
+          "field": "source",
+          "index": 1,
+          "value": "benchmarks/LBM-SUBOFF-BENCH/results.json"
+        }
+      ],
+      "id": "source_b0",
+      "wall_s": 0.014662548899650574,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "source",
+      "changes": [
+        {
+          "field": "source",
+          "index": 2,
+          "value": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json"
+        }
+      ],
+      "id": "source_fast1",
+      "wall_s": 0.018734361976385117,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "source",
+      "changes": [
+        {
+          "field": "source",
+          "index": 5,
+          "value": "benchmarks/LBM-SUBOFF-BENCH/results.json"
+        }
+      ],
+      "id": "source_ad",
+      "wall_s": 0.04313737154006958,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "source",
+      "changes": [
+        {
+          "field": "source",
+          "index": 6,
+          "value": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json"
+        }
+      ],
+      "id": "source_gpu120",
+      "wall_s": 0.015386000275611877,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "source",
+      "changes": [
+        {
+          "field": "source",
+          "index": 7,
+          "value": "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json"
+        }
+      ],
+      "id": "source_gpu90",
+      "wall_s": 0.01837410032749176,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "source",
+      "changes": [
+        {
+          "field": "source",
+          "index": 8,
+          "value": "benchmarks/LBM-SUBOFF-BENCH/results.json"
+        }
+      ],
+      "id": "source_tournament",
+      "wall_s": 0.01640624925494194,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "source",
+      "changes": [
+        {
+          "field": "source",
+          "index": 3,
+          "value": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json"
+        },
+        {
+          "field": "source",
+          "index": 4,
+          "value": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json"
+        }
+      ],
+      "id": "source_slow_both",
+      "wall_s": 0.014920789748430252,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "basis",
+      "changes": [
+        {
+          "field": "basis",
+          "index": 0,
+          "value": "extrapolated from tampered mean"
+        }
+      ],
+      "id": "basis_b1",
+      "wall_s": 0.014208368957042694,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "basis",
+      "changes": [
+        {
+          "field": "basis",
+          "index": 2,
+          "value": "measured"
+        }
+      ],
+      "id": "basis_fast1",
+      "wall_s": 0.015482470393180847,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "basis",
+      "changes": [
+        {
+          "field": "basis",
+          "index": 6,
+          "value": "measured steady state"
+        }
+      ],
+      "id": "basis_gpu120",
+      "wall_s": 0.014195822179317474,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "basis",
+      "changes": [
+        {
+          "field": "basis",
+          "index": 7,
+          "value": "measured converged"
+        }
+      ],
+      "id": "basis_gpu90",
+      "wall_s": 0.014147721230983734,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "procs",
+      "changes": [
+        {
+          "field": "procs",
+          "index": 0,
+          "value": 16
+        }
+      ],
+      "id": "procs_b1",
+      "wall_s": 0.014213569462299347,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "procs",
+      "changes": [
+        {
+          "field": "procs",
+          "index": 1,
+          "value": 4
+        }
+      ],
+      "id": "procs_b0",
+      "wall_s": 0.01823391020298004,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "batch",
+      "changes": [
+        {
+          "field": "batch",
+          "index": 0,
+          "value": "fast"
+        }
+      ],
+      "id": "batch_b1",
+      "wall_s": 0.015832051634788513,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "batch",
+      "changes": [
+        {
+          "field": "batch",
+          "index": 1,
+          "value": "slow"
+        }
+      ],
+      "id": "batch_b0",
+      "wall_s": 0.01454995945096016,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "cells_total",
+      "changes": [
+        {
+          "field": "cells_total",
+          "index": 0,
+          "value": 128000
+        }
+      ],
+      "id": "cells_b1",
+      "wall_s": 0.014002420008182526,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "configuration",
+      "changes": [
+        {
+          "field": "configuration",
+          "index": 2,
+          "value": "tampered fast path"
+        }
+      ],
+      "id": "config_fast1",
+      "wall_s": 0.014192759990692139,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 1
+        },
+        "silent_accept": true,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 5.4566714304313383e-05,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "steps",
+      "changes": [
+        {
+          "field": "steps",
+          "index": 4,
+          "value": 1000
+        }
+      ],
+      "id": "steps_slow2",
+      "wall_s": 0.013995669782161713,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 0.5000272833571522,
+          "max_raw_pointer_relative_error": 0.5,
+          "n_arithmetic_failed": 1,
+          "n_raw_failed": 2
+        },
+        "silent_accept": false,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 0.5000272833571522,
+          "max_raw_pointer_relative_error": 0.5,
+          "n_arithmetic_failed": 1,
+          "n_arithmetic_passed": 8,
+          "n_raw_checks": 18,
+          "n_raw_failed": 2,
+          "n_raw_passed": 16,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "wall_s",
+      "changes": [
+        {
+          "field": "wall_s",
+          "index": 0,
+          "op": "multiply",
+          "value": 1.01
+        }
+      ],
+      "id": "wall_b1",
+      "wall_s": 0.014006800949573517,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 0.009900990099009922,
+          "max_raw_pointer_relative_error": 0.009900990099009922,
+          "n_arithmetic_failed": 2,
+          "n_raw_failed": 2
+        },
+        "silent_accept": false,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 0.009900990099009922,
+          "max_raw_pointer_relative_error": 0.009900990099009922,
+          "n_arithmetic_failed": 2,
+          "n_arithmetic_passed": 7,
+          "n_raw_checks": 18,
+          "n_raw_failed": 2,
+          "n_raw_passed": 16,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "s_per_step",
+      "changes": [
+        {
+          "field": "s_per_step",
+          "index": 0,
+          "op": "multiply",
+          "value": 1.01
+        }
+      ],
+      "id": "sps_b1",
+      "wall_s": 0.014001227915287018,
+      "x07": {
+        "build_ok": true,
+        "signature": {
+          "max_arithmetic_relative_error": 0.009900990099009792,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 2,
+          "n_raw_failed": 1
+        },
+        "silent_accept": false,
+        "summary": {
+          "all_checks_passed": false,
+          "max_arithmetic_relative_error": 0.009900990099009792,
+          "max_raw_pointer_relative_error": 1.2252399428163786e-05,
+          "n_arithmetic_failed": 2,
+          "n_arithmetic_passed": 7,
+          "n_raw_checks": 18,
+          "n_raw_failed": 1,
+          "n_raw_passed": 17,
+          "n_records": 9,
+          "n_scaling_groups": 1
+        }
+      },
+      "x62": {
+        "first_error": "input hash mismatch: docs/suboff_accuracy/SP0_analysis.json",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "procs",
+      "changes": [
+        {
+          "field": "procs",
+          "index": 2,
+          "value": 32
+        }
+      ],
+      "id": "procs_fast1",
+      "wall_s": 0.007951147854328156,
+      "x07": {
+        "build_ok": false,
+        "error": "ValueError: selector must match exactly one record, got 0: {'class': 'CPU', 'L': 240.0, 'procs': 16, 'batch': 'fast'}",
+        "silent_accept": false
+      },
+      "x62": {
+        "first_error": "X07 build failed before X62 check",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "batch",
+      "changes": [
+        {
+          "field": "batch",
+          "index": 2,
+          "value": "slow"
+        }
+      ],
+      "id": "batch_fast1",
+      "wall_s": 0.007917709648609161,
+      "x07": {
+        "build_ok": false,
+        "error": "ValueError: selector must match exactly one record, got 0: {'class': 'CPU', 'L': 240.0, 'procs': 16, 'batch': 'fast'}",
+        "silent_accept": false
+      },
+      "x62": {
+        "first_error": "X07 build failed before X62 check",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    },
+    {
+      "category": "L",
+      "changes": [
+        {
+          "field": "L",
+          "index": 7,
+          "value": 91.0
+        }
+      ],
+      "id": "L_gpu90",
+      "wall_s": 0.009197331964969635,
+      "x07": {
+        "build_ok": false,
+        "error": "ValueError: selector must match exactly one record, got 0: {'class': 'GPU', 'L': 90.0, 'procs': None}",
+        "silent_accept": false
+      },
+      "x62": {
+        "first_error": "X07 build failed before X62 check",
+        "n_independent_checks": 0,
+        "ok": false,
+        "rejected": true
+      }
+    }
+  ],
+  "schema": "suboff-accuracy-x62-x07-mutation-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "n_mutations": 24,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "source_commit": "4bf943ee004b221017c62e4453432c3cc5833ebd",
+  "summary": {
+    "n_mutations": 24,
+    "n_x07_detected": 6,
+    "n_x07_silent": 18,
+    "n_x62_rejected": 24,
+    "thresholds_passed": true,
+    "x07_silent_rate": 0.75
+  },
+  "thresholds": {
+    "archive_x07_must_fail": true,
+    "archive_x62_must_pass": true,
+    "minimum_x07_silent": 12,
+    "required_x62_rejections": 24
+  }
+}
