@@ -1,0 +1,21 @@
+{
+  "scope": "Historical minimal differentiable fast-path example, linked guide and recorded execution.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/gemm_step.py",
+    "examples/theme_adapp_1229_2154_42_min_ad_example.py",
+    "tests/test_theme_adapp_1229_2154_42_min_ad_example.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/architecture/migrations/ad-rate-and-fastpath-evidence-2026-12-30.json",
+    "docs/theme_adapp_1229_2154_42_ad_fastpath_guide.md"
+  ],
+  "results": [
+    "docs/evidence/theme_adapp_1229_2154_42/min_ad_example.json"
+  ],
+  "evidence": []
+}

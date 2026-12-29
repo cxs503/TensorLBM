@@ -41,27 +41,21 @@ def test_committed_baseline_reproduces_silent_acceptance() -> None:
 def test_non_bgk_rejects_ignored_precision(collision: str, mode: str) -> None:
     f0 = CONTRACT.initial_field()
     with pytest.raises(ValueError, match="backward_precision must be 'float64'"):
-        differentiable_step_gemm(
-            f0, CONTRACT.TAU, collision=collision, backward_precision=mode
-        )
+        differentiable_step_gemm(f0, CONTRACT.TAU, collision=collision, backward_precision=mode)
 
 
 @pytest.mark.parametrize("mode", ["magic", None, 7])
 def test_bgk_rejects_unknown_precision(mode) -> None:
     f0 = CONTRACT.initial_field()
     with pytest.raises(ValueError, match="backward_precision must be"):
-        differentiable_step_gemm(
-            f0, CONTRACT.TAU, collision="bgk", backward_precision=mode
-        )
+        differentiable_step_gemm(f0, CONTRACT.TAU, collision="bgk", backward_precision=mode)
 
 
 @pytest.mark.parametrize("mode", ["float32", "bfloat16"])
 def test_mixed_precision_requires_float64_populations(mode: str) -> None:
     f0 = CONTRACT.initial_field().to(torch.float32)
     with pytest.raises(ValueError, match="requires float64 populations"):
-        differentiable_step_gemm(
-            f0, CONTRACT.TAU, collision="bgk", backward_precision=mode
-        )
+        differentiable_step_gemm(f0, CONTRACT.TAU, collision="bgk", backward_precision=mode)
 
 
 @pytest.mark.parametrize(("collision", "mode"), CONTRACT.LEGAL_CASES)

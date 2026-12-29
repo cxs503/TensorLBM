@@ -168,12 +168,8 @@ def test_soft_gemm_step_reuses_cached_tables_across_calls():
     f = torch.rand((19, n, n, n), dtype=torch.float64) + 1.0
     weight = torch.ones((n, n, n), dtype=torch.float64)
     weight[1:-1, 1:-1, 1:-1] = 0.7
-    first, _ = gemm_step.differentiable_step_gemm(
-        f, 0.8, weight=weight, return_probe=True
-    )
-    second, _ = gemm_step.differentiable_step_gemm(
-        f, 0.8, weight=weight, return_probe=True
-    )
+    first, _ = gemm_step.differentiable_step_gemm(f, 0.8, weight=weight, return_probe=True)
+    second, _ = gemm_step.differentiable_step_gemm(f, 0.8, weight=weight, return_probe=True)
     assert torch.equal(first, second)
     assert primitives.stream_shift_pieces_cached.cache_info().hits >= 1
 

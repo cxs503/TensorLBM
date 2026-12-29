@@ -34,6 +34,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 import theme_adapp_1229_2133_21_dist_contract_probe as probe  # noqa: E402
+
 from tensorlbm.diff_voxelize import DIFF_PARAM_NAMES  # noqa: E402
 from tensorlbm.suboff_ad import SuboffAdConfig  # noqa: E402
 from tensorlbm.suboff_ad_shard import free_port, merge_results, plan_shards, run_rank  # noqa: E402
@@ -73,9 +74,25 @@ def _child_env(rank: int, world_size: int, port: int) -> dict[str, str]:
 
 def _entry_args(local_ranks: int = 2, node_cpus: int = 4) -> list[str]:
     return [
-        "--L", "12", "--steps", str(STEPS), "--dtype", "float64", "--sdf-dtype", "float64",
-        "--form", "split", "--solver", "gemm", "--init", "rest", "--no-checkpoint",
-        "--local-ranks", str(local_ranks), "--node-cpus", str(node_cpus),
+        "--L",
+        "12",
+        "--steps",
+        str(STEPS),
+        "--dtype",
+        "float64",
+        "--sdf-dtype",
+        "float64",
+        "--form",
+        "split",
+        "--solver",
+        "gemm",
+        "--init",
+        "rest",
+        "--no-checkpoint",
+        "--local-ranks",
+        str(local_ranks),
+        "--node-cpus",
+        str(node_cpus),
     ]
 
 
@@ -171,7 +188,9 @@ def test_evidence_halo_ledger_matches_every_rank_of_every_row(payload: dict) -> 
     assert payload["summary"]["halo_bytes_mismatch_rows"] == []
     assert payload["summary"]["halo_calls_mismatch_rows"] == []
     for row in payload["rows"]:
-        expected = probe.halo_ledger(row["grid"], row["world"], row["dtype"], STEPS, bool(row["ckpt"]))
+        expected = probe.halo_ledger(
+            row["grid"], row["world"], row["dtype"], STEPS, bool(row["ckpt"])
+        )
         per_rank = row["halo"]["per_rank"]
         assert len(per_rank) == row["world"], row["id"]
         for exp, obs in zip(expected, per_rank):
@@ -235,7 +254,11 @@ def test_entrypoint_rejects_local_world_size_mismatch() -> None:
     env["LOCAL_WORLD_SIZE"] = "4"
     proc = subprocess.run(
         [sys.executable, str(ENTRYPOINT), *_entry_args()],
-        cwd=str(REPO), env=env, capture_output=True, text=True, timeout=60,
+        cwd=str(REPO),
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=60,
     )
     assert proc.returncode != 0
     assert "LOCAL_WORLD_SIZE" in (proc.stderr or "")
@@ -246,8 +269,11 @@ def test_entrypoint_eager_two_ranks_fail_fast_without_rendezvous_hang() -> None:
     procs = [
         subprocess.Popen(
             [sys.executable, str(ENTRYPOINT), *_entry_args(), "--solver", "eager"],
-            cwd=str(REPO), env=_child_env(rank, 2, port),
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            cwd=str(REPO),
+            env=_child_env(rank, 2, port),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
         )
         for rank in range(2)
     ]
@@ -267,13 +293,28 @@ def test_entrypoint_eager_two_ranks_fail_fast_without_rendezvous_hang() -> None:
 
 
 def test_run_rank_records_the_solver_contract() -> None:
-    saved = {k: os.environ.pop(k) for k in ("RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT")
-             if k in os.environ}
+    saved = {
+        k: os.environ.pop(k)
+        for k in ("RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT")
+        if k in os.environ
+    }
     try:
         record = run_rank(
-            SuboffAdConfig(L=12.0, n_steps=2, device="cpu", dtype="float64", init="rest",
-                           solver="gemm", form="split", checkpoint=False, mults={}),
-            0, 1, steps=2, threads=THREADS,
+            SuboffAdConfig(
+                L=12.0,
+                n_steps=2,
+                device="cpu",
+                dtype="float64",
+                init="rest",
+                solver="gemm",
+                form="split",
+                checkpoint=False,
+                mults={},
+            ),
+            0,
+            1,
+            steps=2,
+            threads=THREADS,
         )
     finally:
         os.environ.update(saved)
@@ -286,11 +327,25 @@ def _run_two_ranks(out_dir: Path, extra: list[str]) -> list[dict]:
     procs = [
         subprocess.Popen(
             [
-                sys.executable, str(ENTRYPOINT), "--L", "12", "--steps", str(STEPS),
-                "--out-dir", str(out_dir), "--local-ranks", "2", "--node-cpus", "4", *extra,
+                sys.executable,
+                str(ENTRYPOINT),
+                "--L",
+                "12",
+                "--steps",
+                str(STEPS),
+                "--out-dir",
+                str(out_dir),
+                "--local-ranks",
+                "2",
+                "--node-cpus",
+                "4",
+                *extra,
             ],
-            cwd=str(REPO), env=_child_env(rank, 2, port),
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            cwd=str(REPO),
+            env=_child_env(rank, 2, port),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
         )
         for rank in range(2)
     ]
@@ -304,9 +359,11 @@ def _run_two_ranks(out_dir: Path, extra: list[str]) -> list[dict]:
 
 
 def _single_reference(dtype: str, sdf: str, form: str, ckpt: bool) -> dict:
-    saved = {k: os.environ.pop(k) for k in ("RANK", "WORLD_SIZE", "LOCAL_WORLD_SIZE",
-                                            "MASTER_ADDR", "MASTER_PORT")
-             if k in os.environ}
+    saved = {
+        k: os.environ.pop(k)
+        for k in ("RANK", "WORLD_SIZE", "LOCAL_WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT")
+        if k in os.environ
+    }
     try:
         return run_rank(
             probe.make_cfg(dtype, form, ckpt), 0, 1, steps=STEPS, threads=THREADS, sdf_dtype=sdf
@@ -318,8 +375,18 @@ def _single_reference(dtype: str, sdf: str, form: str, ckpt: bool) -> dict:
 def test_live_two_rank_float32_packed_checkpoint_gate_and_ledger(tmp_path: Path) -> None:
     records = _run_two_ranks(
         tmp_path / "fp32_packed",
-        ["--dtype", "float32", "--sdf-dtype", "float64", "--form", "packed",
-         "--solver", "gemm", "--init", "rest"],
+        [
+            "--dtype",
+            "float32",
+            "--sdf-dtype",
+            "float64",
+            "--form",
+            "packed",
+            "--solver",
+            "gemm",
+            "--init",
+            "rest",
+        ],
     )
     merged = merge_results(records)
     ref = _single_reference("float32", "float64", "packed", True)
@@ -346,13 +413,35 @@ def test_live_sixteen_rank_float64_matches_single_process(tmp_path: Path) -> Non
         procs.append(
             subprocess.Popen(
                 [
-                    sys.executable, str(ENTRYPOINT), "--L", "12", "--steps", str(STEPS),
-                    "--dtype", "float64", "--sdf-dtype", "float64", "--form", "split",
-                    "--solver", "gemm", "--init", "rest", "--no-checkpoint",
-                    "--out-dir", str(out_dir), "--local-ranks", "16", "--node-cpus", "32",
+                    sys.executable,
+                    str(ENTRYPOINT),
+                    "--L",
+                    "12",
+                    "--steps",
+                    str(STEPS),
+                    "--dtype",
+                    "float64",
+                    "--sdf-dtype",
+                    "float64",
+                    "--form",
+                    "split",
+                    "--solver",
+                    "gemm",
+                    "--init",
+                    "rest",
+                    "--no-checkpoint",
+                    "--out-dir",
+                    str(out_dir),
+                    "--local-ranks",
+                    "16",
+                    "--node-cpus",
+                    "32",
                 ],
-                cwd=str(REPO), env=env,
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                cwd=str(REPO),
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
             )
         )
     failures = []

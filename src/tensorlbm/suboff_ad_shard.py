@@ -487,8 +487,7 @@ def run_rank(
     if cfg.solver != "gemm":
         # fail before the process group is created, otherwise the other ranks would block
         raise ValueError(
-            "the sharded rollout supports only solver='gemm'; "
-            f"got solver={cfg.solver!r}"
+            f"the sharded rollout supports only solver='gemm'; got solver={cfg.solver!r}"
         )
     if threads:
         torch.set_num_threads(int(threads))

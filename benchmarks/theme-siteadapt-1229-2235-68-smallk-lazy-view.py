@@ -166,7 +166,9 @@ def _fallback_rows() -> list[dict[str, object]]:
             direct = sk.small_k_mm(a_view, x_view)
             actual = sk.small_k_mm_autograd(a_view, x_view)
             reference = torch.mm(a_view, x_view)
-            weight = torch.randn(actual.shape, dtype=dtype, generator=torch.Generator().manual_seed(seed + 99))
+            weight = torch.randn(
+                actual.shape, dtype=dtype, generator=torch.Generator().manual_seed(seed + 99)
+            )
             actual_grads = torch.autograd.grad(actual, (a, x), weight, retain_graph=False)
             reference_grads = torch.autograd.grad(reference, (a, x), weight, retain_graph=False)
             tolerance = 2e-6 if dtype == torch.float32 else 1e-12
@@ -206,16 +208,11 @@ def build_report() -> dict[str, object]:
         )
         and legal
         and all(
-            row["returned"]
-            and row["kernel_calls"] == 1
-            and row["bitwise_equal"]
-            for row in legal
+            row["returned"] and row["kernel_calls"] == 1 and row["bitwise_equal"] for row in legal
         )
         and fallback
         and all(
-            row["small_k_mm_none"]
-            and row["autograd_bitwise"]
-            and row["gradients_within_tolerance"]
+            row["small_k_mm_none"] and row["autograd_bitwise"] and row["gradients_within_tolerance"]
             for row in fallback
         )
     )
@@ -289,7 +286,11 @@ def validate_report(report: dict[str, object]) -> None:
     invalid = report.get("invalid")
     legal = report.get("legal")
     fallback = report.get("fallback")
-    if not isinstance(invalid, list) or not isinstance(legal, list) or not isinstance(fallback, list):
+    if (
+        not isinstance(invalid, list)
+        or not isinstance(legal, list)
+        or not isinstance(fallback, list)
+    ):
         raise ValueError("missing result rows")
     if len(invalid) != design["invalid_expected"] or len(legal) != design["legal_expected"]:
         raise ValueError("result row count changed")
@@ -309,9 +310,7 @@ def validate_report(report: dict[str, object]) -> None:
             raise ValueError("legal control differs from torch.mm")
     for row in fallback:
         if not (
-            row["small_k_mm_none"]
-            and row["autograd_bitwise"]
-            and row["gradients_within_tolerance"]
+            row["small_k_mm_none"] and row["autograd_bitwise"] and row["gradients_within_tolerance"]
         ):
             raise ValueError("fallback contract failed")
     summary = report.get("summary")
@@ -337,7 +336,9 @@ def main() -> int:
 
     report = build_report()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+    args.output.write_text(
+        json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+    )
     summary = report["summary"]
     if args.expect == "fixed":
         validate_report(report)

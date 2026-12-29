@@ -74,14 +74,14 @@ class TestMixedPrecisionStabilityIntegration:
     def test_full_pipeline(self, tmp_out: Path) -> None:
         err_summary = run_error_bounds(tmp_out / "error_bounds.json")
         stab_result = run_lbm_collision_stability(tmp_out / "collision_stability.json")
-        
+
         assert err_summary["all_pass"]
         assert stab_result["pass"]
-        
+
         # Verify JSON files are valid
         err_data = json.loads((tmp_out / "error_bounds.json").read_text())
         stab_data = json.loads((tmp_out / "collision_stability.json").read_text())
-        
+
         assert "error_bounds" in err_data
         assert "summary" in err_data
         assert "steps" in stab_data

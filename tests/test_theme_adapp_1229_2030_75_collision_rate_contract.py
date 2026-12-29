@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 import torch
 
+from tensorlbm.gemm_step import differentiable_step_gemm
 from tools.theme_adapp_1229_2030_75_collision_rate_contract import (
     AD_RTOL,
     INVALID_CASES,
@@ -18,7 +19,6 @@ from tools.theme_adapp_1229_2030_75_collision_rate_contract import (
     main,
     verify,
 )
-from tensorlbm.gemm_step import differentiable_step_gemm
 
 
 @pytest.fixture(scope="module")

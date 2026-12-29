@@ -12,7 +12,9 @@ from pathlib import Path
 
 import pytest
 
-TOOL_PATH = Path(__file__).parents[1] / "tools" / "theme_siteadapt_1229_2256_86_cumulant_no_lapack.py"
+TOOL_PATH = (
+    Path(__file__).parents[1] / "tools" / "theme_siteadapt_1229_2256_86_cumulant_no_lapack.py"
+)
 SPEC = importlib.util.spec_from_file_location("cumulant_no_lapack_smoke", TOOL_PATH)
 assert SPEC is not None and SPEC.loader is not None
 smoke = importlib.util.module_from_spec(SPEC)
@@ -173,11 +175,7 @@ def test_matrix_builders_do_not_call_lapack_rank_directly():
 
     for builder in (d3q27._build_d3q27_mrt_matrices, cumulant._build_moment_matrix):
         tree = ast.parse(textwrap.dedent(inspect.getsource(builder)))
-        calls = {
-            ast.unparse(node.func)
-            for node in ast.walk(tree)
-            if isinstance(node, ast.Call)
-        }
+        calls = {ast.unparse(node.func) for node in ast.walk(tree) if isinstance(node, ast.Call)}
         assert "torch.linalg.matrix_rank" not in calls
         assert "np.linalg.matrix_rank" not in calls
         assert "rank_f64" in calls
