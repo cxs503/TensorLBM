@@ -1,0 +1,1 @@
+{"baseline_launched": 11, "current_forged_receipts_rejected": 11, "current_rejected_before_launch": 11, "fixed_contract": true, "historical_metrics_passed": 4, "out": "docs/evidence/theme-siteadapt-1229-2112-09/node_selection_audit.json", "positive_controls_passed": 8}

@@ -1,0 +1,452 @@
+{
+  "schema": "siteadapt-t14-node-selection-audit/1",
+  "generated_utc": "2026-12-29T21:17:50.349686+00:00",
+  "baseline_ref": "96b42b4a91aa17816f74a4679eca1ceb405c1629",
+  "baseline_commit": "96b42b4a91aa17816f74a4679eca1ceb405c1629",
+  "current_commit": "84078d15e4a15eb1eb567f906e6c6a78055b77d2",
+  "baseline_tool_sha256": "557e424cae9306374ae4370bd93fd411b0e77a27a8a760fb280160692094d592",
+  "current_tool_sha256": "67e91e625dae1c9e93210cc117c289793bf5ab34a991525ff3b7b928e17315cb",
+  "n_variants": 11,
+  "baseline_launched": 11,
+  "baseline_receipts_accepted": 11,
+  "current_rejected_before_launch": 11,
+  "current_forged_receipts_rejected": 11,
+  "current_crashes": 0,
+  "n_positive_controls": 8,
+  "positive_controls_passed": 8,
+  "n_historical": 4,
+  "historical_metrics_passed": 4,
+  "fixed_contract": true,
+  "variants": [
+    {
+      "variant": "--node=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "--nodes=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "--nodelist=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "--host=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "--hostname=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "--partition=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "--exclude=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "-Nx",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "-N=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "--nn=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    },
+    {
+      "variant": "--rpn=x",
+      "baseline_run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      },
+      "baseline_forged_receipt": {
+        "passed": true,
+        "finding_codes": []
+      },
+      "current_run": {
+        "launched": false,
+        "rejected": true,
+        "exception_type": "ValueError",
+        "receipt_exists": false
+      },
+      "current_forged_receipt": {
+        "passed": false,
+        "finding_codes": [
+          "node_selection_flag"
+        ]
+      }
+    }
+  ],
+  "positive_controls": [
+    {
+      "name": "node_count_prefix",
+      "argv_tail": [
+        "--node-count",
+        "2"
+      ],
+      "run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      }
+    },
+    {
+      "name": "nodes_per_domain_prefix",
+      "argv_tail": [
+        "--nodes-per-domain",
+        "1"
+      ],
+      "run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      }
+    },
+    {
+      "name": "hostile_prefix",
+      "argv_tail": [
+        "--hostile"
+      ],
+      "run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      }
+    },
+    {
+      "name": "partition_size_prefix",
+      "argv_tail": [
+        "--partition-size",
+        "4"
+      ],
+      "run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      }
+    },
+    {
+      "name": "exclude_ratio_prefix",
+      "argv_tail": [
+        "--exclude-ratio",
+        "0.1"
+      ],
+      "run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      }
+    },
+    {
+      "name": "double_dash_ordinary",
+      "argv_tail": [
+        "--",
+        "--ordinary",
+        "value"
+      ],
+      "run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      }
+    },
+    {
+      "name": "lowercase_short_n",
+      "argv_tail": [
+        "-n",
+        "2"
+      ],
+      "run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      }
+    },
+    {
+      "name": "underscore_node_count",
+      "argv_tail": [
+        "--node_count",
+        "2"
+      ],
+      "run": {
+        "launched": true,
+        "rejected": false,
+        "rc": 0,
+        "receipt_passed": true,
+        "finding_codes": []
+      }
+    }
+  ],
+  "historical_metrics": [
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4",
+      "passed": true,
+      "n_counted_rounds": 2,
+      "finding_codes": []
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+      "sha256": "a07b74a8519608380a9a29a74bd0442d4ee71005dc934340faef6af2ab45f272",
+      "passed": true,
+      "n_counted_rounds": 2,
+      "finding_codes": []
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+      "sha256": "fdf9d2a4d33895b8ed1fbd482a9784b746e3552432efaf74251b2699cbefe270",
+      "passed": true,
+      "n_counted_rounds": 1,
+      "finding_codes": []
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+      "sha256": "6291d91b1ab39179a1d9cee4ed95b390856fa79d5b6866928d1edba7910f83ca",
+      "passed": true,
+      "n_counted_rounds": 2,
+      "finding_codes": []
+    }
+  ]
+}
