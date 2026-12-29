@@ -1,0 +1,76 @@
+{
+  "analysis": {
+    "cd_tail": 7.382503841412509,
+    "fx_cv_tail": 0.0,
+    "fx_max_tail": 1.9485216,
+    "fx_mean_tail": 1.9485216,
+    "fx_min_tail": 1.9485216,
+    "fx_std_tail": 0.0,
+    "fy_mean_tail": -9.5367432e-07,
+    "fz_mean_tail": 3.8146973e-06,
+    "n_rows": 5,
+    "n_tail_rows": 1,
+    "sres_fx_mean_tail": 1.948521614074707,
+    "sres_vs_fx_tail_rel_diff": 7.223274792267735e-09,
+    "tail_fraction": 0.1,
+    "tail_step_first": 5,
+    "tail_step_last": 5,
+    "wetted_area_lu2": 146.63209437529812
+  },
+  "arm": "soft",
+  "command_template": "python -m tensorlbm.suboff_fast_cpu --L 20.0 --P 1 --threads 1 --pin none --steps 5 --warm 2 --log-every 1 --re 1000.0 --u-in 0.06 --eps 0.5 --init rest --wfile <soft.npy> --fx-file <soft_fx.txt> --tag <soft-r1>",
+  "fx_file": "theme-siteadapt-1229-1754-52-soft-r1_fx.txt",
+  "fx_sha256": "619d46576f34a406d05278d24b8e53d15caf67c7a6e8eed5b8c287d3473c1d55",
+  "repeat": 1,
+  "returncode": 0,
+  "sres": {
+    "L": 20.0,
+    "P": 1,
+    "bbox_cells": 13357,
+    "cpus": [
+      128
+    ],
+    "eps": 0.5,
+    "finite": true,
+    "fx_last": 1.948521614074707,
+    "fx_max_tail": 1.948521614074707,
+    "fx_mean_tail": 1.948521614074707,
+    "fx_min_tail": 1.948521614074707,
+    "gemm_backend": "torch",
+    "grid": [
+      42,
+      42,
+      120
+    ],
+    "init": "rest",
+    "mlups": 2.814,
+    "ms_min": 70.47,
+    "ms_per_step": 75.232,
+    "n_cells": 211680,
+    "nzl": [
+      42
+    ],
+    "pin": "none",
+    "r_over_l": 0.058343056589365005,
+    "re": 1000.0,
+    "setup_s_max": 3.5,
+    "steps": 5,
+    "stream": "slice",
+    "tag": "theme-siteadapt-1229-1754-52-soft-r1",
+    "tau": 0.5036,
+    "threads": [
+      1
+    ],
+    "torch": "2.7.1",
+    "u_in": 0.06,
+    "wall_s": 4.2,
+    "warm": 2
+  },
+  "stderr_bytes": 481,
+  "stderr_file": "theme-siteadapt-1229-1754-52-soft-r1_stderr.txt",
+  "stderr_sha256": "e327dab8d1b73a40f6f7d37762763f47adf409aff0f395d17d8d32a3a9ce09e7",
+  "stdout_file": "theme-siteadapt-1229-1754-52-soft-r1_stdout.txt",
+  "stdout_sha256": "be53c0cea4baecface48dd7cddde9be7ab58c62585ce03dc3ac916380f707501",
+  "timed_out": false,
+  "wall_external_s": 4.475267618894577
+}

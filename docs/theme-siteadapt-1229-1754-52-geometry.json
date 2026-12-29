@@ -1,0 +1,39 @@
+{
+  "L": 60.0,
+  "checks": {
+    "L_over_B_in_range": true,
+    "block_coefficient_in_range": true,
+    "grid_matches_L_scaling": true,
+    "soft_matches_production_exactly": true,
+    "soft_threshold_mismatch_zero": true
+  },
+  "eps": 0.5,
+  "schema": "tensorlbm-soft-hard-geometry-audit/1",
+  "stats": {
+    "L_over_B": 8.570000086199492,
+    "block_coefficient_voxel": 0.6167416118989969,
+    "grid": [
+      126,
+      126,
+      360
+    ],
+    "hard_bbox_cells": [
+      59,
+      7,
+      7
+    ],
+    "hard_fluid_cells": 5713577,
+    "hard_sha256": "3c754951a155470b601c607a05cc029abf5d72035e97c750a82feb2cf15015f0",
+    "hard_solid_cells": 1783,
+    "n_cells": 5715360,
+    "r_over_l": 0.058343056589365005,
+    "soft_fractional_cells": 27909,
+    "soft_max": 1.0,
+    "soft_mean": 0.9996528029441833,
+    "soft_min": 0.0009099901653826237,
+    "soft_production_max_abs_diff": 0.0,
+    "soft_sha256": "82e8818c64fc3f2bef70ec98355f72686e1000d39db0b62f7a635615350fa28c",
+    "soft_threshold_mismatch_cells": 0
+  },
+  "verdict": "PASS"
+}
