@@ -1,0 +1,1137 @@
+{
+  "schema": "suboff-accuracy-x98-ma-gate-audit/v1",
+  "generated_utc": "2026-12-29T21:22:40.356240+00:00",
+  "source": {
+    "x05_tool": "tools/suboff_accuracy/x05_ma_sweep.py",
+    "x05_sha256": "9b3d8543e984f1f6c102d3145e477697a6253ba5a453b881373ec1209fd2ac66"
+  },
+  "thresholds": {
+    "slope_band": [
+      0.95,
+      1.05
+    ],
+    "r2_min": 0.95,
+    "ma_values": [
+      0.025,
+      0.05,
+      0.1
+    ]
+  },
+  "micro": {
+    "nx": 20,
+    "steps": 200,
+    "warmup": 50
+  },
+  "shift_contract": {
+    "x05_first_nonrest": [
+      1,
+      0,
+      0
+    ],
+    "production_first_nonrest": [
+      0,
+      0,
+      1
+    ],
+    "production_order_is_sz_sy_sx": true
+  },
+  "arms": {
+    "A_x05_3d_x05_shifts": {
+      "field": "x05_3d",
+      "shift_order": "x05",
+      "grid": [
+        20,
+        20,
+        20
+      ],
+      "steps": 200,
+      "warmup": 50,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.000992084902033817,
+          "rel_fluct": 0.000992084902033817,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.001985935157006194,
+          "rel_fluct": 0.001985935157006194,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.003979571773681475,
+          "rel_fluct": 0.003979571773681475,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 0.5010194250754332,
+        "intercept": -3.2194759744415866,
+        "r2": 0.9999998103487913,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.000992084902033817,
+          0.001985935157006194,
+          0.003979571773681475
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 0.5010194250754332,
+        "intercept": -3.2194759744415866,
+        "r2": 0.9999998103487913,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.000992084902033817,
+          0.001985935157006194,
+          0.003979571773681475
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      },
+      "doubling_ratios": [
+        2.0017794373595854,
+        2.0038780015761932
+      ],
+      "field_divergence": {
+        "continuous_max_abs_div_over_u_amp": 1.0,
+        "discrete_max_abs_div_over_u_amp": 0.3090169943749476
+      }
+    },
+    "B_x05_3d_production_shifts": {
+      "field": "x05_3d",
+      "shift_order": "production",
+      "grid": [
+        20,
+        20,
+        20
+      ],
+      "steps": 200,
+      "warmup": 50,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.0009926746960853103,
+          "rel_fluct": 0.0009926746960853103,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.001990123195201822,
+          "rel_fluct": 0.001990123195201822,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.0040046935793751825,
+          "rel_fluct": 0.0040046935793751825,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 0.5030747339440242,
+        "intercept": -3.2041637305681103,
+        "r2": 0.9999976268352081,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.0009926746960853103,
+          0.001990123195201822,
+          0.0040046935793751825
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 0.5030747339440242,
+        "intercept": -3.2041637305681103,
+        "r2": 0.9999976268352081,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.0009926746960853103,
+          0.001990123195201822,
+          0.0040046935793751825
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      },
+      "doubling_ratios": [
+        2.0048090306421904,
+        2.012284259100382
+      ],
+      "field_divergence": {
+        "continuous_max_abs_div_over_u_amp": 1.0,
+        "discrete_max_abs_div_over_u_amp": 0.3090169943749476
+      }
+    },
+    "C_solenoidal_2d_x05_shifts": {
+      "field": "solenoidal_2d",
+      "shift_order": "x05",
+      "grid": [
+        20,
+        20,
+        20
+      ],
+      "steps": 200,
+      "warmup": 50,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.002487465971460274,
+          "rel_fluct": 0.002487465971460274,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.00497068995509897,
+          "rel_fluct": 0.00497068995509897,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.009904183740755702,
+          "rel_fluct": 0.009904183740755702,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 0.4983403224292007,
+        "intercept": -2.3193734272446704,
+        "r2": 0.9999985360996303,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.002487465971460274,
+          0.00497068995509897,
+          0.009904183740755702
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 0.4983403224292007,
+        "intercept": -2.3193734272446704,
+        "r2": 0.9999985360996303,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.002487465971460274,
+          0.00497068995509897,
+          0.009904183740755702
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      },
+      "doubling_ratios": [
+        1.9982946549338771,
+        1.992516900112814
+      ],
+      "field_divergence": {
+        "continuous_max_abs_div_over_u_amp": 0.0,
+        "discrete_max_abs_div_over_u_amp": 1.6653345369377348e-16
+      }
+    },
+    "D_solenoidal_2d_production_shifts": {
+      "field": "solenoidal_2d",
+      "shift_order": "production",
+      "grid": [
+        20,
+        20,
+        20
+      ],
+      "steps": 200,
+      "warmup": 50,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 3.308867409745414e-05,
+          "rel_fluct": 3.308867409745414e-05,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.0001323811042301906,
+          "rel_fluct": 0.0001323811042301906,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "mean_rho_ref": 1.0,
+          "mean_spatial_std": 0.000529925612932628,
+          "rel_fluct": 0.000529925612932628,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 1.0003451178837433,
+        "intercept": -2.9361073788552634,
+        "r2": 0.999999986514607,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          3.308867409745414e-05,
+          0.0001323811042301906,
+          0.000529925612932628
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 1.0003451178837433,
+        "intercept": -2.9361073788552634,
+        "r2": 0.999999986514607,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          3.308867409745414e-05,
+          0.0001323811042301906,
+          0.000529925612932628
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": true,
+        "r2_ok": true
+      },
+      "doubling_ratios": [
+        4.0007980930361935,
+        4.003030613879516
+      ],
+      "field_divergence": {
+        "continuous_max_abs_div_over_u_amp": 0.0,
+        "discrete_max_abs_div_over_u_amp": 1.6653345369377348e-16
+      }
+    }
+  },
+  "synthetic": [
+    {
+      "exponent": 0.0,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 0.004,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 0.004,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 0.004,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 0.0,
+        "intercept": -5.521460917862246,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.004,
+          0.004,
+          0.004
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 0.0,
+        "intercept": -5.521460917862246,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.004,
+          0.004,
+          0.004
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      }
+    },
+    {
+      "exponent": 0.5,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 0.0001,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 0.0002,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 0.0004,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 0.49999999999999967,
+        "intercept": -5.52146091786225,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.0001,
+          0.0002,
+          0.0004
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 0.49999999999999967,
+        "intercept": -5.52146091786225,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.0001,
+          0.0002,
+          0.0004
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      }
+    },
+    {
+      "exponent": 1.0,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 2.5000000000000006e-06,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 1.0000000000000003e-05,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 4.000000000000001e-05,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 1.0,
+        "intercept": -5.521460917862247,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          2.5000000000000006e-06,
+          1.0000000000000003e-05,
+          4.000000000000001e-05
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 1.0,
+        "intercept": -5.521460917862247,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          2.5000000000000006e-06,
+          1.0000000000000003e-05,
+          4.000000000000001e-05
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": true,
+        "r2_ok": true
+      }
+    },
+    {
+      "exponent": 2.0,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 1.5625000000000008e-09,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 2.5000000000000012e-08,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 4.000000000000002e-07,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 2.000000000000001,
+        "intercept": -5.5214609178622425,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          1.5625000000000008e-09,
+          2.5000000000000012e-08,
+          4.000000000000002e-07
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 2.000000000000001,
+        "intercept": -5.5214609178622425,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          1.5625000000000008e-09,
+          2.5000000000000012e-08,
+          4.000000000000002e-07
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      }
+    },
+    {
+      "exponent": 3.0,
+      "points": [
+        {
+          "ma": 0.025,
+          "ma_sq": 0.0006250000000000001,
+          "rel_fluct": 9.765625000000007e-13,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.05,
+          "ma_sq": 0.0025000000000000005,
+          "rel_fluct": 6.250000000000004e-11,
+          "n_samples": 150
+        },
+        {
+          "ma": 0.1,
+          "ma_sq": 0.010000000000000002,
+          "rel_fluct": 4.000000000000003e-09,
+          "n_samples": 150
+        }
+      ],
+      "old_gate": {
+        "slope": 3.0,
+        "intercept": -5.5214609178622425,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          9.765625000000007e-13,
+          6.250000000000004e-11,
+          4.000000000000003e-09
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": true
+      },
+      "strict_gate": {
+        "slope": 3.0,
+        "intercept": -5.5214609178622425,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          9.765625000000007e-13,
+          6.250000000000004e-11,
+          4.000000000000003e-09
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      }
+    }
+  ],
+  "invalid_matrix": [
+    {
+      "name": "empty",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "at least three points are required",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "two_points",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "at least three points are required",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "duplicate_ma",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "duplicate ma at point 1",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "zero_ma",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid ma",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "negative_ma",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid ma",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "nan_ma",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid ma",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "inf_ma",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid ma",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "bool_ma",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 must contain real non-boolean numbers",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "string_ma",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 must contain real non-boolean numbers",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "zero_rel",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid rel_fluct",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "negative_rel",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid rel_fluct",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "nan_rel",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid rel_fluct",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "inf_rel",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid rel_fluct",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "bool_rel",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 must contain real non-boolean numbers",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "complex_rel",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 must contain real non-boolean numbers",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "missing_key",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 lacks ma or rel_fluct",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "non_mapping_point",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 must be a mapping",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "non_list",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "points must be a list",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "zero_samples",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid n_samples",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "bool_samples",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has invalid n_samples",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "ma_sq_mismatch",
+      "strict_gate": {
+        "valid": false,
+        "pass": false,
+        "reason": "point 0 has inconsistent ma_sq",
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "name": "low_r2",
+      "strict_gate": {
+        "slope": 4.505046170115638e-18,
+        "intercept": -13.584461497777625,
+        "r2": 0.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          1e-06,
+          2e-06,
+          1e-06
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": false
+      },
+      "rejected": true
+    },
+    {
+      "name": "constant_positive",
+      "strict_gate": {
+        "slope": 0.0,
+        "intercept": -5.521460917862246,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.004,
+          0.004,
+          0.004
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      },
+      "rejected": true
+    },
+    {
+      "name": "slope_half",
+      "strict_gate": {
+        "slope": 0.49999999999999967,
+        "intercept": -5.52146091786225,
+        "r2": 1.0,
+        "n_points": 3,
+        "ma_values": [
+          0.025,
+          0.05,
+          0.1
+        ],
+        "rel_fluct": [
+          0.0001,
+          0.0002,
+          0.0004
+        ],
+        "valid": true,
+        "r2_min": 0.95,
+        "pass": false,
+        "strict": true,
+        "slope_band": [
+          0.95,
+          1.05
+        ],
+        "slope_ok": false,
+        "r2_ok": true
+      },
+      "rejected": true
+    }
+  ],
+  "summary": {
+    "old_gate_passes": 4,
+    "strict_gate_passes": 1,
+    "synthetic_old_total_passes": 5,
+    "synthetic_old_false_passes": 4,
+    "synthetic_strict_passes": 1,
+    "invalid_cases": 24,
+    "invalid_rejections": 24
+  }
+}

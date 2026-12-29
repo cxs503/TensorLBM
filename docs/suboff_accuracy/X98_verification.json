@@ -1,0 +1,63 @@
+{
+  "schema": "suboff-accuracy-x98-verification/v1",
+  "generated_utc": "2026-12-29T21:25:07.270594+00:00",
+  "check": {
+    "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x98_ma_gate_audit.py --check",
+    "exit_code": 0,
+    "n_checks": 39,
+    "pass": true
+  },
+  "targeted_pytest": {
+    "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x98_test_ma_gate_audit.py",
+    "exit_code": 0,
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "wall_s": 8.85
+  },
+  "related_pytest": {
+    "command": "PYTHONPATH=src:. pytest -q tests/test_m35961_ma_sweep.py tools/suboff_accuracy/x98_test_ma_gate_audit.py",
+    "exit_code": 0,
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "wall_s": 16.21
+  },
+  "site_gate": [
+    {
+      "path": "tools/suboff_accuracy/x98_ma_gate_audit.py",
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x98_test_ma_gate_audit.py",
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x98_make_report.py",
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X98_ma_gate_audit.json",
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X98_ma_gate_audit.md",
+      "exit_code": 0,
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X98_verification.json",
+      "exit_code": 0,
+      "findings": []
+    }
+  ],
+  "git_diff_check": {
+    "command": "git diff --check",
+    "exit_code": 0
+  },
+  "note": "Counts and timings are transcribed from the executed command outputs; no solver result is stored here."
+}
