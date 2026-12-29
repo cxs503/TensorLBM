@@ -3,9 +3,34 @@
 No implicit mixed precision. Streaming and boundary handling remain separate.
 """
 
+import os
 from functools import lru_cache
 
 import torch
+
+
+def _sme_f64_enabled() -> bool:
+    return os.environ.get("TENSORLBM_SME_F64_GEMM", "0").strip().lower() in (
+        "1",
+        "true",
+        "yes",
+        "on",
+    )
+
+
+def _matmul(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+    """Common CPU FP64 dispatch; the default remains exactly ``torch.matmul``."""
+    if (
+        _sme_f64_enabled()
+        and a.dtype == torch.float64
+        and b.dtype == torch.float64
+        and a.device.type == "cpu"
+        and b.device.type == "cpu"
+    ):
+        from .kernels.sme_f64_gemm import sme_f64_mm
+
+        return sme_f64_mm(a, b)
+    return torch.matmul(a, b)
 
 
 @lru_cache(maxsize=64)
@@ -55,12 +80,12 @@ def collide_bgk_gemm(f: torch.Tensor, tau, *, lattice: str):
             raise ValueError("tau must exceed 0.5")
     elif not 0.5 < tau < float("inf"):
         raise ValueError("tau must exceed 0.5")
-    m = p @ f.reshape(q, -1)
+    m = _matmul(p, f.reshape(q, -1))
     rho, j = m[0], m[1:]
     u = j / rho.clamp_min(1e-12)
     features = [rho, *j, *[j[i] * u[i] for i in range(d)]]
     features += [j[i] * u[k] for i in range(d) for k in range(i + 1, d)]
-    feq = (a @ torch.stack(features)).reshape_as(f)
+    feq = _matmul(a, torch.stack(features)).reshape_as(f)
     return f - (f - feq) / tau
 
 
@@ -89,13 +114,13 @@ def collide_bgk_gemm_fused(f: torch.Tensor, tau: float, *, lattice: str):
     if f.ndim != d + 1 or f.shape[0] != q:
         raise ValueError("expected direction-first lattice populations")
     flat = f.reshape(q, -1)
-    m = p @ flat
+    m = _matmul(p, flat)
     rho, j = m[0], m[1:]
     u = j / rho.clamp_min(1e-12)
     features = [rho, *j, *[j[i] * u[i] for i in range(d)]]
     features += [j[i] * u[k] for i in range(d) for k in range(i + 1, d)]
     matrix = _fused_matrix(lattice, str(f.device), f.dtype, float(tau))
-    return (matrix @ torch.cat((flat, torch.stack(features)), dim=0)).reshape_as(f)
+    return _matmul(matrix, torch.cat((flat, torch.stack(features)), dim=0)).reshape_as(f)
 
 
 @lru_cache(maxsize=64)
@@ -122,8 +147,8 @@ def regularized_relax_gemm(f, feq, tau, *, lattice: str):
     q = h.shape[1]
     if f.shape != feq.shape or f.shape[0] != q:
         raise ValueError("incompatible populations")
-    stress = h @ (f - feq).reshape(q, -1)
-    projected = (b @ stress).reshape_as(f)
+    stress = _matmul(h, (f - feq).reshape(q, -1))
+    projected = _matmul(b, stress).reshape_as(f)
     return feq + (1 - 1 / tau) * projected
 
 
@@ -154,7 +179,7 @@ def trt_relax_gemm(f, feq, tau_plus, lambda_trt=3 / 16, *, lattice: str):
     sm = 1 / (0.5 + lambda_trt / (tau_plus - 0.5))
     eye = torch.eye(q, device=f.device, dtype=f.dtype)
     r = 0.5 * (sp + sm) * eye + 0.5 * (sp - sm) * opp
-    return (f.reshape(q, -1) - r @ (f - feq).reshape(q, -1)).reshape_as(f)
+    return (f.reshape(q, -1) - _matmul(r, (f - feq).reshape(q, -1))).reshape_as(f)
 
 
 def collide_bgk_gemm_mixed(
@@ -175,12 +200,12 @@ def collide_bgk_gemm_mixed(
     q, d = p.shape[1], p.shape[0] - 1
     if f.ndim != d + 1 or f.shape[0] != q:
         raise ValueError("expected direction-first lattice populations")
-    m = p @ f.reshape(q, -1)
+    m = _matmul(p, f.reshape(q, -1))
     rho, j = m[0], m[1:]
     u = j / rho.clamp_min(1e-12)
     features = [rho, *j, *[j[i] * u[i] for i in range(d)]]
     features += [j[i] * u[k] for i in range(d) for k in range(i + 1, d)]
-    feq = (a @ torch.stack(features).to(gemm_dtype)).float().reshape_as(f)
+    feq = _matmul(a, torch.stack(features).to(gemm_dtype)).float().reshape_as(f)
     return f - (f - feq) / tau
 
 
@@ -189,7 +214,7 @@ def _conservation_matrices(lattice, device, dtype):
     p, a = _matrices(lattice, "cpu", torch.float64)
     w = a[:, 0]
     k = w[:, None] * p.T
-    k = k @ torch.linalg.inv(p @ k)
+    k = _matmul(k, torch.linalg.inv(_matmul(p, k)))
     return p.to(device=device, dtype=dtype), k.to(device=device, dtype=dtype)
 
 
@@ -201,8 +226,8 @@ def restore_collision_moments(f, candidate, *, lattice):
     q = p.shape[1]
     if f.shape[0] != q:
         raise ValueError("invalid lattice")
-    residual = p @ (f - candidate).reshape(q, -1)
-    return candidate + (k @ residual).reshape_as(f)
+    residual = _matmul(p, (f - candidate).reshape(q, -1))
+    return candidate + _matmul(k, residual).reshape_as(f)
 
 
 def collide_bgk_gemm_mixed_conservative(f, tau, *, lattice, gemm_dtype=torch.bfloat16):
@@ -229,7 +254,7 @@ def collide_bgk_gemm_split(f: torch.Tensor, tau, *, lattice: str):
     if f.ndim != d + 1 or f.shape[0] != q:
         raise ValueError("expected direction-first populations")
     flat = f.reshape(q, -1)
-    m = p @ flat
+    m = _matmul(p, flat)
     rho, j = m[0], m[1:]
     u = j / rho.clamp_min(1e-12)
     linear = torch.cat((rho[None], rho[None] * u), dim=0)
@@ -237,7 +262,7 @@ def collide_bgk_gemm_split(f: torch.Tensor, tau, *, lattice: str):
         [rho * u[i] * u[i] for i in range(d)]
         + [rho * u[i] * u[k] for i in range(d) for k in range(i + 1, d)]
     )
-    eq = a[:, : d + 1] @ linear + a[:, d + 1 :] @ quadratic
+    eq = _matmul(a[:, : d + 1], linear) + _matmul(a[:, d + 1 :], quadratic)
     return (flat + (eq - flat) / tau).reshape_as(f)
 
 

@@ -1,0 +1,33 @@
+{
+  "scope": "Archived m35916 SME FP64 GEMM source, operator equivalence, throughput measurements and periodic D3Q19 performance. Native scientific replay remains open.",
+  "criteria": {
+    "operator_equivalence_relative_max_error_limit": 1e-12,
+    "application_speedup_required": 1.5,
+    "recorded_application_speedup": 0.692,
+    "recorded_performance_outcome": "failed",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/sme_f64_gemm_benchmark.py",
+    "src/tensorlbm/gemm_collision.py",
+    "src/tensorlbm/kernels/sme_f64_gemm.py",
+    "src/tensorlbm/kernels/sme_f64_gemm.c",
+    "tests/test_sme_f64_gemm.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/gemm_sme.md",
+    "benchmarks/sme_f64_gemm_cpu_history/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/gemm_sme/equivalence.json",
+    "docs/evidence/gemm_sme/microbenchmark.json",
+    "docs/evidence/gemm_sme/application.json"
+  ],
+  "evidence": [
+    "docs/evidence/gemm_sme/ledger.json",
+    "docs/evidence/gemm_sme/site_gate.json",
+    "docs/architecture/migrations/m35916-sme-evidence-ownership-2026-12-29.json"
+  ]
+}

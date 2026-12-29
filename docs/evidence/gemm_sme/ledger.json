@@ -1,0 +1,173 @@
+{
+  "jobs": [
+    {
+      "job_id": "sme1_app_1",
+      "cpus": 256,
+      "waited_s": 665.4,
+      "wall_s": 696.7,
+      "rc": 0,
+      "status": "passed",
+      "note": "application A/B"
+    },
+    {
+      "job_id": "sme1_bench_1",
+      "cpus": 256,
+      "waited_s": 122.4,
+      "wall_s": 163.3,
+      "rc": 0,
+      "status": "discarded",
+      "note": "thread count exceeded allocated cores; superseded"
+    },
+    {
+      "job_id": "sme1_bench_2",
+      "cpus": 256,
+      "waited_s": 151.1,
+      "wall_s": 178.8,
+      "rc": 0,
+      "status": "passed",
+      "note": "microbenchmark"
+    },
+    {
+      "job_id": "sme1_eq_1",
+      "cpus": 16,
+      "waited_s": null,
+      "wall_s": null,
+      "rc": null,
+      "status": "cancelled",
+      "note": "precheck environment was not enabled"
+    },
+    {
+      "job_id": "sme1_eq_10",
+      "cpus": 16,
+      "waited_s": 62.1,
+      "wall_s": 99.9,
+      "rc": 2,
+      "status": "failed",
+      "note": "assembler FP64 SME support"
+    },
+    {
+      "job_id": "sme1_eq_11",
+      "cpus": 16,
+      "waited_s": 32.1,
+      "wall_s": 69.0,
+      "rc": 2,
+      "status": "failed",
+      "note": "assembler FP64 SME support"
+    },
+    {
+      "job_id": "sme1_eq_12",
+      "cpus": 16,
+      "waited_s": 62.0,
+      "wall_s": 96.0,
+      "rc": 139,
+      "status": "failed",
+      "note": "row-tail scratch overflow"
+    },
+    {
+      "job_id": "sme1_eq_13",
+      "cpus": 16,
+      "waited_s": 62.3,
+      "wall_s": 102.0,
+      "rc": 1,
+      "status": "failed",
+      "note": "row-tail source stride bug"
+    },
+    {
+      "job_id": "sme1_eq_14",
+      "cpus": 16,
+      "waited_s": 62.1,
+      "wall_s": 101.4,
+      "rc": 0,
+      "status": "passed",
+      "note": "equivalence suite"
+    },
+    {
+      "job_id": "sme1_eq_2",
+      "cpus": 16,
+      "waited_s": 271.3,
+      "wall_s": 295.5,
+      "rc": 1,
+      "status": "failed",
+      "note": "stage layout mismatch"
+    },
+    {
+      "job_id": "sme1_eq_3",
+      "cpus": 16,
+      "waited_s": 723.9,
+      "wall_s": 747.6,
+      "rc": 1,
+      "status": "failed",
+      "note": "stage layout mismatch"
+    },
+    {
+      "job_id": "sme1_eq_4",
+      "cpus": 16,
+      "waited_s": 302.5,
+      "wall_s": 339.0,
+      "rc": 1,
+      "status": "failed",
+      "note": "stage layout mismatch"
+    },
+    {
+      "job_id": "sme1_eq_5",
+      "cpus": 16,
+      "waited_s": null,
+      "wall_s": null,
+      "rc": null,
+      "status": "blocked",
+      "note": "tunnel unavailable"
+    },
+    {
+      "job_id": "sme1_eq_6",
+      "cpus": null,
+      "waited_s": null,
+      "wall_s": null,
+      "rc": null,
+      "status": "blocked",
+      "note": "tunnel unavailable"
+    },
+    {
+      "job_id": "sme1_eq_7",
+      "cpus": 16,
+      "waited_s": 32.0,
+      "wall_s": 70.4,
+      "rc": 2,
+      "status": "failed",
+      "note": "getauxval fallback required"
+    },
+    {
+      "job_id": "sme1_eq_8",
+      "cpus": 16,
+      "waited_s": 152.4,
+      "wall_s": 189.3,
+      "rc": 2,
+      "status": "failed",
+      "note": "cache filesystem full"
+    },
+    {
+      "job_id": "sme1_eq_9",
+      "cpus": 16,
+      "waited_s": 62.2,
+      "wall_s": 100.0,
+      "rc": 2,
+      "status": "failed",
+      "note": "compiler temporary filesystem full"
+    },
+    {
+      "job_id": "sme1_probe_1",
+      "cpus": 4,
+      "waited_s": 31.9,
+      "wall_s": 65.9,
+      "rc": 0,
+      "status": "passed",
+      "note": "compiler capability probe"
+    }
+  ],
+  "totals": {
+    "wall_s": 3314.8000000000006,
+    "waited_s": 2795.7,
+    "runtime_s": 519.1000000000008,
+    "single_node_hours": 0.9207777777777779
+  },
+  "budget_node_hours": 8.0
+}
