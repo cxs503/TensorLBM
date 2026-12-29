@@ -1,0 +1,418 @@
+{
+  "gate_schema_version": "tensorlbm.siteadapt.t08.regression_gate.v1",
+  "tool": "theme_siteadapt_1229_1902_15_t08_regression_gate",
+  "tool_version": "1.0.0",
+  "created_utc": "2026-12-29T19:22:50.156104+00:00",
+  "thresholds": {
+    "max_ratio": 1.25,
+    "min_delta_ns": 50000,
+    "require_disjoint": true
+  },
+  "baseline": {
+    "label": "baseline",
+    "source": "archive.json",
+    "git_sha": "149efd2c55714a48e4c89f4fbc41cc17200e3740",
+    "created_utc": "2026-12-29T15:50:54.425407+00:00",
+    "environment": {
+      "python": "3.11.6",
+      "torch": "2.7.1",
+      "machine_class": "other"
+    },
+    "config": {
+      "threads": 1,
+      "repeats": 7,
+      "warmup": 2,
+      "seed": 20261229,
+      "max_duration_s": 10.0
+    },
+    "kernels": {
+      "small_k": {
+        "available": true,
+        "sve": false,
+        "nt_store": false,
+        "prefetch": false,
+        "sme": false,
+        "axpy": false,
+        "grouped_axpy": false
+      },
+      "sme_f64": {
+        "enabled": false,
+        "available": false
+      },
+      "sme_bf16": {
+        "enabled": false,
+        "available": false
+      }
+    },
+    "self_check": "PASS"
+  },
+  "candidate": {
+    "label": "candidate",
+    "source": "run1.json",
+    "git_sha": "d93f196d4edc3f1c89d153da368fe03149ed1b67",
+    "created_utc": "2026-12-29T19:21:31.840282+00:00",
+    "environment": {
+      "python": "3.11.6",
+      "torch": "2.7.1",
+      "machine_class": "other"
+    },
+    "config": {
+      "threads": 1,
+      "repeats": 7,
+      "warmup": 2,
+      "seed": 20261229,
+      "max_duration_s": 10.0
+    },
+    "kernels": {
+      "small_k": {
+        "available": true,
+        "sve": false,
+        "nt_store": false,
+        "prefetch": false,
+        "sme": false,
+        "axpy": false,
+        "grouped_axpy": false
+      },
+      "sme_f64": {
+        "enabled": false,
+        "available": false
+      },
+      "sme_bf16": {
+        "enabled": false,
+        "available": false
+      }
+    },
+    "self_check": "PASS"
+  },
+  "validation": {
+    "baseline_problems": [],
+    "candidate_problems": []
+  },
+  "comparability": {
+    "comparable": true,
+    "reasons": []
+  },
+  "rows": [
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        19,
+        518,
+        257
+      ],
+      "route": "sme_bf16_fp32_accum",
+      "verdict": "SKIPPED",
+      "reason": "SME BF16 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        19,
+        518,
+        257
+      ],
+      "route": "torch_bf16",
+      "baseline_median_ns": 2560980,
+      "candidate_median_ns": 2548330,
+      "baseline_min_ns": 2554720,
+      "baseline_max_ns": 2601070,
+      "candidate_min_ns": 2538360,
+      "candidate_max_ns": 2571040,
+      "median_ratio": 0.9950604846582167,
+      "median_delta_ns": -12650,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        19,
+        518,
+        257
+      ],
+      "route": "torch_fp32_accum",
+      "baseline_median_ns": 856630,
+      "candidate_median_ns": 850270,
+      "baseline_min_ns": 851120,
+      "baseline_max_ns": 868380,
+      "candidate_min_ns": 849020,
+      "candidate_max_ns": 864480,
+      "median_ratio": 0.9925755577086957,
+      "median_delta_ns": -6360,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        27,
+        29,
+        257
+      ],
+      "route": "sme_bf16_fp32_accum",
+      "verdict": "SKIPPED",
+      "reason": "SME BF16 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        27,
+        29,
+        257
+      ],
+      "route": "torch_bf16",
+      "baseline_median_ns": 230260,
+      "candidate_median_ns": 229600,
+      "baseline_min_ns": 229680,
+      "baseline_max_ns": 235380,
+      "candidate_min_ns": 229250,
+      "candidate_max_ns": 236890,
+      "median_ratio": 0.9971336749761139,
+      "median_delta_ns": -660,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        27,
+        29,
+        257
+      ],
+      "route": "torch_fp32_accum",
+      "baseline_median_ns": 66500,
+      "candidate_median_ns": 66230,
+      "baseline_min_ns": 66090,
+      "baseline_max_ns": 67490,
+      "candidate_min_ns": 66080,
+      "candidate_max_ns": 66640,
+      "median_ratio": 0.9959398496240601,
+      "median_delta_ns": -270,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "route": "sme_bf16_fp32_accum",
+      "verdict": "SKIPPED",
+      "reason": "SME BF16 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "route": "torch_bf16",
+      "baseline_median_ns": 287450,
+      "candidate_median_ns": 283910,
+      "baseline_min_ns": 284190,
+      "baseline_max_ns": 289190,
+      "candidate_min_ns": 283650,
+      "candidate_max_ns": 290610,
+      "median_ratio": 0.9876848147503914,
+      "median_delta_ns": -3540,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "route": "torch_fp32_accum",
+      "baseline_median_ns": 74820,
+      "candidate_median_ns": 74590,
+      "baseline_min_ns": 74370,
+      "baseline_max_ns": 74990,
+      "candidate_min_ns": 74320,
+      "candidate_max_ns": 75210,
+      "median_ratio": 0.9969259556268377,
+      "median_delta_ns": -230,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "route": "small_k",
+      "baseline_median_ns": 75240,
+      "candidate_median_ns": 65130,
+      "baseline_min_ns": 62860,
+      "baseline_max_ns": 82620,
+      "candidate_min_ns": 62770,
+      "candidate_max_ns": 73850,
+      "median_ratio": 0.8656299840510366,
+      "median_delta_ns": -10110,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "route": "sme_f64",
+      "verdict": "SKIPPED",
+      "reason": "SME FP64 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "route": "torch_mm",
+      "baseline_median_ns": 40940,
+      "candidate_median_ns": 36810,
+      "baseline_min_ns": 38590,
+      "baseline_max_ns": 44480,
+      "candidate_min_ns": 36470,
+      "candidate_max_ns": 38880,
+      "median_ratio": 0.8991206643869076,
+      "median_delta_ns": -4130,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        1024
+      ],
+      "route": "small_k",
+      "baseline_median_ns": 146640,
+      "candidate_median_ns": 146260,
+      "baseline_min_ns": 146110,
+      "baseline_max_ns": 150820,
+      "candidate_min_ns": 144970,
+      "candidate_max_ns": 147180,
+      "median_ratio": 0.9974086197490453,
+      "median_delta_ns": -380,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        1024
+      ],
+      "route": "sme_f64",
+      "verdict": "SKIPPED",
+      "reason": "SME FP64 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        1024
+      ],
+      "route": "torch_mm",
+      "baseline_median_ns": 137230,
+      "candidate_median_ns": 133820,
+      "baseline_min_ns": 134840,
+      "baseline_max_ns": 147790,
+      "candidate_min_ns": 132970,
+      "candidate_max_ns": 146190,
+      "median_ratio": 0.975151206004518,
+      "median_delta_ns": -3410,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "route": "small_k",
+      "baseline_median_ns": 80950,
+      "candidate_median_ns": 79660,
+      "baseline_min_ns": 78980,
+      "baseline_max_ns": 82890,
+      "candidate_min_ns": 78580,
+      "candidate_max_ns": 80540,
+      "median_ratio": 0.9840642371834466,
+      "median_delta_ns": -1290,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "route": "sme_f64",
+      "verdict": "SKIPPED",
+      "reason": "SME FP64 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "route": "torch_mm",
+      "baseline_median_ns": 48380,
+      "candidate_median_ns": 47570,
+      "baseline_min_ns": 47760,
+      "baseline_max_ns": 49570,
+      "candidate_min_ns": 47260,
+      "candidate_max_ns": 47820,
+      "median_ratio": 0.9832575444398511,
+      "median_delta_ns": -810,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    }
+  ],
+  "notes": [
+    "reports come from different commits"
+  ],
+  "summary": {
+    "status": "PASS",
+    "row_count": 18,
+    "compared_count": 12,
+    "skipped_count": 6,
+    "regressed_count": 0,
+    "improved_count": 0,
+    "stable_count": 12,
+    "max_ratio": 0.9974086197490453,
+    "min_ratio": 0.8656299840510366,
+    "median_ratio": 0.9901301862295435
+  }
+}

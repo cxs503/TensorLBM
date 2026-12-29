@@ -1,0 +1,416 @@
+{
+  "gate_schema_version": "tensorlbm.siteadapt.t08.regression_gate.v1",
+  "tool": "theme_siteadapt_1229_1902_15_t08_regression_gate",
+  "tool_version": "1.0.0",
+  "created_utc": "2026-12-29T19:22:50.168668+00:00",
+  "thresholds": {
+    "max_ratio": 1.25,
+    "min_delta_ns": 50000,
+    "require_disjoint": true
+  },
+  "baseline": {
+    "label": "baseline",
+    "source": "run1.json",
+    "git_sha": "d93f196d4edc3f1c89d153da368fe03149ed1b67",
+    "created_utc": "2026-12-29T19:21:31.840282+00:00",
+    "environment": {
+      "python": "3.11.6",
+      "torch": "2.7.1",
+      "machine_class": "other"
+    },
+    "config": {
+      "threads": 1,
+      "repeats": 7,
+      "warmup": 2,
+      "seed": 20261229,
+      "max_duration_s": 10.0
+    },
+    "kernels": {
+      "small_k": {
+        "available": true,
+        "sve": false,
+        "nt_store": false,
+        "prefetch": false,
+        "sme": false,
+        "axpy": false,
+        "grouped_axpy": false
+      },
+      "sme_f64": {
+        "enabled": false,
+        "available": false
+      },
+      "sme_bf16": {
+        "enabled": false,
+        "available": false
+      }
+    },
+    "self_check": "PASS"
+  },
+  "candidate": {
+    "label": "candidate",
+    "source": "run1.json",
+    "git_sha": "d93f196d4edc3f1c89d153da368fe03149ed1b67",
+    "created_utc": "2026-12-29T19:21:31.840282+00:00",
+    "environment": {
+      "python": "3.11.6",
+      "torch": "2.7.1",
+      "machine_class": "other"
+    },
+    "config": {
+      "threads": 1,
+      "repeats": 7,
+      "warmup": 2,
+      "seed": 20261229,
+      "max_duration_s": 10.0
+    },
+    "kernels": {
+      "small_k": {
+        "available": true,
+        "sve": false,
+        "nt_store": false,
+        "prefetch": false,
+        "sme": false,
+        "axpy": false,
+        "grouped_axpy": false
+      },
+      "sme_f64": {
+        "enabled": false,
+        "available": false
+      },
+      "sme_bf16": {
+        "enabled": false,
+        "available": false
+      }
+    },
+    "self_check": "PASS"
+  },
+  "validation": {
+    "baseline_problems": [],
+    "candidate_problems": []
+  },
+  "comparability": {
+    "comparable": true,
+    "reasons": []
+  },
+  "rows": [
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        19,
+        518,
+        257
+      ],
+      "route": "sme_bf16_fp32_accum",
+      "verdict": "SKIPPED",
+      "reason": "SME BF16 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        19,
+        518,
+        257
+      ],
+      "route": "torch_bf16",
+      "baseline_median_ns": 2548330,
+      "candidate_median_ns": 2548330,
+      "baseline_min_ns": 2538360,
+      "baseline_max_ns": 2571040,
+      "candidate_min_ns": 2538360,
+      "candidate_max_ns": 2571040,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        19,
+        518,
+        257
+      ],
+      "route": "torch_fp32_accum",
+      "baseline_median_ns": 850270,
+      "candidate_median_ns": 850270,
+      "baseline_min_ns": 849020,
+      "baseline_max_ns": 864480,
+      "candidate_min_ns": 849020,
+      "candidate_max_ns": 864480,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        27,
+        29,
+        257
+      ],
+      "route": "sme_bf16_fp32_accum",
+      "verdict": "SKIPPED",
+      "reason": "SME BF16 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        27,
+        29,
+        257
+      ],
+      "route": "torch_bf16",
+      "baseline_median_ns": 229600,
+      "candidate_median_ns": 229600,
+      "baseline_min_ns": 229250,
+      "baseline_max_ns": 236890,
+      "candidate_min_ns": 229250,
+      "candidate_max_ns": 236890,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        27,
+        29,
+        257
+      ],
+      "route": "torch_fp32_accum",
+      "baseline_median_ns": 66230,
+      "candidate_median_ns": 66230,
+      "baseline_min_ns": 66080,
+      "baseline_max_ns": 66640,
+      "candidate_min_ns": 66080,
+      "candidate_max_ns": 66640,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "route": "sme_bf16_fp32_accum",
+      "verdict": "SKIPPED",
+      "reason": "SME BF16 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "route": "torch_bf16",
+      "baseline_median_ns": 283910,
+      "candidate_median_ns": 283910,
+      "baseline_min_ns": 283650,
+      "baseline_max_ns": 290610,
+      "candidate_min_ns": 283650,
+      "candidate_max_ns": 290610,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "route": "torch_fp32_accum",
+      "baseline_median_ns": 74590,
+      "candidate_median_ns": 74590,
+      "baseline_min_ns": 74320,
+      "baseline_max_ns": 75210,
+      "candidate_min_ns": 74320,
+      "candidate_max_ns": 75210,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "route": "small_k",
+      "baseline_median_ns": 65130,
+      "candidate_median_ns": 65130,
+      "baseline_min_ns": 62770,
+      "baseline_max_ns": 73850,
+      "candidate_min_ns": 62770,
+      "candidate_max_ns": 73850,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "route": "sme_f64",
+      "verdict": "SKIPPED",
+      "reason": "SME FP64 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "route": "torch_mm",
+      "baseline_median_ns": 36810,
+      "candidate_median_ns": 36810,
+      "baseline_min_ns": 36470,
+      "baseline_max_ns": 38880,
+      "candidate_min_ns": 36470,
+      "candidate_max_ns": 38880,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        1024
+      ],
+      "route": "small_k",
+      "baseline_median_ns": 146260,
+      "candidate_median_ns": 146260,
+      "baseline_min_ns": 144970,
+      "baseline_max_ns": 147180,
+      "candidate_min_ns": 144970,
+      "candidate_max_ns": 147180,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        1024
+      ],
+      "route": "sme_f64",
+      "verdict": "SKIPPED",
+      "reason": "SME FP64 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        19,
+        19,
+        1024
+      ],
+      "route": "torch_mm",
+      "baseline_median_ns": 133820,
+      "candidate_median_ns": 133820,
+      "baseline_min_ns": 132970,
+      "baseline_max_ns": 146190,
+      "candidate_min_ns": 132970,
+      "candidate_max_ns": 146190,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "route": "small_k",
+      "baseline_median_ns": 79660,
+      "candidate_median_ns": 79660,
+      "baseline_min_ns": 78580,
+      "baseline_max_ns": 80540,
+      "candidate_min_ns": 78580,
+      "candidate_max_ns": 80540,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "route": "sme_f64",
+      "verdict": "SKIPPED",
+      "reason": "SME FP64 kernel unavailable or shape unsupported"
+    },
+    {
+      "precision": "fp64",
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "route": "torch_mm",
+      "baseline_median_ns": 47570,
+      "candidate_median_ns": 47570,
+      "baseline_min_ns": 47260,
+      "baseline_max_ns": 47820,
+      "candidate_min_ns": 47260,
+      "candidate_max_ns": 47820,
+      "median_ratio": 1.0,
+      "median_delta_ns": 0,
+      "ranges_disjoint_candidate_slower": false,
+      "ranges_disjoint_candidate_faster": false,
+      "verdict": "STABLE"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "status": "PASS",
+    "row_count": 18,
+    "compared_count": 12,
+    "skipped_count": 6,
+    "regressed_count": 0,
+    "improved_count": 0,
+    "stable_count": 12,
+    "max_ratio": 1.0,
+    "min_ratio": 1.0,
+    "median_ratio": 1.0
+  }
+}

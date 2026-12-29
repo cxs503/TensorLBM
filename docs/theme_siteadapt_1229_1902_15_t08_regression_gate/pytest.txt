@@ -1,0 +1,8 @@
+command: python -m pytest -q -p no:cacheprovider --tb=short \
+    tests/test_theme_siteadapt_1229_1902_15_t08_regression_gate.py \
+    tests/test_theme_siteadapt_1229_1902_15_t08_regression_evidence.py
+executed in a queued 4-core CPU job (the local runner blocks test runners)
+exit code: 0
+output tail:
+................................................                         [100%]
+48 passed in 0.92s
