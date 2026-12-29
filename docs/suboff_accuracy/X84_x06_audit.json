@@ -1,0 +1,329 @@
+{
+  "audit": "X84",
+  "tool": "X06",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "test": "repro_stationary",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0411,
+        "ci95_pct": 0.0641,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "repro_trending",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "result": {
+        "stationary": false,
+        "half_window_diff_pct": 11.1503,
+        "ci95_pct": 5.5021,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": 1e-05,
+        "note": "Half-window diff 11.15% > 2.0%; Trend 10.42% > 1.0%; CI95 5.50% > 1.0%"
+      }
+    },
+    {
+      "test": "repro_step",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0385,
+        "ci95_pct": 0.0601,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "repro_warmup",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "result": {
+        "stationary": false,
+        "half_window_diff_pct": null,
+        "ci95_pct": null,
+        "flow_through": 1.0,
+        "warmup_steps": 100,
+        "n_blocks": 0,
+        "trend_slope": null,
+        "note": "Sample window too short (< 2 steps)"
+      }
+    },
+    {
+      "test": "repro_ci",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "result": {
+        "stationary": false,
+        "half_window_diff_pct": 1.608,
+        "ci95_pct": 1.8435,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": 3e-06,
+        "note": "Trend 5.07% > 1.0%; CI95 1.84% > 1.0%"
+      }
+    },
+    {
+      "test": "boundary_zero",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0,
+        "ci95_pct": 0.0,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": 0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_negative",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.032,
+        "ci95_pct": 0.0667,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": 0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_nan",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0,
+        "ci95_pct": 0.0,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_inf",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0,
+        "ci95_pct": 0.0,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_single_block",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "result": {
+        "stationary": false,
+        "half_window_diff_pct": null,
+        "ci95_pct": null,
+        "flow_through": 2.0,
+        "warmup_steps": 100,
+        "n_blocks": 0,
+        "trend_slope": null,
+        "note": "Warmup 100 steps < 2 flow-throughs (200.0 steps)"
+      }
+    },
+    {
+      "test": "boundary_small",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0,
+        "ci95_pct": null,
+        "flow_through": 5.0,
+        "warmup_steps": 4,
+        "n_blocks": 0,
+        "trend_slope": 0.0,
+        "note": "Only 0 blocks (< 8)"
+      }
+    },
+    {
+      "test": "boundary_mismatch",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0,
+        "ci95_pct": 0.0,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": 0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_custom",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "result": {
+        "stationary": false,
+        "half_window_diff_pct": null,
+        "ci95_pct": null,
+        "flow_through": 4.0,
+        "warmup_steps": 60,
+        "n_blocks": 0,
+        "trend_slope": null,
+        "note": "Warmup 60 steps < 2 flow-throughs (100.0 steps)"
+      }
+    },
+    {
+      "test": "boundary_many_ft",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0103,
+        "ci95_pct": 0.0389,
+        "flow_through": 5.0,
+        "warmup_steps": 200,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_extreme_trend",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "result": {
+        "stationary": false,
+        "half_window_diff_pct": 32.7869,
+        "ci95_pct": 16.3282,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": 0.001,
+        "note": "Half-window diff 32.79% > 2.0%; Trend 28.17% > 1.0%; CI95 16.33% > 1.0%"
+      }
+    },
+    {
+      "test": "boundary_constant",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0,
+        "ci95_pct": 0.0,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_odd",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0529,
+        "ci95_pct": 0.0641,
+        "flow_through": 3.98,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_float32",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "result": {
+        "stationary": true,
+        "half_window_diff_pct": 0.0411,
+        "ci95_pct": 0.0641,
+        "flow_through": 4.0,
+        "warmup_steps": 100,
+        "n_blocks": 8,
+        "trend_slope": -0.0,
+        "note": "All criteria met"
+      }
+    },
+    {
+      "test": "boundary_empty",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "result": {
+        "stationary": false,
+        "half_window_diff_pct": null,
+        "ci95_pct": null,
+        "flow_through": 0.0,
+        "warmup_steps": 0,
+        "n_blocks": 0,
+        "trend_slope": null,
+        "note": "Warmup 0 steps < 2 flow-throughs (100.0 steps)"
+      }
+    },
+    {
+      "test": "boundary_single",
+      "expected": false,
+      "actual": false,
+      "passed": true,
+      "result": {
+        "stationary": false,
+        "half_window_diff_pct": null,
+        "ci95_pct": null,
+        "flow_through": 0.02,
+        "warmup_steps": 0,
+        "n_blocks": 0,
+        "trend_slope": null,
+        "note": "Warmup 0 steps < 2 flow-throughs (100.0 steps)"
+      }
+    }
+  ]
+}
