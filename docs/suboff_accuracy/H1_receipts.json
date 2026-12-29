@@ -1,0 +1,125 @@
+{
+  "schema": "tensorlbm-suboff-h1-receipts-v1",
+  "receipts": [
+    {
+      "run_id": "sah1_l60_d2_lock_retry_1",
+      "job_id": "cj16860",
+      "cores": 8,
+      "waited_s": null,
+      "wall_s": null,
+      "rc": 75,
+      "submitted_at": "2026-12-29T16:19:00Z",
+      "started_at": null,
+      "finished_at": "2026-12-29T16:24:00Z",
+      "note": "Mandatory GPU lock unavailable; no CFD steps. Submission/finish timestamps are minute-precision."
+    },
+    {
+      "run_id": "sah1_l60_d2_lock_retry_2",
+      "job_id": "cj16868",
+      "cores": 8,
+      "waited_s": null,
+      "wall_s": null,
+      "rc": 75,
+      "submitted_at": "2026-12-29T16:39:00Z",
+      "started_at": null,
+      "finished_at": "2026-12-29T16:42:00Z",
+      "note": "Mandatory GPU lock unavailable; no CFD steps. Submission/finish timestamps are minute-precision."
+    },
+    {
+      "run_id": "sah1_l60_d2_bundle_fix",
+      "job_id": "cj16873",
+      "cores": 8,
+      "waited_s": null,
+      "wall_s": null,
+      "rc": 128,
+      "submitted_at": "2026-12-29T16:44:00Z",
+      "started_at": null,
+      "finished_at": "2026-12-29T16:47:00Z",
+      "note": "Lock acquired; shallow bundle clone failed before CFD. Submission/finish timestamps are minute-precision."
+    },
+    {
+      "run_id": "sah1_l60_d2_main_attempt",
+      "job_id": "cj16877",
+      "cores": 8,
+      "waited_s": null,
+      "wall_s": null,
+      "rc": 1,
+      "submitted_at": "2026-12-29T16:49:00Z",
+      "started_at": null,
+      "finished_at": "2026-12-29T16:54:02Z",
+      "note": "Frontend failed at root step 10 during Re=1e5 startup; no C_T. Receipt path bug retained only the log."
+    },
+    {
+      "run_id": "sah1_stability_probes_v3",
+      "job_id": "cj16884",
+      "cores": 8,
+      "waited_s": 218,
+      "wall_s": 61,
+      "rc": 0,
+      "submitted_at": "2026-12-29T16:57:00Z",
+      "started_at": "2026-12-29T17:00:38Z",
+      "finished_at": "2026-12-29T17:01:39Z",
+      "note": "Orchestrator rc=0; individual probe rc values are in H1_ledger.json. Waited_s has +/-60 s submission precision."
+    },
+    {
+      "run_id": "sah1_stability_probes_v4",
+      "job_id": "cj16890",
+      "cores": 8,
+      "waited_s": 268,
+      "wall_s": 34,
+      "rc": 0,
+      "submitted_at": "2026-12-29T17:05:00Z",
+      "started_at": "2026-12-29T17:09:28Z",
+      "finished_at": "2026-12-29T17:10:02Z",
+      "note": "Orchestrator rc=0; individual probe rc values are in H1_ledger.json. Waited_s has +/-60 s submission precision."
+    },
+    {
+      "run_id": "sah1_stability_probes_v5",
+      "job_id": "cj16893",
+      "cores": 8,
+      "waited_s": 319,
+      "wall_s": 59,
+      "rc": 0,
+      "submitted_at": "2026-12-29T17:13:00Z",
+      "started_at": "2026-12-29T17:18:19Z",
+      "finished_at": "2026-12-29T17:19:18Z",
+      "note": "Orchestrator rc=0; all three isolation probes failed individually. Waited_s has +/-60 s submission precision."
+    },
+    {
+      "run_id": "sah1_stability_probes_v6",
+      "job_id": "cj16898",
+      "cores": 8,
+      "waited_s": 152,
+      "wall_s": 33,
+      "rc": 0,
+      "submitted_at": "2026-12-29T17:23:00Z",
+      "started_at": "2026-12-29T17:25:32Z",
+      "finished_at": "2026-12-29T17:26:05Z",
+      "note": "Orchestrator rc=0; both center-x=0.30 probes failed individually. Waited_s has +/-60 s submission precision."
+    },
+    {
+      "run_id": "sah1_scale_bracket_v7",
+      "job_id": "cj16900",
+      "cores": 8,
+      "waited_s": 198,
+      "wall_s": 75,
+      "rc": 0,
+      "submitted_at": "2026-12-29T17:27:00Z",
+      "started_at": "2026-12-29T17:30:18Z",
+      "finished_at": "2026-12-29T17:31:33Z",
+      "note": "Orchestrator rc=0; all L=20/30/40/50/60 probes failed individually. Waited_s has +/-60 s submission precision."
+    },
+    {
+      "run_id": "sah1_probe_single_level_L60",
+      "job_id": "cj16902",
+      "cores": 8,
+      "waited_s": 622,
+      "wall_s": 4,
+      "rc": 1,
+      "submitted_at": "2026-12-29T17:33:00Z",
+      "started_at": "2026-12-29T17:43:22Z",
+      "finished_at": "2026-12-29T17:43:26Z",
+      "note": "Single-level control stopped before step 1 because auxiliary CV margin 10 reached the AMR ghost/interface layer. Waited_s has +/-60 s submission precision."
+    }
+  ]
+}
