@@ -1,0 +1,84 @@
+{
+  "jobs": [
+    {
+      "job_id": "smeb16_probe_1",
+      "phase": "probe",
+      "requested_cpus": 64,
+      "exclusive": true,
+      "state": "cancelled_by_executor",
+      "reason": "Superseded while pending; no result was produced."
+    },
+    {
+      "job_id": "smeb16_probe_2",
+      "phase": "probe",
+      "requested_cpus": 64,
+      "exclusive": true,
+      "state": "cancelled_by_executor",
+      "reason": "Superseded while pending; no result was produced."
+    },
+    {
+      "job_id": "smeb16_probe_3",
+      "phase": "probe",
+      "requested_cpus": 64,
+      "exclusive": false,
+      "state": "cancelled_by_executor",
+      "reason": "Resubmitted with a longer queue-inclusive timeout; no result was produced."
+    },
+    {
+      "job_id": "smeb16_probe_4",
+      "phase": "probe",
+      "requested_cpus": 64,
+      "exclusive": false,
+      "state": "timed_out_without_output",
+      "waited_s": 5984.379565,
+      "wall_s": null,
+      "return_code": null,
+      "remote_output_bytes": 0,
+      "confirmed_node_hours": 0.0
+    },
+    {
+      "job_id": "smeb16_probe_5",
+      "phase": "probe",
+      "requested_cpus": 64,
+      "exclusive": false,
+      "state": "cancelled_by_executor",
+      "reason": "Cancelled after the two-hour queue-unavailable exit condition was met."
+    },
+    {
+      "job_id": "smeb16_eq_1",
+      "phase": "equivalence_and_real_batch_training",
+      "requested_cpus": 64,
+      "exclusive": true,
+      "state": "cancelled_before_start",
+      "reason": "Performance work was held until the native probe passed."
+    },
+    {
+      "job_id": "smeb16_micro_1",
+      "phase": "microbenchmark",
+      "requested_cpus": 128,
+      "exclusive": true,
+      "state": "cancelled_before_start",
+      "reason": "Performance work was held until the native probe passed."
+    },
+    {
+      "job_id": "smeb16_ab_1",
+      "phase": "training_batch_scan",
+      "requested_cpus": 64,
+      "exclusive": true,
+      "state": "cancelled_before_start",
+      "reason": "Performance work was held until the native probe passed."
+    },
+    {
+      "job_id": "cj16805",
+      "phase": "alternate_scheduler_probe",
+      "requested_cpus": 64,
+      "exclusive": false,
+      "state": "killed",
+      "elapsed_min": 0.4,
+      "reason": "The generic scheduler assigned a non-arm64 node; the job was stopped and excluded from evidence."
+    }
+  ],
+  "confirmed_exclusive_node_hours": 0.0,
+  "queue_wait_is_not_counted_as_node_allocation": true,
+  "budget_limit_node_hours": 8.0
+}

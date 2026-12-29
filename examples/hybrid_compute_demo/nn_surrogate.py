@@ -14,13 +14,13 @@ steps.  Both FP32 and BF16 are trained; BF16 counts as effective utilisation
 only if it is faster AND its holdout error is <= 1.1x the FP32 error.
 
 Writes <out_dir>/nn_result.json and the FP32/BF16 weights (for the concurrent
-run + blind test).
+run + blind test).  An opt-in bf16sme arm routes Linear products through the
+SME BF16 micro-kernel while retaining bf16 parameters and activations.
 """
 
 from __future__ import annotations
 
 import argparse
-import glob
 import json
 import os
 import time
@@ -98,13 +98,30 @@ def split_by_tag(tags: np.ndarray, design: dict):
     return idx
 
 
-def make_mlp(in_dim: int) -> torch.nn.Module:
+class _SmeBf16Linear(torch.nn.Linear):
+    """bf16 Linear whose matrix product uses the optional SME BF16 kernel."""
+
+    def __init__(self, in_features: int, out_features: int) -> None:
+        super().__init__(in_features, out_features)
+        self.to(torch.bfloat16)
+
+    def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+        from tensorlbm.kernels import sme_bf16_gemm
+
+        out = sme_bf16_gemm.sme_bf16_mm(inputs, self.weight.t())
+        if self.bias is not None:
+            out = out + self.bias.to(torch.float32)
+        return out.to(torch.bfloat16)
+
+
+def make_mlp(in_dim: int, *, sme: bool = False) -> torch.nn.Module:
+    linear = _SmeBf16Linear if sme else torch.nn.Linear
     return torch.nn.Sequential(
-        torch.nn.Linear(in_dim, 4096),
+        linear(in_dim, 4096),
         torch.nn.ReLU(),
-        torch.nn.Linear(4096, 1024),
+        linear(4096, 1024),
         torch.nn.ReLU(),
-        torch.nn.Linear(1024, 1),
+        linear(1024, 1),
     )
 
 
@@ -119,9 +136,11 @@ def train_one(
     epochs: int,
     seed: int,
     init_weights: str = "",
+    sme: bool = False,
+    return_history: bool = False,
 ) -> dict:
     torch.manual_seed(seed)
-    model = make_mlp(Xtr.shape[1]).to(dtype=dtype)
+    model = make_mlp(Xtr.shape[1], sme=sme).to(dtype=dtype)
     if init_weights:
         w = np.load(init_weights)
         model.load_state_dict({k: torch.as_tensor(w[k]) for k in w.files})
@@ -152,7 +171,7 @@ def train_one(
         val_err = float(torch.sqrt(lossf(model(Xval_t).reshape(-1), Yval_t.reshape(-1))))
         blind_err = float(torch.sqrt(lossf(model(Xbl_t).reshape(-1), Ybl_t.reshape(-1))))
     # save weights (fp32 copy for portability)
-    return {
+    result = {
         "dtype": str(dtype),
         "epochs": epochs,
         "train_s": round(dt, 3),
@@ -164,6 +183,13 @@ def train_one(
         "n_train": int(n),
         "weights": {k: v.detach().float().cpu().numpy() for k, v in model.state_dict().items()},
     }
+    if return_history:
+        result["history"] = hist
+    if sme:
+        from tensorlbm.kernels import sme_bf16_gemm
+
+        result["sme_kernel"] = sme_bf16_gemm.build_info()
+    return result
 
 
 def main() -> int:
@@ -173,7 +199,8 @@ def main() -> int:
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--threads", type=int, default=37)
-    ap.add_argument("--dtype", default="both", choices=["fp32", "bf16", "both"])
+    ap.add_argument("--dtype", default="both", choices=["fp32", "bf16", "bf16sme", "both"])
+    ap.add_argument("--history", action="store_true", help="include per-epoch loss curves")
     ap.add_argument("--init-weights", default="", help="npz state_dict to continue training from")
     ap.add_argument(
         "--data-tags", default="", help="comma separated design-point tags (default: all)"
@@ -211,12 +238,26 @@ def main() -> int:
     dtypes = {
         "fp32": (torch.float32, "fp32"),
         "bf16": (torch.bfloat16, "bf16"),
+        "bf16sme": (torch.bfloat16, "bf16sme"),
         "both": ((torch.float32, "fp32"), (torch.bfloat16, "bf16")),
     }[a.dtype]
-    if isinstance(dtypes, tuple):
+    if a.dtype != "both":
         dtypes = (dtypes,)
     for dtype, name in dtypes:
-        r = train_one(dtype, Xtr, Ytr, Xval, Yval, Xbl, Ybl, a.epochs, a.seed, a.init_weights)
+        r = train_one(
+            dtype,
+            Xtr,
+            Ytr,
+            Xval,
+            Yval,
+            Xbl,
+            Ybl,
+            a.epochs,
+            a.seed,
+            a.init_weights,
+            sme=(name == "bf16sme"),
+            return_history=a.history,
+        )
         w = r.pop("weights")
         np.savez(os.path.join(a.out_dir, "weights_%s.npz" % name), **w)
         out[name] = {k: v for k, v in r.items()}

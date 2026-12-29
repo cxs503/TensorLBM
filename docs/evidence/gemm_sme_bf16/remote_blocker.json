@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "reason": "The arm64 probe remained pending in the scheduler queue and was terminated after 5984.379565 seconds without producing remote output.",
+  "probe_job": "smeb16_probe_4",
+  "requested_cpus": 64,
+  "timeout_s": 5400,
+  "observed_queue_wait_s": 5984.379565,
+  "remote_output_bytes": 0,
+  "return_code": null,
+  "tunnel_state": "up",
+  "native_build": "not_run",
+  "native_equivalence": "not_run",
+  "training_ab": "not_run",
+  "microbenchmark": "not_run",
+  "followup_job_cancelled": "smeb16_probe_5",
+  "exit_rule": "Queue continuously unavailable for more than two hours; existing container-verified code and diagnostics are delivered."
+}

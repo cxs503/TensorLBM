@@ -1,0 +1,35 @@
+{
+  "targeted_regression": {
+    "command": "OMP_NUM_THREADS=4 PYTHONPATH=src pytest -q tests/test_sme_bf16_gemm.py tests/test_sme_f64_gemm.py tests/test_common_bgk_gemm.py tests/test_small_k_gemm.py tests/test_gemm_step.py --disable-warnings --maxfail=1",
+    "passed": 229,
+    "skipped": 29,
+    "failed": 0
+  },
+  "enabled_fallback_on_non_sme_host": {
+    "command": "TENSORLBM_SME_BF16_GEMM=1 OMP_NUM_THREADS=4 PYTHONPATH=src pytest -q tests/test_sme_bf16_gemm.py --disable-warnings --maxfail=1",
+    "passed": 8,
+    "skipped": 21,
+    "failed": 0
+  },
+  "nn_cli_smoke": {
+    "dtype_both": "passed; fp32 and bf16 arms wrote nn_result.json",
+    "dtype_bf16sme": "passed; bf16sme arm wrote nn_result.json with fallback build status",
+    "epochs": 1,
+    "threads": 2
+  },
+  "full_suite": {
+    "status": "not_run",
+    "collection_attempt": {
+      "collected": 21259,
+      "selected": 21398,
+      "deselected": 139,
+      "collection_errors": 40
+    },
+    "reason": "The repository has more than 21,000 tests and optional-dependency collection errors; this task used the targeted GEMM/collision regression set plus remote SME tests."
+  },
+  "static_checks": {
+    "ruff": "passed",
+    "c_portable_build": "passed with the system compiler on a non-arm64 host",
+    "site_gate_new_and_modified_files": "0 hits"
+  }
+}
