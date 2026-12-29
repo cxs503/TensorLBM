@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_theme-siteadapt-1229-2143-27_sme_f64_variants.py",
+    "tests/test_sme_f64_gemm.py",
+    "tests/test_theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.py"
+  ],
+  "returncode": 0,
+  "passed": 135,
+  "failed": 0,
+  "skipped": 8,
+  "warnings": 1,
+  "source_sha256": {
+    "benchmarks/theme-siteadapt-1229-2143-27_sme_f64_variants.py": "c7bad9e6487e028a87a48f4f43ea72dd0f0a2730f4f663c7272fcb58b3149135",
+    "tests/test_theme-siteadapt-1229-2143-27_sme_f64_variants.py": "36d501c8d1330c1c70e0cb6aa3db8277d74c4862f68d730878359b4a6b0755a2",
+    "docs/theme-siteadapt-1229-2143-27_sme_f64_variants_evidence.json": "57815090b4a3ef99eaeec97259c80775c3ce5dd8d874b737af315ccf7d5540ad",
+    "docs/theme-siteadapt-1229-2143-27_sme_f64_variants_evidence.md": "13d41cc931a552d6de9044a6fa8c94c9273e82e1cd45d352dc3f1736f6713fce"
+  },
+  "site_gate": {
+    "benchmarks/theme-siteadapt-1229-2143-27_sme_f64_variants.py": [],
+    "tests/test_theme-siteadapt-1229-2143-27_sme_f64_variants.py": [],
+    "docs/theme-siteadapt-1229-2143-27_sme_f64_variants_evidence.json": [],
+    "docs/theme-siteadapt-1229-2143-27_sme_f64_variants_evidence.md": []
+  }
+}
