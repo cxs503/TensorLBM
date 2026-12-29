@@ -1,0 +1,342 @@
+{
+  "schema": "suboff-acc/x97-mixed-basis-audit/v1",
+  "lane": "X97",
+  "reproducibility": {
+    "n_rows": 7,
+    "max_rel_diff": 0.0,
+    "bitwise": true,
+    "rows": [
+      {
+        "tag": "u_in_p1pct",
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11375713348388672,
+        "dCt_rel": -0.003999892153636414,
+        "rel_fx0": 0.0,
+        "rel_fx1": 0.0,
+        "rel_dCt": 0.0
+      },
+      {
+        "tag": "re_p10pct",
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11116433143615723,
+        "dCt_rel": -0.00713785297981935,
+        "rel_fx0": 0.0,
+        "rel_fx1": 0.0,
+        "rel_dCt": 0.0
+      },
+      {
+        "tag": "eps_m20pct",
+        "fx0": 0.11196351051330566,
+        "fx1": 0.07383894920349121,
+        "dCt_rel": -0.34050880626223096,
+        "rel_fx0": 0.0,
+        "rel_fx1": 0.0,
+        "rel_dCt": 0.0
+      },
+      {
+        "tag": "r_over_l_p1pct",
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11216878890991211,
+        "dCt_rel": -0.008290801568053735,
+        "rel_fx0": 0.0,
+        "rel_fx1": 0.0,
+        "rel_dCt": 0.0
+      },
+      {
+        "tag": "l_over_d_p1pct",
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11162376403808594,
+        "dCt_rel": -0.003034439288855238,
+        "rel_fx0": 0.0,
+        "rel_fx1": 0.0,
+        "rel_dCt": 0.0
+      },
+      {
+        "tag": "nose_len_p1pct",
+        "fx0": 0.11196351051330566,
+        "fx1": 0.1119532585144043,
+        "dCt_rel": -9.156553643558834e-05,
+        "rel_fx0": 0.0,
+        "rel_fx1": 0.0,
+        "rel_dCt": 0.0
+      },
+      {
+        "tag": "stern_len_p1pct",
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11194634437561035,
+        "dCt_rel": -0.0001533190377526659,
+        "rel_fx0": 0.0,
+        "rel_fx1": 0.0,
+        "rel_dCt": 0.0
+      }
+    ],
+    "ct0": 1.36797362619969,
+    "S0": 45.47013852742939
+  },
+  "decomposition": {
+    "n_rows": 7,
+    "max_sum_check": 0.0,
+    "rows": [
+      {
+        "tag": "u_in_p1pct",
+        "dparam_rel": 0.010000000000000056,
+        "norm_part": -0.019703950593079056,
+        "force_part": 0.015704058439442642,
+        "total": -0.003999892153636414,
+        "norm_elasticity": -1.9703950593078947,
+        "force_elasticity": 1.5704058439442554,
+        "total_elasticity": -0.3999892153636392,
+        "sum_check": 0.0
+      },
+      {
+        "tag": "re_p10pct",
+        "dparam_rel": 0.1,
+        "norm_part": 0.0,
+        "force_part": -0.00713785297981935,
+        "total": -0.00713785297981935,
+        "norm_elasticity": 0.0,
+        "force_elasticity": -0.0713785297981935,
+        "total_elasticity": -0.0713785297981935,
+        "sum_check": 0.0
+      },
+      {
+        "tag": "eps_m20pct",
+        "dparam_rel": -0.19999999999999996,
+        "norm_part": 0.0,
+        "force_part": -0.34050880626223096,
+        "total": -0.34050880626223096,
+        "norm_elasticity": -0.0,
+        "force_elasticity": 1.702544031311155,
+        "total_elasticity": 1.702544031311155,
+        "sum_check": 0.0
+      },
+      {
+        "tag": "r_over_l_p1pct",
+        "dparam_rel": 0.009999999999999995,
+        "norm_part": -0.010105713506859466,
+        "force_part": 0.001814911938805732,
+        "total": -0.008290801568053735,
+        "norm_elasticity": -1.010571350685947,
+        "force_elasticity": 0.18149119388057328,
+        "total_elasticity": -0.8290801568053738,
+        "sum_check": 0.0
+      },
+      {
+        "tag": "l_over_d_p1pct",
+        "dparam_rel": 0.010000000000000009,
+        "norm_part": 0.0,
+        "force_part": -0.003034439288855238,
+        "total": -0.003034439288855238,
+        "norm_elasticity": 0.0,
+        "force_elasticity": -0.3034439288855235,
+        "total_elasticity": -0.3034439288855235,
+        "sum_check": 0.0
+      },
+      {
+        "tag": "nose_len_p1pct",
+        "dparam_rel": 0.010000000000000009,
+        "norm_part": 0.0,
+        "force_part": -9.156553643558834e-05,
+        "total": -9.156553643558834e-05,
+        "norm_elasticity": 0.0,
+        "force_elasticity": -0.009156553643558826,
+        "total_elasticity": -0.009156553643558826,
+        "sum_check": 0.0
+      },
+      {
+        "tag": "stern_len_p1pct",
+        "dparam_rel": 0.010000000000000009,
+        "norm_part": 0.0,
+        "force_part": -0.0001533190377526659,
+        "total": -0.0001533190377526659,
+        "norm_elasticity": 0.0,
+        "force_elasticity": -0.015331903775266576,
+        "total_elasticity": -0.015331903775266576,
+        "sum_check": 0.0
+      }
+    ]
+  },
+  "mixed_basis": {
+    "n_duplicate_params": 5,
+    "duplicates": {
+      "u_in": [
+        {
+          "param": "u_in (inflow)",
+          "elasticity": -2.0,
+          "ct_impact_pct": 2.0,
+          "source": "analytic (exact)",
+          "basis": "partial"
+        },
+        {
+          "param": "u_in_p1pct",
+          "elasticity": -0.3999892153636392,
+          "ct_impact_pct": 0.3999892153636414,
+          "source": "flow micro-smoke (not stationary)",
+          "basis": "total"
+        }
+      ],
+      "r_over_l": [
+        {
+          "param": "r_over_l",
+          "elasticity": 1.0206059567202714,
+          "ct_impact_pct": 1.0206059567202714,
+          "source": "geometric FD",
+          "basis": "partial"
+        },
+        {
+          "param": "r_over_l_p1pct",
+          "elasticity": -0.8290801568053738,
+          "ct_impact_pct": 0.8290801568053735,
+          "source": "flow micro-smoke (not stationary)",
+          "basis": "total"
+        }
+      ],
+      "l_over_d": [
+        {
+          "param": "l_over_d_p1pct",
+          "elasticity": -0.3034439288855235,
+          "ct_impact_pct": 0.3034439288855238,
+          "source": "flow micro-smoke (not stationary)",
+          "basis": "total"
+        },
+        {
+          "param": "l_over_d_mult",
+          "elasticity": 0.0,
+          "ct_impact_pct": 0.0,
+          "source": "geometric FD",
+          "basis": "partial"
+        }
+      ],
+      "stern_len": [
+        {
+          "param": "stern_len_p1pct",
+          "elasticity": -0.015331903775266576,
+          "ct_impact_pct": 0.01533190377526659,
+          "source": "flow micro-smoke (not stationary)",
+          "basis": "total"
+        },
+        {
+          "param": "stern_len_mult",
+          "elasticity": 0.0,
+          "ct_impact_pct": 0.0,
+          "source": "geometric FD",
+          "basis": "partial"
+        }
+      ],
+      "nose_len": [
+        {
+          "param": "nose_len_p1pct",
+          "elasticity": -0.009156553643558826,
+          "ct_impact_pct": 0.009156553643558834,
+          "source": "flow micro-smoke (not stationary)",
+          "basis": "total"
+        },
+        {
+          "param": "nose_len_mult",
+          "elasticity": 0.0,
+          "ct_impact_pct": 0.0,
+          "source": "geometric FD",
+          "basis": "partial"
+        }
+      ]
+    },
+    "n_entries": 13
+  },
+  "consistent_ranking": {
+    "ranking": [
+      {
+        "param": "eps_m20pct",
+        "elasticity": 1.702544031311155,
+        "dparam_rel": 0.19999999999999996,
+        "ct_impact_pct": 34.0508806262231,
+        "source": "flow micro-smoke (not stationary)",
+        "basis": "total"
+      },
+      {
+        "param": "r_over_l_p1pct",
+        "elasticity": -0.8290801568053738,
+        "dparam_rel": 0.009999999999999995,
+        "ct_impact_pct": 0.8290801568053735,
+        "source": "flow micro-smoke (not stationary)",
+        "basis": "total"
+      },
+      {
+        "param": "re_p10pct",
+        "elasticity": -0.0713785297981935,
+        "dparam_rel": 0.1,
+        "ct_impact_pct": 0.713785297981935,
+        "source": "flow micro-smoke (not stationary)",
+        "basis": "total"
+      },
+      {
+        "param": "u_in_p1pct",
+        "elasticity": -0.3999892153636392,
+        "dparam_rel": 0.010000000000000056,
+        "ct_impact_pct": 0.3999892153636414,
+        "source": "flow micro-smoke (not stationary)",
+        "basis": "total"
+      },
+      {
+        "param": "l_over_d_p1pct",
+        "elasticity": -0.3034439288855235,
+        "dparam_rel": 0.010000000000000009,
+        "ct_impact_pct": 0.3034439288855238,
+        "source": "flow micro-smoke (not stationary)",
+        "basis": "total"
+      },
+      {
+        "param": "S (wetted area)",
+        "elasticity": -1.0,
+        "dparam_rel": 0.0008,
+        "ct_impact_pct": 0.08,
+        "source": "analytic (exact)",
+        "basis": "partial"
+      },
+      {
+        "param": "stern_len_p1pct",
+        "elasticity": -0.015331903775266576,
+        "dparam_rel": 0.010000000000000009,
+        "ct_impact_pct": 0.01533190377526659,
+        "source": "flow micro-smoke (not stationary)",
+        "basis": "total"
+      },
+      {
+        "param": "nose_len_p1pct",
+        "elasticity": -0.009156553643558826,
+        "dparam_rel": 0.010000000000000009,
+        "ct_impact_pct": 0.009156553643558834,
+        "source": "flow micro-smoke (not stationary)",
+        "basis": "total"
+      }
+    ]
+  },
+  "step_count_dependence": {
+    "x12_steps": 400,
+    "x12_u_in_total_elasticity": -0.3999892153636392,
+    "x12_u_in_dCt_rel": -0.003999892153636414,
+    "x56_steps": 60,
+    "x56_u_in_central_log_elasticity_mean": -0.9332453651484509,
+    "x56_u_in_central_log_elasticity_min": -0.946634836486886,
+    "x56_u_in_central_log_elasticity_max": -0.9219723418882997,
+    "ratio_abs": 2.333176319016543,
+    "note": "different elasticity definitions (one-sided vs central-log) and different step counts (400 vs 60); indicative of transient-regime non-robustness, not an exact comparison"
+  },
+  "eps_window_check": {
+    "steps": 800,
+    "eps0": 0.5,
+    "eps1": 0.4,
+    "fx0": 0.1048738161722819,
+    "fx1": 0.0701142152150472,
+    "dF_rel": -0.3314421294647391,
+    "dCt_rel": -0.3314421294647391,
+    "elasticity": 1.6572106473236954,
+    "x12_400_dF_rel": -0.3405088062622309,
+    "x12_400_dCt_rel": -0.34050880626223096,
+    "x12_400_elasticity": 1.702544031311155,
+    "dF_ratio": 0.9733731503246075,
+    "dCt_ratio": 0.9733731503246073,
+    "stationary": "not_stationary",
+    "note": "800 steps = 4 flow-throughs at L=12; still not stationary (protocol requires >=5)"
+  },
+  "wall_s": 85.0
+}
