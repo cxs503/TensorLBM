@@ -1,0 +1,122 @@
+{
+  "case": {
+    "L": 12,
+    "steps": 4,
+    "threads": 1,
+    "warm": 1
+  },
+  "fx_tolerance": 1e-05,
+  "max_relative_fx_deviation": 7.104800784353902e-07,
+  "passed": true,
+  "runs": [
+    {
+      "command": [
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--mode",
+        "fullnode",
+        "--L",
+        "12",
+        "--steps",
+        "4",
+        "--warm",
+        "1",
+        "--pin",
+        "none",
+        "--threads",
+        "1",
+        "--init",
+        "uniform",
+        "--log-every",
+        "1",
+        "--n-nodes",
+        "1",
+        "--p-local",
+        "1"
+      ],
+      "expected_ranks": 1,
+      "expected_steps": 4,
+      "finite_all": true,
+      "n_fx": 4,
+      "n_sres": 1,
+      "name": "one_rank",
+      "ranks": [
+        {
+          "finite": true,
+          "hi_kind": "none",
+          "lo_kind": "none",
+          "local_rank": 0,
+          "node": 0,
+          "nzl": 25,
+          "rank": 0,
+          "steps_done": 4,
+          "z0": 0
+        }
+      ],
+      "returncode": 0,
+      "steps_complete": true
+    },
+    {
+      "command": [
+        "--standalone",
+        "--nproc_per_node",
+        "2",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--mode",
+        "fullnode",
+        "--L",
+        "12",
+        "--steps",
+        "4",
+        "--warm",
+        "1",
+        "--pin",
+        "none",
+        "--threads",
+        "1",
+        "--init",
+        "uniform",
+        "--log-every",
+        "1",
+        "--n-nodes",
+        "2",
+        "--p-local",
+        "1"
+      ],
+      "expected_ranks": 2,
+      "expected_steps": 4,
+      "finite_all": true,
+      "n_fx": 4,
+      "n_sres": 2,
+      "name": "two_rank",
+      "ranks": [
+        {
+          "finite": true,
+          "hi_kind": "gloo",
+          "lo_kind": "gloo",
+          "local_rank": 0,
+          "node": 1,
+          "nzl": 12,
+          "rank": 1,
+          "steps_done": 4,
+          "z0": 13
+        },
+        {
+          "finite": true,
+          "hi_kind": "gloo",
+          "lo_kind": "gloo",
+          "local_rank": 0,
+          "node": 0,
+          "nzl": 13,
+          "rank": 0,
+          "steps_done": 4,
+          "z0": 0
+        }
+      ],
+      "returncode": 0,
+      "steps_complete": true
+    }
+  ],
+  "schema": "multinode-smoke/v1"
+}

@@ -1,0 +1,198 @@
+{
+  "limitations": [
+    "A queue timeout does not establish that the request shape was invalid.",
+    "CPU counts are compared only with records that also report a memory observation.",
+    "Missing scheduler rank counts remain unknown; the two assessments are explicit scenarios, not inferred facts."
+  ],
+  "records": [
+    {
+      "batch": "slow",
+      "classification": "measured",
+      "cpus_per_node": 296,
+      "error": null,
+      "job_id": "mnr3a_17",
+      "memtotal_gb": 592,
+      "node_hours_delta": 3.333333333332966e-05,
+      "nodes": 2,
+      "outcome": null,
+      "rc": 0,
+      "recomputed_node_hours": 0.5381666666666667,
+      "reported_node_hours": 0.5382,
+      "sources": [
+        "rung_2n_slow_mnr3a17.json"
+      ],
+      "sres_present": null,
+      "steps_done": 2000,
+      "waited_s": 935.4,
+      "wall_s": 968.7
+    },
+    {
+      "batch": "fast",
+      "classification": "execution_failure",
+      "cpus_per_node": 256,
+      "error": null,
+      "job_id": "mnr3a_4",
+      "memtotal_gb": 525,
+      "node_hours_delta": 0.024705555555555554,
+      "nodes": 1,
+      "outcome": null,
+      "rc": 255,
+      "recomputed_node_hours": 0.024694444444444446,
+      "reported_node_hours": 0.0494,
+      "sources": [
+        "rung_1n_fast_mnr3a4.json"
+      ],
+      "sres_present": null,
+      "steps_done": null,
+      "waited_s": 61.1,
+      "wall_s": 88.9
+    },
+    {
+      "batch": "fast",
+      "classification": "placement_failure",
+      "cpus_per_node": 592,
+      "error": "scheduler errors: fail to schedule resource, all resources can not match the requirement from this job step, required count: 16, total count:1 (sys_exit 10001)",
+      "job_id": "mnsc2_1n",
+      "memtotal_gb": 501,
+      "node_hours_delta": 0.0,
+      "nodes": 1,
+      "outcome": "failed_no_measurement",
+      "rc": 255,
+      "recomputed_node_hours": 0.0315,
+      "reported_node_hours": 0.0315,
+      "sources": [
+        "attempt_1n_mnsc2_1n.json"
+      ],
+      "sres_present": null,
+      "steps_done": null,
+      "waited_s": 62.2,
+      "wall_s": 113.4
+    },
+    {
+      "batch": "unknown",
+      "classification": "queue_timeout",
+      "cpus_per_node": 592,
+      "error": "the scheduler did not start the job within the asynchronous wait budget; the job was cancelled before producing solver output",
+      "job_id": "mnsc3_1n",
+      "memtotal_gb": null,
+      "node_hours_delta": 4.4444444444513564e-05,
+      "nodes": 1,
+      "outcome": "queue_timeout_no_measurement",
+      "rc": null,
+      "recomputed_node_hours": 1.6620555555555554,
+      "reported_node_hours": 1.6621,
+      "sources": [
+        "attempt_mnsc3_1n_queue_timeout.json",
+        "ladder_summary.json",
+        "submission_ledger.json"
+      ],
+      "sres_present": false,
+      "steps_done": 0,
+      "waited_s": 5983.4,
+      "wall_s": 5983.4
+    },
+    {
+      "batch": "unknown",
+      "classification": "queue_timeout",
+      "cpus_per_node": 592,
+      "error": "the scheduler did not start the job within the asynchronous wait budget; the job was cancelled before producing solver output",
+      "job_id": "mnsc3_2n",
+      "memtotal_gb": null,
+      "node_hours_delta": -5.555555555547542e-05,
+      "nodes": 2,
+      "outcome": "queue_timeout_no_measurement",
+      "rc": null,
+      "recomputed_node_hours": 3.3195555555555556,
+      "reported_node_hours": 3.3195,
+      "sources": [
+        "attempt_mnsc3_2n_queue_timeout.json",
+        "ladder_summary.json",
+        "submission_ledger.json"
+      ],
+      "sres_present": false,
+      "steps_done": 0,
+      "waited_s": 5975.2,
+      "wall_s": 5975.2
+    },
+    {
+      "batch": "unknown",
+      "classification": "queue_timeout",
+      "cpus_per_node": 592,
+      "error": "the scheduler did not start the job within the asynchronous wait budget; the job was cancelled before producing solver output",
+      "job_id": "mnsc3_4n",
+      "memtotal_gb": null,
+      "node_hours_delta": 0.0,
+      "nodes": 4,
+      "outcome": "queue_timeout_no_measurement",
+      "rc": null,
+      "recomputed_node_hours": 6.648,
+      "reported_node_hours": 6.648,
+      "sources": [
+        "attempt_mnsc3_4n_queue_timeout.json",
+        "ladder_summary.json",
+        "submission_ledger.json"
+      ],
+      "sres_present": false,
+      "steps_done": 0,
+      "waited_s": 5983.2,
+      "wall_s": 5983.2
+    }
+  ],
+  "request_assessments": [
+    {
+      "cpus_per_node": 592,
+      "full_node_cpus": 592,
+      "nodes": 2,
+      "placement_risk": "low",
+      "reason": "one scheduler rank per node on a whole-node request",
+      "request_class": "whole_node",
+      "scheduler_ranks_per_node": 1
+    },
+    {
+      "cpus_per_node": 256,
+      "full_node_cpus": 592,
+      "nodes": 1,
+      "placement_risk": "high",
+      "reason": "multiple scheduler ranks per node on a partial-node request",
+      "request_class": "partial_node",
+      "scheduler_ranks_per_node": 16
+    }
+  ],
+  "request_comparisons": [
+    {
+      "observed_cpus_per_node": 256,
+      "ratio": 2.3125,
+      "requested_cpus_per_node": 592
+    },
+    {
+      "observed_cpus_per_node": 296,
+      "ratio": 2.0,
+      "requested_cpus_per_node": 592
+    }
+  ],
+  "schema": "multinode-request-audit/v1",
+  "summary": {
+    "classification_counts": {
+      "execution_failure": 1,
+      "measured": 1,
+      "placement_failure": 1,
+      "queue_timeout": 3
+    },
+    "n_unique_jobs": 6,
+    "observed_cpus_per_node": [
+      256,
+      296
+    ],
+    "placement_failure_jobs": [
+      "mnsc2_1n"
+    ],
+    "queue_timeout_jobs": [
+      "mnsc3_1n",
+      "mnsc3_2n",
+      "mnsc3_4n"
+    ],
+    "requested_cpus_per_node": [
+      592
+    ]
+  }
+}
