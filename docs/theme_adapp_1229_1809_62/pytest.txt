@@ -1,0 +1,26 @@
+Test evidence for the independent audit of the merged WMLES implicit u_tau change.
+
+Command
+    PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_1809_62_wall_law_audit.py -p no:cacheprovider
+
+Execution
+    One staged copy of this work tree on a CPU runner (4 cores requested), exit code 0.
+
+Output
+    ...............xx                                                        [100%]
+    ============================== collection-ignore ===============================
+    none (every test file under tests/ is collectable here)
+    15 passed, 2 xfailed in 25.13s
+
+The two xfailed tests are the invariants that findings F1 and F4 violate; they are
+expected to fail until those findings are fixed and to pass afterwards.
+
+The same test functions were also executed inside the authoring container through a
+direct Python driver that imports this module and calls each test function with the
+fixtures resolved in process: 15 passed, 2 failed as expected, 0 unexpected failures.
+
+Audit tool runs that produced the committed evidence (each block is resumable):
+    PYTHONPATH=src python3 tools/theme_adapp_1229_1809_62_wall_law_audit.py --blocks claims
+    PYTHONPATH=src python3 tools/theme_adapp_1229_1809_62_wall_law_audit.py --blocks regression_matrix,zero_velocity,iterations_knob,production_autograd,validity_scope,spalding_saturation,input_probes
+    PYTHONPATH=src python3 tools/theme_adapp_1229_1809_62_wall_law_audit.py --blocks new_directions,fd_step_scan,fp32_location
+    PYTHONPATH=src python3 tools/theme_adapp_1229_1809_62_wall_law_audit.py --render-only
