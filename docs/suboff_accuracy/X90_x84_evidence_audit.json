@@ -1,0 +1,276 @@
+{
+  "schema": "x90.x84_evidence_audit.v1",
+  "scope": {
+    "solver_recomputation": true,
+    "remote_run": false,
+    "suboff_ct_claim": false,
+    "stationarity": "not_applicable_no_force_history",
+    "description": "Exact evidence-contract audit of the X84 periodic micro-field conservation report; no hull or experimental accuracy claim."
+  },
+  "artifact": {
+    "path": "docs/suboff_accuracy/X84_nested_global_conservation.json",
+    "sha256": "fc50549353bea8ccbc6ded236184b991fd46704a394ef5251f59527a4290a5db",
+    "canonical_sha256": "3249539bc8bb84b037b51684ce061703b7d2e0bc8f66cff06c70741b63d20a46"
+  },
+  "source_sha256": {
+    "tools/suboff_accuracy/x84_nested_global_conservation.py": "600068a5834298d74e543b90f975721b91c76e01465b4971cfc76100e81a9778",
+    "src/tensorlbm/static_block_amr.py": "7805795eec51780c8a466e5459b9c65a8d8c13fd0b4f26cb231cd4f88dca77b8",
+    "src/tensorlbm/d3q27.py": "cc50e8dc24279ccbe85efd15670ad542ed2ff2dcc8ec8aa3f56fedde3aa84808",
+    "src/tensorlbm/refinement.py": "22c857bb8bab65c8076ce5e7fad3addf1d285d4a7e627a7ded5542c1017a1aee",
+    "tools/suboff_accuracy/x90_x84_evidence_audit.py": "4fc854a965ac17983dbff84265c994af4e28eec20ff1e35e3249674ba0125a47"
+  },
+  "recomputed": {
+    "workers": 1,
+    "normalized_fields": [
+      "parameters.workers"
+    ],
+    "canonical_sha256": "3249539bc8bb84b037b51684ce061703b7d2e0bc8f66cff06c70741b63d20a46",
+    "summary": {
+      "n_cases": 8,
+      "n_pass": 8,
+      "overall_pass": true,
+      "worst_float64_relative_drift": 1.5225367850233624e-13,
+      "worst_float32_relative_drift": 2.5705290886821993e-06,
+      "minimum_population": 0.0041463919915258884
+    }
+  },
+  "baseline": {
+    "valid": true,
+    "exact_match": true,
+    "errors": []
+  },
+  "mutations": [
+    {
+      "mutation": "schema",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.schema: expected X84 v1 schema"
+    },
+    {
+      "mutation": "solver_scope",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.scope: does not match the frozen no-C_T micro-run scope"
+    },
+    {
+      "mutation": "ct_scope",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.scope: does not match the frozen no-C_T micro-run scope"
+    },
+    {
+      "mutation": "steps",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.parameters: does not match the frozen 8-case configuration"
+    },
+    {
+      "mutation": "workers",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.parameters: does not match the frozen 8-case configuration"
+    },
+    {
+      "mutation": "dtype_threshold",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.parameters: does not match the frozen 8-case configuration"
+    },
+    {
+      "mutation": "control_mass",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.negative_control: does not match independent reconstruction"
+    },
+    {
+      "mutation": "control_momentum",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.negative_control: does not match independent reconstruction"
+    },
+    {
+      "mutation": "control_mass_only_gate",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.negative_control: does not match independent reconstruction"
+    },
+    {
+      "mutation": "control_momentum_gate",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.negative_control: does not match independent reconstruction"
+    },
+    {
+      "mutation": "case_count",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.summary: inconsistent with case and negative-control fields"
+    },
+    {
+      "mutation": "pass_count",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.summary: inconsistent with case and negative-control fields"
+    },
+    {
+      "mutation": "overall_pass",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.summary: inconsistent with case and negative-control fields"
+    },
+    {
+      "mutation": "worst_drift",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.summary: inconsistent with case and negative-control fields"
+    },
+    {
+      "mutation": "case_order",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.cases[0].dtype: expected float64"
+    },
+    {
+      "mutation": "case_levels",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.cases[0].levels: expected 1"
+    },
+    {
+      "mutation": "case_dtype",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.cases[0].dtype: expected float64"
+    },
+    {
+      "mutation": "case_pass",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.cases[0].pass: inconsistent with finite/positive/drift gate"
+    },
+    {
+      "mutation": "case_mass_drift",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.cases[0].max_relative_drift.mass: not per-step maximum"
+    },
+    {
+      "mutation": "per_step_mass",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "exact recomputation mismatch: $.cases[0].per_step[0].moments.mass: 0.0 != 517.6219403638481"
+    },
+    {
+      "mutation": "per_step_momentum_drift",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.cases[0].max_relative_drift.px: not per-step maximum"
+    },
+    {
+      "mutation": "per_step_ledger",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "exact recomputation mismatch: $.cases[0].per_step[0].ledger_residual_max_abs.mass: 1.0 != 2.9410635642916454e-16"
+    },
+    {
+      "mutation": "minimum_population",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.cases[0].minimum_population: expected positive number"
+    },
+    {
+      "mutation": "finite_flag",
+      "changed": true,
+      "crashed": false,
+      "crash_type": null,
+      "rejected": true,
+      "pass": true,
+      "first_error": "$.cases[0].finite: inconsistent with per-step finite flags"
+    }
+  ],
+  "summary": {
+    "n_cases": 8,
+    "steps_per_case": 20,
+    "n_mutations": 24,
+    "n_rejected": 24,
+    "n_accepted": 0,
+    "n_crashes": 0,
+    "n_pass": 24,
+    "overall_pass": true
+  },
+  "independence_limitations": [
+    "The audit recomputes with the current X84 tool and runtime sources; source hashes are recorded for traceability.",
+    "Numerical recomputation is serial for determinism; the artifact's worker count is validated against the frozen contract and normalized only for field-wise comparison.",
+    "Equality is intentionally strict for this versioned v1 artifact and may require regeneration after legitimate source changes.",
+    "This verifies evidence integrity and reproducibility, not SUBOFF physical accuracy or stationarity."
+  ]
+}

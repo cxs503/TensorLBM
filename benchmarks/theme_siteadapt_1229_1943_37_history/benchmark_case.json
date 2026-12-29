@@ -1,0 +1,31 @@
+{
+  "scope": "Historical semantic reproducibility audit and execution receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme-siteadapt-1229-1943-37_repro_semantic_audit.py",
+    "tests/test_theme_siteadapt_1229_1943_37_repro_semantics.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme-siteadapt-1229-1943-37_repro_semantic_audit.md",
+    "docs/architecture/migrations/concurrent-benchmark-evidence-and-layout-2026-12-30.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1229-1943-37/audit_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-1943-37/audit_run.txt",
+    "docs/evidence/theme-siteadapt-1229-1943-37/pytest.txt",
+    "docs/evidence/theme-siteadapt-1229-1943-37/pytest_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-1943-37/related_tests.txt",
+    "docs/evidence/theme-siteadapt-1229-1943-37/related_tests_rc.txt",
+    "docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.md",
+    "docs/evidence/theme-siteadapt-1229-1943-37/site_gate.json",
+    "docs/evidence/theme-siteadapt-1229-1943-37/summary.json",
+    "docs/evidence/theme-siteadapt-1229-1943-37/validation.txt"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "suboff-accuracy/x86/verification/v1",
+  "commands": [
+    {
+      "name": "x86_pytest",
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x86_test_stationarity_contract.py",
+      "exit_code": 0,
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "combined_x59_x86_pytest",
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x59_test_stationarity_gate.py tools/suboff_accuracy/x86_test_stationarity_contract.py",
+      "exit_code": 0,
+      "passed": 111,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "x86_selftest",
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x86_stationarity_contract.py --selftest",
+      "exit_code": 0,
+      "passed": null,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "x86_evidence_check",
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x86_stationarity_contract.py --check",
+      "exit_code": 0,
+      "passed": null,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "passed": null,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "full_suboff_suite_timeout",
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/*test*.py",
+      "exit_code": -9,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "timed_out_seconds": 120,
+      "note": "Process group terminated by the command time limit after one failure was printed; no final pytest summary was produced."
+    },
+    {
+      "name": "full_suboff_first_failure",
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/*test*.py -x",
+      "exit_code": 1,
+      "passed": 8,
+      "failed": 1,
+      "skipped": 0,
+      "failing_node": "tools/suboff_accuracy/chh8_test_recompute.py::test_production_fast_path_has_two_direct_mm_and_no_dispatch",
+      "note": "Pre-existing CH-H8 source-shape expectation; src/tensorlbm/suboff_fast_cpu.py has no worktree diff."
+    }
+  ],
+  "strict_site_scans": [
+    {
+      "path": "tools/suboff_accuracy/x86_stationarity_contract.py",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x86_test_stationarity_contract.py",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X86_prereg.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X86_stationarity_contract.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X86_stationarity_contract.md",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X86_review.md",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X86_verification.json",
+      "findings": []
+    }
+  ],
+  "all_commands_passed": false,
+  "all_site_scans_clean": true,
+  "targeted_commands_passed": true
+}

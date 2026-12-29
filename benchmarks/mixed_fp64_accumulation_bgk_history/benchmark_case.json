@@ -5,13 +5,20 @@
   },
   "source": [
     "benchmarks/theme_siteadapt_1229_1538_44_mixed_fp64acc.py",
-    "tests/test_theme_siteadapt_1229_1538_44_mixed_fp64acc.py"
+    "tests/test_theme_siteadapt_1229_1538_44_mixed_fp64acc.py",
+    "tools/theme_siteadapt_1229_2020_69_t07_evidence_audit.py",
+    "tests/test_theme_siteadapt_1229_2020_69_t07_evidence_audit.py"
   ],
   "config": [],
-  "documentation": [],
+  "documentation": [
+    "docs/evidence/theme_siteadapt_1229_2020_69/audit.md",
+    "docs/architecture/migrations/concurrent-benchmark-evidence-and-layout-2026-12-30.json"
+  ],
   "reference_files": [],
   "results": [
     "docs/evidence/theme_siteadapt_1229_1538_44/evidence.json"
   ],
-  "evidence": []
+  "evidence": [
+    "docs/evidence/theme_siteadapt_1229_2020_69/audit.json"
+  ]
 }

@@ -1,0 +1,48 @@
+{
+  "schema": "siteadapt-t14-repro-semantic-audit-summary/1",
+  "baseline_commit": "d3f68523c5e3bf26ff8f7221a66bc962ebb64ecb",
+  "current_commit": "331adee42b75b69a4450fb6686af31b67b3115ee",
+  "history_passed": 4,
+  "history_total": 4,
+  "baseline_false_passes": 6,
+  "current_rejected": 6,
+  "mutation_total": 6,
+  "current_crashes": 0,
+  "pytest_passed": 80,
+  "related_pytest_passed": 62,
+  "site_gate": "[]",
+  "remote_jobs": 0,
+  "wall_seconds_approx": 150,
+  "disposition": "pending independent review",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme_siteadapt_1229_1943_37_repro_semantics.py tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py",
+      "rc": 0,
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tests/test_siteadapt_node_class.py tests/test_theme_siteadapt_1229_1625_84_ledger_closure_audit.py tests/test_theme-siteadapt-1229-1651-07_multinode_request_audit.py",
+      "rc": 0,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "python3 tools/theme-siteadapt-1229-1943-37_repro_semantic_audit.py --out docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.json --md docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.md",
+      "rc": 0,
+      "baseline_false_passes": 6,
+      "current_rejected": 6,
+      "current_crashes": 0
+    }
+  ],
+  "checks_not_run": [
+    "remote mixed-compute workload",
+    "independent drag-history recomputation",
+    "full repository test suite"
+  ],
+  "independence_limitations": [
+    "implemented and tested by the same execution agent; independent review pending"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "all_match": true,
+  "counts": {
+    "gitlinks": 0,
+    "large_tracked": 2,
+    "missing_worktree_files": 0,
+    "nested_checkouts": 2,
+    "path_anomalies": 0,
+    "snapshot_paths": 8,
+    "symlinks": 0,
+    "tracked_entries": 22618,
+    "tracked_ignored": 247,
+    "unique_tracked_paths": 22618,
+    "unmerged_entries": 0
+  },
+  "max_bytes": 5242880,
+  "method": "independent subprocess pass over git ls-files -z --stage, git check-ignore -z --no-index --stdin, and os.lstat",
+  "mismatches": {},
+  "schema_version": 1,
+  "source_commit": "14944b1f6a62d7c0b681a16211df0b023a9bb0e5"
+}

@@ -1,0 +1,2310 @@
+{
+  "schema": "suboff-acc/x91-phase-audit/v1",
+  "lane": "X91",
+  "task_key": "theme-suboff-1229-2020-68",
+  "reviewed_x01_commit": "1202951e13c29b5898c745b9d7f9e5aa2e1f2edb",
+  "source": {
+    "path": "docs/suboff_accuracy/X01_geometry_fidelity.json",
+    "sha256": "3f12845372adc1555c990e5a8bf780155892558397d324806f9d94df17917112",
+    "tool_path": "tools/suboff_accuracy/x01_geometry_fidelity.py",
+    "tool_sha256": "dd508addd84cc7fba6526fb07a446f7cc1f6697dcf28063ec23ddb80c8e947cc"
+  },
+  "method": {
+    "phase_values": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875
+    ],
+    "grid_lengths": [
+      40.0,
+      120.0
+    ],
+    "replay_lengths": [
+      40.0,
+      120.0,
+      240.0
+    ],
+    "baseline_phase": [
+      0.25,
+      0.25
+    ],
+    "metrics": [
+      "volume_ratio",
+      "midbody_radius_ratio",
+      "area_proj_ratio",
+      "area_face_ratio"
+    ],
+    "archive_metrics": [
+      "volume_ratio",
+      "midbody_radius_ratio",
+      "area_proj_ratio"
+    ],
+    "counterexample_min_count": 2,
+    "improvement_min": 0.001,
+    "reproduction_tolerance": 1e-12,
+    "mask_path": "production build_suboff_mask bare-hull path",
+    "analytic_reference": "X01 archived analytic area and volume; shared profile_ft slope"
+  },
+  "independence_limitations": [
+    "Same implementing agent; no second model or external reviewer has repeated this audit.",
+    "Production mask construction and analytic normal are shared with X01; face enumeration and phase analysis are independent.",
+    "No solver, force, C_T, stationarity, grid-convergence, or experimental-accuracy claim is made."
+  ],
+  "archive_replay": [
+    {
+      "length_lu": 40.0,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 629,
+      "volume_ratio": 1.1605114710052908,
+      "midbody_radius_ratio": 1.1078616711433082,
+      "area_proj_ratio": 1.0998992334885567,
+      "area_face_ratio": 1.4211524751734796,
+      "faces_lateral": 676,
+      "faces_axial": 42
+    },
+    {
+      "length_lu": 40.0,
+      "offset_y": 0.25,
+      "offset_z": 0.25,
+      "cells": 538,
+      "volume_ratio": 0.9926155348185159,
+      "midbody_radius_ratio": 0.996782375842714,
+      "area_proj_ratio": 1.0464746575975108,
+      "area_face_ratio": 1.3736487712679595,
+      "faces_lateral": 660,
+      "faces_axial": 34
+    },
+    {
+      "length_lu": 40.0,
+      "offset_y": 0.5,
+      "offset_z": 0.5,
+      "cells": 516,
+      "volume_ratio": 0.9520253084876472,
+      "midbody_radius_ratio": 0.9670209462008544,
+      "area_proj_ratio": 0.8517987857220234,
+      "area_face_ratio": 1.155923461700992,
+      "faces_lateral": 552,
+      "faces_axial": 32
+    },
+    {
+      "length_lu": 40.0,
+      "offset_y": 0.75,
+      "offset_z": 0.75,
+      "cells": 538,
+      "volume_ratio": 0.9926155348185159,
+      "midbody_radius_ratio": 0.996782375842714,
+      "area_proj_ratio": 1.0464746575975108,
+      "area_face_ratio": 1.3736487712679595,
+      "faces_lateral": 660,
+      "faces_axial": 34
+    },
+    {
+      "length_lu": 120.0,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14269,
+      "volume_ratio": 0.9750537702275506,
+      "midbody_radius_ratio": 0.9836662467816796,
+      "area_proj_ratio": 1.0515532009935826,
+      "area_face_ratio": 1.370129978386069,
+      "faces_lateral": 5932,
+      "faces_axial": 298
+    },
+    {
+      "length_lu": 120.0,
+      "offset_y": 0.25,
+      "offset_z": 0.25,
+      "cells": 14642,
+      "volume_ratio": 1.0005422456844766,
+      "midbody_radius_ratio": 1.000034529265824,
+      "area_proj_ratio": 0.997646792445285,
+      "area_face_ratio": 1.3248255200317303,
+      "faces_lateral": 5716,
+      "faces_axial": 308
+    },
+    {
+      "length_lu": 120.0,
+      "offset_y": 0.5,
+      "offset_z": 0.5,
+      "cells": 14780,
+      "volume_ratio": 1.0099722982663955,
+      "midbody_radius_ratio": 1.006507312238943,
+      "area_proj_ratio": 0.9948698301140596,
+      "area_face_ratio": 1.3248255200317303,
+      "faces_lateral": 5712,
+      "faces_axial": 312
+    },
+    {
+      "length_lu": 120.0,
+      "offset_y": 0.75,
+      "offset_z": 0.75,
+      "cells": 14642,
+      "volume_ratio": 1.0005422456844766,
+      "midbody_radius_ratio": 1.000034529265824,
+      "area_proj_ratio": 0.997646792445285,
+      "area_face_ratio": 1.3248255200317303,
+      "faces_lateral": 5716,
+      "faces_axial": 308
+    },
+    {
+      "length_lu": 240.0,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116629,
+      "volume_ratio": 0.9962115965368018,
+      "midbody_radius_ratio": 0.9975964081350553,
+      "area_proj_ratio": 1.0262195660350681,
+      "area_face_ratio": 1.3497869570376402,
+      "faces_lateral": 23324,
+      "faces_axial": 1226
+    },
+    {
+      "length_lu": 240.0,
+      "offset_y": 0.25,
+      "offset_z": 0.25,
+      "cells": 117348,
+      "volume_ratio": 1.0023530891150625,
+      "midbody_radius_ratio": 1.001656646356701,
+      "area_proj_ratio": 0.9996128411283053,
+      "area_face_ratio": 1.3263649919175573,
+      "faces_lateral": 22888,
+      "faces_axial": 1236
+    },
+    {
+      "length_lu": 240.0,
+      "offset_y": 0.5,
+      "offset_z": 0.5,
+      "cells": 117152,
+      "volume_ratio": 1.0006789131132001,
+      "midbody_radius_ratio": 1.0000345292658237,
+      "area_proj_ratio": 0.9984632639553733,
+      "area_face_ratio": 1.326145067362439,
+      "faces_lateral": 22888,
+      "faces_axial": 1232
+    },
+    {
+      "length_lu": 240.0,
+      "offset_y": 0.75,
+      "offset_z": 0.75,
+      "cells": 117348,
+      "volume_ratio": 1.0023530891150625,
+      "midbody_radius_ratio": 1.001656646356701,
+      "area_proj_ratio": 0.9996128411283053,
+      "area_face_ratio": 1.3263649919175573,
+      "faces_lateral": 22888,
+      "faces_axial": 1236
+    }
+  ],
+  "archive_replay_differences": [
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "volume_ratio",
+      "archived": 1.1605114710052908,
+      "measured": 1.1605114710052908,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 1.1078616711433082,
+      "measured": 1.1078616711433082,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 1.0998992334885567,
+      "measured": 1.0998992334885567,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "volume_ratio",
+      "archived": 0.9926155348185159,
+      "measured": 0.9926155348185159,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 0.996782375842714,
+      "measured": 0.996782375842714,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 1.0464746575975108,
+      "measured": 1.0464746575975108,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "volume_ratio",
+      "archived": 0.9520253084876472,
+      "measured": 0.9520253084876472,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 0.9670209462008544,
+      "measured": 0.9670209462008544,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 0.8517987857220234,
+      "measured": 0.8517987857220234,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "volume_ratio",
+      "archived": 0.9926155348185159,
+      "measured": 0.9926155348185159,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 0.996782375842714,
+      "measured": 0.996782375842714,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 1.0464746575975108,
+      "measured": 1.0464746575975108,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "volume_ratio",
+      "archived": 0.9750537702275506,
+      "measured": 0.9750537702275506,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 0.9836662467816796,
+      "measured": 0.9836662467816796,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 1.0515532009935826,
+      "measured": 1.0515532009935826,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "volume_ratio",
+      "archived": 1.0005422456844766,
+      "measured": 1.0005422456844766,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 1.000034529265824,
+      "measured": 1.000034529265824,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 0.997646792445285,
+      "measured": 0.997646792445285,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "volume_ratio",
+      "archived": 1.0099722982663955,
+      "measured": 1.0099722982663955,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 1.006507312238943,
+      "measured": 1.006507312238943,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 0.9948698301140596,
+      "measured": 0.9948698301140596,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "volume_ratio",
+      "archived": 1.0005422456844766,
+      "measured": 1.0005422456844766,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 1.000034529265824,
+      "measured": 1.000034529265824,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 0.997646792445285,
+      "measured": 0.997646792445285,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "volume_ratio",
+      "archived": 0.9962115965368018,
+      "measured": 0.9962115965368018,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 0.9975964081350553,
+      "measured": 0.9975964081350553,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.0,
+        0.0
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 1.0262195660350681,
+      "measured": 1.0262195660350681,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "volume_ratio",
+      "archived": 1.0023530891150625,
+      "measured": 1.0023530891150625,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 1.001656646356701,
+      "measured": 1.001656646356701,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.25,
+        0.25
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 0.9996128411283053,
+      "measured": 0.9996128411283053,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "volume_ratio",
+      "archived": 1.0006789131132001,
+      "measured": 1.0006789131132001,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 1.0000345292658237,
+      "measured": 1.0000345292658237,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.5,
+        0.5
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 0.9984632639553733,
+      "measured": 0.9984632639553733,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "volume_ratio",
+      "archived": 1.0023530891150625,
+      "measured": 1.0023530891150625,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "midbody_radius_ratio",
+      "archived": 1.001656646356701,
+      "measured": 1.001656646356701,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "phase": [
+        0.75,
+        0.75
+      ],
+      "metric": "area_proj_ratio",
+      "archived": 0.9996128411283053,
+      "measured": 0.9996128411283053,
+      "relative_difference": 0.0
+    }
+  ],
+  "max_archive_relative_difference": 0.0,
+  "phase_grids": {
+    "L40": [
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.0,
+        "offset_z": 0.0,
+        "cells": 629,
+        "volume_ratio": 1.1605114710052908,
+        "midbody_radius_ratio": 1.1078616711433082,
+        "area_proj_ratio": 1.0998992334885567,
+        "area_face_ratio": 1.4211524751734796,
+        "faces_lateral": 676,
+        "faces_axial": 42
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.0,
+        "offset_z": 0.125,
+        "cells": 587,
+        "volume_ratio": 1.083021038919087,
+        "midbody_radius_ratio": 1.0537866451941518,
+        "area_proj_ratio": 1.075383285792339,
+        "area_face_ratio": 1.3974006232207197,
+        "faces_lateral": 668,
+        "faces_axial": 38
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.0,
+        "offset_z": 0.25,
+        "cells": 538,
+        "volume_ratio": 0.9926155348185159,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 1.0593496437271075,
+        "area_face_ratio": 1.3776074132600862,
+        "faces_lateral": 662,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.0,
+        "offset_z": 0.375,
+        "cells": 518,
+        "volume_ratio": 0.9557153290631808,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9674232337639019,
+        "area_face_ratio": 1.2746827214647924,
+        "faces_lateral": 612,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.0,
+        "offset_z": 0.5,
+        "cells": 516,
+        "volume_ratio": 0.9520253084876472,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9576234626288791,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.0,
+        "offset_z": 0.625,
+        "cells": 518,
+        "volume_ratio": 0.9557153290631808,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9674232337639019,
+        "area_face_ratio": 1.2746827214647924,
+        "faces_lateral": 612,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.0,
+        "offset_z": 0.75,
+        "cells": 538,
+        "volume_ratio": 0.9926155348185159,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 1.059349643727107,
+        "area_face_ratio": 1.3776074132600862,
+        "faces_lateral": 662,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.0,
+        "offset_z": 0.875,
+        "cells": 587,
+        "volume_ratio": 1.083021038919087,
+        "midbody_radius_ratio": 1.0537866451941518,
+        "area_proj_ratio": 1.075383285792339,
+        "area_face_ratio": 1.3974006232207197,
+        "faces_lateral": 668,
+        "faces_axial": 38
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.125,
+        "offset_z": 0.0,
+        "cells": 587,
+        "volume_ratio": 1.083021038919087,
+        "midbody_radius_ratio": 1.0537866451941518,
+        "area_proj_ratio": 1.075383285792339,
+        "area_face_ratio": 1.3974006232207197,
+        "faces_lateral": 668,
+        "faces_axial": 38
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.125,
+        "offset_z": 0.125,
+        "cells": 587,
+        "volume_ratio": 1.083021038919087,
+        "midbody_radius_ratio": 1.0537866451941518,
+        "area_proj_ratio": 1.0649553442777429,
+        "area_face_ratio": 1.3974006232207197,
+        "faces_lateral": 668,
+        "faces_axial": 38
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.125,
+        "offset_z": 0.25,
+        "cells": 563,
+        "volume_ratio": 1.0387407920126848,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 1.051311227968575,
+        "area_face_ratio": 1.3815660552522129,
+        "faces_lateral": 662,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.125,
+        "offset_z": 0.375,
+        "cells": 541,
+        "volume_ratio": 0.9981505656818161,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 0.963352720269078,
+        "area_face_ratio": 1.2826000054490458,
+        "faces_lateral": 614,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.125,
+        "offset_z": 0.5,
+        "cells": 518,
+        "volume_ratio": 0.9557153290631808,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9545155090228972,
+        "area_face_ratio": 1.2707240794726657,
+        "faces_lateral": 610,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.125,
+        "offset_z": 0.625,
+        "cells": 541,
+        "volume_ratio": 0.9981505656818161,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 0.963352720269078,
+        "area_face_ratio": 1.2826000054490458,
+        "faces_lateral": 614,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.125,
+        "offset_z": 0.75,
+        "cells": 563,
+        "volume_ratio": 1.0387407920126848,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 1.0513112279685748,
+        "area_face_ratio": 1.3815660552522129,
+        "faces_lateral": 662,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.125,
+        "offset_z": 0.875,
+        "cells": 587,
+        "volume_ratio": 1.083021038919087,
+        "midbody_radius_ratio": 1.0537866451941518,
+        "area_proj_ratio": 1.0649553442777429,
+        "area_face_ratio": 1.3974006232207197,
+        "faces_lateral": 668,
+        "faces_axial": 38
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.25,
+        "offset_z": 0.0,
+        "cells": 538,
+        "volume_ratio": 0.9926155348185159,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 1.0593496437271075,
+        "area_face_ratio": 1.3776074132600862,
+        "faces_lateral": 662,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.25,
+        "offset_z": 0.125,
+        "cells": 563,
+        "volume_ratio": 1.0387407920126848,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 1.051311227968575,
+        "area_face_ratio": 1.3815660552522129,
+        "faces_lateral": 662,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.25,
+        "offset_z": 0.25,
+        "cells": 538,
+        "volume_ratio": 0.9926155348185159,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 1.0464746575975108,
+        "area_face_ratio": 1.3736487712679595,
+        "faces_lateral": 660,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.25,
+        "offset_z": 0.375,
+        "cells": 512,
+        "volume_ratio": 0.9446452673365802,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9506296848148114,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.25,
+        "offset_z": 0.5,
+        "cells": 562,
+        "volume_ratio": 1.036895781724918,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 0.9446334458937432,
+        "area_face_ratio": 1.266765437480539,
+        "faces_lateral": 604,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.25,
+        "offset_z": 0.625,
+        "cells": 512,
+        "volume_ratio": 0.9446452673365802,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9506296848148114,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.25,
+        "offset_z": 0.75,
+        "cells": 538,
+        "volume_ratio": 0.9926155348185159,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 1.0464746575975108,
+        "area_face_ratio": 1.3736487712679595,
+        "faces_lateral": 660,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.25,
+        "offset_z": 0.875,
+        "cells": 563,
+        "volume_ratio": 1.0387407920126848,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 1.051311227968575,
+        "area_face_ratio": 1.3815660552522129,
+        "faces_lateral": 662,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.375,
+        "offset_z": 0.0,
+        "cells": 518,
+        "volume_ratio": 0.9557153290631808,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9674232337639018,
+        "area_face_ratio": 1.2746827214647924,
+        "faces_lateral": 612,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.375,
+        "offset_z": 0.125,
+        "cells": 541,
+        "volume_ratio": 0.9981505656818161,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 0.9633527202690786,
+        "area_face_ratio": 1.2826000054490458,
+        "faces_lateral": 614,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.375,
+        "offset_z": 0.25,
+        "cells": 512,
+        "volume_ratio": 0.9446452673365802,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9506296848148112,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.375,
+        "offset_z": 0.375,
+        "cells": 511,
+        "volume_ratio": 0.9428002570488134,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.854435712801618,
+        "area_face_ratio": 1.155923461700992,
+        "faces_lateral": 552,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.375,
+        "offset_z": 0.5,
+        "cells": 514,
+        "volume_ratio": 0.9483352879121137,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.8582888473275566,
+        "area_face_ratio": 1.1638407456852453,
+        "faces_lateral": 556,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.375,
+        "offset_z": 0.625,
+        "cells": 511,
+        "volume_ratio": 0.9428002570488134,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.854435712801618,
+        "area_face_ratio": 1.155923461700992,
+        "faces_lateral": 552,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.375,
+        "offset_z": 0.75,
+        "cells": 512,
+        "volume_ratio": 0.9446452673365802,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9506296848148112,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.375,
+        "offset_z": 0.875,
+        "cells": 541,
+        "volume_ratio": 0.9981505656818161,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 0.9633527202690786,
+        "area_face_ratio": 1.2826000054490458,
+        "faces_lateral": 614,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.5,
+        "offset_z": 0.0,
+        "cells": 516,
+        "volume_ratio": 0.9520253084876472,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9576234626288791,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.5,
+        "offset_z": 0.125,
+        "cells": 518,
+        "volume_ratio": 0.9557153290631808,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9545155090228972,
+        "area_face_ratio": 1.2707240794726657,
+        "faces_lateral": 610,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.5,
+        "offset_z": 0.25,
+        "cells": 562,
+        "volume_ratio": 1.036895781724918,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 0.9446334458937433,
+        "area_face_ratio": 1.266765437480539,
+        "faces_lateral": 604,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.5,
+        "offset_z": 0.375,
+        "cells": 514,
+        "volume_ratio": 0.9483352879121137,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.8582888473275566,
+        "area_face_ratio": 1.1638407456852453,
+        "faces_lateral": 556,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.5,
+        "offset_z": 0.5,
+        "cells": 516,
+        "volume_ratio": 0.9520253084876472,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.8517987857220234,
+        "area_face_ratio": 1.155923461700992,
+        "faces_lateral": 552,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.5,
+        "offset_z": 0.625,
+        "cells": 514,
+        "volume_ratio": 0.9483352879121137,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.8582888473275566,
+        "area_face_ratio": 1.1638407456852453,
+        "faces_lateral": 556,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.5,
+        "offset_z": 0.75,
+        "cells": 562,
+        "volume_ratio": 1.036895781724918,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 0.9446334458937433,
+        "area_face_ratio": 1.266765437480539,
+        "faces_lateral": 604,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.5,
+        "offset_z": 0.875,
+        "cells": 518,
+        "volume_ratio": 0.9557153290631808,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9545155090228972,
+        "area_face_ratio": 1.2707240794726657,
+        "faces_lateral": 610,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.625,
+        "offset_z": 0.0,
+        "cells": 518,
+        "volume_ratio": 0.9557153290631808,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9674232337639018,
+        "area_face_ratio": 1.2746827214647924,
+        "faces_lateral": 612,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.625,
+        "offset_z": 0.125,
+        "cells": 541,
+        "volume_ratio": 0.9981505656818161,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 0.9633527202690786,
+        "area_face_ratio": 1.2826000054490458,
+        "faces_lateral": 614,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.625,
+        "offset_z": 0.25,
+        "cells": 512,
+        "volume_ratio": 0.9446452673365802,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9506296848148112,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.625,
+        "offset_z": 0.375,
+        "cells": 511,
+        "volume_ratio": 0.9428002570488134,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.854435712801618,
+        "area_face_ratio": 1.155923461700992,
+        "faces_lateral": 552,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.625,
+        "offset_z": 0.5,
+        "cells": 514,
+        "volume_ratio": 0.9483352879121137,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.8582888473275566,
+        "area_face_ratio": 1.1638407456852453,
+        "faces_lateral": 556,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.625,
+        "offset_z": 0.625,
+        "cells": 511,
+        "volume_ratio": 0.9428002570488134,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.854435712801618,
+        "area_face_ratio": 1.155923461700992,
+        "faces_lateral": 552,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.625,
+        "offset_z": 0.75,
+        "cells": 512,
+        "volume_ratio": 0.9446452673365802,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9506296848148112,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.625,
+        "offset_z": 0.875,
+        "cells": 541,
+        "volume_ratio": 0.9981505656818161,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 0.9633527202690786,
+        "area_face_ratio": 1.2826000054490458,
+        "faces_lateral": 614,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.75,
+        "offset_z": 0.0,
+        "cells": 538,
+        "volume_ratio": 0.9926155348185159,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 1.059349643727107,
+        "area_face_ratio": 1.3776074132600862,
+        "faces_lateral": 662,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.75,
+        "offset_z": 0.125,
+        "cells": 563,
+        "volume_ratio": 1.0387407920126848,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 1.051311227968575,
+        "area_face_ratio": 1.3815660552522129,
+        "faces_lateral": 662,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.75,
+        "offset_z": 0.25,
+        "cells": 538,
+        "volume_ratio": 0.9926155348185159,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 1.0464746575975108,
+        "area_face_ratio": 1.3736487712679595,
+        "faces_lateral": 660,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.75,
+        "offset_z": 0.375,
+        "cells": 512,
+        "volume_ratio": 0.9446452673365802,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9506296848148114,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.75,
+        "offset_z": 0.5,
+        "cells": 562,
+        "volume_ratio": 1.036895781724918,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 0.9446334458937432,
+        "area_face_ratio": 1.266765437480539,
+        "faces_lateral": 604,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.75,
+        "offset_z": 0.625,
+        "cells": 512,
+        "volume_ratio": 0.9446452673365802,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9506296848148114,
+        "area_face_ratio": 1.2628067954884123,
+        "faces_lateral": 606,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.75,
+        "offset_z": 0.75,
+        "cells": 538,
+        "volume_ratio": 0.9926155348185159,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 1.0464746575975108,
+        "area_face_ratio": 1.3736487712679595,
+        "faces_lateral": 660,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.75,
+        "offset_z": 0.875,
+        "cells": 563,
+        "volume_ratio": 1.0387407920126848,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 1.051311227968575,
+        "area_face_ratio": 1.3815660552522129,
+        "faces_lateral": 662,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.875,
+        "offset_z": 0.0,
+        "cells": 587,
+        "volume_ratio": 1.083021038919087,
+        "midbody_radius_ratio": 1.0537866451941518,
+        "area_proj_ratio": 1.075383285792339,
+        "area_face_ratio": 1.3974006232207197,
+        "faces_lateral": 668,
+        "faces_axial": 38
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.875,
+        "offset_z": 0.125,
+        "cells": 587,
+        "volume_ratio": 1.083021038919087,
+        "midbody_radius_ratio": 1.0537866451941518,
+        "area_proj_ratio": 1.0649553442777429,
+        "area_face_ratio": 1.3974006232207197,
+        "faces_lateral": 668,
+        "faces_axial": 38
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.875,
+        "offset_z": 0.25,
+        "cells": 563,
+        "volume_ratio": 1.0387407920126848,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 1.051311227968575,
+        "area_face_ratio": 1.3815660552522129,
+        "faces_lateral": 662,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.875,
+        "offset_z": 0.375,
+        "cells": 541,
+        "volume_ratio": 0.9981505656818161,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 0.963352720269078,
+        "area_face_ratio": 1.2826000054490458,
+        "faces_lateral": 614,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.875,
+        "offset_z": 0.5,
+        "cells": 518,
+        "volume_ratio": 0.9557153290631808,
+        "midbody_radius_ratio": 0.9670209462008544,
+        "area_proj_ratio": 0.9545155090228983,
+        "area_face_ratio": 1.2707240794726657,
+        "faces_lateral": 610,
+        "faces_axial": 32
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.875,
+        "offset_z": 0.625,
+        "cells": 541,
+        "volume_ratio": 0.9981505656818161,
+        "midbody_radius_ratio": 0.996782375842714,
+        "area_proj_ratio": 0.963352720269078,
+        "area_face_ratio": 1.2826000054490458,
+        "faces_lateral": 614,
+        "faces_axial": 34
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.875,
+        "offset_z": 0.75,
+        "cells": 563,
+        "volume_ratio": 1.0387407920126848,
+        "midbody_radius_ratio": 1.0256806029120835,
+        "area_proj_ratio": 1.0513112279685748,
+        "area_face_ratio": 1.3815660552522129,
+        "faces_lateral": 662,
+        "faces_axial": 36
+      },
+      {
+        "length_lu": 40.0,
+        "offset_y": 0.875,
+        "offset_z": 0.875,
+        "cells": 587,
+        "volume_ratio": 1.083021038919087,
+        "midbody_radius_ratio": 1.0537866451941518,
+        "area_proj_ratio": 1.0649553442777429,
+        "area_face_ratio": 1.3974006232207197,
+        "faces_lateral": 668,
+        "faces_axial": 38
+      }
+    ],
+    "L120": [
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.0,
+        "offset_z": 0.0,
+        "cells": 14269,
+        "volume_ratio": 0.9750537702275506,
+        "midbody_radius_ratio": 0.9836662467816796,
+        "area_proj_ratio": 1.0515532009935826,
+        "area_face_ratio": 1.370129978386069,
+        "faces_lateral": 5932,
+        "faces_axial": 298
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.0,
+        "offset_z": 0.125,
+        "cells": 14460,
+        "volume_ratio": 0.9881055096706414,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 1.0227433388137797,
+        "area_face_ratio": 1.3437390317718911,
+        "faces_lateral": 5806,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.0,
+        "offset_z": 0.25,
+        "cells": 14352,
+        "volume_ratio": 0.9807254685195743,
+        "midbody_radius_ratio": 0.9869616203231151,
+        "area_proj_ratio": 0.9710903095164847,
+        "area_face_ratio": 1.2900774403230626,
+        "faces_lateral": 5566,
+        "faces_axial": 300
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.0,
+        "offset_z": 0.375,
+        "cells": 14495,
+        "volume_ratio": 0.990497189673302,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9714242029638578,
+        "area_face_ratio": 1.2922766858742443,
+        "faces_lateral": 5572,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.0,
+        "offset_z": 0.5,
+        "cells": 14636,
+        "volume_ratio": 1.0001322433983062,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.970566875682191,
+        "area_face_ratio": 1.2918368367640078,
+        "faces_lateral": 5566,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.0,
+        "offset_z": 0.625,
+        "cells": 14495,
+        "volume_ratio": 0.990497189673302,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9714242029638578,
+        "area_face_ratio": 1.2922766858742443,
+        "faces_lateral": 5572,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.0,
+        "offset_z": 0.75,
+        "cells": 14352,
+        "volume_ratio": 0.9807254685195743,
+        "midbody_radius_ratio": 0.9869616203231151,
+        "area_proj_ratio": 0.9710903095164848,
+        "area_face_ratio": 1.2900774403230626,
+        "faces_lateral": 5566,
+        "faces_axial": 300
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.0,
+        "offset_z": 0.875,
+        "cells": 14460,
+        "volume_ratio": 0.9881055096706414,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 1.0227433388137797,
+        "area_face_ratio": 1.3437390317718911,
+        "faces_lateral": 5806,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.125,
+        "offset_z": 0.0,
+        "cells": 14460,
+        "volume_ratio": 0.9881055096706414,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 1.0227433388137797,
+        "area_face_ratio": 1.3437390317718911,
+        "faces_lateral": 5806,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.125,
+        "offset_z": 0.125,
+        "cells": 14481,
+        "volume_ratio": 0.9895405176722377,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9978464283321089,
+        "area_face_ratio": 1.3213067271498398,
+        "faces_lateral": 5704,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.125,
+        "offset_z": 0.25,
+        "cells": 14690,
+        "volume_ratio": 1.0038222639738397,
+        "midbody_radius_ratio": 1.0032761407793913,
+        "area_proj_ratio": 0.9980397640531772,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5706,
+        "faces_axial": 310
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.125,
+        "offset_z": 0.375,
+        "cells": 14769,
+        "volume_ratio": 1.0092206274084166,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9994426560878169,
+        "area_face_ratio": 1.3257052182522029,
+        "faces_lateral": 5716,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.125,
+        "offset_z": 0.5,
+        "cells": 14638,
+        "volume_ratio": 1.0002689108270297,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9976847680344622,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5708,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.125,
+        "offset_z": 0.625,
+        "cells": 14769,
+        "volume_ratio": 1.0092206274084166,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9994426560878171,
+        "area_face_ratio": 1.3257052182522029,
+        "faces_lateral": 5716,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.125,
+        "offset_z": 0.75,
+        "cells": 14690,
+        "volume_ratio": 1.0038222639738397,
+        "midbody_radius_ratio": 1.0032761407793913,
+        "area_proj_ratio": 0.9980397640531772,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5706,
+        "faces_axial": 310
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.125,
+        "offset_z": 0.875,
+        "cells": 14481,
+        "volume_ratio": 0.9895405176722377,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9978464283321089,
+        "area_face_ratio": 1.3213067271498398,
+        "faces_lateral": 5704,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.25,
+        "offset_z": 0.0,
+        "cells": 14352,
+        "volume_ratio": 0.9807254685195743,
+        "midbody_radius_ratio": 0.9869616203231151,
+        "area_proj_ratio": 0.9710903095164848,
+        "area_face_ratio": 1.2900774403230626,
+        "faces_lateral": 5566,
+        "faces_axial": 300
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.25,
+        "offset_z": 0.125,
+        "cells": 14690,
+        "volume_ratio": 1.0038222639738397,
+        "midbody_radius_ratio": 1.0032761407793913,
+        "area_proj_ratio": 0.9980397640531772,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5706,
+        "faces_axial": 310
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.25,
+        "offset_z": 0.25,
+        "cells": 14642,
+        "volume_ratio": 1.0005422456844766,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.997646792445285,
+        "area_face_ratio": 1.3248255200317303,
+        "faces_lateral": 5716,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.25,
+        "offset_z": 0.375,
+        "cells": 14767,
+        "volume_ratio": 1.009083959979693,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9975840896793416,
+        "area_face_ratio": 1.326145067362439,
+        "faces_lateral": 5718,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.25,
+        "offset_z": 0.5,
+        "cells": 14778,
+        "volume_ratio": 1.0098356308376721,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9964286601820381,
+        "area_face_ratio": 1.3243856709214938,
+        "faces_lateral": 5710,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.25,
+        "offset_z": 0.625,
+        "cells": 14767,
+        "volume_ratio": 1.009083959979693,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9975840896793416,
+        "area_face_ratio": 1.326145067362439,
+        "faces_lateral": 5718,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.25,
+        "offset_z": 0.75,
+        "cells": 14642,
+        "volume_ratio": 1.0005422456844766,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.997646792445285,
+        "area_face_ratio": 1.3248255200317303,
+        "faces_lateral": 5716,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.25,
+        "offset_z": 0.875,
+        "cells": 14690,
+        "volume_ratio": 1.0038222639738397,
+        "midbody_radius_ratio": 1.0032761407793913,
+        "area_proj_ratio": 0.9980397640531772,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5706,
+        "faces_axial": 310
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.375,
+        "offset_z": 0.0,
+        "cells": 14495,
+        "volume_ratio": 0.990497189673302,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9714242029638578,
+        "area_face_ratio": 1.2922766858742443,
+        "faces_lateral": 5572,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.375,
+        "offset_z": 0.125,
+        "cells": 14769,
+        "volume_ratio": 1.0092206274084166,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9994426560878171,
+        "area_face_ratio": 1.3257052182522029,
+        "faces_lateral": 5716,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.375,
+        "offset_z": 0.25,
+        "cells": 14767,
+        "volume_ratio": 1.009083959979693,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9975840896793414,
+        "area_face_ratio": 1.326145067362439,
+        "faces_lateral": 5718,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.375,
+        "offset_z": 0.375,
+        "cells": 14656,
+        "volume_ratio": 1.001498917685541,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9985360655909421,
+        "area_face_ratio": 1.3274646146931481,
+        "faces_lateral": 5728,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.375,
+        "offset_z": 0.5,
+        "cells": 14508,
+        "volume_ratio": 0.9913855279600046,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9967813800483981,
+        "area_face_ratio": 1.3252653691419665,
+        "faces_lateral": 5722,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.375,
+        "offset_z": 0.625,
+        "cells": 14656,
+        "volume_ratio": 1.001498917685541,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9985360655909421,
+        "area_face_ratio": 1.3274646146931481,
+        "faces_lateral": 5728,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.375,
+        "offset_z": 0.75,
+        "cells": 14767,
+        "volume_ratio": 1.009083959979693,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9975840896793414,
+        "area_face_ratio": 1.326145067362439,
+        "faces_lateral": 5718,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.375,
+        "offset_z": 0.875,
+        "cells": 14769,
+        "volume_ratio": 1.0092206274084166,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9994426560878169,
+        "area_face_ratio": 1.3257052182522029,
+        "faces_lateral": 5716,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.5,
+        "offset_z": 0.0,
+        "cells": 14636,
+        "volume_ratio": 1.0001322433983062,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9705668756821908,
+        "area_face_ratio": 1.2918368367640078,
+        "faces_lateral": 5566,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.5,
+        "offset_z": 0.125,
+        "cells": 14638,
+        "volume_ratio": 1.0002689108270297,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9976847680344624,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5708,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.5,
+        "offset_z": 0.25,
+        "cells": 14778,
+        "volume_ratio": 1.0098356308376721,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9964286601820381,
+        "area_face_ratio": 1.3243856709214938,
+        "faces_lateral": 5710,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.5,
+        "offset_z": 0.375,
+        "cells": 14508,
+        "volume_ratio": 0.9913855279600046,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9967813800483981,
+        "area_face_ratio": 1.3252653691419665,
+        "faces_lateral": 5722,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.5,
+        "offset_z": 0.5,
+        "cells": 14780,
+        "volume_ratio": 1.0099722982663955,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9948698301140596,
+        "area_face_ratio": 1.3248255200317303,
+        "faces_lateral": 5712,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.5,
+        "offset_z": 0.625,
+        "cells": 14508,
+        "volume_ratio": 0.9913855279600046,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9967813800483981,
+        "area_face_ratio": 1.3252653691419665,
+        "faces_lateral": 5722,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.5,
+        "offset_z": 0.75,
+        "cells": 14778,
+        "volume_ratio": 1.0098356308376721,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9964286601820381,
+        "area_face_ratio": 1.3243856709214938,
+        "faces_lateral": 5710,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.5,
+        "offset_z": 0.875,
+        "cells": 14638,
+        "volume_ratio": 1.0002689108270297,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9976847680344622,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5708,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.625,
+        "offset_z": 0.0,
+        "cells": 14495,
+        "volume_ratio": 0.990497189673302,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9714242029638578,
+        "area_face_ratio": 1.2922766858742443,
+        "faces_lateral": 5572,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.625,
+        "offset_z": 0.125,
+        "cells": 14769,
+        "volume_ratio": 1.0092206274084166,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9994426560878171,
+        "area_face_ratio": 1.3257052182522029,
+        "faces_lateral": 5716,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.625,
+        "offset_z": 0.25,
+        "cells": 14767,
+        "volume_ratio": 1.009083959979693,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9975840896793414,
+        "area_face_ratio": 1.326145067362439,
+        "faces_lateral": 5718,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.625,
+        "offset_z": 0.375,
+        "cells": 14656,
+        "volume_ratio": 1.001498917685541,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9985360655909421,
+        "area_face_ratio": 1.3274646146931481,
+        "faces_lateral": 5728,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.625,
+        "offset_z": 0.5,
+        "cells": 14508,
+        "volume_ratio": 0.9913855279600046,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9967813800483981,
+        "area_face_ratio": 1.3252653691419665,
+        "faces_lateral": 5722,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.625,
+        "offset_z": 0.625,
+        "cells": 14656,
+        "volume_ratio": 1.001498917685541,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9985360655909421,
+        "area_face_ratio": 1.3274646146931481,
+        "faces_lateral": 5728,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.625,
+        "offset_z": 0.75,
+        "cells": 14767,
+        "volume_ratio": 1.009083959979693,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9975840896793414,
+        "area_face_ratio": 1.326145067362439,
+        "faces_lateral": 5718,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.625,
+        "offset_z": 0.875,
+        "cells": 14769,
+        "volume_ratio": 1.0092206274084166,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9994426560878169,
+        "area_face_ratio": 1.3257052182522029,
+        "faces_lateral": 5716,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.75,
+        "offset_z": 0.0,
+        "cells": 14352,
+        "volume_ratio": 0.9807254685195743,
+        "midbody_radius_ratio": 0.9869616203231151,
+        "area_proj_ratio": 0.9710903095164848,
+        "area_face_ratio": 1.2900774403230626,
+        "faces_lateral": 5566,
+        "faces_axial": 300
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.75,
+        "offset_z": 0.125,
+        "cells": 14690,
+        "volume_ratio": 1.0038222639738397,
+        "midbody_radius_ratio": 1.0032761407793913,
+        "area_proj_ratio": 0.9980397640531772,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5706,
+        "faces_axial": 310
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.75,
+        "offset_z": 0.25,
+        "cells": 14642,
+        "volume_ratio": 1.0005422456844766,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.997646792445285,
+        "area_face_ratio": 1.3248255200317303,
+        "faces_lateral": 5716,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.75,
+        "offset_z": 0.375,
+        "cells": 14767,
+        "volume_ratio": 1.009083959979693,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9975840896793416,
+        "area_face_ratio": 1.326145067362439,
+        "faces_lateral": 5718,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.75,
+        "offset_z": 0.5,
+        "cells": 14778,
+        "volume_ratio": 1.0098356308376721,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9964286601820381,
+        "area_face_ratio": 1.3243856709214938,
+        "faces_lateral": 5710,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.75,
+        "offset_z": 0.625,
+        "cells": 14767,
+        "volume_ratio": 1.009083959979693,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9975840896793416,
+        "area_face_ratio": 1.326145067362439,
+        "faces_lateral": 5718,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.75,
+        "offset_z": 0.75,
+        "cells": 14642,
+        "volume_ratio": 1.0005422456844766,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.997646792445285,
+        "area_face_ratio": 1.3248255200317303,
+        "faces_lateral": 5716,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.75,
+        "offset_z": 0.875,
+        "cells": 14690,
+        "volume_ratio": 1.0038222639738397,
+        "midbody_radius_ratio": 1.0032761407793913,
+        "area_proj_ratio": 0.9980397640531772,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5706,
+        "faces_axial": 310
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.875,
+        "offset_z": 0.0,
+        "cells": 14460,
+        "volume_ratio": 0.9881055096706414,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 1.0227433388137797,
+        "area_face_ratio": 1.3437390317718911,
+        "faces_lateral": 5806,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.875,
+        "offset_z": 0.125,
+        "cells": 14481,
+        "volume_ratio": 0.9895405176722377,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9978464283321089,
+        "area_face_ratio": 1.3213067271498398,
+        "faces_lateral": 5704,
+        "faces_axial": 304
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.875,
+        "offset_z": 0.25,
+        "cells": 14690,
+        "volume_ratio": 1.0038222639738397,
+        "midbody_radius_ratio": 1.0032761407793913,
+        "area_proj_ratio": 0.9980397640531772,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5706,
+        "faces_axial": 310
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.875,
+        "offset_z": 0.375,
+        "cells": 14769,
+        "volume_ratio": 1.0092206274084166,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9994426560878169,
+        "area_face_ratio": 1.3257052182522029,
+        "faces_lateral": 5716,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.875,
+        "offset_z": 0.5,
+        "cells": 14638,
+        "volume_ratio": 1.0002689108270297,
+        "midbody_radius_ratio": 1.000034529265824,
+        "area_proj_ratio": 0.9976847680344624,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5708,
+        "faces_axial": 308
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.875,
+        "offset_z": 0.625,
+        "cells": 14769,
+        "volume_ratio": 1.0092206274084166,
+        "midbody_radius_ratio": 1.006507312238943,
+        "area_proj_ratio": 0.9994426560878171,
+        "area_face_ratio": 1.3257052182522029,
+        "faces_lateral": 5716,
+        "faces_axial": 312
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.875,
+        "offset_z": 0.75,
+        "cells": 14690,
+        "volume_ratio": 1.0038222639738397,
+        "midbody_radius_ratio": 1.0032761407793913,
+        "area_proj_ratio": 0.9980397640531772,
+        "area_face_ratio": 1.323066123590785,
+        "faces_lateral": 5706,
+        "faces_axial": 310
+      },
+      {
+        "length_lu": 120.0,
+        "offset_y": 0.875,
+        "offset_z": 0.875,
+        "cells": 14481,
+        "volume_ratio": 0.9895405176722377,
+        "midbody_radius_ratio": 0.9935195769874757,
+        "area_proj_ratio": 0.9978464283321089,
+        "area_face_ratio": 1.3213067271498398,
+        "faces_lateral": 5704,
+        "faces_axial": 304
+      }
+    ]
+  },
+  "summaries": [
+    {
+      "metric": "volume_ratio",
+      "baseline_phase": [
+        0.25,
+        0.25
+      ],
+      "baseline_value": 0.9926155348185159,
+      "baseline_abs_error": 0.007384465181484057,
+      "best_phase": [
+        0.125,
+        0.375
+      ],
+      "best_value": 0.9981505656818161,
+      "best_abs_error": 0.0018494343181838513,
+      "improvement": 0.0055350308633002054,
+      "counterexample": true,
+      "magnitude_gate": true,
+      "length_lu": 40.0
+    },
+    {
+      "metric": "midbody_radius_ratio",
+      "baseline_phase": [
+        0.25,
+        0.25
+      ],
+      "baseline_value": 0.996782375842714,
+      "baseline_abs_error": 0.003217624157285992,
+      "best_phase": [
+        0.0,
+        0.25
+      ],
+      "best_value": 0.996782375842714,
+      "best_abs_error": 0.003217624157285992,
+      "improvement": 0.0,
+      "counterexample": false,
+      "magnitude_gate": false,
+      "length_lu": 40.0
+    },
+    {
+      "metric": "area_proj_ratio",
+      "baseline_phase": [
+        0.25,
+        0.25
+      ],
+      "baseline_value": 1.0464746575975108,
+      "baseline_abs_error": 0.04647465759751079,
+      "best_phase": [
+        0.0,
+        0.375
+      ],
+      "best_value": 0.9674232337639019,
+      "best_abs_error": 0.032576766236098065,
+      "improvement": 0.013897891361412729,
+      "counterexample": true,
+      "magnitude_gate": true,
+      "length_lu": 40.0
+    },
+    {
+      "metric": "area_face_ratio",
+      "baseline_phase": [
+        0.25,
+        0.25
+      ],
+      "baseline_value": 1.3736487712679595,
+      "baseline_abs_error": 0.3736487712679595,
+      "best_phase": [
+        0.375,
+        0.375
+      ],
+      "best_value": 1.155923461700992,
+      "best_abs_error": 0.15592346170099192,
+      "improvement": 0.21772530956696756,
+      "counterexample": true,
+      "magnitude_gate": true,
+      "length_lu": 40.0
+    },
+    {
+      "metric": "volume_ratio",
+      "baseline_phase": [
+        0.25,
+        0.25
+      ],
+      "baseline_value": 1.0005422456844766,
+      "baseline_abs_error": 0.0005422456844765833,
+      "best_phase": [
+        0.0,
+        0.5
+      ],
+      "best_value": 1.0001322433983062,
+      "best_abs_error": 0.0001322433983061977,
+      "improvement": 0.0004100022861703856,
+      "counterexample": true,
+      "magnitude_gate": false,
+      "length_lu": 120.0
+    },
+    {
+      "metric": "midbody_radius_ratio",
+      "baseline_phase": [
+        0.25,
+        0.25
+      ],
+      "baseline_value": 1.000034529265824,
+      "baseline_abs_error": 3.4529265823923794e-05,
+      "best_phase": [
+        0.0,
+        0.5
+      ],
+      "best_value": 1.000034529265824,
+      "best_abs_error": 3.4529265823923794e-05,
+      "improvement": 0.0,
+      "counterexample": false,
+      "magnitude_gate": false,
+      "length_lu": 120.0
+    },
+    {
+      "metric": "area_proj_ratio",
+      "baseline_phase": [
+        0.25,
+        0.25
+      ],
+      "baseline_value": 0.997646792445285,
+      "baseline_abs_error": 0.00235320755471502,
+      "best_phase": [
+        0.125,
+        0.625
+      ],
+      "best_value": 0.9994426560878171,
+      "best_abs_error": 0.0005573439121828727,
+      "improvement": 0.0017958636425321473,
+      "counterexample": true,
+      "magnitude_gate": true,
+      "length_lu": 120.0
+    },
+    {
+      "metric": "area_face_ratio",
+      "baseline_phase": [
+        0.25,
+        0.25
+      ],
+      "baseline_value": 1.3248255200317303,
+      "baseline_abs_error": 0.32482552003173026,
+      "best_phase": [
+        0.0,
+        0.25
+      ],
+      "best_value": 1.2900774403230626,
+      "best_abs_error": 0.2900774403230626,
+      "improvement": 0.03474807970866767,
+      "counterexample": true,
+      "magnitude_gate": true,
+      "length_lu": 120.0
+    }
+  ],
+  "counterexample_count": 6,
+  "magnitude_gate_count": 5,
+  "gates": {
+    "archive_reproduction": true,
+    "grid_completeness": true,
+    "counterexample_count": true,
+    "predicted_magnitude": true,
+    "all_finite": true
+  },
+  "disposition": "request changes to the X01 phase recommendation",
+  "generated_at": "2026-12-29T20:27:00.193510+00:00"
+}

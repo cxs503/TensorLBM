@@ -1,0 +1,58 @@
+[
+  {
+    "file": "tools/theme-siteadapt-1229-1820-70_retest_gate.py",
+    "findings": []
+  },
+  {
+    "file": "tools/theme-siteadapt-1229-1943-37_repro_semantic_audit.py",
+    "findings": []
+  },
+  {
+    "file": "tests/test_theme_siteadapt_1229_1943_37_repro_semantics.py",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-siteadapt-1229-1943-37_repro_semantic_audit.md",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/audit_rc.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/audit_run.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/pytest.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/pytest_rc.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/related_tests.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/related_tests_rc.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.json",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.md",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/summary.json",
+    "findings": []
+  },
+  {
+    "file": "docs/evidence/theme-siteadapt-1229-1943-37/validation.txt",
+    "findings": []
+  }
+]
