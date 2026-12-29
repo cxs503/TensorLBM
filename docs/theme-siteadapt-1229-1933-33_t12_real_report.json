@@ -1,0 +1,192 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+  "machine_class": "other",
+  "git_sha": "b0d237dd74057e382954d3aff51783642ebe5510",
+  "generated_at": "2026-12-29T19:38:29.525111+00:00",
+  "threads": [
+    1,
+    2
+  ],
+  "repeats": 3,
+  "warmup": 1,
+  "seed": 20261229,
+  "gemm": [
+    {
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "rows": [
+        {
+          "shape": [
+            19,
+            19,
+            4096
+          ],
+          "threads": 1,
+          "median_ms": 0.5755908787250519,
+          "min_ms": 0.5715824663639069,
+          "max_ms": 0.737898051738739,
+          "samples_ms": [
+            0.737898051738739,
+            0.5755908787250519,
+            0.5715824663639069
+          ]
+        },
+        {
+          "shape": [
+            19,
+            19,
+            4096
+          ],
+          "threads": 2,
+          "median_ms": 0.44104084372520447,
+          "min_ms": 0.3782883286476135,
+          "max_ms": 3.164980560541153,
+          "samples_ms": [
+            3.164980560541153,
+            0.44104084372520447,
+            0.3782883286476135
+          ]
+        }
+      ],
+      "recommended": {
+        "recommended_threads": 2,
+        "best_median_ms": 0.44104084372520447,
+        "full_core_threads": 2,
+        "full_core_median_ms": 0.44104084372520447,
+        "full_core_penalty_ratio": 1.0
+      }
+    },
+    {
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "rows": [
+        {
+          "shape": [
+            19,
+            19,
+            65536
+          ],
+          "threads": 1,
+          "median_ms": 11.475373059511185,
+          "min_ms": 11.339150369167328,
+          "max_ms": 11.768162250518799,
+          "samples_ms": [
+            11.339150369167328,
+            11.475373059511185,
+            11.768162250518799
+          ]
+        },
+        {
+          "shape": [
+            19,
+            19,
+            65536
+          ],
+          "threads": 2,
+          "median_ms": 6.037529557943344,
+          "min_ms": 5.990669131278992,
+          "max_ms": 6.039280444383621,
+          "samples_ms": [
+            6.039280444383621,
+            5.990669131278992,
+            6.037529557943344
+          ]
+        }
+      ],
+      "recommended": {
+        "recommended_threads": 2,
+        "best_median_ms": 6.037529557943344,
+        "full_core_threads": 2,
+        "full_core_median_ms": 6.037529557943344,
+        "full_core_penalty_ratio": 1.0
+      }
+    }
+  ],
+  "step": [
+    {
+      "grid": 8,
+      "cells": 512,
+      "rows": [
+        {
+          "grid": 8,
+          "cells": 512,
+          "threads": 1,
+          "median_ms": 2.921309322118759,
+          "min_ms": 2.9157400131225586,
+          "max_ms": 2.9371418058872223,
+          "samples_ms": [
+            2.9371418058872223,
+            2.921309322118759,
+            2.9157400131225586
+          ]
+        },
+        {
+          "grid": 8,
+          "cells": 512,
+          "threads": 2,
+          "median_ms": 2.9063522815704346,
+          "min_ms": 2.9027611017227173,
+          "max_ms": 2.9136203229427338,
+          "samples_ms": [
+            2.9136203229427338,
+            2.9063522815704346,
+            2.9027611017227173
+          ]
+        }
+      ],
+      "recommended": {
+        "recommended_threads": 2,
+        "best_median_ms": 2.9063522815704346,
+        "full_core_threads": 2,
+        "full_core_median_ms": 2.9063522815704346,
+        "full_core_penalty_ratio": 1.0
+      }
+    },
+    {
+      "grid": 32,
+      "cells": 32768,
+      "rows": [
+        {
+          "grid": 32,
+          "cells": 32768,
+          "threads": 1,
+          "median_ms": 51.054149866104126,
+          "min_ms": 48.416249454021454,
+          "max_ms": 51.79663747549057,
+          "samples_ms": [
+            48.416249454021454,
+            51.054149866104126,
+            51.79663747549057
+          ]
+        },
+        {
+          "grid": 32,
+          "cells": 32768,
+          "threads": 2,
+          "median_ms": 28.952091932296753,
+          "min_ms": 27.459658682346344,
+          "max_ms": 30.768983066082,
+          "samples_ms": [
+            28.952091932296753,
+            27.459658682346344,
+            30.768983066082
+          ]
+        }
+      ],
+      "recommended": {
+        "recommended_threads": 2,
+        "best_median_ms": 28.952091932296753,
+        "full_core_threads": 2,
+        "full_core_median_ms": 28.952091932296753,
+        "full_core_penalty_ratio": 1.0
+      }
+    }
+  ],
+  "duration_s": 9.675630781799555
+}

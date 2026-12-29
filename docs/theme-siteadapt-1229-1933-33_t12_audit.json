@@ -1,0 +1,482 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.report_audit.v1",
+  "report_sha256": "2f33224e84ad0f8d78fe2e25ecac00b3750c91833c75ab4a2ef54459efc497ef",
+  "baseline": {
+    "status": "PASS",
+    "metrics": {
+      "workload_count": 4,
+      "row_count": 8,
+      "sample_count": 24,
+      "recomputed_value_count": 44,
+      "max_recompute_relative_error": 0.0,
+      "minimum_duration_s": 0.39989639818668365
+    }
+  },
+  "mutation_summary": {
+    "total": 50,
+    "caught": 50,
+    "survived": 0,
+    "crashes": 0
+  },
+  "mutations": [
+    {
+      "name": "samples_value_changed",
+      "description": "raw sample changed without summary update",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].max_ms: expected 0.9223725646734238, got 0.737898051738739",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "samples_empty",
+      "description": "raw sample list emptied",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].samples_ms: must contain exactly repeats=3 values",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "samples_extra",
+      "description": "raw sample list has wrong length",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].samples_ms: must contain exactly repeats=3 values",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "samples_negative",
+      "description": "raw sample is negative",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].samples_ms[0]: must be a finite positive number",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "samples_nan",
+      "description": "raw sample is NaN",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].samples_ms[0]: must be a finite positive number",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "samples_inf",
+      "description": "raw sample is infinity",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].samples_ms[0]: must be a finite positive number",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "median_summary_changed",
+      "description": "median summary altered",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].median_ms: expected 0.5755908787250519, got 0.6131613627076149",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "min_summary_changed",
+      "description": "minimum summary altered",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].min_ms: expected 0.5715824663639069, got 0.5755908787250519",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "max_summary_changed",
+      "description": "maximum summary altered",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].max_ms: expected 0.737898051738739, got 0.5755908787250519",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "recommended_threads_wrong",
+      "description": "recommended thread count altered",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.recommended_threads: expected 2",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "best_median_wrong",
+      "description": "best median altered",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.best_median_ms: expected 0.44104084372520447, got 0.4454512521624565",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "full_core_threads_wrong",
+      "description": "full-core thread count altered",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.full_core_threads: expected 2",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "full_core_median_wrong",
+      "description": "full-core median altered",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.full_core_median_ms: expected 0.44104084372520447, got 0.4454512521624565",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "penalty_ratio_wrong",
+      "description": "penalty ratio altered",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.full_core_penalty_ratio: expected 1.0, got 2.0",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "zero_timing",
+      "description": "all timings zero",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].samples_ms[0]: must be a finite positive number",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "duplicate_threads",
+      "description": "top-level thread list duplicated",
+      "strict_status": "INVALID",
+      "strict_error": "threads: must not contain duplicates",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "zero_thread",
+      "description": "top-level thread count zero",
+      "strict_status": "INVALID",
+      "strict_error": "threads[0]: must be a positive integer",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "row_thread_duplicate",
+      "description": "row thread count duplicated",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows: threads must be unique, complete, and sorted ascending",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "row_thread_unknown",
+      "description": "row thread count absent from top-level list",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].threads: must be one of report.threads",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "missing_workload",
+      "description": "required workload omitted",
+      "strict_status": "INVALID",
+      "strict_error": "gemm: must contain exactly 2 workloads",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "duplicate_workload",
+      "description": "required workload duplicated",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[1].shape: expected [19, 19, 65536], got [19, 19, 4096]",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "shape_substituted",
+      "description": "GEMM shape substituted",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].shape: expected [19, 19, 4096], got [19, 19, 8192]",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "grid_substituted",
+      "description": "step grid substituted",
+      "strict_status": "INVALID",
+      "strict_error": "step[0].grid: expected 8, got 16",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "cells_wrong",
+      "description": "step cell count inconsistent",
+      "strict_status": "INVALID",
+      "strict_error": "step[0].cells: expected 512, got 513",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "repeats_wrong",
+      "description": "repeat count inconsistent with samples",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].samples_ms: must contain exactly repeats=4 values",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "seed_bool",
+      "description": "seed is boolean",
+      "strict_status": "INVALID",
+      "strict_error": "seed: must be an integer",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "git_sha_bad",
+      "description": "git identity malformed",
+      "strict_status": "INVALID",
+      "strict_error": "git_sha: must be null or 40 lowercase hexadecimal characters",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "machine_class_bad",
+      "description": "machine class outside contract",
+      "strict_status": "INVALID",
+      "strict_error": "machine_class: must be one of arm64, x86-64, other",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "timestamp_naive",
+      "description": "timestamp lacks timezone",
+      "strict_status": "INVALID",
+      "strict_error": "generated_at: must include a timezone",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "duration_negative",
+      "description": "duration negative",
+      "strict_status": "INVALID",
+      "strict_error": "duration_s: must be a finite positive number",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "extra_top_key",
+      "description": "unexpected top-level key",
+      "strict_status": "INVALID",
+      "strict_error": "report: unexpected keys ['unexpected']",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "missing_samples_key",
+      "description": "raw sample key omitted",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0]: missing keys ['samples_ms']",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "extra_row_key",
+      "description": "unexpected row key",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0]: unexpected keys ['unexpected']",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "extra_recommended_key",
+      "description": "unexpected recommendation key",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended: unexpected keys ['unexpected']",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "row_order_swapped",
+      "description": "rows not canonically sorted",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows: threads must be unique, complete, and sorted ascending",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "full_core_threads_unknown",
+      "description": "full-core thread count absent from rows",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.full_core_threads: expected 2",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "best_median_nan",
+      "description": "best median is NaN",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.best_median_ms: must be a finite positive number",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "ratio_below_one",
+      "description": "penalty ratio below one",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.full_core_penalty_ratio: must be >= 1",
+      "legacy_status": "REJECT",
+      "legacy_expected_accept": false,
+      "legacy_error": "ValueError: full_core_penalty_ratio must be a finite number >= 1"
+    },
+    {
+      "name": "ratio_nan",
+      "description": "penalty ratio is NaN",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.full_core_penalty_ratio: must be a finite positive number",
+      "legacy_status": "REJECT",
+      "legacy_expected_accept": false,
+      "legacy_error": "ValueError: full_core_penalty_ratio must be a finite number >= 1"
+    },
+    {
+      "name": "warmup_negative",
+      "description": "warmup count negative",
+      "strict_status": "INVALID",
+      "strict_error": "warmup: must be a non-negative integer",
+      "legacy_status": "REJECT",
+      "legacy_expected_accept": false,
+      "legacy_error": "ValueError: warmup must be a non-negative integer"
+    },
+    {
+      "name": "threads_bool",
+      "description": "thread count is boolean",
+      "strict_status": "INVALID",
+      "strict_error": "threads[0]: must be a positive integer",
+      "legacy_status": "REJECT",
+      "legacy_expected_accept": false,
+      "legacy_error": "ValueError: threads must be a list of positive integers"
+    },
+    {
+      "name": "missing_row",
+      "description": "required thread row omitted",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows: must contain exactly 2 rows",
+      "legacy_status": "REJECT",
+      "legacy_expected_accept": false,
+      "legacy_error": "ValueError: gemm workload has 1 rows but 2 threads"
+    },
+    {
+      "name": "median_nan",
+      "description": "median summary is NaN",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].median_ms: must be a finite positive number",
+      "legacy_status": "REJECT",
+      "legacy_expected_accept": false,
+      "legacy_error": "ValueError: row medians must be a non-negative finite number"
+    },
+    {
+      "name": "recommended_threads_unknown",
+      "description": "recommended thread count absent from report",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended.recommended_threads: expected 2",
+      "legacy_status": "REJECT",
+      "legacy_expected_accept": false,
+      "legacy_error": "ValueError: recommended_threads must be one of the tested thread counts"
+    },
+    {
+      "name": "samples_string",
+      "description": "raw sample is a string",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].rows[0].samples_ms[0]: must be a finite positive number",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "missing_generated_at",
+      "description": "timestamp key omitted",
+      "strict_status": "INVALID",
+      "strict_error": "report: missing keys ['generated_at']",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "duration_nan",
+      "description": "duration is NaN",
+      "strict_status": "INVALID",
+      "strict_error": "duration_s: must be a finite positive number",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "duration_too_small",
+      "description": "duration below sequential minimum work",
+      "strict_status": "INVALID",
+      "strict_error": "duration_s: must be >= sequential minimum work 0.39989639818668365 seconds",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "extra_workload",
+      "description": "unexpected extra workload",
+      "strict_status": "INVALID",
+      "strict_error": "step: must contain exactly 2 workloads",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    },
+    {
+      "name": "missing_best_median_key",
+      "description": "best median key omitted",
+      "strict_status": "INVALID",
+      "strict_error": "gemm[0].recommended: missing keys ['best_median_ms']",
+      "legacy_status": "ACCEPT",
+      "legacy_expected_accept": true,
+      "legacy_error": ""
+    }
+  ],
+  "legacy_probe": {
+    "status": "PASS",
+    "source_sha256": "0140813309a87a9cafad49c31656d7a929149affcf80082563b60a8aed354d96",
+    "false_pass_count": 43,
+    "expected_false_pass_count": 43,
+    "mismatch_count": 0,
+    "minimum_false_passes": 12
+  },
+  "overall": "PASS"
+}

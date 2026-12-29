@@ -1,0 +1,43 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.site_gate.v1",
+  "overall": "PASS",
+  "findings": [],
+  "files": [
+    {
+      "path": "tools/theme-siteadapt-1229-1933-33_t12_report_audit.py",
+      "findings": []
+    },
+    {
+      "path": "tests/test_theme-siteadapt-1229-1933-33_t12_report_audit.py",
+      "findings": []
+    },
+    {
+      "path": "benchmarks/theme-siteadapt-1229-1933-33_t12_render_report.py",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1229-1933-33_t12_real_report.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1229-1933-33_t12_audit.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1229-1933-33_t12_audit.md",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1229-1933-33_t12_pytest.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1229-1933-33_t12_report.md",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1229-1933-33_t12_site_gate.json",
+      "findings": []
+    }
+  ]
+}
