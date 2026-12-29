@@ -1,0 +1,1908 @@
+{
+  "cases": [
+    {
+      "canonical_class": "slow",
+      "case_id": "slow_592m",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "PASS",
+      "input_sha256": "5942b9274c95c93b4dbe194c93f80a764140f72a7ef5425c26ba3e74b2356bc5",
+      "mapped_classes": [
+        "slow"
+      ],
+      "meminfo_text": "MemTotal:       592000000 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 592000000,
+        "unit": "kB"
+      },
+      "status": "PASS",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 592.0,
+            "mem_total_kb": 592000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "fast_525m",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "PASS",
+      "input_sha256": "ac47f1671aa7bdb362c3d8efb9cebad8d60002a4b43e28b55b42d11fb5f173d4",
+      "mapped_classes": [
+        "fast"
+      ],
+      "meminfo_text": "MemTotal:       525000000 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 525000000,
+        "unit": "kB"
+      },
+      "status": "PASS",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "fast_boundary_500m",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "PASS",
+      "input_sha256": "91b673117b2a6fdc7d2035cd8306e6f25c80a34707ea1ec152cc5cab03266fee",
+      "mapped_classes": [
+        "fast"
+      ],
+      "meminfo_text": "MemTotal:       500000000 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 500000000,
+        "unit": "kB"
+      },
+      "status": "PASS",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 500.0,
+            "mem_total_kb": 500000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 500000000,
+            "node_class": "fast"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 476.84,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "other",
+      "case_id": "below_fast_499999999",
+      "divergent": true,
+      "expectation_met": true,
+      "expected_status": "DIVERGENT",
+      "input_sha256": "5687f0a07d3dd3a6c6ee2905e1cf80b58f85fafe5439b47fee1645ee144fb629",
+      "mapped_classes": [
+        "fast",
+        "other"
+      ],
+      "meminfo_text": "MemTotal:       499999999 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 499999999,
+        "unit": "kB"
+      },
+      "status": "DIVERGENT",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool contract maps to 'fast', canonical class is 'other'"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 499.999999,
+            "mem_total_kb": 499999999,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "DIVERGENT",
+          "warnings": [
+            "two-state fast label is lossy for canonical other"
+          ]
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 499999999,
+            "node_class": "other"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "tool contract maps to 'fast', canonical class is 'other'"
+          ],
+          "record": {
+            "mem_total_gb": 476.84,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "DIVERGENT",
+          "warnings": [
+            "two-state fast label is lossy for canonical other"
+          ]
+        }
+      }
+    },
+    {
+      "canonical_class": "other",
+      "case_id": "low_480m",
+      "divergent": true,
+      "expectation_met": true,
+      "expected_status": "DIVERGENT",
+      "input_sha256": "8b8759c1b03be09ff21c111204f783fb17628bc81b1bc21bd73d8219c3716827",
+      "mapped_classes": [
+        "fast",
+        "other"
+      ],
+      "meminfo_text": "MemTotal:       480000000 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 480000000,
+        "unit": "kB"
+      },
+      "status": "DIVERGENT",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool contract maps to 'fast', canonical class is 'other'"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 480.0,
+            "mem_total_kb": 480000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "DIVERGENT",
+          "warnings": [
+            "two-state fast label is lossy for canonical other"
+          ]
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 480000000,
+            "node_class": "other"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "tool contract maps to 'fast', canonical class is 'other'"
+          ],
+          "record": {
+            "mem_total_gb": 457.76,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "DIVERGENT",
+          "warnings": [
+            "two-state fast label is lossy for canonical other"
+          ]
+        }
+      }
+    },
+    {
+      "canonical_class": "other",
+      "case_id": "low_256m",
+      "divergent": true,
+      "expectation_met": true,
+      "expected_status": "DIVERGENT",
+      "input_sha256": "84ed99af217b3390e2617ad720cdea09d00945f106285a9ee678e2d80ca56b4b",
+      "mapped_classes": [
+        "fast",
+        "other"
+      ],
+      "meminfo_text": "MemTotal:       256000000 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 256000000,
+        "unit": "kB"
+      },
+      "status": "DIVERGENT",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool contract maps to 'fast', canonical class is 'other'"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 256.0,
+            "mem_total_kb": 256000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "DIVERGENT",
+          "warnings": [
+            "two-state fast label is lossy for canonical other"
+          ]
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 256000000,
+            "node_class": "other"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "tool contract maps to 'fast', canonical class is 'other'"
+          ],
+          "record": {
+            "mem_total_gb": 244.14,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "DIVERGENT",
+          "warnings": [
+            "two-state fast label is lossy for canonical other"
+          ]
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "siteadapt_boundary_560m",
+      "divergent": true,
+      "expectation_met": true,
+      "expected_status": "DIVERGENT",
+      "input_sha256": "bcd9c29a75d16c106e2398345da060db404a81ebc62509989458e3ada8c287ed",
+      "mapped_classes": [
+        "fast",
+        "slow"
+      ],
+      "meminfo_text": "MemTotal:       560000000 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 560000000,
+        "unit": "kB"
+      },
+      "status": "DIVERGENT",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool contract maps to 'slow', canonical class is 'fast'"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 560.0,
+            "mem_total_kb": 560000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "DIVERGENT",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 560000000,
+            "node_class": "fast"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 534.06,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "below_theme_boundary",
+      "divergent": true,
+      "expectation_met": true,
+      "expected_status": "DIVERGENT",
+      "input_sha256": "d9b0f2fd2e390cf728e7a07c12edd6d533c3344f976885ef5b4596718e9376a8",
+      "mapped_classes": [
+        "fast",
+        "slow"
+      ],
+      "meminfo_text": "MemTotal:       576716799 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 576716799,
+        "unit": "kB"
+      },
+      "status": "DIVERGENT",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool contract maps to 'slow', canonical class is 'fast'"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 576.716799,
+            "mem_total_kb": 576716799,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "DIVERGENT",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 576716799,
+            "node_class": "fast"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 550.0,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "theme_boundary",
+      "divergent": true,
+      "expectation_met": true,
+      "expected_status": "DIVERGENT",
+      "input_sha256": "583afd77ca766604b875cdc09b2281c85fb5d1eed1fde839f53c4acdddd61c03",
+      "mapped_classes": [
+        "fast",
+        "slow"
+      ],
+      "meminfo_text": "MemTotal:       576716800 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 576716800,
+        "unit": "kB"
+      },
+      "status": "DIVERGENT",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool contract maps to 'slow', canonical class is 'fast'"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 576.7168,
+            "mem_total_kb": 576716800,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "DIVERGENT",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 576716800,
+            "node_class": "fast"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "tool contract maps to 'slow', canonical class is 'fast'"
+          ],
+          "record": {
+            "mem_total_gb": 550.0,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "DIVERGENT",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "slow",
+      "case_id": "t05_slow_boundary_580m",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "PASS",
+      "input_sha256": "57853e36c95f489d3682d2faeb5cb69853b0d33d627c91d950e534a7a97f0250",
+      "mapped_classes": [
+        "slow"
+      ],
+      "meminfo_text": "MemTotal:       580000000 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 580000000,
+        "unit": "kB"
+      },
+      "status": "PASS",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 580.0,
+            "mem_total_kb": 580000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 580000000,
+            "node_class": "slow"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 553.13,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "zero",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "d5ec0b81b5216fa5686d59817618a3d127cc764873408dd826e60eda10ae5726",
+      "mapped_classes": [
+        "fast",
+        "other"
+      ],
+      "meminfo_text": "MemTotal:       0 kB\n",
+      "parse_error": "MemTotal value must be positive",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 0.0,
+            "mem_total_kb": 0,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 0,
+            "node_class": "other"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb": 0.0,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "missing",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "8ca2b2d1295d2791de90de4186b409dc33dab9a2385ec10c8f699276029692c1",
+      "mapped_classes": [
+        "unknown"
+      ],
+      "meminfo_text": "MemFree: 1000 kB\n",
+      "parse_error": "MemTotal line is missing",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool raised ValueError: MemTotal is unavailable"
+          ],
+          "run": {
+            "error": {
+              "message": "MemTotal is unavailable",
+              "type": "ValueError"
+            },
+            "ok": false
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "raw meminfo failed the strict parse contract",
+            "mem_total_kb must be an integer, not bool/float/null"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract",
+            "mem_total_gb must be a finite number"
+          ],
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "duplicate",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "debfb41a1f0c149a2f4418ec1aca973e81cb0e7133775afeecdb1b4ccdcc5304",
+      "mapped_classes": [
+        "fast",
+        "slow"
+      ],
+      "meminfo_text": "MemTotal:       525000000 kB\nMemTotal:       592000000 kB\n",
+      "parse_error": "MemTotal line is duplicated",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 592.0,
+            "mem_total_kb": 592000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "negative",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "ba45ad62048a16c4b352de3680ea1bacea96ca5473b724d19e04d38d7d137eec",
+      "mapped_classes": [
+        "other",
+        "unknown"
+      ],
+      "meminfo_text": "MemTotal:       -1 kB\n",
+      "parse_error": "MemTotal value must be an unsigned decimal integer",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool raised ValueError: mem_total_kb must be non-negative"
+          ],
+          "run": {
+            "error": {
+              "message": "mem_total_kb must be non-negative",
+              "type": "ValueError"
+            },
+            "ok": false
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": -1,
+            "node_class": "other"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract",
+            "mem_total_gb must be a finite number"
+          ],
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "non_integer",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "96f59bf42417333da148362181c075c553504953183fba430bc45d4dec9f1b8f",
+      "mapped_classes": [
+        "unknown"
+      ],
+      "meminfo_text": "MemTotal:       525000000.0 kB\n",
+      "parse_error": "MemTotal value must be an unsigned decimal integer",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "tool raised ValueError: MemTotal is unavailable"
+          ],
+          "run": {
+            "error": {
+              "message": "MemTotal is unavailable",
+              "type": "ValueError"
+            },
+            "ok": false
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "tool raised ValueError: invalid literal for int() with base 10: '525000000.0'"
+          ],
+          "run": {
+            "error": {
+              "message": "invalid literal for int() with base 10: '525000000.0'",
+              "type": "ValueError"
+            },
+            "ok": false
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract",
+            "mem_total_gb must be a finite number"
+          ],
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "unit_missing",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "18352997ec83197d781ae45e2348257fb073f9f8a10486fe5330d312ba9c87a7",
+      "mapped_classes": [
+        "fast",
+        "unknown"
+      ],
+      "meminfo_text": "MemTotal:       525000000\n",
+      "parse_error": "MemTotal line must contain exactly key, value, and unit",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract",
+            "mem_total_gb must be a finite number"
+          ],
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "wrong_unit",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "3e3e76fa78123bfa70c063caf7f16ca6e8300e09779442c68e21172b7718a001",
+      "mapped_classes": [
+        "fast",
+        "unknown"
+      ],
+      "meminfo_text": "MemTotal:       525000000 KB\n",
+      "parse_error": "MemTotal unit must be kB, got 'KB'",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract",
+            "mem_total_gb must be a finite number"
+          ],
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "extra_token",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "a2f2c826865b9027370480d4ab3af2687def8d82b8eff509c50ab2b17da6acef",
+      "mapped_classes": [
+        "fast"
+      ],
+      "meminfo_text": "MemTotal:       525000000 kB extra\n",
+      "parse_error": "MemTotal line must contain exactly key, value, and unit",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "leading_whitespace",
+      "divergent": true,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "46cc5db5c10ee8dfce53689311c136bb3b37edd4293317f4566802475fe2501f",
+      "mapped_classes": [
+        "fast",
+        "unknown"
+      ],
+      "meminfo_text": "  MemTotal:       525000000 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 525000000,
+        "unit": "kB"
+      },
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "node_class expected 'fast', got 'unknown'",
+            "mem_total_kb must be an integer, not bool/float/null"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "tab_separated",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "PASS",
+      "input_sha256": "c2dc99c3e113d5b1e39c06ad7f9dc847dbea6ea08e78c349b403c70cbf7c57e3",
+      "mapped_classes": [
+        "fast"
+      ],
+      "meminfo_text": "MemTotal:\t525000000\tkB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 525000000,
+        "unit": "kB"
+      },
+      "status": "PASS",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "trailing_whitespace",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "PASS",
+      "input_sha256": "b79ba3b2689fba832d750e605161448e81cb8db635efd9610487e6330cac26ed",
+      "mapped_classes": [
+        "fast"
+      ],
+      "meminfo_text": "MemTotal:       525000000 kB   \n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 525000000,
+        "unit": "kB"
+      },
+      "status": "PASS",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "fast",
+      "case_id": "crlf",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "PASS",
+      "input_sha256": "4f157ae75555637d1781b32fb47d6e52e9498cbc0404e132547997513e0c3a1c",
+      "mapped_classes": [
+        "fast"
+      ],
+      "meminfo_text": "MemTotal:       525000000 kB\r\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 525000000,
+        "unit": "kB"
+      },
+      "status": "PASS",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": null,
+      "case_id": "plus_sign",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "FAIL",
+      "input_sha256": "18999e1d06b6402b5f595c4c67c58ccbf92a07a2d7faa03e647b9f132eae061e",
+      "mapped_classes": [
+        "fast",
+        "unknown"
+      ],
+      "meminfo_text": "MemTotal:       +525000000 kB\n",
+      "parse_error": "MemTotal value must be an unsigned decimal integer",
+      "parsed": null,
+      "status": "FAIL",
+      "tools": {
+        "siteadapt": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [
+            "raw meminfo failed the strict parse contract"
+          ],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "status": "FAIL",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [
+            "raw meminfo failed the strict parse contract",
+            "mem_total_gb must be a finite number"
+          ],
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          },
+          "status": "FAIL",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "canonical_class": "slow",
+      "case_id": "real_proc_meminfo",
+      "divergent": false,
+      "expectation_met": true,
+      "expected_status": "PASS",
+      "input_sha256": "a39e451d9f398b84477142f382d91696f543df68d18945afe95c6338a7d1435f",
+      "mapped_classes": [
+        "slow"
+      ],
+      "meminfo_text": "MemTotal:       1062022400 kB\nMemFree:        780624880 kB\nMemAvailable:   975355312 kB\nBuffers:               0 kB\nCached:         190917520 kB\nSwapCached:            0 kB\nActive:         150332672 kB\nInactive:       69876528 kB\nActive(anon):    1728176 kB\nInactive(anon): 29811280 kB\nActive(file):   148604496 kB\nInactive(file): 40065248 kB\nUnevictable:       26256 kB\nMlocked:           26256 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:            312768 kB\nWriteback:             0 kB\nAnonPages:      28989216 kB\nMapped:          1578480 kB\nShmem:           2240912 kB\nKReclaimable:   23620416 kB\nSlab:           36194688 kB\nSReclaimable:   23620416 kB\nSUnreclaim:     12574272 kB\nKernelStack:      129136 kB\nPageTables:       147312 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    531011200 kB\nCommitted_AS:   92282816 kB\nVmallocTotal:   136364883936 kB\nVmallocUsed:      765232 kB\nVmallocChunk:          0 kB\nPercpu:          1482752 kB\nAnonHugePages:  37715181568 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:      32768 kB\nHugetlb:               0 kB\n",
+      "parse_error": null,
+      "parsed": {
+        "line_number": 1,
+        "mem_total_kb": 1062022400,
+        "unit": "kB"
+      },
+      "status": "PASS",
+      "tools": {
+        "siteadapt": {
+          "errors": [],
+          "record": {
+            "mem_total_gb_decimal": 1062.0224,
+            "mem_total_kb": 1062022400,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "t05": {
+          "errors": [],
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 1062022400,
+            "node_class": "slow"
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "theme": {
+          "errors": [],
+          "record": {
+            "mem_total_gb": 1012.82,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          },
+          "status": "PASS",
+          "warnings": []
+        }
+      }
+    }
+  ],
+  "contract": {
+    "fast_min_kb": 500000000,
+    "invalid_raw_policy": "FAIL",
+    "legacy_low_memory_policy": "LOSSY plus cross-tool divergence",
+    "siteadapt_threshold_kb": 560000000,
+    "slow_min_kb": 580000000,
+    "theme_threshold_gib": 550.0,
+    "theme_threshold_kb": 576716800
+  },
+  "environment": {
+    "python": "3.11.6",
+    "system": "Linux"
+  },
+  "generated_at": "2026-12-29T19:35:33.032685+00:00",
+  "limitations": [
+    "Synthetic meminfo is injected at the file-read boundary; the classifier algorithm is not modified.",
+    "The canonical three-state rule is an audit convention derived from the most complete existing implementation, not a hardware performance measurement.",
+    "No remote job, timing benchmark, or physical solver run is part of this audit.",
+    "Historical records are not rewritten; legacy two-state labels are reported as lossy below the canonical fast threshold."
+  ],
+  "mutations": [
+    {
+      "crashed": false,
+      "errors": [
+        "missing keys: ['node_class']",
+        "invalid node_class: None"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000,
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_missing_node_class",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "unexpected keys: ['extra']"
+      ],
+      "mutated_record": {
+        "extra": 1,
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_extra_field",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "node_class expected 'fast', got 'slow'"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000,
+        "node_class": "slow",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_wrong_label",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_kb must be an integer, not bool/float/null"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": true,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_bool_total",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_kb must be an integer, not bool/float/null"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000.0,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_float_total",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_kb expected 525000000, got 592000000"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 592000000,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_mismatched_total",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "threshold_kb must be integer 560000000"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 580000000
+      },
+      "mutation": "siteadapt_wrong_threshold",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "threshold_kb must be integer 560000000"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": true
+      },
+      "mutation": "siteadapt_bool_threshold",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "rule must be 'MemTotal_kb >= 560000000 -> slow; otherwise fast'"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000,
+        "node_class": "fast",
+        "rule": "always fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_wrong_rule",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_gb_decimal must be a finite number"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": "nan",
+        "mem_total_kb": 525000000,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_nan_gb",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_gb_decimal expected 525.0, got 592.0"
+      ],
+      "mutated_record": {
+        "mem_total_gb_decimal": 592.0,
+        "mem_total_kb": 525000000,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_mismatched_gb",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "affinity_cpus must be a non-negative integer"
+      ],
+      "mutated_record": {
+        "affinity_cpus": true,
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_bool_affinity",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "affinity_cpus must be a non-negative integer"
+      ],
+      "mutated_record": {
+        "affinity_cpus": -1,
+        "mem_total_gb_decimal": 525.0,
+        "mem_total_kb": 525000000,
+        "node_class": "fast",
+        "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+        "threshold_kb": 560000000
+      },
+      "mutation": "siteadapt_negative_affinity",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "record must be a JSON object"
+      ],
+      "mutated_record": [
+        {
+          "mem_total_gb_decimal": 525.0,
+          "mem_total_kb": 525000000,
+          "node_class": "fast",
+          "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+          "threshold_kb": 560000000
+        }
+      ],
+      "mutation": "siteadapt_non_object",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "siteadapt"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "missing keys: ['affinity_cpus']",
+        "affinity_cpus must be a non-negative integer"
+      ],
+      "mutated_record": {
+        "mem_total_kb": 525000000,
+        "node_class": "fast"
+      },
+      "mutation": "t05_missing_affinity",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "t05"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "unexpected keys: ['extra']"
+      ],
+      "mutated_record": {
+        "affinity_cpus": 128,
+        "extra": 1,
+        "mem_total_kb": 525000000,
+        "node_class": "fast"
+      },
+      "mutation": "t05_extra_field",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "t05"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "node_class expected 'fast', got 'slow'"
+      ],
+      "mutated_record": {
+        "affinity_cpus": 128,
+        "mem_total_kb": 525000000,
+        "node_class": "slow"
+      },
+      "mutation": "t05_wrong_label",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "t05"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_kb must be an integer, not bool/float/null"
+      ],
+      "mutated_record": {
+        "affinity_cpus": 128,
+        "mem_total_kb": true,
+        "node_class": "fast"
+      },
+      "mutation": "t05_bool_total",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "t05"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_kb must be an integer, not bool/float/null"
+      ],
+      "mutated_record": {
+        "affinity_cpus": 128,
+        "mem_total_kb": null,
+        "node_class": "fast"
+      },
+      "mutation": "t05_null_total",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "t05"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "affinity_cpus must be a non-negative integer"
+      ],
+      "mutated_record": {
+        "affinity_cpus": true,
+        "mem_total_kb": 525000000,
+        "node_class": "fast"
+      },
+      "mutation": "t05_bool_affinity",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "t05"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "affinity_cpus must be a non-negative integer"
+      ],
+      "mutated_record": {
+        "affinity_cpus": -1,
+        "mem_total_kb": 525000000,
+        "node_class": "fast"
+      },
+      "mutation": "t05_negative_affinity",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "t05"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "node_class expected 'fast', got 'unknown'"
+      ],
+      "mutated_record": {
+        "affinity_cpus": 128,
+        "mem_total_kb": 525000000,
+        "node_class": "unknown"
+      },
+      "mutation": "t05_unknown_label",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "t05"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "missing keys: ['threshold_gb']",
+        "threshold_gb must be finite number 550.0"
+      ],
+      "mutated_record": {
+        "mem_total_gb": 500.68,
+        "node_class": "fast_batch"
+      },
+      "mutation": "theme_missing_threshold",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "unexpected keys: ['extra']"
+      ],
+      "mutated_record": {
+        "extra": 1,
+        "mem_total_gb": 500.68,
+        "node_class": "fast_batch",
+        "threshold_gb": 550.0
+      },
+      "mutation": "theme_extra_field",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "node_class expected 'fast_batch', got 'slow_batch'"
+      ],
+      "mutated_record": {
+        "mem_total_gb": 500.68,
+        "node_class": "slow_batch",
+        "threshold_gb": 550.0
+      },
+      "mutation": "theme_wrong_label",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_gb must be a finite number"
+      ],
+      "mutated_record": {
+        "mem_total_gb": "500.74",
+        "node_class": "fast_batch",
+        "threshold_gb": 550.0
+      },
+      "mutation": "theme_string_gb",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_gb must be a finite number"
+      ],
+      "mutated_record": {
+        "mem_total_gb": "nan",
+        "node_class": "fast_batch",
+        "threshold_gb": 550.0
+      },
+      "mutation": "theme_nan_gb",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "mem_total_gb expected 500.68, got 564.45"
+      ],
+      "mutated_record": {
+        "mem_total_gb": 564.45,
+        "node_class": "fast_batch",
+        "threshold_gb": 550.0
+      },
+      "mutation": "theme_mismatched_gb",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "threshold_gb must be finite number 550.0"
+      ],
+      "mutated_record": {
+        "mem_total_gb": 500.68,
+        "node_class": "fast_batch",
+        "threshold_gb": 560.0
+      },
+      "mutation": "theme_wrong_threshold",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "threshold_gb must be finite number 550.0"
+      ],
+      "mutated_record": {
+        "mem_total_gb": 500.68,
+        "node_class": "fast_batch",
+        "threshold_gb": true
+      },
+      "mutation": "theme_bool_threshold",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    },
+    {
+      "crashed": false,
+      "errors": [
+        "node_class expected 'fast_batch', got 'unknown'"
+      ],
+      "mutated_record": {
+        "mem_total_gb": 500.68,
+        "node_class": "unknown",
+        "threshold_gb": 550.0
+      },
+      "mutation": "theme_unknown_label",
+      "rejected": true,
+      "status": "FAIL",
+      "tool": "theme"
+    }
+  ],
+  "schema_version": 1,
+  "source": {
+    "commit": "38cfb194fe46b44c0a70b2190c14b58faea1391a",
+    "files": {
+      "siteadapt": {
+        "path": "tools/siteadapt_node_class.py",
+        "sha256": "5d5222ec5e8b4648f604970bcb17a677a3ac1caddce9c2cc008f106fa4118df1"
+      },
+      "t05": {
+        "path": "tools/t05_node_batch_detect.py",
+        "sha256": "d1c5e885f12c06c022a2a1486ca96c3035244ed2f0d2d0a36aa2838703080acd"
+      },
+      "theme": {
+        "path": "tools/theme_siteadapt_1229_1640_96_node_batch_classify.py",
+        "sha256": "805a38986a861e20389418b49c4d8641111d2bf08367cf5ed7df6ce18098b11f"
+      }
+    }
+  },
+  "summary": {
+    "all_expectations_met": true,
+    "all_mutations_rejected_without_crash": true,
+    "case_status_counts": {
+      "DIVERGENT": 6,
+      "FAIL": 10,
+      "LOSSY": 0,
+      "PASS": 8
+    },
+    "cases_total": 24,
+    "expectation_failures": [],
+    "mutations_crashed": 0,
+    "mutations_rejected": 31,
+    "mutations_total": 31,
+    "real_proc_status": "PASS"
+  },
+  "task_key": "theme-siteadapt-1229-1931-28"
+}
