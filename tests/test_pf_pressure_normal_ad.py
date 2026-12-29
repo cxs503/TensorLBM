@@ -1,4 +1,5 @@
 """Pressure-evolution phase normal: exact zero and periodic chain AD."""
+
 import math
 
 import pytest
@@ -18,7 +19,9 @@ def test_normal_forward_parity_and_branch_vjp(cutoff, xy):
     assert torch.equal(old, new)
     got = torch.autograd.grad(new @ v, g)[0]
     r0 = math.hypot(*xy)
-    expected = v if r0 <= cutoff else v / r0 - g.detach() * (g.detach() @ v) / r0**3
+    expected = (
+        v if r0 <= cutoff else v / r0 - g.detach() * (g.detach() @ v) / r0**3
+    )
     torch.testing.assert_close(got, expected, rtol=1e-12, atol=1e-12)
     # At the switching surface this is the branch convention, not classical AD.
 
@@ -54,3 +57,78 @@ def test_periodic_five_step_zero_phase_directional_ad(cutoff):
         assert abs(float(plus.sum() - (phi + eps * v).sum())) < 1e-12
         assert abs(float(minus.sum() - (phi - eps * v).sum())) < 1e-12
     torch.testing.assert_close((grad * v).sum(), fd, rtol=1e-7, atol=1e-10)
+
+
+def _phase_fourier_matrix(kx, ky, width):
+    # Independent tensor-product lattice; no production stencil or collision calls.
+    c = torch.tensor(
+        [
+            (0, 0),
+            (1, 0),
+            (0, 1),
+            (-1, 0),
+            (0, -1),
+            (1, 1),
+            (-1, 1),
+            (-1, -1),
+            (1, -1),
+        ],
+        dtype=torch.float64,
+    )
+    w = torch.tensor([4 / 9] + [1 / 9] * 4 + [1 / 36] * 4, dtype=c.dtype)
+    k = torch.tensor([kx, ky], dtype=c.dtype)
+    g = torch.tensor(
+        [
+            math.sin(kx) * (2 + math.cos(ky)) / 3,
+            math.sin(ky) * (2 + math.cos(kx)) / 3,
+        ],
+        dtype=c.dtype,
+    )
+    omega = 1 / (0.5 + 3 * 0.05)
+    a = w * (1 + 1j * (3 * 0.05 / width) * (c @ g))
+    t = torch.exp(-1j * (c @ k))[:, None] * (
+        (1 - omega) * torch.eye(9, dtype=c.dtype) + omega * a[:, None]
+    )
+    return t, w
+
+
+@pytest.mark.parametrize("width", [0.5, 1.0, 4.0])
+@pytest.mark.parametrize("mode", [(1, 0), (2, 1), (8, 0), (16, 0)])
+def test_periodic_nonzero_phase_twenty_step_fourier(width, mode):
+    # Equal densities, zero tension, zero f: direct production step in the
+    # decoupled phase limit. Nonzero mean phase and nontrivial perturbation.
+    n, eps, cutoff = 32, 1e-6, 0.01
+    kx, ky = (2 * math.pi * m / n for m in mode)
+    axis = torch.arange(n, dtype=torch.float64)
+    y, x = torch.meshgrid(axis, axis, indexing="ij")
+    angle = kx * x + ky * y
+    wave = torch.cos(angle)
+    t, w = _phase_fourier_matrix(kx, ky, width)
+    amp = (torch.linalg.matrix_power(t, 20) @ w.to(t.dtype)).sum()
+    expected = (amp * torch.exp(1j * angle)).real
+
+    def evolve(phi):
+        sol = M.PFPressureEvolution(
+            shape=(n, n),
+            rho_h=1.0,
+            rho_l=1.0,
+            sigma=0.0,
+            width=width,
+            mobility=0.05,
+            min_gradient=cutoff,
+        )
+        sol.h = sol.st.W.view(9, 1, 1) * phi
+        for _ in range(20):
+            _, _, grad, _ = sol.kinetics()
+            assert float(sum(g.square() for g in grad).sqrt().max()) < cutoff
+            sol.step()
+            assert abs(sol.mass() - float(phi.sum())) < 1e-9
+            assert max(float(u.abs().max()) for u in sol.velocity()) < 1e-12
+        return sol.phi
+
+    with torch.no_grad():
+        fd = (evolve(0.5 + eps * wave) - evolve(0.5 - eps * wave)) / (2 * eps)
+    error = torch.linalg.vector_norm(fd - expected) / torch.linalg.vector_norm(expected)
+    assert float(error) < 1e-6
+    if width == 0.5 and mode == (2, 1):
+        assert float(amp.abs()) > 1.18  # Retain the physical instability counterexample.
