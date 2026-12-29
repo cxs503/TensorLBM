@@ -1,0 +1,17 @@
+{
+  "task_key": "theme-siteadapt-1229-2204-50",
+  "started_at": "2026-12-29T22:06:31.778118+00:00",
+  "evidence_frozen_at": "2026-12-29T22:12:24Z",
+  "wall_seconds_to_evidence_freeze": 352,
+  "tool_calls_to_evidence_freeze": 107,
+  "compute": "local CPU only",
+  "remote_jobs": [],
+  "remote_node_hours": 0,
+  "gpu_jobs": 0,
+  "pytest": {
+    "passed": 146,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+  }
+}

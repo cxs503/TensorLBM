@@ -15,6 +15,8 @@ Design rules
   observed batches (about 525 GB and about 592 GB, decimal).
 - ``node_class_record`` accepts injected meminfo text so tests and
   offline audits never depend on the local ``/proc``.
+- ``parse_meminfo`` remains lenient for exploratory callers; the production
+  ``mem_total_kb`` path rejects ambiguous or malformed ``MemTotal`` records.
 
 Usage
 -----
@@ -36,6 +38,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Optional
@@ -77,12 +80,47 @@ def parse_meminfo(text: str) -> dict[str, int]:
     return out
 
 
-def mem_total_kb(text: str) -> int:
-    """Return ``MemTotal`` (kB) from a meminfo document, or raise."""
-    fields = parse_meminfo(text)
-    if "MemTotal" not in fields:
+def parse_mem_total_strict(text: str) -> int:
+    """Return the unique positive integer ``MemTotal`` value in kB.
+
+    Production evidence must not be derived from an ambiguous or malformed
+    probe.  The accepted line has exactly three whitespace-separated fields,
+    starts at column zero, uses the kernel's ``kB`` unit, and contains an
+    unsigned decimal integer greater than zero.  Tabs between fields, trailing
+    whitespace, and CRLF input are accepted.
+    """
+    if not isinstance(text, str):
+        raise ValueError("meminfo text must be a string")
+    candidates = [
+        line for line in text.splitlines() if line.lstrip().startswith("MemTotal:")
+    ]
+    if not candidates:
         raise ValueError("MemTotal is unavailable")
-    return fields["MemTotal"]
+    if len(candidates) != 1:
+        raise ValueError("MemTotal must appear exactly once")
+
+    line = candidates[0]
+    if line != line.lstrip():
+        raise ValueError("MemTotal line must start at column zero")
+    parts = line.strip().split()
+    if len(parts) != 3:
+        raise ValueError("MemTotal line must contain exactly key, value, and unit")
+    key, token, unit = parts
+    if key != "MemTotal:":
+        raise ValueError("MemTotal key is malformed")
+    if unit != "kB":
+        raise ValueError("MemTotal unit must be kB")
+    if re.fullmatch(r"[0-9]+", token) is None:
+        raise ValueError("MemTotal value must be an unsigned decimal integer")
+    value = int(token)
+    if value <= 0:
+        raise ValueError("MemTotal value must be positive")
+    return value
+
+
+def mem_total_kb(text: str) -> int:
+    """Return the strictly validated ``MemTotal`` (kB), or raise."""
+    return parse_mem_total_strict(text)
 
 
 def classify_node(
