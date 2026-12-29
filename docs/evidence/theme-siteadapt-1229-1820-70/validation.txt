@@ -1,0 +1,11 @@
+command	Exit code	Evidence
+python3 -m py_compile tools/theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme-siteadapt-1229-1820-70_retest_gate.py	0	no output
+PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme-siteadapt-1229-1820-70_retest_gate.py -q	0	pytest.txt: 37 passed, 1 warning
+python3 tools/theme-siteadapt-1229-1820-70_retest_gate.py run --out-dir docs/evidence/theme-siteadapt-1229-1820-70/lbm_smoke --timeout 90 -- python3 -m tensorlbm.suboff_fast_cpu --L 12 --P 1 --threads 1 --pin none --steps 3 --warm 1 --log-every 1 --init rest --tag t14_smoke	0	lbm_smoke/receipt.json; lbm_smoke/sres.json finite=true
+python3 tools/theme-siteadapt-1229-1820-70_retest_gate.py check --receipt docs/evidence/theme-siteadapt-1229-1820-70/lbm_smoke/receipt.json --out docs/evidence/theme-siteadapt-1229-1820-70/smoke_check.json --md docs/evidence/theme-siteadapt-1229-1820-70/smoke_check.md	0	smoke_check.json passed=true
+python3 tools/theme-siteadapt-1229-1820-70_retest_gate.py check --metrics docs/evidence/hyb_scale_fastbatch/full_metrics.json --metrics docs/evidence/hyb_scale_fastbatch/medium_metrics.json --metrics docs/evidence/hyb_scale_fastbatch/over_metrics.json --metrics docs/evidence/hyb_scale_fastbatch/small_metrics.json --out docs/evidence/theme-siteadapt-1229-1820-70/historical_check.json --md docs/evidence/theme-siteadapt-1229-1820-70/historical_check.md	0	historical_check.json passed=true; 0 errors; 1 preserved warning
+python3 tools/theme-siteadapt-1229-1820-70_retest_gate.py audit-mutations --metrics docs/evidence/hyb_scale_fastbatch/full_metrics.json --out docs/evidence/theme-siteadapt-1229-1820-70/mutation_audit.json --md docs/evidence/theme-siteadapt-1229-1820-70/mutation_audit.md	0	mutation_audit.json: 20/20 detected
+python3 tools/theme-siteadapt-1229-1820-70_retest_gate.py template --out docs/evidence/theme-siteadapt-1229-1820-70/ledger_template.json	0	ledger_template.json: template only, no result data
+PYTHONPATH=$PWD/src python3 -m pytest tests/test_siteadapt_node_class.py examples/hybrid_compute_demo/hyb_scale_selftest.py -q	0	related_tests.txt: 29 passed, 1 warning
+site_gate scan of every added/modified file	0	0 non-empty hits
+remote jobs	not_run	0 jobs; full-node measurement intentionally left to coordinator

@@ -1,0 +1,70 @@
+{
+  "schema_version": "siteadapt-retest-gate/1",
+  "kind": "template_only_no_result_data",
+  "ledger": {
+    "units": {
+      "allocated_domain_s": "domain-seconds",
+      "busy_domain_s": "domain-seconds",
+      "t_serial_list_s": "domain-seconds on one domain",
+      "waste_domain_s": "domain-seconds",
+      "utilisation": "ratio",
+      "effective_efficiency": "ratio",
+      "waste_pct_of_allocated": "percent"
+    },
+    "formulas": {
+      "allocated_domain_s": "n_domains * wall_s",
+      "busy_domain_s": "sum(item_cpu_s) / cores_per_domain",
+      "utilisation": "busy_domain_s / allocated_domain_s",
+      "speedup_vs_single_domain": "t_serial_list_s / wall_s",
+      "effective_efficiency": "speedup_vs_single_domain / n_domains",
+      "waste_domain_s": "allocated_domain_s - t_serial_list_s",
+      "waste_pct_of_allocated": "100 * waste_domain_s / allocated_domain_s",
+      "waste_closure": "waste_domain_s = idle + interference - baseline_slack"
+    },
+    "counting_rule": "Only complete, non-truncated rounds with n_done == n_items and n_not_run == 0 count; n_ok is reported separately.",
+    "execution_rule": "The in-job command must not contain node-selection flags."
+  },
+  "required_execution_fields": [
+    "job",
+    "batch",
+    "node_meminfo_total_gb",
+    "waited_s",
+    "wall_s",
+    "rc",
+    "node.n_domains",
+    "node.cores_per_domain",
+    "node.affinity"
+  ],
+  "required_round_fields": [
+    "round",
+    "wall_s",
+    "n_items",
+    "n_done",
+    "n_ok",
+    "n_not_run",
+    "budget_truncated",
+    "allocated_domain_s",
+    "busy_domain_s",
+    "t_serial_list_s",
+    "utilisation",
+    "effective_efficiency",
+    "waste_domain_s",
+    "waste_pct_of_allocated",
+    "waste_components_domain_s"
+  ],
+  "required_aggregate_fields": [
+    "utilisation",
+    "effective_efficiency",
+    "waste_pct_of_allocated",
+    "waste_domain_s",
+    "wall_s",
+    "idle_slot_fraction"
+  ],
+  "acceptance": {
+    "min_remote_affinity": 64,
+    "ratio_tolerance": 0.001,
+    "domain_second_tolerance": 0.15,
+    "complete_rounds_only": true,
+    "node_selection_allowed": false
+  }
+}

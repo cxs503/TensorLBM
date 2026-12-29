@@ -1,0 +1,158 @@
+{
+  "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+  "baseline_passed": true,
+  "n_mutations": 20,
+  "n_detected": 20,
+  "all_detected": true,
+  "mutations": [
+    {
+      "name": "nonzero_rc",
+      "detected": true,
+      "finding_codes": [
+        "nonzero_rc"
+      ]
+    },
+    {
+      "name": "negative_waited",
+      "detected": true,
+      "finding_codes": [
+        "below_minimum"
+      ]
+    },
+    {
+      "name": "zero_wall",
+      "detected": true,
+      "finding_codes": [
+        "nonpositive_number",
+        "wall_below_wait"
+      ]
+    },
+    {
+      "name": "unknown_batch",
+      "detected": true,
+      "finding_codes": [
+        "invalid_batch"
+      ]
+    },
+    {
+      "name": "zero_memtotal",
+      "detected": true,
+      "finding_codes": [
+        "nonpositive_number"
+      ]
+    },
+    {
+      "name": "low_affinity",
+      "detected": true,
+      "finding_codes": [
+        "below_minimum"
+      ]
+    },
+    {
+      "name": "empty_counted_rounds",
+      "detected": true,
+      "finding_codes": [
+        "ledger_count_mismatch",
+        "missing_aggregate_values",
+        "no_counted_rounds"
+      ]
+    },
+    {
+      "name": "truncated_round",
+      "detected": true,
+      "finding_codes": [
+        "truncated_round"
+      ]
+    },
+    {
+      "name": "incomplete_done",
+      "detected": true,
+      "finding_codes": [
+        "incomplete_round"
+      ]
+    },
+    {
+      "name": "ok_above_items",
+      "detected": true,
+      "finding_codes": [
+        "invalid_ok_count"
+      ]
+    },
+    {
+      "name": "ledger_count_mismatch",
+      "detected": true,
+      "finding_codes": [
+        "ledger_count_mismatch"
+      ]
+    },
+    {
+      "name": "utilisation_tamper",
+      "detected": true,
+      "finding_codes": [
+        "aggregate_mismatch",
+        "utilisation_mismatch"
+      ]
+    },
+    {
+      "name": "effective_efficiency_tamper",
+      "detected": true,
+      "finding_codes": [
+        "aggregate_mismatch",
+        "efficiency_mismatch"
+      ]
+    },
+    {
+      "name": "waste_tamper",
+      "detected": true,
+      "finding_codes": [
+        "aggregate_mismatch",
+        "waste_closure",
+        "waste_mismatch",
+        "waste_pct_mismatch"
+      ]
+    },
+    {
+      "name": "closure_tamper",
+      "detected": true,
+      "finding_codes": [
+        "waste_closure"
+      ]
+    },
+    {
+      "name": "missing_batch",
+      "detected": true,
+      "finding_codes": [
+        "invalid_batch"
+      ]
+    },
+    {
+      "name": "missing_waited",
+      "detected": true,
+      "finding_codes": [
+        "missing_field"
+      ]
+    },
+    {
+      "name": "missing_rc",
+      "detected": true,
+      "finding_codes": [
+        "missing_field"
+      ]
+    },
+    {
+      "name": "batch_mem_mismatch",
+      "detected": true,
+      "finding_codes": [
+        "batch_mem_mismatch"
+      ]
+    },
+    {
+      "name": "aggregate_mean_tamper",
+      "detected": true,
+      "finding_codes": [
+        "aggregate_mismatch"
+      ]
+    }
+  ],
+  "generated_utc": "2026-12-29T18:26:06.877Z"
+}
