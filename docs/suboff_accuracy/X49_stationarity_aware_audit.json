@@ -1,0 +1,65 @@
+{
+  "schema": "suboff-accuracy/x49/stationarity-aware-audit/v1",
+  "case_id": "LBM-SUBOFF-BENCH",
+  "checks": {
+    "all_declared_runs_present": true,
+    "all_declared_primary_runs_present": true,
+    "ct_reproduces_published_within_1e_12": true,
+    "stationarity_reproduces_X46_within_1e_12": true,
+    "warmup_conflicts_recorded_exactly": true,
+    "four_expected_runs": true,
+    "three_primary_runs": true,
+    "all_archived_runs_not_stationary": true,
+    "no_primary_stationary": true,
+    "S1_fails_closed": true,
+    "overall_remains_FAIL": true,
+    "warmup_conflicts_exposed": true
+  },
+  "reproduction_checks": {
+    "all_declared_runs_present": true,
+    "all_declared_primary_runs_present": true,
+    "ct_reproduces_published_within_1e_12": true,
+    "stationarity_reproduces_X46_within_1e_12": true,
+    "warmup_conflicts_recorded_exactly": true
+  },
+  "preregistered_expectations": {
+    "four_expected_runs": true,
+    "three_primary_runs": true,
+    "all_archived_runs_not_stationary": true,
+    "no_primary_stationary": true,
+    "S1_fails_closed": true,
+    "overall_remains_FAIL": true,
+    "warmup_conflicts_exposed": true
+  },
+  "reproduction_all_pass": true,
+  "all_checks_pass": true,
+  "metrics": {
+    "max_C_T_relative_difference": 0.0,
+    "max_stationarity_relative_difference": 0.0,
+    "n_runs": 4,
+    "n_primary": 3,
+    "n_stationary": 0,
+    "n_primary_stationary": 0,
+    "n_numerical_M1_pass": 0,
+    "n_eligible_M1_pass": 0,
+    "overall_without_S1": "FAIL",
+    "overall_with_S1": "FAIL"
+  },
+  "payload_sha256": "d32226878e4c8c4b164bc821d5b3e3282f3b894e9d2df88f22c85b9b7f0f3a91",
+  "source_files": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "benchmarks/pending/suboff_highre_resistance/refs_lock.json": "fe31e9dc414425fa929593444a2d82f57fbf25a9cec764938137c644b08afc3c",
+    "benchmarks/LBM-SUBOFF-BENCH/results.json": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+    "benchmarks/LBM-SUBOFF-BENCH/verdict.json": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f",
+    "docs/suboff_accuracy/X46_bench_stationarity.json": "eef5037c9656dfc416002603683e824bba4541dd2ac6123751b983fe0c95889b",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19"
+  },
+  "limitations": [
+    "G1 and G2 are inherited from the published verdict and are not recomputed by X49.",
+    "No solver step is run; this is a deterministic artifact update and evidence gate.",
+    "A numerical M1 pass never implies validity when S1 stationarity fails."
+  ]
+}
