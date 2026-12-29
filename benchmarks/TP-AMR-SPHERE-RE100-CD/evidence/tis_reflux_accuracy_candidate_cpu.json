@@ -1,0 +1,558 @@
+{
+  "schema": "tis-reflux-accuracy-candidate-cpu-v1",
+  "base_commit": "f925a55ee5b3fd11f18822a8fa8617161fb0c917",
+  "source_blobs": {
+    "src/tensorlbm/les_bptt.py": "712b31ccb3c038dbb950a44881351acd0127e7fb",
+    "src/tensorlbm/bfl_common.py": "4619107cd9470be51a1f33186eb9fccebce7e9be",
+    "src/tensorlbm/sponge_layer.py": "5b054307d7ab35070331bf2cf1e4ee122806753a",
+    "src/tensorlbm/_collision_primitives.py": "02341bf8d9511e3bbb0c7fad9e8a966250839463",
+    "src/tensorlbm/kinetic_flux_register.py": "ca5dc736ffde4f81cb54f0a9d4a3bccde54205d9",
+    "src/tensorlbm/population_positivity.py": "bf36f88931d5ec1b76cf687148ed8b3c15be99fe",
+    "src/tensorlbm/fixed_nested_transfer.py": "2db8522ed6d081bc411566083d85e088800b2e34",
+    "src/tensorlbm/sphere_bfl_control_volume.py": "e7f55c8858f1c1d62e7279e2754adcd68a61430f",
+    "src/tensorlbm/solver3d.py": "5fb31e44de45632ebc5a437615a7b225ef58e806",
+    "src/tensorlbm/external_open_boundary.py": "24312bc3ba54ae66fd753641e13904fa1d44b5a3",
+    "src/tensorlbm/open_boundary_audit.py": "14bf2fd585f0f5f337a6bb87789397837be1dc0b",
+    "src/tensorlbm/drag_pressure.py": "f0cbf45ef7175485a195729a7b7814405a8d27c8",
+    "src/tensorlbm/checkpoint_io.py": "e3295cb6981026787fd6d18ef1203bfba81be27c",
+    "src/tensorlbm/boundaries3d.py": "7fb7bf829d2b363c51e6f24d775b9ced509eaee7",
+    "src/tensorlbm/cuda_memory_budget.py": "4554d1682404967aed47d245dfac544a4a440f82",
+    "src/tensorlbm/sphere_amr_common.py": "3ac6438448d6a4c45e49a804202bce797e16262a",
+    "src/tensorlbm/boundaries.py": "fd6a746f79c5de79e207ea5ad48d16c41f8b8cb5",
+    "src/tensorlbm/d3q19.py": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+    "src/tensorlbm/amr_interface_filter.py": "1ee91d241ab5dcfb23a5d41275b67966147723f0",
+    "src/tensorlbm/input_contract.py": "29d5885b6b735068691304e61b8ed978d384fdff",
+    "src/tensorlbm/d3q27.py": "920114739d95cd77d41e605a51a78b080978ac75",
+    "src/tensorlbm/registry.py": "b38c359f3e1d43cc30bf802079f92e08b09a6699",
+    "src/tensorlbm/static_block_amr.py": "3eb929f86cb60bb6692d5c76e64be42e57a7c560",
+    "src/tensorlbm/interpolated_bc.py": "68adcdd26991fa3b63a0ea8c1900159378515629",
+    "src/tensorlbm/refinement.py": "fa565282fd2fcb6ff584d4dadf5b9c0e132626b8",
+    "src/tensorlbm/linalg_safe.py": "fee52200a553bceb8fcf7dd458c56793726422f8",
+    "src/tensorlbm/fused_push_pull3d.py": "4c8e52c084bfa6bb1c67d6ba225aa7b17e39c733",
+    "src/tensorlbm/boundary/sponge_layer.py": "1eec7f9379b14e0a9a75195f4ce03cb11a283aee",
+    "src/tensorlbm/d2q9.py": "c1590f13125ed11a05363b1227e30e117c61d9d2",
+    "src/tensorlbm/cumulant.py": "6bcbed868aee74002c68d3e5cfe876f901b19dd8",
+    "src/tensorlbm/bfl_d3q19.py": "e475efbfcded9d1e5d87454d15bbeb03e159f921",
+    "src/tensorlbm/amr_shell_workload.py": "15a25a75fff7f568b669a999a66f1d05fd67bedd",
+    "src/tensorlbm/boundary/d2q9.py": "5bacd49a56a7d05089a098e82ce9fb4f352487df",
+    "src/tensorlbm/boundary/__init__.py": "85c7158fc062f776a07b6899e1a21a9f5b43d7eb",
+    "src/tensorlbm/boundary/solver2d.py": "2afbf5758db9f9fce1495a7bdac7ebd7e73d60c0",
+    "src/tensorlbm/boundary/wall_normal_iso8.py": "2e1bc18a6700a1e6d4892db42f6d5293ad31ddf7",
+    "src/tensorlbm/boundary/wall_normal_preprocess.py": "850d27b83264bad56b3c45dd467b3cae28cbaf93",
+    "src/tensorlbm/boundary/zou_he_3d.py": "7fc056ba1f171c4e3752afb5fb85fa9e96c1db58",
+    "src/tensorlbm/boundary/boundaries3d.py": "51bd12644e8e9142f0d0b3f53caebff713d6243d",
+    "src/tensorlbm/boundary/equilibrium_extrapolation.py": "461cc6695e71c30ae3353243289e04d2daa7522e",
+    "src/tensorlbm/entropic_kbc.py": "1e006344ee0dc94c7616b81c29a2062c8d2cfa96",
+    "src/tensorlbm/amr_population_transfer.py": "01b3bfbfea0ebed6550574703cdfbd467a26905d",
+    "src/tensorlbm/diff3d.py": "c6db8c511b8ee8d08a869d57fa6940e5a3eb599e",
+    "src/tensorlbm/amr_checkpoint.py": "6ffa669f8aa5acdd67f6910f6c040774894338d2",
+    "src/tensorlbm/boundary/suction.py": "2e4cfa98643ccbae8a1cb98c4a7af53100cd6f48",
+    "src/tensorlbm/solver.py": "25c6d9b19d315072a06021de8e1a5c28b2a26886",
+    "src/tensorlbm/boundary/nebb.py": "c6b0d6f47b303f6837a31487c75b55794efbd3dc",
+    "src/tensorlbm/amr_shell_contract.py": "8c97e1416623e0f98d01f2582b4909ccde880480",
+    "src/tensorlbm/chunked_collision.py": "6396d9a3b44329e22608f222e198d944bac872bd",
+    "src/tensorlbm/amr_shell_planning.py": "4578112c84614630b50d207203d3fdfe599c198f",
+    "src/tensorlbm/amr_capability_contract.py": "6bf27b63bb8afa8fc9f5d3d14bdd508fc4ffa2ec",
+    "src/tensorlbm/_lattice3d_primitives.py": "49543b3e7cf6c434e6c44fac82455cff2c1f9c09",
+    "src/tensorlbm/fused_push_pull.py": "eb30bddb9d351d8ea06462e733acb12e8cfdd299",
+    "src/tensorlbm/force_convergence.py": "7ed25e1e0a3ac7d19d2ff2037ddcfe80ff843d55",
+    "src/tensorlbm/control_volume_force.py": "7b25823714ddbec93109902d359438721b8a5d11",
+    "src/tensorlbm/_boundary_primitives.py": "d632c5d09c3f7240fa4a065ee364a8d3c2c06a7d",
+    "src/tensorlbm/gemm_collision.py": "cea78d2ee9676f3082ee4be534b80f16c129b86d",
+    "docs/amr-shell-contract-ag04.md": "a0bb8c2e49aca826d5a48763531b84f3690ea4fb",
+    "tests/test_tis_amr_conservation.py": "ac171901eb3636e88a9cb5bdf691a5396c13d3a9",
+    "tests/test_tis_reflux_state_precision.py": "7f12cb561af5a388a5a715d03d75d93e9dcf3791",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py": "6437d1d5b4f0846bb645c4a5b8a4510b0c76c57a",
+    "src/tensorlbm/evidence_io.py": "7599bc5e9838b5b3de1baeda238dda678114d487"
+  },
+  "modified_blobs": {
+    "src/tensorlbm/reflux_accuracy.py": "2e01c343abd3b7ef31b307fe32746d5e8b567e78",
+    "src/tensorlbm/kinetic_flux_register.py": "d4157b8cb365bc23f6c189e4c04686cf1bd541e1",
+    "src/tensorlbm/static_block_amr.py": "6c2b4335337e997d2c75a811ea105226e1a4cdaa",
+    "src/tensorlbm/amr_shell_contract.py": "8c8f9e74cd9617f74cc7a5756e0099b2c57e4ad4",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py": "63e97b79a6c6f73d68c9c12302e78ecd4fdd8237",
+    "docs/amr-shell-contract-ag04.md": "1af671e8edbd2e953d58c144a475af0eb98c1056",
+    "tests/test_tis_reflux_accuracy.py": "1ed2d467fdb2aed9ebd26075946a7c80e080a12f"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.7.1+cpu",
+    "device": "cpu",
+    "threads": 2
+  },
+  "sphere": {
+    "float32": {
+      "phase": "a",
+      "cd": 13.597372394118471,
+      "reference_cd": 1.0917310910948732,
+      "reference_error_pct": 1145.4873278805283,
+      "state_hash": "f17162dd4e61475be9b2712b50334805e7e75a86926b8f4fb0617daf2dfb4dc7",
+      "n_force_samples": 8,
+      "force_history": [
+        14.241328336298466,
+        44.2845519464463,
+        37.494037663564086,
+        23.587432188913226,
+        16.288977393880486,
+        10.519813880324364,
+        6.748756835237145,
+        4.308544363826513
+      ],
+      "conservation_counts": [
+        8,
+        8,
+        8
+      ],
+      "conservation_min_checks": 8,
+      "conservation_all_passed": false,
+      "conservation_max_relative_error": {
+        "relative_mass_error": 0.7064868336544636,
+        "relative_momentum_error": 0.03451090544612094
+      },
+      "conservation_accuracy_diagnostic": {
+        "schema": "tensorlbm-reflux-accuracy-candidate-v1",
+        "candidate_all_passed": false,
+        "interfaces": [
+          {
+            "sample_count": 8,
+            "candidate_passed_count": 1,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              1.2293457984924316e-05,
+              5.272217094898224e-06,
+              3.448920324444771e-06,
+              3.469642251729965e-06
+            ],
+            "max_gross_relative_residual": [
+              2.4321060094076547e-08,
+              2.1876988650047843e-08,
+              1.152125898443589e-08,
+              1.1590481427272737e-08
+            ],
+            "max_roundoff_envelope": [
+              1.0093593966633765e-11,
+              3.902755763403257e-12,
+              4.294635318060315e-12,
+              4.294635309083751e-12
+            ],
+            "interface": 0,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 16,
+            "candidate_passed_count": 0,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              2.063484862446785e-05,
+              2.4172477424144745e-06,
+              2.539250999689102e-06,
+              2.830987796187401e-06
+            ],
+            "max_gross_relative_residual": [
+              3.64567428426885e-08,
+              7.66511304783829e-09,
+              8.13017973593028e-09,
+              9.072146660568097e-09
+            ],
+            "max_roundoff_envelope": [
+              1.1209506085206962e-11,
+              4.664060517267629e-12,
+              4.6179919221409626e-12,
+              4.617991923651394e-12
+            ],
+            "interface": 1,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 32,
+            "candidate_passed_count": 0,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              3.338721580803394e-05,
+              1.4435965567827225e-05,
+              9.78400930762291e-06,
+              6.143702194094658e-06
+            ],
+            "max_gross_relative_residual": [
+              2.1055768164395177e-08,
+              1.6315673750717533e-08,
+              1.1163889665120455e-08,
+              7.0120925622950165e-09
+            ],
+            "max_roundoff_envelope": [
+              3.0069422346414835e-11,
+              1.26191865661179e-11,
+              1.2501800811852814e-11,
+              1.2501800829789399e-11
+            ],
+            "interface": 2,
+            "missing_root_steps": 0
+          }
+        ]
+      },
+      "peak_memory_kib": 370060,
+      "cell_saving_fraction": 0.9868079291449653,
+      "params": {
+        "nx": 32,
+        "ny": 24,
+        "nz": 24,
+        "radius": 2.0,
+        "reynolds": 100.0,
+        "lattice_speed": 0.06,
+        "steps": 8,
+        "warmup_steps": 5,
+        "ramp_steps": 3,
+        "shell_margin": 4,
+        "wake_cells": 10,
+        "l2_margin": 2,
+        "wall_margin": 1,
+        "cv_margin": 2,
+        "sponge_width": 4,
+        "sponge_strength": 0.2,
+        "ghost_interpolation": "trilinear",
+        "collision": "cumulant",
+        "lattice": "D3Q19",
+        "ratio": 2,
+        "ghost": 1,
+        "population_dtype": "float32"
+      }
+    },
+    "float64": {
+      "phase": "a",
+      "cd": 13.597355302522239,
+      "reference_cd": 1.0917310910948732,
+      "reference_error_pct": 1145.4857623305156,
+      "state_hash": "268b691f58d792b1c7f028063e90db41a227078f1ccb69de07e09d4008eece2a",
+      "n_force_samples": 8,
+      "force_history": [
+        14.24097069631624,
+        44.28460004735885,
+        37.49404993715622,
+        23.58743924911088,
+        16.28900942901291,
+        10.519838317337875,
+        6.748772638830452,
+        4.308564352734181
+      ],
+      "conservation_counts": [
+        8,
+        8,
+        8
+      ],
+      "conservation_min_checks": 8,
+      "conservation_all_passed": false,
+      "conservation_max_relative_error": {
+        "relative_mass_error": 1.0,
+        "relative_momentum_error": 1.0
+      },
+      "conservation_accuracy_diagnostic": {
+        "schema": "tensorlbm-reflux-accuracy-candidate-v1",
+        "candidate_all_passed": true,
+        "interfaces": [
+          {
+            "sample_count": 8,
+            "candidate_passed_count": 8,
+            "candidate_all_passed": true,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              9.769962616701378e-15,
+              2.9698465908722937e-15,
+              3.9517000782751666e-15,
+              8.881784197001252e-15
+            ],
+            "max_gross_relative_residual": [
+              1.9328642553078887e-17,
+              1.2345042647084267e-17,
+              1.3200797074556088e-17,
+              2.9669922269065683e-17
+            ],
+            "max_roundoff_envelope": [
+              1.0093593309369288e-11,
+              3.902755554202613e-12,
+              4.294635013907787e-12,
+              4.294635013907787e-12
+            ],
+            "interface": 0,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 16,
+            "candidate_passed_count": 16,
+            "candidate_all_passed": true,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              1.3662682096793333e-14,
+              4.9404924595819466e-15,
+              4.874572967494828e-15,
+              3.570060913560269e-15
+            ],
+            "max_gross_relative_residual": [
+              2.413919781839964e-17,
+              1.566570584505288e-17,
+              1.5607734796745295e-17,
+              1.1430860573559367e-17
+            ],
+            "max_roundoff_envelope": [
+              1.1209503926239174e-11,
+              4.6640596971393655e-12,
+              4.617991035384752e-12,
+              4.617991035384752e-12
+            ],
+            "interface": 1,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 32,
+            "candidate_passed_count": 32,
+            "candidate_all_passed": true,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              7.835398996292042e-14,
+              1.91999194321113e-14,
+              1.1161210844434777e-14,
+              2.1760371282653068e-14
+            ],
+            "max_gross_relative_residual": [
+              4.941422678323305e-17,
+              2.169994221250786e-17,
+              1.2734118541671314e-17,
+              2.4827012576467264e-17
+            ],
+            "max_roundoff_envelope": [
+              3.006941615410317e-11,
+              1.2619184048399496e-11,
+              1.2501798381632422e-11,
+              1.2501798381632422e-11
+            ],
+            "interface": 2,
+            "missing_root_steps": 0
+          }
+        ]
+      },
+      "peak_memory_kib": 579760,
+      "cell_saving_fraction": 0.9868079291449653,
+      "params": {
+        "nx": 32,
+        "ny": 24,
+        "nz": 24,
+        "radius": 2.0,
+        "reynolds": 100.0,
+        "lattice_speed": 0.06,
+        "steps": 8,
+        "warmup_steps": 5,
+        "ramp_steps": 3,
+        "shell_margin": 4,
+        "wake_cells": 10,
+        "l2_margin": 2,
+        "wall_margin": 1,
+        "cv_margin": 2,
+        "sponge_width": 4,
+        "sponge_strength": 0.2,
+        "ghost_interpolation": "trilinear",
+        "collision": "cumulant",
+        "lattice": "D3Q19",
+        "ratio": 2,
+        "ghost": 1,
+        "population_dtype": "float64"
+      }
+    }
+  },
+  "periodic_control": {
+    "0.2": {
+      "finite": true,
+      "legacy_gate": true,
+      "diagnostic": {
+        "schema": "tensorlbm-reflux-accuracy-candidate-v1",
+        "candidate_all_passed": true,
+        "interfaces": [
+          {
+            "sample_count": 3,
+            "candidate_passed_count": 3,
+            "candidate_all_passed": true,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              3.8163916471489756e-16,
+              2.393918396847994e-16,
+              8.326672684688674e-17,
+              1.249000902703301e-16
+            ],
+            "max_gross_relative_residual": [
+              2.020097377804735e-18,
+              2.2903626779025466e-18,
+              7.993849752327967e-19,
+              1.2011262087079657e-18
+            ],
+            "max_roundoff_envelope": [
+              4.028713436684951e-12,
+              1.6410210624972685e-12,
+              1.635855789365236e-12,
+              1.634529229588467e-12
+            ],
+            "interface": 0,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 6,
+            "candidate_passed_count": 6,
+            "candidate_all_passed": true,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              3.2439329000766293e-15,
+              1.3530843112619095e-16,
+              4.753142324176451e-16,
+              2.185751579730777e-16
+            ],
+            "max_gross_relative_residual": [
+              1.73150919294245e-17,
+              1.3052820242631492e-18,
+              4.604108417567641e-18,
+              2.109793756951803e-18
+            ],
+            "max_roundoff_envelope": [
+              4.010224713993654e-12,
+              1.6351466281477518e-12,
+              1.6292401878570602e-12,
+              1.627217916809951e-12
+            ],
+            "interface": 1,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 12,
+            "candidate_passed_count": 12,
+            "candidate_all_passed": true,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              9.8879238130678e-16,
+              2.6020852139652106e-16,
+              3.642919299551295e-16,
+              5.689893001203927e-16
+            ],
+            "max_gross_relative_residual": [
+              5.2895014535827744e-18,
+              2.5111146680060523e-18,
+              3.538918289292679e-18,
+              5.527149283673283e-18
+            ],
+            "max_roundoff_envelope": [
+              4.004806762475896e-12,
+              1.6338017032122185e-12,
+              1.6269175500336344e-12,
+              1.6253179800501564e-12
+            ],
+            "interface": 2,
+            "missing_root_steps": 0
+          }
+        ]
+      }
+    },
+    "1e-08": {
+      "finite": true,
+      "legacy_gate": false,
+      "diagnostic": {
+        "schema": "tensorlbm-reflux-accuracy-candidate-v1",
+        "candidate_all_passed": false,
+        "interfaces": [
+          {
+            "sample_count": 3,
+            "candidate_passed_count": 0,
+            "candidate_all_passed": false,
+            "limited_sample_count": 3,
+            "valid": true,
+            "max_absolute_residual": [
+              0.017024222514624314,
+              0.01946799152957128,
+              0.016199194657207584,
+              3.636989486597089e-05
+            ],
+            "max_gross_relative_residual": [
+              9.011283547548978e-05,
+              0.00018630730523924496,
+              0.00015551701514165262,
+              3.4986582441202736e-07
+            ],
+            "max_roundoff_envelope": [
+              4.028762182491332e-12,
+              1.6410374150843909e-12,
+              1.6358732421837069e-12,
+              1.634543783101277e-12
+            ],
+            "interface": 0,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 6,
+            "candidate_passed_count": 0,
+            "candidate_all_passed": false,
+            "limited_sample_count": 6,
+            "valid": true,
+            "max_absolute_residual": [
+              0.011845624009964056,
+              0.016611596771789333,
+              0.02534215314504956,
+              0.000245220901061282
+            ],
+            "max_gross_relative_residual": [
+              6.322820940256828e-05,
+              0.00016024557006493614,
+              0.0002454755457688237,
+              2.366948193066203e-06
+            ],
+            "max_roundoff_envelope": [
+              4.010300559003545e-12,
+              1.6351661825665842e-12,
+              1.62926813708331e-12,
+              1.6272447666403618e-12
+            ],
+            "interface": 1,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 12,
+            "candidate_passed_count": 0,
+            "candidate_all_passed": false,
+            "limited_sample_count": 12,
+            "valid": true,
+            "max_absolute_residual": [
+              0.007946962192285016,
+              0.004159427762563655,
+              0.0104957356024078,
+              0.00011067337321898907
+            ],
+            "max_gross_relative_residual": [
+              4.251193117417883e-05,
+              4.021070185848108e-05,
+              0.00010191374196218247,
+              1.075080280129028e-06
+            ],
+            "max_roundoff_envelope": [
+              4.004883552739476e-12,
+              1.6338312549764497e-12,
+              1.6269461775703558e-12,
+              1.6253472213117177e-12
+            ],
+            "interface": 2,
+            "missing_root_steps": 0
+          }
+        ]
+      }
+    }
+  },
+  "tests": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 python -m unittest discover -s tests -p 'test_tis*.py' -v",
+    "result": "test_invalid_summary_rejected (test_tis_amr_conservation.TestRealConservation.test_invalid_summary_rejected) ... ok\ntest_limited_reflux_must_withhold (test_tis_amr_conservation.TestRealConservation.test_limited_reflux_must_withhold) ... ok\ntest_normal_reflux_passes (test_tis_amr_conservation.TestRealConservation.test_normal_reflux_passes) ... ok\ntest_relaxed_runtime_tolerance_cannot_bypass_gate (test_tis_amr_conservation.TestRealConservation.test_relaxed_runtime_tolerance_cannot_bypass_gate) ... ok\ntest_direct_moment_from_real_population_changes (test_tis_reflux_accuracy.TestRefluxAccuracy.test_direct_moment_from_real_population_changes) ... ok\ntest_empty_and_legacy_are_not_passing (test_tis_reflux_accuracy.TestRefluxAccuracy.test_empty_and_legacy_are_not_passing) ... ok\ntest_real_nested_substep_counts_and_limiter (test_tis_reflux_accuracy.TestRefluxAccuracy.test_real_nested_substep_counts_and_limiter) ... ok\ntest_fp32_crossing (test_tis_reflux_state_precision.TestStoredReflux.test_fp32_crossing) ... ok\ntest_fp32_exterior (test_tis_reflux_state_precision.TestStoredReflux.test_fp32_exterior) ... ok\ntest_fp64_crossing (test_tis_reflux_state_precision.TestStoredReflux.test_fp64_crossing) ... ok\ntest_fp64_exterior (test_tis_reflux_state_precision.TestStoredReflux.test_fp64_exterior) ... ok\ntest_fp64_shell_state_and_checkpoint (test_tis_reflux_state_precision.TestStoredReflux.test_fp64_shell_state_and_checkpoint) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 43.410s\n\nOK\n"
+  },
+  "scope": "Exact verified main source subset. Candidate per-substep diagnostic only, existing certification and TensorBench unchanged. 32 eps FP64 scale is an empirical envelope, not a proved global bound. Eight root steps; nonstationary Cd not accepted. No GPU or full repo CI. Timings not compared."
+}
