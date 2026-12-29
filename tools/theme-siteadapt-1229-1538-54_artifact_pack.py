@@ -14,11 +14,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import errno
 import gzip
 import hashlib
 import io
 import json
 import os
+import stat
 import sys
 import tarfile
 from typing import Any, Dict, Iterable, List, Optional, Tuple
@@ -27,6 +29,12 @@ SCHEMA = 1
 DEFAULT_MAX_BYTES = 64 * 1024 * 1024  # 64 MiB
 MANIFEST_NAME = "manifest.json"
 _CHUNK = 1 << 20
+_DIR_FLAGS = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
+_HAS_SAFE_DIR_FD = (
+    hasattr(os, "O_NOFOLLOW")
+    and hasattr(os, "O_DIRECTORY")
+    and os.open in getattr(os, "supports_dir_fd", set())
+)
 
 
 class ArtifactHygieneError(Exception):
@@ -77,6 +85,184 @@ def _safe_relpath(path: str) -> str:
     if not parts:
         raise PathTraversalError(f"empty member path: {path!r}")
     return "/".join(parts)
+
+
+def _open_dir_nofollow(path: str, *, dir_fd: int | None = None) -> int:
+    """Open a directory without following a final-component symlink."""
+
+    try:
+        return os.open(path, _DIR_FLAGS, dir_fd=dir_fd)
+    except OSError as exc:
+        if exc.errno in (errno.ELOOP, errno.ENOTDIR):
+            raise PathTraversalError(f"destination symlink rejected: {path}") from exc
+        raise ArtifactHygieneError(
+            f"cannot open destination directory {path}: {type(exc).__name__}"
+        ) from exc
+
+
+def _preflight_destination_posix(dest: str, paths: list[str]) -> int:
+    """Reject existing symlinks before extraction and return an open root fd."""
+
+    root_fd = _open_dir_nofollow(dest)
+    try:
+        for rel in paths:
+            fd = os.dup(root_fd)
+            try:
+                parts = rel.split("/")
+                missing_parent = False
+                for part in parts[:-1]:
+                    try:
+                        st = os.stat(part, dir_fd=fd, follow_symlinks=False)
+                    except FileNotFoundError:
+                        missing_parent = True
+                        break
+                    if stat.S_ISLNK(st.st_mode):
+                        raise PathTraversalError(f"destination symlink rejected: {rel}")
+                    if not stat.S_ISDIR(st.st_mode):
+                        raise ArtifactHygieneError(
+                            f"destination parent is not a directory: {rel}"
+                        )
+                    next_fd = _open_dir_nofollow(part, dir_fd=fd)
+                    os.close(fd)
+                    fd = next_fd
+                if missing_parent:
+                    continue
+                try:
+                    st = os.stat(parts[-1], dir_fd=fd, follow_symlinks=False)
+                except FileNotFoundError:
+                    continue
+                if stat.S_ISLNK(st.st_mode):
+                    raise PathTraversalError(f"destination symlink rejected: {rel}")
+                if not stat.S_ISREG(st.st_mode):
+                    raise ArtifactHygieneError(
+                        f"destination target is not a regular file: {rel}"
+                    )
+            finally:
+                os.close(fd)
+    except Exception:
+        os.close(root_fd)
+        raise
+    return root_fd
+
+
+def _preflight_destination_portable(dest: str, paths: list[str]) -> None:
+    """Fallback for platforms without dir-fd/no-follow directory opens."""
+
+    if os.path.islink(dest):
+        raise PathTraversalError(f"destination symlink rejected: {dest}")
+    for rel in paths:
+        current = dest
+        for part in rel.split("/"):
+            current = os.path.join(current, part)
+            if os.path.islink(current):
+                raise PathTraversalError(f"destination symlink rejected: {rel}")
+
+
+def _prepare_destination(
+    dest: str, expected: dict[str, dict[str, Any]]
+) -> tuple[str, int | None]:
+    dest = os.path.abspath(dest)
+    try:
+        os.makedirs(dest, exist_ok=True)
+    except OSError as exc:
+        raise ArtifactHygieneError(
+            f"cannot create destination {dest}: {type(exc).__name__}"
+        ) from exc
+    paths = sorted(expected)
+    if _HAS_SAFE_DIR_FD:
+        return dest, _preflight_destination_posix(dest, paths)
+    _preflight_destination_portable(dest, paths)
+    return dest, None
+
+
+def _extract_member_posix(
+    tf: tarfile.TarFile, member: tarfile.TarInfo, rel: str, root_fd: int
+) -> None:
+    """Extract one member through dir fds, never following destination links."""
+
+    parts = rel.split("/")
+    parent_fd = os.dup(root_fd)
+    try:
+        for part in parts[:-1]:
+            try:
+                os.mkdir(part, 0o755, dir_fd=parent_fd)
+            except FileExistsError:
+                pass
+            next_fd = _open_dir_nofollow(part, dir_fd=parent_fd)
+            os.close(parent_fd)
+            parent_fd = next_fd
+
+        name = parts[-1]
+        try:
+            st = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
+            if stat.S_ISLNK(st.st_mode):
+                raise PathTraversalError(f"destination symlink rejected: {rel}")
+            if not stat.S_ISREG(st.st_mode):
+                raise ArtifactHygieneError(
+                    f"destination target is not a regular file: {rel}"
+                )
+            # Unlink first so an existing hard link cannot mutate another file.
+            os.unlink(name, dir_fd=parent_fd)
+
+        fh = tf.extractfile(member)
+        if fh is None:
+            raise ArtifactHygieneError(f"cannot read archive member: {rel}")
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
+        try:
+            out_fd = os.open(name, flags, 0o644, dir_fd=parent_fd)
+        except OSError as exc:
+            if exc.errno == errno.ELOOP:
+                raise PathTraversalError(f"destination symlink rejected: {rel}") from exc
+            raise
+        try:
+            with os.fdopen(out_fd, "wb") as out:
+                for chunk in iter(lambda: fh.read(_CHUNK), b""):
+                    out.write(chunk)
+        except Exception:
+            try:
+                os.unlink(name, dir_fd=parent_fd)
+            except OSError:
+                pass
+            raise
+    finally:
+        os.close(parent_fd)
+
+
+def _extract_member_portable(
+    tf: tarfile.TarFile, member: tarfile.TarInfo, rel: str, dest: str
+) -> None:
+    """Portable fallback with link checks and realpath containment."""
+
+    target = os.path.join(dest, *rel.split("/"))
+    dest_real = os.path.realpath(dest)
+    target_real = os.path.realpath(target)
+    if os.path.commonpath([dest_real, target_real]) != dest_real:
+        raise PathTraversalError(f"member escapes destination: {rel}")
+    current = dest
+    for part in rel.split("/")[:-1]:
+        current = os.path.join(current, part)
+        if os.path.islink(current):
+            raise PathTraversalError(f"destination symlink rejected: {rel}")
+        os.makedirs(current, exist_ok=True)
+    if os.path.islink(target):
+        raise PathTraversalError(f"destination symlink rejected: {rel}")
+    try:
+        st = os.lstat(target)
+    except FileNotFoundError:
+        pass
+    else:
+        if not stat.S_ISREG(st.st_mode):
+            raise ArtifactHygieneError(f"destination target is not a regular file: {rel}")
+        os.unlink(target)
+    fh = tf.extractfile(member)
+    if fh is None:
+        raise ArtifactHygieneError(f"cannot read archive member: {rel}")
+    with open(target, "xb") as out:
+        for chunk in iter(lambda: fh.read(_CHUNK), b""):
+            out.write(chunk)
 
 
 def collect_files(
@@ -301,29 +487,26 @@ def unpack(
     if missing:
         raise IntegrityError(f"archive missing {len(missing)} manifest member(s): {missing[:3]}")
 
-    # Pass 2: extract verified content.
-    dest = os.path.abspath(dest)
-    os.makedirs(dest, exist_ok=True)
+    # Pass 2: extract verified content. Preflight every destination path before
+    # writing so an existing symlink cannot cause a partial extraction.
+    dest, root_fd = _prepare_destination(dest, expected)
     written = 0
     total = 0
-    with tarfile.open(tar_path, mode="r:*") as tf:
-        for member in tf.getmembers():
-            name = _safe_relpath(member.name)
-            if name == MANIFEST_NAME or member.isdir() or name not in expected:
-                continue
-            target = os.path.join(dest, *name.split("/"))
-            target_abs = os.path.abspath(target)
-            if os.path.commonpath([dest, target_abs]) != dest:
-                raise PathTraversalError(f"member escapes destination: {name}")
-            os.makedirs(os.path.dirname(target_abs), exist_ok=True)
-            fh = tf.extractfile(member)
-            if fh is None:
-                raise ArtifactHygieneError(f"cannot read archive member: {name}")
-            with open(target_abs, "wb") as out:
-                for chunk in iter(lambda: fh.read(_CHUNK), b""):
-                    out.write(chunk)
-            written += 1
-            total += os.path.getsize(target_abs)
+    try:
+        with tarfile.open(tar_path, mode="r:*") as tf:
+            for member in tf.getmembers():
+                name = _safe_relpath(member.name)
+                if name == MANIFEST_NAME or member.isdir() or name not in expected:
+                    continue
+                if root_fd is None:
+                    _extract_member_portable(tf, member, name, dest)
+                else:
+                    _extract_member_posix(tf, member, name, root_fd)
+                written += 1
+                total += member.size
+    finally:
+        if root_fd is not None:
+            os.close(root_fd)
 
     return {
         "dest": dest,
