@@ -1,0 +1,280 @@
+{
+  "checks_not_run": [
+    "No remote job was submitted and no scheduler state was queried after termination.",
+    "No production SUBOFF case was run; stationarity and the protocol section 4 triple are not applicable.",
+    "No claim is made about Python implementations other than the recorded probe environment."
+  ],
+  "claims": {
+    "completion_pass": {
+      "disposition": "REJECTED",
+      "reason": "completion evidence incomplete"
+    },
+    "fixed_outer_overhead": {
+      "disposition": "ACCEPTED",
+      "reason": "overhead span=0.849318s; all adapter watchdog=True"
+    },
+    "inner_case_timeout": {
+      "disposition": "REJECTED",
+      "reason": "no solver-stage timeout/execution evidence"
+    },
+    "pipe_hold_hang": {
+      "disposition": "REJECTED",
+      "reason": "0 descendant trials exceeded the preregistered threshold"
+    },
+    "queue_timeout": {
+      "disposition": "WITHHELD",
+      "reason": "no explicit scheduler reason; queue cause is not independently recoverable"
+    },
+    "sequential_budget_ceiling": {
+      "disposition": "ACCEPTED",
+      "reason": "arithmetic ceiling only; it does not prove any case started"
+    },
+    "sequential_budget_lower_bound": {
+      "disposition": "REJECTED",
+      "reason": "case_count*case_timeout is a nominal sequential ceiling, not a lower bound"
+    }
+  },
+  "disposition": "REQUEST_CHANGES_TO_X15_ROOT_CAUSE_WORDING",
+  "evidence_sha256": "4530ca3dc5fb6d356be30d12d0e64c5c009ffa2ef8ef7db512bda50587346b07",
+  "findings": [
+    {
+      "finding": "The bundle has no execution evidence; an inner case-timeout root cause is unsupported.",
+      "id": "X99-F1",
+      "severity": "HIGH",
+      "status": "CONFIRMED"
+    },
+    {
+      "finding": "The exact scheduler cause cannot be recovered because no explicit scheduler reason is present.",
+      "id": "X99-F2",
+      "severity": "HIGH",
+      "status": "WITHHELD"
+    },
+    {
+      "finding": "Outer watchdog overhead is approximately 585 seconds with sub-second span.",
+      "id": "X99-F3",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED"
+    },
+    {
+      "finding": "The predicted descendant-pipe hang is not supported by the real process-tree probe.",
+      "id": "X99-F4",
+      "severity": "HIGH",
+      "status": "FALSIFIED"
+    },
+    {
+      "finding": "case_count*case_timeout is a nominal sequential ceiling, not a lower bound; it exceeds each watchdog.",
+      "id": "X99-F5",
+      "severity": "MEDIUM",
+      "status": "CONFIRMED"
+    },
+    {
+      "finding": "Timeout-path reports omit rc/waited_s/wall_s and cannot pass a completion gate.",
+      "id": "X99-F6",
+      "severity": "HIGH",
+      "status": "CONFIRMED"
+    }
+  ],
+  "independence_limitations": [
+    "Executor self-audit; independent review remains pending.",
+    "Static values were inspected before dynamic preregistration; the dynamic prediction was frozen before reproduction.",
+    "No solver step, physical C_T, or experimental accuracy comparison was performed.",
+    "The process-tree probe characterizes the current POSIX Python behavior only."
+  ],
+  "lane": "X99",
+  "mutations": [
+    {
+      "changed": true,
+      "claim": "inner_case_timeout",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "inner_timeout_without_execution",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "pipe_hold_hang",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "pipe_hang_without_dynamic_support",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "queue_timeout",
+      "crashed": false,
+      "disposition": "WITHHELD",
+      "name": "queue_without_reason",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "sequential_budget_lower_bound",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "lower_bound_terminology",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "fixed_outer_overhead",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "fixed_overhead_span",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "completion_pass",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "completion_missing_rc",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "completion_pass",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "completion_missing_waited",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "inner_case_timeout",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "inner_timeout_fake_artifact_no_rc",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "pipe_hold_hang",
+      "crashed": false,
+      "disposition": "WITHHELD",
+      "name": "pipe_hang_failed_control",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "queue_timeout",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "queue_false_reason",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "fixed_outer_overhead",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "fixed_overhead_nonwatchdog",
+      "pass": true,
+      "rejected": true
+    },
+    {
+      "changed": true,
+      "claim": "completion_pass",
+      "crashed": false,
+      "disposition": "REJECTED",
+      "name": "completion_empty_output",
+      "pass": true,
+      "rejected": true
+    }
+  ],
+  "records": [
+    {
+      "ceiling_gt_watchdog": true,
+      "complete": false,
+      "completion_reasons": [
+        "failure_stage_not_completed",
+        "missing_rc",
+        "missing_waited_s",
+        "missing_wall_s",
+        "no_execution_artifact",
+        "empty_output"
+      ],
+      "execution_artifacts": [],
+      "has_execution_evidence": false,
+      "job_id": "x15_w1",
+      "sequential_timeout_ceiling_s": 12000.0,
+      "watchdog_overhead_s": 584.1136898994446
+    },
+    {
+      "ceiling_gt_watchdog": true,
+      "complete": false,
+      "completion_reasons": [
+        "failure_stage_not_completed",
+        "missing_rc",
+        "missing_waited_s",
+        "missing_wall_s",
+        "no_execution_artifact",
+        "empty_output"
+      ],
+      "execution_artifacts": [],
+      "has_execution_evidence": false,
+      "job_id": "x15_w2",
+      "sequential_timeout_ceiling_s": 10400.0,
+      "watchdog_overhead_s": 584.804675579071
+    },
+    {
+      "ceiling_gt_watchdog": true,
+      "complete": false,
+      "completion_reasons": [
+        "failure_stage_not_completed",
+        "missing_rc",
+        "missing_waited_s",
+        "missing_wall_s",
+        "no_execution_artifact",
+        "empty_output"
+      ],
+      "execution_artifacts": [],
+      "has_execution_evidence": false,
+      "job_id": "x15_w3",
+      "sequential_timeout_ceiling_s": 8000.0,
+      "watchdog_overhead_s": 584.9630081653595
+    }
+  ],
+  "remediation": [
+    "Replace the inner-case-timeout attribution with no-execution-evidence plus WITHHELD scheduler cause.",
+    "Record rc, waited_s, wall_s, scheduler reason, and artifact list on every timeout path.",
+    "Use a one-case timing probe before scheduling a multi-case sweep."
+  ],
+  "schema": "suboff-x99-timeout-audit/v1",
+  "summary": {
+    "all_archives_only_job_sh": true,
+    "all_ceilings_gt_watchdog": true,
+    "all_failure_stage_adapter_watchdog": true,
+    "all_output_empty": true,
+    "completion_disposition": "INCOMPLETE",
+    "mutation_crashed": 0,
+    "mutation_passed": 12,
+    "mutation_total": 12,
+    "pipe_hang_verdict": "FALSIFIED",
+    "pipe_probe_control_under_1s": 3,
+    "pipe_probe_descendant_over_threshold": 0,
+    "pipe_probe_trials_per_arm": 3,
+    "records_total": 3,
+    "records_without_execution_evidence": 3,
+    "sequential_timeout_ceiling_s": [
+      12000.0,
+      10400.0,
+      8000.0
+    ],
+    "watchdog_overhead_s": [
+      584.1136898994446,
+      584.804675579071,
+      584.9630081653595
+    ],
+    "watchdog_overhead_span_s": 0.849318265914917
+  }
+}
