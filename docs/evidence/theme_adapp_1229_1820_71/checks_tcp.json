@@ -1,0 +1,5 @@
+{
+ "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_suboff_ad_shard_tcp.py -q --disable-warnings --maxfail=1",
+ "exit_code": 0,
+ "summary": "3 passed, 1 warning in 20.60s"
+}
