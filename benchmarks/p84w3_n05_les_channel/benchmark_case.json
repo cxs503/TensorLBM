@@ -1,0 +1,28 @@
+{
+  "scope": "Archived 12,000-step undamped forward-gradient LES repeat at Re_tau=180 and Cs=0.16 from PR #3554. The original published campaign JSON is unavailable. The four physical criteria on the archived repeat all failed.",
+  "criteria": {
+    "archived_repeat": "FAIL for the log-region velocity, Reynolds shear-stress peak, spectral slope and friction velocity gates. Verify the raw metrics against the existing integrity assertions.",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/p84w3_n05_les_channel/run_campaign.py",
+    "benchmarks/p84w3_n05_les_channel/run_case.py",
+    "src/tensorlbm/turbulence/les_channel_verification.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/p84w3_n05_les_channel.md",
+    "development/verification/p84w3-n05-les-channel/README.md"
+  ],
+  "reference_files": [
+    "benchmarks/pending/channel_turb_3d/dns_ref/mkm180.means"
+  ],
+  "results": [
+    "development/verification/p84w3-n05-les-channel/replays/2026-12-17-51385be4/case_re180_h10_forward_gradient_cs0.16.json"
+  ],
+  "evidence": [
+    "development/verification/p84w3-n05-les-channel/replays/2026-12-17-51385be4/receipt.json",
+    "development/verification/p84w3-n05-les-channel/replays/2026-12-17-51385be4/stdout.log",
+    "docs/architecture/migrations/p84-les-and-qw38-ci-artifact-recovery-2026-12-29.json"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "M=5 stratified Poiseuille comparison and current CPU replay with the coupled QW38 reference. The replay has a distinct receipt from the historical report.",
+  "criteria": {
+    "q_and_interface_velocity": "Within 5% of the coupled reference on the CPU replay.",
+    "spurious_velocity": "Maximum transverse velocity must be no more than 0.5% of peak streamwise velocity. This gate failed on the replay.",
+    "current_acceptance": "FAIL on the recorded 30000-step replay for the spurious-velocity criterion."
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/ref_fix.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/README.md",
+    "docs/agentbench-hard/LBM-MCMP-POISEUILLE-M5/HARD-R1-qw38.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/ref_M5.json",
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/replays/2026-12-29-24b80ddc/result.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/replays/2026-12-29-24b80ddc/receipt.json",
+    "docs/architecture/migrations/p84-les-and-qw38-ci-artifact-recovery-2026-12-29.json"
+  ]
+}

@@ -1,0 +1,63 @@
+[re180_h10_forward_gradient_cs0.16] 1/12000 Ma=0.235 u_bulk=0.0981 tke=3.888e-04 81.26 steps/s
+[re180_h10_forward_gradient_cs0.16] 1000/12000 Ma=0.256 u_bulk=0.0987 tke=6.042e-05 306.71 steps/s
+[re180_h10_forward_gradient_cs0.16] 2000/12000 Ma=0.284 u_bulk=0.0940 tke=1.167e-04 294.06 steps/s
+[re180_h10_forward_gradient_cs0.16] 3000/12000 Ma=0.296 u_bulk=0.0932 tke=3.070e-04 300.17 steps/s
+[re180_h10_forward_gradient_cs0.16] 4000/12000 Ma=0.281 u_bulk=0.0870 tke=4.168e-04 299.02 steps/s
+[re180_h10_forward_gradient_cs0.16] 5000/12000 Ma=0.251 u_bulk=0.0773 tke=2.941e-04 293.40 steps/s
+[re180_h10_forward_gradient_cs0.16] 6000/12000 Ma=0.232 u_bulk=0.0718 tke=2.550e-04 290.04 steps/s
+[re180_h10_forward_gradient_cs0.16] 7000/12000 Ma=0.219 u_bulk=0.0692 tke=2.054e-04 291.91 steps/s
+[re180_h10_forward_gradient_cs0.16] 8000/12000 Ma=0.217 u_bulk=0.0670 tke=2.026e-04 252.07 steps/s
+[re180_h10_forward_gradient_cs0.16] 9000/12000 Ma=0.208 u_bulk=0.0670 tke=1.720e-04 240.14 steps/s
+[re180_h10_forward_gradient_cs0.16] 10000/12000 Ma=0.200 u_bulk=0.0664 tke=1.706e-04 244.18 steps/s
+[re180_h10_forward_gradient_cs0.16] 11000/12000 Ma=0.210 u_bulk=0.0655 tke=1.532e-04 243.19 steps/s
+[re180_h10_forward_gradient_cs0.16] 12000/12000 Ma=0.210 u_bulk=0.0658 tke=1.732e-04 233.22 steps/s
+{
+ "spec": "10:12000:3000:forward_gradient:0.16",
+ "label": "re180_h10_forward_gradient_cs0.16",
+ "artifact": "/workspace/scratch/820a29ff1f4d/lbm-modelh-a-p/outputs/governance/p84w3-51385be4-full/case_re180_h10_forward_gradient_cs0.16.json",
+ "status": "completed",
+ "summary": {
+  "label": "re180_h10_forward_gradient_cs0.16",
+  "cells": 42966,
+  "steps": 12000,
+  "dy_plus": 18.0,
+  "y_plus_first_node": 9.0,
+  "u_tau_target": 0.01,
+  "smagorinsky_cs": 0.16,
+  "van_driest": false,
+  "u_bulk": 0.07579905643594437,
+  "re_bulk": 2728.7660316939973,
+  "re_tau_achieved": 180.0,
+  "u_tau_wall_exchange": 0.012983977212915287,
+  "u_tau_stress_fit": 0.006653701095296604,
+  "uv_peak_plus": 0.3639875603983235,
+  "uv_peak_y_plus": 9.0,
+  "sgs_fraction_y50": 0.1541449198416341,
+  "eddy_turnovers_averaged": 9.0,
+  "elapsed_seconds": 51.45605731010437,
+  "steps_per_second": 233.20869548323464
+ },
+ "criteria": {
+  "1_mean_profile_log_region": {
+   "status": "FAIL",
+   "metric": 0.580732249516022
+  },
+  "2_reynolds_stress_peak": {
+   "status": "FAIL",
+   "metric": 23.491999999999997
+  },
+  "3_energy_spectrum_slope": {
+   "status": "FAIL",
+   "metric": {
+    "slope": -3.928520121368737,
+    "r2": 0.9720410750843228
+   }
+  },
+  "4_friction_velocity": {
+   "status": "FAIL",
+   "metric": 0.29839772129152864
+  }
+ },
+ "wall_clock_seconds": 51.567134618759155
+}
+CAMPAIGN DONE
