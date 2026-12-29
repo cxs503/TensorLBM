@@ -89,6 +89,7 @@ __all__ = [
     "directional_centred",
     "directional_mixed",
     "gbar_equilibrium",
+    "gbar_equilibrium_from_velocity",
     "interface_term",
     "laplace_pressure_2d",
     "couette_profile",
@@ -170,6 +171,22 @@ def gbar_equilibrium(
     ndim = rho.dim()
     w = st.W.to(device=rho.device, dtype=rho.dtype).view(st.q, *([1] * ndim))
     return gamma * rho.unsqueeze(0) / 3.0 + w * (p - rho / 3.0).unsqueeze(0)
+
+
+def gbar_equilibrium_from_velocity(
+    st: Stencil,
+    u: tuple[torch.Tensor, ...],
+    p: torch.Tensor,
+    rho: torch.Tensor,
+) -> torch.Tensor:
+    """Pressure equilibrium evaluated without subtracting O(rho) terms."""
+    ndim = rho.dim()
+    w = _wview(st, ndim, dtype=rho.dtype, device=rho.device)
+    d = _cdot(st, u, ndim, dtype=rho.dtype, device=rho.device)
+    u2 = torch.zeros_like(rho)
+    for a in range(st.dim):
+        u2 = u2 + u[a] * u[a]
+    return w * (p.unsqueeze(0) + rho.unsqueeze(0) * (d + 1.5 * d * d - 0.5 * u2.unsqueeze(0)))
 
 
 def directional_centred(
@@ -525,7 +542,12 @@ class PFPressureEvolution:
 
         if explicit_velocity:
             rho = self.density(phi0)
-            self.f = self.f + gbar_equilibrium(gamma, torch.zeros_like(phi0), rho, self.st)
+            if rho.dtype == torch.float64:
+                self.f = self.f + gbar_equilibrium_from_velocity(
+                    self.st, u0, torch.zeros_like(phi0), rho
+                )
+            else:
+                self.f = self.f + gbar_equilibrium(gamma, torch.zeros_like(phi0), rho, self.st)
             # Correct only zeroth and first moments. Directional interface
             # discretization need not reproduce their continuum identities.
             recovered = velocity(self.momentum(), rho, mu, grad, body)
@@ -574,7 +596,10 @@ class PFPressureEvolution:
         p = pressure_from_populations(self.f.sum(0), grad, u, self.rho_h, self.rho_l)
 
         gamma = maxwellian(self.st, u, ndim, dtype=self.dtype, device=self.device)
-        gbar_eq = gbar_equilibrium(gamma, p, rho, self.st)
+        if rho.dtype == torch.float64:
+            gbar_eq = gbar_equilibrium_from_velocity(self.st, u, p, rho)
+        else:
+            gbar_eq = gbar_equilibrium(gamma, p, rho, self.st)
 
         dc = directional_centred(phi, self.st, nb)
         dm = directional_mixed(phi, self.st, nb)
