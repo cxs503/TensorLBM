@@ -1,0 +1,228 @@
+{
+  "schema": "suboff-acc/x12-sensitivity/v1",
+  "lane": "X12",
+  "task_key": "theme-suboff-1229-1538-43",
+  "normalization_elasticities": {
+    "S": -1.0,
+    "U": -2.0,
+    "L": -2.0,
+    "derivation": "C_T = F / (0.5 rho U^2 S); dC_T/C_T = -dS/S - 2 dU/U; S ~ L^2 at fixed shape"
+  },
+  "geometric_sensitivity": {
+    "length_lu": 240.0,
+    "h_rel": 0.001,
+    "S0": 18188.055411064808,
+    "S_over_L2": 0.3157648508865418,
+    "elasticity": {
+      "r_over_l": 1.0206059567202714,
+      "l_over_d_mult": 0.0,
+      "nose_len_mult": 0.0,
+      "stern_len_mult": 0.0
+    }
+  },
+  "flow_diagnostic": {
+    "L": 12.0,
+    "steps": 400,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "eps": 0.5,
+    "S0": 45.47013852742939,
+    "ct0": 1.36797362619969,
+    "rows": [
+      {
+        "tag": "u_in_p1pct",
+        "param": "u_in_p1pct",
+        "dparam_rel": 0.010000000000000056,
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11375713348388672,
+        "dF_rel": 0.01601971001407554,
+        "ct0": 1.36797362619969,
+        "ct1": 1.3625018792258723,
+        "dCt_rel": -0.003999892153636414,
+        "elasticity": -0.3999892153636392,
+        "stationary": "not_stationary",
+        "note": "micro-smoke start-up transient; diagnostic only, not a valid C_T"
+      },
+      {
+        "tag": "re_p10pct",
+        "param": "re_p10pct",
+        "dparam_rel": 0.1,
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11116433143615723,
+        "dF_rel": -0.007137852979819382,
+        "ct0": 1.36797362619969,
+        "ct1": 1.3582092315756062,
+        "dCt_rel": -0.00713785297981935,
+        "elasticity": -0.0713785297981935,
+        "stationary": "not_stationary",
+        "note": "micro-smoke start-up transient; diagnostic only, not a valid C_T"
+      },
+      {
+        "tag": "eps_m20pct",
+        "param": "eps_m20pct",
+        "dparam_rel": -0.19999999999999996,
+        "fx0": 0.11196351051330566,
+        "fx1": 0.07383894920349121,
+        "dF_rel": -0.3405088062622309,
+        "ct0": 1.36797362619969,
+        "ct1": 0.9021665597442182,
+        "dCt_rel": -0.34050880626223096,
+        "elasticity": 1.702544031311155,
+        "stationary": "not_stationary",
+        "note": "micro-smoke start-up transient; diagnostic only, not a valid C_T"
+      },
+      {
+        "tag": "r_over_l_p1pct",
+        "param": "r_over_l_p1pct",
+        "dparam_rel": 0.009999999999999995,
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11216878890991211,
+        "dF_rel": 0.0018334401597925082,
+        "ct0": 1.36797362619969,
+        "ct1": 1.3566320283145374,
+        "dCt_rel": -0.008290801568053735,
+        "elasticity": -0.8290801568053738,
+        "stationary": "not_stationary",
+        "note": "micro-smoke start-up transient; diagnostic only, not a valid C_T"
+      },
+      {
+        "tag": "l_over_d_p1pct",
+        "param": "l_over_d_p1pct",
+        "dparam_rel": 0.010000000000000009,
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11162376403808594,
+        "dF_rel": -0.0030344392888551966,
+        "ct0": 1.36797362619969,
+        "ct1": 1.3638225932822319,
+        "dCt_rel": -0.003034439288855238,
+        "elasticity": -0.3034439288855235,
+        "stationary": "not_stationary",
+        "note": "micro-smoke start-up transient; diagnostic only, not a valid C_T"
+      },
+      {
+        "tag": "nose_len_p1pct",
+        "param": "nose_len_p1pct",
+        "dparam_rel": 0.010000000000000009,
+        "fx0": 0.11196351051330566,
+        "fx1": 0.1119532585144043,
+        "dF_rel": -9.156553643563049e-05,
+        "ct0": 1.36797362619969,
+        "ct1": 1.3678483669607773,
+        "dCt_rel": -9.156553643558834e-05,
+        "elasticity": -0.009156553643558826,
+        "stationary": "not_stationary",
+        "note": "micro-smoke start-up transient; diagnostic only, not a valid C_T"
+      },
+      {
+        "tag": "stern_len_p1pct",
+        "param": "stern_len_p1pct",
+        "dparam_rel": 0.010000000000000009,
+        "fx0": 0.11196351051330566,
+        "fx1": 0.11194634437561035,
+        "dF_rel": -0.00015331903775268362,
+        "ct0": 1.36797362619969,
+        "ct1": 1.36776388979965,
+        "dCt_rel": -0.0001533190377526659,
+        "elasticity": -0.015331903775266576,
+        "stationary": "not_stationary",
+        "note": "micro-smoke start-up transient; diagnostic only, not a valid C_T"
+      }
+    ]
+  },
+  "ranking": {
+    "ranking": [
+      {
+        "param": "eps_m20pct",
+        "elasticity": 1.702544031311155,
+        "uncertainty": 0.19999999999999996,
+        "ct_impact_pct": 34.0508806262231,
+        "source": "flow micro-smoke (not stationary)"
+      },
+      {
+        "param": "u_in (inflow)",
+        "elasticity": -2.0,
+        "uncertainty": 0.01,
+        "ct_impact_pct": 2.0,
+        "source": "analytic (exact)"
+      },
+      {
+        "param": "r_over_l",
+        "elasticity": 1.0206059567202714,
+        "uncertainty": 0.01,
+        "ct_impact_pct": 1.0206059567202714,
+        "source": "geometric FD"
+      },
+      {
+        "param": "r_over_l_p1pct",
+        "elasticity": -0.8290801568053738,
+        "uncertainty": 0.009999999999999995,
+        "ct_impact_pct": 0.8290801568053735,
+        "source": "flow micro-smoke (not stationary)"
+      },
+      {
+        "param": "re_p10pct",
+        "elasticity": -0.0713785297981935,
+        "uncertainty": 0.1,
+        "ct_impact_pct": 0.713785297981935,
+        "source": "flow micro-smoke (not stationary)"
+      },
+      {
+        "param": "u_in_p1pct",
+        "elasticity": -0.3999892153636392,
+        "uncertainty": 0.010000000000000056,
+        "ct_impact_pct": 0.3999892153636414,
+        "source": "flow micro-smoke (not stationary)"
+      },
+      {
+        "param": "l_over_d_p1pct",
+        "elasticity": -0.3034439288855235,
+        "uncertainty": 0.010000000000000009,
+        "ct_impact_pct": 0.3034439288855238,
+        "source": "flow micro-smoke (not stationary)"
+      },
+      {
+        "param": "S (wetted area)",
+        "elasticity": -1.0,
+        "uncertainty": 0.0008,
+        "ct_impact_pct": 0.08,
+        "source": "analytic (exact)"
+      },
+      {
+        "param": "stern_len_p1pct",
+        "elasticity": -0.015331903775266576,
+        "uncertainty": 0.010000000000000009,
+        "ct_impact_pct": 0.01533190377526659,
+        "source": "flow micro-smoke (not stationary)"
+      },
+      {
+        "param": "nose_len_p1pct",
+        "elasticity": -0.009156553643558826,
+        "uncertainty": 0.010000000000000009,
+        "ct_impact_pct": 0.009156553643558834,
+        "source": "flow micro-smoke (not stationary)"
+      },
+      {
+        "param": "l_over_d_mult",
+        "elasticity": 0.0,
+        "uncertainty": 0.01,
+        "ct_impact_pct": 0.0,
+        "source": "geometric FD"
+      },
+      {
+        "param": "nose_len_mult",
+        "elasticity": 0.0,
+        "uncertainty": 0.01,
+        "ct_impact_pct": 0.0,
+        "source": "geometric FD"
+      },
+      {
+        "param": "stern_len_mult",
+        "elasticity": 0.0,
+        "uncertainty": 0.01,
+        "ct_impact_pct": 0.0,
+        "source": "geometric FD"
+      }
+    ]
+  },
+  "wall_s": 80.5
+}

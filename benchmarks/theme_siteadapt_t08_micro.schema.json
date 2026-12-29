@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TensorLBM CI FP64 and BF16 GEMM microbenchmark result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "git_sha",
+    "created_utc",
+    "config",
+    "environment",
+    "kernels",
+    "summary",
+    "rows",
+    "control_table"
+  ],
+  "properties": {
+    "schema_version": {"const": "tensorlbm.siteadapt.t08.micro.v1"},
+    "kind": {"const": "cpu_gemm_micro"},
+    "git_sha": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      ]
+    },
+    "created_utc": {"type": "string", "format": "date-time", "minLength": 1},
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["threads", "repeats", "warmup", "seed", "max_duration_s"],
+      "properties": {
+        "threads": {"type": "integer", "minimum": 1},
+        "repeats": {"type": "integer", "minimum": 3},
+        "warmup": {"type": "integer", "minimum": 0},
+        "seed": {"type": "integer"},
+        "max_duration_s": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "torch", "machine_class"],
+      "properties": {
+        "python": {"type": "string", "minLength": 1},
+        "torch": {"type": "string", "minLength": 1},
+        "machine_class": {"enum": ["arm64", "x86-64", "other"]}
+      }
+    },
+    "kernels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["small_k", "sme_f64", "sme_bf16"],
+      "properties": {
+        "small_k": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "available",
+            "sve",
+            "nt_store",
+            "prefetch",
+            "sme",
+            "axpy",
+            "grouped_axpy"
+          ],
+          "properties": {
+            "available": {"type": "boolean"},
+            "sve": {"type": "boolean"},
+            "nt_store": {"type": "boolean"},
+            "prefetch": {"type": "boolean"},
+            "sme": {"type": "boolean"},
+            "axpy": {"type": "boolean"},
+            "grouped_axpy": {"type": "boolean"}
+          }
+        },
+        "sme_f64": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "available"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "available": {"type": "boolean"}
+          }
+        },
+        "sme_bf16": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "available"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "available": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row_count",
+        "available_count",
+        "unavailable_count",
+        "duration_s",
+        "duration_within_budget",
+        "all_numerical_gates_passed",
+        "max_relative_error_fp64",
+        "max_relative_error_bf16"
+      ],
+      "properties": {
+        "row_count": {"type": "integer", "minimum": 1},
+        "available_count": {"type": "integer", "minimum": 0},
+        "unavailable_count": {"type": "integer", "minimum": 0},
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "duration_within_budget": {"type": "boolean"},
+        "all_numerical_gates_passed": {"type": "boolean"},
+        "max_relative_error_fp64": {"type": "number", "minimum": 0},
+        "max_relative_error_bf16": {"type": "number", "minimum": 0}
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "precision",
+              "shape",
+              "route",
+              "route_order",
+              "order_index",
+              "available",
+              "output_dtype",
+              "relative_max_error",
+              "tolerance",
+              "within_tolerance",
+              "median_ns",
+              "min_ns",
+              "max_ns",
+              "samples_ns",
+              "gflops"
+            ],
+            "properties": {
+              "precision": {"enum": ["fp64", "bf16_fp32_accum"]},
+              "shape": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {"type": "integer", "minimum": 1}
+              },
+              "route": {"type": "string", "minLength": 1},
+              "route_order": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "string", "minLength": 1}
+              },
+              "order_index": {"type": "integer", "minimum": 0},
+              "available": {"const": true},
+              "output_dtype": {"enum": ["float64", "float32", "bfloat16"]},
+              "relative_max_error": {"type": "number", "minimum": 0},
+              "tolerance": {"type": "number", "exclusiveMinimum": 0},
+              "within_tolerance": {"type": "boolean"},
+              "median_ns": {"type": "integer", "minimum": 1},
+              "min_ns": {"type": "integer", "minimum": 1},
+              "max_ns": {"type": "integer", "minimum": 1},
+              "samples_ns": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "integer", "minimum": 1}
+              },
+              "gflops": {"type": "number", "exclusiveMinimum": 0}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "precision",
+              "shape",
+              "route",
+              "route_order",
+              "order_index",
+              "available",
+              "reason"
+            ],
+            "properties": {
+              "precision": {"enum": ["fp64", "bf16_fp32_accum"]},
+              "shape": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {"type": "integer", "minimum": 1}
+              },
+              "route": {"type": "string", "minLength": 1},
+              "route_order": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "string", "minLength": 1}
+              },
+              "order_index": {"type": "integer", "minimum": 0},
+              "available": {"const": false},
+              "reason": {"type": "string", "minLength": 1}
+            }
+          }
+        ]
+      }
+    },
+    "control_table": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "precision",
+          "shape",
+          "route",
+          "available",
+          "latency_ratio_vs_control",
+          "speedup_vs_control"
+        ],
+        "properties": {
+          "precision": {"enum": ["fp64", "bf16_fp32_accum"]},
+          "shape": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {"type": "integer", "minimum": 1}
+          },
+          "route": {"type": "string", "minLength": 1},
+          "available": {"type": "boolean"},
+          "latency_ratio_vs_control": {
+            "anyOf": [
+              {"type": "number", "exclusiveMinimum": 0},
+              {"type": "null"}
+            ]
+          },
+          "speedup_vs_control": {
+            "anyOf": [
+              {"type": "number", "exclusiveMinimum": 0},
+              {"type": "null"}
+            ]
+          }
+        }
+      }
+    }
+  }
+}

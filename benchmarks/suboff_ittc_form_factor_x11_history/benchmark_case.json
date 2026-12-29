@@ -9,16 +9,20 @@
   },
   "source": [
     "tools/suboff_accuracy/x11_ittc_form_factor.py",
-    "tools/suboff_accuracy/x11_test_ittc_form_factor.py"
+    "tools/suboff_accuracy/x11_test_ittc_form_factor.py",
+    "tools/suboff_accuracy/x11_ittc_conversion.py",
+    "tests/test_x11_ittc_conversion.py"
   ],
   "config": [],
   "documentation": [
     "docs/suboff_accuracy/X11_ittc_form_factor.md",
-    "docs/suboff_accuracy/X11_review.md"
+    "docs/suboff_accuracy/X11_review.md",
+    "docs/suboff_accuracy/X11_ittc_conversion.md"
   ],
   "reference_files": [],
   "results": [
-    "docs/suboff_accuracy/X11_ittc_form_factor_result.json"
+    "docs/suboff_accuracy/X11_ittc_form_factor_result.json",
+    "docs/suboff_accuracy/X11_ittc_results.json"
   ],
   "evidence": []
 }

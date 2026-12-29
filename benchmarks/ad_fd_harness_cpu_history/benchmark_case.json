@@ -1,0 +1,22 @@
+{
+  "scope": "Five-family AD/finite-difference harness archived comparison and diagnostic results.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "scope": "derivative comparison only"
+  },
+  "source": [
+    "tools/theme_adapp_1229_1538_50_ad_fd_harness.py",
+    "tests/test_theme_adapp_1229_1538_50_ad_fd_harness.py"
+  ],
+  "documentation": [
+    "docs/theme_adapp_1229_1538_50/report.md"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/theme_adapp_1229_1538_50/results.json"
+  ],
+  "evidence": [
+    "docs/theme_adapp_1229_1538_50/table.md"
+  ]
+}

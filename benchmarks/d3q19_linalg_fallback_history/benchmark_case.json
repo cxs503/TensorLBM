@@ -1,0 +1,19 @@
+{
+  "scope": "D3Q19 inverse and rank fallback diagnostics in a CPU container.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "physical_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_siteadapt_1229_1533_39_linalg_safe_probe.py",
+    "src/tensorlbm/linalg_safe.py",
+    "tests/test_theme_siteadapt_1229_1533_39_linalg_safe.py"
+  ],
+  "documentation": [],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/theme_siteadapt_1229_1533_39_linalg_safe_evidence.json"
+  ],
+  "evidence": []
+}

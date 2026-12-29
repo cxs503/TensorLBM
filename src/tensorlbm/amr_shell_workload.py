@@ -77,6 +77,7 @@ class ShellWorkloadParams:
     ratio: int = 2
     ghost: int = 1
     population_dtype: str = "float32"
+    reflux_rounding: str = "nearest"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -155,18 +156,21 @@ class ShellWorkload:
             tau_coarse=tau_coarse,
             reflux=True,
             ghost_interpolation=p.ghost_interpolation,
+            reflux_rounding=p.reflux_rounding,
         )
         config2 = StaticBlockAMRConfig(
             box2,
             tau_coarse=config1.tau_fine,
             reflux=True,
             ghost_interpolation=p.ghost_interpolation,
+            reflux_rounding=p.reflux_rounding,
         )
         config3 = StaticBlockAMRConfig(
             box3,
             tau_coarse=config2.tau_fine,
             reflux=True,
             ghost_interpolation=p.ghost_interpolation,
+            reflux_rounding=p.reflux_rounding,
         )
         self.tau_chain = [tau_coarse, config1.tau_fine, config2.tau_fine, config3.tau_fine]
 
@@ -225,7 +229,11 @@ class ShellWorkload:
         )
         # Version the numerical scheme and bind the population precision:
         # old checkpoints must not silently resume with changed arithmetic.
-        signature["reflux_arithmetic"] = "fp64_actual_stored_delta_v1"
+        signature["reflux_arithmetic"] = (
+            "fp64_actual_stored_delta_v1"
+            if p.reflux_rounding == "nearest"
+            else "fp64_actual_stored_delta_balanced_fp32_v1"
+        )
         signature["population_dtype"] = p.population_dtype
         return signature
 

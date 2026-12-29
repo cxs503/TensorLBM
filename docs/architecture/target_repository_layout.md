@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [concurrent Benchmark ledger](migrations/concurrent-benchmark-assets-2026-12-30.json)
+indexes the December 30 deliveries, retaining their original evidence and validation scope.
+
 The [standalone Benchmark launcher and m35929 ledger](migrations/standalone-benchmark-launchers-and-m35929-2026-12-29.json)
 places the ABB wet-node and natural-KBC commands with their existing cases and
 registers the unchanged m35929 queue receipts and L=12 container smoke.

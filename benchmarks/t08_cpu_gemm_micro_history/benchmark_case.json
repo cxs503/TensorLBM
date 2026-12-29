@@ -1,0 +1,27 @@
+{
+  "scope": "T08 container GEMM microbenchmark, reported CPU comparison and supporting validation receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "measurement_scope": "container microbenchmark"
+  },
+  "source": [
+    "benchmarks/theme_siteadapt_t08_micro.py",
+    "tests/test_theme_siteadapt_t08_micro.py"
+  ],
+  "documentation": [
+    "docs/evidence/theme_siteadapt_t08/summary.md"
+  ],
+  "config": [
+    "benchmarks/theme_siteadapt_t08_micro.schema.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_siteadapt_t08/micro.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_siteadapt_t08/pytest.txt",
+    "docs/evidence/theme_siteadapt_t08/pytest_related.txt",
+    "docs/evidence/theme_siteadapt_t08/site_gate.json",
+    "docs/evidence/theme_siteadapt_t08/validation.txt"
+  ]
+}

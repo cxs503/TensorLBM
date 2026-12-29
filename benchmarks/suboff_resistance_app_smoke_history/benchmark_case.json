@@ -1,0 +1,20 @@
+{
+  "scope": "SUBOFF resistance application integration and smoke evidence.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "performance_or_drag_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/apps/suboff_resistance_app.py",
+    "tests/test_suboff_resistance_app.py"
+  ],
+  "documentation": [
+    "docs/m35960/claims/theme-adapp-1229-1527-13.md"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/m35960/report.json"
+  ],
+  "evidence": []
+}

@@ -89,6 +89,7 @@ class StaticBlockAMRConfig:
     enforce_transfer_positivity: bool = False
     interface_filter_width: int = 0
     interface_filter_strength: float = 0.0
+    reflux_rounding: str = "nearest"
 
     def __post_init__(self) -> None:
         if not isinstance(self.box, BoxRegion):
@@ -102,6 +103,8 @@ class StaticBlockAMRConfig:
             raise ValueError(
                 "maximum_reflux_correction_fraction must lie in (0,1]",
             )
+        if self.reflux_rounding not in ("nearest", "balanced"):
+            raise ValueError("reflux_rounding must be nearest or balanced")
         if self.reflux_correction_stencil not in (
             "exterior_cells",
             "crossing_links",
@@ -698,6 +701,7 @@ class StaticBlockAMR3D:
             fine_transfer,
             maximum_correction_fraction=(self.config.maximum_reflux_correction_fraction),
             correction_stencil=self.config.reflux_correction_stencil,
+            rounding=self.config.reflux_rounding,
         )
         self.last_reflux = PopulationRefluxLedger(
             report.requested_inventory_correction,
@@ -959,6 +963,7 @@ class NestedStaticBlockAMR3D:
             fine_transfer,
             maximum_correction_fraction=config.maximum_reflux_correction_fraction,
             correction_stencil=config.reflux_correction_stencil,
+            rounding=config.reflux_rounding,
         )
         ledger = PopulationRefluxLedger(
             report.requested_inventory_correction,

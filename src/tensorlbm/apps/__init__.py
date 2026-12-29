@@ -23,6 +23,7 @@ from .mesh_gnn_flow import MeshGNNFlow
 from .neural_operator_fno import NeuralOperatorFNO
 from .physics_informed_lbm import PhysicsInformedLBM
 from .suboff_app import SuboffSurrogateApp
+from .suboff_resistance_app import SuboffResistanceApp
 from .uncertainty_quantification import UncertaintyQuantification
 
 __all__ = [
@@ -41,5 +42,6 @@ __all__ = [
     "NeuralOperatorFNO",
     "PhysicsInformedLBM",
     "SuboffSurrogateApp",
+    "SuboffResistanceApp",
     "UncertaintyQuantification",
 ]

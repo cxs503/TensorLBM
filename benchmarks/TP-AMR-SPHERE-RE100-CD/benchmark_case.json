@@ -35,6 +35,7 @@
     "docs/architecture/migrations/ag04-shell-amr-intake-2026-12-29.json",
     "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json",
     "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_state_precision_cpu.json",
-    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_reflux_accuracy_candidate_cpu.json"
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_reflux_accuracy_candidate_cpu.json",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_balanced_fp32_reflux_cpu.json"
   ]
 }

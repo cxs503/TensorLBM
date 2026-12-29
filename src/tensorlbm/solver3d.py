@@ -7,10 +7,8 @@ from typing import Any, Union
 
 import torch
 
-from ._collision_primitives import trt_relax, regularized_relax, mrt_relax
-
+from ._collision_primitives import mrt_relax, regularized_relax, trt_relax
 from ._lattice3d_primitives import bgk_3d, roll_stream_3d
-
 from .d3q19 import OPPOSITE as _OPPOSITE_3D
 from .d3q19 import (
     C,
@@ -59,19 +57,12 @@ def _build_d3q19_mrt_matrices() -> tuple[list[list[float]], list[list[float]]]:
             cy**2 * cx,
         ]
     )
-    # Rank check via torch (not ``np.linalg.matrix_rank``): on the loong64
-    # cluster nodes (numpy 2.0.1) numpy's LAPACK SVD is broken for this 19x19
-    # matrix and reports it rank-deficient, aborting the import.  torch's
-    # LAPACK is the verified backend (see ``tensorlbm.linalg_safe``).
-    assert (
-        int(torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64))) == 19
-    ), "D3Q19 MRT matrix is rank-deficient"
-    # The inverse is computed with a *verified* helper instead of
-    # ``np.linalg.inv``: on loong64 + numpy 2.0.1 (the cluster nodes) numpy's
-    # LAPACK returns NaN / garbage for this 19x19 matrix, which silently made
-    # every MRT run blow up in the first step.  See ``tensorlbm.linalg_safe``.
-    from .linalg_safe import inverse_f64
+    # Use the verified rank/inverse helpers rather than calling LAPACK
+    # directly.  They retain the fast torch path and provide a pure-torch
+    # fallback for wheels without LAPACK (see ``tensorlbm.linalg_safe``).
+    from .linalg_safe import inverse_f64, rank_f64
 
+    assert rank_f64(matrix) == 19, "D3Q19 MRT matrix is rank-deficient"
     matrix_inv = inverse_f64(matrix)
     return matrix.tolist(), matrix_inv.tolist()
 
@@ -136,14 +127,21 @@ from .registry import capability
 
 @capability(
     id="lbm.collision.bgk.d3q19",
-    kind='collision',
-    maturity='mature',
+    kind="collision",
+    maturity="mature",
     wired=True,
     tested=True,
     verified=True,
-    test_path='tests/test_lbm_verification.py',
-    evidence={'grade': 'ANALYTIC', 'reference': 'Poiseuille 解析剖面（Guo 体力, ny=12, tau=1.0, u_max=0.05）', 'max_error_pct': 0.4122, 'measured_by': 'benchmarks/d3q19_collision_family/m23186_collision_family_verification.py', 'protocol': 'nx=24,ny=10,nz=2,steps=200', 'note': '稳态剖面相对误差 0.338%（BGK 基准）'},
-    endpoint='api:tensorlbm.solver3d.collide_bgk3d',
+    test_path="tests/test_lbm_verification.py",
+    evidence={
+        "grade": "ANALYTIC",
+        "reference": "Poiseuille 解析剖面（Guo 体力, ny=12, tau=1.0, u_max=0.05）",
+        "max_error_pct": 0.4122,
+        "measured_by": "benchmarks/d3q19_collision_family/m23186_collision_family_verification.py",
+        "protocol": "nx=24,ny=10,nz=2,steps=200",
+        "note": "稳态剖面相对误差 0.338%（BGK 基准）",
+    },
+    endpoint="api:tensorlbm.solver3d.collide_bgk3d",
 )
 def collide_bgk3d(f: torch.Tensor, tau: float) -> torch.Tensor:
     """Single-relaxation-time BGK collision step for D3Q19."""
@@ -155,14 +153,22 @@ from .registry import capability
 
 @capability(
     id="lbm.collision.mrt.d3q19",
-    kind='collision',
-    maturity='mature',
+    kind="collision",
+    maturity="mature",
     wired=True,
     tested=True,
     verified=True,
-    test_path='tests/test_lbm_verification.py',
-    evidence={'grade': 'ANALYTIC', 'reference': '同 BGK 的 Poiseuille 解析剖面（D2Q9/D3Q19 显式 MRT 矩阵）', 'max_error_pct': 0.4124, 'measured_by': 'benchmarks/d3q19_collision_family/m23186_collision_family_verification.py', 'anti_mock': {'mrt_vs_bgk_max_rel': 0.1542, 'se_sensitivity_max_rel': 0.3318}, 'protocol': 'nx=24,ny=10,nz=2,steps=200', 'note': '稳态剖面 0.343%；本算例 s_e/s_eps/s_q 系数不激活，故与 BGK 同量级——非别名由 benchmarks/d3q19_collision_family/m23186_collision_family_verification.py 的 s_e 灵敏度探针单独证明（见该脚本 anti_mock 段）'},
-    endpoint='api:tensorlbm.solver3d.collide_mrt3d',
+    test_path="tests/test_lbm_verification.py",
+    evidence={
+        "grade": "ANALYTIC",
+        "reference": "同 BGK 的 Poiseuille 解析剖面（D2Q9/D3Q19 显式 MRT 矩阵）",
+        "max_error_pct": 0.4124,
+        "measured_by": "benchmarks/d3q19_collision_family/m23186_collision_family_verification.py",
+        "anti_mock": {"mrt_vs_bgk_max_rel": 0.1542, "se_sensitivity_max_rel": 0.3318},
+        "protocol": "nx=24,ny=10,nz=2,steps=200",
+        "note": "稳态剖面 0.343%；本算例 s_e/s_eps/s_q 系数不激活，故与 BGK 同量级——非别名由 benchmarks/d3q19_collision_family/m23186_collision_family_verification.py 的 s_e 灵敏度探针单独证明（见该脚本 anti_mock 段）",
+    },
+    endpoint="api:tensorlbm.solver3d.collide_mrt3d",
 )
 def collide_mrt3d(
     f: torch.Tensor,
@@ -287,6 +293,7 @@ def _mrt3d_fused_R(
     matrix, matrix_inv = _get_d3q19_mrt_matrices(device, dtype)
     s_vec = _mrt3d_s_vec(s_e, s_eps, s_q, s_pi, 1.0 / tau, dtype=dtype, device=device)
     from ._collision_primitives import mrt_relaxation_matrix
+
     r = mrt_relaxation_matrix(matrix, matrix_inv, s_vec)
     if cacheable:
         _mrt_fused_cache[key] = r
@@ -329,6 +336,7 @@ def collide_mrt3d_fused(
     rho, ux, uy, uz = macroscopic3d(f)
     feq = equilibrium3d(rho, ux, uy, uz)
     from ._collision_primitives import mrt_relax_fused
+
     return mrt_relax_fused(f, feq, r)
 
 
@@ -519,14 +527,21 @@ from .registry import capability
 
 @capability(
     id="lbm.collision.trt.d3q19",
-    kind='collision',
-    maturity='mature',
+    kind="collision",
+    maturity="mature",
     wired=True,
     tested=True,
     verified=True,
-    test_path='tests/test_trt.py',
-    evidence={'grade': 'ANALYTIC', 'reference': '同 BGK 的 Poiseuille 解析剖面（TRT, magic=3/16 等效 tau）', 'max_error_pct': 0.5709, 'measured_by': 'benchmarks/d3q19_collision_family/m23186_collision_family_verification.py', 'protocol': 'nx=24,ny=10,nz=2,steps=200', 'note': '稳态剖面相对误差 0.0012%，比 BGK 低两个量级（半路反弹壁面误差被 TRT 抵消）'},
-    endpoint='api:tensorlbm.solver3d.collide_trt3d',
+    test_path="tests/test_trt.py",
+    evidence={
+        "grade": "ANALYTIC",
+        "reference": "同 BGK 的 Poiseuille 解析剖面（TRT, magic=3/16 等效 tau）",
+        "max_error_pct": 0.5709,
+        "measured_by": "benchmarks/d3q19_collision_family/m23186_collision_family_verification.py",
+        "protocol": "nx=24,ny=10,nz=2,steps=200",
+        "note": "稳态剖面相对误差 0.0012%，比 BGK 低两个量级（半路反弹壁面误差被 TRT 抵消）",
+    },
+    endpoint="api:tensorlbm.solver3d.collide_trt3d",
 )
 def collide_trt3d(
     f: torch.Tensor,
@@ -564,14 +579,21 @@ from .registry import capability
 
 @capability(
     id="lbm.collision.rlbm.d3q19",
-    kind='collision',
-    maturity='mature',
+    kind="collision",
+    maturity="mature",
     wired=True,
     tested=True,
     verified=True,
-    test_path='tests/test_rlbm.py',
-    evidence={'grade': 'ANALYTIC', 'reference': '同 BGK 的 Poiseuille 解析剖面（正则化）', 'max_error_pct': 0.4122, 'measured_by': 'benchmarks/d3q19_collision_family/m23186_collision_family_verification.py', 'protocol': 'nx=24,ny=10,nz=2,steps=200', 'note': '稳态剖面误差与 BGK 重合（0.338%），正则化只改高阶非平衡项'},
-    endpoint='api:tensorlbm.solver3d.collide_rlbm3d',
+    test_path="tests/test_rlbm.py",
+    evidence={
+        "grade": "ANALYTIC",
+        "reference": "同 BGK 的 Poiseuille 解析剖面（正则化）",
+        "max_error_pct": 0.4122,
+        "measured_by": "benchmarks/d3q19_collision_family/m23186_collision_family_verification.py",
+        "protocol": "nx=24,ny=10,nz=2,steps=200",
+        "note": "稳态剖面误差与 BGK 重合（0.338%），正则化只改高阶非平衡项",
+    },
+    endpoint="api:tensorlbm.solver3d.collide_rlbm3d",
 )
 def collide_rlbm3d(f: torch.Tensor, tau: float) -> torch.Tensor:
     """Regularized BGK (RLBM) collision step for D3Q19.
@@ -600,14 +622,14 @@ def collide_rlbm3d(f: torch.Tensor, tau: float) -> torch.Tensor:
     return regularized_relax(f, feq, c, w, tau)
 
 
-
 # ---------------------------------------------------------------------------
 # Differentiable / inverse-problem entry point (GAP-DIFFLBM-3D-COST)
 # ---------------------------------------------------------------------------
 
 
-def inversion_gradient_3d(f0, f_obs, steps, tau0=0.62, lr=0.5, iters=25,
-                          segment=4, dtype=None, device=None):
+def inversion_gradient_3d(
+    f0, f_obs, steps, tau0=0.62, lr=0.5, iters=25, segment=4, dtype=None, device=None
+):
     """Recover the BGK relaxation time ``tau`` from a 3-D population snapshot.
 
     Solver-side entry point for 3-D differentiable simulation: the forward chain
@@ -636,8 +658,9 @@ def inversion_gradient_3d(f0, f_obs, steps, tau0=0.62, lr=0.5, iters=25,
 
     if dtype is None:
         dtype = f0.dtype
-    return recover_tau(f0, f_obs, steps, tau0=tau0, lr=lr, iters=iters,
-                       segment=segment, dtype=dtype, device=device)
+    return recover_tau(
+        f0, f_obs, steps, tau0=tau0, lr=lr, iters=iters, segment=segment, dtype=dtype, device=device
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -650,9 +673,7 @@ def inversion_gradient_3d(f0, f_obs, steps, tau0=0.62, lr=0.5, iters=25,
 STEP_KERNELS_3D: tuple[str, ...] = ("ab", "fused_push_pull")
 
 
-def step_stream_collide3d(
-    f: torch.Tensor, tau: float, *, kernel: str = "ab"
-) -> torch.Tensor:
+def step_stream_collide3d(f: torch.Tensor, tau: float, *, kernel: str = "ab") -> torch.Tensor:
     """Advance periodic D3Q19 populations by one BGK timestep with a chosen kernel.
 
     Parameters

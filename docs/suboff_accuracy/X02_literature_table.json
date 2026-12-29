@@ -1,0 +1,3675 @@
+{
+  "schema": "suboff-accuracy-x02-literature-table/v1",
+  "generator_sha256": "ae00c01e0eef24b785475582f1ce06cf645ba707e122f8dd2d0fe3f7203e57f1",
+  "reference": {
+    "gate_C_T": 0.003142,
+    "gate_Re": 11647000.0,
+    "transcribed_P1_Re": 11647265.09120281,
+    "transcribed_P1_C_T": 0.0031420662705313055,
+    "transcribed_P1_minus_gate_pct": 0.0021091830460103606,
+    "source": {
+      "path": "benchmarks/anchors/lbm-suboff-tau.json",
+      "pointer": "/anchor_points/0",
+      "sha256": "146ed124a961983fd6638c59fe39820d190011fec393b51389f968fd50ee11df"
+    },
+    "rule": "arithmetic error uses frozen gate C_T=0.003142; gate eligibility also requires comparability and stationarity"
+  },
+  "experimental_anchors": [
+    {
+      "id": "AFF1-P1",
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "speed_knots": 5.92,
+      "Re": 11647265.09120281,
+      "C_T": 0.0031420662705313055,
+      "source": {
+        "path": "benchmarks/anchors/lbm-suboff-tau.json",
+        "pointer": "/anchor_points/0",
+        "sha256": "146ed124a961983fd6638c59fe39820d190011fec393b51389f968fd50ee11df"
+      }
+    },
+    {
+      "id": "AFF1-P2",
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "speed_knots": 10.0,
+      "Re": 19674434.275680423,
+      "C_T": 0.0030515568154928377,
+      "source": {
+        "path": "benchmarks/anchors/lbm-suboff-tau.json",
+        "pointer": "/anchor_points/1",
+        "sha256": "146ed124a961983fd6638c59fe39820d190011fec393b51389f968fd50ee11df"
+      }
+    },
+    {
+      "id": "AFF1-P3",
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "speed_knots": 11.84,
+      "Re": 23294530.18240562,
+      "C_T": 0.002991973287928694,
+      "source": {
+        "path": "benchmarks/anchors/lbm-suboff-tau.json",
+        "pointer": "/anchor_points/2",
+        "sha256": "146ed124a961983fd6638c59fe39820d190011fec393b51389f968fd50ee11df"
+      }
+    },
+    {
+      "id": "AFF1-P4",
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "speed_knots": 13.92,
+      "Re": 27386812.511747144,
+      "C_T": 0.0029358009426130047,
+      "source": {
+        "path": "benchmarks/anchors/lbm-suboff-tau.json",
+        "pointer": "/anchor_points/3",
+        "sha256": "146ed124a961983fd6638c59fe39820d190011fec393b51389f968fd50ee11df"
+      }
+    },
+    {
+      "id": "AFF1-P5",
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "speed_knots": 16.0,
+      "Re": 31479094.841088675,
+      "C_T": 0.002839277854784621,
+      "source": {
+        "path": "benchmarks/anchors/lbm-suboff-tau.json",
+        "pointer": "/anchor_points/4",
+        "sha256": "146ed124a961983fd6638c59fe39820d190011fec393b51389f968fd50ee11df"
+      }
+    },
+    {
+      "id": "AFF1-P6",
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "speed_knots": 17.99,
+      "Re": 35394307.26194908,
+      "C_T": 0.0027134246929704847,
+      "source": {
+        "path": "benchmarks/anchors/lbm-suboff-tau.json",
+        "pointer": "/anchor_points/5",
+        "sha256": "146ed124a961983fd6638c59fe39820d190011fec393b51389f968fd50ee11df"
+      }
+    }
+  ],
+  "simulation_rows": [
+    {
+      "row_id": "bench:S0-A1:primary",
+      "family": "LBM-SUBOFF-BENCH",
+      "configuration": "G1 primary",
+      "C_T": 0.08798992992151564,
+      "Re": 11647265.09120281,
+      "steps": 1200,
+      "hull_cells_L": 40.0,
+      "collision": "bgk_smag",
+      "wall_or_friction": "reichardt",
+      "declared_warmup_steps": 0,
+      "warmup_steps": 600,
+      "sample_steps": 600,
+      "half_mean_drift_pct": 22.365572222092737,
+      "linear_trend_pct": 17.887122208880594,
+      "ci95_pct": 32.600038588372186,
+      "reference_area_m2": 5.991554683620842,
+      "warmup_flow_through": 0.9,
+      "sample_fraction": 0.5,
+      "stationarity": {
+        "warmup_flow_through": 0.9,
+        "sample_fraction": 0.5,
+        "half_mean_drift_pct": 22.365572222092737,
+        "linear_trend_pct": 17.887122208880594,
+        "ci95_pct": 32.600038588372186,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0",
+          "half_mean_drift_pct>2.0",
+          "linear_trend_pct>1.0",
+          "ci95_pct>1.0"
+        ],
+        "missing_checks": [],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/averaging_window/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity_post_warmup/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity_post_warmup/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity_post_warmup/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity_post_warmup/confidence95_half_width_pct"
+        }
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 2700.443345687958,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "analytic_bare_wetted_area",
+      "ct_normalization": "analytic bare-hull wetted area; source reference_area_lu2 converted with L_max_m/hull_cells_L",
+      "comparable_to_main_anchor": true,
+      "comparability_reasons": [],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "pointer": "/solver_runs/0/Ct_sim_primary",
+        "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/Ct_sim_primary"
+        },
+        "Re": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/Re_anchor"
+        },
+        "steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/steps"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/grids/G1/hull_length_lu"
+        },
+        "collision": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/collision_kernel"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/wall_law"
+        },
+        "declared_warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/warmup_steps"
+        },
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/averaging_window/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity_post_warmup/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity_post_warmup/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity_post_warmup/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity_post_warmup/confidence95_half_width_pct"
+        },
+        "reference_area_m2": {
+          "derived_from": {
+            "reference_area_lu2": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/0/reference_area_lu2"
+            },
+            "L_max_m": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/conventions/L_max_m"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/0/averaging_window/warmup_steps"
+            },
+            "lattice_speed": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/solver_config/lattice_speed"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "sample_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/0/stationarity_post_warmup/sample_count"
+            },
+            "steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/0/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "bench:S0-A1:runner_full_window",
+      "family": "LBM-SUBOFF-BENCH",
+      "configuration": "G1 runner_full_window",
+      "C_T": 0.07815020425913304,
+      "Re": 11647265.09120281,
+      "steps": 1200,
+      "hull_cells_L": 40.0,
+      "collision": "bgk_smag",
+      "wall_or_friction": "reichardt",
+      "declared_warmup_steps": 0,
+      "warmup_steps": 0,
+      "sample_steps": 300,
+      "half_mean_drift_pct": 25.070517505494212,
+      "linear_trend_pct": 26.308941524671653,
+      "ci95_pct": 116.60415644082596,
+      "reference_area_m2": 5.991554683620842,
+      "warmup_flow_through": 0.0,
+      "sample_fraction": 0.25,
+      "stationarity": {
+        "warmup_flow_through": 0.0,
+        "sample_fraction": 0.25,
+        "half_mean_drift_pct": 25.070517505494212,
+        "linear_trend_pct": 26.308941524671653,
+        "ci95_pct": 116.60415644082596,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0",
+          "half_mean_drift_pct>2.0",
+          "linear_trend_pct>1.0",
+          "ci95_pct>1.0"
+        ],
+        "missing_checks": [],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity/confidence95_half_width_pct"
+        }
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 2387.275756178645,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "analytic_bare_wetted_area",
+      "ct_normalization": "analytic bare-hull wetted area; source reference_area_lu2 converted with L_max_m/hull_cells_L",
+      "comparable_to_main_anchor": true,
+      "comparability_reasons": [],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "pointer": "/solver_runs/0/Ct_sim_cv",
+        "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/Ct_sim_cv"
+        },
+        "Re": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/Re_anchor"
+        },
+        "steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/steps"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/grids/G1/hull_length_lu"
+        },
+        "collision": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/collision_kernel"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/wall_law"
+        },
+        "declared_warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/warmup_steps"
+        },
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/stationarity/confidence95_half_width_pct"
+        },
+        "reference_area_m2": {
+          "derived_from": {
+            "reference_area_lu2": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/0/reference_area_lu2"
+            },
+            "L_max_m": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/conventions/L_max_m"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/0/warmup_steps"
+            },
+            "lattice_speed": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/solver_config/lattice_speed"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "sample_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/0/stationarity/sample_count"
+            },
+            "steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/0/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "bench:S0-A3:primary",
+      "family": "LBM-SUBOFF-BENCH",
+      "configuration": "G1 primary",
+      "C_T": 0.08563190567904623,
+      "Re": 23294530.18240562,
+      "steps": 1200,
+      "hull_cells_L": 40.0,
+      "collision": "bgk_smag",
+      "wall_or_friction": "reichardt",
+      "declared_warmup_steps": 0,
+      "warmup_steps": 600,
+      "sample_steps": 600,
+      "half_mean_drift_pct": 25.00690389063899,
+      "linear_trend_pct": 66.55725332691219,
+      "ci95_pct": 37.51353103573921,
+      "reference_area_m2": 5.991554683620842,
+      "warmup_flow_through": 0.9,
+      "sample_fraction": 0.5,
+      "stationarity": {
+        "warmup_flow_through": 0.9,
+        "sample_fraction": 0.5,
+        "half_mean_drift_pct": 25.00690389063899,
+        "linear_trend_pct": 66.55725332691219,
+        "ci95_pct": 37.51353103573921,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0",
+          "half_mean_drift_pct>2.0",
+          "linear_trend_pct>1.0",
+          "ci95_pct>1.0"
+        ],
+        "missing_checks": [],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/averaging_window/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity_post_warmup/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity_post_warmup/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity_post_warmup/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity_post_warmup/confidence95_half_width_pct"
+        }
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 2625.3948338334253,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "analytic_bare_wetted_area",
+      "ct_normalization": "analytic bare-hull wetted area; source reference_area_lu2 converted with L_max_m/hull_cells_L",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "pointer": "/solver_runs/1/Ct_sim_primary",
+        "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/Ct_sim_primary"
+        },
+        "Re": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/Re_anchor"
+        },
+        "steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/steps"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/grids/G1/hull_length_lu"
+        },
+        "collision": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/collision_kernel"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/wall_law"
+        },
+        "declared_warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/warmup_steps"
+        },
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/averaging_window/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity_post_warmup/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity_post_warmup/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity_post_warmup/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity_post_warmup/confidence95_half_width_pct"
+        },
+        "reference_area_m2": {
+          "derived_from": {
+            "reference_area_lu2": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/1/reference_area_lu2"
+            },
+            "L_max_m": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/conventions/L_max_m"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/1/averaging_window/warmup_steps"
+            },
+            "lattice_speed": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/solver_config/lattice_speed"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "sample_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/1/stationarity_post_warmup/sample_count"
+            },
+            "steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/1/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "bench:S0-A3:runner_full_window",
+      "family": "LBM-SUBOFF-BENCH",
+      "configuration": "G1 runner_full_window",
+      "C_T": 0.07492496150260548,
+      "Re": 23294530.18240562,
+      "steps": 1200,
+      "hull_cells_L": 40.0,
+      "collision": "bgk_smag",
+      "wall_or_friction": "reichardt",
+      "declared_warmup_steps": 0,
+      "warmup_steps": 0,
+      "sample_steps": 300,
+      "half_mean_drift_pct": 123.14758877306178,
+      "linear_trend_pct": 174.78570509303415,
+      "ci95_pct": 56.96590812921455,
+      "reference_area_m2": 5.991554683620842,
+      "warmup_flow_through": 0.0,
+      "sample_fraction": 0.25,
+      "stationarity": {
+        "warmup_flow_through": 0.0,
+        "sample_fraction": 0.25,
+        "half_mean_drift_pct": 123.14758877306178,
+        "linear_trend_pct": 174.78570509303415,
+        "ci95_pct": 56.96590812921455,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0",
+          "half_mean_drift_pct>2.0",
+          "linear_trend_pct>1.0",
+          "ci95_pct>1.0"
+        ],
+        "missing_checks": [],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity/confidence95_half_width_pct"
+        }
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 2284.626400464847,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "analytic_bare_wetted_area",
+      "ct_normalization": "analytic bare-hull wetted area; source reference_area_lu2 converted with L_max_m/hull_cells_L",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "pointer": "/solver_runs/1/Ct_sim_cv",
+        "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/Ct_sim_cv"
+        },
+        "Re": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/Re_anchor"
+        },
+        "steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/steps"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/grids/G1/hull_length_lu"
+        },
+        "collision": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/collision_kernel"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/wall_law"
+        },
+        "declared_warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/warmup_steps"
+        },
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/stationarity/confidence95_half_width_pct"
+        },
+        "reference_area_m2": {
+          "derived_from": {
+            "reference_area_lu2": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/1/reference_area_lu2"
+            },
+            "L_max_m": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/conventions/L_max_m"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/1/warmup_steps"
+            },
+            "lattice_speed": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/solver_config/lattice_speed"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "sample_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/1/stationarity/sample_count"
+            },
+            "steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/1/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "bench:S0-A5:primary",
+      "family": "LBM-SUBOFF-BENCH",
+      "configuration": "G1 primary",
+      "C_T": 0.0657192001533202,
+      "Re": 31479094.841088675,
+      "steps": 1200,
+      "hull_cells_L": 40.0,
+      "collision": "bgk_smag",
+      "wall_or_friction": "reichardt",
+      "declared_warmup_steps": 0,
+      "warmup_steps": 600,
+      "sample_steps": 600,
+      "half_mean_drift_pct": 90.8225813352487,
+      "linear_trend_pct": 170.20365867718044,
+      "ci95_pct": 62.05008688704472,
+      "reference_area_m2": 5.991554683620842,
+      "warmup_flow_through": 0.9,
+      "sample_fraction": 0.5,
+      "stationarity": {
+        "warmup_flow_through": 0.9,
+        "sample_fraction": 0.5,
+        "half_mean_drift_pct": 90.8225813352487,
+        "linear_trend_pct": 170.20365867718044,
+        "ci95_pct": 62.05008688704472,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0",
+          "half_mean_drift_pct>2.0",
+          "linear_trend_pct>1.0",
+          "ci95_pct>1.0"
+        ],
+        "missing_checks": [],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/averaging_window/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity_post_warmup/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity_post_warmup/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity_post_warmup/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity_post_warmup/confidence95_half_width_pct"
+        }
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1991.6359055798914,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "analytic_bare_wetted_area",
+      "ct_normalization": "analytic bare-hull wetted area; source reference_area_lu2 converted with L_max_m/hull_cells_L",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "pointer": "/solver_runs/2/Ct_sim_primary",
+        "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/Ct_sim_primary"
+        },
+        "Re": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/Re_anchor"
+        },
+        "steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/steps"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/grids/G1/hull_length_lu"
+        },
+        "collision": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/collision_kernel"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/wall_law"
+        },
+        "declared_warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/warmup_steps"
+        },
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/averaging_window/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity_post_warmup/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity_post_warmup/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity_post_warmup/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity_post_warmup/confidence95_half_width_pct"
+        },
+        "reference_area_m2": {
+          "derived_from": {
+            "reference_area_lu2": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/2/reference_area_lu2"
+            },
+            "L_max_m": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/conventions/L_max_m"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/2/averaging_window/warmup_steps"
+            },
+            "lattice_speed": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/solver_config/lattice_speed"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "sample_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/2/stationarity_post_warmup/sample_count"
+            },
+            "steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/2/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "bench:S0-A5:runner_full_window",
+      "family": "LBM-SUBOFF-BENCH",
+      "configuration": "G1 runner_full_window",
+      "C_T": 0.035875263147258175,
+      "Re": 31479094.841088675,
+      "steps": 1200,
+      "hull_cells_L": 40.0,
+      "collision": "bgk_smag",
+      "wall_or_friction": "reichardt",
+      "declared_warmup_steps": 0,
+      "warmup_steps": 0,
+      "sample_steps": 300,
+      "half_mean_drift_pct": 8.824264847759187,
+      "linear_trend_pct": 15.623024972731237,
+      "ci95_pct": 4.68392158265127,
+      "reference_area_m2": 5.991554683620842,
+      "warmup_flow_through": 0.0,
+      "sample_fraction": 0.25,
+      "stationarity": {
+        "warmup_flow_through": 0.0,
+        "sample_fraction": 0.25,
+        "half_mean_drift_pct": 8.824264847759187,
+        "linear_trend_pct": 15.623024972731237,
+        "ci95_pct": 4.68392158265127,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0",
+          "half_mean_drift_pct>2.0",
+          "linear_trend_pct>1.0",
+          "ci95_pct>1.0"
+        ],
+        "missing_checks": [],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity/confidence95_half_width_pct"
+        }
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1041.7970447886116,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "analytic_bare_wetted_area",
+      "ct_normalization": "analytic bare-hull wetted area; source reference_area_lu2 converted with L_max_m/hull_cells_L",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "pointer": "/solver_runs/2/Ct_sim_cv",
+        "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/Ct_sim_cv"
+        },
+        "Re": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/Re_anchor"
+        },
+        "steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/steps"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/grids/G1/hull_length_lu"
+        },
+        "collision": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/collision_kernel"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/wall_law"
+        },
+        "declared_warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/warmup_steps"
+        },
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/stationarity/confidence95_half_width_pct"
+        },
+        "reference_area_m2": {
+          "derived_from": {
+            "reference_area_lu2": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/2/reference_area_lu2"
+            },
+            "L_max_m": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/conventions/L_max_m"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/2/warmup_steps"
+            },
+            "lattice_speed": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/solver_config/lattice_speed"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G1/hull_length_lu"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "sample_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/2/stationarity/sample_count"
+            },
+            "steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/2/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "bench:S0-A1-G0:primary",
+      "family": "LBM-SUBOFF-BENCH",
+      "configuration": "G0 primary",
+      "C_T": 0.09302989085006451,
+      "Re": 11647265.09120281,
+      "steps": 1200,
+      "hull_cells_L": 30.0,
+      "collision": "bgk_smag",
+      "wall_or_friction": "reichardt",
+      "declared_warmup_steps": 0,
+      "warmup_steps": 600,
+      "sample_steps": 600,
+      "half_mean_drift_pct": 18.53598751228334,
+      "linear_trend_pct": 44.901696681825925,
+      "ci95_pct": 58.18318335215942,
+      "reference_area_m2": 5.991554683620842,
+      "warmup_flow_through": 1.2,
+      "sample_fraction": 0.5,
+      "stationarity": {
+        "warmup_flow_through": 1.2,
+        "sample_fraction": 0.5,
+        "half_mean_drift_pct": 18.53598751228334,
+        "linear_trend_pct": 44.901696681825925,
+        "ci95_pct": 58.18318335215942,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0",
+          "half_mean_drift_pct>2.0",
+          "linear_trend_pct>1.0",
+          "ci95_pct>1.0"
+        ],
+        "missing_checks": [],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/averaging_window/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity_post_warmup/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity_post_warmup/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity_post_warmup/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity_post_warmup/confidence95_half_width_pct"
+        }
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 2860.849485998234,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "analytic_bare_wetted_area",
+      "ct_normalization": "analytic bare-hull wetted area; source reference_area_lu2 converted with L_max_m/hull_cells_L",
+      "comparable_to_main_anchor": true,
+      "comparability_reasons": [],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "pointer": "/solver_runs/3/Ct_sim_primary",
+        "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/Ct_sim_primary"
+        },
+        "Re": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/Re_anchor"
+        },
+        "steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/steps"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/grids/G0/hull_length_lu"
+        },
+        "collision": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/collision_kernel"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/wall_law"
+        },
+        "declared_warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/warmup_steps"
+        },
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/averaging_window/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity_post_warmup/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity_post_warmup/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity_post_warmup/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity_post_warmup/confidence95_half_width_pct"
+        },
+        "reference_area_m2": {
+          "derived_from": {
+            "reference_area_lu2": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/3/reference_area_lu2"
+            },
+            "L_max_m": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/conventions/L_max_m"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G0/hull_length_lu"
+            }
+          }
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/3/averaging_window/warmup_steps"
+            },
+            "lattice_speed": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/solver_config/lattice_speed"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G0/hull_length_lu"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "sample_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/3/stationarity_post_warmup/sample_count"
+            },
+            "steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/3/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "bench:S0-A1-G0:runner_full_window",
+      "family": "LBM-SUBOFF-BENCH",
+      "configuration": "G0 runner_full_window",
+      "C_T": 0.11180782894106057,
+      "Re": 11647265.09120281,
+      "steps": 1200,
+      "hull_cells_L": 30.0,
+      "collision": "bgk_smag",
+      "wall_or_friction": "reichardt",
+      "declared_warmup_steps": 0,
+      "warmup_steps": 0,
+      "sample_steps": 400,
+      "half_mean_drift_pct": 73.35383973894284,
+      "linear_trend_pct": 110.36964288380788,
+      "ci95_pct": 53.385749982662304,
+      "reference_area_m2": 5.991554683620842,
+      "warmup_flow_through": 0.0,
+      "sample_fraction": 0.3333333333333333,
+      "stationarity": {
+        "warmup_flow_through": 0.0,
+        "sample_fraction": 0.3333333333333333,
+        "half_mean_drift_pct": 73.35383973894284,
+        "linear_trend_pct": 110.36964288380788,
+        "ci95_pct": 53.385749982662304,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0",
+          "half_mean_drift_pct>2.0",
+          "linear_trend_pct>1.0",
+          "ci95_pct>1.0"
+        ],
+        "missing_checks": [],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity/confidence95_half_width_pct"
+        }
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 3458.492327850432,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "analytic_bare_wetted_area",
+      "ct_normalization": "analytic bare-hull wetted area; source reference_area_lu2 converted with L_max_m/hull_cells_L",
+      "comparable_to_main_anchor": true,
+      "comparability_reasons": [],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "pointer": "/solver_runs/3/Ct_sim_cv",
+        "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/Ct_sim_cv"
+        },
+        "Re": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/Re_anchor"
+        },
+        "steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/steps"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/grids/G0/hull_length_lu"
+        },
+        "collision": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/collision_kernel"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+          "pointer": "/solver_config/wall_law"
+        },
+        "declared_warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/warmup_steps"
+        },
+        "warmup_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/warmup_steps"
+        },
+        "sample_steps": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity/sample_count"
+        },
+        "half_mean_drift_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity/half_mean_drift_pct"
+        },
+        "linear_trend_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity/linear_trend_pct"
+        },
+        "ci95_pct": {
+          "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/stationarity/confidence95_half_width_pct"
+        },
+        "reference_area_m2": {
+          "derived_from": {
+            "reference_area_lu2": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/3/reference_area_lu2"
+            },
+            "L_max_m": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/conventions/L_max_m"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G0/hull_length_lu"
+            }
+          }
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/3/warmup_steps"
+            },
+            "lattice_speed": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/solver_config/lattice_speed"
+            },
+            "hull_cells_L": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+              "pointer": "/grids/G0/hull_length_lu"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "sample_steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/3/stationarity/sample_count"
+            },
+            "steps": {
+              "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+              "pointer": "/solver_runs/3/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "tournament:re1000_cumulant",
+      "family": "tournament",
+      "configuration": "re1000_cumulant",
+      "C_T": 0.04178593600446055,
+      "Re": 1000,
+      "hull_cells_L": 80.0,
+      "steps": 5000,
+      "collision": "cumulant",
+      "ct_normalization_source": "0.5*u_in^2*pi*D*L (wetted area)",
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": null,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "sample_fraction",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores no frozen stationarity diagnostics"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1229.91521338194,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy (source dpS_formula)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+        "pointer": "/Cd_total",
+        "sha256": "da9e646d0f4530773d1844f432172c4ed12ba53cb321509d7564c93c7886d0e2"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+          "pointer": "/L"
+        },
+        "steps": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+          "pointer": "/steps_completed"
+        },
+        "collision": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+          "pointer": "/collision"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+          "pointer": "/dpS_formula"
+        }
+      }
+    },
+    {
+      "row_id": "tournament:re1e5_rans_ke",
+      "family": "tournament",
+      "configuration": "re1e5_rans_ke",
+      "C_T": 0.006622500089107167,
+      "Re": 100000,
+      "hull_cells_L": 80.0,
+      "steps": 5000,
+      "collision": "rans_ke",
+      "ct_normalization_source": "0.5*u_in^2*pi*D*L (wetted area)",
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": null,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "sample_fraction",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores no frozen stationarity diagnostics"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 110.77339557947701,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy (source dpS_formula)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench2_rans_re1e5_sdaa21.json",
+        "pointer": "/Cd_total",
+        "sha256": "e489d64e9ff0f8762a5ad699786549666ffb5b750df4fdfcbf831c97e3303548"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench2_rans_re1e5_sdaa21.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench2_rans_re1e5_sdaa21.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench2_rans_re1e5_sdaa21.json",
+          "pointer": "/L"
+        },
+        "steps": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench2_rans_re1e5_sdaa21.json",
+          "pointer": "/steps_completed"
+        },
+        "collision": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench2_rans_re1e5_sdaa21.json",
+          "pointer": "/collision"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench2_rans_re1e5_sdaa21.json",
+          "pointer": "/dpS_formula"
+        }
+      }
+    },
+    {
+      "row_id": "tournament:re1e4_rans_ke",
+      "family": "tournament",
+      "configuration": "re1e4_rans_ke",
+      "C_T": 0.010648626922976558,
+      "Re": 10000,
+      "hull_cells_L": 80.0,
+      "steps": 5000,
+      "collision": "rans_ke",
+      "ct_normalization_source": "0.5*u_in^2*pi*D*L (wetted area)",
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": null,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "sample_fraction",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores no frozen stationarity diagnostics"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 238.91237819785354,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy (source dpS_formula)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench3_rans_re1e4_sdaa22.json",
+        "pointer": "/Cd_total",
+        "sha256": "1f8d3309f9b0f7436166f39eb2bc188f2e3c02eb0caeca957e9a67dbb43be22a"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench3_rans_re1e4_sdaa22.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench3_rans_re1e4_sdaa22.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench3_rans_re1e4_sdaa22.json",
+          "pointer": "/L"
+        },
+        "steps": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench3_rans_re1e4_sdaa22.json",
+          "pointer": "/steps_completed"
+        },
+        "collision": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench3_rans_re1e4_sdaa22.json",
+          "pointer": "/collision"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench3_rans_re1e4_sdaa22.json",
+          "pointer": "/dpS_formula"
+        }
+      }
+    },
+    {
+      "row_id": "re1000:L80:mix50",
+      "family": "verified-re1000",
+      "configuration": "L80:mix50",
+      "C_T": 0.041513302,
+      "Re": 1000.0,
+      "hull_cells_L": 80,
+      "steps": 12000,
+      "collision": "mrt",
+      "wall_or_friction": "mix50",
+      "ct_normalization_source": "wetted area S = pi*D*L, dpS = 0.5*u^2*pi*D*L",
+      "sample_fraction": 0.8333333333333334,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.8333333333333334,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1221.2381285805222,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy (source reference/normalization)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_re1000/result.json",
+        "pointer": "/grids/0/Cd_tot",
+        "sha256": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/0/Cd_tot"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/reference/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/0/L"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/0/steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/0/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/0/friction"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/reference/normalization"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_re1000/result.json",
+              "pointer": "/primary_config/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_re1000/result.json",
+              "pointer": "/grids/0/steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "re1000:L48:mix50",
+      "family": "verified-re1000",
+      "configuration": "L48:mix50",
+      "C_T": 0.040663808,
+      "Re": 1000.0,
+      "hull_cells_L": 48,
+      "steps": 20000,
+      "collision": "mrt",
+      "wall_or_friction": "mix50",
+      "ct_normalization_source": "wetted area S = pi*D*L, dpS = 0.5*u^2*pi*D*L",
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": null,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "sample_fraction",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1194.2014003819224,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy (source reference/normalization)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_re1000/result.json",
+        "pointer": "/grids/1/Cd_tot",
+        "sha256": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/1/Cd_tot"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/reference/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/1/L"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/1/steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/1/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/1/friction"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/reference/normalization"
+        }
+      }
+    },
+    {
+      "row_id": "re1000:L48:standard",
+      "family": "verified-re1000",
+      "configuration": "L48:standard",
+      "C_T": 0.037925324,
+      "Re": 1000.0,
+      "hull_cells_L": 48,
+      "steps": 20000,
+      "collision": "mrt",
+      "wall_or_friction": "standard",
+      "ct_normalization_source": "wetted area S = pi*D*L, dpS = 0.5*u^2*pi*D*L",
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": null,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "sample_fraction",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1107.0440483768302,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy (source reference/normalization)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_re1000/result.json",
+        "pointer": "/grids/2/Cd_tot",
+        "sha256": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/2/Cd_tot"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/reference/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/2/L"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/2/steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/2/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/grids/2/friction"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_re1000/result.json",
+          "pointer": "/reference/normalization"
+        }
+      }
+    },
+    {
+      "row_id": "sail:formal:L96:mix50",
+      "family": "verified-sail-family",
+      "configuration": "formal:L96:mix50",
+      "C_T": 0.042648661292759835,
+      "Re": 1000.0,
+      "hull_cells_L": 96,
+      "steps": 14400,
+      "collision": "mrt",
+      "wall_or_friction": "mix50",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.6944444444444444,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.6944444444444444,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1257.3730519656217,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "wetted area pi*D*L plus appendage area",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+        "pointer": "/Cd_total",
+        "sha256": "844ffba377ea915d1cb6732cda8c6b9bb4766ba319c75fe985c57bef28363fa7"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "sail:formal:L112:mix50",
+      "family": "verified-sail-family",
+      "configuration": "formal:L112:mix50",
+      "C_T": 0.04448487172275888,
+      "Re": 1000.0,
+      "hull_cells_L": 112,
+      "steps": 16800,
+      "collision": "mrt",
+      "wall_or_friction": "mix50",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.5952380952380952,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.5952380952380952,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1315.8138676880612,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "wetted area pi*D*L plus appendage area",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+        "pointer": "/Cd_total",
+        "sha256": "79126f2b3751ede3e15620237176ce87e993d1dfc70f9c891df89d66097e71bb"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "sail:formal:L128:mix50",
+      "family": "verified-sail-family",
+      "configuration": "formal:L128:mix50",
+      "C_T": 0.045862176545034064,
+      "Re": 1000.0,
+      "hull_cells_L": 128,
+      "steps": 19200,
+      "collision": "mrt",
+      "wall_or_friction": "mix50",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.5208333333333334,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.5208333333333334,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1359.6491580214536,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "wetted area pi*D*L plus appendage area",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+        "pointer": "/Cd_total",
+        "sha256": "9f7dc9a1ae0b35e99bc3b00094fea4a42cd0bdaad11da58a24ac7f9db5e48a95"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "sail:ey2:L96:standard",
+      "family": "verified-sail-family",
+      "configuration": "ey2:L96:standard",
+      "C_T": 0.0385703619256417,
+      "Re": 1000.0,
+      "hull_cells_L": 96,
+      "steps": 14400,
+      "collision": "mrt",
+      "wall_or_friction": "standard",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.6944444444444444,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.6944444444444444,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1127.5735813380554,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "wetted area pi*D*L plus appendage area",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+        "pointer": "/Cd_total",
+        "sha256": "5b4fa1a7b9d1bcb7db652b5f9d6c9b55ec3d16f011caa2c2eed242b7730c1590"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "sail:ey2:L112:standard",
+      "family": "verified-sail-family",
+      "configuration": "ey2:L112:standard",
+      "C_T": 0.04076867077371583,
+      "Re": 1000.0,
+      "hull_cells_L": 112,
+      "steps": 16800,
+      "collision": "mrt",
+      "wall_or_friction": "standard",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.5952380952380952,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.5952380952380952,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1197.5388533964299,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "wetted area pi*D*L plus appendage area",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+        "pointer": "/Cd_total",
+        "sha256": "74fc723e0441e0d570b3491ebd4e7667d5cf61530bf24ef11381679d6beb80b1"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "sail:ey2:L128:standard",
+      "family": "verified-sail-family",
+      "configuration": "ey2:L128:standard",
+      "C_T": 0.04239577341027158,
+      "Re": 1000.0,
+      "hull_cells_L": 128,
+      "steps": 19200,
+      "collision": "mrt",
+      "wall_or_friction": "standard",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.5208333333333334,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.5208333333333334,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1249.3244242607122,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "with_sail",
+      "appendages": true,
+      "normalization_class": "piDL_plus_appendage",
+      "ct_normalization": "wetted area pi*D*L plus appendage area",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "hull configuration is not AFF-1 bare hull",
+        "appendages are present",
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+        "pointer": "/Cd_total",
+        "sha256": "fc8939f00da73520ce489467422256cb8e3b7b9baacf7e97de8db74965629bdd"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "sail:diag_bare:L96:mix50",
+      "family": "verified-sail-family",
+      "configuration": "diag_bare:L96:mix50",
+      "C_T": 0.04211021752105977,
+      "Re": 1000.0,
+      "hull_cells_L": 96,
+      "steps": 14400,
+      "collision": "mrt",
+      "wall_or_friction": "mix50",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.6944444444444444,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.6944444444444444,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1240.2360764181979,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+        "pointer": "/Cd_total",
+        "sha256": "0c446a7b88fece52b804b4b4935d6c7a00b8085692a4082f046473a14a314995"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "sail:diag_bare:L112:mix50",
+      "family": "verified-sail-family",
+      "configuration": "diag_bare:L112:mix50",
+      "C_T": 0.044002354142391696,
+      "Re": 1000.0,
+      "hull_cells_L": 112,
+      "steps": 16800,
+      "collision": "mrt",
+      "wall_or_friction": "mix50",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.5952380952380952,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.5952380952380952,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1300.4568473071834,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+        "pointer": "/Cd_total",
+        "sha256": "f970de1af2861aef83486121ca12a76004a05a1833b5cc40d36bc6bf485343b1"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "sail:diag_bare:L128:mix50",
+      "family": "verified-sail-family",
+      "configuration": "diag_bare:L128:mix50",
+      "C_T": 0.045305691721726174,
+      "Re": 1000.0,
+      "hull_cells_L": 128,
+      "steps": 19200,
+      "collision": "mrt",
+      "wall_or_friction": "mix50",
+      "ct_normalization_source": "wetted_area_0.5*u^2*(pi*D*L + A_appendage)",
+      "sample_fraction": 0.5208333333333334,
+      "stationarity": {
+        "warmup_flow_through": null,
+        "sample_fraction": 0.5208333333333334,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "WITHHELD",
+        "failed_checks": [],
+        "missing_checks": [
+          "warmup_flow_through",
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "missing": "source stores convergence windows but no split-half/trend/CI95 triple"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 1341.937992416492,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "piDL",
+      "ct_normalization": "pi*D*L wetted-area proxy",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+        "pointer": "/Cd_total",
+        "sha256": "2d72ccb53779e4d1b6cfa60e31197084187fa4e6f9a37076c57d77acbc08d1db"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+          "pointer": "/Cd_total"
+        },
+        "Re": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+          "pointer": "/Re"
+        },
+        "hull_cells_L": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+          "pointer": "/L_cells"
+        },
+        "steps": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+          "pointer": "/n_steps"
+        },
+        "collision": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+          "pointer": "/collision"
+        },
+        "wall_or_friction": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+          "pointer": "/friction_formula_primary"
+        },
+        "ct_normalization_source": {
+          "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+          "pointer": "/dpS_type"
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "window_steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+              "pointer": "/window_steps"
+            },
+            "steps": {
+              "source": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+              "pointer": "/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "domain:domain_48",
+      "family": "domain-diagnostic",
+      "configuration": "domain_48",
+      "C_T": 0.4899851693578564,
+      "Re": 200.0,
+      "hull_cells_L": 24.0,
+      "steps": 20,
+      "collision": "MRT",
+      "wall_or_friction": "static",
+      "ct_normalization_source": "voxel_wetted_area_lattice_units",
+      "warmup_steps": 5,
+      "warmup_flow_through": 0.012499999999999999,
+      "sample_fraction": 0.75,
+      "stationarity": {
+        "warmup_flow_through": 0.012499999999999999,
+        "sample_fraction": 0.75,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0"
+        ],
+        "missing_checks": [
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/config/warmup"
+        },
+        "steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/config/n_steps"
+        },
+        "missing": "source stores no split-half/trend/CI95 triple; steady_state is diagnostic_withheld"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 15494.690304196578,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "voxel_wetted_area",
+      "ct_normalization": "voxel wetted area in lattice units (source provenance/reference_area_mode)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+        "pointer": "/per_level_results/0/Ct",
+        "sha256": "add3718e2b7747fb521efd9e6b2bc7119642e47bb0815b00b364f0517b591de4"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/Ct"
+        },
+        "Re": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/config/re"
+        },
+        "hull_cells_L": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/config/hull_length"
+        },
+        "steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/config/n_steps"
+        },
+        "collision": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/config/collision"
+        },
+        "wall_or_friction": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/config/wall"
+        },
+        "ct_normalization_source": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/provenance/reference_area_mode"
+        },
+        "warmup_steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/0/config/warmup"
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/0/config/warmup"
+            },
+            "u_in": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/0/config/u_in"
+            },
+            "hull_length": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/0/config/hull_length"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/0/config/warmup"
+            },
+            "steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/0/config/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "domain:domain_64",
+      "family": "domain-diagnostic",
+      "configuration": "domain_64",
+      "C_T": 0.4852150715482962,
+      "Re": 200.0,
+      "hull_cells_L": 24.0,
+      "steps": 20,
+      "collision": "MRT",
+      "wall_or_friction": "static",
+      "ct_normalization_source": "voxel_wetted_area_lattice_units",
+      "warmup_steps": 5,
+      "warmup_flow_through": 0.012499999999999999,
+      "sample_fraction": 0.75,
+      "stationarity": {
+        "warmup_flow_through": 0.012499999999999999,
+        "sample_fraction": 0.75,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0"
+        ],
+        "missing_checks": [
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/config/warmup"
+        },
+        "steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/config/n_steps"
+        },
+        "missing": "source stores no split-half/trend/CI95 triple; steady_state is diagnostic_withheld"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 15342.873060098544,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "voxel_wetted_area",
+      "ct_normalization": "voxel wetted area in lattice units (source provenance/reference_area_mode)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+        "pointer": "/per_level_results/1/Ct",
+        "sha256": "add3718e2b7747fb521efd9e6b2bc7119642e47bb0815b00b364f0517b591de4"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/Ct"
+        },
+        "Re": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/config/re"
+        },
+        "hull_cells_L": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/config/hull_length"
+        },
+        "steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/config/n_steps"
+        },
+        "collision": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/config/collision"
+        },
+        "wall_or_friction": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/config/wall"
+        },
+        "ct_normalization_source": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/provenance/reference_area_mode"
+        },
+        "warmup_steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/1/config/warmup"
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/1/config/warmup"
+            },
+            "u_in": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/1/config/u_in"
+            },
+            "hull_length": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/1/config/hull_length"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/1/config/warmup"
+            },
+            "steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/1/config/n_steps"
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": "domain:domain_80",
+      "family": "domain-diagnostic",
+      "configuration": "domain_80",
+      "C_T": 0.4818580196979298,
+      "Re": 200.0,
+      "hull_cells_L": 24.0,
+      "steps": 20,
+      "collision": "MRT",
+      "wall_or_friction": "static",
+      "ct_normalization_source": "voxel_wetted_area_lattice_units",
+      "warmup_steps": 5,
+      "warmup_flow_through": 0.012499999999999999,
+      "sample_fraction": 0.75,
+      "stationarity": {
+        "warmup_flow_through": 0.012499999999999999,
+        "sample_fraction": 0.75,
+        "half_mean_drift_pct": null,
+        "linear_trend_pct": null,
+        "ci95_pct": null,
+        "status": "未定常",
+        "failed_checks": [
+          "warmup_flow_through<2.0"
+        ],
+        "missing_checks": [
+          "half_mean_drift_pct",
+          "linear_trend_pct",
+          "ci95_pct"
+        ],
+        "thresholds": {
+          "min_warmup_flow_through": 2.0,
+          "min_sample_fraction": 0.2,
+          "max_half_mean_drift_pct": 2.0,
+          "max_linear_trend_pct": 1.0,
+          "max_ci95_pct": 1.0
+        }
+      },
+      "stationarity_provenance": {
+        "warmup_steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/config/warmup"
+        },
+        "steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/config/n_steps"
+        },
+        "missing": "source stores no split-half/trend/CI95 triple; steady_state is diagnostic_withheld"
+      },
+      "C_T_ref": 0.003142,
+      "rel_err_pct": 15236.028634561739,
+      "within_5pct_arithmetic": false,
+      "within_3pct_arithmetic": false,
+      "hull_type": "bare_hull",
+      "appendages": false,
+      "normalization_class": "voxel_wetted_area",
+      "ct_normalization": "voxel wetted area in lattice units (source provenance/reference_area_mode)",
+      "comparable_to_main_anchor": false,
+      "comparability_reasons": [
+        "C_T normalization is not the analytic bare-hull wetted area",
+        "Re does not match the main anchor"
+      ],
+      "gate_eligible": false,
+      "source": {
+        "path": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+        "pointer": "/per_level_results/2/Ct",
+        "sha256": "add3718e2b7747fb521efd9e6b2bc7119642e47bb0815b00b364f0517b591de4"
+      },
+      "field_provenance": {
+        "C_T": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/Ct"
+        },
+        "Re": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/config/re"
+        },
+        "hull_cells_L": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/config/hull_length"
+        },
+        "steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/config/n_steps"
+        },
+        "collision": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/config/collision"
+        },
+        "wall_or_friction": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/config/wall"
+        },
+        "ct_normalization_source": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/provenance/reference_area_mode"
+        },
+        "warmup_steps": {
+          "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+          "pointer": "/per_level_results/2/config/warmup"
+        },
+        "warmup_flow_through": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/2/config/warmup"
+            },
+            "u_in": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/2/config/u_in"
+            },
+            "hull_length": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/2/config/hull_length"
+            }
+          }
+        },
+        "sample_fraction": {
+          "derived_from": {
+            "warmup_steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/2/config/warmup"
+            },
+            "steps": {
+              "source": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+              "pointer": "/per_level_results/2/config/n_steps"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "source_selection_hazards": {
+    "benchmark_warmup": [
+      {
+        "run_id": "S0-A1",
+        "declared_warmup_steps": 0,
+        "effective_post_warmup_steps": 600,
+        "case_frozen_warmup_steps": 600,
+        "issue": "top-level run warmup_steps contradicts averaging_window and frozen case warmup",
+        "provenance": {
+          "declared": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/0/warmup_steps"
+          },
+          "effective": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/0/averaging_window/warmup_steps"
+          },
+          "frozen": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+            "pointer": "/solver_config/warmup_steps"
+          }
+        }
+      },
+      {
+        "run_id": "S0-A3",
+        "declared_warmup_steps": 0,
+        "effective_post_warmup_steps": 600,
+        "case_frozen_warmup_steps": 600,
+        "issue": "top-level run warmup_steps contradicts averaging_window and frozen case warmup",
+        "provenance": {
+          "declared": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/1/warmup_steps"
+          },
+          "effective": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/1/averaging_window/warmup_steps"
+          },
+          "frozen": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+            "pointer": "/solver_config/warmup_steps"
+          }
+        }
+      },
+      {
+        "run_id": "S0-A5",
+        "declared_warmup_steps": 0,
+        "effective_post_warmup_steps": 600,
+        "case_frozen_warmup_steps": 600,
+        "issue": "top-level run warmup_steps contradicts averaging_window and frozen case warmup",
+        "provenance": {
+          "declared": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/2/warmup_steps"
+          },
+          "effective": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/2/averaging_window/warmup_steps"
+          },
+          "frozen": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+            "pointer": "/solver_config/warmup_steps"
+          }
+        }
+      },
+      {
+        "run_id": "S0-A1-G0",
+        "declared_warmup_steps": 0,
+        "effective_post_warmup_steps": 600,
+        "case_frozen_warmup_steps": 600,
+        "issue": "top-level run warmup_steps contradicts averaging_window and frozen case warmup",
+        "provenance": {
+          "declared": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/3/warmup_steps"
+          },
+          "effective": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/3/averaging_window/warmup_steps"
+          },
+          "frozen": {
+            "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+            "pointer": "/solver_config/warmup_steps"
+          }
+        }
+      }
+    ],
+    "primary_vs_runner": [
+      {
+        "run_id": "S0-A1",
+        "primary_C_T": 0.08798992992151564,
+        "runner_full_window_C_T": 0.07815020425913304,
+        "primary_minus_runner_pct": 12.590786877223906,
+        "primary_source": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/Ct_sim_primary",
+          "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        },
+        "runner_source": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/0/Ct_sim_cv",
+          "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        }
+      },
+      {
+        "run_id": "S0-A3",
+        "primary_C_T": 0.08563190567904623,
+        "runner_full_window_C_T": 0.07492496150260548,
+        "primary_minus_runner_pct": 14.29022312686596,
+        "primary_source": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/Ct_sim_primary",
+          "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        },
+        "runner_source": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/1/Ct_sim_cv",
+          "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        }
+      },
+      {
+        "run_id": "S0-A5",
+        "primary_C_T": 0.0657192001533202,
+        "runner_full_window_C_T": 0.035875263147258175,
+        "primary_minus_runner_pct": 83.18806438732112,
+        "primary_source": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/Ct_sim_primary",
+          "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        },
+        "runner_source": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/2/Ct_sim_cv",
+          "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        }
+      },
+      {
+        "run_id": "S0-A1-G0",
+        "primary_C_T": 0.09302989085006451,
+        "runner_full_window_C_T": 0.11180782894106057,
+        "primary_minus_runner_pct": -16.7948329458171,
+        "primary_source": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/Ct_sim_primary",
+          "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        },
+        "runner_source": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+          "pointer": "/solver_runs/3/Ct_sim_cv",
+          "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+        }
+      }
+    ],
+    "sp0_inventory": [
+      {
+        "run_id": "S0-A1-G0",
+        "inventory_C_T": 0.11180782894106057,
+        "results_primary_C_T": 0.09302989085006451,
+        "primary_minus_inventory_pct": -16.7948329458171,
+        "inventory_C_T_ref": 0.003667,
+        "results_AFF1_C_T_ref": 0.0031420662705313055,
+        "issue": "SP0 inventory selected solver-run Ct_cv and ct_reference; these are the full-window runner mean and AFF-8 reference, not the post-warmup AFF-1 primary pair",
+        "provenance": {
+          "inventory_C_T": {
+            "source": "docs/suboff_accuracy/SP0_inventory.json",
+            "pointer": "/records/15/C_T"
+          },
+          "inventory_C_T_ref": {
+            "source": "docs/suboff_accuracy/SP0_inventory.json",
+            "pointer": "/records/15/C_T_ref"
+          },
+          "results_primary_C_T": {
+            "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/3/Ct_sim_primary",
+            "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+          }
+        }
+      },
+      {
+        "run_id": "S0-A1",
+        "inventory_C_T": 0.07815020425913304,
+        "results_primary_C_T": 0.08798992992151564,
+        "primary_minus_inventory_pct": 12.590786877223906,
+        "inventory_C_T_ref": 0.003667,
+        "results_AFF1_C_T_ref": 0.0031420662705313055,
+        "issue": "SP0 inventory selected solver-run Ct_cv and ct_reference; these are the full-window runner mean and AFF-8 reference, not the post-warmup AFF-1 primary pair",
+        "provenance": {
+          "inventory_C_T": {
+            "source": "docs/suboff_accuracy/SP0_inventory.json",
+            "pointer": "/records/16/C_T"
+          },
+          "inventory_C_T_ref": {
+            "source": "docs/suboff_accuracy/SP0_inventory.json",
+            "pointer": "/records/16/C_T_ref"
+          },
+          "results_primary_C_T": {
+            "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/0/Ct_sim_primary",
+            "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+          }
+        }
+      },
+      {
+        "run_id": "S0-A3",
+        "inventory_C_T": 0.07492496150260548,
+        "results_primary_C_T": 0.08563190567904623,
+        "primary_minus_inventory_pct": 14.29022312686596,
+        "inventory_C_T_ref": 0.003667,
+        "results_AFF1_C_T_ref": 0.002991973287928694,
+        "issue": "SP0 inventory selected solver-run Ct_cv and ct_reference; these are the full-window runner mean and AFF-8 reference, not the post-warmup AFF-1 primary pair",
+        "provenance": {
+          "inventory_C_T": {
+            "source": "docs/suboff_accuracy/SP0_inventory.json",
+            "pointer": "/records/17/C_T"
+          },
+          "inventory_C_T_ref": {
+            "source": "docs/suboff_accuracy/SP0_inventory.json",
+            "pointer": "/records/17/C_T_ref"
+          },
+          "results_primary_C_T": {
+            "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/1/Ct_sim_primary",
+            "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+          }
+        }
+      },
+      {
+        "run_id": "S0-A5",
+        "inventory_C_T": 0.035875263147258175,
+        "results_primary_C_T": 0.0657192001533202,
+        "primary_minus_inventory_pct": 83.18806438732112,
+        "inventory_C_T_ref": 0.003667,
+        "results_AFF1_C_T_ref": 0.002839277854784622,
+        "issue": "SP0 inventory selected solver-run Ct_cv and ct_reference; these are the full-window runner mean and AFF-8 reference, not the post-warmup AFF-1 primary pair",
+        "provenance": {
+          "inventory_C_T": {
+            "source": "docs/suboff_accuracy/SP0_inventory.json",
+            "pointer": "/records/18/C_T"
+          },
+          "inventory_C_T_ref": {
+            "source": "docs/suboff_accuracy/SP0_inventory.json",
+            "pointer": "/records/18/C_T_ref"
+          },
+          "results_primary_C_T": {
+            "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+            "pointer": "/solver_runs/2/Ct_sim_primary",
+            "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "n_simulation_rows": 26,
+    "n_simulation_sources": 15,
+    "n_experimental_anchors": 6,
+    "n_experimental_anchor_sources": 1,
+    "n_comparable_main_anchor_rows": 4,
+    "n_comparable_main_anchor_configurations": 2,
+    "comparable_main_anchor_configurations": [
+      "S0-A1",
+      "S0-A1-G0"
+    ],
+    "n_stationary_rows": 0,
+    "n_withheld_stationarity_rows": 15,
+    "n_not_stationary_rows": 11,
+    "n_gate_eligible_rows": 0,
+    "n_arithmetic_within_5pct": 0,
+    "n_arithmetic_within_3pct": 0,
+    "benchmark_reference_areas_m2": [
+      5.991554683620842
+    ],
+    "closest_comparable_row": {
+      "row_id": "bench:S0-A1:runner_full_window",
+      "C_T": 0.07815020425913304,
+      "rel_err_pct": 2387.275756178645,
+      "stationarity": "未定常"
+    },
+    "closest_comparable_primary_row": {
+      "row_id": "bench:S0-A1:primary",
+      "C_T": 0.08798992992151564,
+      "rel_err_pct": 2700.443345687958,
+      "stationarity": "未定常"
+    },
+    "closest_arithmetic_row": {
+      "row_id": "tournament:re1e5_rans_ke",
+      "C_T": 0.006622500089107167,
+      "rel_err_pct": 110.77339557947701,
+      "comparable": false
+    },
+    "S0_A1_primary_minus_runner_pct": 12.590786877223906
+  },
+  "sources": [
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+      "sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd"
+    },
+    {
+      "path": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+      "sha256": "da9e646d0f4530773d1844f432172c4ed12ba53cb321509d7564c93c7886d0e2"
+    },
+    {
+      "path": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench2_rans_re1e5_sdaa21.json",
+      "sha256": "e489d64e9ff0f8762a5ad699786549666ffb5b750df4fdfcbf831c97e3303548"
+    },
+    {
+      "path": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench3_rans_re1e4_sdaa22.json",
+      "sha256": "1f8d3309f9b0f7436166f39eb2bc188f2e3c02eb0caeca957e9a67dbb43be22a"
+    },
+    {
+      "path": "benchmarks/verified/suboff_re1000/result.json",
+      "sha256": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/diag_bare_L112/result_L112.json",
+      "sha256": "f970de1af2861aef83486121ca12a76004a05a1833b5cc40d36bc6bf485343b1"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json",
+      "sha256": "2d72ccb53779e4d1b6cfa60e31197084187fa4e6f9a37076c57d77acbc08d1db"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/diag_bare_L96/result_L96.json",
+      "sha256": "0c446a7b88fece52b804b4b4935d6c7a00b8085692a4082f046473a14a314995"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/ey2_L112/result_L112.json",
+      "sha256": "74fc723e0441e0d570b3491ebd4e7667d5cf61530bf24ef11381679d6beb80b1"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/ey2_L128/result_L128.json",
+      "sha256": "fc8939f00da73520ce489467422256cb8e3b7b9baacf7e97de8db74965629bdd"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/ey2_L96/result_L96.json",
+      "sha256": "5b4fa1a7b9d1bcb7db652b5f9d6c9b55ec3d16f011caa2c2eed242b7730c1590"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/formal_L112/result_L112.json",
+      "sha256": "79126f2b3751ede3e15620237176ce87e993d1dfc70f9c891df89d66097e71bb"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/formal_L128/result_L128.json",
+      "sha256": "9f7dc9a1ae0b35e99bc3b00094fea4a42cd0bdaad11da58a24ac7f9db5e48a95"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/formal_L96/result_L96.json",
+      "sha256": "844ffba377ea915d1cb6732cda8c6b9bb4766ba319c75fe985c57bef28363fa7"
+    },
+    {
+      "path": "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+      "sha256": "add3718e2b7747fb521efd9e6b2bc7119642e47bb0815b00b364f0517b591de4"
+    },
+    {
+      "path": "benchmarks/anchors/lbm-suboff-tau.json",
+      "sha256": "146ed124a961983fd6638c59fe39820d190011fec393b51389f968fd50ee11df"
+    }
+  ],
+  "limitations": [
+    "未运行求解器；所有数值均来自仓内归档记录。",
+    "未重算置信区间；缺失诊断保留为 WITHHELD。",
+    "低 Re、带附体、pi*D*L 或体素面积归一化的行只作算术对照。",
+    "只报告总 C_T，不使用压差/摩擦分解作为判据。"
+  ]
+}

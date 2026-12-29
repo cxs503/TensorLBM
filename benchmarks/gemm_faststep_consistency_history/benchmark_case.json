@@ -1,0 +1,20 @@
+{
+  "scope": "Short fixed-step eager/GEMM numeric consistency check in a CPU container.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "physical_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_siteadapt_1229_1559_62_gemm_consistency.py",
+    "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py"
+  ],
+  "documentation": [
+    "docs/theme_siteadapt_1229_1559_62/README.md"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/theme_siteadapt_1229_1559_62/results.json"
+  ],
+  "evidence": []
+}

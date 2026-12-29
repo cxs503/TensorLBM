@@ -1,0 +1,23 @@
+{
+  "scope": "Wall-parameter AD gradient probe archived comparison and diagnostic results.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "scope": "derivative comparison only"
+  },
+  "source": [
+    "tools/theme_adapp_1229_1554_59_wall_param_probe.py",
+    "tests/test_theme_adapp_1229_1554_59_wall_param_probe.py"
+  ],
+  "documentation": [
+    "docs/theme_adapp_1229_1554_59/report.md"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/theme_adapp_1229_1554_59/results.json"
+  ],
+  "evidence": [
+    "docs/theme_adapp_1229_1554_59/table.md",
+    "docs/theme_adapp_1229_1554_59/gradient_comparison.png"
+  ]
+}
