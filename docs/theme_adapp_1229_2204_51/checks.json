@@ -1,0 +1,56 @@
+{
+  "blocked_attempts": [
+    {
+      "command": "combined four-file pytest invocation",
+      "resolution": "same files passed in two separate short invocations",
+      "status": "blocked_before_execution_by_local_compute_gate"
+    }
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 -m py_compile benchmarks/theme_adapp_1229_2204_51_full_vjp_fd.py",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=src python3 benchmarks/theme_adapp_1229_2204_51_full_vjp_fd.py --out docs/theme_adapp_1229_2204_51/results.json --markdown-out docs/theme_adapp_1229_2204_51/results.table.md",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=src python3 benchmarks/theme_adapp_1229_2204_51_full_vjp_fd.py --out docs/theme_adapp_1229_2204_51/results.json --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_2204_51_full_vjp_fd.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 39,
+      "skipped": 0,
+      "wall_seconds": 41.43
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_2133_20_ad_step_micro.py tests/test_differentiable_step_equivalence.py tests/test_gemm_step.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 93,
+      "skipped": 0,
+      "wall_seconds": 24.15
+    },
+    {
+      "command": "site_gate.scan_strict over every added source/evidence file",
+      "exit_code": 0,
+      "findings": []
+    }
+  ],
+  "key_values": {
+    "direction_count": 15,
+    "duration_s": 1.2434759326279163,
+    "max_fd_relative_error": 3.592005326208952e-08,
+    "max_forward_relative_error": 6.749918924427285e-16,
+    "min_abs_ad": 0.1886919823668988,
+    "min_negative_control_delta": 0.0017847605154397428,
+    "new_pytest_passed": 39,
+    "related_pytest_passed": 93,
+    "workload_count": 6
+  },
+  "schema_version": "tensorlbm.adapp.full_vjp_fd.checks.v1"
+}
