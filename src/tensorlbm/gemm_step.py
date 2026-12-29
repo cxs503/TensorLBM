@@ -32,6 +32,8 @@ order, ``f_col + s (f - f_col)`` for ``w f_col + s f``): ~1e-7 relative per step
 from __future__ import annotations
 
 import functools
+import math
+import numbers
 import os
 from dataclasses import dataclass, fields
 
@@ -182,13 +184,59 @@ def build_mats(tau: float, dtype=np.float32) -> tuple[np.ndarray, np.ndarray]:
     return P.astype(dtype), M.astype(dtype)
 
 
+def _validate_tau(tau: float | torch.Tensor) -> None:
+    """Reject relaxation times outside the physical, finite scalar contract.
+
+    Validation reads a detached value only; the original tensor is returned to the
+    caller unchanged so a valid 0-dim ``tau`` keeps its autograd connection.
+    """
+    if isinstance(tau, torch.Tensor):
+        if tau.ndim != 0:
+            raise ValueError("tau must be a scalar or 0-dim tensor")
+        if tau.dtype == torch.bool or tau.is_complex():
+            raise ValueError("tau must be real-valued")
+        value = tau.detach()
+        if not bool(torch.isfinite(value)) or not bool(value > 0.5):
+            raise ValueError("tau must be finite and greater than 0.5")
+        return
+    if isinstance(tau, bool) or not isinstance(tau, numbers.Real):
+        raise ValueError("tau must be a real scalar or 0-dim tensor")
+    value = float(tau)
+    if not math.isfinite(value) or value <= 0.5:
+        raise ValueError("tau must be finite and greater than 0.5")
+
+
+def _validate_mask(mask: torch.Tensor, f: torch.Tensor) -> None:
+    """Validate the hard-solid mask contract without breaking autograd.
+
+    A hard mask is geometry metadata, not a soft weight: it must be a boolean
+    tensor with exactly the three spatial shape entries of ``f`` on the same
+    device.  In particular, floating NaN/Inf values must not be allowed to
+    reach ``band_plan``, where a false ``solid > 0`` test can silently turn an
+    invalid mask into an empty (identity) geometry.
+    """
+    if not isinstance(mask, torch.Tensor):
+        raise ValueError("mask must be a boolean torch.Tensor")
+    if mask.dtype != torch.bool:
+        raise ValueError("mask must have dtype torch.bool")
+    expected = tuple(f.shape[1:])
+    if mask.ndim != 3 or tuple(mask.shape) != expected:
+        raise ValueError(f"mask must have shape {expected}")
+    if mask.device != f.device:
+        raise ValueError("mask must be on the same device as f")
+
+
 def moment_matrices(
     tau: float | torch.Tensor,
     *,
     dtype: torch.dtype = torch.float32,
     device: str | torch.device = "cpu",
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """``(P, M)`` on *device* / *dtype*; a 0-dim tensor *tau* keeps ``M`` (hence the step) graph-connected."""
+    """``(P, M)`` on *device* / *dtype*; a 0-dim tensor *tau* keeps ``M`` (hence the step) graph-connected.
+
+    ``tau`` must be a finite real scalar strictly greater than 0.5.
+    """
+    _validate_tau(tau)
     np_dtype = np.float64 if dtype == torch.float64 else np.float32
     P_np, M_np = build_mats(1.0, np_dtype)
     P = torch.from_numpy(P_np).to(dtype=dtype, device=device)
@@ -257,6 +305,7 @@ class GemmKernels:
 
 @functools.lru_cache(maxsize=64)
 def _kernels_cached(tau: float, dtype: torch.dtype, device: torch.device) -> GemmKernels:
+    _validate_tau(tau)
     P, M = build_mats(tau, np.float64 if dtype == torch.float64 else np.float32)
     return GemmKernels(
         P=torch.from_numpy(P).to(dtype=dtype, device=device),
@@ -279,8 +328,9 @@ def kernels(
     dtype: torch.dtype = torch.float32,
     device: str | torch.device = "cpu",
 ) -> GemmKernels:
-    """Constants for *tau*; a tensor *tau* yields a graph-connected ``M`` (no caching)."""
+    """Constants for finite *tau* > 0.5; a tensor *tau* yields a graph-connected ``M`` (no caching)."""
     if not isinstance(tau, torch.Tensor):
+        _validate_tau(tau)
         return _kernels_cached(float(tau), dtype, torch.device(device))
     P, M = moment_matrices(tau, dtype=dtype, device=device)
     base = _kernels_cached(1.0, dtype, torch.device(device))
@@ -725,7 +775,7 @@ _CUMULANT_RATE_KEYS = ("omega_b", "omega_odd", "omega_even")
 
 
 def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
-    """Validate non-conserved ``collision_rates`` as finite real scalars in ``(0, 2)``."""
+    """Validate ``collision_rates`` for the MRT / cumulant collision options."""
     if rates is None:
         return {}
     if not isinstance(rates, dict):
@@ -738,15 +788,12 @@ def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
         if isinstance(value, torch.Tensor):
             if value.ndim != 0:
                 raise ValueError(f"{key} must be a scalar tensor or float")
-            if value.is_complex() or value.dtype == torch.bool:
-                raise ValueError(f"{key} must be a finite real scalar in (0, 2)")
-            detached = value.detach()
-            if not bool(torch.isfinite(detached)) or not bool((detached > 0) & (detached < 2)):
-                raise ValueError(f"{key} must be a finite real scalar in (0, 2)")
+            if not bool(torch.isfinite(value.detach()).all()):
+                raise ValueError(f"{key} must be finite")
         elif isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise ValueError(f"{key} must be a finite real scalar in (0, 2)")
-        elif not (value == value and abs(value) != float("inf") and 0.0 < value < 2.0):
-            raise ValueError(f"{key} must be a finite real scalar in (0, 2)")
+            raise ValueError(f"{key} must be a scalar tensor or float")
+        elif not (value == value and abs(value) != float("inf")):
+            raise ValueError(f"{key} must be finite")
         out[key] = value
     return out
 
@@ -816,9 +863,12 @@ def differentiable_step_gemm(
 
     Same phase order and the same three soft operators as the production chain (collide → soft
     NoDynamics mix → periodic streaming → walls → inlet → outlet → probe → soft bounce-back).
-    The solid is given either as a boolean *mask* (hard, ``s = mask``) or by its fluid weight
-    ``w(x)``: ``weight`` directly (evaluate the SDF once per window and let the steps share it; a
-    weight that requires grad keeps its gradient) or as a :class:`SoftGeometry` whose
+    ``tau`` must be a finite real scalar strictly greater than 0.5; a 0-dim tensor keeps its
+    autograd connection.
+    The solid is given either as a boolean *mask* (hard, ``s = mask``; a tensor with exactly
+    ``f.shape[1:]`` on the same device as ``f``) or by its fluid weight ``w(x)``: ``weight`` directly
+    (evaluate the SDF once per window and let the steps share it; a weight that requires grad keeps
+    its gradient) or as a :class:`SoftGeometry` whose
     ``fluid_weight`` is then evaluated on every call as production does (with both, ``weight``
     wins).  With neither, the step is the plain periodic chain.  ``collide`` must be ``None``: the
     collision *is* the GEMM (BGK only).
@@ -832,8 +882,7 @@ def differentiable_step_gemm(
     ``R = M^-1 diag(s) M``) or ``"cumulant"`` (:func:`tensorlbm.cumulant.collide_cumulant_d3q19`).
     The streaming, band / soft-solid and boundary phases are shared, so ``tau`` and any 0-dim tensor
     rate in ``collision_rates`` (MRT: ``s_e``, ``s_eps``, ``s_q``, ``s_pi``; cumulant: ``omega_b``,
-    ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients; every rate must be a
-    finite real scalar in ``(0, 2)``.  ``form`` applies to
+    ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients.  ``form`` applies to
     the BGK collision only (``"packed"`` with a non-BGK collision raises).
 
     Returns the stepped distribution; with ``return_probe=True`` the pair ``(f_new, f_probe)`` where
@@ -844,6 +893,8 @@ def differentiable_step_gemm(
         raise ValueError("pass collide=None; select the built-in operator with collision=")
     if mask is not None and (soft is not None or weight is not None):
         raise ValueError("pass either mask (hard solid) or a soft solid weight, not both")
+    if mask is not None:
+        _validate_mask(mask, f)
     if form not in ("split", "packed"):
         raise ValueError(f"form must be 'split' or 'packed', got {form!r}")
     if collision not in ("bgk", "mrt", "cumulant"):

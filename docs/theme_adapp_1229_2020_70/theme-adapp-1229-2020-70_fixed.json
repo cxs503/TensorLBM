@@ -1,0 +1,528 @@
+{
+  "schema": "tensorlbm.hard_mask_contract.v1",
+  "task_key": "theme-adapp-1229-2020-70",
+  "mode": "fixed",
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "thresholds": {
+    "ad_fd_rel_max": 1e-06,
+    "bitwise_parity": true
+  },
+  "invalid_masks": [
+    {
+      "collision": "bgk",
+      "name": "float_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_soft",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_nan",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_pos_inf",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_neg_inf",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_negative",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_above_one",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "integer_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "complex_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "wrong_rank_2d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "wrong_rank_4d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "scalar",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "wrong_shape_larger",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "broadcast_z",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "broadcast_y",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "broadcast_x",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "cross_device_meta",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must be on the same device as f",
+      "contract_error": true
+    },
+    {
+      "collision": "bgk",
+      "name": "non_tensor_list",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must be a boolean torch.Tensor",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_soft",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_nan",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_pos_inf",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_neg_inf",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_negative",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_above_one",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "integer_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "complex_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "wrong_rank_2d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "wrong_rank_4d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "scalar",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "wrong_shape_larger",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "broadcast_z",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "broadcast_y",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "broadcast_x",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "cross_device_meta",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must be on the same device as f",
+      "contract_error": true
+    },
+    {
+      "collision": "mrt",
+      "name": "non_tensor_list",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must be a boolean torch.Tensor",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_soft",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_nan",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_pos_inf",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_neg_inf",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_negative",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_above_one",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "integer_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "complex_binary",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have dtype torch.bool",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "wrong_rank_2d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "wrong_rank_4d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "scalar",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "wrong_shape_larger",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "broadcast_z",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "broadcast_y",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "broadcast_x",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must have shape (4, 4, 4)",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "cross_device_meta",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must be on the same device as f",
+      "contract_error": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "non_tensor_list",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "mask must be a boolean torch.Tensor",
+      "contract_error": true
+    }
+  ],
+  "valid_mask_parity": [
+    {
+      "collision": "bgk",
+      "form": "split",
+      "steps": 2,
+      "bitwise_equal": true,
+      "max_abs": 0.0
+    },
+    {
+      "collision": "bgk",
+      "form": "packed",
+      "steps": 2,
+      "bitwise_equal": true,
+      "max_abs": 0.0
+    },
+    {
+      "collision": "mrt",
+      "form": "split",
+      "steps": 2,
+      "bitwise_equal": true,
+      "max_abs": 0.0
+    },
+    {
+      "collision": "cumulant",
+      "form": "split",
+      "steps": 2,
+      "bitwise_equal": true,
+      "max_abs": 0.0
+    }
+  ],
+  "gradients": [
+    {
+      "collision": "bgk",
+      "form": "split",
+      "tau_ad_fd_rel": 4.8634917266853894e-08,
+      "weight_ad_fd_rel": 1.4574897096049638e-09,
+      "weight_direction": "fixed normalized random field; seed 202072",
+      "tau_grad_finite": true,
+      "weight_grad_finite": true
+    },
+    {
+      "collision": "bgk",
+      "form": "packed",
+      "tau_ad_fd_rel": 4.8632099362410375e-08,
+      "weight_ad_fd_rel": 3.5990082794755937e-09,
+      "weight_direction": "fixed normalized random field; seed 202072",
+      "tau_grad_finite": true,
+      "weight_grad_finite": true
+    },
+    {
+      "collision": "mrt",
+      "form": "split",
+      "tau_ad_fd_rel": 3.3239612783853796e-10,
+      "weight_ad_fd_rel": 3.997678783137263e-09,
+      "weight_direction": "fixed normalized random field; seed 202072",
+      "tau_grad_finite": true,
+      "weight_grad_finite": true
+    },
+    {
+      "collision": "cumulant",
+      "form": "split",
+      "tau_ad_fd_rel": 9.573227665506832e-10,
+      "weight_ad_fd_rel": 9.118056556931084e-10,
+      "weight_direction": "fixed normalized random field; seed 202072",
+      "tau_grad_finite": true,
+      "weight_grad_finite": true
+    }
+  ],
+  "summary": {
+    "invalid_total": 54,
+    "invalid_rejected": 54,
+    "invalid_accepted": 0,
+    "invalid_contract_errors": 54,
+    "parity_total": 4,
+    "parity_passed": 4,
+    "max_ad_fd_rel": 4.8634917266853894e-08,
+    "gradients_finite": true
+  },
+  "passed": true
+}

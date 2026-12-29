@@ -1,0 +1,13 @@
+Command: PYTHONPATH=$PWD/src python3 tools/theme_adapp_1229_2020_70_hard_mask_contract.py --mode baseline --output-dir docs/theme_adapp_1229_2020_70
+Exit code: 0
+Baseline summary: {"gradients_finite": true, "invalid_accepted": 39, "invalid_contract_errors": 0, "invalid_rejected": 15, "invalid_total": 54, "max_ad_fd_rel": 4.8634917266853894e-08, "parity_passed": 4, "parity_total": 4}
+
+Command: PYTHONPATH=$PWD/src python3 tools/theme_adapp_1229_2020_70_hard_mask_contract.py --mode fixed --output-dir docs/theme_adapp_1229_2020_70
+Exit code: 0
+Fixed summary: {"gradients_finite": true, "invalid_accepted": 0, "invalid_contract_errors": 54, "invalid_rejected": 54, "invalid_total": 54, "max_ad_fd_rel": 4.8634917266853894e-08, "parity_passed": 4, "parity_total": 4}
+
+Command: PYTHONPATH=$PWD/src pytest -q tests/test_theme_adapp_1229_2020_70_hard_mask_contract.py tests/test_gemm_step.py tests/test_differentiable_step_equivalence.py tests/test_theme_adapp_1229_1825_76_tau_validation.py tests/test_theme_adapp_1229_1635_90_mrt_cumulant_ad.py
+Exit code: 0
+Result: 214 passed, 1 warning in 27.97s
+
+Site gate: [] for every added/modified text file.

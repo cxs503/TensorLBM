@@ -1,0 +1,723 @@
+{
+  "schema": "tensorlbm.hard_mask_contract.v1",
+  "task_key": "theme-adapp-1229-2020-70",
+  "mode": "baseline",
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "thresholds": {
+    "ad_fd_rel_max": 1e-06,
+    "bitwise_parity": true
+  },
+  "invalid_masks": [
+    {
+      "collision": "bgk",
+      "name": "float_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "bgk",
+      "name": "float_soft",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "bgk",
+      "name": "float_nan",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_pos_inf",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": false,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "bgk",
+      "name": "float_neg_inf",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_negative",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "bgk",
+      "name": "float_above_one",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "bgk",
+      "name": "integer_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "bgk",
+      "name": "complex_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "bgk",
+      "name": "wrong_rank_2d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "not enough values to unpack (expected 3, got 2)",
+      "contract_error": false
+    },
+    {
+      "collision": "bgk",
+      "name": "wrong_rank_4d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "too many values to unpack (expected 3)",
+      "contract_error": false
+    },
+    {
+      "collision": "bgk",
+      "name": "scalar",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "not enough values to unpack (expected 3, got 0)",
+      "contract_error": false
+    },
+    {
+      "collision": "bgk",
+      "name": "wrong_shape_larger",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "bgk",
+      "name": "broadcast_z",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "bgk",
+      "name": "broadcast_y",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "bgk",
+      "name": "broadcast_x",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "bgk",
+      "name": "cross_device_meta",
+      "rejected": true,
+      "error_type": "RuntimeError",
+      "message": "Tensor.item() cannot be called on meta tensors",
+      "contract_error": false
+    },
+    {
+      "collision": "bgk",
+      "name": "non_tensor_list",
+      "rejected": true,
+      "error_type": "AttributeError",
+      "message": "'list' object has no attribute 'to'",
+      "contract_error": false
+    },
+    {
+      "collision": "mrt",
+      "name": "float_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "mrt",
+      "name": "float_soft",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "mrt",
+      "name": "float_nan",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_pos_inf",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": false,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "mrt",
+      "name": "float_neg_inf",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_negative",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "mrt",
+      "name": "float_above_one",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "mrt",
+      "name": "integer_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "mrt",
+      "name": "complex_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "mrt",
+      "name": "wrong_rank_2d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "not enough values to unpack (expected 3, got 2)",
+      "contract_error": false
+    },
+    {
+      "collision": "mrt",
+      "name": "wrong_rank_4d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "too many values to unpack (expected 3)",
+      "contract_error": false
+    },
+    {
+      "collision": "mrt",
+      "name": "scalar",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "not enough values to unpack (expected 3, got 0)",
+      "contract_error": false
+    },
+    {
+      "collision": "mrt",
+      "name": "wrong_shape_larger",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "mrt",
+      "name": "broadcast_z",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "mrt",
+      "name": "broadcast_y",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "mrt",
+      "name": "broadcast_x",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "mrt",
+      "name": "cross_device_meta",
+      "rejected": true,
+      "error_type": "RuntimeError",
+      "message": "Tensor.item() cannot be called on meta tensors",
+      "contract_error": false
+    },
+    {
+      "collision": "mrt",
+      "name": "non_tensor_list",
+      "rejected": true,
+      "error_type": "AttributeError",
+      "message": "'list' object has no attribute 'to'",
+      "contract_error": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_soft",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_nan",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_pos_inf",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": false,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_neg_inf",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_negative",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "float_above_one",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "integer_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "complex_binary",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "wrong_rank_2d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "not enough values to unpack (expected 3, got 2)",
+      "contract_error": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "wrong_rank_4d",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "too many values to unpack (expected 3)",
+      "contract_error": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "scalar",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "not enough values to unpack (expected 3, got 0)",
+      "contract_error": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "wrong_shape_larger",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "broadcast_z",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "broadcast_y",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "broadcast_x",
+      "rejected": false,
+      "output_shape": [
+        19,
+        4,
+        4,
+        4
+      ],
+      "finite": true,
+      "matches_empty_geometry": true
+    },
+    {
+      "collision": "cumulant",
+      "name": "cross_device_meta",
+      "rejected": true,
+      "error_type": "RuntimeError",
+      "message": "Tensor.item() cannot be called on meta tensors",
+      "contract_error": false
+    },
+    {
+      "collision": "cumulant",
+      "name": "non_tensor_list",
+      "rejected": true,
+      "error_type": "AttributeError",
+      "message": "'list' object has no attribute 'to'",
+      "contract_error": false
+    }
+  ],
+  "valid_mask_parity": [
+    {
+      "collision": "bgk",
+      "form": "split",
+      "steps": 2,
+      "bitwise_equal": true,
+      "max_abs": 0.0
+    },
+    {
+      "collision": "bgk",
+      "form": "packed",
+      "steps": 2,
+      "bitwise_equal": true,
+      "max_abs": 0.0
+    },
+    {
+      "collision": "mrt",
+      "form": "split",
+      "steps": 2,
+      "bitwise_equal": true,
+      "max_abs": 0.0
+    },
+    {
+      "collision": "cumulant",
+      "form": "split",
+      "steps": 2,
+      "bitwise_equal": true,
+      "max_abs": 0.0
+    }
+  ],
+  "gradients": [
+    {
+      "collision": "bgk",
+      "form": "split",
+      "tau_ad_fd_rel": 4.8634917266853894e-08,
+      "weight_ad_fd_rel": 1.4574897096049638e-09,
+      "weight_direction": "fixed normalized random field; seed 202072",
+      "tau_grad_finite": true,
+      "weight_grad_finite": true
+    },
+    {
+      "collision": "bgk",
+      "form": "packed",
+      "tau_ad_fd_rel": 4.8632099362410375e-08,
+      "weight_ad_fd_rel": 3.5990082794755937e-09,
+      "weight_direction": "fixed normalized random field; seed 202072",
+      "tau_grad_finite": true,
+      "weight_grad_finite": true
+    },
+    {
+      "collision": "mrt",
+      "form": "split",
+      "tau_ad_fd_rel": 3.3239612783853796e-10,
+      "weight_ad_fd_rel": 3.997678783137263e-09,
+      "weight_direction": "fixed normalized random field; seed 202072",
+      "tau_grad_finite": true,
+      "weight_grad_finite": true
+    },
+    {
+      "collision": "cumulant",
+      "form": "split",
+      "tau_ad_fd_rel": 9.573227665506832e-10,
+      "weight_ad_fd_rel": 9.118056556931084e-10,
+      "weight_direction": "fixed normalized random field; seed 202072",
+      "tau_grad_finite": true,
+      "weight_grad_finite": true
+    }
+  ],
+  "summary": {
+    "invalid_total": 54,
+    "invalid_rejected": 15,
+    "invalid_accepted": 39,
+    "invalid_contract_errors": 0,
+    "parity_total": 4,
+    "parity_passed": 4,
+    "max_ad_fd_rel": 4.8634917266853894e-08,
+    "gradients_finite": true
+  },
+  "defect_reproduced": true
+}
