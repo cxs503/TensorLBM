@@ -1,0 +1,718 @@
+{
+  "baseline": {
+    "probes": {
+      "M01": {
+        "detail": "injection_mass_error=5.760000e+01",
+        "passed": true
+      },
+      "M02": {
+        "detail": "injection_momentum_max_abs=6.400000e+00",
+        "passed": true
+      },
+      "M03": {
+        "detail": "restriction_mass_error=5.760000e+01",
+        "passed": true
+      },
+      "M04": {
+        "detail": "restriction_momentum_max_abs=6.400000e+00",
+        "passed": true
+      },
+      "M05": {
+        "detail": "fine_retention_max_abs=1.000000e-01",
+        "passed": true
+      },
+      "M06": {
+        "detail": "coarse_retention_max_abs=1.000000e-01",
+        "passed": true
+      },
+      "M07": {
+        "detail": "corrected_flux_max_abs=1.000000e-01",
+        "passed": true
+      },
+      "M08": {
+        "detail": "owner_correction_mass_abs=2.700000e+00",
+        "passed": true
+      },
+      "M09": {
+        "detail": "owner_correction_momentum_max_abs=1.000000e-01",
+        "passed": true
+      },
+      "M10": {
+        "detail": "zero raw mismatch correctly rejected",
+        "passed": true
+      },
+      "M11": {
+        "detail": "negative minimum population correctly rejected",
+        "passed": true
+      },
+      "M12": {
+        "detail": "finite=False correctly rejected",
+        "passed": true
+      },
+      "M13": {
+        "detail": "l1_growth=2 correctly rejected",
+        "passed": true
+      },
+      "M14": {
+        "detail": "amplitude=2.698619e-05, mass=4.076600e-17, momentum=1.647987e-17",
+        "passed": true
+      },
+      "M15": {
+        "detail": "minimum_population=-1.000000e-02",
+        "passed": true
+      },
+      "M16": {
+        "detail": "NaN face state correctly reported as non-finite",
+        "passed": true
+      },
+      "M17": {
+        "detail": "exchange_contract_max_abs=3.552714e-15",
+        "passed": true
+      },
+      "M18": {
+        "detail": "exchange_contract_max_abs=3.552714e-15",
+        "passed": true
+      },
+      "M19": {
+        "detail": "owner_mass=0.000000e+00, owner_momentum=0.000000e+00",
+        "passed": true
+      },
+      "M20": {
+        "detail": "NaN tolerance rejected with ValueError",
+        "passed": true
+      }
+    },
+    "tests": {
+      "counts": {
+        "failed": 0,
+        "passed": 22,
+        "skipped": 0
+      },
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "22 passed in 10.38s",
+      "timed_out": false
+    }
+  },
+  "created_at": "2026-12-29T18:27:35.942756+00:00",
+  "limitations": [
+    "The audit is an implementer-side adversarial review; no second reviewer has reproduced it.",
+    "Mutations are predeclared semantic edits, not a proof of complete test coverage.",
+    "No solver step, dynamic refinement, wall model, C_T, or stationarity result is produced."
+  ],
+  "mutations": [
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.35s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M01",
+      "probe": "injection_mass",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 57.60000000000001, 'injection_mass_error': 0.0, 'injection_momentum_max_abs': 57.60000000000001, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 1.6653345369377348e-16, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': 0.004055664284489151, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "A mass-only injection defect would be invisible to the aggregate contract.",
+      "remediation": "Assert the metric under a monkeypatched reconstruction that adds crossing mass.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero the coarse-to-fine mass-error metric"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.29s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M02",
+      "probe": "injection_momentum",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 1.6653345369377348e-16, 'injection_mass_error': 0.0, 'injection_momentum_max_abs': 0.0, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 1.6653345369377348e-16, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': -0.09562622056679358, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "A zero-mass/nonzero-momentum injection defect would be invisible.",
+      "remediation": "Inject a zero-mass momentum mode and assert the momentum metric is nonzero.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero the coarse-to-fine momentum-error metric"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.23s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M03",
+      "probe": "restriction_mass",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 57.599999999999994, 'injection_mass_error': 0.0, 'injection_momentum_max_abs': 3.552713678800501e-15, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 57.599999999999994, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': 0.004055664284489151, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "A restriction mass defect would be invisible to the aggregate contract.",
+      "remediation": "Monkeypatch restriction to add crossing mass and assert detection.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero the fine-to-coarse mass-error metric"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.06s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M04",
+      "probe": "restriction_momentum",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 3.552713678800501e-15, 'injection_mass_error': 0.0, 'injection_momentum_max_abs': 3.552713678800501e-15, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 0.0, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': -0.09504824283987424, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "A zero-mass/nonzero-momentum restriction defect would be invisible.",
+      "remediation": "Inject a zero-mass momentum mode during restriction and assert detection.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero the fine-to-coarse momentum-error metric"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.18s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M05",
+      "probe": "fine_retention",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 3.552713678800501e-15, 'injection_mass_error': 0.0, 'injection_momentum_max_abs': 3.552713678800501e-15, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 1.6653345369377348e-16, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': 0.004055664284489151, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "Non-crossing fine populations could be overwritten without detection.",
+      "remediation": "Alter non-crossing fine populations and assert retention error is nonzero.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero both fine-side retention metrics"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 9.98s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M06",
+      "probe": "coarse_retention",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 3.552713678800501e-15, 'injection_mass_error': 0.0, 'injection_momentum_max_abs': 3.552713678800501e-15, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 1.6653345369377348e-16, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': 0.004059573650835357, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "Non-crossing coarse populations could be overwritten without detection.",
+      "remediation": "Alter non-crossing coarse populations and assert retention error is nonzero.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero the coarse-side retention metric"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.30s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M07",
+      "probe": "corrected_flux",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'raw_mismatch_mass_abs': 0.6009022943727791, 'raw_mismatch_momentum_max_abs': 0.10160248818745338, 'corrected_flux_max_abs': 0.0, 'owner_correction_mass_abs': 0.0, 'owner_correction_momentum_max_abs': 0.0, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "The central reflux equality could be false while the report still passed.",
+      "remediation": "Return inconsistent corrected fluxes from a patched reflux helper and assert detection.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero the corrected-flux mismatch metric"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.13s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M08",
+      "probe": "owner_mass",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'raw_mismatch_mass_abs': 0.6009022943727791, 'raw_mismatch_momentum_max_abs': 0.10160248818745338, 'corrected_flux_max_abs': 8.881784197001252e-16, 'owner_correction_mass_abs': 0.0, 'owner_correction_momentum_max_abs': 2.7755575615628914e-17, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "Owner corrections could create or destroy mass without detection.",
+      "remediation": "Patch the coarse correction by a mass mode and assert the owner mass metric.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero the owner-correction mass metric"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.23s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M09",
+      "probe": "owner_momentum",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'raw_mismatch_mass_abs': 0.6009022943727791, 'raw_mismatch_momentum_max_abs': 0.10160248818745338, 'corrected_flux_max_abs': 8.881784197001252e-16, 'owner_correction_mass_abs': 0.0, 'owner_correction_momentum_max_abs': 0.0, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "Owner corrections could create or destroy momentum without detection.",
+      "remediation": "Patch the coarse correction by a zero-mass momentum mode and assert detection.",
+      "severity": "high",
+      "survived": false,
+      "title": "zero the owner-correction momentum metric"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.18s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M10",
+      "probe": "raw_mismatch_gate",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'partition_exact': True, 'n_interfaces': 6, 'n_fine_substeps': 2, 'exchange_contract_max_abs': 3.552713678800501e-15, 'restriction_mass_error': 3.552713678800501e-15, 'restriction_momentum_max_abs': 3.552713678800501e-15, 'injection_mass_error': 1.7763568394002505e-15, 'injection_momentum_max_abs': 3.552713678800501e-15, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'raw_mismatch_mass_abs': 0.0, 'raw_mismatch_momentum_max_abs': 0.0, 'corrected_flux_max_abs': 3.552713678800501e-15, 'owner_correction_mass_abs': 0.0, 'owner_correction_momentum_max_abs': 0.0, 'minimum_population': 0.00399351921389455, 'l1_growth': 0.9982741617237811, 'finite': True, 'pass': True}",
+        "passed": false
+      },
+      "rationale": "A zero-mismatch reflux case could be reported as the intended negative control.",
+      "remediation": "Force zero raw mismatch and assert the level contract fails.",
+      "severity": "medium",
+      "survived": false,
+      "title": "remove the nonzero raw-mismatch negative-control requirement"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.11s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M11",
+      "probe": "positivity_gate",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'partition_exact': True, 'n_interfaces': 6, 'n_fine_substeps': 2, 'exchange_contract_max_abs': 3.552713678800501e-15, 'restriction_mass_error': 3.552713678800501e-15, 'restriction_momentum_max_abs': 3.552713678800501e-15, 'injection_mass_error': 1.7763568394002505e-15, 'injection_momentum_max_abs': 3.552713678800501e-15, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'raw_mismatch_mass_abs': 0.6009022943727791, 'raw_mismatch_momentum_max_abs': 0.12853585758434094, 'corrected_flux_max_abs': 3.552713678800501e-15, 'owner_correction_mass_abs': 0.0, 'owner_correction_momentum_max_abs': 0.0, 'minimum_population': -1.0, 'l1_growth': 0.9982741617237811, 'finite': True, 'pass': True}",
+        "passed": false
+      },
+      "rationale": "Negative populations could be reported as a passing contract.",
+      "remediation": "Force a negative minimum population and assert the level contract fails.",
+      "severity": "high",
+      "survived": false,
+      "title": "disable the positivity gate"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.23s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M12",
+      "probe": "finite_gate",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'partition_exact': True, 'n_interfaces': 6, 'n_fine_substeps': 2, 'exchange_contract_max_abs': 3.552713678800501e-15, 'restriction_mass_error': 3.552713678800501e-15, 'restriction_momentum_max_abs': 3.552713678800501e-15, 'injection_mass_error': 1.7763568394002505e-15, 'injection_momentum_max_abs': 3.552713678800501e-15, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'raw_mismatch_mass_abs': 0.6009022943727791, 'raw_mismatch_momentum_max_abs': 0.12853585758434094, 'corrected_flux_max_abs': 3.552713678800501e-15, 'owner_correction_mass_abs': 0.0, 'owner_correction_momentum_max_abs': 0.0, 'minimum_population': 0.00399351921389455, 'l1_growth': 0.9982741617237811, 'finite': False, 'pass': True}",
+        "passed": false
+      },
+      "rationale": "Non-finite states could be reported as a passing contract.",
+      "remediation": "Force finite=False and assert the level contract fails.",
+      "severity": "high",
+      "survived": false,
+      "title": "disable the finite-value gate"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.04s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M13",
+      "probe": "l1_gate",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'partition_exact': True, 'n_interfaces': 6, 'n_fine_substeps': 2, 'exchange_contract_max_abs': 3.552713678800501e-15, 'restriction_mass_error': 3.552713678800501e-15, 'restriction_momentum_max_abs': 3.552713678800501e-15, 'injection_mass_error': 1.7763568394002505e-15, 'injection_momentum_max_abs': 3.552713678800501e-15, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'raw_mismatch_mass_abs': 0.6009022943727791, 'raw_mismatch_momentum_max_abs': 0.12853585758434094, 'corrected_flux_max_abs': 3.552713678800501e-15, 'owner_correction_mass_abs': 0.0, 'owner_correction_momentum_max_abs': 0.0, 'minimum_population': 0.00399351921389455, 'l1_growth': 2.0, 'finite': True, 'pass': True}",
+        "passed": false
+      },
+      "rationale": "A growing transfer cycle could be reported as stable.",
+      "remediation": "Force l1_growth=2 and assert the level contract fails.",
+      "severity": "high",
+      "survived": false,
+      "title": "disable the L1-nonexpansiveness gate"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.14s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M14",
+      "probe": "nonuniform_face",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: perturbation amplitude=0.000000e+00",
+        "passed": false
+      },
+      "rationale": "The report claims a zero-moment perturbation in addition to nonuniform equilibrium; this mutation removes that mode.",
+      "remediation": "Compare against the independently rebuilt equilibrium and assert a nonzero mass/momentum-neutral perturbation.",
+      "severity": "medium",
+      "survived": false,
+      "title": "remove the zero-moment perturbation"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.25s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M15",
+      "probe": "minimum_population",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 0.0, 'injection_mass_error': 0.0, 'injection_momentum_max_abs': 0.0, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 0.0, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': 1.0, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "The positivity metric would no longer be computed from the exchanged states.",
+      "remediation": "Feed negative face states and assert the reported minimum is negative.",
+      "severity": "high",
+      "survived": false,
+      "title": "hard-code a positive minimum population"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 9.94s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M16",
+      "probe": "finite_metric",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': nan, 'injection_mass_error': nan, 'injection_momentum_max_abs': nan, 'restriction_mass_error': nan, 'restriction_momentum_max_abs': nan, 'fine_retention_max_abs': nan, 'coarse_retention_max_abs': nan, 'minimum_population': nan, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "The finite-value metric would no longer inspect the exchanged states.",
+      "remediation": "Feed NaN face states and assert finite is False.",
+      "severity": "high",
+      "survived": false,
+      "title": "hard-code finite=True in the exchange result"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 1,
+          "passed": 9,
+          "skipped": 0
+        },
+        "rc": 1,
+        "stderr_tail": "",
+        "stdout_tail": "1 failed, 9 passed in 2.17s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": true,
+      "id": "M17",
+      "probe": "area_time_weight",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 10.056949078825696, 'injection_mass_error': 10.056949078825696, 'injection_momentum_max_abs': 10.056949078825692, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 1.6653345369377348e-16, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': 0.004055664284489151, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "The 2:1 spatial and temporal factors would be applied incorrectly.",
+      "remediation": "Assert the normal exchange contract remains at roundoff level.",
+      "severity": "high",
+      "survived": false,
+      "title": "use the wrong fine area-time weight"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 1,
+          "passed": 9,
+          "skipped": 0
+        },
+        "rc": 1,
+        "stderr_tail": "",
+        "stdout_tail": "1 failed, 9 passed in 1.83s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": true,
+      "id": "M18",
+      "probe": "crossing_mask",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'exchange_contract_max_abs': 0.4285956041857162, 'injection_mass_error': 0.4285956041857162, 'injection_momentum_max_abs': 0.030522532789460932, 'restriction_mass_error': 0.0, 'restriction_momentum_max_abs': 1.6653345369377348e-16, 'fine_retention_max_abs': 0.0, 'coarse_retention_max_abs': 0.0, 'minimum_population': 0.004055664284489151, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "Zero-normal directions would be treated as crossing the interface.",
+      "remediation": "Assert the normal exchange contract remains at roundoff level.",
+      "severity": "high",
+      "survived": false,
+      "title": "include zero-normal directions in the crossing mask"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 1,
+          "passed": 9,
+          "skipped": 0
+        },
+        "rc": 1,
+        "stderr_tail": "",
+        "stdout_tail": "1 failed, 9 passed in 1.86s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": true,
+      "id": "M19",
+      "probe": "owner_sign",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: {'raw_mismatch_mass_abs': 0.6009022943727791, 'raw_mismatch_momentum_max_abs': 0.10160248818745338, 'corrected_flux_max_abs': 8.881784197001252e-16, 'owner_correction_mass_abs': 0.6009022943727791, 'owner_correction_momentum_max_abs': 0.10160248818745338, 'finite': True}",
+        "passed": false
+      },
+      "rationale": "The owner corrections would no longer sum to zero direction-by-direction.",
+      "remediation": "Assert owner-correction mass and momentum are both at roundoff level.",
+      "severity": "high",
+      "survived": false,
+      "title": "reverse the fine owner-correction sign"
+    },
+    {
+      "detected": true,
+      "existing_tests": {
+        "counts": {
+          "failed": 0,
+          "passed": 22,
+          "skipped": 0
+        },
+        "rc": 0,
+        "stderr_tail": "",
+        "stdout_tail": "22 passed in 10.13s",
+        "timed_out": false
+      },
+      "existing_tests_error": false,
+      "existing_tests_killed": false,
+      "id": "M20",
+      "probe": "nan_tolerance",
+      "probe_killed": true,
+      "probe_result": {
+        "detail": "AssertionError: NaN tolerance was accepted",
+        "passed": false
+      },
+      "rationale": "An invalid tolerance could flow through the public evaluation API.",
+      "remediation": "Assert evaluate_level rejects NaN tolerance with ValueError.",
+      "severity": "medium",
+      "survived": false,
+      "title": "accept a NaN tolerance"
+    }
+  ],
+  "prereg": {
+    "created_at": "2026-12-29T18:08:28.258209+00:00",
+    "distinguishing_experiment": "\u5728\u4e34\u65f6\u526f\u672c\u4e2d\u6bcf\u6b21\u53ea\u65bd\u52a0\u4e00\u4e2a\u6e90\u7801\u8bed\u4e49\u7a81\u53d8\uff0c\u5206\u522b\u8fd0\u884c\u73b0\u6709 X03 \u6d4b\u8bd5\u548c\u4e00\u4e2a\u9488\u5bf9\u8be5\u4e0d\u53d8\u91cf\u7684\u72ec\u7acb\u63a2\u9488\uff1b\u53ea\u6709\u6d4b\u8bd5\u5931\u8d25\u6216\u63a2\u9488\u65ad\u8a00\u5931\u8d25\u624d\u7b97\u68c0\u51fa\uff0c\u8d85\u65f6/\u5bfc\u5165\u9519\u8bef\u5355\u72ec\u5206\u7c7b\u3002",
+    "falsification_condition": "\u68c0\u51fa\u6570 <15\uff0c\u6216\u4efb\u4f55\u5e78\u5b58\u9879\u65e0\u6cd5\u7ed9\u51fa\u6700\u5c0f\u590d\u73b0/\u4e25\u91cd\u5ea6/\u8865\u6d4b\u5efa\u8bae\uff0c\u6216\u57fa\u7ebf\u4e0d\u80fd 22/22 \u901a\u8fc7\u3002",
+    "hypothesis": "X03 \u7684 22 \u4e2a\u73b0\u6709\u6d4b\u8bd5\u8db3\u4ee5\u6740\u6b7b\u81f3\u5c11 15/20 \u4e2a\u9884\u58f0\u660e\u8bed\u4e49\u7a81\u53d8\uff1b\u82e5\u5e78\u5b58\uff0c\u5219\u5e78\u5b58\u9879\u5e94\u96c6\u4e2d\u5728\u201c\u6307\u6807\u88ab\u786c\u7f16\u7801/\u8f93\u5165\u975e\u5747\u5300\u6027\u672a\u88ab\u65ad\u8a00/\u6b63\u6027\u6709\u9650\u6027\u53ea\u88ab\u8bb0\u5f55\u800c\u672a\u53c2\u4e0e\u5224\u5b9a\u201d\u7b49\u6d4b\u8bd5\u7f3a\u53e3\u3002",
+    "predicted_magnitude": "15\u201320 killed\uff0c0\u20135 survived\uff1b\u57fa\u7ebf 22/22 \u901a\u8fc7\uff1b0 solver steps\uff0c0 remote jobs\u3002",
+    "predicted_sign": "existing_tests_kill_count >= 15"
+  },
+  "schema": "suboff-x03-mutation-audit/v1",
+  "scope": {
+    "description": "Source-mutation and invariant audit only; no flow solution or C_T claim.",
+    "existing_tests_run": true,
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "summary": {
+    "acceptance_pass": true,
+    "baseline_tests_passed": 22,
+    "combined_killed": 20,
+    "combined_survivors": [],
+    "existing_test_errors": [],
+    "existing_tests_killed": 3,
+    "existing_tests_survived": 17,
+    "existing_tests_survivor_ids": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M20"
+    ],
+    "hypothesis_existing_tests_ge_15": false,
+    "independent_probes_killed": 20,
+    "n_mutants": 20
+  },
+  "target": {
+    "path": "tools/suboff_accuracy/x03_multilevel_amr_contract.py",
+    "sha256": "616d6d28316355ec02c5477faf679c8af477419af99a25175a0e678c4392a0ee",
+    "source_commit": "65972fcca40aa52de65500421c4ca5b93dfb0f95",
+    "target_last_commit": "6e798fa206270ed32d775bb43ef5d00d5bbf4f03"
+  }
+}
