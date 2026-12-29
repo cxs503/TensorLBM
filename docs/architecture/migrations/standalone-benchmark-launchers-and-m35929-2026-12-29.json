@@ -473,5 +473,44 @@
       }
     ],
     "scope": "Archived result recompute and queue-blocked native rerun. Historical application speed ratio remains below acceptance."
+  },
+  "concurrent_suboff_x11_intake": {
+    "pr": 3993,
+    "main_commit": "d80c68d1938656edce53eebcfe767677bf0ad011",
+    "main_tree": "9d58c4c7e83419cdcbcadd53d35424b766cd3da2",
+    "benchmark_owner": "campaign:suboff_ittc_form_factor_x11_history",
+    "original_assets": [
+      {
+        "old_path": "docs/suboff_accuracy/X11_ittc_form_factor.md",
+        "new_path": "docs/suboff_accuracy/X11_ittc_form_factor.md",
+        "original_sha256": "3155fddec1d6865c11c6dcdb0eb088d0b569c5af836f98080e9617bcfc26f65c",
+        "original_git_blob": "dde9ed2ec547ff4fe5a8a7ceab591aefc38aacc0"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/X11_review.md",
+        "new_path": "docs/suboff_accuracy/X11_review.md",
+        "original_sha256": "599d8f5f3c8730a0e3c94f38eec12069f6fe0195a8264b4700e361c867cbbce0",
+        "original_git_blob": "1f4232926b3772b1e93e30be5c9ba4b723d73d87"
+      },
+      {
+        "old_path": "docs/suboff_accuracy/X11_ittc_form_factor_result.json",
+        "new_path": "docs/suboff_accuracy/X11_ittc_form_factor_result.json",
+        "original_sha256": "090874bb49a154f270c6cbc00a0ce540d515d83485bd487ff69be0799965df4c",
+        "original_git_blob": "ec2c762e9bfaf2e1120b9733a20ce255eaeafa71"
+      },
+      {
+        "old_path": "tools/suboff_accuracy/x11_ittc_form_factor.py",
+        "new_path": "tools/suboff_accuracy/x11_ittc_form_factor.py",
+        "original_sha256": "eac06b59c99fff116e3ff0c0ff150273985100501e85744cd89dced7274b51e7",
+        "original_git_blob": "473f3b0b08eaad234d5b8f5b4f26418a8f319479"
+      },
+      {
+        "old_path": "tools/suboff_accuracy/x11_test_ittc_form_factor.py",
+        "new_path": "tools/suboff_accuracy/x11_test_ittc_form_factor.py",
+        "original_sha256": "010d57a9588d1cdff1cba75b507f8dc23662d84d6ad9a1a9ebe4e998c14e2202",
+        "original_git_blob": "608d0b9f9acc14b2c82c9abf221fe98f2f5119bb"
+      }
+    ],
+    "scope": "Algebraic coefficient consistency with the recorded form factor and reference; no solver result or independent physical acceptance."
   }
 }
