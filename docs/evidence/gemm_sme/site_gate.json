@@ -1,0 +1,50 @@
+{
+  "scanner": "strict",
+  "results": [
+    {
+      "file": "benchmarks/sme_f64_gemm_benchmark.py",
+      "result": []
+    },
+    {
+      "file": "docs/evidence/gemm_sme/application.json",
+      "result": []
+    },
+    {
+      "file": "docs/evidence/gemm_sme/equivalence.json",
+      "result": []
+    },
+    {
+      "file": "docs/evidence/gemm_sme/ledger.json",
+      "result": []
+    },
+    {
+      "file": "docs/evidence/gemm_sme/microbenchmark.json",
+      "result": []
+    },
+    {
+      "file": "docs/evidence/gemm_sme/site_gate.json",
+      "result": []
+    },
+    {
+      "file": "docs/gemm_sme.md",
+      "result": []
+    },
+    {
+      "file": "src/tensorlbm/gemm_collision.py",
+      "result": []
+    },
+    {
+      "file": "src/tensorlbm/kernels/sme_f64_gemm.c",
+      "result": []
+    },
+    {
+      "file": "src/tensorlbm/kernels/sme_f64_gemm.py",
+      "result": []
+    },
+    {
+      "file": "tests/test_sme_f64_gemm.py",
+      "result": []
+    }
+  ],
+  "all_clear": true
+}
