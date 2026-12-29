@@ -205,7 +205,7 @@ def main() -> None:
 
 **节点**：p83w2-n01（战役 DAG，物理域：阻力 / LBM 可压缩性）
 **仓**：TensorLBM（模块 `src/tensorlbm/compressibility_error_law.py`，驱动
-`scripts/run_p83w2_n01_ma_error_law.py`）
+`development/audit/m9255/run_p83w2_n01_ma_error_law.py`）
 **记录**：`artifacts/p83w2_n01/verification.json`（本文件所有数字均由
 `development/audit/m9255/make_p83w2_n01_report.py` 从该 JSON 注入，无手抄）
 **主机/环境**：{ver['host']['platform']} / {ver['host']['machine']} / python
@@ -263,7 +263,7 @@ LBM 解的是弱可压缩方程 `p = rho c_s^2`，任何"不可压缩"算例都�
    `rms(n=2 fixed)` 列给出"把 n 钉在 2"时 log 空间残差，用来判断理论斜率是否已足够。
    仓库既有的 `tensorlbm.weak_compressibility`（IN130-N03）钉住的是圆管/通道的速度剖面
    误差与密度脉动阶次，本节点钉住的是**壁面传热**的可压缩性误差律与运行包络，两者不重复。
-8. 全部流程可复算：`python scripts/run_p83w2_n01_ma_error_law.py --task chain|grid|aggregate`。
+8. 全部流程可复算：`python development/audit/m9255/run_p83w2_n01_ma_error_law.py --task chain|grid|aggregate`。
 
 ## 3. 计算结果
 
@@ -360,15 +360,15 @@ LBM 解的是弱可压缩方程 `p = rho c_s^2`，任何"不可压缩"算例都�
 
 ```bash
 # 单点 / 梯队（每个 Re 一条链，高 Ma 到低 Ma 热启动）
-python scripts/run_p83w2_n01_ma_error_law.py --task chain --re 100 \\
+python development/audit/m9255/run_p83w2_n01_ma_error_law.py --task chain --re 100 \\
     --machs 0.2,0.4,0.16,0.3,0.12,0.25,0.08,0.05 --diameter 16 \\
     --transient-tu 14 --sample-tu 12 --max-tu 60 \\
     --out artifacts/p83w2_n01/raw
 # 网格研究（本次只完成 D=16）
-python scripts/run_p83w2_n01_ma_error_law.py --task grid --re 100 --mach 0.2 \\
+python development/audit/m9255/run_p83w2_n01_ma_error_law.py --task grid --re 100 --mach 0.2 \\
     --diameters 16,32,48 --out artifacts/p83w2_n01/grid
 # 拟合 / 包络 / 判据
-python scripts/run_p83w2_n01_ma_error_law.py --task aggregate --out artifacts/p83w2_n01
+python development/audit/m9255/run_p83w2_n01_ma_error_law.py --task aggregate --out artifacts/p83w2_n01
 # 图
 python development/audit/m9255/make_p83w2_n01_figures.py --root artifacts/p83w2_n01
 # 测试

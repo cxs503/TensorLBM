@@ -5,7 +5,7 @@ Runs three activity blocks and writes one auditable JSON + figures:
 ``bubble``   three-confinement 3D Shan-Chen bubble, extrapolated to the
              unbounded domain and compared with the Hadamard-Rybczynski law
              (criterion 1).  Consumes ``bubble_sweep.json`` produced by
-             ``scripts/run_bubble3d_sweep.py`` (a 88^3 run does not belong in a
+             ``development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py`` (a 88^3 run does not belong in a
              campaign driver).
 ``curtain``  2D gas-curtain / air-layer channel: Froude scan, gas-supply scan,
              plate-retention scan, three-mesh grid-convergence run, matched

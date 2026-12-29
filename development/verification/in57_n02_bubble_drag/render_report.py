@@ -221,7 +221,7 @@ def render(p: dict) -> str:
         "## 7. 复现",
         "",
         "```bash",
-        "PYTHONPATH=src python3 scripts/run_bubble3d_sweep.py --steps 1000   # 3D 单气泡（约 15 min）",
+        "PYTHONPATH=src python3 development/verification/in57_n02_bubble_drag/run_bubble3d_sweep.py --steps 1000   # 3D 单气泡（约 15 min）",
         "PYTHONPATH=src python3 -m tensorlbm.bubble_dr.campaign --out artifacts/bubble_dr_in57_n02",
         "PYTHONPATH=src python3 development/verification/in57_n02_bubble_drag/render_report.py",
         "PYTHONPATH=src pytest tests/test_bubble_dr.py -q",
