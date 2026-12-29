@@ -1,0 +1,153 @@
+{
+ "schema": "suboff-floor-minimal-repro/v1/probe-summary/v1",
+ "probe_steps": 2000,
+ "probe_block": 200,
+ "resolved_reynolds": 2400.0,
+ "rule": "a variant is a candidate fix if it stays finite and its final 200-step period-2 amplitude is below 5% of the baseline final amplitude",
+ "baseline_p2_final": null,
+ "rows": [
+  {
+   "name": "baseline",
+   "overrides": {},
+   "steps_completed": 0,
+   "diverged_at_step": null,
+   "finite": false,
+   "status": "crashed",
+   "p2_first": null,
+   "p2_final": null,
+   "p2_max": null,
+   "p2_final_over_baseline": null,
+   "mean_first": null,
+   "mean_last": null,
+   "elapsed_s": 0.0,
+   "candidate": false
+  },
+  {
+   "name": "sponge16",
+   "overrides": {
+    "sponge_width": 16
+   },
+   "steps_completed": 2000,
+   "diverged_at_step": null,
+   "finite": true,
+   "status": "completed",
+   "p2_first": 0.589030398675521,
+   "p2_final": 1.6270754404957974,
+   "p2_max": 5.673976784610172,
+   "p2_final_over_baseline": null,
+   "mean_first": 0.085048193742097,
+   "mean_last": 0.08636467420189138,
+   "elapsed_s": 1059.5574843883514,
+   "candidate": false
+  },
+  {
+   "name": "kernel_bgk",
+   "overrides": {
+    "collision_kernel": "bgk"
+   },
+   "steps_completed": 0,
+   "diverged_at_step": null,
+   "finite": false,
+   "status": "crashed",
+   "p2_first": null,
+   "p2_final": null,
+   "p2_max": null,
+   "p2_final_over_baseline": null,
+   "mean_first": null,
+   "mean_last": null,
+   "elapsed_s": 0.0,
+   "candidate": false
+  },
+  {
+   "name": "kernel_cumulant",
+   "overrides": {
+    "collision_kernel": "cumulant"
+   },
+   "steps_completed": 0,
+   "diverged_at_step": null,
+   "finite": false,
+   "status": "crashed",
+   "p2_first": null,
+   "p2_final": null,
+   "p2_max": null,
+   "p2_final_over_baseline": null,
+   "mean_first": null,
+   "mean_last": null,
+   "elapsed_s": 0.0,
+   "candidate": false
+  },
+  {
+   "name": "kernel_mrt",
+   "overrides": {
+    "collision_kernel": "mrt"
+   },
+   "steps_completed": 0,
+   "diverged_at_step": null,
+   "finite": false,
+   "status": "crashed",
+   "p2_first": null,
+   "p2_final": null,
+   "p2_max": null,
+   "p2_final_over_baseline": null,
+   "mean_first": null,
+   "mean_last": null,
+   "elapsed_s": 0.0,
+   "candidate": false
+  },
+  {
+   "name": "guo_off",
+   "overrides": {
+    "guo_forcing": false
+   },
+   "steps_completed": 0,
+   "diverged_at_step": null,
+   "finite": false,
+   "status": "crashed",
+   "p2_first": null,
+   "p2_final": null,
+   "p2_max": null,
+   "p2_final_over_baseline": null,
+   "mean_first": null,
+   "mean_last": null,
+   "elapsed_s": 0.0,
+   "candidate": false
+  },
+  {
+   "name": "positivity_off",
+   "overrides": {
+    "positivity_limiter": false
+   },
+   "steps_completed": 834,
+   "diverged_at_step": 835,
+   "finite": false,
+   "status": "diverged at step 835",
+   "p2_first": 0.6027558441275199,
+   "p2_final": 0.4173545908621486,
+   "p2_max": 0.678724622232877,
+   "p2_final_over_baseline": null,
+   "mean_first": 0.05714431514443218,
+   "mean_last": 0.2707347112261386,
+   "elapsed_s": 663.2360775470734,
+   "candidate": false
+  },
+  {
+   "name": "solid_flatplate",
+   "overrides": {
+    "solid_handling": "flatplate_where"
+   },
+   "steps_completed": 0,
+   "diverged_at_step": null,
+   "finite": false,
+   "status": "crashed",
+   "p2_first": null,
+   "p2_final": null,
+   "p2_max": null,
+   "p2_final_over_baseline": null,
+   "mean_first": null,
+   "mean_last": null,
+   "elapsed_s": 0.0,
+   "candidate": false
+  }
+ ],
+ "candidates": []
+}
