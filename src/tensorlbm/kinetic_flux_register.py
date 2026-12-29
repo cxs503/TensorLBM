@@ -25,9 +25,9 @@ def _lattice_velocities(q: int, device: torch.device) -> torch.Tensor:
 
 def _lattice_weights(q: int, device: torch.device) -> torch.Tensor:
     if q == 19:
-        from .d3q19 import W
+        from .d3q19 import W_EXACT64 as W
     elif q == 27:
-        from .d3q27 import W
+        from .d3q27 import W_EXACT64 as W
     else:
         raise ValueError("only D3Q19 and D3Q27 are supported")
     return W.to(device=device)
@@ -149,8 +149,14 @@ def observe_kinetic_interface_transfer(
         raise ValueError("post_collision and interface links must share shape")
     if cell_volume <= 0.0:
         raise ValueError("cell_volume must be positive")
-    outgoing = (post_collision * links.outgoing_origins).sum(dim=(1, 2, 3))
-    incoming = (post_collision * links.incoming_origins).sum(dim=(1, 2, 3))
+    # Accumulate before subtracting nearly balanced transfers.  The lattice
+    # state retains its dtype; only the small inventory vectors are FP64.
+    outgoing = (post_collision * links.outgoing_origins).sum(
+        dim=(1, 2, 3), dtype=torch.float64,
+    )
+    incoming = (post_collision * links.incoming_origins).sum(
+        dim=(1, 2, 3), dtype=torch.float64,
+    )
     return KineticInterfaceTransfer(
         outgoing * cell_volume,
         incoming * cell_volume,
@@ -177,7 +183,8 @@ def _apply_population_total(
             continue
         corrected_links += count
         values = populations[direction, selected]
-        inventory = values.sum()
+        values64 = values.to(torch.float64)
+        inventory = values64.sum()
         desired = requested[direction]
         factor = desired / inventory.clamp_min(1e-30)
         limited_factor = factor.clamp(
@@ -190,9 +197,11 @@ def _apply_population_total(
             maximum_applied_fraction,
             abs(float(limited_factor.item())),
         )
-        delta = values * limited_factor
-        populations[direction, selected] = values + delta
-        applied[direction] = delta.sum()
+        updated = (values64 + values64 * limited_factor).to(values.dtype)
+        populations[direction, selected] = updated
+        # Measure the actual representable change, not the ideal delta.
+        # Rounding in a lower-precision state must remain in the residual.
+        applied[direction] = (updated.to(torch.float64) - values64).sum()
     return (
         populations,
         applied,
@@ -325,7 +334,10 @@ def apply_face_local_reflux(
     # conserved by isothermal collision.  Matching all Q populations would
     # incorrectly reflux non-conserved stress/higher-order kinetic modes and
     # can generate O(1) corrections in strong-gradient flows.
-    raw_mismatch = fine_transfer.net_outgoing - coarse_transfer.net_outgoing
+    raw_mismatch = (
+        (fine_transfer.outgoing.double() - fine_transfer.incoming.double())
+        - (coarse_transfer.outgoing.double() - coarse_transfer.incoming.double())
+    )
     c = _lattice_velocities(coarse_links.q, coarse_populations.device)
     receiving = torch.zeros_like(coarse_links.outgoing_origins)
     for direction in range(1, coarse_links.q):

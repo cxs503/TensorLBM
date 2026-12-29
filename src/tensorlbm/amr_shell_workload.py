@@ -76,6 +76,7 @@ class ShellWorkloadParams:
     lattice: str = "D3Q19"
     ratio: int = 2
     ghost: int = 1
+    population_dtype: str = "float32"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -104,7 +105,7 @@ class ShellWorkload:
         tau_coarse = 0.5 + 3.0 * nu_coarse
         self.tau_coarse = tau_coarse
 
-        rho = torch.ones(shape, device=device)
+        rho = torch.ones(shape, device=device, dtype=_population_dtype(p.population_dtype))
         ux = torch.full_like(rho, p.lattice_speed)
         zero = torch.zeros_like(rho)
         if p.lattice == "D3Q27":
@@ -201,7 +202,7 @@ class ShellWorkload:
     # ------------------------------------------------------------------
     def checkpoint_signature(self) -> dict[str, Any]:
         p = self.params
-        return build_checkpoint_signature(
+        signature = build_checkpoint_signature(
             shape=(p.nz, p.ny, p.nx),
             radius=p.radius,
             reynolds=p.reynolds,
@@ -222,6 +223,11 @@ class ShellWorkload:
             ratio=p.ratio,
             ghost=p.ghost,
         )
+        # Version the numerical scheme and bind the population precision:
+        # old checkpoints must not silently resume with changed arithmetic.
+        signature["reflux_arithmetic"] = "fp64_actual_stored_delta_v1"
+        signature["population_dtype"] = p.population_dtype
+        return signature
 
     def resume(self, checkpoint_path: str | Any) -> int:
         """Restore populations + force history from a checkpoint file."""
@@ -375,9 +381,16 @@ class UniformSphereParams:
     sponge_width: int = 16
     sponge_strength: float = 0.2
     lattice: str = "D3Q19"
+    population_dtype: str = "float32"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def _population_dtype(name: str) -> torch.dtype:
+    if name not in ("float32", "float64"):
+        raise ValueError("population_dtype must be float32 or float64")
+    return {"float32": torch.float32, "float64": torch.float64}[name]
 
 
 def run_uniform_sphere(
@@ -416,7 +429,7 @@ def run_uniform_sphere(
     nu = p.lattice_speed * (2.0 * p.radius) / p.reynolds
     tau = 0.5 + 3.0 * nu
 
-    rho = torch.ones(shape, device=device)
+    rho = torch.ones(shape, device=device, dtype=_population_dtype(p.population_dtype))
     ux = torch.full_like(rho, p.lattice_speed)
     zero = torch.zeros_like(rho)
     f = equilibrium3d(rho, ux, zero, zero, device=device)
