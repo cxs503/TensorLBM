@@ -1,0 +1,1 @@
+{"baseline_false_passes": 6, "current_rejected": 6, "fixed_contract": true, "md": "docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.md", "n_mutations": 6, "out": "docs/evidence/theme-siteadapt-1229-1943-37/semantic_audit.json"}

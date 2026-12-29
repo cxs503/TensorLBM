@@ -459,7 +459,7 @@ def validate_metrics(data: Any, source: str = "<memory>") -> dict[str, Any]:
     if not isinstance(repro, dict):
         findings.append(_finding("ERROR", "invalid_reproducibility", "$.reproducibility_across_rounds", "reproducibility evidence must be an object"))
     else:
-        _require_int(
+        n_compared = _require_int(
             findings, repro, "n_items_compared",
             "$.reproducibility_across_rounds", minimum=0,
         )
@@ -467,6 +467,41 @@ def validate_metrics(data: Any, source: str = "<memory>") -> dict[str, Any]:
             findings, repro, "max_rel_diff_fx_last",
             "$.reproducibility_across_rounds", minimum=0.0,
         )
+        if n_compared is not None:
+            if len(counted) >= 2 and n_compared == 0:
+                findings.append(_finding(
+                    "ERROR", "reproducibility_no_comparisons",
+                    "$.reproducibility_across_rounds.n_items_compared",
+                    "repeated retest rounds must compare at least one shared item",
+                ))
+            elif len(counted) == 1 and n_compared != 0:
+                findings.append(_finding(
+                    "ERROR", "single_round_reproducibility",
+                    "$.reproducibility_across_rounds.n_items_compared",
+                    "a single round cannot provide cross-round comparisons",
+                ))
+            round_item_counts = [
+                r.get("n_items") for r in counted
+                if isinstance(r, dict)
+                and type(r.get("n_items")) is int
+                and r.get("n_items") > 0
+            ]
+            if (
+                counted
+                and len(round_item_counts) == len(counted)
+                and n_compared > min(round_item_counts)
+            ):
+                findings.append(_finding(
+                    "ERROR", "reproducibility_count_exceeds_items",
+                    "$.reproducibility_across_rounds.n_items_compared",
+                    "compared items cannot exceed the smallest counted round",
+                ))
+            if n_compared == 0 and rel is not None and rel != 0.0:
+                findings.append(_finding(
+                    "ERROR", "reproducibility_diff_without_comparisons",
+                    "$.reproducibility_across_rounds.max_rel_diff_fx_last",
+                    "zero comparisons require a zero maximum relative difference",
+                ))
         if rel is not None and rel > 1e-8:
             findings.append(_finding("ERROR", "reproducibility", "$.reproducibility_across_rounds.max_rel_diff_fx_last", "cross-round drag reproducibility must be <= 1e-8"))
 
