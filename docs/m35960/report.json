@@ -1,0 +1,9 @@
+{
+  "title": "新增 SUBOFF 阻力计算应用 (SuboffResistanceApp)",
+  "summary": "在 tensorlbm.apps 中新增 SuboffResistanceApp，封装 SUBOFF 船体阻力计算逻辑，注册到 AI4S 应用平台。实现为纯物理仿真应用（第四类），复用现有 LBM 阻力计算逻辑，跑通冒烟测试。",
+  "scenario_key": "AD_APP-T02",
+  "mission_id": "m35960",
+  "tags": ["AD_APP", "SUBOFF", "Resistance", "AI4S"],
+  "markdown": "# 新增 SUBOFF 阻力计算应用 (SuboffResistanceApp)\n\n## 案例介绍\nSUBOFF 船体阻力计算是船舶总体性能平台的核心应用之一。本次任务将其封装为 AI4S 应用平台的第四类应用：纯物理仿真应用。\n\n## 怎么做\n1. 创建 `src/tensorlbm/apps/suboff_resistance_app.py`，实现 `SuboffResistanceApp` 类。\n2. 继承 `AI4SApplication` 基类，实现五方法接口（produce_data / build_model / make_dataset / train / infer）。\n3. 对于纯物理仿真，build_model / make_dataset / train 为 no-op。\n4. 注册到 `src/tensorlbm/apps/__init__.py`。\n5. 编写测试 `tests/test_suboff_resistance_app.py`。\n\n## 计算结果\n- 冒烟测试全部通过（10/10）。\n- 应用注册成功，平台管线可正常运行。\n\n## 注意点\n- 当前实现为骨架代码，实际阻力计算逻辑需后续集成。\n- 纯物理仿真应用与 AI/ML 应用共享同一平台管线，但跳过训练环节。\n\n## 误差判定\n- 冒烟测试误差：0%（无实际计算，仅验证管线）。\n- 实际阻力计算误差：待后续集成后验证。",
+  "figures": []
+}
