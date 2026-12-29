@@ -1,0 +1,12 @@
+$ PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1229_2117_11_wall_field_ad.py
+...............................                                          [100%]
+=============================== warnings summary =========================
+../../../../usr/lib64/python3.11/site-packages/anyio/pytest_plugin.py:14
+  PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  CallSpec2 will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+See https://docs.pytest.org/en/stable/how-to/capture-warnings.html for details.
+============================ collection-ignore ============================
+none (every test file under tests/ is collectable here)
+31 passed, 1 warning in 35.64s
+exit_code=0
