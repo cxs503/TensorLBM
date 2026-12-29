@@ -1,0 +1,1796 @@
+{
+  "schema": "tensorlbm.ad.second_order_mrt_cumulant/v1",
+  "task_key": "theme_adapp_1229_1804_58",
+  "config": {
+    "dtype": "float64",
+    "seed": 20261229,
+    "fd_h": 1e-05,
+    "d2_h": 0.001,
+    "loss": "sum(probe * f_final) / number_of_populations",
+    "scenarios": [
+      {
+        "name": "periodic_1",
+        "steps": 1,
+        "solid": "none",
+        "closures": false,
+        "grid": [
+          6,
+          6,
+          6
+        ],
+        "kinds": [
+          "tau",
+          "rate1",
+          "rate2",
+          "state"
+        ]
+      },
+      {
+        "name": "periodic_3",
+        "steps": 3,
+        "solid": "none",
+        "closures": false,
+        "grid": [
+          6,
+          6,
+          6
+        ],
+        "kinds": [
+          "tau",
+          "rate1",
+          "rate2",
+          "state"
+        ]
+      },
+      {
+        "name": "hard_mask_2",
+        "steps": 2,
+        "solid": "hard",
+        "closures": false,
+        "grid": [
+          6,
+          6,
+          6
+        ],
+        "kinds": [
+          "tau",
+          "rate1",
+          "rate2",
+          "state"
+        ]
+      },
+      {
+        "name": "soft_geometry_2",
+        "steps": 2,
+        "solid": "geometry",
+        "closures": false,
+        "grid": [
+          6,
+          6,
+          6
+        ],
+        "kinds": [
+          "tau",
+          "rate1",
+          "rate2",
+          "state",
+          "geometry"
+        ]
+      },
+      {
+        "name": "closures_2",
+        "steps": 2,
+        "solid": "none",
+        "closures": true,
+        "grid": [
+          6,
+          6,
+          6
+        ],
+        "kinds": [
+          "tau",
+          "rate1",
+          "rate2",
+          "state",
+          "inlet"
+        ]
+      },
+      {
+        "name": "free_weight_2",
+        "steps": 2,
+        "solid": "weight",
+        "closures": false,
+        "grid": [
+          6,
+          6,
+          6
+        ],
+        "kinds": [
+          "tau",
+          "rate1",
+          "rate2",
+          "state",
+          "weight"
+        ]
+      }
+    ],
+    "collisions": [
+      "mrt",
+      "cumulant"
+    ]
+  },
+  "thresholds": {
+    "hvp_fd_rel_l2": 1e-06,
+    "hvp_chain_rel_l2": 1e-09,
+    "grad_chain_rel_l2": 1e-09,
+    "scalar_second_rel": 0.0001
+  },
+  "summary": {
+    "cases": 54,
+    "passed": 54,
+    "failed": 0,
+    "all_pass": true,
+    "max": {
+      "hvp_fd_rel_l2": 6.121778505575873e-10,
+      "hvp_chain_rel_l2": 2.6780680796149476e-16,
+      "grad_chain_rel_l2": 1.9763221764335332e-16,
+      "scalar_second_rel": 1.9370354181531675e-06
+    }
+  },
+  "rows": [
+    {
+      "scenario": "periodic_1",
+      "collision": "mrt",
+      "kind": "tau",
+      "steps": 1,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.4706009734915103e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 3.814782953265081e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.031260425523092e-10,
+        0.0,
+        0.0,
+        1.4705930632573536e-10
+      ],
+      "hvp_norm": 0.012425625374752978,
+      "fd_hvp_norm": 0.012425625376568451,
+      "v_dot_hv": -2.261121561136155e-05,
+      "d2_richardson": -2.261121474879275e-05,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_1",
+      "collision": "mrt",
+      "kind": "rate1",
+      "steps": 1,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.530927517067211e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 7.030000546751387e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        0.0,
+        0.0,
+        0.0,
+        3.53092751706721e-11
+      ],
+      "hvp_norm": 0.007197168911464408,
+      "fd_hvp_norm": 0.007197168911529336,
+      "v_dot_hv": 0.0,
+      "d2_richardson": 5.059610138265687e-12,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_1",
+      "collision": "mrt",
+      "kind": "rate2",
+      "steps": 1,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 5.5365040310216076e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 8.632804597559471e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        0.0,
+        0.0,
+        0.0,
+        5.536504031021601e-11
+      ],
+      "hvp_norm": 0.004437547071548967,
+      "fd_hvp_norm": 0.004437547071506595,
+      "v_dot_hv": 0.0,
+      "d2_richardson": 3.830847676115449e-12,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_1",
+      "collision": "mrt",
+      "kind": "state",
+      "steps": 1,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 7.228459514609984e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.9370354181531675e-06
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        5.03429916742596e-12,
+        2.5321894206819763e-11,
+        1.6015400529165452e-10,
+        7.319897859426195e-11
+      ],
+      "hvp_norm": 0.001758636897561401,
+      "fd_hvp_norm": 0.0017586368975630994,
+      "v_dot_hv": 5.487956944205419e-06,
+      "d2_richardson": 5.487967574592985e-06,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_1",
+      "collision": "cumulant",
+      "kind": "tau",
+      "steps": 1,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.4786542000279775e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 4.407682964286127e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.0392849930065523e-10,
+        0.0,
+        0.0,
+        1.478648675169866e-10
+      ],
+      "hvp_norm": 0.012841466693638903,
+      "fd_hvp_norm": 0.012841466695526658,
+      "v_dot_hv": -1.9547999401149332e-05,
+      "d2_richardson": -1.954800026276321e-05,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_1",
+      "collision": "cumulant",
+      "kind": "rate1",
+      "steps": 1,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.10914516291289e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 9.097222320323367e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        0.0,
+        0.0,
+        0.0,
+        3.109145162912888e-11
+      ],
+      "hvp_norm": 0.006276785639282936,
+      "fd_hvp_norm": 0.006276785639316934,
+      "v_dot_hv": 0.0,
+      "d2_richardson": -5.71013144175699e-12,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_1",
+      "collision": "cumulant",
+      "kind": "rate2",
+      "steps": 1,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 2.0170264024228108e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 3.6976547876304816e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        0.0,
+        0.0,
+        0.0,
+        2.0170264024228104e-11
+      ],
+      "hvp_norm": 0.011533062954863971,
+      "fd_hvp_norm": 0.011533062954938911,
+      "v_dot_hv": 0.0,
+      "d2_richardson": -4.264528545109651e-12,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_1",
+      "collision": "cumulant",
+      "kind": "state",
+      "steps": 1,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.1904892321871622e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.1194216651150242e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.2768182880769732e-10,
+        3.788279863355054e-09,
+        5.235986060828069e-11,
+        1.1723863816166752e-10
+      ],
+      "hvp_norm": 0.0016670461886370122,
+      "fd_hvp_norm": 0.0016670461886372377,
+      "v_dot_hv": 4.410948807551508e-06,
+      "d2_richardson": 4.4109483137803425e-06,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_3",
+      "collision": "mrt",
+      "kind": "tau",
+      "steps": 3,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 6.121778505575873e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 2.9607903273906154e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        8.572175545116011e-10,
+        2.0617980524634714e-08,
+        5.318739724102829e-09,
+        6.121476143608382e-10
+      ],
+      "hvp_norm": 0.007102415517666114,
+      "fd_hvp_norm": 0.007102415519830614,
+      "v_dot_hv": -4.9020116837965425e-05,
+      "d2_richardson": -4.902011538658255e-05,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_3",
+      "collision": "mrt",
+      "kind": "rate1",
+      "steps": 3,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 5.958440319122534e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 6.6709819211442765e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        4.247617497480047e-08,
+        1.4589427295862227e-11,
+        1.2977423154506752e-08,
+        5.939355294526956e-11
+      ],
+      "hvp_norm": 0.004212003867366013,
+      "fd_hvp_norm": 0.004212003867405393,
+      "v_dot_hv": 0.0004814670852082595,
+      "d2_richardson": 0.00048146708842011776,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_3",
+      "collision": "mrt",
+      "kind": "rate2",
+      "steps": 3,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 4.76902199717757e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.849489745102702e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.2783210290551883e-09,
+        1.1660546171332154e-08,
+        2.234524898040149e-11,
+        4.82567199709333e-11
+      ],
+      "hvp_norm": 0.004233691162367654,
+      "fd_hvp_norm": 0.004233691162370926,
+      "v_dot_hv": -0.0009359212136705236,
+      "d2_richardson": -0.0009359212154015003,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_3",
+      "collision": "mrt",
+      "kind": "state",
+      "steps": 3,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 2.0072050030701055e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 4.665934206826174e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.485226585989599e-10,
+        4.5792886474898093e-10,
+        4.3057010294726057e-10,
+        1.949414406624315e-10
+      ],
+      "hvp_norm": 0.0005648787595995983,
+      "fd_hvp_norm": 0.0005648787595942049,
+      "v_dot_hv": -3.595691685041013e-06,
+      "d2_richardson": -3.59569000731493e-06,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_3",
+      "collision": "cumulant",
+      "kind": "tau",
+      "steps": 3,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 4.70502839556529e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.7738087515977446e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.2553850767412614e-10,
+        2.329314795760038e-08,
+        5.866915528538617e-10,
+        4.704812104605004e-10
+      ],
+      "hvp_norm": 0.009605670858029991,
+      "fd_hvp_norm": 0.00960567086050101,
+      "v_dot_hv": -3.754197120499246e-05,
+      "d2_richardson": -3.754196454576475e-05,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_3",
+      "collision": "cumulant",
+      "kind": "rate1",
+      "steps": 3,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 7.118996031557341e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 5.7328413438377905e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        7.355144870344995e-09,
+        5.1881800585638805e-11,
+        2.2424895939418584e-07,
+        7.097937030121438e-11
+      ],
+      "hvp_norm": 0.0034552747707730096,
+      "fd_hvp_norm": 0.003455274770789303,
+      "v_dot_hv": 0.00012693167780109476,
+      "d2_richardson": 0.00012693167852877393,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_3",
+      "collision": "cumulant",
+      "kind": "rate2",
+      "steps": 3,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 6.757255289573621e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.2953600402049621e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        6.033106124881247e-10,
+        1.1128188733442604e-07,
+        2.0075764679938624e-10,
+        6.754799140338723e-11
+      ],
+      "hvp_norm": 0.010660401273166809,
+      "fd_hvp_norm": 0.010660401273575528,
+      "v_dot_hv": 8.600170275096302e-05,
+      "d2_richardson": 8.600170163693133e-05,
+      "pass": true
+    },
+    {
+      "scenario": "periodic_3",
+      "collision": "cumulant",
+      "kind": "state",
+      "steps": 3,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.90399451605203e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 2.4271827965429533e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.435078765283026e-11,
+        1.3003750659466235e-09,
+        1.1334828424035685e-10,
+        1.9087916198740009e-10
+      ],
+      "hvp_norm": 0.0007447496181944632,
+      "fd_hvp_norm": 0.0007447496181924849,
+      "v_dot_hv": -2.1708199278209297e-05,
+      "d2_richardson": -2.170819875131162e-05,
+      "pass": true
+    },
+    {
+      "scenario": "hard_mask_2",
+      "collision": "mrt",
+      "kind": "tau",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "hard",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.3696116904677897e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.6351923566353942e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        4.203782485272135e-10,
+        4.815993636083436e-10,
+        2.000571618234827e-08,
+        3.36928630579225e-10
+      ],
+      "hvp_norm": 0.010525718288165687,
+      "fd_hvp_norm": 0.010525718290619369,
+      "v_dot_hv": 0.00018556233078630678,
+      "d2_richardson": 0.00018556233108973688,
+      "pass": true
+    },
+    {
+      "scenario": "hard_mask_2",
+      "collision": "mrt",
+      "kind": "rate1",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "hard",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.642369402539568e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 7.212492535662104e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.8612212689062935e-10,
+        1.6660853057589253e-11,
+        2.0478231524379242e-10,
+        3.6507645382112196e-11
+      ],
+      "hvp_norm": 0.006076937960943071,
+      "fd_hvp_norm": 0.006076937960992705,
+      "v_dot_hv": -0.0005416958959338762,
+      "d2_richardson": -0.0005416958920268986,
+      "pass": true
+    },
+    {
+      "scenario": "hard_mask_2",
+      "collision": "mrt",
+      "kind": "rate2",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "hard",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 4.086411182249717e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 5.621154240965351e-10
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.5562439887034646e-08,
+        1.0101329649299317e-10,
+        3.004298403657227e-11,
+        4.0901614562012296e-11
+      ],
+      "hvp_norm": 0.0051654454805461015,
+      "fd_hvp_norm": 0.00516544548050358,
+      "v_dot_hv": 0.0005645375107702112,
+      "d2_richardson": 0.000564537510452876,
+      "pass": true
+    },
+    {
+      "scenario": "hard_mask_2",
+      "collision": "mrt",
+      "kind": "state",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "hard",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.4518737215099324e-10,
+        "hvp_chain_rel_l2": 2.02221099735368e-17,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.0376782192460267e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        7.649832192533239e-12,
+        5.2747369663547264e-11,
+        1.6633425214404664e-11,
+        1.5012918017697844e-10
+      ],
+      "hvp_norm": 0.0010298985298543828,
+      "fd_hvp_norm": 0.0010298985298509014,
+      "v_dot_hv": -2.5035483492313026e-05,
+      "d2_richardson": -2.503548609019089e-05,
+      "pass": true
+    },
+    {
+      "scenario": "hard_mask_2",
+      "collision": "cumulant",
+      "kind": "tau",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "hard",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.0097904936999685e-10,
+        "hvp_chain_rel_l2": 3.528732810033542e-17,
+        "grad_chain_rel_l2": 5.2639095259858726e-17,
+        "scalar_second_rel": 8.447136574817424e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.690206069235626e-10,
+        1.0737976782005033e-10,
+        6.175188218288546e-09,
+        3.009402670350068e-10
+      ],
+      "hvp_norm": 0.012137447346846702,
+      "fd_hvp_norm": 0.012137447349391449,
+      "v_dot_hv": 0.0002325914951039588,
+      "d2_richardson": 0.0002325915147512817,
+      "pass": true
+    },
+    {
+      "scenario": "hard_mask_2",
+      "collision": "cumulant",
+      "kind": "rate1",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "hard",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 4.064231601745063e-11,
+        "hvp_chain_rel_l2": 3.137634963151846e-17,
+        "grad_chain_rel_l2": 5.2639095259858726e-17,
+        "scalar_second_rel": 1.3920180024878123e-06
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.9871499108064674e-10,
+        1.408031550293297e-09,
+        1.4444133377167964e-10,
+        4.035521295041062e-11
+      ],
+      "hvp_norm": 0.004583583469093077,
+      "fd_hvp_norm": 0.004583583469118078,
+      "v_dot_hv": -9.219472718865707e-06,
+      "d2_richardson": -9.21945988519371e-06,
+      "pass": true
+    },
+    {
+      "scenario": "hard_mask_2",
+      "collision": "cumulant",
+      "kind": "rate2",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "hard",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.697420251892547e-11,
+        "hvp_chain_rel_l2": 4.329831526035886e-17,
+        "grad_chain_rel_l2": 5.2639095259858726e-17,
+        "scalar_second_rel": 2.5653347183047565e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.212266933584007e-09,
+        1.2823782058439178e-10,
+        4.41891701107212e-11,
+        1.6924909164080608e-11
+      ],
+      "hvp_norm": 0.012573825113516469,
+      "fd_hvp_norm": 0.01257382511360405,
+      "v_dot_hv": -5.3026370075023845e-05,
+      "d2_richardson": -5.302635647198503e-05,
+      "pass": true
+    },
+    {
+      "scenario": "hard_mask_2",
+      "collision": "cumulant",
+      "kind": "state",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "hard",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.6088903042314382e-10,
+        "hvp_chain_rel_l2": 1.2709963046749751e-16,
+        "grad_chain_rel_l2": 5.2639095259858726e-17,
+        "scalar_second_rel": 1.8315150789034667e-06
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.6495866505028184e-11,
+        1.614190356845851e-09,
+        1.1818954022686995e-10,
+        1.6381070700655448e-10
+      ],
+      "hvp_norm": 0.001191891087060797,
+      "fd_hvp_norm": 0.0011918910870605411,
+      "v_dot_hv": -6.752703366638552e-06,
+      "d2_richardson": -6.752690998960513e-06,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "mrt",
+      "kind": "tau",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.391369691888887e-10,
+        "hvp_chain_rel_l2": 8.077629346426571e-17,
+        "grad_chain_rel_l2": 9.8303309759593e-17,
+        "scalar_second_rel": 9.019539365068232e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.9338447206351283e-10,
+        9.528463389193184e-10,
+        2.5175693292976295e-09,
+        3.391226649510118e-10,
+        2.1066313187086322e-10
+      ],
+      "hvp_norm": 0.00835127887232391,
+      "fd_hvp_norm": 0.008351278874112729,
+      "v_dot_hv": 8.806369098869514e-05,
+      "d2_richardson": 8.806368304575586e-05,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "mrt",
+      "kind": "rate1",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.8137422764870016e-11,
+        "hvp_chain_rel_l2": 7.549768132372426e-17,
+        "grad_chain_rel_l2": 9.8303309759593e-17,
+        "scalar_second_rel": 4.878617303540284e-10
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.8537364604385077e-10,
+        3.096951474271867e-11,
+        6.050686833689415e-10,
+        3.8007346725351505e-11,
+        3.5550615018694084e-11
+      ],
+      "hvp_norm": 0.004916971938615003,
+      "fd_hvp_norm": 0.0049169719386557825,
+      "v_dot_hv": 0.0003559491154406328,
+      "d2_richardson": 0.00035594911561428674,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "mrt",
+      "kind": "rate2",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 4.0992686258790394e-11,
+        "hvp_chain_rel_l2": 5.932380161068481e-17,
+        "grad_chain_rel_l2": 9.8303309759593e-17,
+        "scalar_second_rel": 2.047963331223207e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.2802575374482455e-09,
+        2.575060325522049e-10,
+        5.639409378656546e-11,
+        4.085330138010873e-11,
+        3.6462795089419537e-11
+      ],
+      "hvp_norm": 0.004341970566444152,
+      "fd_hvp_norm": 0.004341970566401828,
+      "v_dot_hv": 0.00033002225628639534,
+      "d2_richardson": 0.00033002224952766054,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "mrt",
+      "kind": "state",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.6727698974209074e-10,
+        "hvp_chain_rel_l2": 1.1355600791083178e-16,
+        "grad_chain_rel_l2": 9.8303309759593e-17,
+        "scalar_second_rel": 4.7139915056654126e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.9058482207766944e-11,
+        8.423386794955761e-12,
+        2.491656324247098e-10,
+        1.6929065985527636e-10,
+        4.0800861599461335e-10
+      ],
+      "hvp_norm": 0.0008076253214004763,
+      "fd_hvp_norm": 0.0008076253213944386,
+      "v_dot_hv": -1.8157581997517246e-05,
+      "d2_richardson": -1.815759055699001e-05,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "mrt",
+      "kind": "geometry",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 9.610369555294322e-11,
+        "hvp_chain_rel_l2": 2.6780680796149476e-16,
+        "grad_chain_rel_l2": 9.8303309759593e-17,
+        "scalar_second_rel": 2.4626721198725675e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.0224376497398907e-09,
+        7.334002152732806e-11,
+        3.889695802738734e-11,
+        9.719025276240984e-11,
+        9.829826471010213e-11
+      ],
+      "hvp_norm": 0.002854639372648226,
+      "fd_hvp_norm": 0.0028546393725915396,
+      "v_dot_hv": -0.0005600427721897704,
+      "d2_richardson": -0.000560042785981788,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "cumulant",
+      "kind": "tau",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.058286821617368e-10,
+        "hvp_chain_rel_l2": 1.1852852234718438e-16,
+        "grad_chain_rel_l2": 1.1337058148550143e-16,
+        "scalar_second_rel": 2.6935813225478143e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        5.366841651718495e-10,
+        7.165538618100139e-10,
+        7.605343636391063e-08,
+        3.057619296053358e-10,
+        4.4071095880141566e-10
+      ],
+      "hvp_norm": 0.00941297877612654,
+      "fd_hvp_norm": 0.009412978777957248,
+      "v_dot_hv": 0.00012492864386892682,
+      "d2_richardson": 0.00012492864723398153,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "cumulant",
+      "kind": "rate1",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 4.0005690867022354e-11,
+        "hvp_chain_rel_l2": 1.2387439008527434e-16,
+        "grad_chain_rel_l2": 1.1337058148550143e-16,
+        "scalar_second_rel": 1.0544947503209298e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.1732683855610506e-10,
+        4.561116857960139e-12,
+        5.741670683189802e-10,
+        4.061565163615172e-11,
+        2.636653550984309e-11
+      ],
+      "hvp_norm": 0.003977480708630566,
+      "fd_hvp_norm": 0.00397748070865777,
+      "v_dot_hv": 0.0007831204874752232,
+      "d2_richardson": 0.0007831204957331877,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "cumulant",
+      "kind": "rate2",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.764504954965192e-11,
+        "hvp_chain_rel_l2": 1.0315001490981676e-16,
+        "grad_chain_rel_l2": 1.1337058148550143e-16,
+        "scalar_second_rel": 2.9286577285562494e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.8005295423904318e-08,
+        2.822288434708016e-10,
+        3.1210095783318443e-10,
+        1.757409607379608e-11,
+        2.2865867033132178e-10
+      ],
+      "hvp_norm": 0.009730624655302342,
+      "fd_hvp_norm": 0.009730624655367396,
+      "v_dot_hv": -2.941472327345444e-05,
+      "d2_richardson": -2.9414722411997874e-05,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "cumulant",
+      "kind": "state",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.6610153860829924e-10,
+        "hvp_chain_rel_l2": 1.4533406496659386e-16,
+        "grad_chain_rel_l2": 1.1337058148550143e-16,
+        "scalar_second_rel": 1.5006506143975537e-06
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.718419273812422e-12,
+        7.156343149393541e-10,
+        2.2064678443097207e-11,
+        1.7071527740563788e-10,
+        3.4949521954726844e-12
+      ],
+      "hvp_norm": 0.0008971999029189285,
+      "fd_hvp_norm": 0.0008971999029210129,
+      "v_dot_hv": 5.936818150292579e-07,
+      "d2_richardson": 5.936804686456724e-07,
+      "pass": true
+    },
+    {
+      "scenario": "soft_geometry_2",
+      "collision": "cumulant",
+      "kind": "geometry",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "geometry",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 9.223189720058904e-11,
+        "hvp_chain_rel_l2": 2.5692856772587166e-16,
+        "grad_chain_rel_l2": 1.1337058148550143e-16,
+        "scalar_second_rel": 2.11130004393275e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.8009228659343114e-09,
+        3.3570009127910213e-11,
+        2.936879823930861e-10,
+        9.273148530905062e-11,
+        8.05640063978413e-11
+      ],
+      "hvp_norm": 0.003488361541012896,
+      "fd_hvp_norm": 0.0034883615409414905,
+      "v_dot_hv": -0.0005189686892097767,
+      "d2_richardson": -0.0005189686903054753,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "mrt",
+      "kind": "tau",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.124206039343666e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 5.487232611487026e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        6.198669506648107e-10,
+        1.6960923959422372e-09,
+        1.7964802904172405e-09,
+        3.1232960562071007e-10,
+        1.421618503512294e-10
+      ],
+      "hvp_norm": 0.009736085467884494,
+      "fd_hvp_norm": 0.009736085470033348,
+      "v_dot_hv": 0.0001265365414128728,
+      "d2_richardson": 0.00012653653446951843,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "mrt",
+      "kind": "rate1",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.118848506047976e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 4.613921489142405e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.837396953700807e-10,
+        1.1063895234925594e-11,
+        1.1344619092820108e-08,
+        3.241969511448797e-11,
+        3.849538780654076e-11
+      ],
+      "hvp_norm": 0.005943605216615984,
+      "fd_hvp_norm": 0.005943605216670055,
+      "v_dot_hv": -0.0017436574123362867,
+      "d2_richardson": -0.001743657420381385,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "mrt",
+      "kind": "rate2",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 4.07440953023885e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 5.252372898846267e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.2705433320836476e-10,
+        5.313247706012407e-09,
+        1.0167651934926563e-11,
+        4.074910925976543e-11,
+        9.510496511277607e-10
+      ],
+      "hvp_norm": 0.004434371681251186,
+      "fd_hvp_norm": 0.004434371681207749,
+      "v_dot_hv": 0.0001054222238012357,
+      "d2_richardson": 0.00010542221826406739,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "mrt",
+      "kind": "state",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.5892940045688823e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 6.711984539826302e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        7.615016111148351e-11,
+        3.523250894952822e-11,
+        9.195842449850191e-11,
+        1.6301492329863287e-10,
+        7.755233176959722e-11
+      ],
+      "hvp_norm": 0.0008919648865244997,
+      "fd_hvp_norm": 0.0008919648865208714,
+      "v_dot_hv": 1.673959317840417e-05,
+      "d2_richardson": 1.6739581942815107e-05,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "mrt",
+      "kind": "inlet",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.1381775637139522e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.0683495812526181e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        7.800829272325584e-11,
+        1.3899223151169563e-11,
+        7.2276237998459875e-09,
+        1.1676744054992752e-11,
+        9.209262869291293e-13
+      ],
+      "hvp_norm": 0.007114060871525228,
+      "fd_hvp_norm": 0.007114060871525343,
+      "v_dot_hv": 0.001735568704425156,
+      "d2_richardson": 0.001735568702570962,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "cumulant",
+      "kind": "tau",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 2.839443524226237e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 6.56822340594882e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        4.687306207799153e-10,
+        2.6161772628358847e-09,
+        2.011024355948552e-08,
+        2.838646818829993e-10,
+        4.5872349507251034e-10
+      ],
+      "hvp_norm": 0.01112562161948326,
+      "fd_hvp_norm": 0.011125621621693319,
+      "v_dot_hv": 0.00013353678540925328,
+      "d2_richardson": 0.00013353679418024825,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "cumulant",
+      "kind": "rate1",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.6925045501247086e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 5.096575519981753e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        6.864851548575701e-10,
+        9.545033881440076e-12,
+        1.0018021572250993e-10,
+        3.880687858047291e-11,
+        1.0646291686857621e-10
+      ],
+      "hvp_norm": 0.004774971054445633,
+      "fd_hvp_norm": 0.0047749710544862925,
+      "v_dot_hv": -0.001575693991597046,
+      "d2_richardson": -0.0015756939835664026,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "cumulant",
+      "kind": "rate2",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.6778261183894173e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 8.410916145868999e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        3.1145596185854427e-10,
+        7.470897274440331e-11,
+        7.264393418457678e-10,
+        1.673837516369032e-11,
+        2.2861263223030483e-10
+      ],
+      "hvp_norm": 0.011504619273890217,
+      "fd_hvp_norm": 0.01150461927397047,
+      "v_dot_hv": -1.1283947978410464e-05,
+      "d2_richardson": -1.1283938301971663e-05,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "cumulant",
+      "kind": "state",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.7727965024418204e-10,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.2347412398525788e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.920539638490687e-11,
+        6.4037974765607155e-09,
+        1.1411283851463363e-10,
+        1.8308815515125187e-10,
+        7.23505078163768e-11
+      ],
+      "hvp_norm": 0.0010294106027600902,
+      "fd_hvp_norm": 0.0010294106027498625,
+      "v_dot_hv": 3.178836163458846e-05,
+      "d2_richardson": 3.178836555962905e-05,
+      "pass": true
+    },
+    {
+      "scenario": "closures_2",
+      "collision": "cumulant",
+      "kind": "inlet",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "none",
+      "closures": true,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.2277127460053115e-11,
+        "hvp_chain_rel_l2": 0.0,
+        "grad_chain_rel_l2": 0.0,
+        "scalar_second_rel": 1.1798276175619594e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.93536421487664e-10,
+        2.934864190774369e-11,
+        1.649495013342138e-10,
+        1.2339028150329262e-11,
+        9.604162115559324e-12
+      ],
+      "hvp_norm": 0.00810841663820732,
+      "fd_hvp_norm": 0.008108416638212965,
+      "v_dot_hv": 0.0019400388905187987,
+      "d2_richardson": 0.0019400388928077102,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "mrt",
+      "kind": "tau",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.7530772615791028e-10,
+        "hvp_chain_rel_l2": 1.3980854457131653e-16,
+        "grad_chain_rel_l2": 1.6940886120052793e-16,
+        "scalar_second_rel": 1.6490558998963394e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.2199667407855353e-10,
+        4.4417112429141493e-10,
+        7.707709031872758e-10,
+        1.750305569782202e-10,
+        3.1312627967640375e-10
+      ],
+      "hvp_norm": 0.003964948207612916,
+      "fd_hvp_norm": 0.003964948207860509,
+      "v_dot_hv": -3.750113702964255e-05,
+      "d2_richardson": -3.750113764805727e-05,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "mrt",
+      "kind": "rate1",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.8509852860256874e-11,
+        "hvp_chain_rel_l2": 1.5950549533829615e-16,
+        "grad_chain_rel_l2": 1.6940886120052793e-16,
+        "scalar_second_rel": 8.869532292909478e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        7.646067922835455e-11,
+        9.538532173689885e-12,
+        4.633520364129764e-09,
+        3.7729079300774846e-11,
+        6.019577032470253e-11
+      ],
+      "hvp_norm": 0.0024425153126132865,
+      "fd_hvp_norm": 0.0024425153126326187,
+      "v_dot_hv": -0.0003466400380143414,
+      "d2_richardson": -0.00034664004108887644,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "mrt",
+      "kind": "rate2",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 5.445059636064232e-11,
+        "hvp_chain_rel_l2": 1.6209659085508505e-16,
+        "grad_chain_rel_l2": 1.6940886120052793e-16,
+        "scalar_second_rel": 9.854002142264347e-09
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.3455414963764122e-10,
+        4.054415127909091e-08,
+        6.288254176137155e-12,
+        5.539072917272074e-11,
+        5.301354747503826e-11
+      ],
+      "hvp_norm": 0.0018046578576844672,
+      "fd_hvp_norm": 0.0018046578576648674,
+      "v_dot_hv": 0.0003269027080415014,
+      "d2_richardson": 0.00032690271126280143,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "mrt",
+      "kind": "state",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.676395721040915e-10,
+        "hvp_chain_rel_l2": 1.7811143434509728e-16,
+        "grad_chain_rel_l2": 1.6940886120052793e-16,
+        "scalar_second_rel": 3.7357484410957315e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        8.190635120582853e-13,
+        8.519610965964545e-10,
+        1.2010180969913306e-10,
+        1.6421417007827022e-10,
+        1.8102795460429893e-10
+      ],
+      "hvp_norm": 0.0004618483375291418,
+      "fd_hvp_norm": 0.00046184833753293205,
+      "v_dot_hv": -8.968048300867229e-06,
+      "d2_richardson": -8.968047965843504e-06,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "mrt",
+      "kind": "weight",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.1425041538724765e-10,
+        "hvp_chain_rel_l2": 2.0751263157887253e-16,
+        "grad_chain_rel_l2": 1.6940886120052793e-16,
+        "scalar_second_rel": 3.023396669389575e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        7.626334213991504e-10,
+        1.6014345260803088e-10,
+        1.0323150749285554e-08,
+        1.0985382422686441e-10,
+        2.040687692789612e-10
+      ],
+      "hvp_norm": 0.0009849647739888377,
+      "fd_hvp_norm": 0.0009849647739850146,
+      "v_dot_hv": 3.6743419333651316e-05,
+      "d2_richardson": 3.6743420444550666e-05,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "cumulant",
+      "kind": "tau",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.7989099470661093e-10,
+        "hvp_chain_rel_l2": 2.0473760226869663e-16,
+        "grad_chain_rel_l2": 1.9763221764335332e-16,
+        "scalar_second_rel": 6.78556337595703e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.945185317635486e-10,
+        3.961219879272834e-10,
+        3.3545780496697833e-09,
+        1.7960486046906667e-10,
+        2.9761592514646923e-10
+      ],
+      "hvp_norm": 0.0038172882111857974,
+      "fd_hvp_norm": 0.0038172882114294346,
+      "v_dot_hv": -4.679893227387018e-05,
+      "d2_richardson": -4.679892909829897e-05,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "cumulant",
+      "kind": "rate1",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.823103101825521e-11,
+        "hvp_chain_rel_l2": 2.0309658916555273e-16,
+        "grad_chain_rel_l2": 1.9763221764335332e-16,
+        "scalar_second_rel": 4.502804962036664e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        6.369632180423423e-11,
+        4.5550824007537335e-10,
+        1.1630760979392851e-09,
+        3.450154617113018e-11,
+        6.880904426571203e-11
+      ],
+      "hvp_norm": 0.002282433002824924,
+      "fd_hvp_norm": 0.0022824330028353257,
+      "v_dot_hv": -2.1014010760150592e-05,
+      "d2_richardson": -2.1014009813930673e-05,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "cumulant",
+      "kind": "rate2",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 3.0566028749029175e-11,
+        "hvp_chain_rel_l2": 2.470621031593076e-16,
+        "grad_chain_rel_l2": 1.9763221764335332e-16,
+        "scalar_second_rel": 1.5452688134760581e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        2.0355947765755837e-09,
+        1.1808260230625723e-09,
+        6.159966861097816e-10,
+        2.716707164991202e-11,
+        2.6984368607905726e-10
+      ],
+      "hvp_norm": 0.0028983185691225893,
+      "fd_hvp_norm": 0.0028983185691399565,
+      "v_dot_hv": -1.9917349875222536e-05,
+      "d2_richardson": -1.9917346797456575e-05,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "cumulant",
+      "kind": "state",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.9982389402672313e-10,
+        "hvp_chain_rel_l2": 2.2232455741675353e-16,
+        "grad_chain_rel_l2": 1.9763221764335332e-16,
+        "scalar_second_rel": 9.345515423755581e-07
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.53455226429644e-10,
+        3.639843393373643e-10,
+        1.3678129880100623e-09,
+        1.8842603041794328e-10,
+        2.002027136940247e-10
+      ],
+      "hvp_norm": 0.00044011904557521753,
+      "fd_hvp_norm": 0.00044011904557889205,
+      "v_dot_hv": -5.071196216746206e-06,
+      "d2_richardson": -5.07119147745196e-06,
+      "pass": true
+    },
+    {
+      "scenario": "free_weight_2",
+      "collision": "cumulant",
+      "kind": "weight",
+      "steps": 2,
+      "grid": [
+        6,
+        6,
+        6
+      ],
+      "solid": "weight",
+      "closures": false,
+      "metrics": {
+        "hvp_fd_rel_l2": 1.164782466553194e-10,
+        "hvp_chain_rel_l2": 2.2486198755818284e-16,
+        "grad_chain_rel_l2": 1.9763221764335332e-16,
+        "scalar_second_rel": 7.724197833930942e-08
+      },
+      "hvp_fd_per_leaf_rel_l2": [
+        1.5372890137954286e-09,
+        2.7211314709278942e-09,
+        4.302227365049207e-09,
+        1.0470958873954641e-10,
+        2.640272355886552e-10
+      ],
+      "hvp_norm": 0.0009425854881079497,
+      "fd_hvp_norm": 0.0009425854881057707,
+      "v_dot_hv": 2.603416243281646e-05,
+      "d2_richardson": 2.6034164443746826e-05,
+      "pass": true
+    }
+  ],
+  "verdict": {
+    "pass": true,
+    "review_status": "pending_independent_review"
+  }
+}
