@@ -1,0 +1,421 @@
+{
+  "schema": "tis-balanced-fp32-reflux-cpu-v1",
+  "base_commit": "66d01f5fab5ad82162224f1b7ae745bb25cdd3bc",
+  "source_blobs": {
+    "src/tensorlbm/_collision_primitives.py": "02341bf8d9511e3bbb0c7fad9e8a966250839463",
+    "src/tensorlbm/sphere_bfl_control_volume.py": "e7f55c8858f1c1d62e7279e2754adcd68a61430f",
+    "src/tensorlbm/les_bptt.py": "712b31ccb3c038dbb950a44881351acd0127e7fb",
+    "src/tensorlbm/population_positivity.py": "bf36f88931d5ec1b76cf687148ed8b3c15be99fe",
+    "src/tensorlbm/kinetic_flux_register.py": "d4157b8cb365bc23f6c189e4c04686cf1bd541e1",
+    "src/tensorlbm/fixed_nested_transfer.py": "2db8522ed6d081bc411566083d85e088800b2e34",
+    "src/tensorlbm/bfl_common.py": "4619107cd9470be51a1f33186eb9fccebce7e9be",
+    "src/tensorlbm/sponge_layer.py": "5b054307d7ab35070331bf2cf1e4ee122806753a",
+    "src/tensorlbm/external_open_boundary.py": "24312bc3ba54ae66fd753641e13904fa1d44b5a3",
+    "src/tensorlbm/open_boundary_audit.py": "14bf2fd585f0f5f337a6bb87789397837be1dc0b",
+    "src/tensorlbm/checkpoint_io.py": "e3295cb6981026787fd6d18ef1203bfba81be27c",
+    "src/tensorlbm/boundaries3d.py": "7fb7bf829d2b363c51e6f24d775b9ced509eaee7",
+    "src/tensorlbm/solver3d.py": "2007dad43ce9d8268181c2064822032e15932a8e",
+    "src/tensorlbm/sphere_amr_common.py": "3ac6438448d6a4c45e49a804202bce797e16262a",
+    "src/tensorlbm/cuda_memory_budget.py": "4554d1682404967aed47d245dfac544a4a440f82",
+    "src/tensorlbm/drag_pressure.py": "f0cbf45ef7175485a195729a7b7814405a8d27c8",
+    "src/tensorlbm/interpolated_bc.py": "68adcdd26991fa3b63a0ea8c1900159378515629",
+    "src/tensorlbm/d3q19.py": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+    "src/tensorlbm/reflux_accuracy.py": "2e01c343abd3b7ef31b307fe32746d5e8b567e78",
+    "src/tensorlbm/amr_interface_filter.py": "1ee91d241ab5dcfb23a5d41275b67966147723f0",
+    "src/tensorlbm/static_block_amr.py": "6c2b4335337e997d2c75a811ea105226e1a4cdaa",
+    "src/tensorlbm/boundaries.py": "fd6a746f79c5de79e207ea5ad48d16c41f8b8cb5",
+    "src/tensorlbm/input_contract.py": "29d5885b6b735068691304e61b8ed978d384fdff",
+    "src/tensorlbm/registry.py": "b38c359f3e1d43cc30bf802079f92e08b09a6699",
+    "src/tensorlbm/refinement.py": "fa565282fd2fcb6ff584d4dadf5b9c0e132626b8",
+    "src/tensorlbm/d2q9.py": "c1590f13125ed11a05363b1227e30e117c61d9d2",
+    "src/tensorlbm/linalg_safe.py": "b169b69df7dfa1c2b6087411a10e5a0352b4f274",
+    "src/tensorlbm/bfl_d3q19.py": "e475efbfcded9d1e5d87454d15bbeb03e159f921",
+    "src/tensorlbm/fused_push_pull3d.py": "4c8e52c084bfa6bb1c67d6ba225aa7b17e39c733",
+    "src/tensorlbm/amr_shell_workload.py": "15a25a75fff7f568b669a999a66f1d05fd67bedd",
+    "src/tensorlbm/d3q27.py": "920114739d95cd77d41e605a51a78b080978ac75",
+    "src/tensorlbm/cumulant.py": "6bcbed868aee74002c68d3e5cfe876f901b19dd8",
+    "src/tensorlbm/boundary/boundaries3d.py": "51bd12644e8e9142f0d0b3f53caebff713d6243d",
+    "src/tensorlbm/boundary/solver2d.py": "2afbf5758db9f9fce1495a7bdac7ebd7e73d60c0",
+    "src/tensorlbm/boundary/d2q9.py": "5bacd49a56a7d05089a098e82ce9fb4f352487df",
+    "src/tensorlbm/boundary/equilibrium_extrapolation.py": "461cc6695e71c30ae3353243289e04d2daa7522e",
+    "src/tensorlbm/boundary/sponge_layer.py": "1eec7f9379b14e0a9a75195f4ce03cb11a283aee",
+    "src/tensorlbm/boundary/wall_normal_iso8.py": "2e1bc18a6700a1e6d4892db42f6d5293ad31ddf7",
+    "src/tensorlbm/boundary/wall_normal_preprocess.py": "850d27b83264bad56b3c45dd467b3cae28cbaf93",
+    "src/tensorlbm/boundary/__init__.py": "85c7158fc062f776a07b6899e1a21a9f5b43d7eb",
+    "src/tensorlbm/boundary/zou_he_3d.py": "7fc056ba1f171c4e3752afb5fb85fa9e96c1db58",
+    "src/tensorlbm/solver.py": "25c6d9b19d315072a06021de8e1a5c28b2a26886",
+    "src/tensorlbm/amr_shell_contract.py": "8c8f9e74cd9617f74cc7a5756e0099b2c57e4ad4",
+    "src/tensorlbm/amr_checkpoint.py": "6ffa669f8aa5acdd67f6910f6c040774894338d2",
+    "src/tensorlbm/entropic_kbc.py": "1e006344ee0dc94c7616b81c29a2062c8d2cfa96",
+    "src/tensorlbm/boundary/suction.py": "2e4cfa98643ccbae8a1cb98c4a7af53100cd6f48",
+    "src/tensorlbm/boundary/nebb.py": "c6b0d6f47b303f6837a31487c75b55794efbd3dc",
+    "src/tensorlbm/diff3d.py": "c6db8c511b8ee8d08a869d57fa6940e5a3eb599e",
+    "src/tensorlbm/amr_capability_contract.py": "6bf27b63bb8afa8fc9f5d3d14bdd508fc4ffa2ec",
+    "src/tensorlbm/amr_population_transfer.py": "01b3bfbfea0ebed6550574703cdfbd467a26905d",
+    "src/tensorlbm/amr_shell_planning.py": "4578112c84614630b50d207203d3fdfe599c198f",
+    "src/tensorlbm/chunked_collision.py": "6396d9a3b44329e22608f222e198d944bac872bd",
+    "src/tensorlbm/_boundary_primitives.py": "d632c5d09c3f7240fa4a065ee364a8d3c2c06a7d",
+    "src/tensorlbm/_lattice3d_primitives.py": "49543b3e7cf6c434e6c44fac82455cff2c1f9c09",
+    "src/tensorlbm/control_volume_force.py": "7b25823714ddbec93109902d359438721b8a5d11",
+    "src/tensorlbm/fused_push_pull.py": "eb30bddb9d351d8ea06462e733acb12e8cfdd299",
+    "src/tensorlbm/evidence_io.py": "7599bc5e9838b5b3de1baeda238dda678114d487",
+    "tests/test_tis_amr_conservation.py": "ac171901eb3636e88a9cb5bdf691a5396c13d3a9",
+    "src/tensorlbm/gemm_collision.py": "cea78d2ee9676f3082ee4be534b80f16c129b86d",
+    "src/tensorlbm/force_convergence.py": "7ed25e1e0a3ac7d19d2ff2037ddcfe80ff843d55",
+    "docs/amr-shell-contract-ag04.md": "1af671e8edbd2e953d58c144a475af0eb98c1056",
+    "tests/test_tis_reflux_accuracy.py": "1ed2d467fdb2aed9ebd26075946a7c80e080a12f",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py": "63e97b79a6c6f73d68c9c12302e78ecd4fdd8237",
+    "tests/test_tis_reflux_state_precision.py": "7f12cb561af5a388a5a715d03d75d93e9dcf3791"
+  },
+  "modified_blobs": {
+    "src/tensorlbm/kinetic_flux_register.py": "77f6dc0d70eddb26082a02ce6c7f9fafca52a249",
+    "src/tensorlbm/static_block_amr.py": "9e147ad8248a866b4c774ad25dc1046d3955cd38",
+    "src/tensorlbm/amr_shell_workload.py": "13b4c1e79670ec233f9af6fc2c37d72121533a3a",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py": "8556ee00d13c526939f6425d3a338c3b9adf7415",
+    "docs/amr-shell-contract-ag04.md": "e7c6e45afdbf6da08b9788544a0fcea3f4ac6ee6",
+    "tests/test_tis_balanced_reflux.py": "c6b26591430e6cfb362d3e000dafeca341b1920b"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.7.1+cpu",
+    "device": "cpu",
+    "threads": 2
+  },
+  "sphere": {
+    "nearest": {
+      "phase": "a",
+      "cd": 13.597372394118471,
+      "reference_cd": 1.0917310910948732,
+      "reference_error_pct": 1145.4873278805283,
+      "state_hash": "f17162dd4e61475be9b2712b50334805e7e75a86926b8f4fb0617daf2dfb4dc7",
+      "n_force_samples": 8,
+      "force_history": [
+        14.241328336298466,
+        44.2845519464463,
+        37.494037663564086,
+        23.587432188913226,
+        16.288977393880486,
+        10.519813880324364,
+        6.748756835237145,
+        4.308544363826513
+      ],
+      "conservation_counts": [
+        8,
+        8,
+        8
+      ],
+      "conservation_min_checks": 8,
+      "conservation_all_passed": false,
+      "conservation_max_relative_error": {
+        "relative_mass_error": 0.7064868336544636,
+        "relative_momentum_error": 0.03451090544612094
+      },
+      "conservation_accuracy_diagnostic": {
+        "schema": "tensorlbm-reflux-accuracy-candidate-v1",
+        "candidate_all_passed": false,
+        "interfaces": [
+          {
+            "sample_count": 8,
+            "candidate_passed_count": 1,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              1.2293457984924316e-05,
+              5.272217094898224e-06,
+              3.448920324444771e-06,
+              3.469642251729965e-06
+            ],
+            "max_gross_relative_residual": [
+              2.4321060094076547e-08,
+              2.1876988650047843e-08,
+              1.152125898443589e-08,
+              1.1590481427272737e-08
+            ],
+            "max_roundoff_envelope": [
+              1.0093593966633765e-11,
+              3.902755763403257e-12,
+              4.294635318060315e-12,
+              4.294635309083751e-12
+            ],
+            "interface": 0,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 16,
+            "candidate_passed_count": 0,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              2.063484862446785e-05,
+              2.4172477424144745e-06,
+              2.539250999689102e-06,
+              2.830987796187401e-06
+            ],
+            "max_gross_relative_residual": [
+              3.64567428426885e-08,
+              7.66511304783829e-09,
+              8.13017973593028e-09,
+              9.072146660568097e-09
+            ],
+            "max_roundoff_envelope": [
+              1.1209506085206962e-11,
+              4.664060517267629e-12,
+              4.6179919221409626e-12,
+              4.617991923651394e-12
+            ],
+            "interface": 1,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 32,
+            "candidate_passed_count": 0,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              3.338721580803394e-05,
+              1.4435965567827225e-05,
+              9.78400930762291e-06,
+              6.143702194094658e-06
+            ],
+            "max_gross_relative_residual": [
+              2.1055768164395177e-08,
+              1.6315673750717533e-08,
+              1.1163889665120455e-08,
+              7.0120925622950165e-09
+            ],
+            "max_roundoff_envelope": [
+              3.0069422346414835e-11,
+              1.26191865661179e-11,
+              1.2501800811852814e-11,
+              1.2501800829789399e-11
+            ],
+            "interface": 2,
+            "missing_root_steps": 0
+          }
+        ]
+      },
+      "peak_memory_kib": 369808,
+      "cell_saving_fraction": 0.9868079291449653,
+      "params": {
+        "nx": 32,
+        "ny": 24,
+        "nz": 24,
+        "radius": 2.0,
+        "reynolds": 100.0,
+        "lattice_speed": 0.06,
+        "steps": 8,
+        "warmup_steps": 5,
+        "ramp_steps": 3,
+        "shell_margin": 4,
+        "wake_cells": 10,
+        "l2_margin": 2,
+        "wall_margin": 1,
+        "cv_margin": 2,
+        "sponge_width": 4,
+        "sponge_strength": 0.2,
+        "ghost_interpolation": "trilinear",
+        "collision": "cumulant",
+        "lattice": "D3Q19",
+        "ratio": 2,
+        "ghost": 1,
+        "population_dtype": "float32",
+        "reflux_rounding": "nearest"
+      }
+    },
+    "balanced": {
+      "phase": "a",
+      "cd": 13.597372155923354,
+      "reference_cd": 1.0917310910948732,
+      "reference_error_pct": 1145.4873060624157,
+      "state_hash": "e4b8b861f4bffd3b0417f5e1c012558f26d49558b549a43ba1c8fb2a67c85e62",
+      "n_force_samples": 8,
+      "force_history": [
+        14.241328336298466,
+        44.28455202654004,
+        37.49404106847942,
+        23.58743568882346,
+        16.28898648172617,
+        10.519809730350971,
+        6.748746624216437,
+        4.308539893478155
+      ],
+      "conservation_counts": [
+        8,
+        8,
+        8
+      ],
+      "conservation_min_checks": 8,
+      "conservation_all_passed": false,
+      "conservation_max_relative_error": {
+        "relative_mass_error": 0.0004063642899569021,
+        "relative_momentum_error": 4.780571756385324e-05
+      },
+      "conservation_accuracy_diagnostic": {
+        "schema": "tensorlbm-reflux-accuracy-candidate-v1",
+        "candidate_all_passed": false,
+        "interfaces": [
+          {
+            "sample_count": 8,
+            "candidate_passed_count": 1,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              1.885928213596344e-08,
+              3.958120942115784e-09,
+              3.4924596548080444e-09,
+              4.6566128730773926e-09
+            ],
+            "max_gross_relative_residual": [
+              3.7278609636880763e-11,
+              1.6431972170412043e-11,
+              1.1661293775520466e-11,
+              1.5555557156346832e-11
+            ],
+            "max_roundoff_envelope": [
+              1.0093593988653313e-11,
+              3.90275577659017e-12,
+              4.294635318237332e-12,
+              4.294635304841969e-12
+            ],
+            "interface": 0,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 16,
+            "candidate_passed_count": 4,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              1.7229467630386353e-08,
+              4.6566128730773926e-09,
+              3.259629011154175e-09,
+              6.28642737865448e-09
+            ],
+            "max_gross_relative_residual": [
+              3.040818022673596e-11,
+              1.4843553735072112e-11,
+              1.0445764824323782e-11,
+              2.013030344791083e-11
+            ],
+            "max_roundoff_envelope": [
+              1.1209506112558516e-11,
+              4.664060535091717e-12,
+              4.61799192214758e-12,
+              4.6179919246638635e-12
+            ],
+            "interface": 1,
+            "missing_root_steps": 0
+          },
+          {
+            "sample_count": 32,
+            "candidate_passed_count": 12,
+            "candidate_all_passed": false,
+            "limited_sample_count": 0,
+            "valid": true,
+            "max_absolute_residual": [
+              2.0721927285194397e-08,
+              7.916241884231567e-09,
+              6.05359673500061e-09,
+              8.149072527885437e-09
+            ],
+            "max_gross_relative_residual": [
+              1.306835826224518e-11,
+              8.961603538146074e-12,
+              6.915015933556482e-12,
+              9.289828864721339e-12
+            ],
+            "max_roundoff_envelope": [
+              3.0069422228794715e-11,
+              1.2619186557250524e-11,
+              1.2501800762943279e-11,
+              1.2501800758249856e-11
+            ],
+            "interface": 2,
+            "missing_root_steps": 0
+          }
+        ]
+      },
+      "peak_memory_kib": 371620,
+      "cell_saving_fraction": 0.9868079291449653,
+      "params": {
+        "nx": 32,
+        "ny": 24,
+        "nz": 24,
+        "radius": 2.0,
+        "reynolds": 100.0,
+        "lattice_speed": 0.06,
+        "steps": 8,
+        "warmup_steps": 5,
+        "ramp_steps": 3,
+        "shell_margin": 4,
+        "wake_cells": 10,
+        "l2_margin": 2,
+        "wall_margin": 1,
+        "cv_margin": 2,
+        "sponge_width": 4,
+        "sponge_strength": 0.2,
+        "ghost_interpolation": "trilinear",
+        "collision": "cumulant",
+        "lattice": "D3Q19",
+        "ratio": 2,
+        "ghost": 1,
+        "population_dtype": "float32",
+        "reflux_rounding": "balanced"
+      }
+    }
+  },
+  "direct_bgk": {
+    "exterior_cells": {
+      "nearest_max_directional_residual": 2.0799537500323928e-07,
+      "balanced_max_directional_residual": 1.4487240049092243e-09,
+      "cells_changed": 187,
+      "nearest_moments": [
+        1.1362135410308838e-07,
+        3.241002559661865e-07,
+        7.264316082000732e-08,
+        5.029141902923584e-08
+      ],
+      "balanced_moments": [
+        1.30385160446167e-08,
+        0.0,
+        1.862645149230957e-09,
+        1.862645149230957e-09
+      ]
+    },
+    "crossing_links": {
+      "nearest_max_directional_residual": 6.690000494379011e-08,
+      "balanced_max_directional_residual": 4.65661288175101e-10,
+      "cells_changed": 158,
+      "nearest_moments": [
+        2.0489096641540527e-08,
+        3.725290298461914e-09,
+        5.029141902923584e-08,
+        5.774199962615967e-08
+      ],
+      "balanced_moments": [
+        1.862645149230957e-09,
+        0.0,
+        1.862645149230957e-09,
+        1.862645149230957e-09
+      ]
+    }
+  },
+  "tests": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=2 python -m unittest discover -s tests -p 'test_tis*.py' -v",
+    "result": "test_invalid_summary_rejected (test_tis_amr_conservation.TestRealConservation.test_invalid_summary_rejected) ... ok\ntest_limited_reflux_must_withhold (test_tis_amr_conservation.TestRealConservation.test_limited_reflux_must_withhold) ... ok\ntest_normal_reflux_passes (test_tis_amr_conservation.TestRealConservation.test_normal_reflux_passes) ... ok\ntest_relaxed_runtime_tolerance_cannot_bypass_gate (test_tis_amr_conservation.TestRealConservation.test_relaxed_runtime_tolerance_cannot_bypass_gate) ... ok\ntest_balanced_checkpoint_twin (test_tis_balanced_reflux.TestBalancedReflux.test_balanced_checkpoint_twin) ... ok\ntest_both_stencils_reduce_real_directional_error (test_tis_balanced_reflux.TestBalancedReflux.test_both_stencils_reduce_real_directional_error) ... ok\ntest_checkpoint_signature_binds_rounding_mode (test_tis_balanced_reflux.TestBalancedReflux.test_checkpoint_signature_binds_rounding_mode) ... ok\ntest_fp64_and_fully_limited_path_unchanged (test_tis_balanced_reflux.TestBalancedReflux.test_fp64_and_fully_limited_path_unchanged) ... ok\ntest_direct_moment_from_real_population_changes (test_tis_reflux_accuracy.TestRefluxAccuracy.test_direct_moment_from_real_population_changes) ... ok\ntest_empty_and_legacy_are_not_passing (test_tis_reflux_accuracy.TestRefluxAccuracy.test_empty_and_legacy_are_not_passing) ... ok\ntest_real_nested_substep_counts_and_limiter (test_tis_reflux_accuracy.TestRefluxAccuracy.test_real_nested_substep_counts_and_limiter) ... ok\ntest_fp32_crossing (test_tis_reflux_state_precision.TestStoredReflux.test_fp32_crossing) ... ok\ntest_fp32_exterior (test_tis_reflux_state_precision.TestStoredReflux.test_fp32_exterior) ... ok\ntest_fp64_crossing (test_tis_reflux_state_precision.TestStoredReflux.test_fp64_crossing) ... ok\ntest_fp64_exterior (test_tis_reflux_state_precision.TestStoredReflux.test_fp64_exterior) ... ok\ntest_fp64_shell_state_and_checkpoint (test_tis_reflux_state_precision.TestStoredReflux.test_fp64_shell_state_and_checkpoint) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 70.295s\n\nOK\n"
+  },
+  "known_ci_from_3991": {
+    "numerical_integrity_cpu": "success",
+    "shared_kernel_inventory": "success",
+    "shared_kernel_numerical_regression": "failure: original high-density-ratio tagged water-entry probe negative postcollision population at step 2",
+    "repository_governance": "failure: historical engineering receipt ownership assertion, 10 additional unassigned entries",
+    "ci": "queued at check",
+    "model_units": "queued at check"
+  },
+  "scope": "Exact verified main source subset. Opt-in balanced rounding with FP32 state; nearest default unchanged. Eight root steps, transient Cd not accepted, both old net-relative gates withheld. Candidate diagnostic only. No GPU, full repository CI, AD, performance or industrial acceptance claims. Previous CI issues not waived or changed."
+}
