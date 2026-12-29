@@ -67,6 +67,25 @@ verification and a small FP64 checkpoint twin. The accompanying CPU evidence
 is a short nonstationary sphere run, not a drag or production-scale memory
 acceptance result.
 
+## Per-substep physical-scale accuracy diagnostic (candidate)
+
+The original certification tolerance and TensorBench metric are unchanged.
+The new diagnostic compares four independent conserved moments of the raw
+fine-minus-coarse transfer against the **stored** population correction (before
+discarding projection error). For each moment, the gross scale is the absolute
+outgoing plus incoming transport at both levels. The local correction-stencil
+population inventory is also recorded to quantify representable roundoff.
+
+The candidate requires finite nonnegative transport, positive gross scale and
+no limiter activation. Each moment must satisfy both a 1e-6 gross-normalized
+residual bound and either the existing 1e-6 net-relative bound or the explicitly
+provisional FP64 envelope `32 * eps64 * (gross + stencil inventory)`.
+This envelope is a diagnostic hypothesis, not a proved global error bound.
+Missing evidence or a failed substep cannot be hidden by summing oppositely
+signed residuals. A ratio-2 three-interface hierarchy must report 1, 2 and 4
+samples per root step respectively. The diagnostic is exposed in phase A
+evidence, not used to promote the existing certification gate.
+
 ## Checkpoint/resume twin
 
 The twin reuses `amr_checkpoint.save_amr_checkpoint` /
