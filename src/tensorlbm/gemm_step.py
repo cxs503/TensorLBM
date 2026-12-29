@@ -57,6 +57,17 @@ def _smallk_mm(a, x, mode="float64"):
 _MM_BACKENDS = {"torch": mixed_mm, "smallk": _smallk_mm}
 
 
+def _mm_backend():
+    """Resolve the configured collision matrix-product backend."""
+    backend = os.environ.get("TENSORLBM_GEMM_MM", "torch")
+    try:
+        return _MM_BACKENDS[backend]
+    except KeyError:
+        raise ValueError(
+            f"unknown TENSORLBM_GEMM_MM backend {backend!r} (expected one of {sorted(_MM_BACKENDS)})"
+        ) from None
+
+
 def _mm(a, x, mode="float64"):
     """Matrix product of the collision; ``TENSORLBM_GEMM_MM=smallk`` routes it to the small-K kernel.
 
@@ -64,14 +75,30 @@ def _mm(a, x, mode="float64"):
     speeds up the products ``P @ f``, ``M[:, 19:23] @ [rho, J]``, ``M[:, 23:] @ K`` and the
     packed ``M @ [f; rho; J; K]`` as well as their VJPs with respect to the state.
     """
-    backend = os.environ.get("TENSORLBM_GEMM_MM", "torch")
-    try:
-        fn = _MM_BACKENDS[backend]
-    except KeyError:
-        raise ValueError(
-            f"unknown TENSORLBM_GEMM_MM backend {backend!r} (expected one of {sorted(_MM_BACKENDS)})"
-        ) from None
-    return fn(a, x, mode)
+    return _mm_backend()(a, x, mode)
+
+
+def _mm_out(a, x, out, mode="float64"):
+    """Inference-only matrix product into a preallocated output tensor.
+
+    The default ``torch`` backend keeps the exact ``torch.mm(..., out=...)`` path.  The opt-in
+    ``smallk`` backend first tries the kernel's direct-output entry point; unsupported shapes or a
+    missing build fall back to the same torch output path.  This lets allocation-free production
+    loops share the common dispatcher without changing their default numerics.
+    """
+    expected = (a.shape[0], x.shape[1])
+    if tuple(out.shape) != expected:
+        raise RuntimeError(f"out has shape {tuple(out.shape)}; expected {expected}")
+    fn = _mm_backend()
+    if fn is _smallk_mm:
+        from .kernels.small_k_gemm import small_k_mm_out
+
+        if small_k_mm_out(a, x, out):
+            return out
+    if mode == "float64":
+        return torch.mm(a, x, out=out)
+    out.copy_(fn(a, x, mode))
+    return out
 
 
 __all__ = [

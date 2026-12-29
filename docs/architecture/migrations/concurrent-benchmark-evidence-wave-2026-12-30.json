@@ -826,5 +826,89 @@
       }
     ]
   },
-  "scope": "Repository and archive governance only. Existing recorded experiment scope and acceptance remain unchanged."
+  "scope": "Repository and archive governance only. Existing recorded experiment scope and acceptance remain unchanged.",
+  "subsequent_main_reconciliation": {
+    "main_commit": "e1be9c86605cfda97069d99869d3df047453284b",
+    "main_tree": "93fe1b9848968bfcfe0b33efcfc8494d42428d46",
+    "deliveries": [
+      4039,
+      4040
+    ],
+    "original_evidence_assets": [
+      {
+        "old_path": "docs/theme_siteadapt_1229_1722_25/REPORT.md",
+        "new_path": "docs/theme_siteadapt_1229_1722_25/REPORT.md",
+        "original_git_blob": "4fd73131455fb634263ef6d1472f202bf4d5e725",
+        "original_sha256": "55fbb991f265f2f33af48387a72ebf1dd8a1705ebf1acb3560863a0a21b72311",
+        "candidate_sha256": "55fbb991f265f2f33af48387a72ebf1dd8a1705ebf1acb3560863a0a21b72311",
+        "case": "campaign:suboff_common_gemm_dispatch_history"
+      },
+      {
+        "old_path": "docs/theme_siteadapt_1229_1722_25/baseline.json",
+        "new_path": "docs/theme_siteadapt_1229_1722_25/baseline.json",
+        "original_git_blob": "b7be821ed21ba000d848ffba9bb42a99c160d7de",
+        "original_sha256": "1d26b45aba7cc6fb99a6972ef0934a1e1a98640846b4961a611885a62ba4f2da",
+        "candidate_sha256": "1d26b45aba7cc6fb99a6972ef0934a1e1a98640846b4961a611885a62ba4f2da",
+        "case": "campaign:suboff_common_gemm_dispatch_history"
+      },
+      {
+        "old_path": "docs/theme_siteadapt_1229_1722_25/result.json",
+        "new_path": "docs/theme_siteadapt_1229_1722_25/result.json",
+        "original_git_blob": "1b07a0c93e4b28ae70d7a21ce30727555a9d9a67",
+        "original_sha256": "f5dba068f50878ce1e2ece2964be25f3bdca8c4b1ae608d62f077c83dfbb3e2c",
+        "candidate_sha256": "f5dba068f50878ce1e2ece2964be25f3bdca8c4b1ae608d62f077c83dfbb3e2c",
+        "case": "campaign:suboff_common_gemm_dispatch_history"
+      },
+      {
+        "old_path": "docs/theme_siteadapt_1229_1722_25/verification.json",
+        "new_path": "docs/theme_siteadapt_1229_1722_25/verification.json",
+        "original_git_blob": "e4ea8fa03d1cc436e1b2059a42af5c71f805a967",
+        "original_sha256": "b182ecc7a95a84d35b964a0280ab1643576e82abd4cf8ce8d668a4bb4e4ae757",
+        "candidate_sha256": "b182ecc7a95a84d35b964a0280ab1643576e82abd4cf8ce8d668a4bb4e4ae757",
+        "case": "campaign:suboff_common_gemm_dispatch_history"
+      },
+      {
+        "old_path": "docs/theme_adapp_1229_1727_26/README.md",
+        "new_path": "docs/theme_adapp_1229_1727_26/README.md",
+        "original_git_blob": "8c3da5c88f0db35f24ed5b4a2883a4e42fd966f3",
+        "original_sha256": "2187a8060b7b78ef29d60cbb310b93e93d3b337659b05df277c82d2918d85bbb",
+        "candidate_sha256": "2187a8060b7b78ef29d60cbb310b93e93d3b337659b05df277c82d2918d85bbb",
+        "case": "campaign:bf16_both_operands_tau_vjp_history"
+      },
+      {
+        "old_path": "docs/theme_adapp_1229_1727_26/theme_adapp_1229_1727_26_results.json",
+        "new_path": "docs/theme_adapp_1229_1727_26/theme_adapp_1229_1727_26_results.json",
+        "original_git_blob": "1dc74868367ece382721d8dab7fdcae899170269",
+        "original_sha256": "c3defd6063b9ea04833922f4b28c880f9c91e5eea61d78f38a093fc8fa61bc65",
+        "candidate_sha256": "c3defd6063b9ea04833922f4b28c880f9c91e5eea61d78f38a093fc8fa61bc65",
+        "case": "campaign:bf16_both_operands_tau_vjp_history"
+      }
+    ],
+    "formatting": {
+      "scope": "Ruff format and import order only; import multiset and non-import ASTs match main.",
+      "files": [
+        {
+          "old_path": "src/tensorlbm/gemm_step.py",
+          "new_path": "src/tensorlbm/gemm_step.py",
+          "original_git_blob": "75fcd8ccf3d2faff7b9d04e1a03f07ce4c1d926c",
+          "original_sha256": "1254f844d782623bd94ef49b0af112973b2a65389c84373f6a6d99cee8d436ab",
+          "candidate_sha256": "d69b6e3010d5a82cc4c6ac5cad9debaec87e05916d31be939c88518d50782271"
+        },
+        {
+          "old_path": "tests/test_theme_adapp_1229_1727_26_bf16_vjp_both_operands.py",
+          "new_path": "tests/test_theme_adapp_1229_1727_26_bf16_vjp_both_operands.py",
+          "original_git_blob": "b077747c4390d6fd73c3f1cb63bf1cd3e388ad0d",
+          "original_sha256": "e1f923245cd87db17861dcb6548c2c9b90e52bf308601c817415c1214bdb80bf",
+          "candidate_sha256": "82bf8ea54cdd9040d99aa95077a86423409d8a5fa32418d5942e2c20dd5a31a1"
+        },
+        {
+          "old_path": "tests/test_theme_siteadapt_1229_1722_25_suboff_gemm_route.py",
+          "new_path": "tests/test_theme_siteadapt_1229_1722_25_suboff_gemm_route.py",
+          "original_git_blob": "007b5dbf286d9f560217c6bf596d65bdc03cd6eb",
+          "original_sha256": "0e4e4445c6a38072aad84fee72808b15e7ee2ba520b9ac9031a24c6485be9d45",
+          "candidate_sha256": "05b96c7260bf06ef536936b3422351b8f21c2d5f9dcc9a594b154a62b4821b48"
+        }
+      ]
+    }
+  }
 }
