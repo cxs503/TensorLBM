@@ -53,6 +53,7 @@ Usage::
 from __future__ import annotations
 
 import math
+import numbers
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -239,6 +240,29 @@ class WeightField:
         return self.weight.to(dtype=dtype, device=device)
 
 
+def _validate_positive_scalar(name: str, value: Any, *, allow_tensor: bool) -> None:
+    """Validate a finite positive physical scalar without detaching valid tensors."""
+    if isinstance(value, torch.Tensor):
+        if not allow_tensor:
+            raise ValueError(f"{name} must be a real scalar, not a tensor")
+        if value.ndim != 0 or value.dtype == torch.bool or value.is_complex():
+            raise ValueError(f"{name} must be a real scalar or 0-dim tensor")
+        detached = value.detach()
+        if not bool(torch.isfinite(detached)) or not bool(detached > 0):
+            raise ValueError(f"{name} must be finite and positive")
+        return
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise ValueError(f"{name} must be a real scalar or 0-dim tensor")
+    numeric = float(value)
+    if not math.isfinite(numeric) or numeric <= 0.0:
+        raise ValueError(f"{name} must be finite and positive")
+
+
+def _validate_integer(name: str, value: Any, *, minimum: int) -> None:
+    if isinstance(value, bool) or not isinstance(value, numbers.Integral) or value < minimum:
+        raise ValueError(f"{name} must be an integer >= {minimum}")
+
+
 @dataclass
 class SuboffAdConfig:
     """One differentiable SUBOFF bare-hull run.
@@ -269,13 +293,29 @@ class SuboffAdConfig:
     backward_precision: str = "float64"
 
     def __post_init__(self) -> None:
-        if self.backward_precision not in ("float64", "float32", "bfloat16"):
-            raise ValueError("invalid backward_precision")
-        if self.backward_precision != "float64" and (
-            self.dtype != "float64" or self.solver != "gemm"
-        ):
-            raise ValueError("mixed backward requires FP64 GEMM forward")
-        self.grid = SuboffGrid.big(float(self.L))
+        # Fail before grid allocation or the first solver step.  Tensor-valued physical
+        # parameters are accepted where the downstream chain preserves their graph; the
+        # validation reads a detached value only.
+        _validate_positive_scalar("L", self.L, allow_tensor=False)
+        for name in ("re", "u_in", "rho0", "epsilon"):
+            _validate_positive_scalar(name, getattr(self, name), allow_tensor=True)
+        _validate_integer("n_steps", self.n_steps, minimum=1)
+        _validate_integer("probe_start", self.probe_start, minimum=0)
+        if self.probe_start >= self.n_steps:
+            raise ValueError("probe_start must be smaller than n_steps")
+
+        dtype = getattr(torch, self.dtype, None) if isinstance(self.dtype, str) else None
+        if not isinstance(dtype, torch.dtype) or not dtype.is_floating_point:
+            raise ValueError("dtype must name a floating-point torch dtype")
+        try:
+            torch.device(self.device)
+        except (TypeError, ValueError, RuntimeError) as exc:
+            raise ValueError(f"invalid device {self.device!r}") from exc
+        if not isinstance(self.checkpoint, bool):
+            raise ValueError("checkpoint must be a bool")
+        if not isinstance(self.mults, dict):
+            raise ValueError("mults must be a dict")
+
         if self.init not in ("rest", "uniform"):
             raise ValueError(f"init must be 'rest' or 'uniform', got {self.init!r}")
         if self.solver not in ("gemm", "eager"):
@@ -284,6 +324,18 @@ class SuboffAdConfig:
             raise ValueError(f"form must be 'split' or 'packed', got {self.form!r}")
         if self.weight_mode not in ("sdf", "field"):
             raise ValueError(f"weight_mode must be 'sdf' or 'field', got {self.weight_mode!r}")
+        if self.wall_method not in ("periodic", "free-slip", "freestream"):
+            raise ValueError(
+                "wall_method must be 'periodic', 'free-slip' or 'freestream', "
+                f"got {self.wall_method!r}"
+            )
+        if self.backward_precision not in ("float64", "float32", "bfloat16"):
+            raise ValueError("invalid backward_precision")
+        if self.backward_precision != "float64" and (
+            self.dtype != "float64" or self.solver != "gemm"
+        ):
+            raise ValueError("mixed backward requires FP64 GEMM forward")
+        self.grid = SuboffGrid.big(float(self.L))
 
     @property
     def dt(self) -> torch.dtype:
