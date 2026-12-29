@@ -1,0 +1,34 @@
+| case | law | dtype | parameter | AD gradient | FP64 FD | relative error | analytic relative error | pass |
+|---|---|---|---|---:|---:|---:|---:|---|
+| flat_wall_stress | gradient | float64 | nu | -1.92 | -1.92000000898 | 4.67781436396e-09 | 0 | PASS |
+| flat_wall_stress | gradient | float32 | nu | -1.92000007629 | -1.92000000898 | 3.50586151061e-08 | 3.9736429656e-08 | PASS |
+| flat_wall_stress | gradient | float64 | y_val | 0.000384 | 0.000384000006792 | 1.76882401706e-08 | 0 | PASS |
+| flat_wall_stress | gradient | float32 | y_val | 0.000384000013582 | 0.000384000006792 | 1.7682614319e-08 | 3.53708551152e-08 | PASS |
+| flat_wall_stress | gradient | float64 | wall_shear_activation | -0.00024 | -0.000240000001123 | 4.67781430704e-09 | 0 | PASS |
+| flat_wall_stress | gradient | float32 | wall_shear_activation | -0.000239999993937 | -0.000240000001123 | 2.99399391636e-08 | 2.52621249747e-08 | PASS |
+| flat_wall_stress | gradient | float64 | area_weight | -0.000192 | -0.000192000000898 | 4.67781439175e-09 | 0 | PASS |
+| flat_wall_stress | gradient | float32 | area_weight | -0.000192000006791 | -0.000192000000898 | 3.0693040558e-08 | 3.53708551152e-08 | PASS |
+| flat_wall_stress | log | float64 | nu | -1.04080848465 | -1.04080851437 | 2.85633054766e-08 | n/a | PASS |
+| flat_wall_stress | log | float32 | nu | -1.04080855846 | -1.04080851437 | 4.23610876605e-08 | n/a | PASS |
+| flat_wall_stress | log | float64 | y_val | 0.000208161696929 | 0.000208161687887 | 4.34384668082e-08 | n/a | PASS |
+| flat_wall_stress | log | float32 | y_val | 0.000208161669434 | 0.000208161687887 | 8.86464509152e-08 | n/a | PASS |
+| flat_wall_stress | log | float64 | wall_shear_activation | -0.000394124540913 | -0.000394124539255 | 4.20752444244e-09 | n/a | PASS |
+| flat_wall_stress | log | float32 | wall_shear_activation | -0.000394124508603 | -0.000394124539255 | 7.77727453627e-08 | n/a | PASS |
+| flat_wall_stress | log | float64 | area_weight | -0.00031529963273 | -0.000315299631404 | 4.20752447683e-09 | n/a | PASS |
+| flat_wall_stress | log | float32 | area_weight | -0.000315299606882 | -0.000315299631404 | 7.77727455003e-08 | n/a | PASS |
+| sphere_bfl_stress | gradient | float64 | nu | -1.93834322326 | -1.93834322482 | 8.02001316951e-10 | n/a | PASS |
+| sphere_bfl_stress | gradient | float32 | nu | -1.93834328651 | -1.93834322482 | 3.18301310851e-08 | n/a | PASS |
+| sphere_bfl_stress | gradient | float64 | y_val | 0.000387668644652 | 0.000387668648294 | 9.39353707864e-09 | n/a | PASS |
+| sphere_bfl_stress | gradient | float32 | y_val | 0.000387668638723 | 0.000387668648294 | 2.4688637301e-08 | n/a | PASS |
+| sphere_bfl_stress | gradient | float64 | wall_shear_activation | -0.000242292902908 | -0.000242292903102 | 8.02001192552e-10 | n/a | PASS |
+| sphere_bfl_stress | gradient | float32 | wall_shear_activation | -0.000242292910116 | -0.000242292903102 | 2.89472901314e-08 | n/a | PASS |
+| sphere_bfl_stress | gradient | float64 | area_weight | -0.000193834322326 | -0.000193834322482 | 8.0200141629e-10 | n/a | PASS |
+| sphere_bfl_stress | gradient | float32 | area_weight | -0.000193834319361 | -0.000193834322482 | 1.60971016302e-08 | n/a | PASS |
+| sphere_bfl_stress | log | float64 | nu | -1.07520983806 | -1.07520984893 | 1.01134736767e-08 | n/a | PASS |
+| sphere_bfl_stress | log | float32 | nu | -1.07520985603 | -1.07520984893 | 6.60361214547e-09 | n/a | PASS |
+| sphere_bfl_stress | log | float64 | y_val | 0.000215041967612 | 0.000215041965346 | 1.05378075629e-08 | n/a | PASS |
+| sphere_bfl_stress | log | float32 | y_val | 0.000215041975025 | 0.000215041965346 | 4.50115325273e-08 | n/a | PASS |
+| sphere_bfl_stress | log | float64 | wall_shear_activation | -0.00037548252137 | -0.00037548252077 | 1.59762201542e-09 | n/a | PASS |
+| sphere_bfl_stress | log | float32 | wall_shear_activation | -0.000375482515665 | -0.00037548252077 | 1.35970951094e-08 | n/a | PASS |
+| sphere_bfl_stress | log | float64 | area_weight | -0.000300386017096 | -0.000300386016616 | 1.5976220876e-09 | n/a | PASS |
+| sphere_bfl_stress | log | float32 | area_weight | -0.000300386018353 | -0.000300386016616 | 5.780524773e-09 | n/a | PASS |
