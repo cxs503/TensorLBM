@@ -136,6 +136,7 @@ def run_phase_a(args: argparse.Namespace) -> dict[str, object]:
         "conservation_min_checks": ledger.min_checks_per_interface(),
         "conservation_all_passed": ledger.all_passed(),
         "conservation_max_relative_error": ledger.max_relative_error(),
+        "conservation_accuracy_diagnostic": ledger.accuracy_diagnostic(),
         "peak_memory_kib": _peak_kib(),
         "cell_saving_fraction": summary["cell_saving_fraction"],
         "params": params.to_dict(),

@@ -35,6 +35,7 @@ from .kinetic_flux_register import (
     build_kinetic_interface_links,
     observe_kinetic_interface_transfer,
 )
+from .reflux_accuracy import RefluxAccuracy
 from .population_positivity import (
     PositivityDiagnostics,
     limit_nonequilibrium_for_positivity,
@@ -142,6 +143,7 @@ class PopulationRefluxLedger:
     prolongation_limited_fraction: float = 0.0
     prolongation_minimum_alpha: float = 1.0
     maximum_applied_correction_fraction: float = 0.0
+    accuracy_samples: tuple[RefluxAccuracy, ...] = ()
 
     @property
     def mass_residual(self) -> float:
@@ -189,6 +191,7 @@ def _merge_reflux_ledgers(
             previous.maximum_applied_correction_fraction,
             current.maximum_applied_correction_fraction,
         ),
+        accuracy_samples=previous.accuracy_samples + current.accuracy_samples,
     )
 
 
@@ -716,6 +719,7 @@ class StaticBlockAMR3D:
             self._maximum_prolongation_limited_fraction,
             self._minimum_prolongation_alpha,
             report.maximum_applied_correction_fraction,
+            (report.accuracy,) if report.accuracy is not None else (),
         )
         return self.last_reflux
 
@@ -976,6 +980,7 @@ class NestedStaticBlockAMR3D:
             interface._maximum_prolongation_limited_fraction,
             interface._minimum_prolongation_alpha,
             report.maximum_applied_correction_fraction,
+            (report.accuracy,) if report.accuracy is not None else (),
         )
         previous_ledger = ledgers[interface_index]
         if previous_ledger is not None:
