@@ -3770,11 +3770,40 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                 p.read_bytes(), base64.b64decode(original[figure["origin_key"]], validate=True)
             )
             self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(), figure["sha256"])
+        successor = json.loads(
+            (LEDGER_PATH.parent / "phasefield-poiseuille-round2-entrypoints-2026-12-29.json").read_text()
+        )
+        migrations = {entry["old_path"]: entry for entry in successor["file_moves"]}
+        solver = "src/tensorlbm/phasefield/soy_two_phase.py"
+        solver_update = next(entry for entry in successor["consumer_updates"] if entry["path"] == solver)
         for consumer in ledger["updated_consumers"]:
-            self.assertEqual(
-                hashlib.sha256((REPO / consumer["path"]).read_bytes()).hexdigest(),
-                consumer["current_sha256"],
-            )
+            path = consumer["path"]
+            if path in migrations:
+                move = migrations[path]
+                formatted = (REPO / move["new_path"]).read_text()
+                self.assertEqual(hashlib.sha256(formatted.encode()).hexdigest(), move["candidate_sha256"])
+                lines = formatted.splitlines(keepends=True)
+                for op in reversed(move["format_only_reverse_splices"]):
+                    start = op["after_start"]
+                    end = start + len(op["after_lines"])
+                    self.assertEqual(lines[start:end], op["after_lines"])
+                    lines[start:end] = op["before_lines"]
+                original = "".join(lines)
+                self.assertEqual(ast.dump(ast.parse(formatted)), ast.dump(ast.parse(original)))
+                self.assertEqual(hashlib.sha256(original.encode()).hexdigest(), move["pre_format_sha256"])
+                for edit in reversed(move["path_edits"]):
+                    self.assertEqual(original.count(edit["new"]), edit["count"])
+                    original = original.replace(edit["new"], edit["old"])
+                data = original.encode()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), move["original_sha256"])
+            elif path == solver:
+                updated = (REPO / path).read_bytes()
+                self.assertEqual(hashlib.sha256(updated).hexdigest(), solver_update["candidate_sha256"])
+                self.assertEqual(solver_update["original_sha256"], consumer["current_sha256"])
+                continue
+            else:
+                data = (REPO / path).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), consumer["current_sha256"])
         self.assertFalse(ledger["registry"]["new_case"])
         self.assertEqual(ledger["validation"]["current_scientific_acceptance"], "not_evaluated")
 
