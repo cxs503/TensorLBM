@@ -57,7 +57,7 @@ c₀ = 343 m/s、Z₀ = ρ₀c₀ = 412.97 Pa·s/m。
    逐样本时间对齐），④相位去旋转到壁面得 `R`，幅值不受 `k` 影响；
    ⑤独立地用壁面节点的 `p'u'` 时均算吸收声强，做能量账。
 5. **工具链**：numpy + scipy.signal（find_peaks）+ matplotlib；pytest 34 项；
-   一键复现 `python scripts/run_acoustic_lining_m8462.py`（105 s，输出
+   一键复现 `python development/verification/acoustic-impedance-lining-m8462/run_acoustic_lining_m8462.py`（105 s，输出
    `artifacts/acoustic_lining_m8462/report.json` + 5 张图）。
 
 ## 3 计算结果（数字表，全部由 runner 程序化写入 report.json，零手抄）
@@ -165,6 +165,7 @@ c₀ = 343 m/s、Z₀ = ρ₀c₀ = 412.97 Pa·s/m。
 ## 7 复现
 
 ```bash
-python scripts/run_acoustic_lining_m8462.py     # ~105 s，写 artifacts/acoustic_lining_m8462/
+python development/verification/acoustic-impedance-lining-m8462/run_acoustic_lining_m8462.py     # ~105 s，写 artifacts/acoustic_lining_m8462/
 python -m pytest tests/test_acoustics_porous_absorber.py -q   # 34 passed
 ```
+[Historical launcher and recorded artifact gaps](../development/verification/acoustic-impedance-lining-m8462/README.md).

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "observed_main": "15fd447b44158ebd927382b71ef5b07cf9d11bbd",
+  "observed_main_tree": "273ad5c149bbcb9f3a3c93c42c9faf345a8d265b",
+  "observed_main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "integration_base": {
+    "pr": 3967,
+    "commit": "2a65a4c0b522fed70f4ce519b0423da449c5a061",
+    "tree": "95a749a86a0aa1f1f778d0111630d6139417f11e"
+  },
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 103,
+  "scripts_tracked_files_after": 102,
+  "file_moves": [
+    {
+      "old_path": "scripts/run_acoustic_lining_m8462.py",
+      "new_path": "development/verification/acoustic-impedance-lining-m8462/run_acoustic_lining_m8462.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "49d62ef6e88b2cf88c0823a316e961332d965f8e",
+      "original_size_bytes": 18525,
+      "original_sha256": "b9d31a17d77b5bdfd28793a5d2859e5851ff9adfbfe0d9f828af5dc4b114d41f",
+      "candidate_sha256": "b2b352bd6c5f6158e32469ecd707a1444b2535ff2119c0ed389fc44d4cadb70f",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/15fd447b44158ebd927382b71ef5b07cf9d11bbd/scripts/run_acoustic_lining_m8462.py",
+      "code_parity": "Ruff formatting and two repository-root lookups changed. Reversing the root lookups and usage path gives an identical Python AST."
+    }
+  ],
+  "consumer_updates": [
+    {
+      "path": "docs/acoustic_impedance_lining_20261109.md",
+      "original_sha256": "271fde6ab5ce9203e17b64b8a0971e6fa2b84c80e6be12377111856dca9179e5",
+      "candidate_sha256": "4affabdb398ea32b22f30eb2338dee1e7715258b4ef3cbf3ec5f770b2385f1fc",
+      "scope": "Replace two invocation paths and append a link to the archived workflow. Reversing those edits recreates the original file byte for byte."
+    }
+  ],
+  "compatibility": {
+    "command": "python development/verification/acoustic-impedance-lining-m8462/run_acoustic_lining_m8462.py",
+    "quick_option": "--quick",
+    "dependencies": [
+      "Python",
+      "NumPy",
+      "SciPy",
+      "Matplotlib",
+      "src/tensorlbm/acoustics_porous_absorber.py"
+    ],
+    "output_paths": [
+      "artifacts/acoustic_lining_m8462/report.json",
+      "artifacts/acoustic_lining_m8462/figs/"
+    ]
+  },
+  "evidence_gaps": [
+    "Original report.json and figure files are absent in the tracked main tree.",
+    "Published report records missing experimental and literature references."
+  ],
+  "follow_up": {
+    "scripts": "Retain the other acoustic SDAA launcher while the exact Rossiter example, original output and applicable hardware remain unavailable.",
+    "models": "Retain published models/suboff_v0.3.pt while original snapshots and inference compatibility remain unresolved."
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "local_verification": {
+    "cli": "Ran original and relocated scripts from outside the checkout without PYTHONPATH. --help returned 0 and an unknown argument returned 2. Both pairs had identical stdout and stderr.",
+    "module_resolution": "Both invocations load the maintained acoustics package from their own checkout and use the same checkout-relative output directory.",
+    "links": "All relative links in the published report and the archival README resolve.",
+    "cpu_regression": "tests/test_acoustics_porous_absorber.py: 34 passed under CPU PyTorch with two pytest configuration/deprecation warnings.",
+    "lint_and_layout": "Ruff ratchet and the directory layout checker passed."
+  }
+}
