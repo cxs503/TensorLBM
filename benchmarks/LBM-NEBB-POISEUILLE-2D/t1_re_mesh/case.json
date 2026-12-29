@@ -59,7 +59,7 @@
     "quantity": "relative error vs closed-form"
   },
   "pass_rule": "Finest grid (ny=40): center_velocity_rel_err < 3% AND flow_rate_rel_err < 3% AND wall_shear_rel_err < 5% AND mass_drift < 1e-10 AND momentum_residual < 1e-10. Force correction ablation: error with correction < error without correction by factor > 10.",
-  "suggested_command": "PYTHONPATH=src python3 papers/tensorlbm-nebb-poiseuille-2d/data/t1_re_mesh/run.py --out runs/t1_nebb_poiseuille",
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/run.py --out runs/t1_nebb_poiseuille",
   "compute_estimate": "~30-60 min CPU (9 Re × 3 mesh + 3 ablation cases, ~500k steps each; submit to cluster queue)",
   "predeclared_thresholds": {
     "center_velocity_rel_err": 0.03,
