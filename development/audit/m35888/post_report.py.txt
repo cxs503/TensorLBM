@@ -17,8 +17,8 @@ from PIL import Image
 
 REPO = Path('/root/tp-agent/work/m35888')
 API = os.environ.get("TENSOR_API_BASE", "http://127.0.0.1:8010/api/v1")
-USER = os.environ.get("TENSOR_AGENT_USER", "eco_admin")
-PASS = os.environ.get("TENSOR_AGENT_PASS", "EcoTest!2026pass")
+USER = os.environ["TENSOR_AGENT_USER"]
+PASS = os.environ["TENSOR_AGENT_PASS"]
 
 results = json.loads((REPO / "runs/t1_nebb_poiseuille_full/results.json").read_text())
 verdict = json.loads((REPO / "runs/t1_nebb_poiseuille_full/verdict.json").read_text())

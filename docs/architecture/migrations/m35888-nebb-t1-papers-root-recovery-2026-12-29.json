@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "source_pr": 3966,
+  "base_main": "15fd447b44158ebd927382b71ef5b07cf9d11bbd",
+  "base_main_tree": "273ad5c149bbcb9f3a3c93c42c9faf345a8d265b",
+  "top_level_dirs_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_dirs_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root": "papers/",
+  "scripts_tracked_before": 103,
+  "scripts_tracked_after": 103,
+  "baseline_governance": {
+    "run": 52457425205,
+    "job": 162277928771,
+    "failed_assertions": 4,
+    "scope": "The reintroduced papers/ root."
+  },
+  "entries": [
+    {
+      "old_path": "papers/tensorlbm-nebb-poiseuille-2d/data/t1_re_mesh/run.py",
+      "new_path": "benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/run.py",
+      "git_mode": "100644",
+      "original_git_blob": "8d09d067c9869c5dc0b362cced7355e9c5c62217",
+      "original_sha256": "1c4a24f77fad12d8f1a4a029ea5aa9c28ab07c7582a6a2ce682f533a70c5cb49",
+      "original_bytes": 17695,
+      "current_sha256": "792aa155404b12b91867854c2804d5147f2b42dfefde854bba19f7b56b431f52",
+      "current_bytes": 17731
+    },
+    {
+      "old_path": "papers/tensorlbm-nebb-poiseuille-2d/data/t1_re_mesh/case.json",
+      "new_path": "benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/case.json",
+      "git_mode": "100644",
+      "original_git_blob": "9bc0aa9d01ca66795c04810262bdb7d6a3dfc517",
+      "original_sha256": "e425ad210d006cf9222057943af1200898af98515986b8eb4c8eb221fec258f6",
+      "original_bytes": 4084,
+      "current_sha256": "7ac2b219b2748a75288a31f5459b48ebd2ac3cac3e7fcad235656f2dbd7a96d5",
+      "current_bytes": 4077
+    },
+    {
+      "old_path": "papers/tensorlbm-nebb-poiseuille-2d/data/t1_re_mesh/make_figures.py",
+      "new_path": "benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "33bdfd2ff7bf00ff3700d73745c84926dd18be22",
+      "original_sha256": "e9d7ae08a882cc7efd7d0666a6f233e48da938d698eb3878664103c6079558e6",
+      "original_bytes": 6558,
+      "current_sha256": "4a99c15dfa3ac63c1ba139f7309b690eaf6c017585eec27c740935356c80d83b",
+      "current_bytes": 6513
+    },
+    {
+      "old_path": "papers/tensorlbm-nebb-poiseuille-2d/data/t1_re_mesh/post_report.py",
+      "new_path": "development/audit/m35888/post_report.py.txt",
+      "git_mode": "100644",
+      "original_git_blob": "b11f7993a4fc339bed073066355f3ccbb4f7d532",
+      "original_sha256": "4245e31e476581f36123987614a9fa6a6eb38036c4bc62906e4aca3a3db73f10",
+      "original_bytes": 11102,
+      "current_sha256": "4129d9ae357a5a2d95273edd0843a55496130df88fdd9bc899648afc97a16061",
+      "current_bytes": 11061
+    }
+  ],
+  "benchmark_owner": "benchmarks/LBM-NEBB-POISEUILLE-2D/benchmark_case.json",
+  "commands": {
+    "run": "PYTHONPATH=src python benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/run.py --out runs/t1_nebb_poiseuille",
+    "render": "python benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/make_figures.py"
+  },
+  "dependencies": {
+    "runner": [
+      "NumPy",
+      "src/tensorlbm/nebb_bodyforce.py",
+      "adjacent case.json"
+    ],
+    "renderer": [
+      "NumPy",
+      "Matplotlib",
+      "runs/t1_nebb_poiseuille_full/results.json"
+    ],
+    "archived_publisher": [
+      "requests",
+      "Pillow",
+      "original results, verdict and figures",
+      "authorized publication settings"
+    ]
+  },
+  "unavailable_originals": [
+    "runs/t1_nebb_poiseuille_full/results.json",
+    "runs/t1_nebb_poiseuille_full/verdict.json",
+    "runs/t1_nebb_poiseuille_full/figures/"
+  ],
+  "verification": {
+    "command_checks": [
+      {
+        "entry": "benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/run.py",
+        "args": [
+          "--help"
+        ],
+        "exit": 0,
+        "stdout_normalized_sha256": "dd983889ef5ba35d9c826a57270a4d60cea2cc45ed8520744d60bd952ae4da78",
+        "stderr_normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "entry": "benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/run.py",
+        "args": [
+          "--gx",
+          "invalid"
+        ],
+        "exit": 2,
+        "stdout_normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_normalized_sha256": "1347c02350fa5e6bdebcc2e9a97de265324844a8603db9098b85cfac322a6af4"
+      },
+      {
+        "entry": "benchmarks/LBM-NEBB-POISEUILLE-2D/t1_re_mesh/make_figures.py",
+        "args": [],
+        "exit": 1,
+        "stdout_normalized_sha256": "165e238f589ad72567aab08fcd05503b879865778d1b5edd41fbe7f35dbac035",
+        "stderr_normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "reference_tests": "Runner and renderer ASTs match after normalizing imports, launch-path setup, top-level help text, docstring trailing space and named lint edits. Case bytes match after reversing the launch path substitution.",
+    "publisher": "Archived as inert text with the two inline authentication defaults removed. No authentication or publication was attempted.",
+    "scientific_review": "The delivered overall-pass boolean omits the shear and force-correction checks listed in case.json. No acceptance expression was modified or promoted."
+  },
+  "scientific_replay": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}
