@@ -10,6 +10,8 @@ A torch build may also be supplied without LAPACK.  The pure-torch Gaussian
 elimination and one-sided Jacobi fallbacks below use only elementary tensor
 operations, so importing ``solver3d`` and constructing its MRT matrices does not
 require LAPACK-backed ``torch.linalg`` routines or numpy LAPACK to be available.
+The public helpers accept real-valued matrices only; complex inputs are rejected
+before conversion so imaginary parts cannot be silently discarded.
 """
 
 from __future__ import annotations
@@ -25,7 +27,12 @@ _DEFAULT_TOL = 1e-10
 
 
 def _as_f64_matrix(matrix: np.ndarray, *, square: bool) -> np.ndarray:
-    array = np.asarray(matrix, dtype=np.float64)
+    raw = np.asarray(matrix)
+    if np.iscomplexobj(raw):
+        raise ValueError("matrix must contain only real values")
+    if raw.dtype.kind == "O" and any(np.iscomplexobj(value) for value in raw.flat):
+        raise ValueError("matrix must contain only real values")
+    array = np.asarray(raw, dtype=np.float64)
     if array.ndim != 2:
         raise ValueError("matrix must be two-dimensional")
     if square and array.shape[0] != array.shape[1]:
