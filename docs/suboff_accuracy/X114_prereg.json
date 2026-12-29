@@ -1,0 +1,51 @@
+{
+  "hypothesis": "X10 的解析面积与 piDL 两个 C_T 函数漏除动压 q=0.5*rho0*u_in^2；在 u_in=0.06、rho0=1 时同一 fx 的 X10 结果应为正确 C_T 的 555.5555555556 倍。L=40/60、Re=1000/10000 的 40 步微型力史不满足协议定常三件，且 log_every=4 时 fx_mean_tail 只含 1 个样本。",
+  "predicted_sign": "positive normalization bias; all six stationarity verdicts not_stationary",
+  "predicted_magnitude": "X10/correct = 1/(0.5*1*0.06^2) = 555.5555555555555 for both area conventions; tail_samples=1 for 10 logged samples; 6/6 not stationary",
+  "distinguishing_experiment": "对同一原始 fx 序列分别调用 X10 compute_ct_analytical/compute_ct_pidl、独立 q*S 公式和生产 drag_coefficient，并用 X86 严格协议门重算 C_T 定常资格；同时核对 fx_file 日志数与尾窗样本数。",
+  "falsification_condition": "若任一 X10/正确系数比偏离 555.5555555555555 超过 1e-12 相对误差，或任一微型算例被严格门判 stationary，或 10 个日志样本的尾窗不是 1 个，则相应预测证伪。",
+  "planned_runs": {
+    "lane": "X114",
+    "runs": [
+      "L40_Re1e3",
+      "L40_Re1e4",
+      "L60_Re1e3",
+      "L60_Re1e4"
+    ],
+    "note": "标题承诺 6/6，但 2 个 L × 2 个 Re 只有 4 个唯一算例；为满足 6/6 将补 Re=3162.27766016838（几何中点）两例，共 6 例。",
+    "steps_per_run": 40,
+    "warm_steps": 8,
+    "log_every": 4,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "remote_jobs": 0
+  },
+  "created_at": "2026-12-29T23:00:46.590325+00:00",
+  "updates": [
+    {
+      "at": "2026-12-29T23:01:20.187839+00:00",
+      "note": "Design correction before any solver run: use log_every=1 for the six L=40/60 evidence runs so X86 receives one sample per solver step; predicted tail_samples=4 for 40 samples. Separately reproduce the X10 report config steps=50/log_every=10, whose production logging rule yields 6 samples and a 1-sample tail. Six unique runs are L=40/60 x Re=1000/sqrt(1e7)/10000.",
+      "planned_runs": {
+        "runs": [
+          "L40_Re1e3",
+          "L40_Re3p162e3",
+          "L40_Re1e4",
+          "L60_Re1e3",
+          "L60_Re3p162e3",
+          "L60_Re1e4"
+        ],
+        "steps_per_run": 40,
+        "warm_steps": 8,
+        "log_every": 1,
+        "u_in": 0.06,
+        "rho0": 1.0,
+        "remote_jobs": 0
+      }
+    },
+    {
+      "at": "2026-12-29T23:03:22.359834+00:00",
+      "note": "Pre-solver static derivation falsified the initial 555.5555556 prediction before any flow run: production fx is a raw lattice force, while X10 divides only by S/L^2. Therefore X10/correct = (0.5*rho0*u_in^2)*L^2, namely 2.88 at L=40 and 6.48 at L=60. Revised blind prediction: positive bias 2.88/6.48 for both X10 area conventions; 6/6 micro-runs not stationary; four tail samples for 40 logged samples. The original prediction is retained, not overwritten.",
+      "revised_predicted_magnitude": "X10/correct = q*L^2 = 2.88 (L=40), 6.48 (L=60); 6/6 not stationary; tail_samples=4"
+    }
+  ]
+}
