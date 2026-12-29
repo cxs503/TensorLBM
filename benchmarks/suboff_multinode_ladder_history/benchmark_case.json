@@ -1,0 +1,33 @@
+{
+  "scope": "Historical SUBOFF 1/2/4/8-node scaling campaign and local rank markers. One new 1-node submission failed at the scheduler. The two available measurements are inherited from different node batches. Four and eight nodes were not run.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/suboff_multinode_ladder.sh",
+    "examples/suboff_multinode_fast/launch_fullnode.sh",
+    "examples/suboff_multinode_fast/analyse_ladder.py",
+    "src/tensorlbm/suboff_fast_dist.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_multinode_scaling_2026-12.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+    "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/concurrent-rank-and-benchmark-evidence-2026-12-29.json",
+    "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct1/lr_d41d8cd98f00",
+    "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct1/node_d41d8cd98f00",
+    "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct2/lr_d41d8cd98f00",
+    "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct2/node_d41d8cd98f00",
+    "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct3/lr_d41d8cd98f00",
+    "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct3/node_d41d8cd98f00",
+    "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct4/lr_d41d8cd98f00",
+    "development/verification/suboff-multinode-rank-history/m35917/mnsc2_ct4/node_d41d8cd98f00",
+    "docs/evidence/suboff_multinode_scaling_2026-12/attempt_1n_mnsc2_1n.json"
+  ]
+}

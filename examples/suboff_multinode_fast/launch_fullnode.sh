@@ -125,7 +125,7 @@ if [ $# -eq 0 ]; then
 fi
 [ -n "$REG" ] || REG=$PWD/.mnrank_$$
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-INNER_CMD="bash $SELF --inner --nodes $NODES --procs-per-node $PPN --threads $THREADS --registry $REG --"
+INNER_CMD="bash $SELF --inner --nodes $NODES --procs-per-node $PPN --threads $THREADS --registry $(printf '%q' "$REG") --"
 for a in "$@"; do
   INNER_CMD="$INNER_CMD $(printf '%q' "$a")"
 done
@@ -137,11 +137,15 @@ if [ -n "$LAUNCHER" ]; then
   rc=$?
 else
   echo "launch_fullnode: no --launcher given; starting $PPN local processes"
+  pids=()
   for i in $(seq 0 $(( PPN - 1 ))); do
     bash -c "$INNER_CMD" &
+    pids+=("$!")
   done
-  wait
   rc=0
+  for pid in "${pids[@]}"; do
+    wait "$pid" || rc=$?
+  done
 fi
 echo "launch_fullnode: rc=$rc"
 exit $rc

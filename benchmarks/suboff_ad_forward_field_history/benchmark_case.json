@@ -1,0 +1,27 @@
+{
+  "scope": "Historical differentiable SUBOFF forward-field alignment. L=120 evidence covers one step. The r_over_l gradient remains a recorded failure. This registration does not evaluate scientific acceptance.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/diff_step_align.py",
+    "tests/test_differentiable_step_equivalence.py",
+    "src/tensorlbm/gemm_step.py",
+    "src/tensorlbm/autograd_path.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/ad_forward_field_equivalence.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/ad_forward_field/grad_cmp_L12.json",
+    "docs/evidence/ad_forward_field/l120_align.json",
+    "docs/evidence/ad_forward_field/l12_fp32_split.json",
+    "docs/evidence/ad_forward_field/l12_fp64_packed.json",
+    "docs/evidence/ad_forward_field/l12_fp64_split.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/concurrent-rank-and-benchmark-evidence-2026-12-29.json"
+  ]
+}
