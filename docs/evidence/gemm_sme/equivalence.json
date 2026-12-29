@@ -1,0 +1,26 @@
+{
+  "job_id": "sme1_eq_14",
+  "cpus": 16,
+  "waited_s": 62.1,
+  "wall_s": 101.4,
+  "rc": 0,
+  "build": {
+    "enabled": true,
+    "available": true,
+    "vector_lanes": 8,
+    "native_info": 1,
+    "features": {
+      "machine": "aarch64",
+      "cpuinfo_sve": true,
+      "cpuinfo_sme": true,
+      "auxv_sve": true,
+      "auxv_sme": true,
+      "auxv_error": null,
+      "available": true,
+      "reasons": []
+    },
+    "error": null
+  },
+  "pytest_returncode": 0,
+  "pytest_tail": "..............                                                           [100%]\n14 passed, 1 warning in 14.40s\n"
+}
