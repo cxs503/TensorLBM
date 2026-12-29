@@ -37,8 +37,10 @@ _M_D2Q9_DATA = [
 def _invert_d2q9() -> list[list[float]]:
     import numpy as np
 
+    from .linalg_safe import inverse_f64
+
     matrix = np.array(_M_D2Q9_DATA, dtype=np.float64)
-    return cast("list[list[float]]", np.linalg.inv(matrix).tolist())
+    return cast("list[list[float]]", inverse_f64(matrix).tolist())
 
 
 _M_D2Q9_INV_DATA = _invert_d2q9()
