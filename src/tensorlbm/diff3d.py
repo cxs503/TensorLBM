@@ -76,7 +76,6 @@ from __future__ import annotations
 
 import math
 import os
-import shutil
 import tempfile
 import time
 from dataclasses import dataclass, field
@@ -101,6 +100,7 @@ __all__ = [
     "field_l2_loss",
     "state_bytes",
     "memory_model_bytes",
+    "checkpoint_disk_plan",
     "GradResult",
     "checkpointed_gradient",
     "full_bptt_gradient",
@@ -236,6 +236,33 @@ def memory_model_bytes(n, segment=1, dtype=torch.float64, f_obs=False):
     return per * (1 + 2 + 1 + 1 + (1 if f_obs else 0))
 
 
+def checkpoint_disk_plan(n, steps, segment=1, dtype=torch.float64, q=19):
+    """Payload-only disk plan for :func:`checkpointed_gradient`.
+
+    The returned ``payload_bytes`` is the exact tensor payload written across
+    all checkpoints and is therefore a lower bound on serialized file size.
+    Serialized size includes container overhead and is measured exactly by
+    ``checkpointed_gradient`` in ``GradResult.extra``.
+    """
+    if isinstance(n, bool) or int(n) != n or n < 1:
+        raise ValueError("n must be a positive integer")
+    if isinstance(steps, bool) or int(steps) != steps or steps < 1:
+        raise ValueError("steps must be a positive integer")
+    if isinstance(segment, bool) or int(segment) != segment or segment < 1:
+        raise ValueError("segment must be a positive integer")
+    n, steps, segment = int(n), int(steps), int(segment)
+    count = (steps + segment - 1) // segment
+    per = state_bytes(n, dtype=dtype, q=q)
+    return {
+        "grid": n,
+        "steps": steps,
+        "segment": segment,
+        "checkpoint_count": count,
+        "state_bytes": per,
+        "payload_bytes": per * count,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Gradients
 # ---------------------------------------------------------------------------
@@ -282,6 +309,7 @@ def checkpointed_gradient(
     device=None,
     ckpt_dir: str | None = None,
     want_grad_f0: bool = True,
+    cleanup: bool = True,
 ) -> GradResult:
     """Reverse-mode gradient through ``steps`` D3Q19 steps with disk checkpoints.
 
@@ -290,7 +318,16 @@ def checkpointed_gradient(
     by deterministic recomputation during the reverse sweep, so memory stays at
     a handful of states while the time overhead is ``1 + segment/2`` forward
     steps per reverse step.
+
+    Checkpoint files are invocation-private even when ``ckpt_dir`` is supplied
+    by the caller.  With ``cleanup=True`` only files created by this call are
+    removed, including on exceptions; foreign files are never touched.  Set
+    ``cleanup=False`` to retain the files for independent disk accounting.
+    Exact serialized write/read bytes and I/O timings are recorded in
+    ``GradResult.extra``.
     """
+    if not isinstance(cleanup, bool):
+        raise TypeError("cleanup must be a bool")
     if segment < 1:
         raise ValueError("segment must be >= 1")
     if steps < 1:
@@ -300,83 +337,135 @@ def checkpointed_gradient(
     c, w = constants(device=device, dtype=dtype)
     f0 = f0.to(dtype=dtype, device=device)
     n = int(f0.shape[-1])
+    plan = checkpoint_disk_plan(n, steps, segment, dtype=dtype)
 
     tmp = ckpt_dir is None
     ckpt_dir = ckpt_dir or tempfile.mkdtemp(prefix="diff3d_ckpt_")
     os.makedirs(ckpt_dir, exist_ok=True)
-    t_start = time.perf_counter()
+    checkpoint_paths: dict[int, str] = {}
+    write_bytes = 0
+    read_bytes = 0
+    write_seconds = 0.0
+    read_seconds = 0.0
+    result = None
 
-    # ---- forward sweep: checkpoints to disk, O(1) states in RAM ------------
-    f = f0.detach().clone()
-    bounds: list[int] = []
-    with torch.no_grad():
-        for n_step in range(steps):
-            if n_step % segment == 0:
-                torch.save(f.clone(), os.path.join(ckpt_dir, f"ck_{n_step:07d}.pt"))
-                bounds.append(n_step)
-            f = step3d(f, tau, c, w)
-    f_T = f
+    try:
+        t_start = time.perf_counter()
 
-    # ---- terminal seed: one shallow graph on the final state ---------------
-    f_leaf = f_T.detach().clone().requires_grad_(True)
-    value = loss_fn(f_leaf)
-    if value.dim() != 0:
-        raise ValueError("loss_fn must return a scalar")
-    lam = torch.autograd.grad(value, f_leaf)[0].detach()
-
-    grad_tau = torch.zeros((), dtype=dtype, device=device)
-    grad_f0 = None
-    n_fwd = steps
-
-    # ---- reverse sweep, newest segment first -------------------------------
-    for b in reversed(bounds):
-        e = min(b + segment, steps)
-        ck = torch.load(os.path.join(ckpt_dir, f"ck_{b:07d}.pt"), weights_only=True).to(
-            dtype=dtype, device=device
-        )
-        seg_states = [ck]
+        # ---- forward sweep: checkpoints to disk, O(1) states in RAM ---------
+        f = f0.detach().clone()
+        bounds: list[int] = []
         with torch.no_grad():
-            cur = ck
-            for _k in range(e - 1 - b):
-                cur = step3d(cur, tau, c, w)
-                seg_states.append(cur)
-        n_fwd += e - 1 - b
-        for k in range(e - 1 - b, -1, -1):
-            f_n = seg_states[k].detach().clone().requires_grad_(True)
-            tau_leaf = _leaf(tau, dtype, device)
-            f_next = step3d(f_n, tau_leaf, c, w)
-            g_f, g_tau = torch.autograd.grad(f_next, (f_n, tau_leaf), grad_outputs=lam)
-            grad_tau = grad_tau + g_tau.detach()
-            lam = g_f.detach()
-        if b == 0 and want_grad_f0:
-            grad_f0 = lam.detach().clone()
-        seg_states.clear()
+            for n_step in range(steps):
+                if n_step % segment == 0:
+                    fd, path = tempfile.mkstemp(
+                        prefix=f"ck_{n_step:07d}_", suffix=".pt", dir=ckpt_dir
+                    )
+                    os.close(fd)
+                    checkpoint_paths[n_step] = path
+                    t_io = time.perf_counter()
+                    try:
+                        torch.save(f.clone(), path)
+                    finally:
+                        write_seconds += time.perf_counter() - t_io
+                    write_bytes += os.path.getsize(path)
+                    bounds.append(n_step)
+                f = step3d(f, tau, c, w)
+        f_T = f
 
-    seconds = time.perf_counter() - t_start
-    for name in os.listdir(ckpt_dir):
-        try:
-            os.remove(os.path.join(ckpt_dir, name))
-        except OSError:
-            pass
-    if tmp:
-        shutil.rmtree(ckpt_dir, ignore_errors=True)
+        # ---- terminal seed: one shallow graph on the final state -------------
+        f_leaf = f_T.detach().clone().requires_grad_(True)
+        value = loss_fn(f_leaf)
+        if value.dim() != 0:
+            raise ValueError("loss_fn must return a scalar")
+        lam = torch.autograd.grad(value, f_leaf)[0].detach()
 
-    res = GradResult(
-        value=float(value),
-        grad={"tau": float(grad_tau)},
-        steps=steps,
-        segment=segment,
-        seconds=seconds,
-        dtype=str(dtype).replace("torch.", ""),
-        grid=n,
-        checkpoints=len(bounds),
-        mode="checkpointed",
-        n_forward_steps=n_fwd,
-        bytes_model=float(memory_model_bytes(n, segment, dtype)),
-    )
-    if grad_f0 is not None:
-        res.extra["grad_f0_norm"] = float(grad_f0.norm())
-    return res
+        grad_tau = torch.zeros((), dtype=dtype, device=device)
+        grad_f0 = None
+        n_fwd = steps
+
+        # ---- reverse sweep, newest segment first ----------------------------
+        for b in reversed(bounds):
+            e = min(b + segment, steps)
+            path = checkpoint_paths[b]
+            t_io = time.perf_counter()
+            try:
+                ck = torch.load(path, weights_only=True).to(dtype=dtype, device=device)
+            finally:
+                read_seconds += time.perf_counter() - t_io
+            read_bytes += os.path.getsize(path)
+            seg_states = [ck]
+            with torch.no_grad():
+                cur = ck
+                for _k in range(e - 1 - b):
+                    cur = step3d(cur, tau, c, w)
+                    seg_states.append(cur)
+            n_fwd += e - 1 - b
+            for k in range(e - 1 - b, -1, -1):
+                f_n = seg_states[k].detach().clone().requires_grad_(True)
+                tau_leaf = _leaf(tau, dtype, device)
+                f_next = step3d(f_n, tau_leaf, c, w)
+                g_f, g_tau = torch.autograd.grad(f_next, (f_n, tau_leaf), grad_outputs=lam)
+                grad_tau = grad_tau + g_tau.detach()
+                lam = g_f.detach()
+            if b == 0 and want_grad_f0:
+                grad_f0 = lam.detach().clone()
+            seg_states.clear()
+
+        seconds = time.perf_counter() - t_start
+        result = GradResult(
+            value=float(value),
+            grad={"tau": float(grad_tau)},
+            steps=steps,
+            segment=segment,
+            seconds=seconds,
+            dtype=str(dtype).replace("torch.", ""),
+            grid=n,
+            checkpoints=len(bounds),
+            mode="checkpointed",
+            n_forward_steps=n_fwd,
+            bytes_model=float(memory_model_bytes(n, segment, dtype)),
+        )
+        if grad_f0 is not None:
+            result.extra["grad_f0_norm"] = float(grad_f0.norm())
+        result.extra.update(
+            {
+                "checkpoint_file_names": [
+                    os.path.basename(checkpoint_paths[b]) for b in bounds
+                ],
+                "checkpoint_payload_bytes": int(plan["payload_bytes"]),
+                "checkpoint_write_bytes": int(write_bytes),
+                "checkpoint_read_bytes": int(read_bytes),
+                "checkpoint_peak_bytes": int(write_bytes),
+                "checkpoint_io_bytes": int(write_bytes + read_bytes),
+                "checkpoint_write_seconds": float(write_seconds),
+                "checkpoint_read_seconds": float(read_seconds),
+            }
+        )
+    finally:
+        cleanup_errors: list[str] = []
+        if cleanup:
+            for path in checkpoint_paths.values():
+                try:
+                    os.remove(path)
+                except FileNotFoundError:
+                    pass
+                except OSError as error:
+                    cleanup_errors.append(type(error).__name__)
+            if tmp:
+                try:
+                    os.rmdir(ckpt_dir)
+                except FileNotFoundError:
+                    pass
+                except OSError:
+                    pass
+        if result is not None:
+            result.extra["checkpoint_retained"] = not cleanup
+            result.extra["checkpoint_cleanup_errors"] = cleanup_errors
+            if not cleanup:
+                result.extra["checkpoint_dir"] = os.path.abspath(ckpt_dir)
+
+    return result
 
 
 def full_bptt_gradient(
