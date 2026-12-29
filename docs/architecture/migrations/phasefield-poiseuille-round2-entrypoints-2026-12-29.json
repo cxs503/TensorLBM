@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "observed_main": "15fd447b44158ebd927382b71ef5b07cf9d11bbd",
+  "observed_main_tree": "273ad5c149bbcb9f3a3c93c42c9faf345a8d265b",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 103,
+  "scripts_tracked_files_after": 101,
+  "benchmark_owner": "xval:phasefield_mcmp_poiseuille_round2_audit",
+  "file_moves": [
+    {
+      "old_path": "scripts/xval_phasefield_mcmp_poiseuille_r2.py",
+      "new_path": "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/xval_phasefield_mcmp_poiseuille_r2.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "f9e267e971afbe081ff84a91b0258f3b966c6fbb",
+      "original_sha256": "d302263153670329f5df36bee1c6a0713ad66c694a7b41bc636cb52048014320",
+      "original_size_bytes": 15498,
+      "candidate_sha256": "318dcd92aaab299f046065eb194e4d1672cd4b9e3b0aab3e0508d9897a79e212",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/15fd447b44158ebd927382b71ef5b07cf9d11bbd/scripts/xval_phasefield_mcmp_poiseuille_r2.py",
+      "path_edits": [
+        {
+          "old": "scripts/xval_phasefield_mcmp_poiseuille_r2.py",
+          "new": "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/xval_phasefield_mcmp_poiseuille_r2.py",
+          "count": 1
+        },
+        {
+          "old": "Path(__file__).resolve().parents[1]",
+          "new": "Path(__file__).resolve().parents[3]",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "old_path": "scripts/render_phasefield_mcmp_poiseuille_r2_doc.py",
+      "new_path": "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/render_phasefield_mcmp_poiseuille_r2_doc.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "57a38015fb11917ea500d5d7efd6340498a49a27",
+      "original_sha256": "49a8f7f1cff71b9a857998636532d7840cd5ea450ebab490f9548307835ed365",
+      "original_size_bytes": 14544,
+      "candidate_sha256": "43dfe6fe9ddefd2bcc844a547e875626a69ee5b45ef9805ba980899453269fdd",
+      "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/15fd447b44158ebd927382b71ef5b07cf9d11bbd/scripts/render_phasefield_mcmp_poiseuille_r2_doc.py",
+      "path_edits": [
+        {
+          "old": "scripts/xval_phasefield_mcmp_poiseuille_r2.py",
+          "new": "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/xval_phasefield_mcmp_poiseuille_r2.py",
+          "count": 2
+        },
+        {
+          "old": "scripts/render_phasefield_mcmp_poiseuille_r2_doc.py",
+          "new": "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/render_phasefield_mcmp_poiseuille_r2_doc.py",
+          "count": 2
+        },
+        {
+          "old": "Path(__file__).resolve().parents[1]",
+          "new": "Path(__file__).resolve().parents[3]",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "consumer_updates": [
+    {
+      "path": "benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/benchmark_case.json",
+      "scope": "Register the relocated runner, renderer and case README in the existing owner.",
+      "original_sha256": "f8b5f8cbaf5b6ace86c0090a78345a08e2a99c60f74242aa2c7f28d078f399e0",
+      "candidate_sha256": "28a8cc90a4c581181d3e706d9cd9a9a03b16a1193b3c58868542308952e2f8a6"
+    },
+    {
+      "path": "docs/m29206/audit_m23120_phasefield_mcmp_poiseuille_r2.md",
+      "scope": "Append the current commands link after the original byte sequence.",
+      "original_sha256": "20619c6ef82d0caa6f24d2ac5231ec45868956cc12c15b02e466d73b1277d8fa",
+      "candidate_sha256": "0db10462fbcf1d42de4a256429f97d06cd49e36e6d5345a363cd061caef3736b"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "scope": "Index this migration ledger.",
+      "original_sha256": "5fdfae325eb4f056f39de34a81aaedc9fe9e182bbafebeb0a578f07ddffa8b1f",
+      "candidate_sha256": "a18074d2376d3f7101a7b91df29afe95129dbe08063494faa1fe2a8c4a671946"
+    },
+    {
+      "path": "src/tensorlbm/phasefield/soy_two_phase.py",
+      "scope": "Update only the module docstring. The executable AST is identical.",
+      "original_sha256": "fd6306f8a27ddcf1bafd6c5a8316012a5cfbf1dc5b908b9963f4f5eab4eb09d2",
+      "candidate_sha256": "862b210050ae3f40454c06b45e304ffb478936fc4fd25f50281845a7aa348d11"
+    },
+    {
+      "path": "tests/test_soy_two_phase_poiseuille.py",
+      "scope": "Point the existing Round 1 reference and output-path checks at the new runner.",
+      "original_sha256": "ad0d7cf930245dad4dc3e9aad41350bb7765e3eb87bcbe9a95a6d360b2e3d8cf",
+      "candidate_sha256": "1cfde25cc02992d9abb232f03e66e49806a39e304a9039559b6e1a09dcf228ad"
+    },
+    {
+      "path": "tests/test_benchmark_registry.py",
+      "scope": "Verify relocated paths and current hashes and cross-check the original Git object, size and hash against the prior ledger.",
+      "original_sha256": "7dc8bbcb91aeb96ebe7ca8aea2585533d211d636f1b03e1e0ace7a9e33a9a48e",
+      "candidate_sha256": "69cd8c1ea4872033d8ebcc019da4b8371254ac0cecfdf5128cba2b7d51d66e7c"
+    }
+  ],
+  "unchanged_assets": [
+    {
+      "path": "docs/m29206/evidence_runs/cj6942_armD_results.json",
+      "sha256": "3bbb493961e376ee076a73848da4b9bbde55fe030d80e541499b0c389e4f3a98"
+    },
+    {
+      "path": "docs/m29206/evidence_runs/cj6944_wall_ladder_results.json",
+      "sha256": "97e9710c9f45157d2f42f12bc6f25c248b70c82e6b2323f2ecc1f9d4f117c227"
+    },
+    {
+      "path": "docs/m29206/evidence_runs/cj6948_contrast_results.json",
+      "sha256": "88af396a29893634ca62e885263fd7a349ab19041bf31164820b7dea8d4d7759"
+    },
+    {
+      "path": "benchmarks/phasefield_mcmp_poiseuille/reference/round1.py",
+      "sha256": "19e7f1c85450b8f2553e2a6b31434a95f163a4e14ef98550c21d754e4458e43d"
+    },
+    {
+      "path": "docs/m29466/REPORT_m29466_phasefield_mcmp_poiseuille_r2.md",
+      "sha256": "08b22619bb273cba824380dac8003c58bd86fde96da59914a983174dab007f27"
+    },
+    {
+      "path": "docs/m29466/oss_solutions_XVAL-LBM-PHASEFIELD-MCMP-POISEUILLE.md",
+      "sha256": "e214f72829ea0331d40a131d1d94b4fffe8a6e25f8ef1b3d66ec5fcc941fd457"
+    },
+    {
+      "path": "docs/m29466/benchmark_registration.sql",
+      "sha256": "dafe5b4286a62a8f782e35d5974484a095fe075fb2edbd9f0732cf9c138afef0"
+    }
+  ],
+  "compatibility": {
+    "working_directory": "repository root",
+    "dependencies": [
+      "Python",
+      "CPU PyTorch",
+      "NumPy",
+      "Matplotlib",
+      "canonical tensorlbm source",
+      "tracked Round 1 reference"
+    ],
+    "runner": "PYTHONPATH=src python benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/xval_phasefield_mcmp_poiseuille_r2.py",
+    "renderer": "python benchmarks/cross_validation/phasefield_mcmp_poiseuille_round2_audit/render_phasefield_mcmp_poiseuille_r2_doc.py",
+    "renderer_input": "runs/phasefield_mcmp_poiseuille_r2/results.json with all four arms",
+    "renderer_output": "docs/XVAL-LBM-PHASEFIELD-MCMP-POISEUILLE_R2.md",
+    "historical_paths": "The original commands are pinned to their source revision and remain literal in historical records. Current commands are in the case README.",
+    "root_follow_up": "Keep scripts/ while 101 remaining paths are reviewed. Keep the SDAA acoustic launcher at its old location pending recovery of examples/benchmark_rossiter_cavity.py, hardware access and original campaign logs.",
+    "callable_verification": "Both migrated files have identical Python ASTs to their original Git blobs after reversing only the declared path changes. Ruff formatting changes bytes. The migration records both before and after SHA-256."
+  },
+  "unavailable_original_results": [
+    "runs/phasefield_mcmp_poiseuille_r2/results.json (full m23120 payload)",
+    "runs/phasefield_mcmp_poiseuille_r2/figures_b64.json (full m23120 payload)",
+    "benchmarks/phasefield_mcmp_poiseuille/evidence/m29466/results.json and associated figures"
+  ],
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "integration_base": {
+    "pr": 3967,
+    "commit": "2a65a4c0b522fed70f4ce519b0423da449c5a061",
+    "tree": "95a749a86a0aa1f1f778d0111630d6139417f11e"
+  },
+  "observed_main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ]
+}

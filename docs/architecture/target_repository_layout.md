@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [phase-field Poiseuille Round 2 entry-point ledger](migrations/phasefield-poiseuille-round2-entrypoints-2026-12-29.json)
+places the campaign runner and report renderer with the existing cross-validation case.
+The historical reports, original partial receipts and separate Round 1 case retain their paths.
+
 The [SUBOFF mixed-precision launcher ledger](migrations/suboff-mixed-precision-launchers-2026-12-29.json)
 places five Reynolds-tier wrappers and their shared launcher with the owning
 Benchmark. It records the preserved caller chain and the scope of shell validation.
