@@ -47,6 +47,7 @@ from tensorlbm.amr_shell_contract import (
     ShellAMRWithheldError,
     certify_shell_amr,
     emit_shell_amr_metadata,
+    passing_conservation_check_count,
 )
 from tensorlbm.amr_shell_workload import (
     ShellWorkload,
@@ -309,7 +310,13 @@ def _emit_metrics(phases: dict[str, dict[str, object]]) -> dict[str, object]:
         "cd_rel_error_vs_schiller_naumann_1.0917": cd_err,
         "memory_ratio_vs_uniform_r16": mem_ratio,
         "checkpoint_resume_bit_identical": 1.0 if b["bit_identical"] else 0.0,
-        "conservation_checks_per_interface": float(a["conservation_min_checks"]),
+        "conservation_checks_per_interface": float(
+            passing_conservation_check_count(
+                a.get("conservation_counts"),
+                a.get("conservation_all_passed"),
+                a.get("conservation_max_relative_error"),
+            )
+        ),
         "withheld_metadata_refused": 1.0 if c["withheld_metadata_refused"] else 0.0,
         "_evidence": {
             "phase_a": a,

@@ -197,5 +197,40 @@
     "runtime_entrypoint_check": "Original and relocated --help commands load the same options. The ABB help text now uses the new command path.",
     "scientific_replay": "not_run",
     "remaining_roots": "scripts/ retains launchers whose consumers are still being audited. models/ retains the published SUBOFF checkpoint until original-input inference and public compatibility are verified."
+  },
+  "concurrent_tis_amr_gate_intake": {
+    "pr": 3986,
+    "main_commit": "65a31227f653b23cb6c865d92707f60f1205616b",
+    "main_tree": "77706994bd1c852425444471fc0d8f6f7c6f0bf7",
+    "benchmark_owner": "campaign:TP-AMR-SPHERE-RE100-CD",
+    "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json",
+    "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json",
+    "original_git_blob": "c55072f0ba914cc8e28d307b41b129e8d8bedca8",
+    "original_sha256": "9d97e98c973f8416aa9a5a94035e73f24e35aee9786879483e503312edede989",
+    "scope": "Historical small periodic CPU gate receipt. Failed conservation is withheld. Full-grid sphere drag, memory and checkpoint certification are outside this receipt's scope.",
+    "current_acceptance": "not_evaluated",
+    "format_regression": {
+      "scope": "Ruff formatting and test import ordering only",
+      "files": [
+        {
+          "path": "src/tensorlbm/amr_shell_contract.py",
+          "original_git_blob": "8c97e1416623e0f98d01f2582b4909ccde880480",
+          "original_sha256": "6c63d0e1aaf67e038744452eda01a2e9ff13d80c481cdd1fe9f6a9793501b94c",
+          "current_sha256": "876e880812558c4f358f3806bcd66ede9c6067930b5f98983d6464f69b0083d5"
+        },
+        {
+          "path": "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
+          "original_git_blob": "3dc24f82b2be3f3b14a06d1500b59a36d65a9ccf",
+          "original_sha256": "e2b3fc5f399fd45ab9d96a1ddf648cc5a863b63209d409dd5c3fdc3a55fc88f5",
+          "current_sha256": "7ce7fb06541ce69a1f698a6d8ca1a0a3023e665e8b7b6d8df35cf7bd19977619"
+        },
+        {
+          "path": "tests/test_tis_amr_conservation.py",
+          "original_git_blob": "ac171901eb3636e88a9cb5bdf691a5396c13d3a9",
+          "original_sha256": "c747dbca2391df3278e784f856deec2c2f4f48e5a7bf32cef1275818e4dc6be6",
+          "current_sha256": "3135a3992b2b6f391e2bb2f17ed6bc138b0374bf9bc053f045b3b238f5a7fecc"
+        }
+      ]
+    }
   }
 }

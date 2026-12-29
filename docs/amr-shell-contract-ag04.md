@@ -33,8 +33,17 @@ converts each into an `InterfaceConservationCheck`:
 
 `certify_shell_amr(ShellAMRRunEvidence)` is fail-closed: it requires all six
 `REQUIRED_FRONTEND_METADATA` keys present and non-null, ≥1 conservation
-check per interface, and checkpoint/resume bit-identity evidence equal to
-true. Any gap raises `ShellAMRWithheldError` with a stable withheld code.
+check per interface, every check passing at the fixed certification tolerance
+(1e-6 for both mass and momentum), and checkpoint/resume bit-identity evidence
+equal to true. The TensorBench metric `conservation_checks_per_interface`
+is zero if any recorded check fails or the error summary is missing or invalid;
+raw counts and residuals stay in `_evidence` for diagnosis. Runtime tolerance
+may be stricter but cannot relax certification. Any gap raises `ShellAMRWithheldError` with a stable withheld code.
+
+The periodic nested BGK CPU regression in `tests/test_tis_amr_conservation.py`
+exercises both normal reflux and deliberately limited reflux with real solver
+populations. These tests check the conservation gate, not the sphere drag or
+checkpoint certification. Historical failed sphere evidence is not rewritten.
 
 ## Checkpoint/resume twin
 

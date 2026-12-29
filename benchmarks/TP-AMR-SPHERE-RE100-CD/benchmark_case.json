@@ -31,6 +31,7 @@
     "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/phase_uniform.json"
   ],
   "evidence": [
-    "docs/architecture/migrations/ag04-shell-amr-intake-2026-12-29.json"
+    "docs/architecture/migrations/ag04-shell-amr-intake-2026-12-29.json",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json"
   ]
 }
