@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import time
 
 import pytest
 import torch
@@ -182,9 +183,7 @@ def test_restart_is_bit_exact_and_recomputes_nothing(tmp_path: pathlib.Path) -> 
     clock = FakeClock()
     sim = _sim()
     sim.f = ic.clone()
-    state = sim.enable_checkpointing(
-        tmp_path, interval_hours=1e-5, clock=clock
-    )
+    state = sim.enable_checkpointing(tmp_path, interval_hours=1e-5, clock=clock)
     assert state.resumed is False and state.step == 0
     for _ in range(30):
         clock.advance(1.0)  # 1 s per step; 1e-5 h = 0.036 s -> every step saves
@@ -319,9 +318,7 @@ def test_volume_trigger_fires_on_crossing_multiples() -> None:
 def test_volume_trigger_marks_on_checkpoint(tmp_path: pathlib.Path) -> None:
     clock = FakeClock()
     sim = _sim()
-    sim.enable_checkpointing(
-        tmp_path, interval_hours=1.0, volume_interval=1.0, clock=clock
-    )
+    sim.enable_checkpointing(tmp_path, interval_hours=1.0, volume_interval=1.0, clock=clock)
     # wall clock stays far below one hour; only the volume trigger can save
     sim.step()
     assert sim.checkpoints.maybe_checkpoint(1, {"f": sim.f}, cumulative_volume=0.9) is None
@@ -345,3 +342,51 @@ def test_terminal_receipt_records_schema_and_step(tmp_path: pathlib.Path) -> Non
     loaded, source = store.load()
     assert source == "primary" and loaded["step"] == 12
     assert json.dumps({"status": "continue"})  # status file stays JSON-free plain text
+
+
+def test_legacy_periodic_dense_checkpoint_still_resumes(tmp_path: pathlib.Path) -> None:
+    reference = _sim()
+    reference.f[:, :, 1] *= 1.0 + 0.01 * torch.sin(torch.arange(reference.nx))
+    manager = JobCheckpointManager(
+        tmp_path,
+        interval_hours=1.0,
+        volume_interval=1.0,
+        config_signature={
+            "nx": reference.nx,
+            "ny": reference.ny,
+            "tau": reference.tau,
+            "lattice": "D2Q9",
+        },
+    )
+    manager.begin()
+    reference.step()
+    assert manager.maybe_checkpoint(1, {"f": reference.f}, cumulative_volume=1.0) is not None
+    reference.step()
+
+    resumed = _sim()
+    state = resumed.enable_checkpointing(tmp_path)
+    assert state.resumed and state.step == 1
+    resumed.step()
+    assert torch.equal(resumed.f, reference.f)
+
+
+def test_aa_checkpoint_restores_native_populations(tmp_path: pathlib.Path) -> None:
+    sim = LBMSimulation(nx=16, ny=8, tau=0.8, layout="lbt_aa")
+    initial = sim.f.clone()
+    initial[:, :, 1] *= 1.0 + 0.01 * torch.sin(torch.arange(sim.nx))
+    sim._aa.from_dense(initial.numpy())
+    sim.enable_checkpointing(tmp_path, interval_hours=1e-6)
+    time.sleep(0.01)
+    sim.step()
+
+    reference = LBMSimulation(nx=16, ny=8, tau=0.8, layout="lbt_aa")
+    reference._aa.from_dense(initial.numpy())
+    reference.run(2)
+
+    resumed = LBMSimulation(nx=16, ny=8, tau=0.8, layout="lbt_aa")
+    state = resumed.enable_checkpointing(tmp_path)
+    assert state.resumed and state.step == 1
+    assert state.fields["f"].dtype == torch.float64
+    resumed.step()
+    assert torch.equal(resumed.f, reference.f)
+    assert (resumed._aa.to_dense() == reference._aa.to_dense()).all()

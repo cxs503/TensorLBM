@@ -182,3 +182,24 @@ class TestLBMSimulationConservationTGV:
         mom_drift = (mom_f - mom_init).norm().item()
         assert mass_drift < 1e-10, f"mass drift {mass_drift:.3e} > 1e-10"
         assert mom_drift < 1e-10, f"momentum drift {mom_drift:.3e} > 1e-10"
+
+
+@pytest.mark.parametrize("layout", ["dense", "lbt_aa"])
+def test_storage_layout_keeps_periodic_boundary(layout: str) -> None:
+    from tensorlbm.lattice import equilibrium, stream
+
+    nx, ny = 16, 8
+    sim = LBMSimulation(nx=nx, ny=ny, tau=0.8, layout=layout)
+    rho = torch.ones(ny, nx)
+    u = torch.zeros(ny, nx, 2)
+    u[0, :, 0] = 0.04
+    initial = equilibrium(rho, u)
+    sim.f = initial.clone()
+    if layout == "lbt_aa":
+        sim._aa.from_dense(initial.numpy())
+    measured_rho, measured_u = sim.macroscopic()
+    post = initial - (initial - equilibrium(measured_rho, measured_u)) / sim.tau
+
+    sim.step()
+
+    torch.testing.assert_close(sim.f, stream(post), atol=1e-7, rtol=1e-6)
