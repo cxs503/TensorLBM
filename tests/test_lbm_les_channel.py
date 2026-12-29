@@ -48,7 +48,15 @@ from tensorlbm.turbulence.les_channel_verification import (
 )
 
 REPO = Path(__file__).resolve().parents[1]
-ARTIFACT = REPO / "artifacts" / "p84w3_n05_les_channel" / "case_re180_h10_forward_gradient_cs0.16.json"
+ARTIFACT = (
+    REPO
+    / "development"
+    / "verification"
+    / "p84w3-n05-les-channel"
+    / "replays"
+    / "2026-12-17-51385be4"
+    / "case_re180_h10_forward_gradient_cs0.16.json"
+)
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "base_main": "24b80ddc22da7b78e905883142678aa918c1ca3e",
+  "base_main_tree": "558771f267071c0adeaaf1ee22ba838e80ef8495",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 119,
+  "scripts_tracked_after": 119,
+  "coverage_baseline": {
+    "run": 52412416912,
+    "job": 162127485237,
+    "failed": 188,
+    "errors": 14
+  },
+  "unavailable_original_results": [
+    "artifacts/p84w3_n05_les_channel/case_re180_h10_forward_gradient_cs0.16.json",
+    "runs/mcmp_poiseuille_m5_qw38.json"
+  ],
+  "les_feature_branch_provenance": {
+    "pr": 3554,
+    "head": "e5e6e97b016cc620d57aaf7f0dbaf5e700e38585",
+    "feature_merge": "df2dbb171866eb3aa878935e49289567540392d2",
+    "feature_base": "governance/modelh-sections-qr-results-20261217",
+    "verified_absent_from_main": true,
+    "archived_source_commit": "51385be4b55df8d8db52204a683a35c7b44d7b10",
+    "expected_scientific_verdict": "FAIL on all four criteria for the archived repeat",
+    "recovered_feature_blobs": [
+      {
+        "path": "development/verification/p84w3-n05-les-channel/README.md",
+        "git_mode": "100644",
+        "git_blob": "e7247ba0c884559816db5b2c5d73fcc66a252b41",
+        "bytes": 1227,
+        "sha256": "526a168acef7b1ce984f9058b577c5902a1172e36d799aa9bfc0b377f8b1c9ab"
+      },
+      {
+        "path": "development/verification/p84w3-n05-les-channel/replays/2026-12-17-51385be4/receipt.json",
+        "git_mode": "100644",
+        "git_blob": "2b49b230c9d6f53eb68597cce77c818c7c7f376e",
+        "bytes": 1504,
+        "sha256": "673b67d5011017db6390ea02b803b00ef7c722f7b9669fa289545b3b5b4e9ac5"
+      },
+      {
+        "path": "development/verification/p84w3-n05-les-channel/replays/2026-12-17-51385be4/case_re180_h10_forward_gradient_cs0.16.json",
+        "git_mode": "100644",
+        "git_blob": "c3854c687072908d52433ed87d87db4fea621897",
+        "bytes": 39639,
+        "sha256": "49f05bd436d83c577451b7460ac12b859c087c8342c4996d6c3760555302a64c"
+      },
+      {
+        "path": "development/verification/p84w3-n05-les-channel/replays/2026-12-17-51385be4/stdout.log",
+        "git_mode": "100644",
+        "git_blob": "0b1545cec3738770c2f9665dc74efe13cc1336db",
+        "bytes": 2659,
+        "sha256": "d68e252b311019afbf3853ba0f081ed3506b1fa140fd863222e3a1d450a7796d"
+      }
+    ]
+  },
+  "qw38_current_replay_receipt": "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/replays/2026-12-29-24b80ddc/receipt.json",
+  "test_fixture_updates": [
+    {
+      "original": {
+        "path": "tests/test_lbm_les_channel.py",
+        "git_mode": "100644",
+        "git_blob": "2f81dc15ed11e795e6eebd5c542c9d593d7fda37",
+        "bytes": 18147,
+        "sha256": "e969ceedef68aa377ea907ef9a829af6af37f4c455fc075ac4f86d747d4fa352"
+      },
+      "candidate_sha256": "e781d8524c61dc63b9f591713daae667c763a6b1ee9a1a5ba01702fd4a0b6b84",
+      "scope": "Update the documentary description or fixture path; existing assertions are unchanged."
+    },
+    {
+      "original": {
+        "path": "tests/test_hard_qw38_ref_fix.py",
+        "git_mode": "100644",
+        "git_blob": "8c4bbee6873a029319e1e0582f065df51296dc73",
+        "bytes": 5071,
+        "sha256": "f929b490cacb8d0659269aada2144b28e4d1c036cc3b802402a8425b1ff691c6"
+      },
+      "candidate_sha256": "243323eac024ed8e0240cd53a409fb1f247220738c36c2f25989f6195f3f8c0f",
+      "scope": "Update the documentary description or fixture path; existing assertions are unchanged."
+    }
+  ],
+  "hosts_and_dependencies": [
+    "CPU PyTorch, NumPy and SciPy for the QW38 fixture and comparison",
+    "CPU PyTorch and the tracked MKM1999 DNS mean table for the LES integrity tests"
+  ],
+  "remaining_original_artifacts": [
+    {
+      "path": "docs/audit/m15215/audit_metrics.json",
+      "checked_agent_commit": "e436af054f80bf6faf77696d88bfb1fb3f12ab80",
+      "disposition": "Original absent from main and the m15273 delivery commit."
+    },
+    {
+      "path": "artifacts/m19475_audit/verify_output.json",
+      "checked_agent_commit": "69ebf98b0fa4c8be749c02dd857487b9bc8056fe",
+      "disposition": "Original absent from main, the m19475 delivery and the m19252 target branch. The five audit checks still need the original artifact or required platform data."
+    }
+  ],
+  "scientific_acceptance": "Overall acceptance remains open. The archived LES and new MCMP replay retain their recorded failures.",
+  "registry_reference_expectation": {
+    "path": "tests/test_benchmark_registry.py",
+    "original_sha256": "50933fc80d5256ce30a874e49542ff4e660cb47434c4a50ef96dfc34b29b2546",
+    "candidate_sha256": "7dc8bbcb91aeb96ebe7ca8aea2585533d211d636f1b03e1e0ace7a9e33a9a48e",
+    "scope": "Add the newly registered M5 owner and its reference_files role to the shared analytic reference's existing exact owner assertions."
+  }
+}

@@ -4,7 +4,7 @@ Covers:
   1. The coupled reference is computed correctly (Route A cross-check: the
      hand-derived delta-ODE residual is < 5% in both layer bulks).
   2. The comparison function returns the correct relative errors and verdicts.
-  3. The model output (pre-computed, runs/mcmp_poiseuille_m5_qw38.json) PASSES
+  3. The versioned CPU replay PASSES
      on Q_total and u_interface vs the coupled reference (<=5%).
   4. The spurious current is measured and FAILS the <=0.5% u_max criterion
      (honest FAIL, a fundamental SC model limitation).
@@ -38,8 +38,8 @@ def ref_m5():
 
 @pytest.fixture(scope="module")
 def model_m5():
-    """Pre-computed model output for the M=5, ny=33 case."""
-    path = os.path.join(REPO_ROOT, "runs", "mcmp_poiseuille_m5_qw38.json")
+    """Versioned CPU output for the M=5, ny=33 case."""
+    path = os.path.join(BENCH, "hard_qw38", "replays", "2026-12-29-24b80ddc", "result.json")
     with open(path) as f:
         return json.load(f)
 

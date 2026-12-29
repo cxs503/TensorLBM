@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "source_commit": "24b80ddc22da7b78e905883142678aa918c1ca3e",
+  "source_tree": "558771f267071c0adeaaf1ee22ba838e80ef8495",
+  "runner": {
+    "path": "benchmarks/LBM-MCMP-POISEUILLE-M5/run.py",
+    "git_mode": "100644",
+    "git_blob": "9cc0220f60efea3230fb0da500d33cd026b08bb3",
+    "bytes": 8347,
+    "sha256": "007484fa4a9d1a59213b3154a398f55c4cb2a0c7919921b35c52781f9d84bd24"
+  },
+  "comparison_source": {
+    "path": "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_qw38/ref_fix.py",
+    "git_mode": "100644",
+    "git_blob": "54da7877101b54d560da94bed795872ba7537a4a",
+    "bytes": 5902,
+    "sha256": "044ead128778c3024fb2106d925deedcf22492ac7546f8793c20eebfcb0f6568"
+  },
+  "unavailable_original": "runs/mcmp_poiseuille_m5_qw38.json",
+  "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python benchmarks/LBM-MCMP-POISEUILLE-M5/run.py --M 5 --ny 33 --steps 30000 --out <output>",
+  "result_output": {
+    "path": "result.json",
+    "bytes": 7899,
+    "sha256": "b96c916dd75c98407e9f4431eaba74e86ef2cec5f8e7447186a7192fc92b6832"
+  },
+  "runtime": {
+    "wall_seconds": 32.55559706687927,
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "dtype": "float32",
+    "device": "cpu",
+    "numpy": "2.6.0",
+    "scipy": "1.17.0"
+  },
+  "coupled_reference_checks": {
+    "relative_error_Q": 0.028704685897963895,
+    "relative_error_u_interface": -0.0026335908509265084,
+    "relative_tolerance": 0.05,
+    "spurious_velocity_over_maximum": 6.047097015948608,
+    "spurious_velocity_tolerance": 0.005,
+    "overall": "FAIL"
+  },
+  "scope": "New CPU output produced on the recorded commit. The original published artifact is still absent. The runner's mission ID and reference fields remain as emitted; this receipt identifies the new run."
+}
