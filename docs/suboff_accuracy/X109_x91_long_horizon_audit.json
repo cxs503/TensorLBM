@@ -1,0 +1,631 @@
+{
+  "schema": "suboff-acc/x109-x91-long-horizon-audit/v1",
+  "lane": "X109",
+  "source_commits": {
+    "artifact": "094608ed778eb",
+    "tool": "7a83fe02b67d"
+  },
+  "source_sha256": {
+    "artifact": "622d49039f7a3cf90fb3ae11456a1794cdf91b98ac684f6fe11951453f824973",
+    "markdown": "40c4c91048b982cb129d1b98faf971bb065d92a71864e1950ac657d10e226f9b",
+    "tool": "684e51352a94bc247fdc868435d8f7a81afded637ded62278886ec8ef0c1625b",
+    "tests": "98b8e32251d1ba8e9db05066fc7023b7b51118227f136d8aedadcd2fb584baa4",
+    "prereg": "15a2e72910d258c5df6d7093ce6444871340663e63b56f7d306841885d2a3730"
+  },
+  "source_snapshot_canonical_sha256": "bb128d3c781b8a33d0302848243924b3e2a53e12e8ed99820b421e023023684a",
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "suboff_ct_claim": false,
+    "stationarity_claim": false,
+    "description": "Static and initial-field adversarial audit of unmerged X91 long-horizon nested-AMR evidence"
+  },
+  "independence_limitations": [
+    "Same executor/model family; no second model or external reviewer has repeated this audit.",
+    "The X91 artifact, preregistration, tool source, tests source, and claim excerpt are embedded in a hash-bound snapshot because the source files are absent from main.",
+    "No 200-step solver rerun, per-step ledger replay, or experimental comparison was performed."
+  ],
+  "preregistration_fidelity": {
+    "preregistered_root_shape": [
+      12,
+      12,
+      14
+    ],
+    "artifact_root_shape": [
+      8,
+      8,
+      8
+    ],
+    "root_shape_matches": false,
+    "updates_present": false,
+    "preregistered_remote_jobs": 0,
+    "artifact_job_metadata_present": false,
+    "classification": "exploratory; preregistered validation claim is not supported"
+  },
+  "case_replay": [
+    {
+      "levels": 1,
+      "dtype": "float64",
+      "max_mass_drift_rel": 1.2145702559644563e-13,
+      "final_mass_drift_rel": 1.2145702559644563e-13,
+      "global_momentum_drift_rel": {
+        "px": 5.583481595993927e-15,
+        "py": 2.406525180817911e-15,
+        "pz": 6.480030192769227e-15
+      },
+      "global_momentum_drift_max": 6.480030192769227e-15,
+      "momentum_resid_rel": 4.1891028052638356e-19,
+      "max_speed_seen": 0.02676400646995299,
+      "s_per_step": 0.049893190700095146,
+      "mass_ok": true,
+      "momentum_ok": true,
+      "finite_ok": true,
+      "positive_ok": true,
+      "speed_ok": true,
+      "pass": true,
+      "first_mass_failure_step": null,
+      "drift_decrease_count": 0,
+      "drift_monotone_nondecreasing": true,
+      "drift_max_drop": 0.0,
+      "drift_quarter_means": [
+        1.5497301493824964e-14,
+        4.585936156335958e-14,
+        7.623459961035495e-14,
+        1.0660544499819671e-13
+      ],
+      "drift_q4_over_q1": 6.878968253968253,
+      "momentum_gate_global_false_accept": false,
+      "relative_differences": {
+        "max_mass_drift_rel": 0.0,
+        "final_mass_drift_rel": 0.0,
+        "momentum_resid_rel": 0.0,
+        "max_speed_seen": 0.0,
+        "s_per_step": 0.0
+      }
+    },
+    {
+      "levels": 1,
+      "dtype": "float32",
+      "max_mass_drift_rel": 1.2216469495471482e-06,
+      "final_mass_drift_rel": 1.2216469495471482e-06,
+      "global_momentum_drift_rel": {
+        "px": 3.096480319317216e-09,
+        "py": 4.372136650750049e-09,
+        "pz": 9.472962743291774e-09
+      },
+      "global_momentum_drift_max": 9.472962743291774e-09,
+      "momentum_resid_rel": 2.406137034879093e-09,
+      "max_speed_seen": 0.026764046079141304,
+      "s_per_step": 0.04591143064957578,
+      "mass_ok": false,
+      "momentum_ok": true,
+      "finite_ok": true,
+      "positive_ok": true,
+      "speed_ok": true,
+      "pass": false,
+      "first_mass_failure_step": 18,
+      "drift_decrease_count": 25,
+      "drift_monotone_nondecreasing": false,
+      "drift_max_drop": 1.0274521129262668e-08,
+      "drift_quarter_means": [
+        1.585916822342298e-07,
+        4.941352318243956e-07,
+        7.637726357788665e-07,
+        1.0790129363565398e-06
+      ],
+      "drift_q4_over_q1": 6.803717074915105,
+      "momentum_gate_global_false_accept": false,
+      "relative_differences": {
+        "max_mass_drift_rel": 0.0,
+        "final_mass_drift_rel": 0.0,
+        "momentum_resid_rel": 0.0,
+        "max_speed_seen": 0.0,
+        "s_per_step": 0.0
+      }
+    },
+    {
+      "levels": 2,
+      "dtype": "float64",
+      "max_mass_drift_rel": 1.2519078587698737e-13,
+      "final_mass_drift_rel": 1.2519078587698737e-13,
+      "global_momentum_drift_rel": {
+        "px": 5.7447745492893874e-15,
+        "py": 2.4597175377557756e-15,
+        "pz": 6.664487559569887e-15
+      },
+      "global_momentum_drift_max": 6.664487559569887e-15,
+      "momentum_resid_rel": 8.210703650570759e-19,
+      "max_speed_seen": 0.026764512858807588,
+      "s_per_step": 0.1319676838000305,
+      "mass_ok": true,
+      "momentum_ok": true,
+      "finite_ok": true,
+      "positive_ok": true,
+      "speed_ok": true,
+      "pass": true,
+      "first_mass_failure_step": null,
+      "drift_decrease_count": 0,
+      "drift_monotone_nondecreasing": true,
+      "drift_max_drop": 0.0,
+      "drift_quarter_means": [
+        1.594535272748997e-14,
+        4.732211706150122e-14,
+        7.858467225751945e-14,
+        1.0984722745353765e-13
+      ],
+      "drift_q4_over_q1": 6.888980716253443,
+      "momentum_gate_global_false_accept": false,
+      "relative_differences": {
+        "max_mass_drift_rel": 0.0,
+        "final_mass_drift_rel": 0.0,
+        "momentum_resid_rel": 0.0,
+        "max_speed_seen": 0.0,
+        "s_per_step": 0.0
+      }
+    },
+    {
+      "levels": 2,
+      "dtype": "float32",
+      "max_mass_drift_rel": 1.3691336925657833e-06,
+      "final_mass_drift_rel": 1.3691336925657833e-06,
+      "global_momentum_drift_rel": {
+        "px": 1.2736771749242634e-08,
+        "py": 3.907934487830908e-08,
+        "pz": 1.7803412411181788e-08
+      },
+      "global_momentum_drift_max": 3.907934487830908e-08,
+      "momentum_resid_rel": 4.530469171435638e-09,
+      "max_speed_seen": 0.02676448562816776,
+      "s_per_step": 0.12492325839994009,
+      "mass_ok": false,
+      "momentum_ok": true,
+      "finite_ok": true,
+      "positive_ok": true,
+      "speed_ok": true,
+      "pass": false,
+      "first_mass_failure_step": 21,
+      "drift_decrease_count": 24,
+      "drift_monotone_nondecreasing": false,
+      "drift_max_drop": 1.0692842845846715e-08,
+      "drift_quarter_means": [
+        1.6672047384622842e-07,
+        5.278645388210703e-07,
+        8.650859633222061e-07,
+        1.197127845278755e-06
+      ],
+      "drift_q4_over_q1": 7.18044891344841,
+      "momentum_gate_global_false_accept": true,
+      "relative_differences": {
+        "max_mass_drift_rel": 0.0,
+        "final_mass_drift_rel": 0.0,
+        "momentum_resid_rel": 0.0,
+        "max_speed_seen": 0.0,
+        "s_per_step": 0.0
+      }
+    },
+    {
+      "levels": 3,
+      "dtype": "float64",
+      "max_mass_drift_rel": 1.2826564728449232e-13,
+      "final_mass_drift_rel": 1.2826564728449232e-13,
+      "global_momentum_drift_rel": {
+        "px": 5.8992039726573815e-15,
+        "py": 2.540364014403506e-15,
+        "pz": 6.872109339875746e-15
+      },
+      "global_momentum_drift_max": 6.872109339875746e-15,
+      "momentum_resid_rel": 1.8801396789486914e-18,
+      "max_speed_seen": 0.02676457972098398,
+      "s_per_step": 0.37700852830021175,
+      "mass_ok": true,
+      "momentum_ok": true,
+      "finite_ok": true,
+      "positive_ok": true,
+      "speed_ok": true,
+      "pass": true,
+      "first_mass_failure_step": null,
+      "drift_decrease_count": 0,
+      "drift_monotone_nondecreasing": true,
+      "drift_max_drop": 0.0,
+      "drift_quarter_means": [
+        1.6314336096390564e-14,
+        4.8341213985131444e-14,
+        8.04515523977903e-14,
+        1.1257067612875632e-13
+      ],
+      "drift_q4_over_q1": 6.900107700592353,
+      "momentum_gate_global_false_accept": false,
+      "relative_differences": {
+        "max_mass_drift_rel": 0.0,
+        "final_mass_drift_rel": 0.0,
+        "momentum_resid_rel": 0.0,
+        "max_speed_seen": 0.0,
+        "s_per_step": 0.0
+      }
+    },
+    {
+      "levels": 3,
+      "dtype": "float32",
+      "max_mass_drift_rel": 1.2810342394365749e-06,
+      "final_mass_drift_rel": 1.2810342394365749e-06,
+      "global_momentum_drift_rel": {
+        "px": 1.1547478610911036e-08,
+        "py": 2.7035277907065943e-08,
+        "pz": 3.920529120158172e-09
+      },
+      "global_momentum_drift_max": 2.7035277907065943e-08,
+      "momentum_resid_rel": 1.1077316488051314e-08,
+      "max_speed_seen": 0.02676455361802496,
+      "s_per_step": 0.32570523330010476,
+      "mass_ok": false,
+      "momentum_ok": false,
+      "finite_ok": true,
+      "positive_ok": true,
+      "speed_ok": true,
+      "pass": false,
+      "first_mass_failure_step": 14,
+      "drift_decrease_count": 22,
+      "drift_monotone_nondecreasing": false,
+      "drift_max_drop": 7.852753256048837e-09,
+      "drift_quarter_means": [
+        1.953544963885853e-07,
+        5.530301075744901e-07,
+        8.567593999980057e-07,
+        1.1435261516415032e-06
+      ],
+      "drift_q4_over_q1": 5.853595247518041,
+      "momentum_gate_global_false_accept": false,
+      "relative_differences": {
+        "max_mass_drift_rel": 0.0,
+        "final_mass_drift_rel": 0.0,
+        "momentum_resid_rel": 0.0,
+        "max_speed_seen": 0.0,
+        "s_per_step": 0.0
+      }
+    },
+    {
+      "levels": 4,
+      "dtype": "float64",
+      "max_mass_drift_rel": 1.3177977460735512e-13,
+      "final_mass_drift_rel": 1.3177977460735512e-13,
+      "global_momentum_drift_rel": {
+        "px": 6.084519280698975e-15,
+        "py": 2.5866928414139043e-15,
+        "pz": 7.054850824194539e-15
+      },
+      "global_momentum_drift_max": 7.054850824194539e-15,
+      "momentum_resid_rel": 4.417100127749082e-18,
+      "max_speed_seen": 0.026764609548223576,
+      "s_per_step": 1.4032396239502123,
+      "mass_ok": true,
+      "momentum_ok": true,
+      "finite_ok": true,
+      "positive_ok": true,
+      "speed_ok": true,
+      "pass": true,
+      "first_mass_failure_step": null,
+      "drift_decrease_count": 0,
+      "drift_monotone_nondecreasing": true,
+      "drift_max_drop": 0.0,
+      "drift_quarter_means": [
+        1.6775565307516307e-14,
+        4.9650226412897837e-14,
+        8.258199208727588e-14,
+        1.1558843296726476e-13
+      ],
+      "drift_q4_over_q1": 6.890285415030113,
+      "momentum_gate_global_false_accept": false,
+      "relative_differences": {
+        "max_mass_drift_rel": 0.0,
+        "final_mass_drift_rel": 0.0,
+        "momentum_resid_rel": 0.0,
+        "max_speed_seen": 0.0,
+        "s_per_step": 0.0
+      }
+    },
+    {
+      "levels": 4,
+      "dtype": "float32",
+      "max_mass_drift_rel": 1.3324653201615503e-06,
+      "final_mass_drift_rel": 1.3324653201615503e-06,
+      "global_momentum_drift_rel": {
+        "px": 8.661508574778083e-09,
+        "py": 6.00224192053587e-09,
+        "pz": 1.8004926528418e-08
+      },
+      "global_momentum_drift_max": 1.8004926528418e-08,
+      "momentum_resid_rel": 7.862705264628828e-08,
+      "max_speed_seen": 0.026764616754883425,
+      "s_per_step": 0.9722703256498789,
+      "mass_ok": false,
+      "momentum_ok": false,
+      "finite_ok": true,
+      "positive_ok": true,
+      "speed_ok": true,
+      "pass": false,
+      "first_mass_failure_step": 17,
+      "drift_decrease_count": 24,
+      "drift_monotone_nondecreasing": false,
+      "drift_max_drop": 9.553928236824308e-09,
+      "drift_quarter_means": [
+        1.934803611212928e-07,
+        5.742711349177391e-07,
+        9.000078740462812e-07,
+        1.19754598707202e-06
+      ],
+      "drift_q4_over_q1": 6.189496340257907,
+      "momentum_gate_global_false_accept": false,
+      "relative_differences": {
+        "max_mass_drift_rel": 0.0,
+        "final_mass_drift_rel": 0.0,
+        "momentum_resid_rel": 0.0,
+        "max_speed_seen": 0.0,
+        "s_per_step": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "n_cases": 8,
+    "n_pass": 4,
+    "all_pass": false,
+    "max_relative_replay_difference": 0.0,
+    "float32_mass_failures": 4,
+    "float32_ledger_momentum_failures": 2,
+    "float32_global_momentum_failures": 3,
+    "momentum_gate_global_false_accepts": 1,
+    "float32_nonmonotone_histories": 4,
+    "float32_drift_decrease_counts": [
+      25,
+      24,
+      22,
+      24
+    ],
+    "float32_global_momentum_max": [
+      9.472962743291774e-09,
+      3.907934487830908e-08,
+      2.7035277907065943e-08,
+      1.8004926528418e-08
+    ],
+    "max_mass_drift_float64": 1.3177977460735512e-13,
+    "max_mass_drift_float32": 1.3691336925657833e-06,
+    "source_mutations_declared": 29,
+    "evidence_mutations_declared": 10,
+    "total_mutations_declared": 39
+  },
+  "initial_field_probe": {
+    "component_max_initial": 0.026500000000000024,
+    "euclidean_max_initial": 0.028123587302044107,
+    "euclidean_over_component_minus_one": 0.06126744536015405,
+    "seed_23_equals_seed_24": true,
+    "artifact_max_component_over_200_steps": 0.026764616754883425,
+    "euclidean_200_step": "not_run; archived speed history stores only the component metric"
+  },
+  "existing_tests_review": {
+    "test_count": 9,
+    "test_names": [
+      "test_configs_are_strictly_nested_and_reflux_on",
+      "test_configs_reject_invalid_level_count",
+      "test_initial_field_is_finite_positive_and_seeded",
+      "test_moments_mass_matches_population_sum",
+      "test_max_speed_of_equilibrium_is_bounded",
+      "test_momentum_residual_captures_zero_mass_nonzero_momentum",
+      "test_negative_control_flags_momentum_only_defect",
+      "test_short_real_run_passes_all_gates",
+      "test_gate_flags_injected_mass_drift"
+    ],
+    "injected_mass_test_recomputes_flags_manually": true,
+    "short_real_run_is_L1_float64_20_steps": true,
+    "covered_invariants": [
+      "strict nesting and reflux configuration",
+      "initial field finite/positive",
+      "moment readout",
+      "negative control",
+      "one short L1 float64 run"
+    ],
+    "missing_checks": [
+      "float32 long-horizon gate",
+      "multi-level long-horizon gate",
+      "global momentum drift gate",
+      "Euclidean speed norm",
+      "seed semantics",
+      "preregistration fidelity",
+      "artifact provenance and semantic mutation rejection"
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "title": "Preregistration fidelity is broken",
+      "evidence": {
+        "preregistered_root_shape": [
+          12,
+          12,
+          14
+        ],
+        "artifact_root_shape": [
+          8,
+          8,
+          8
+        ],
+        "root_shape_matches": false,
+        "updates_present": false,
+        "preregistered_remote_jobs": 0,
+        "artifact_job_metadata_present": false,
+        "classification": "exploratory; preregistered validation claim is not supported"
+      },
+      "affected_scope": "All eight X91 long-horizon cases",
+      "reproduction": "Compare prereg hypothesis/distinguishing_experiment root shape 12x12x14 with artifact root_shape [8,8,8]; prereg has no updates array.",
+      "remediation": "Append a dated prereg update describing the root-shape change and rerun, or relabel the existing run exploratory."
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "title": "The monotonic float32 drift claim is false",
+      "evidence": {
+        "nonmonotone_cases": 4,
+        "decrease_counts": [
+          25,
+          24,
+          22,
+          24
+        ],
+        "cases": [
+          {
+            "levels": 1,
+            "decreases": 25,
+            "max_drop": 1.0274521129262668e-08
+          },
+          {
+            "levels": 2,
+            "decreases": 24,
+            "max_drop": 1.0692842845846715e-08
+          },
+          {
+            "levels": 3,
+            "decreases": 22,
+            "max_drop": 7.852753256048837e-09
+          },
+          {
+            "levels": 4,
+            "decreases": 24,
+            "max_drop": 9.553928236824308e-09
+          }
+        ]
+      },
+      "affected_scope": "X91 markdown, findings, and commit conclusion",
+      "reproduction": "Count drift_history[i] < drift_history[i-1] for each float32 case.",
+      "remediation": "Replace 'monotonically grows' with 'maximum occurs at step 200 but histories contain 22-25 decreases'; remove the unsupported random-rounding exclusion."
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "title": "The momentum gate accepts a globally nonconservative case",
+      "evidence": {
+        "global_momentum_failures": 3,
+        "ledger_momentum_failures": 2,
+        "false_accept_cases": [
+          {
+            "levels": 2,
+            "ledger_resid_rel": 4.530469171435638e-09,
+            "global_momentum_max": 3.907934487830908e-08
+          }
+        ]
+      },
+      "affected_scope": "Momentum-conservation gate semantics",
+      "reproduction": "Compute abs(final_p - initial_p)/abs(initial_mass) from stored moments and compare with the 1e-8 gate.",
+      "remediation": "Gate and report global momentum drift in addition to reflux-ledger residual; retain both metrics with distinct names."
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "title": "The result table omits two momentum failures",
+      "evidence": {
+        "float32_ledger_momentum_failures": 2,
+        "failed_levels": [
+          3,
+          4
+        ],
+        "prose_labels_all_float32_FAIL_mass_only": true
+      },
+      "affected_scope": "X91 human-readable result table and summary",
+      "reproduction": "Read momentum_ok for levels 3 and 4 float32 and compare with the FAIL(质量) labels.",
+      "remediation": "Label levels 3 and 4 as mass+momentum failures and state 2/4 ledger momentum failures explicitly."
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "title": "The speed bound is a component maximum, not |u|",
+      "evidence": {
+        "component_max_initial": 0.026500000000000024,
+        "euclidean_max_initial": 0.028123587302044107,
+        "euclidean_over_component_minus_one": 0.06126744536015405,
+        "seed_23_equals_seed_24": true,
+        "artifact_max_component_over_200_steps": 0.026764616754883425,
+        "euclidean_200_step": "not_run; archived speed history stores only the component metric"
+      },
+      "affected_scope": "Stability metric wording and any reuse of the 0.2 bound",
+      "reproduction": "Evaluate the archived _max_speed on the initial field and independently compute max sqrt(ux^2+uy^2+uz^2).",
+      "remediation": "Rename the metric max|u_i| or change the implementation to Euclidean |u| and regenerate evidence."
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "title": "The artifact cannot independently reproduce momentum or per-level stability aggregates",
+      "evidence": {
+        "stored_per_step_ledger_residuals": false,
+        "stored_per_level_finite_positive_speed": false,
+        "stored_source_hashes": false,
+        "stored_command_or_runtime_identity": false
+      },
+      "affected_scope": "Evidence provenance and independent review",
+      "reproduction": "Inspect artifact and case keys; only aggregate momentum residual and aggregate finite/positive/min-population are present.",
+      "remediation": "Store per-step ledger moments, per-level stability records, source hashes, command, and runtime identity in the next evidence version."
+    },
+    {
+      "id": "F7",
+      "severity": "low",
+      "title": "The recorded seed does not affect the initial field",
+      "evidence": {
+        "component_max_initial": 0.026500000000000024,
+        "euclidean_max_initial": 0.028123587302044107,
+        "euclidean_over_component_minus_one": 0.06126744536015405,
+        "seed_23_equals_seed_24": true,
+        "artifact_max_component_over_200_steps": 0.026764616754883425,
+        "euclidean_200_step": "not_run; archived speed history stores only the component metric"
+      },
+      "affected_scope": "Reproducibility wording",
+      "reproduction": "Call the archived _initial_field with seeds 23 and 24 and compare tensors; inspect AST for random draw calls.",
+      "remediation": "State that the field is deterministic and seed-independent, or introduce an actual seeded perturbation."
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "title": "The injected-mass test is tautological and long-horizon gates are untested",
+      "evidence": {
+        "test_count": 9,
+        "test_names": [
+          "test_configs_are_strictly_nested_and_reflux_on",
+          "test_configs_reject_invalid_level_count",
+          "test_initial_field_is_finite_positive_and_seeded",
+          "test_moments_mass_matches_population_sum",
+          "test_max_speed_of_equilibrium_is_bounded",
+          "test_momentum_residual_captures_zero_mass_nonzero_momentum",
+          "test_negative_control_flags_momentum_only_defect",
+          "test_short_real_run_passes_all_gates",
+          "test_gate_flags_injected_mass_drift"
+        ],
+        "injected_mass_test_recomputes_flags_manually": true,
+        "short_real_run_is_L1_float64_20_steps": true,
+        "covered_invariants": [
+          "strict nesting and reflux configuration",
+          "initial field finite/positive",
+          "moment readout",
+          "negative control",
+          "one short L1 float64 run"
+        ],
+        "missing_checks": [
+          "float32 long-horizon gate",
+          "multi-level long-horizon gate",
+          "global momentum drift gate",
+          "Euclidean speed norm",
+          "seed semantics",
+          "preregistration fidelity",
+          "artifact provenance and semantic mutation rejection"
+        ]
+      },
+      "affected_scope": "X91 test suite",
+      "reproduction": "Inspect test_gate_flags_injected_mass_drift: it mutates the output dictionary and recomputes the same flags manually; the only real run is L1 float64 for 20 steps.",
+      "remediation": "Factor the gate into a pure function, test it directly, and add float32/multi-level long-horizon and evidence-contract tests."
+    }
+  ],
+  "checks_not_run": [
+    "200-root-step solver rerun",
+    "per-step reflux-ledger residual reproduction",
+    "per-level finite/positive/speed history reproduction",
+    "Euclidean speed over the 200-step horizon",
+    "SUBOFF C_T or experimental accuracy assessment"
+  ],
+  "disposition": "request changes before merging X91 long-horizon evidence",
+  "generated_at": "2026-12-29T22:26:48.960341+00:00"
+}
