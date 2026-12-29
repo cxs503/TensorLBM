@@ -1,0 +1,19 @@
+{
+  "docs/theme-adapp-1229-1846-94/BASELINE.md": [],
+  "docs/theme-adapp-1229-1846-94/README.md": [],
+  "docs/theme-adapp-1229-1846-94/RESULTS.md": [],
+  "docs/theme-adapp-1229-1846-94/REVIEW.md": [],
+  "docs/theme-adapp-1229-1846-94/baseline.json": [],
+  "docs/theme-adapp-1229-1846-94/combined_pytest.txt": [],
+  "docs/theme-adapp-1229-1846-94/combined_pytest_rc.txt": [],
+  "docs/theme-adapp-1229-1846-94/pytest.txt": [],
+  "docs/theme-adapp-1229-1846-94/pytest_rc.txt": [],
+  "docs/theme-adapp-1229-1846-94/related_pytest.txt": [],
+  "docs/theme-adapp-1229-1846-94/related_pytest_rc.txt": [],
+  "docs/theme-adapp-1229-1846-94/results.json": [],
+  "docs/theme-adapp-1229-1846-94/ruff.txt": [],
+  "docs/theme-adapp-1229-1846-94/site_gate.json": [],
+  "examples/theme-adapp-1229-1846-94_precision_contract.py": [],
+  "src/tensorlbm/gemm_step.py": [],
+  "tests/test_theme_adapp_1229_1846_94_precision_contract.py": []
+}

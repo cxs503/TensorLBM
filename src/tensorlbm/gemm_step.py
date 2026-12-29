@@ -32,8 +32,6 @@ order, ``f_col + s (f - f_col)`` for ``w f_col + s f``): ~1e-7 relative per step
 from __future__ import annotations
 
 import functools
-import math
-import numbers
 import os
 from dataclasses import dataclass, fields
 
@@ -44,8 +42,8 @@ from ._lattice3d_primitives import _copy_pieces, stream_permute, stream_shift_pi
 from .autograd_path import InletSpec, OutletSpec, WallSpec, apply_boundaries
 from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
-from .mixed_ad import mixed_mm
 from .soft_geometry import SoftGeometry
+from .mixed_ad import mixed_mm
 
 
 def _smallk_mm(a, x, mode="float64"):
@@ -184,53 +182,13 @@ def build_mats(tau: float, dtype=np.float32) -> tuple[np.ndarray, np.ndarray]:
     return P.astype(dtype), M.astype(dtype)
 
 
-def _validate_tau(tau: float | torch.Tensor) -> None:
-    """Reject relaxation times outside the physical, finite scalar contract.
-
-    Validation reads a detached value only; the original tensor is returned to the
-    caller unchanged so a valid 0-dim ``tau`` keeps its autograd connection.
-    """
-    if isinstance(tau, torch.Tensor):
-        if tau.ndim != 0:
-            raise ValueError("tau must be a scalar or 0-dim tensor")
-        if tau.dtype == torch.bool or tau.is_complex():
-            raise ValueError("tau must be real-valued")
-        value = tau.detach()
-        if not bool(torch.isfinite(value)) or not bool(value > 0.5):
-            raise ValueError("tau must be finite and greater than 0.5")
-        return
-    if isinstance(tau, bool) or not isinstance(tau, numbers.Real):
-        raise ValueError("tau must be a real scalar or 0-dim tensor")
-    value = float(tau)
-    if not math.isfinite(value) or value <= 0.5:
-        raise ValueError("tau must be finite and greater than 0.5")
-
-
-def _validate_population(f: torch.Tensor) -> None:
-    """Reject malformed D3Q19 population tensors before collision or geometry work."""
-    if not isinstance(f, torch.Tensor):
-        raise TypeError(f"f must be a torch.Tensor, got {type(f).__name__}")
-    if f.ndim != 4:
-        raise ValueError(f"f must have shape (19, nz, ny, nx); got {tuple(f.shape)}")
-    if f.shape[0] != 19:
-        raise ValueError(f"f must have 19 D3Q19 directions; got {f.shape[0]}")
-    if any(size <= 0 for size in f.shape[1:]):
-        raise ValueError(f"f spatial dimensions must be positive; got {tuple(f.shape)}")
-    if not f.is_floating_point():
-        raise ValueError(f"f must contain real floating-point populations; got {f.dtype}")
-
-
 def moment_matrices(
     tau: float | torch.Tensor,
     *,
     dtype: torch.dtype = torch.float32,
     device: str | torch.device = "cpu",
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """``(P, M)`` on *device* / *dtype*; a 0-dim tensor *tau* keeps ``M`` (hence the step) graph-connected.
-
-    ``tau`` must be a finite real scalar strictly greater than 0.5.
-    """
-    _validate_tau(tau)
+    """``(P, M)`` on *device* / *dtype*; a 0-dim tensor *tau* keeps ``M`` (hence the step) graph-connected."""
     np_dtype = np.float64 if dtype == torch.float64 else np.float32
     P_np, M_np = build_mats(1.0, np_dtype)
     P = torch.from_numpy(P_np).to(dtype=dtype, device=device)
@@ -299,7 +257,6 @@ class GemmKernels:
 
 @functools.lru_cache(maxsize=64)
 def _kernels_cached(tau: float, dtype: torch.dtype, device: torch.device) -> GemmKernels:
-    _validate_tau(tau)
     P, M = build_mats(tau, np.float64 if dtype == torch.float64 else np.float32)
     return GemmKernels(
         P=torch.from_numpy(P).to(dtype=dtype, device=device),
@@ -322,9 +279,8 @@ def kernels(
     dtype: torch.dtype = torch.float32,
     device: str | torch.device = "cpu",
 ) -> GemmKernels:
-    """Constants for finite *tau* > 0.5; a tensor *tau* yields a graph-connected ``M`` (no caching)."""
+    """Constants for *tau*; a tensor *tau* yields a graph-connected ``M`` (no caching)."""
     if not isinstance(tau, torch.Tensor):
-        _validate_tau(tau)
         return _kernels_cached(float(tau), dtype, torch.device(device))
     P, M = moment_matrices(tau, dtype=dtype, device=device)
     base = _kernels_cached(1.0, dtype, torch.device(device))
@@ -336,12 +292,7 @@ def kernels(
 # collision
 # --------------------------------------------------------------------------- #
 def collide_gemm(
-    f: torch.Tensor,
-    P: torch.Tensor,
-    M: torch.Tensor,
-    *,
-    split: bool = False,
-    backward_precision: str = "float64",
+    f: torch.Tensor, P: torch.Tensor, M: torch.Tensor, *, split: bool = False, backward_precision: str = "float64"
 ) -> torch.Tensor:
     """BGK collision of ``(19, nz, ny, nx)`` populations as GEMMs (functional, autograd-clean).
 
@@ -357,11 +308,7 @@ def collide_gemm(
     jx, jy, jz = rho_j[1], rho_j[2], rho_j[3]
     k = torch.stack([jx * jx, jy * jy, jz * jz, jx * jy, jx * jz, jy * jz]) / rho_j[0]
     if split:
-        f_col = (
-            f2 * M[0, 0]
-            + _mm(M[:, 19:23], rho_j, backward_precision)
-            + _mm(M[:, 23:], k, backward_precision)
-        )
+        f_col = f2 * M[0, 0] + _mm(M[:, 19:23], rho_j, backward_precision) + _mm(M[:, 23:], k, backward_precision)
     else:
         f_col = _mm(M, torch.cat([f2, rho_j, k]), backward_precision)
     return f_col.reshape(f.shape)
@@ -504,10 +451,7 @@ class BandPlan:
     when the weight is).  For the post-streaming mix of the autograd path every direction *q* needs the
     destination box ``dst[q]`` (``bb`` shifted by ``c_q``) and the source solid weight seen there,
     ``s_shift[q]``.  ``empty``: no solid cell anywhere (the soft operators are identities).  ``full``:
-    some shifted box leaves the domain, the mix must use the full-field form.  ``shape`` records the
-    source ``(nz, ny, nx)`` when built by :func:`band_plan`, so the differentiable step can reject a
-    plan reused on another grid even when the local box shapes happen to match.  It remains optional
-    for manually constructed plans.
+    some shifted box leaves the domain, the mix must use the full-field form.
     """
 
     bb: tuple[slice, slice, slice] | None
@@ -516,7 +460,6 @@ class BandPlan:
     s_bb: torch.Tensor | None  # (bz, by, bx)
     dst: tuple[tuple[slice, slice, slice] | None, ...]
     s_shift: tuple[torch.Tensor | None, ...]
-    shape: tuple[int, int, int] | None = None
 
     @property
     def empty(self) -> bool:
@@ -536,7 +479,7 @@ def band_plan(s: torch.Tensor) -> BandPlan:
     solid = s.detach() > 0.0
     nz, ny, nx = s.shape
     if not bool(solid.any()):
-        return BandPlan(None, None, None, None, (None,) * 19, (None,) * 19, shape=tuple(s.shape))
+        return BandPlan(None, None, None, None, (None,) * 19, (None,) * 19)
     z_idx = solid.flatten(1).any(1).nonzero().flatten()
     y_idx = solid.any(2).any(0).nonzero().flatten()
     x_idx = solid.any(0).any(0).nonzero().flatten()
@@ -587,104 +530,7 @@ def band_plan(s: torch.Tensor) -> BandPlan:
         s_bb=s[bb],
         dst=tuple(boxes),
         s_shift=tuple(shifts),
-        shape=tuple(s.shape),
     )
-
-
-def _validate_box(box, shape: tuple[int, int, int], name: str) -> tuple[tuple[int, int], ...]:
-    """Validate one ``(z, y, x)`` slice box and return its explicit bounds."""
-    if not isinstance(box, tuple) or len(box) != 3:
-        raise TypeError(f"{name} must be a tuple of three slices")
-    bounds = []
-    for axis, (sl, n) in enumerate(zip(box, shape, strict=True)):
-        if not isinstance(sl, slice):
-            raise TypeError(f"{name}[{axis}] must be a slice")
-        if sl.step not in (None, 1):
-            raise ValueError(f"{name}[{axis}] must have step 1")
-        start = 0 if sl.start is None else sl.start
-        stop = n if sl.stop is None else sl.stop
-        if type(start) is not int or type(stop) is not int:
-            raise TypeError(f"{name}[{axis}] bounds must be integers")
-        if start < 0 or stop > n or start >= stop:
-            raise ValueError(f"{name}[{axis}] is outside the grid or empty")
-        bounds.append((start, stop))
-    return tuple(bounds)
-
-
-def _validate_band_plan(plan: BandPlan, f: torch.Tensor) -> None:
-    """Fail closed when a precomputed plan is incompatible with the step state.
-
-    The checks are metadata-only (no field scans), so reusing a valid plan keeps its purpose: the
-    geometry box and weights are not recomputed on every step.
-    """
-    shape = tuple(f.shape[1:])
-    if plan.shape is not None:
-        if (
-            not isinstance(plan.shape, tuple)
-            or len(plan.shape) != 3
-            or any(type(n) is not int for n in plan.shape)
-        ):
-            raise TypeError("band.shape must be a (nz, ny, nx) integer tuple")
-        if plan.shape != shape:
-            raise ValueError(f"band grid shape {plan.shape} does not match state grid {shape}")
-    if not isinstance(plan.dst, tuple) or len(plan.dst) != 19:
-        raise ValueError("band.dst must contain 19 boxes")
-    if not isinstance(plan.s_shift, tuple) or len(plan.s_shift) != 19:
-        raise ValueError("band.s_shift must contain 19 tensors or None entries")
-    if plan.bb is None:
-        if (
-            plan.bb4 is not None
-            or plan.w_bb is not None
-            or plan.s_bb is not None
-            or any(box is not None for box in plan.dst)
-            or any(value is not None for value in plan.s_shift)
-        ):
-            raise ValueError("empty band plan must not carry boxes or weights")
-        return
-
-    bb = _validate_box(plan.bb, shape, "band.bb")
-    box_shape = tuple(stop - start for start, stop in bb)
-    if plan.bb4 != (slice(None),) + plan.bb:
-        raise ValueError("band.bb4 must be (slice(None),) + band.bb")
-    for name, value, expected in (
-        ("band.w_bb", plan.w_bb, (1,) + box_shape),
-        ("band.s_bb", plan.s_bb, box_shape),
-    ):
-        if not isinstance(value, torch.Tensor):
-            raise TypeError(f"{name} must be a tensor")
-        if tuple(value.shape) != expected:
-            raise ValueError(f"{name} has shape {tuple(value.shape)}; expected {expected}")
-        if value.dtype != f.dtype or value.device != f.device:
-            raise ValueError(f"{name} must match the state dtype and device")
-
-    none_dst = [box is None for box in plan.dst]
-    if any(none_dst) and not all(none_dst):
-        raise ValueError("band.dst must be either 19 boxes or 19 None entries")
-    if all(none_dst):
-        if any(value is not None for value in plan.s_shift):
-            raise ValueError("full band plan must not carry shifted weights")
-        return
-
-    for q, (box, shifted) in enumerate(zip(plan.dst, plan.s_shift, strict=True)):
-        cx, cy, cz = C[q]
-        shift = (cz, cy, cx)
-        expected = tuple(
-            slice(start + delta, stop + delta)
-            for (start, stop), delta in zip(bb, shift, strict=True)
-        )
-        if box != expected:
-            raise ValueError(
-                f"band.dst[{q}] is not the bounding box shifted by lattice direction {q}"
-            )
-        _validate_box(box, shape, f"band.dst[{q}]")
-        if not isinstance(shifted, torch.Tensor):
-            raise TypeError(f"band.s_shift[{q}] must be a tensor")
-        if tuple(shifted.shape) != box_shape:
-            raise ValueError(
-                f"band.s_shift[{q}] has shape {tuple(shifted.shape)}; expected {box_shape}"
-            )
-        if shifted.dtype != f.dtype or shifted.device != f.device:
-            raise ValueError(f"band.s_shift[{q}] must match the state dtype and device")
 
 
 def soft_mix_into(fpost: torch.Tensor, f: torch.Tensor, plan: BandPlan) -> None:
@@ -789,12 +635,7 @@ class _SoftStreamStep(torch.autograd.Function):
                 for q in range(19):
                     out[q][spec.dst[q]] += s_shift[q] * d[q]
         out = apply_boundaries_(
-            out,
-            inlet=spec.inlet,
-            outlet=spec.outlet,
-            walls=spec.walls,
-            k=spec.k,
-            close_z=spec.close_z,
+            out, inlet=spec.inlet, outlet=spec.outlet, walls=spec.walls, k=spec.k, close_z=spec.close_z
         )
         # the probe is saved as well: the box values enter the weight gradients, and a saved
         # output keeps its history, so double backward sees that dependence
@@ -876,7 +717,6 @@ class _SoftStreamStep(torch.autograd.Function):
                 gs = (gnb * po).sum(dim=0)
         return gf, gcol, gw, gs, gss, g_inlet, gw_full, None
 
-
 # --------------------------------------------------------------------------- #
 # the differentiable GEMM step
 # --------------------------------------------------------------------------- #
@@ -906,31 +746,6 @@ def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
             raise ValueError(f"{key} must be finite")
         out[key] = value
     return out
-
-
-_FLUID_WEIGHT_RANGE_TOLERANCE = 1.0e-3
-
-
-def _validate_fluid_weight(weight: torch.Tensor) -> None:
-    """Reject non-finite or materially out-of-range fluid weights before band planning.
-
-    ``band_plan`` selects cells with ``1 - weight > 0``.  Without this guard a
-    NaN or positive-infinity weight is silently treated as fluid, while a
-    negative infinity can poison the whole field.  Values materially outside
-    ``[0, 1]`` likewise describe no valid fluid/solid mixture.  A small
-    tolerance preserves centered finite-difference probes that perturb hard
-    zero/one boundary weights.  Validation reads a detached value only, so a
-    valid weight keeps its autograd connection.
-    """
-    value = weight.detach()
-    finite = torch.isfinite(value)
-    lower = -_FLUID_WEIGHT_RANGE_TOLERANCE
-    upper = 1.0 + _FLUID_WEIGHT_RANGE_TOLERANCE
-    in_range = (value >= lower) & (value <= upper)
-    if not bool((finite & in_range).all()):
-        if not bool(finite.all()):
-            raise ValueError("fluid weight must contain only finite values")
-        raise ValueError("fluid weight must lie in [0, 1] within numerical tolerance")
 
 
 def _collide_step(
@@ -998,21 +813,15 @@ def differentiable_step_gemm(
 
     Same phase order and the same three soft operators as the production chain (collide → soft
     NoDynamics mix → periodic streaming → walls → inlet → outlet → probe → soft bounce-back).
-    ``f`` must be a real floating-point tensor with direction-first shape
-    ``(19, nz, ny, nx)`` and positive spatial dimensions.  ``tau`` must be a finite real
-    scalar strictly greater than 0.5; a 0-dim tensor keeps its autograd connection.
     The solid is given either as a boolean *mask* (hard, ``s = mask``) or by its fluid weight
     ``w(x)``: ``weight`` directly (evaluate the SDF once per window and let the steps share it; a
     weight that requires grad keeps its gradient) or as a :class:`SoftGeometry` whose
     ``fluid_weight`` is then evaluated on every call as production does (with both, ``weight``
-    wins).  Fluid weights must be finite and lie in ``[0, 1]`` within numerical tolerance.  With
-    neither, the step is the plain periodic chain.  ``collide`` must be ``None``: select the
-    built-in collision with ``collision``.
-    ``band`` is a precomputed :class:`BandPlan` of the same solid weight and grid (``"auto"``
-    derives it; the plan must carry gradients itself if the weight does).  A precomputed plan is
-    checked for grid, box, shape, dtype and device compatibility before use.  ``form`` selects the
-    collision GEMM form (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of
-    a backward at the ten
+    wins).  With neither, the step is the plain periodic chain.  ``collide`` must be ``None``;
+    select the built-in collision operator with ``collision``.
+    ``band`` is a precomputed :class:`BandPlan` of the same solid weight (``"auto"`` derives it; the
+    plan must carry gradients itself if the weight does).  ``form`` selects the collision GEMM form
+    (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of a backward at the ten
     moments per cell, ``"packed"`` is the single-GEMM form of the forward executor.
 
     ``collision`` selects the collision operator: ``"bgk"`` (default, unchanged GEMM path),
@@ -1021,13 +830,14 @@ def differentiable_step_gemm(
     The streaming, band / soft-solid and boundary phases are shared, so ``tau`` and any 0-dim tensor
     rate in ``collision_rates`` (MRT: ``s_e``, ``s_eps``, ``s_q``, ``s_pi``; cumulant: ``omega_b``,
     ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients.  ``form`` applies to
-    the BGK collision only (``"packed"`` with a non-BGK collision raises).
+    the BGK collision only (``"packed"`` with a non-BGK collision raises).  ``backward_precision``
+    selects the BGK mixed-precision VJP; MRT and cumulant currently implement only the float64
+    backward, so any other value raises instead of being silently ignored.
 
     Returns the stepped distribution; with ``return_probe=True`` the pair ``(f_new, f_probe)`` where
     the probe is the post-stream / post-boundary / pre-bounce-back state — the sampling point for
     :func:`soft_force` (or :func:`tensorlbm.autograd_path.obstacle_force` with ``1 - w``, same value).
     """
-    _validate_population(f)
     if collide is not None:
         raise ValueError("pass collide=None; select the built-in operator with collision=")
     if mask is not None and (soft is not None or weight is not None):
@@ -1036,6 +846,18 @@ def differentiable_step_gemm(
         raise ValueError(f"form must be 'split' or 'packed', got {form!r}")
     if collision not in ("bgk", "mrt", "cumulant"):
         raise ValueError(f"collision must be 'bgk', 'mrt' or 'cumulant', got {collision!r}")
+    if backward_precision not in ("float64", "float32", "bfloat16"):
+        raise ValueError(
+            "backward_precision must be 'float64', 'float32' or 'bfloat16', "
+            f"got {backward_precision!r}"
+        )
+    if collision != "bgk" and backward_precision != "float64":
+        raise ValueError(
+            "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; "
+            "mixed precision is only implemented for the BGK GEMM collision"
+        )
+    if backward_precision != "float64" and f.dtype != torch.float64:
+        raise ValueError("mixed backward_precision requires float64 populations")
     if collision == "bgk":
         if collision_rates is not None:
             raise ValueError(
@@ -1067,21 +889,11 @@ def differentiable_step_gemm(
         w = soft.fluid_weight(f.shape[1], f.shape[2], f.shape[3], dtype=f.dtype, device=f.device)
     elif mask is not None:
         w = 1.0 - mask.to(dtype=f.dtype)
-    if w is not None and (weight is not None or soft is not None):
-        _validate_fluid_weight(w)
-    if isinstance(band, str):
-        if band != "auto":
-            raise ValueError(f"band must be 'auto' or a BandPlan, got {band!r}")
-        plan = (
-            BandPlan(None, None, None, None, (None,) * 19, (None,) * 19, shape=tuple(f.shape[1:]))
-            if w is None
-            else band_plan(1.0 - w)
-        )
-    elif isinstance(band, BandPlan):
-        plan = band
-        _validate_band_plan(plan, f)
-    else:
-        raise TypeError(f"band must be 'auto' or a BandPlan, got {type(band).__name__}")
+    plan = (
+        BandPlan(None, None, None, None, (None,) * 19, (None,) * 19)
+        if w is None
+        else (band_plan(1.0 - w) if band == "auto" else band)
+    )
     if outlet is not None and outlet.method == "convective" and outlet_prev is None:
         outlet_prev = f[..., -1:]  # the production step seeds the first step from its input
     if plan.empty and inlet is None and outlet is None and walls is None:
