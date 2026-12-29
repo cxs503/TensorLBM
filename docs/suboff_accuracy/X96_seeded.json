@@ -1,0 +1,564 @@
+{
+ "schema": "tensorlbm-x96-von-neumann/v1",
+ "part": "seeded",
+ "seeded": [
+  {
+   "kernel": "bgk",
+   "tau": 0.503,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000161553,
+    3.933701398435935e-17
+   ],
+   "predicted_rate_per_step": 1.6155299320400005e-11,
+   "measured_rate_per_step": -4.403907091384076e-15,
+   "rate_abs_error": 1.615970322749139e-11,
+   "rate_rel_error": 1.0002725982975644,
+   "predicted_phase_rad": 3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "phase_abs_difference": 0.0,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 4.6529085218716504e-05,
+   "amplitude_first": 0.999999999990191,
+   "amplitude_last": 0.9999999999811634,
+   "norm_first": 1.0000000010726688,
+   "norm_last": 1.000000000250605,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0000000000161553,
+   "box_dominant_k_index": [
+    8,
+    0,
+    0
+   ],
+   "ladder_max_abs": 1.0000000000161553
+  },
+  {
+   "kernel": "bgk",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000139178,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 1.3917755836604111e-11,
+   "measured_rate_per_step": -9.428669084206861e-15,
+   "rate_abs_error": 1.3927184505688318e-11,
+   "rate_rel_error": 1.0006774561355223,
+   "predicted_phase_rad": 3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "phase_abs_difference": 0.0,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 4.6668260829104355e-05,
+   "amplitude_first": 0.9999999999858388,
+   "amplitude_last": 0.9999999999991964,
+   "norm_first": 1.0000000010748018,
+   "norm_last": 1.0000000002256815,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0000000000139178,
+   "box_dominant_k_index": [
+    8,
+    0,
+    0
+   ],
+   "ladder_max_abs": 1.0000000000139178
+  },
+  {
+   "kernel": "bgk",
+   "tau": 0.50075,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000236808,
+    1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 2.3680835070369272e-11,
+   "measured_rate_per_step": -2.7816749212478558e-14,
+   "rate_abs_error": 2.370865181958175e-11,
+   "rate_rel_error": 1.0011746523773262,
+   "predicted_phase_rad": 3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "phase_abs_difference": 0.0,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 4.673816120799401e-05,
+   "amplitude_first": 0.9999999999817639,
+   "amplitude_last": 0.9999999999884042,
+   "norm_first": 1.0000000010739918,
+   "norm_last": 1.000000000122186,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0000000000236808,
+   "box_dominant_k_index": [
+    8,
+    0,
+    0
+   ],
+   "ladder_max_abs": 1.0000000000236808
+  },
+  {
+   "kernel": "bgk_smag",
+   "tau": 0.503,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000139253,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 1.3925305353171456e-11,
+   "measured_rate_per_step": -1.2730641127110838e-13,
+   "rate_abs_error": 1.4052611764442563e-11,
+   "rate_rel_error": 1.0091420911816569,
+   "predicted_phase_rad": 3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "phase_abs_difference": 0.0,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 4.65291384100481e-05,
+   "amplitude_first": 1.0000000144413057,
+   "amplitude_last": 1.0000000073753048,
+   "norm_first": 1.0000000155237858,
+   "norm_last": 1.0000000076447464,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0000000000139253,
+   "box_dominant_k_index": [
+    8,
+    0,
+    0
+   ],
+   "ladder_max_abs": 1.0000000000139253
+  },
+  {
+   "kernel": "bgk_smag",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000206273,
+    -1.1102230246251565e-16
+   ],
+   "predicted_rate_per_step": 2.062727766350789e-11,
+   "measured_rate_per_step": -5.954812566965517e-13,
+   "rate_abs_error": 2.122275892020444e-11,
+   "rate_rel_error": 1.0288686304809882,
+   "predicted_phase_rad": 3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "phase_abs_difference": 0.0,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 4.666830756768824e-05,
+   "amplitude_first": 1.000000014571652,
+   "amplitude_last": 1.0000000067269104,
+   "norm_first": 1.0000000156606177,
+   "norm_last": 1.0000000069533983,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0000000000206273,
+   "box_dominant_k_index": [
+    8,
+    0,
+    0
+   ],
+   "ladder_max_abs": 1.0000000000206273
+  },
+  {
+   "kernel": "bgk_smag",
+   "tau": 0.50075,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.000000000014759,
+    -2.220446049250313e-16
+   ],
+   "predicted_rate_per_step": 1.475908284465299e-11,
+   "measured_rate_per_step": -5.825141523361032e-13,
+   "rate_abs_error": 1.534159699698909e-11,
+   "rate_rel_error": 1.0394681809477841,
+   "predicted_phase_rad": 3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "phase_abs_difference": 0.0,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 4.6738230088950583e-05,
+   "amplitude_first": 1.0000000146444548,
+   "amplitude_last": 1.0000000052253968,
+   "norm_first": 1.0000000157366857,
+   "norm_last": 1.000000005359177,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.000000000014759,
+   "box_dominant_k_index": [
+    8,
+    0,
+    0
+   ],
+   "ladder_max_abs": 1.000000000014759
+  },
+  {
+   "kernel": "mrt",
+   "tau": 0.503,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "complex_demodulation",
+   "predicted_lambda": [
+    1.002550607971104,
+    -0.043590286408158804
+   ],
+   "predicted_rate_per_step": 0.003491696928738195,
+   "measured_rate_per_step": 0.0034916970023423184,
+   "rate_abs_error": 7.360412323034748e-11,
+   "rate_rel_error": 2.10797571302805e-08,
+   "predicted_phase_rad": -0.04345201993185688,
+   "measured_phase_per_step_rad": -0.04345201991559611,
+   "phase_abs_difference": 1.6260770507869893e-11,
+   "sign_alternation_fraction": null,
+   "one_step_residual": 1.7828641883889542e-05,
+   "amplitude_first": 6.185975890285324e-06,
+   "amplitude_last": 2.4915045803517186e-05,
+   "norm_first": 1.003497800161096,
+   "norm_last": 4.04175414369837,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0034978000037547,
+   "box_dominant_k_index": [
+    2,
+    2,
+    2
+   ],
+   "ladder_max_abs": 1.0039445789635988
+  },
+  {
+   "kernel": "mrt",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "complex_demodulation",
+   "predicted_lambda": [
+    1.0059976614995463,
+    -0.04380912299445404
+   ],
+   "predicted_rate_per_step": 0.006927060569465419,
+   "measured_rate_per_step": 0.006927061229799557,
+   "rate_abs_error": 6.603341380639893e-10,
+   "rate_rel_error": 9.532674522506005e-08,
+   "predicted_phase_rad": -0.04352044005485878,
+   "measured_phase_per_step_rad": -0.04352043986604315,
+   "phase_abs_difference": 1.8881562979800037e-10,
+   "sign_alternation_fraction": null,
+   "one_step_residual": 1.7855636703651924e-05,
+   "amplitude_first": 6.2072635113533094e-06,
+   "amplitude_last": 9.845675964182658e-05,
+   "norm_first": 1.0069511083031726,
+   "norm_last": 15.971795829798815,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0069511081478082,
+   "box_dominant_k_index": [
+    2,
+    2,
+    2
+   ],
+   "ladder_max_abs": 1.0069511081478082
+  },
+  {
+   "kernel": "mrt",
+   "tau": 0.50075,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "complex_demodulation",
+   "predicted_lambda": [
+    1.0077286856159167,
+    -0.04391891817521895
+   ],
+   "predicted_rate_per_step": 0.008647770642772305,
+   "measured_rate_per_step": 0.008647772689124276,
+   "rate_abs_error": 2.046351971554672e-09,
+   "rate_rel_error": 2.3663346960583262e-07,
+   "predicted_phase_rad": -0.04355452409287963,
+   "measured_phase_per_step_rad": -0.043554523475338947,
+   "phase_abs_difference": 6.175406852548804e-10,
+   "sign_alternation_fraction": null,
+   "one_step_residual": 1.7869086725956655e-05,
+   "amplitude_first": 6.217953606840953e-06,
+   "amplitude_last": 0.00019595829032556528,
+   "norm_first": 1.0086852707851677,
+   "norm_last": 31.788635166990932,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.00868527063047,
+   "box_dominant_k_index": [
+    2,
+    2,
+    2
+   ],
+   "ladder_max_abs": 1.00868527063047
+  },
+  {
+   "kernel": "cumulant",
+   "tau": 0.503,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "self_conjugate_projection",
+   "predicted_lambda": [
+    -1.0000000000110376,
+    -2.339559001529604e-17
+   ],
+   "predicted_rate_per_step": 1.1037615266157467e-11,
+   "measured_rate_per_step": -1.686539103928781e-14,
+   "rate_abs_error": 1.1054480657196756e-11,
+   "rate_rel_error": 1.0015279922911429,
+   "predicted_phase_rad": 3.141592653589793,
+   "measured_phase_per_step_rad": 3.141592653589793,
+   "phase_abs_difference": 0.0,
+   "sign_alternation_fraction": 1.0,
+   "one_step_residual": 3.2533830218036335e-05,
+   "amplitude_first": 1.0000000009962586,
+   "amplitude_last": 1.0000000009753558,
+   "norm_first": 1.0000000015254837,
+   "norm_last": 1.0000000012478467,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0000000000110376,
+   "box_dominant_k_index": [
+    8,
+    0,
+    0
+   ],
+   "ladder_max_abs": 1.0000000000110376
+  },
+  {
+   "kernel": "cumulant",
+   "tau": 0.5015,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "complex_demodulation",
+   "predicted_lambda": [
+    0.997577167875673,
+    -0.09798298550136166
+   ],
+   "predicted_rate_per_step": 0.002374787104313608,
+   "measured_rate_per_step": 0.0023735131660017734,
+   "rate_abs_error": 1.2739383118344667e-06,
+   "rate_rel_error": 0.0005364431655875431,
+   "predicted_phase_rad": -0.09790691666448303,
+   "measured_phase_per_step_rad": -0.09790695780386294,
+   "phase_abs_difference": 4.1139379902688233e-08,
+   "sign_alternation_fraction": null,
+   "one_step_residual": 1.7004280581493876e-05,
+   "amplitude_first": 6.179067414668393e-06,
+   "amplitude_last": 1.59315476539748e-05,
+   "norm_first": 1.0023770974143915,
+   "norm_last": 2.584438302622113,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0023776091446819,
+   "box_dominant_k_index": [
+    6,
+    0,
+    0
+   ],
+   "ladder_max_abs": 1.0025661092546385
+  },
+  {
+   "kernel": "cumulant",
+   "tau": 0.50075,
+   "u": 0.06,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-06,
+   "cs": 0.05,
+   "random_seed": null,
+   "read_out": "complex_demodulation",
+   "predicted_lambda": [
+    0.9997512405183158,
+    -0.0961660398896238
+   ],
+   "predicted_rate_per_step": 0.0043561934216370495,
+   "measured_rate_per_step": 0.004353719065520809,
+   "rate_abs_error": 2.4743561162403685e-06,
+   "rate_rel_error": 0.0005680087812332515,
+   "predicted_phase_rad": -0.09589493798133697,
+   "measured_phase_per_step_rad": -0.09589500258337758,
+   "phase_abs_difference": 6.460204060587671e-08,
+   "sign_alternation_fraction": null,
+   "one_step_residual": 1.6703295129715564e-05,
+   "amplitude_first": 6.191322715479865e-06,
+   "amplitude_last": 3.518334856342007e-05,
+   "norm_first": 1.0043651697230707,
+   "norm_last": 5.707492819458179,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0043656954247113,
+   "box_dominant_k_index": [
+    6,
+    1,
+    0
+   ],
+   "ladder_max_abs": 1.0043862342845014
+  },
+  {
+   "kernel": "mrt",
+   "tau": 0.5015,
+   "u": 0.0,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-07,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "complex_demodulation",
+   "predicted_lambda": [
+    1.0050659228958052,
+    4.923526728461622e-13
+   ],
+   "predicted_rate_per_step": 0.005053134280985516,
+   "measured_rate_per_step": 0.005053134282471957,
+   "rate_abs_error": 1.4864411784776266e-12,
+   "rate_rel_error": 2.9416221612613174e-10,
+   "predicted_phase_rad": 4.898303984646191e-13,
+   "measured_phase_per_step_rad": -3.0242475190789264e-13,
+   "phase_abs_difference": 7.922551503725117e-13,
+   "sign_alternation_fraction": null,
+   "one_step_residual": 1.8442707599292224e-06,
+   "amplitude_first": 6.195642449049273e-07,
+   "amplitude_last": 4.652765153296678e-06,
+   "norm_first": 1.0050659229045433,
+   "norm_last": 7.547781753963082,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0050659228958052,
+   "box_dominant_k_index": [
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "kernel": "cumulant",
+   "tau": 0.5015,
+   "u": 0.1,
+   "shape": [
+    16,
+    8,
+    8
+   ],
+   "steps": 400,
+   "eps": 1e-07,
+   "cs": 0.0,
+   "random_seed": null,
+   "read_out": "complex_demodulation",
+   "predicted_lambda": [
+    -1.000157556230706,
+    0.1627522539962568
+   ],
+   "predicted_rate_per_step": 0.01322525693014494,
+   "measured_rate_per_step": 0.013225257000004704,
+   "rate_abs_error": 6.98597638071341e-11,
+   "rate_rel_error": 5.282299177711967e-09,
+   "predicted_phase_rad": 2.980279971684295,
+   "measured_phase_per_step_rad": 2.980279971908276,
+   "phase_abs_difference": 2.2398083387997758e-10,
+   "sign_alternation_fraction": null,
+   "one_step_residual": 1.6775015149121126e-06,
+   "amplitude_first": 6.246481447335053e-07,
+   "amplitude_last": 0.00012227966759351884,
+   "norm_first": 1.0133130974550228,
+   "norm_last": 198.36382007573744,
+   "fit_start_step": 201,
+   "box_spectrum_max_abs": 1.0133130974512468,
+   "box_dominant_k_index": [
+    6,
+    4,
+    0
+   ]
+  }
+ ]
+}

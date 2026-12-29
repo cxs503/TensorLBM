@@ -1527,3 +1527,5 @@ The [T08 and engineering evidence ledger](migrations/concurrent-t08-and-engineer
 The [concurrent Benchmark intake ledger](migrations/concurrent-benchmark-evidence-and-layout-2026-12-30.json) maps the SUBOFF sensitivity, SME GEMM, T07 and semantic-audit evidence to their case records. The published evidence paths and recorded verdicts retain their original scope.
 
 The [concurrent GEMM and node evidence ledger](migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json) records verified source objects and case ownership for archived audit and stability assets. The linked fluid-weight audit preserves both pre-fix and post-fix receipts.
+
+The [X11 compatibility and T12 evidence ledger](migrations/x11-compatibility-and-t12-evidence-2026-12-30.json) records both X11 tool revisions, the preserved X56 caller and CLI contracts, and the original T12 replication evidence.

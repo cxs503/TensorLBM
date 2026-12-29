@@ -1,0 +1,26 @@
+{
+  "scope": "Historical T12 thread-scaling audit and independent replication.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_siteadapt_t12_thread_scale.py",
+    "tools/theme-siteadapt-1229-2102-00_t12_thread_effect_audit.py",
+    "tests/test_theme-siteadapt-1229-2102-00_t12_thread_effect_audit.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit.md",
+    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.md",
+    "docs/architecture/migrations/x11-compatibility-and-t12-evidence-2026-12-30.json"
+  ],
+  "results": [
+    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit.json",
+    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/mutation_self_test.json",
+    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/pytest.txt"
+  ]
+}
