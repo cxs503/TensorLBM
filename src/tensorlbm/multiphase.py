@@ -1158,7 +1158,7 @@ def collide_sc_single_component(
         feq = equilibrium(rho, uxp, uyp)
         device = f.device
         c = _c_on(device).float()
-        w = _w_on(device).float()
+        w = _w_for(f.dtype, device) if f.dtype == torch.float64 else _w_on(device).float()
         cx = c[:, 0].view(9, 1, 1)
         cy = c[:, 1].view(9, 1, 1)
         w3 = w.view(9, 1, 1)
