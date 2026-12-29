@@ -540,7 +540,7 @@
       "path": "tests/test_repository_report_migration.py",
       "scope": "Chain the November migration ledger to this one and verify the original runner bytes by reversing path and formatting edits.",
       "original_sha256": "4f3ce74246c233ffc6204377260c7b582efbe405c459f0a0621c83502839b52d",
-      "candidate_sha256": "dbc29ed31f75bbfc144fbbc2221586eec06c1581aac6ff0c5e7127b402f61953"
+      "candidate_sha256": "1184a7aba74658eae93b2c8fac871b198f72574ed9a75b970868e303c60d0c02"
     }
   ],
   "unchanged_assets": [
