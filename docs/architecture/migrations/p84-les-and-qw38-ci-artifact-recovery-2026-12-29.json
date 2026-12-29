@@ -121,5 +121,11 @@
       "disposition": "Original absent from main, the m19475 delivery and the m19252 target branch. The five audit checks still need the original artifact or required platform data."
     }
   ],
-  "scientific_acceptance": "Overall acceptance remains open. The archived LES and new MCMP replay retain their recorded failures."
+  "scientific_acceptance": "Overall acceptance remains open. The archived LES and new MCMP replay retain their recorded failures.",
+  "registry_reference_expectation": {
+    "path": "tests/test_benchmark_registry.py",
+    "original_sha256": "50933fc80d5256ce30a874e49542ff4e660cb47434c4a50ef96dfc34b29b2546",
+    "candidate_sha256": "7dc8bbcb91aeb96ebe7ca8aea2585533d211d636f1b03e1e0ace7a9e33a9a48e",
+    "scope": "Add the newly registered M5 owner and its reference_files role to the shared analytic reference's existing exact owner assertions."
+  }
 }
