@@ -30,9 +30,16 @@ SHAPES = [
 ]
 
 
+def declared_seed(shape: tuple[int, int, int]) -> int:
+    """Deterministic per-shape seed of the declared input grid."""
+
+    M, K, N = shape
+    return 7 + 1000 * M + 31 * K + N
+
+
 def _inputs(shape: tuple[int, int, int]) -> tuple[torch.Tensor, torch.Tensor, int]:
     M, K, N = shape
-    seed = 7 + 1000 * M + 31 * K + N
+    seed = declared_seed(shape)
     torch.manual_seed(seed)
     A = torch.randn(M, K, dtype=torch.float64)
     X = torch.randn(K, N, dtype=torch.float64)
@@ -168,6 +175,14 @@ def validate_report(report: dict[str, object], *, expected_repeats: int = 5) -> 
             raise ValueError("timing sample count does not match repeats")
         if any(not isinstance(value, (int, float)) or not math.isfinite(float(value)) for value in samples):
             raise ValueError("timing samples must be finite")
+        if float(error) < 0.0 or float(max_abs_error) < 0.0:
+            raise ValueError("accumulation error values must be non-negative")
+        if float(forward_error) < 0.0:
+            raise ValueError("BF16 forward error must be non-negative")
+        if any(float(value) <= 0.0 for value in samples):
+            raise ValueError("timing samples must be positive")
+        if row.get("seed") != declared_seed(expected_shape):
+            raise ValueError("seed does not match the declared input grid")
         median = row.get("median_ms")
         if not isinstance(median, (int, float)) or not math.isclose(
             float(median), statistics.median(float(value) for value in samples), rel_tol=0.0, abs_tol=0.0
