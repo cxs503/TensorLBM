@@ -1,0 +1,41 @@
+{
+  "schema_version": "tensorlbm.site_gate.v1",
+  "files": [
+    {
+      "file": "benchmarks/theme_siteadapt_t08_micro.py",
+      "hits": []
+    },
+    {
+      "file": "benchmarks/theme_siteadapt_t08_micro.schema.json",
+      "hits": []
+    },
+    {
+      "file": "tests/test_theme_siteadapt_t08_micro.py",
+      "hits": []
+    },
+    {
+      "file": "docs/evidence/theme_siteadapt_t08/micro.json",
+      "hits": []
+    },
+    {
+      "file": "docs/evidence/theme_siteadapt_t08/pytest.txt",
+      "hits": []
+    },
+    {
+      "file": "docs/evidence/theme_siteadapt_t08/pytest_related.txt",
+      "hits": []
+    },
+    {
+      "file": "docs/evidence/theme_siteadapt_t08/summary.md",
+      "hits": []
+    },
+    {
+      "file": "docs/evidence/theme_siteadapt_t08/validation.txt",
+      "hits": []
+    },
+    {
+      "file": "docs/evidence/theme_siteadapt_t08/site_gate.json",
+      "hits": []
+    }
+  ]
+}

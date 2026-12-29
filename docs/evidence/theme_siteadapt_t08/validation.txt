@@ -1,0 +1,6 @@
+$ python3 -m ruff check benchmarks/theme_siteadapt_t08_micro.py tests/test_theme_siteadapt_t08_micro.py
+All checks passed!
+ruff_rc=0
+$ jsonschema Draft202012Validator validation
+jsonschema=PASS
+jsonschema_rc=0
