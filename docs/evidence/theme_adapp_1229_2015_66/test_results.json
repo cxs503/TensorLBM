@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-29T20:31:52.344009+00:00",
+  "groups": [
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=2 python3 -m pytest -q",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "junit_capture": "outside worktree; parsed into this JSON",
+      "name": "group_a",
+      "skipped": 0,
+      "suites": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "name": "pytest",
+          "skipped": 0,
+          "tests": 100,
+          "time_s": 21.156
+        }
+      ],
+      "tests": 100
+    },
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=2 python3 -m pytest -q",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "junit_capture": "outside worktree; parsed into this JSON",
+      "name": "group_b",
+      "skipped": 0,
+      "suites": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "name": "pytest",
+          "skipped": 0,
+          "tests": 72,
+          "time_s": 67.933
+        }
+      ],
+      "tests": 72
+    }
+  ],
+  "schema": "tensorlbm.pytest-summary/v1",
+  "summary": {
+    "errors": 0,
+    "failures": 0,
+    "pass": true,
+    "passed": 172,
+    "skipped": 0,
+    "tests": 172
+  },
+  "task_key": "theme_adapp_1229_2015_66"
+}
