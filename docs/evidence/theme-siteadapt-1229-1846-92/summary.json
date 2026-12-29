@@ -1,0 +1,16 @@
+{
+  "schema": "siteadapt-t14-semantic-audit-summary/1",
+  "baseline_commit": "e16423ac01c396148ad767d7d43c20f72ec52175",
+  "current_commit": "e872cd4a01604165ec0f7bf9264cb31935832240",
+  "history_passed": 4,
+  "history_total": 4,
+  "baseline_not_rejected": 13,
+  "current_rejected": 16,
+  "mutation_total": 16,
+  "current_crashes": 0,
+  "pytest_passed": 64,
+  "related_pytest_passed": 62,
+  "site_gate": "[]",
+  "remote_jobs": 0,
+  "disposition": "pending independent review"
+}
