@@ -1,0 +1,303 @@
+{
+  "schema": "tensorlbm.adapp.tau-validation.v1",
+  "source_commit": "eae7002249b901a0269ce254ffea2775129727e2",
+  "torch_version": "2.7.1",
+  "invalid_cases": [
+    {
+      "collision": "bgk",
+      "case": "half",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "a907d71018e2b387b31ab60dc0ae02165592ba184c3faac1684cc98d94cc0e87"
+    },
+    {
+      "collision": "bgk",
+      "case": "negative",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "7d209b3175bcb2ed442faf2d90bb0a6ffd96ab640417f734b98a4cddfedf7abb"
+    },
+    {
+      "collision": "bgk",
+      "case": "nan",
+      "accepted": true,
+      "finite": false,
+      "output_sha256": "4cb40428e31381e0b57f7bf0bcd3e480cf56dbaffa2000cc21c586b1254b0b42"
+    },
+    {
+      "collision": "bgk",
+      "case": "positive_infinity",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "ab26ab1d8abbf0945aa796b1a719aadd35b35636460ca8766bbcfcddb0a3b0a9"
+    },
+    {
+      "collision": "bgk",
+      "case": "non_scalar_tensor",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "3dae5036b3844e5b64f47a9c0fe7ecd0f2dfcf14d39f91e666b185c76abae5f7"
+    },
+    {
+      "collision": "bgk",
+      "case": "bool_tensor",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "66cfa61a9f597e1e952ca180c9bdbb2116d09b2c80bc63da5ccbfeaf6cdc2b3c"
+    },
+    {
+      "collision": "mrt",
+      "case": "half",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "bcdc4e640f1cebca827e380efaaca5b13ca9d58d022a9a8ec870640e578975d7"
+    },
+    {
+      "collision": "mrt",
+      "case": "negative",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "4d0a53ba95249688f0906b4cbbad9e7e93e2cdb11c10540b32b90b3f0ebfa9f2"
+    },
+    {
+      "collision": "mrt",
+      "case": "nan",
+      "accepted": true,
+      "finite": false,
+      "output_sha256": "4cb40428e31381e0b57f7bf0bcd3e480cf56dbaffa2000cc21c586b1254b0b42"
+    },
+    {
+      "collision": "mrt",
+      "case": "positive_infinity",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "27388bf8cf52591c4bed5cb52e6ff583c1bf26b7c504759c1d992c1da37e407a"
+    },
+    {
+      "collision": "mrt",
+      "case": "non_scalar_tensor",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "7625b6e146a4c8d513dbcb261eb4740978d986f4e61341437c8e16abb9275766"
+    },
+    {
+      "collision": "mrt",
+      "case": "bool_tensor",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "fd5436dd7f68f0fc51ba344b8573f3b6be5044be178fb3d2ac7911a442de94a9"
+    },
+    {
+      "collision": "cumulant",
+      "case": "half",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "0e4e416e985af96c35de016545e25271c8bdd8eaa1c1df2c3f7d3dea57d57084"
+    },
+    {
+      "collision": "cumulant",
+      "case": "negative",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "483890a1c722920a5b68640e51927f90d69f76bb0793f113af1daddec4591712"
+    },
+    {
+      "collision": "cumulant",
+      "case": "nan",
+      "accepted": true,
+      "finite": false,
+      "output_sha256": "4cb40428e31381e0b57f7bf0bcd3e480cf56dbaffa2000cc21c586b1254b0b42"
+    },
+    {
+      "collision": "cumulant",
+      "case": "positive_infinity",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "183bb4f8e57bc9613a912fa04eb5d81fcaaa1ec607f64142717350bafde5a773"
+    },
+    {
+      "collision": "cumulant",
+      "case": "non_scalar_tensor",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "1ba1a892ef22b78c690ac3bde438ec2501c02fb95fdc3d24f3074d088ec60fe0"
+    },
+    {
+      "collision": "cumulant",
+      "case": "bool_tensor",
+      "accepted": true,
+      "finite": true,
+      "output_sha256": "063e0ce014d35b298f66fda0d32229870b4a21796eac6508ab064b6cb9885380"
+    }
+  ],
+  "valid_cases": [
+    {
+      "collision": "bgk",
+      "dtype": "torch.float64",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "3dae5036b3844e5b64f47a9c0fe7ecd0f2dfcf14d39f91e666b185c76abae5f7",
+      "loss": 0.5051741338756797,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float64",
+      "tau_kind": "float",
+      "form": "packed",
+      "output_sha256": "a17f4f83d1ee9d20c2c51ed1d6897a2eaf4f8bc01df50193e98b603a32583d23",
+      "loss": 0.5051741338756798,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float64",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "3dae5036b3844e5b64f47a9c0fe7ecd0f2dfcf14d39f91e666b185c76abae5f7",
+      "loss": 0.5051741338756797,
+      "tau_gradient": 0.0002228429682062938,
+      "tau_gradient_sha256": "31619055801ae1dacc267fbb8cc937d5424708511218ab1d84d93838792f68aa"
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float64",
+      "tau_kind": "tensor",
+      "form": "packed",
+      "output_sha256": "a17f4f83d1ee9d20c2c51ed1d6897a2eaf4f8bc01df50193e98b603a32583d23",
+      "loss": 0.5051741338756798,
+      "tau_gradient": 0.00022284296820662686,
+      "tau_gradient_sha256": "98e12694d96e3d0c26e5ce104211dffd9fdba0407e7fcf64257411cb204be33f"
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float32",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "337233757e35b9a4468b8352fc689735ee8c4540dfae09dc5c0df81e4bd60678",
+      "loss": -0.6005387306213379,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float32",
+      "tau_kind": "float",
+      "form": "packed",
+      "output_sha256": "d26d37e13e35b704479ab1af4ad815b28db5cc40dd2e116de6423f6e4f24a35a",
+      "loss": -0.6005387306213379,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float32",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "1286b2c99a03d0f8e4cd1994767b238df52caeec9137656a3c0ef6c0437b4aac",
+      "loss": -0.6005392074584961,
+      "tau_gradient": -0.00024706125259399414,
+      "tau_gradient_sha256": "9e32eef39faaf2976405851f1367d10404fd76bb7485e257b6f3883863df0534"
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float32",
+      "tau_kind": "tensor",
+      "form": "packed",
+      "output_sha256": "55d48e091db2fb0f5e23374934ff2e9e123b963b55301deb95ed9ab3d01dcf43",
+      "loss": -0.6005389094352722,
+      "tau_gradient": -0.0002465248107910156,
+      "tau_gradient_sha256": "be09f13bebac0f3b6b7d89a0f0c2ab588495a332746808cf5db014b9a9ec8789"
+    },
+    {
+      "collision": "mrt",
+      "dtype": "torch.float64",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "7625b6e146a4c8d513dbcb261eb4740978d986f4e61341437c8e16abb9275766",
+      "loss": 0.5051699917285196,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null
+    },
+    {
+      "collision": "mrt",
+      "dtype": "torch.float64",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "7625b6e146a4c8d513dbcb261eb4740978d986f4e61341437c8e16abb9275766",
+      "loss": 0.5051699917285196,
+      "tau_gradient": 0.0001047932022782174,
+      "tau_gradient_sha256": "4010f32fff5a57837ad80cf141cf0053124daca6fe09f3ec7f7bb8ac8d11926e"
+    },
+    {
+      "collision": "mrt",
+      "dtype": "torch.float32",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "431bbf0c07f8a764df84c654e8ec752ee56b42caf0b7b21bd8c8fb31cf3103c9",
+      "loss": -0.6005547046661377,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null
+    },
+    {
+      "collision": "mrt",
+      "dtype": "torch.float32",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "431bbf0c07f8a764df84c654e8ec752ee56b42caf0b7b21bd8c8fb31cf3103c9",
+      "loss": -0.6005547046661377,
+      "tau_gradient": 4.349595656094607e-06,
+      "tau_gradient_sha256": "eb68dc3682687605bff6821270ae5c5b3a30fb073d58c98756accbcc9d34b520"
+    },
+    {
+      "collision": "cumulant",
+      "dtype": "torch.float64",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "1ba1a892ef22b78c690ac3bde438ec2501c02fb95fdc3d24f3074d088ec60fe0",
+      "loss": 0.5051926838841878,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null
+    },
+    {
+      "collision": "cumulant",
+      "dtype": "torch.float64",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "1ba1a892ef22b78c690ac3bde438ec2501c02fb95fdc3d24f3074d088ec60fe0",
+      "loss": 0.5051926838841878,
+      "tau_gradient": 0.00010690541504228515,
+      "tau_gradient_sha256": "feace84eb2d7cfab983645e3572c6eea904fd6e937b0b0f654edcff36042fc83"
+    },
+    {
+      "collision": "cumulant",
+      "dtype": "torch.float32",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "97065d8465603abee528e56f53f817c38ef544c53fe1606399a1ba4c7df14631",
+      "loss": -0.6005772352218628,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null
+    },
+    {
+      "collision": "cumulant",
+      "dtype": "torch.float32",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "97065d8465603abee528e56f53f817c38ef544c53fe1606399a1ba4c7df14631",
+      "loss": -0.6005772352218628,
+      "tau_gradient": -5.396605956775602e-06,
+      "tau_gradient_sha256": "835bc68b2ed7216f91c3f5da3a6bc3904be14f34146b149a84548179b5f6516d"
+    }
+  ],
+  "summary": {
+    "invalid_total": 18,
+    "invalid_rejected": 0,
+    "all_invalid_rejected": false,
+    "valid_total": 16,
+    "valid_all_finite": true,
+    "valid_parity_vs_before": null
+  }
+}

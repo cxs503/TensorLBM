@@ -1,0 +1,324 @@
+{
+  "schema": "tensorlbm.adapp.tau-validation.v1",
+  "source_commit": "eae7002249b901a0269ce254ffea2775129727e2",
+  "source_file_sha256": "f176374fd4de2701f1815378fd859eebfe6d597b5c989eb24af122c47eaa559d",
+  "torch_version": "2.7.1",
+  "invalid_cases": [
+    {
+      "collision": "bgk",
+      "case": "half",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "bgk",
+      "case": "negative",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "bgk",
+      "case": "nan",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "bgk",
+      "case": "positive_infinity",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "bgk",
+      "case": "non_scalar_tensor",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be a scalar or 0-dim tensor"
+    },
+    {
+      "collision": "bgk",
+      "case": "bool_tensor",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be real-valued"
+    },
+    {
+      "collision": "mrt",
+      "case": "half",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "mrt",
+      "case": "negative",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "mrt",
+      "case": "nan",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "mrt",
+      "case": "positive_infinity",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "mrt",
+      "case": "non_scalar_tensor",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be a scalar or 0-dim tensor"
+    },
+    {
+      "collision": "mrt",
+      "case": "bool_tensor",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be real-valued"
+    },
+    {
+      "collision": "cumulant",
+      "case": "half",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "cumulant",
+      "case": "negative",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "cumulant",
+      "case": "nan",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "cumulant",
+      "case": "positive_infinity",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be finite and greater than 0.5"
+    },
+    {
+      "collision": "cumulant",
+      "case": "non_scalar_tensor",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be a scalar or 0-dim tensor"
+    },
+    {
+      "collision": "cumulant",
+      "case": "bool_tensor",
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "tau must be real-valued"
+    }
+  ],
+  "valid_cases": [
+    {
+      "collision": "bgk",
+      "dtype": "torch.float64",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "3dae5036b3844e5b64f47a9c0fe7ecd0f2dfcf14d39f91e666b185c76abae5f7",
+      "loss": 0.5051741338756797,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null,
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float64",
+      "tau_kind": "float",
+      "form": "packed",
+      "output_sha256": "a17f4f83d1ee9d20c2c51ed1d6897a2eaf4f8bc01df50193e98b603a32583d23",
+      "loss": 0.5051741338756798,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null,
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float64",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "3dae5036b3844e5b64f47a9c0fe7ecd0f2dfcf14d39f91e666b185c76abae5f7",
+      "loss": 0.5051741338756797,
+      "tau_gradient": 0.0002228429682062938,
+      "tau_gradient_sha256": "31619055801ae1dacc267fbb8cc937d5424708511218ab1d84d93838792f68aa",
+      "tau_gradient_fd_relative_error": 5.836614755683709e-08
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float64",
+      "tau_kind": "tensor",
+      "form": "packed",
+      "output_sha256": "a17f4f83d1ee9d20c2c51ed1d6897a2eaf4f8bc01df50193e98b603a32583d23",
+      "loss": 0.5051741338756798,
+      "tau_gradient": 0.00022284296820662686,
+      "tau_gradient_sha256": "98e12694d96e3d0c26e5ce104211dffd9fdba0407e7fcf64257411cb204be33f",
+      "tau_gradient_fd_relative_error": 2.576511797181885e-07
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float32",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "337233757e35b9a4468b8352fc689735ee8c4540dfae09dc5c0df81e4bd60678",
+      "loss": -0.6005387306213379,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null,
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float32",
+      "tau_kind": "float",
+      "form": "packed",
+      "output_sha256": "d26d37e13e35b704479ab1af4ad815b28db5cc40dd2e116de6423f6e4f24a35a",
+      "loss": -0.6005387306213379,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null,
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float32",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "1286b2c99a03d0f8e4cd1994767b238df52caeec9137656a3c0ef6c0437b4aac",
+      "loss": -0.6005392074584961,
+      "tau_gradient": -0.00024706125259399414,
+      "tau_gradient_sha256": "9e32eef39faaf2976405851f1367d10404fd76bb7485e257b6f3883863df0534",
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "bgk",
+      "dtype": "torch.float32",
+      "tau_kind": "tensor",
+      "form": "packed",
+      "output_sha256": "55d48e091db2fb0f5e23374934ff2e9e123b963b55301deb95ed9ab3d01dcf43",
+      "loss": -0.6005389094352722,
+      "tau_gradient": -0.0002465248107910156,
+      "tau_gradient_sha256": "be09f13bebac0f3b6b7d89a0f0c2ab588495a332746808cf5db014b9a9ec8789",
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "mrt",
+      "dtype": "torch.float64",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "7625b6e146a4c8d513dbcb261eb4740978d986f4e61341437c8e16abb9275766",
+      "loss": 0.5051699917285196,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null,
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "mrt",
+      "dtype": "torch.float64",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "7625b6e146a4c8d513dbcb261eb4740978d986f4e61341437c8e16abb9275766",
+      "loss": 0.5051699917285196,
+      "tau_gradient": 0.0001047932022782174,
+      "tau_gradient_sha256": "4010f32fff5a57837ad80cf141cf0053124daca6fe09f3ec7f7bb8ac8d11926e",
+      "tau_gradient_fd_relative_error": 2.611923041525855e-07
+    },
+    {
+      "collision": "mrt",
+      "dtype": "torch.float32",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "431bbf0c07f8a764df84c654e8ec752ee56b42caf0b7b21bd8c8fb31cf3103c9",
+      "loss": -0.6005547046661377,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null,
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "mrt",
+      "dtype": "torch.float32",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "431bbf0c07f8a764df84c654e8ec752ee56b42caf0b7b21bd8c8fb31cf3103c9",
+      "loss": -0.6005547046661377,
+      "tau_gradient": 4.349595656094607e-06,
+      "tau_gradient_sha256": "eb68dc3682687605bff6821270ae5c5b3a30fb073d58c98756accbcc9d34b520",
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "cumulant",
+      "dtype": "torch.float64",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "1ba1a892ef22b78c690ac3bde438ec2501c02fb95fdc3d24f3074d088ec60fe0",
+      "loss": 0.5051926838841878,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null,
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "cumulant",
+      "dtype": "torch.float64",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "1ba1a892ef22b78c690ac3bde438ec2501c02fb95fdc3d24f3074d088ec60fe0",
+      "loss": 0.5051926838841878,
+      "tau_gradient": 0.00010690541504228515,
+      "tau_gradient_sha256": "feace84eb2d7cfab983645e3572c6eea904fd6e937b0b0f654edcff36042fc83",
+      "tau_gradient_fd_relative_error": 7.757319321781214e-08
+    },
+    {
+      "collision": "cumulant",
+      "dtype": "torch.float32",
+      "tau_kind": "float",
+      "form": "split",
+      "output_sha256": "97065d8465603abee528e56f53f817c38ef544c53fe1606399a1ba4c7df14631",
+      "loss": -0.6005772352218628,
+      "tau_gradient": null,
+      "tau_gradient_sha256": null,
+      "tau_gradient_fd_relative_error": null
+    },
+    {
+      "collision": "cumulant",
+      "dtype": "torch.float32",
+      "tau_kind": "tensor",
+      "form": "split",
+      "output_sha256": "97065d8465603abee528e56f53f817c38ef544c53fe1606399a1ba4c7df14631",
+      "loss": -0.6005772352218628,
+      "tau_gradient": -5.396605956775602e-06,
+      "tau_gradient_sha256": "835bc68b2ed7216f91c3f5da3a6bc3904be14f34146b149a84548179b5f6516d",
+      "tau_gradient_fd_relative_error": null
+    }
+  ],
+  "summary": {
+    "invalid_total": 18,
+    "invalid_rejected": 18,
+    "all_invalid_rejected": true,
+    "valid_total": 16,
+    "valid_all_finite": true,
+    "valid_parity_vs_before": {
+      "cases": 16,
+      "exact_matches": 16,
+      "all_exact": true
+    }
+  }
+}
