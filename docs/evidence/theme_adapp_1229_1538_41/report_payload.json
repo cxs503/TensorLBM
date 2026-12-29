@@ -1,0 +1,20 @@
+{
+ "title": "8/16-rank gloo AD equivalence: distributed AD path gradient-consistent (max rel err 9.0e-16)",
+ "summary": "Extended the merged env-initialised gloo AD verification from 2/4 to 8/16 ranks on a small SUBOFF grid; both run and stay gradient-consistent with the single-process reference (max rel err 9.0e-16, tolerance 1e-12), closing the gap the BLOCKED remote L=120 run left open.",
+ "scenario_key": "adapp-t06-shard16",
+ "mission_id": "35988",
+ "tags": [
+  "AD_APP",
+  "T06",
+  "distributed-AD",
+  "gloo",
+  "gradient-consistency",
+  "suboff"
+ ],
+ "figures": [
+  {
+   "name": "theme_adapp_1229_1538_41_fig.png",
+   "caption": "Left: AD vs single-process reference relative error (loss/force/grad) vs world size 2/4/8/16, all below the 1e-12 tolerance line. Right: halo share of the AD window grows with rank count (4.9% to 39.5%)."
+  }
+ ]
+}
