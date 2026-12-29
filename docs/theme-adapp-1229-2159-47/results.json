@@ -1,0 +1,461 @@
+{
+  "config": {
+    "fd32_step": 0.002,
+    "fd64_step": 1e-05,
+    "grid_nzyx": [
+      2,
+      3,
+      4
+    ],
+    "methods": [
+      "fd64",
+      "fd32",
+      "adjoint64",
+      "adjoint32"
+    ],
+    "seed": 20261229,
+    "steps": 2,
+    "tau": 0.8
+  },
+  "provenance": {
+    "device": "cpu",
+    "python": "3.11.6",
+    "threads": 1,
+    "torch": "2.7.1"
+  },
+  "rows": [
+    {
+      "case": "gemm_bgk_tau",
+      "classification": "naive_fail_roundoff_expected",
+      "errors": {
+        "adjoint32_vs_adjoint64_rel": 0.9615003103131754,
+        "adjoint32_vs_fd32_rel": 0.02765805473144062,
+        "adjoint64_vs_fd64_rel": 9.89368956564645e-10,
+        "fd32_vs_adjoint32_rel": 0.0284447820707781,
+        "fd32_vs_adjoint64_rel": 0.9604051950302411
+      },
+      "fp32_roundoff": {
+        "absolute": 0.0006321642445072939,
+        "eps": 1.1920928955078125e-07,
+        "factor": 16.0,
+        "fd_tolerance": 0.18129840659440316,
+        "pair_tolerance": 0.18229840659440316,
+        "relative": 0.18129840659440316
+      },
+      "gates": {
+        "fp32_fd": true,
+        "fp32_pair": true,
+        "fp64": true,
+        "naive_fp32_fail": true,
+        "predeclared_fp32_adjoint_vs_fp64": false
+      },
+      "initial": 0.8,
+      "methods": {
+        "adjoint32": {
+          "dtype": "float32",
+          "gradient": 0.0033904314041137695,
+          "loss": 0.6628720760345459,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint32",
+          "step": null
+        },
+        "adjoint64": {
+          "dtype": "float64",
+          "gradient": 0.08806386315560477,
+          "loss": 3.9643997296889797,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint64",
+          "step": null
+        },
+        "fd32": {
+          "dtype": "float32",
+          "gradient": 0.003486871486529708,
+          "loss": null,
+          "loss_minus": 0.6628652811050415,
+          "loss_plus": 0.662879228591919,
+          "method": "fd32",
+          "step": 0.002
+        },
+        "fd64": {
+          "dtype": "float64",
+          "gradient": 0.08806386306847712,
+          "loss": null,
+          "loss_minus": 3.96439884903975,
+          "loss_plus": 3.9644006103170115,
+          "method": "fd64",
+          "step": 1e-05
+        }
+      },
+      "parameter": "tau",
+      "pass": true,
+      "predeclared_acceptance_pass": false
+    },
+    {
+      "case": "gemm_mrt_s_e",
+      "classification": "naive_fail_roundoff_expected",
+      "errors": {
+        "adjoint32_vs_adjoint64_rel": 5.683094955156611,
+        "adjoint32_vs_fd32_rel": 0.017467370455477502,
+        "adjoint64_vs_fd64_rel": 1.2989416618697324e-08,
+        "fd32_vs_adjoint32_rel": 0.017167499383943973,
+        "fd32_vs_adjoint64_rel": 5.60269792539901
+      },
+      "fp32_roundoff": {
+        "absolute": 0.0006303435213794728,
+        "eps": 1.1920928955078125e-07,
+        "factor": 16.0,
+        "fd_tolerance": 0.1933740806172926,
+        "pair_tolerance": 0.1943740806172926,
+        "relative": 0.1933740806172926
+      },
+      "gates": {
+        "fp32_fd": true,
+        "fp32_pair": true,
+        "fp64": true,
+        "naive_fp32_fail": true,
+        "predeclared_fp32_adjoint_vs_fp64": false
+      },
+      "initial": 1.19,
+      "methods": {
+        "adjoint32": {
+          "dtype": "float32",
+          "gradient": -0.0032597105018794537,
+          "loss": 0.6609625220298767,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint32",
+          "step": null
+        },
+        "adjoint64": {
+          "dtype": "float64",
+          "gradient": 0.0006960590235929654,
+          "loss": 3.9660588580606815,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint64",
+          "step": null
+        },
+        "fd32": {
+          "dtype": "float32",
+          "gradient": -0.0032037494238466024,
+          "loss": null,
+          "loss_minus": 0.6609694957733154,
+          "loss_plus": 0.6609566807746887,
+          "method": "fd32",
+          "step": 0.002
+        },
+        "fd64": {
+          "dtype": "float64",
+          "gradient": 0.0006960590326343662,
+          "loss": null,
+          "loss_minus": 3.966058851100138,
+          "loss_plus": 3.9660588650213184,
+          "method": "fd64",
+          "step": 1e-05
+        }
+      },
+      "parameter": "s_e",
+      "pass": true,
+      "predeclared_acceptance_pass": false
+    },
+    {
+      "case": "gemm_cumulant_omega_even",
+      "classification": "naive_fail_roundoff_expected",
+      "errors": {
+        "adjoint32_vs_adjoint64_rel": 1.0918962213665098,
+        "adjoint32_vs_fd32_rel": 0.004280121899316137,
+        "adjoint64_vs_fd64_rel": 3.9281447587669015e-10,
+        "fd32_vs_adjoint32_rel": 0.00426188053112261,
+        "fd32_vs_adjoint64_rel": 1.0915045706497841
+      },
+      "fp32_roundoff": {
+        "absolute": 0.0006285061999733443,
+        "eps": 1.1920928955078125e-07,
+        "factor": 16.0,
+        "fd_tolerance": 0.1166627269699129,
+        "pair_tolerance": 0.1176627269699129,
+        "relative": 0.1166627269699129
+      },
+      "gates": {
+        "fp32_fd": true,
+        "fp32_pair": true,
+        "fp64": true,
+        "naive_fp32_fail": true,
+        "predeclared_fp32_adjoint_vs_fp64": false
+      },
+      "initial": 1.1,
+      "methods": {
+        "adjoint32": {
+          "dtype": "float32",
+          "gradient": 0.005387377925217152,
+          "loss": 0.659037172794342,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint32",
+          "step": null
+        },
+        "adjoint64": {
+          "dtype": "float64",
+          "gradient": -0.058624585919922256,
+          "loss": 3.9744997700283395,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint64",
+          "step": null
+        },
+        "fd32": {
+          "dtype": "float32",
+          "gradient": 0.005364417564123869,
+          "loss": null,
+          "loss_minus": 0.6590257883071899,
+          "loss_plus": 0.6590472459793091,
+          "method": "fd32",
+          "step": 0.002
+        },
+        "fd64": {
+          "dtype": "float64",
+          "gradient": -0.05862458589689367,
+          "loss": null,
+          "loss_minus": 3.974500356274486,
+          "loss_plus": 3.974499183782768,
+          "method": "fd64",
+          "step": 1e-05
+        }
+      },
+      "parameter": "omega_even",
+      "pass": true,
+      "predeclared_acceptance_pass": false
+    },
+    {
+      "case": "eager_bgk_tau",
+      "classification": "naive_fail_roundoff_expected",
+      "errors": {
+        "adjoint32_vs_adjoint64_rel": 0.9614919662150962,
+        "adjoint32_vs_fd32_rel": 0.0025432958799074807,
+        "adjoint64_vs_fd64_rel": 1.2799026518471008e-09,
+        "fd32_vs_adjoint32_rel": 0.002536843935179171,
+        "fd32_vs_adjoint64_rel": 0.9615896550870592
+      },
+      "fp32_roundoff": {
+        "absolute": 0.0006321641592421656,
+        "eps": 1.1920928955078125e-07,
+        "factor": 16.0,
+        "fd_tolerance": 0.18641497310175342,
+        "pair_tolerance": 0.18741497310175342,
+        "relative": 0.18641497310175342
+      },
+      "gates": {
+        "fp32_fd": true,
+        "fp32_pair": true,
+        "fp64": true,
+        "naive_fp32_fail": true,
+        "predeclared_fp32_adjoint_vs_fp64": false
+      },
+      "initial": 0.8,
+      "methods": {
+        "adjoint32": {
+          "dtype": "float32",
+          "gradient": 0.003391166217625141,
+          "loss": 0.6628726720809937,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint32",
+          "step": null
+        },
+        "adjoint64": {
+          "dtype": "float64",
+          "gradient": 0.08806386315560409,
+          "loss": 3.9643997296889806,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint64",
+          "step": null
+        },
+        "fd32": {
+          "dtype": "float32",
+          "gradient": 0.0033825633581727743,
+          "loss": null,
+          "loss_minus": 0.662865400314331,
+          "loss_plus": 0.6628789305686951,
+          "method": "fd32",
+          "step": 0.002
+        },
+        "fd64": {
+          "dtype": "float64",
+          "gradient": 0.08806386326831726,
+          "loss": null,
+          "loss_minus": 3.9643988490397493,
+          "loss_plus": 3.9644006103170146,
+          "method": "fd64",
+          "step": 1e-05
+        }
+      },
+      "parameter": "tau",
+      "pass": true,
+      "predeclared_acceptance_pass": false
+    },
+    {
+      "case": "eager_zouhe_inlet_ux",
+      "classification": "naive_fail_roundoff_expected",
+      "errors": {
+        "adjoint32_vs_adjoint64_rel": 1.1428135825908547,
+        "adjoint32_vs_fd32_rel": 3.136801263052824e-05,
+        "adjoint64_vs_fd64_rel": 5.784789095618355e-11,
+        "fd32_vs_adjoint32_rel": 3.136899661361022e-05,
+        "fd32_vs_adjoint64_rel": 1.1428180625096434
+      },
+      "fp32_roundoff": {
+        "absolute": 0.0005810152288177051,
+        "eps": 1.1920928955078125e-07,
+        "factor": 16.0,
+        "fd_tolerance": 0.0011874550599210126,
+        "pair_tolerance": 0.0021874550599210126,
+        "relative": 0.0011874550599210126
+      },
+      "gates": {
+        "fp32_fd": true,
+        "fp32_pair": true,
+        "fp64": true,
+        "naive_fp32_fail": true,
+        "predeclared_fp32_adjoint_vs_fp64": false
+      },
+      "initial": 0.05,
+      "methods": {
+        "adjoint32": {
+          "dtype": "float32",
+          "gradient": -0.4892791509628296,
+          "loss": 0.6092475652694702,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint32",
+          "step": null
+        },
+        "adjoint64": {
+          "dtype": "float64",
+          "gradient": 3.4259987186552197,
+          "loss": 4.069955732311473,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint64",
+          "step": null
+        },
+        "fd32": {
+          "dtype": "float32",
+          "gradient": -0.48929449915885925,
+          "loss": null,
+          "loss_minus": 0.6102172136306763,
+          "loss_plus": 0.6082600355148315,
+          "method": "fd32",
+          "step": 0.002
+        },
+        "fd64": {
+          "dtype": "float64",
+          "gradient": 3.4259987188534065,
+          "loss": null,
+          "loss_minus": 4.069921472658696,
+          "loss_plus": 4.069989992633073,
+          "method": "fd64",
+          "step": 1e-05
+        }
+      },
+      "parameter": "ux",
+      "pass": true,
+      "predeclared_acceptance_pass": false
+    },
+    {
+      "case": "wall_field_log_kappa",
+      "classification": "naive_fail_roundoff_expected",
+      "errors": {
+        "adjoint32_vs_adjoint64_rel": 1.4901280707260363e-08,
+        "adjoint32_vs_fd32_rel": 2.6366151508922094e-06,
+        "adjoint64_vs_fd64_rel": 4.96936464648705e-12,
+        "fd32_vs_adjoint32_rel": 2.6366081991710842e-06,
+        "fd32_vs_adjoint64_rel": 2.621706957752663e-06
+      },
+      "fp32_roundoff": {
+        "absolute": 5.620738874334563e-07,
+        "eps": 1.1920928955078125e-07,
+        "factor": 16.0,
+        "fd_tolerance": 0.001,
+        "pair_tolerance": 0.002,
+        "relative": 0.0004106455972406246
+      },
+      "gates": {
+        "fp32_fd": true,
+        "fp32_pair": true,
+        "fp64": true,
+        "naive_fp32_fail": true,
+        "predeclared_fp32_adjoint_vs_fp64": true
+      },
+      "initial": 0.41,
+      "methods": {
+        "adjoint32": {
+          "dtype": "float32",
+          "gradient": 0.0013687566388398409,
+          "loss": 0.0005893792258575559,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint32",
+          "step": null
+        },
+        "adjoint64": {
+          "dtype": "float64",
+          "gradient": 0.0013687566184436143,
+          "loss": 0.000589379222615676,
+          "loss_minus": null,
+          "loss_plus": null,
+          "method": "adjoint64",
+          "step": null
+        },
+        "fd32": {
+          "dtype": "float32",
+          "gradient": 0.0013687530299648643,
+          "loss": null,
+          "loss_minus": 0.0005866396822966635,
+          "loss_plus": 0.0005921146948821843,
+          "method": "fd32",
+          "step": 0.002
+        },
+        "fd64": {
+          "dtype": "float64",
+          "gradient": 0.0013687566184368124,
+          "loss": null,
+          "loss_minus": 0.0005893655349976156,
+          "loss_plus": 0.0005893929101299843,
+          "method": "fd64",
+          "step": 1e-05
+        }
+      },
+      "parameter": "kappa",
+      "pass": true,
+      "predeclared_acceptance_pass": true
+    }
+  ],
+  "schema": "tensorlbm.ad_fd_xval/v1",
+  "summary": {
+    "cases": 6,
+    "exit_code": 0,
+    "fp32_fd_pass": 6,
+    "fp32_pair_pass": 6,
+    "fp64_pass": 6,
+    "max_adjoint32_vs_adjoint64_rel": 5.683094955156611,
+    "max_adjoint32_vs_fd32_rel": 0.02765805473144062,
+    "max_adjoint64_vs_fd64_rel": 1.2989416618697324e-08,
+    "max_fd32_vs_adjoint64_rel": 5.60269792539901,
+    "naive_fp32_fail": 6,
+    "pass": true,
+    "predeclared_acceptance_pass": false,
+    "predeclared_fp32_adjoint_vs_fp64_pass": 1,
+    "roundoff_expected": 6
+  },
+  "thresholds": {
+    "fp32_adjoint_rel": 0.001,
+    "fp32_fd_floor_rel": 0.001,
+    "fp32_roundoff_factor": 16.0,
+    "fp64_rel": 1e-05,
+    "min_reference_gradient_abs": 1e-12,
+    "naive_fp32_rel": 1e-06
+  }
+}
