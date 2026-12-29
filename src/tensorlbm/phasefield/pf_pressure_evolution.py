@@ -91,6 +91,7 @@ __all__ = [
     "gbar_equilibrium",
     "gbar_equilibrium_from_velocity",
     "interface_term",
+    "interface_term_from_velocity",
     "laplace_pressure_2d",
     "couette_profile",
     "layered_poiseuille_profile",
@@ -239,6 +240,29 @@ def interface_term(
     for a in range(st.dim):
         u_dot_grad = u_dot_grad + u[a] * grad[a]
     coef = (gamma - w) * ((rho_h - rho_l) / 3.0) + mu.unsqueeze(0) * gamma
+    return coef * (dphi - u_dot_grad.unsqueeze(0))
+
+
+def interface_term_from_velocity(
+    st: Stencil,
+    dphi: torch.Tensor,
+    mu: torch.Tensor,
+    u: tuple[torch.Tensor, ...],
+    grad: tuple[torch.Tensor, ...],
+    rho_h: float,
+    rho_l: float,
+) -> torch.Tensor:
+    """Evaluate the interface source without subtracting rounded Maxwellian weights."""
+    ndim = mu.dim()
+    w = _wview(st, ndim, dtype=mu.dtype, device=mu.device)
+    d = _cdot(st, u, ndim, dtype=mu.dtype, device=mu.device)
+    u2 = torch.zeros_like(mu)
+    u_dot_grad = torch.zeros_like(mu)
+    for a in range(st.dim):
+        u2 = u2 + u[a] * u[a]
+        u_dot_grad = u_dot_grad + u[a] * grad[a]
+    delta = w * (3.0 * d + 4.5 * d * d - 1.5 * u2.unsqueeze(0))
+    coef = delta * ((rho_h - rho_l) / 3.0) + mu.unsqueeze(0) * (w + delta)
     return coef * (dphi - u_dot_grad.unsqueeze(0))
 
 
@@ -534,7 +558,12 @@ class PFPressureEvolution:
         self.h = gamma * phi0.unsqueeze(0) + theta.unsqueeze(0) * w * cdotn
 
         dc = directional_centred(phi0, self.st, nb)
-        int_pre = interface_term(gamma, dc, mu, u0, grad, self.rho_h, self.rho_l, self.st)
+        if mu.dtype == torch.float64:
+            int_pre = interface_term_from_velocity(
+                self.st, dc, mu, u0, grad, self.rho_h, self.rho_l
+            )
+        else:
+            int_pre = interface_term(gamma, dc, mu, u0, grad, self.rho_h, self.rho_l, self.st)
         if body is not None:
             self.f = -0.5 * int_pre - 0.5 * body_term(gamma, u0, body, self.st)
         else:
@@ -603,8 +632,16 @@ class PFPressureEvolution:
 
         dc = directional_centred(phi, self.st, nb)
         dm = directional_mixed(phi, self.st, nb)
-        int_pre = interface_term(gamma, dc, mu, u, grad, self.rho_h, self.rho_l, self.st)
-        int_post = interface_term(gamma, dm, mu, u, grad, self.rho_h, self.rho_l, self.st)
+        if mu.dtype == torch.float64:
+            int_pre = interface_term_from_velocity(
+                self.st, dc, mu, u, grad, self.rho_h, self.rho_l
+            )
+            int_post = interface_term_from_velocity(
+                self.st, dm, mu, u, grad, self.rho_h, self.rho_l
+            )
+        else:
+            int_pre = interface_term(gamma, dc, mu, u, grad, self.rho_h, self.rho_l, self.st)
+            int_post = interface_term(gamma, dm, mu, u, grad, self.rho_h, self.rho_l, self.st)
         if body is not None:
             fb = body_term(gamma, u, body, self.st)
             r = self.f - gbar_eq + 0.5 * int_pre + 0.5 * fb
