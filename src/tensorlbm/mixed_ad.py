@@ -23,6 +23,25 @@ def _autocast_enabled(device_type: str) -> bool:
     return torch.is_autocast_enabled()
 
 
+def bf16_mm_fp32(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+    """BF16 matrix product with an FP32 result container across torch builds.
+
+    Newer builds expose ``torch.mm(..., out_dtype=torch.float32)``.  Older CPU
+    builds do not, so the already-quantized BF16 operands are promoted exactly
+    to FP32 before the same product is evaluated.
+    """
+    if not isinstance(a, torch.Tensor) or not isinstance(b, torch.Tensor):
+        raise TypeError("bf16_mm_fp32 requires two bfloat16 matrices")
+    if a.dtype != torch.bfloat16 or b.dtype != torch.bfloat16:
+        raise TypeError("bf16_mm_fp32 requires two bfloat16 matrices")
+    try:
+        return torch.mm(a, b, out_dtype=torch.float32)
+    except TypeError as exc:
+        if "out_dtype" not in str(exc):
+            raise
+        return torch.mm(a.float(), b.float())
+
+
 def _mixed_vjp(a_t: torch.Tensor, g: torch.Tensor, mode: str) -> torch.Tensor:
     if mode == "float32":
         if a_t.device.type == "cpu" and a_t.shape[1] <= 4:
@@ -31,8 +50,7 @@ def _mixed_vjp(a_t: torch.Tensor, g: torch.Tensor, mode: str) -> torch.Tensor:
             return F.linear(g.float().transpose(0, 1), a_t).transpose(0, 1)
         return torch.mm(a_t, g.float())
     if mode == "bfloat16":
-        # CUDA GEMM with FP32 output/accumulation; unsupported backends fail.
-        return torch.mm(a_t, g.bfloat16(), out_dtype=torch.float32)
+        return bf16_mm_fp32(a_t, g.bfloat16())
     raise ValueError(mode)
 
 

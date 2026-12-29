@@ -40,6 +40,8 @@ from pathlib import Path
 import torch
 from torch.autograd.function import once_differentiable
 
+from ..mixed_ad import bf16_mm_fp32
+
 __all__ = [
     "MAX_K",
     "MAX_R",
@@ -320,22 +322,31 @@ def small_k_mm_out(A: torch.Tensor, X: torch.Tensor, out: torch.Tensor) -> bool:
     return _launch(A, X, out)
 
 
-def small_k_mm(A: torch.Tensor, X: torch.Tensor) -> torch.Tensor | None:
-    """``A @ X`` for ``(R x K) @ (K x N)`` with ``K, R <= 32`` on the CPU, or ``None`` (unsupported)."""
+def _supported(A: torch.Tensor, X: torch.Tensor) -> bool:
+    """Whether the kernel contract accepts ``A @ X`` without executing it."""
     if not isinstance(A, torch.Tensor) or not isinstance(X, torch.Tensor):
-        return None
+        return False
     if A.dim() != 2 or X.dim() != 2:
-        return None
+        return False
     R, K = A.shape
     K2, N = X.shape
     if K != K2 or R < 1 or K < 1 or N < 1 or R > MAX_R or K > MAX_K:
-        return None
+        return False
     if A.dtype is not X.dtype or A.dtype not in _DTYPES:
-        return None
+        return False
     if A.device.type != "cpu" or X.device.type != "cpu":
+        return False
+    if A.layout is not torch.strided or X.layout is not torch.strided:
+        return False
+    return library() is not None
+
+
+def small_k_mm(A: torch.Tensor, X: torch.Tensor) -> torch.Tensor | None:
+    """``A @ X`` for ``(R x K) @ (K x N)`` with ``K, R <= 32`` on the CPU, or ``None`` (unsupported)."""
+    if not _supported(A, X):
         return None
-    if library() is None:
-        return None
+    R, K = A.shape
+    N = X.shape[1]
     out = torch.empty((R, N), dtype=A.dtype)
     if not _launch(
         A, X, out
@@ -391,7 +402,8 @@ class _SmallKMixedMM(torch.autograd.Function):
     def forward(ctx, a, x, mode):  # type: ignore[override]
         ctx.save_for_backward(a)
         ctx.mode = mode
-        return small_k_mm(a, x)
+        out = small_k_mm(a, x)
+        return torch.mm(a, x) if out is None else out
 
     @staticmethod
     @once_differentiable
@@ -406,7 +418,7 @@ class _SmallKMixedMM(torch.autograd.Function):
             ):  # pragma: no cover - shapes are inside the kernel's range by construction
                 dx = torch.mm(at.float(), g32)
         else:
-            dx = torch.mm(at.bfloat16(), g.bfloat16(), out_dtype=torch.float32)
+            dx = bf16_mm_fp32(at.bfloat16(), g.bfloat16())
         return None, dx.to(torch.float64), None
 
 
@@ -419,7 +431,7 @@ def small_k_mm_mixed(a: torch.Tensor, x: torch.Tensor, mode: str = "float64") ->
     """
     from ..mixed_ad import mixed_mm
 
-    if small_k_mm(a, x) is None:
+    if not _supported(a, x):
         return mixed_mm(a, x, mode)
     if mode == "float64":
         return _SmallKMM.apply(a, x)
