@@ -306,20 +306,26 @@ class SuboffAdConfig:
             WallSpec(method=self.wall_method),
         )
 
-    def drag_coefficient(self, fx: torch.Tensor | float) -> torch.Tensor | float:
-        """``Cd = fx / (0.5 rho0 u_in^2 pi D L)`` with ``D = 2 r_over_l L`` (bare hull)."""
-        return fx / (
-            0.5 * self.rho0 * self.u_in**2 * math.pi * 2.0 * self.r_over_l * self.L * self.L
-        )
+    def drag_coefficient(
+        self, fx: torch.Tensor | float, *, r_over_l: torch.Tensor | float | None = None
+    ) -> torch.Tensor | float:
+        """``Cd = fx / (0.5 rho0 u_in^2 pi D L)`` with ``D = 2 r_over_l L`` (bare hull).
+
+        Pass the geometry's tensor ``r_over_l`` when differentiating with respect to that
+        parameter; otherwise the normalisation is a detached Python float.
+        """
+        r = self.r_over_l if r_over_l is None else r_over_l
+        return fx / (0.5 * self.rho0 * self.u_in**2 * math.pi * 2.0 * r * self.L * self.L)
 
 
 @dataclass
 class SuboffAdResult:
-    """Final state, probe states (post-stream / pre-bounce-back) and the fluid weight of a rollout."""
+    """Final state, probe states, fluid weight and graph-connected drag normalisation of a rollout."""
 
     f: torch.Tensor
     probes: list[torch.Tensor]
     weight: torch.Tensor
+    r_over_l: torch.Tensor | None = None
 
 
 def initial_field(weight: torch.Tensor, config: SuboffAdConfig | None = None) -> torch.Tensor:
@@ -388,7 +394,7 @@ def suboff_bare_hull_rollout(
     else:
         soft = geom if cfg.weight_mode == "sdf" else WeightField(w)
         f, probes = rollout(f0, steps, cfg.tau, None, soft=soft, **common)
-    return SuboffAdResult(f, probes, w)
+    return SuboffAdResult(f, probes, w, geom.params.r_over_l)
 
 
 def suboff_drag_loss(run: SuboffAdResult, config: SuboffAdConfig | None = None) -> torch.Tensor:
@@ -397,4 +403,4 @@ def suboff_drag_loss(run: SuboffAdResult, config: SuboffAdConfig | None = None) 
     cfg = config or SuboffAdConfig()
     solid = 1.0 - run.weight
     fx = torch.stack([obstacle_force(p, solid)[0] for p in run.probes]).mean()
-    return cfg.drag_coefficient(fx)
+    return cfg.drag_coefficient(fx, r_over_l=run.r_over_l)
