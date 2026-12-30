@@ -1,0 +1,28 @@
+{
+  "http_status": 200,
+  "published_utc": "2026-12-30T16:19:46.300125+00:00",
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "title_matches": true
+  },
+  "report_id": 40400,
+  "response_keys": [
+    "created_at",
+    "created_by",
+    "figures",
+    "id",
+    "markdown",
+    "mission_id",
+    "ownership",
+    "readback",
+    "scenario_key",
+    "stage",
+    "status",
+    "summary",
+    "tags",
+    "title"
+  ],
+  "schema": "suboff-x209-report-receipt/v1",
+  "title": "DONE — X209 audits X206: 11/12 false accepts, 0/12 after raw-sample strict gate"
+}

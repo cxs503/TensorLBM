@@ -1,0 +1,572 @@
+{
+  "archive_recompute": [
+    {
+      "L": 60.0,
+      "block_count": 8,
+      "max_relative_difference": 0.0,
+      "recomputed": {
+        "confidence95_half_width_pct": 0.0005011780878191431,
+        "half_mean_drift_pct": 0.00015619564386634696,
+        "linear_trend_pct": 0.000264415742961313,
+        "mean": 0.07769201461939929,
+        "stationary": true
+      },
+      "run_id": "sah5r2_re1e3_L060_bfl",
+      "sample_count": 1249,
+      "wall_treatment": "bfl"
+    },
+    {
+      "L": 60.0,
+      "block_count": 8,
+      "max_relative_difference": 0.0,
+      "recomputed": {
+        "confidence95_half_width_pct": 0.0005524265435163438,
+        "half_mean_drift_pct": 0.000241073601551428,
+        "linear_trend_pct": 0.0004397927609784153,
+        "mean": 0.07784143576937623,
+        "stationary": true
+      },
+      "run_id": "sah5r2_re1e3_L060_stair",
+      "sample_count": 1249,
+      "wall_treatment": "stair"
+    },
+    {
+      "L": 90.0,
+      "block_count": 8,
+      "max_relative_difference": 0.0,
+      "recomputed": {
+        "confidence95_half_width_pct": 0.0002496718950290808,
+        "half_mean_drift_pct": 0.00011833379046732976,
+        "linear_trend_pct": 4.25081197655126e-05,
+        "mean": 0.07608974661676718,
+        "stationary": true
+      },
+      "run_id": "sah5r2_re1e3_L090_bfl",
+      "sample_count": 1873,
+      "wall_treatment": "bfl"
+    },
+    {
+      "L": 90.0,
+      "block_count": 8,
+      "max_relative_difference": 0.0,
+      "recomputed": {
+        "confidence95_half_width_pct": 0.0005801524801323991,
+        "half_mean_drift_pct": 0.0004336815403390036,
+        "linear_trend_pct": 0.0005544922806777768,
+        "mean": 0.07757540254245752,
+        "stationary": true
+      },
+      "run_id": "sah5r2_re1e3_L090_stair",
+      "sample_count": 1873,
+      "wall_treatment": "stair"
+    },
+    {
+      "L": 120.0,
+      "block_count": 8,
+      "max_relative_difference": 0.0,
+      "recomputed": {
+        "confidence95_half_width_pct": 0.00024816677689188825,
+        "half_mean_drift_pct": 0.00024716546385990566,
+        "linear_trend_pct": 0.00036008659636817025,
+        "mean": 0.07553428488769684,
+        "stationary": true
+      },
+      "run_id": "sah5r2_re1e3_L120_bfl",
+      "sample_count": 2497,
+      "wall_treatment": "bfl"
+    },
+    {
+      "L": 120.0,
+      "block_count": 8,
+      "max_relative_difference": 0.0,
+      "recomputed": {
+        "confidence95_half_width_pct": 0.0003550918487686764,
+        "half_mean_drift_pct": 0.00020179784150734764,
+        "linear_trend_pct": 0.0006253888798008458,
+        "mean": 0.07498113545717758,
+        "stationary": true
+      },
+      "run_id": "sah5r2_re1e3_L120_stair",
+      "sample_count": 2497,
+      "wall_treatment": "stair"
+    }
+  ],
+  "canonical_numeric_control": {
+    "x206_accepted": true,
+    "x206_identity_accepted": false,
+    "x206_numeric_accepted": true,
+    "x206_reasons": [],
+    "x209_accepted": true,
+    "x209_additional_reasons": [],
+    "x209_reasons": []
+  },
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "field/grid-convergence replay",
+    "high-Re stair/BFL pair",
+    "experimental C_T accuracy and engineering acceptance"
+  ],
+  "disposition": "REQUEST_CHANGES to X206 before H5-r2 output is reused in SP1; X209 companion gate is pending independent review",
+  "findings": [
+    {
+      "evidence": "M01 is accepted by X206 although the raw ramp recomputes half drift=20.0032056%, trend=35.0056099%, CI95=10.2423918% and stationary=False.",
+      "id": "X209-F1",
+      "likelihood": "confirmed",
+      "remediation": "Recompute block means, half drift, trend, standard error, and Student-t interval from raw samples; bind every stationarity summary field to that recomputation.",
+      "scope": "X206 strict stationarity gate",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M02 is accepted by X206 with max row-level |Ct-Fx/denominator|=8.33147262e-05; only the two sample means are checked.",
+      "id": "X209-F2",
+      "likelihood": "confirmed",
+      "remediation": "Check Ct = Fx / normalization_denominator for every sample row in addition to the mean identities.",
+      "scope": "X206 strict force gate",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M03 is accepted by X206 after C_T_sample_std is set to zero while the raw sample standard deviation is nonzero.",
+      "id": "X209-F3",
+      "likelihood": "confirmed",
+      "remediation": "Recompute C_T_sample_std with ddof=1 from raw Ct samples and require agreement.",
+      "scope": "X206 strict force gate",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M04, M05, and M07 are accepted by X206 although cells_total, nx, and domain_lengths_lat are mutually inconsistent.",
+      "id": "X209-F4",
+      "likelihood": "confirmed",
+      "remediation": "Require positive integer grid dimensions, cells_total=nx*ny*nz, and domain_lengths_lat=[nx,ny,nz].",
+      "scope": "X206 strict configuration gate",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M08-M11 are accepted by X206 although half-domain semantics, expected block count, sample flow-through summary, and voxel-Cb difference summary contradict their source fields.",
+      "id": "X209-F5",
+      "likelihood": "confirmed",
+      "remediation": "Recompute flow-through ratios, block counts, Cb relative differences, and half-domain scaling/center identities from primitive fields.",
+      "scope": "X206 strict configuration/geometry gate",
+      "severity": "MEDIUM"
+    },
+    {
+      "evidence": "M12 is rejected by both gates, so the X206 gate is not universally fail-open.",
+      "id": "X209-F6",
+      "likelihood": "confirmed",
+      "remediation": "Retain the existing block-count lower bound while adding the missing raw-data bindings.",
+      "scope": "X206 strict stationarity gate",
+      "severity": "INFO"
+    }
+  ],
+  "generated_utc": "2026-12-30T16:17:56.599037+00:00",
+  "identity_normalized_control": {
+    "description": "Synthetic in-memory gate control only: L60 stair backend aligned to BFL and L120 stair source_commit aligned to BFL; archived evidence is not modified.",
+    "x206_accepted": true,
+    "x206_identity_accepted": true,
+    "x206_numeric_accepted": true,
+    "x206_reasons": [],
+    "x209_accepted": true,
+    "x209_additional_reasons": [],
+    "x209_reasons": []
+  },
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The identity-normalized control isolates gate behavior and is not a physical evidence repair.",
+    "No solver steps, field replay, remote jobs, high-Re pair, or experimental reference were used."
+  ],
+  "legal_controls": [
+    {
+      "description": "canonical numeric control",
+      "id": "C01",
+      "require_pair_identity": false,
+      "x206_accepted": true,
+      "x206_identity_accepted": false,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": []
+    },
+    {
+      "description": "identity-normalized canonical full control",
+      "id": "C02",
+      "require_pair_identity": true,
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": []
+    },
+    {
+      "description": "reversed run order",
+      "id": "C03",
+      "require_pair_identity": true,
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": []
+    },
+    {
+      "description": "harmless top-level metadata",
+      "id": "C04",
+      "require_pair_identity": true,
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": []
+    },
+    {
+      "description": "timestamp metadata changed",
+      "id": "C05",
+      "require_pair_identity": true,
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": []
+    },
+    {
+      "description": "wall-time metadata changed",
+      "id": "C06",
+      "require_pair_identity": true,
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": []
+    },
+    {
+      "description": "extra smoke run ignored",
+      "id": "C07",
+      "require_pair_identity": true,
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": []
+    }
+  ],
+  "mutations": [
+    {
+      "description": "raw L60 stair sample history replaced by a same-mean linear ramp",
+      "id": "M01",
+      "probe": {
+        "confidence95_half_width_pct": 10.242391808694688,
+        "half_mean_drift_pct": 20.003205641929792,
+        "linear_trend_pct": 35.00560987337714,
+        "stationary": false
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L060_stair:force_sample_std",
+        "sah5r2_re1e3_L060_stair:stationarity_block_means",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_half_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_half_mean_drift_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_linear_trend_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_mean",
+        "sah5r2_re1e3_L060_stair:stationarity_relative_range_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_standard_error_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L060_stair:force_sample_std",
+        "sah5r2_re1e3_L060_stair:stationarity_block_means",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_half_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_half_mean_drift_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_linear_trend_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_mean",
+        "sah5r2_re1e3_L060_stair:stationarity_relative_range_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_standard_error_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary"
+      ]
+    },
+    {
+      "description": "L90 stair sample Fx values rotated without changing Ct",
+      "id": "M02",
+      "probe": {
+        "max_abs_row_residual": 8.331472621905811e-05
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L090_stair:force_row_normalization"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L090_stair:force_row_normalization"
+      ]
+    },
+    {
+      "description": "L120 BFL force sample standard deviation set to zero",
+      "id": "M03",
+      "probe": {
+        "recomputed_std": 2.4699934513185445e-05,
+        "stored_std": 0.0
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:force_sample_std"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L120_bfl:force_sample_std"
+      ]
+    },
+    {
+      "description": "L60 BFL cells_total incremented without changing grid shape",
+      "id": "M04",
+      "probe": {
+        "cells_total": 432181,
+        "grid_product": 432180
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:cells_total_product"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L060_bfl:cells_total_product"
+      ]
+    },
+    {
+      "description": "L90 BFL nx incremented without changing domain metadata",
+      "id": "M05",
+      "probe": {
+        "domain_x": 270,
+        "nx": 271
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:cells_total_product",
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L090_bfl:cells_total_product",
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid"
+      ]
+    },
+    {
+      "description": "L120 stair thread count set to zero",
+      "id": "M06",
+      "probe": {
+        "threads": 0
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L120_stair:threads_positive"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L120_stair:threads_positive"
+      ]
+    },
+    {
+      "description": "both L90 domain x lengths incremented without changing nx",
+      "id": "M07",
+      "probe": {
+        "domain_x": 271,
+        "nx": 270
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_stair:domain_lengths_grid"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_stair:domain_lengths_grid"
+      ]
+    },
+    {
+      "description": "both L120 half-domain flags cleared while half-domain geometry remains",
+      "id": "M08",
+      "probe": {
+        "domain_scaling": [
+          3.0,
+          0.8,
+          0.4
+        ],
+        "half_domain_symmetry": false,
+        "hull_center": [
+          144.0,
+          48.0,
+          0.0
+        ],
+        "physical_domain_scaling": [
+          3.0,
+          0.8,
+          0.8
+        ]
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:full_domain_center",
+        "sah5r2_re1e3_L120_bfl:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L120_bfl:full_domain_center",
+        "sah5r2_re1e3_L120_bfl:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling"
+      ]
+    },
+    {
+      "description": "both L60 expected stationarity block counts set to 999",
+      "id": "M09",
+      "probe": {
+        "actual_blocks": 8,
+        "expected_blocks": 999
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_block_count",
+        "sah5r2_re1e3_L060_stair:expected_block_count"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_block_count",
+        "sah5r2_re1e3_L060_stair:expected_block_count"
+      ]
+    },
+    {
+      "description": "both L60 sample flow-through summaries incremented by one",
+      "id": "M10",
+      "probe": {
+        "computed_flowthroughs": 8.006565233061911,
+        "stored_flowthroughs": 9.006565233061911
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_stair:sample_flowthrough_identity"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_stair:sample_flowthrough_identity"
+      ]
+    },
+    {
+      "description": "both L60 voxel Cb relative-difference summaries set to zero",
+      "id": "M11",
+      "probe": {
+        "computed_difference_pct": 2.414365821519048,
+        "stored_difference_pct": 0.0
+      },
+      "x206_accepted": true,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": true,
+      "x206_reasons": [],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L060_stair:voxel_cb_difference_identity"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L060_stair:voxel_cb_difference_identity"
+      ]
+    },
+    {
+      "description": "L90 BFL stationarity block count set to seven",
+      "id": "M12",
+      "probe": {
+        "block_count": 7
+      },
+      "x206_accepted": false,
+      "x206_identity_accepted": true,
+      "x206_numeric_accepted": false,
+      "x206_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x209_accepted": false,
+      "x209_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count"
+      ],
+      "x209_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ]
+    }
+  ],
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-x209-x206-gate-audit/v1",
+  "summary": {
+    "archive_max_relative_difference": 0.0,
+    "archive_rows": 6,
+    "canonical_numeric_accepted": true,
+    "identity_normalized_full_accepted": true,
+    "legal_control_total": 7,
+    "mutation_total": 12,
+    "x206_false_accepts": 11,
+    "x209_false_accepts": 0,
+    "x209_legal_control_accepts": 7
+  },
+  "target": {
+    "target_commit": "5f24d0f4d4ec7c7ca621c110d53a6822436d2e60",
+    "target_gate_hash_ok": true,
+    "target_gate_path": "tools/suboff_accuracy/x206_h5r2_evidence_audit.py",
+    "target_gate_sha256": "50943e3770376e1ded58d9c8dd4c8954c9481d0f55f4f59fa0a0311ebe81f57e",
+    "target_snapshot_hash_ok": true,
+    "target_snapshot_path": "docs/suboff_accuracy/X206_h5r2_canonical_snapshot.json",
+    "target_snapshot_sha256": "3e4bf331d304c39f3fff6c04f0ed6c56c70cc2f0ff2a87c1cf87bebe90712e3a"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "field/grid-convergence replay",
+    "high-Re stair/BFL pair",
+    "experimental C_T accuracy and engineering acceptance"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x209_x206_gate_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x209_test_x206_gate_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 45,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 -m py_compile tools/suboff_accuracy/x209_x206_gate_audit.py tools/suboff_accuracy/x209_test_x206_gate_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "site_gate.scan_strict on every added Python/JSON/Markdown file",
+      "exit_code": 0,
+      "files_scanned": 7,
+      "violations": 0
+    }
+  ],
+  "completion_levels": {
+    "different_model_independent_review": "阻塞/待派发",
+    "engineering_acceptance": "未做/待独立复核",
+    "experimental_accuracy": "未做",
+    "frozen_target_load": "已实测",
+    "mutation_and_control_audit": "已实测",
+    "physical_solver_replay": "未做",
+    "raw_sample_stationarity_recompute": "已实测"
+  },
+  "disposition": "REQUEST_CHANGES to X206 before H5-r2 output is reused in SP1; X209 companion gate is pending independent review",
+  "generated_utc": "2026-12-30T16:20:11.115311+00:00",
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The identity-normalized control isolates gate behavior and is not a physical evidence repair.",
+    "No solver steps, field replay, remote jobs, high-Re pair, or experimental reference were used."
+  ],
+  "manifest": [
+    {
+      "bytes": 3207,
+      "path": "docs/suboff_accuracy/X209_prereg.json",
+      "sha256": "34a4bb58b75e3dd1a7e79480b8d1d746035e00af72bf108e431cd12beeb4d90d"
+    },
+    {
+      "bytes": 19279,
+      "path": "docs/suboff_accuracy/X209_x206_gate_audit.json",
+      "sha256": "35df443ace2d69c541362ac8de72100acc8389053c82b57fc06fba6c6537204a"
+    },
+    {
+      "bytes": 7636,
+      "path": "docs/suboff_accuracy/X209_x206_gate_audit.md",
+      "sha256": "6021a2121336662d7d192001c17e43f8a64a3b9fe7b36ae002b3914ba542879c"
+    },
+    {
+      "bytes": 578,
+      "path": "docs/suboff_accuracy/X209_report_receipt.json",
+      "sha256": "b6a53815c7a6e687fc70de051eeb76d489308c4134330adcc48f89cc177b2e2a"
+    },
+    {
+      "bytes": 34656,
+      "path": "tools/suboff_accuracy/x209_x206_gate_audit.py",
+      "sha256": "a4d90251c9bf82bb9f134a35fc2c7c430ed86fba4cf0898e7da9edcb238b6ffc"
+    },
+    {
+      "bytes": 6916,
+      "path": "tools/suboff_accuracy/x209_test_x206_gate_audit.py",
+      "sha256": "48dc815ab6979a7e0815d21c968ab2148820a3d2f7ae78897326c365b3ad2b61"
+    }
+  ],
+  "manifest_note": "The verification file itself is excluded from its manifest to avoid a self-referential hash.",
+  "preregistration_deviation": {
+    "detail": "Observed X206 false accepts 11/12 met the preregistered >=10/12 prediction; X209 rejected 12/12 and accepted 7/7 controls.",
+    "status": "none"
+  },
+  "report": {
+    "http_status": 200,
+    "readback": {
+      "http_status": 200,
+      "id_matches": true,
+      "title_matches": true
+    },
+    "report_id": 40400
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-x209-verification/v1",
+  "summary": {
+    "archive_max_relative_difference": 0.0,
+    "archive_rows": 6,
+    "canonical_numeric_accepted": true,
+    "identity_normalized_full_accepted": true,
+    "legal_control_total": 7,
+    "mutation_total": 12,
+    "x206_false_accepts": 11,
+    "x209_false_accepts": 0,
+    "x209_legal_control_accepts": 7
+  },
+  "target_commit": "5f24d0f4d4ec7c7ca621c110d53a6822436d2e60"
+}
