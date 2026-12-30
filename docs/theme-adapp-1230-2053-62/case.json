@@ -1,0 +1,56 @@
+{
+  "acceptance": {
+    "control_count": 2,
+    "focused_pytest_minimum": 20,
+    "old_false_accept_minimum": 10,
+    "source_drift_must_be_detected": true,
+    "strict_reject_count": 12
+  },
+  "exclusions": [
+    "No SUBOFF geometry or experimental drag reference is used.",
+    "No engineering C_T accuracy claim is made.",
+    "No remote or accelerator computation is used."
+  ],
+  "objective": "Audit and harden the evidence contract for the differentiable D3Q19 wall-force coefficient probe without changing its numerical algorithm.",
+  "predeclared_mutations": [
+    "missing_source_hashes",
+    "wrong_source_hash",
+    "source_hash_wrong_type",
+    "config_parameters_tamper",
+    "config_fd_step_tamper",
+    "summary_count_tamper",
+    "summary_min_tamper",
+    "summary_all_finite_false",
+    "within_limit_false",
+    "ranking_tamper",
+    "raw_ad_string",
+    "gradient_extra_key"
+  ],
+  "scenario": "infra-for:suboff",
+  "schema": "tensorlbm-theme-adapp-1230-2053-62-case-v1",
+  "scope": {
+    "field_shape": [
+      2,
+      3,
+      4
+    ],
+    "floor_cases": [
+      "active_floor",
+      "inactive_floor"
+    ],
+    "laws": [
+      "log",
+      "reichardt",
+      "spalding"
+    ],
+    "mutation_count": 12,
+    "near_wall_cells": 8,
+    "parameters": [
+      "nu",
+      "nu_floor",
+      "kappa",
+      "b"
+    ]
+  },
+  "serves": "pending-card: SUBOFF 主锚 C_T 相对实验偏差——壁面模型系数 AD 梯度证据的源码绑定、schema 严格性与重算一致性"
+}
