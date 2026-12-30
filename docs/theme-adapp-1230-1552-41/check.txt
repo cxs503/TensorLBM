@@ -1,0 +1,16 @@
+{
+  "verified": "docs/theme-adapp-1230-1552-41/results.json",
+  "summary": {
+    "case_count": 12,
+    "passed": 12,
+    "failed": 0,
+    "legacy_detected": 12,
+    "max_forward_relative_error": 1.3133777411611215e-17,
+    "max_gradient_relative_error": 1.237818514894915e-16,
+    "max_hvp_eager_relative_error": 1.1942381704728286e-16,
+    "max_hvp_fd_relative_error": 3.2343131494303854e-10,
+    "max_scalar_second_relative_error": 7.751852369354197e-06,
+    "all_passed": true,
+    "negative_control_passed": true
+  }
+}

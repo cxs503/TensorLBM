@@ -1,0 +1,24 @@
+........................................................................ [ 98%]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+<python-site-packages>/anyio/pytest_plugin.py:14
+  <python-site-packages>/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<python-site-packages>/_pytest/config/__init__.py:1636
+  <python-site-packages>/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+tests/test_theme_adapp_1229_1804_58_second_order_mrt_cumulant.py::test_second_order_numerical_case[periodic-mrt-tau]
+  repo/tools/theme_adapp_1229_1804_58_second_order_mrt_cumulant.py:341: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at <torch-source>/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+    d2_value = float(d2_richardson)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+73 passed, 3 warnings in 21.98s
