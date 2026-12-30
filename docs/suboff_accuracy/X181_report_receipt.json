@@ -1,0 +1,22 @@
+{
+  "report_id": 40257,
+  "mission_id": 36722,
+  "title": "DONE — X181 audits X168 evidence gate: 26/26 false accepts, 26/26 strict rejections",
+  "payload_bytes": 242735,
+  "markdown_sha256": "efbe52f91c7109baae97c3dc6c8bed9cb5fc4f67ca9f2dcd9b594b454c166b4c",
+  "figure_name": "x181_mutation_audit.png",
+  "figure_sha256": "610affa7704491ecf0832f1bda853877c402feee12de19a983b11ddb254d7483",
+  "published_at": "2026-12-30T11:35:56.811636+00:00",
+  "publish_http_status": 200,
+  "readback_http_status": 200,
+  "readback_checks": {
+    "id_match": true,
+    "mission_match": true,
+    "title_match": true,
+    "status_published": true,
+    "markdown_sha256_match": true,
+    "figure_name_match": true,
+    "figure_caption_present": true
+  },
+  "readback_verified_at": "2026-12-30T11:36:23.529772+00:00"
+}

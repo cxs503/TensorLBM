@@ -1,0 +1,296 @@
+{
+  "schema": "suboff-x181-x168-evidence-audit/v1",
+  "lane": "X181",
+  "target": "X168 stair-step evidence gate",
+  "target_commit": "3d9c47011b0c54f2f6e3e6b4551898f58ac35103",
+  "canonical_value_sha256": "a6eb4389da059c7b4f60fcfd6b025ebf8ad7d70535d563b91a79b6cb864c37d0",
+  "summary": {
+    "mutations": 26,
+    "x168_false_accepts": 26,
+    "x181_strict_rejections": 26,
+    "legal_controls_accepted": 3,
+    "legal_controls": 3,
+    "max_independent_rel_diff": 3.9076949394082075e-13,
+    "class_counts": {
+      "provenance": 1,
+      "solver_summary": 5,
+      "force_observable": 6,
+      "geometry": 2,
+      "resources": 1,
+      "default_reproduction": 4,
+      "mutation_audit": 2,
+      "analysis": 3,
+      "raw_force_consistency": 1,
+      "geometry_normalization_consistency": 1
+    }
+  },
+  "checks": {
+    "canonical_accepted": true,
+    "all_x168_false_accepts": true,
+    "all_x181_strict_rejections": true,
+    "all_legal_controls_accepted": true,
+    "independent_recompute_within_1e_12": true
+  },
+  "controls": [
+    {
+      "control": "canonical",
+      "x181_strict_accept": true,
+      "max_rel_diff": 3.9076949394082075e-13
+    },
+    {
+      "control": "canonical_sorted_keys",
+      "x181_strict_accept": true,
+      "max_rel_diff": 3.9076949394082075e-13
+    },
+    {
+      "control": "canonical_roundtrip",
+      "x181_strict_accept": true,
+      "max_rel_diff": 3.9076949394082075e-13
+    }
+  ],
+  "mutations": [
+    {
+      "mutation": "source_commit_zeros",
+      "class": "provenance",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "source commit is not bound to the X168 target commit"
+    },
+    {
+      "mutation": "solver_finite_false",
+      "class": "solver_summary",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: solver finite flag is not true"
+    },
+    {
+      "mutation": "solver_fx_last_x2",
+      "class": "solver_summary",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: solver fx_last mismatch"
+    },
+    {
+      "mutation": "solver_fx_tail_x2",
+      "class": "solver_summary",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: solver fx_mean_tail mismatch"
+    },
+    {
+      "mutation": "solver_ms_per_step_x2",
+      "class": "solver_summary",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "evidence is not the frozen canonical X168 value"
+    },
+    {
+      "mutation": "solver_wall_s_x2",
+      "class": "solver_summary",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "evidence is not the frozen canonical X168 value"
+    },
+    {
+      "mutation": "force_sign_negative_count",
+      "class": "force_observable",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: force-sign summary mismatch"
+    },
+    {
+      "mutation": "force_sign_final_sign",
+      "class": "force_observable",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: force-sign summary mismatch"
+    },
+    {
+      "mutation": "x128_fx_used_x2",
+      "class": "force_observable",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: X128 fx_used mismatch"
+    },
+    {
+      "mutation": "x128_tail_samples_99",
+      "class": "force_observable",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: X128 tail-sample count mismatch"
+    },
+    {
+      "mutation": "dense_fx_mean_x2",
+      "class": "force_observable",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: dense fx_mean mismatch"
+    },
+    {
+      "mutation": "dense_tail_samples_99",
+      "class": "force_observable",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: dense tail-sample count mismatch"
+    },
+    {
+      "mutation": "grid_x_plus1",
+      "class": "geometry",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: grid is not bound to the canonical geometry"
+    },
+    {
+      "mutation": "grid_y_plus1",
+      "class": "geometry",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: grid is not bound to the canonical geometry"
+    },
+    {
+      "mutation": "node_hours_999",
+      "class": "resources",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "resource accounting mismatch"
+    },
+    {
+      "mutation": "default_fx_tail_x2",
+      "class": "default_reproduction",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "evidence is not the frozen canonical X168 value"
+    },
+    {
+      "mutation": "default_wall_999",
+      "class": "default_reproduction",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "evidence is not the frozen canonical X168 value"
+    },
+    {
+      "mutation": "default_prior_x2",
+      "class": "default_reproduction",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps0.5: default prior reference mismatch"
+    },
+    {
+      "mutation": "default_ct_consistent",
+      "class": "default_reproduction",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "evidence is not the frozen canonical X168 value"
+    },
+    {
+      "mutation": "mutation_rows_drop",
+      "class": "mutation_audit",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "array lengths differ"
+    },
+    {
+      "mutation": "mutation_row_semantics",
+      "class": "mutation_audit",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "scalar value differs"
+    },
+    {
+      "mutation": "analysis_hard_ct_x2",
+      "class": "analysis",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "independent recomputation differs by 1"
+    },
+    {
+      "mutation": "analysis_leave_one_out_x2",
+      "class": "analysis",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "independent recomputation differs by 1"
+    },
+    {
+      "mutation": "analysis_max_dense_change_x2",
+      "class": "analysis",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "independent recomputation differs by 1"
+    },
+    {
+      "mutation": "force_scale_consistent",
+      "class": "raw_force_consistency",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "evidence is not the frozen canonical X168 value"
+    },
+    {
+      "mutation": "r_over_l_consistent",
+      "class": "geometry_normalization_consistency",
+      "x168_check_accept": true,
+      "x181_strict_accept": false,
+      "x181_strict_error": "L20_eps1e-06: r_over_l is not bound to the canonical geometry"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "title": "Raw force history is not bound to run identity",
+      "evidence": "A consistent 2x scaling of all force samples and derived fields is accepted by X168 --check; only the frozen X181 value binding rejects it."
+    },
+    {
+      "severity": "high",
+      "title": "Geometry normalization is not bound to the canonical geometry",
+      "evidence": "A consistent +1% r_over_l change with recomputed C_T and analysis is accepted by X168 --check."
+    },
+    {
+      "severity": "high",
+      "title": "Solver summary and force-sign fields are unchecked",
+      "evidence": "Finite-flag, force, timing, sign, and sample-count mutations are accepted by X168 --check."
+    },
+    {
+      "severity": "medium",
+      "title": "Default reproduction has no raw-force binding",
+      "evidence": "Default force, timing, prior-reference, and internally consistent C_T mutations are accepted by X168 --check."
+    },
+    {
+      "severity": "medium",
+      "title": "Mutation-audit rows are not semantically validated",
+      "evidence": "Dropping all rows or flipping a row verdict leaves X168 --check at PASS when aggregate counts are unchanged."
+    },
+    {
+      "severity": "medium",
+      "title": "Several analysis fields are ignored by the gate",
+      "evidence": "Hard C_T, leave-one-out slopes, and maximum dense-tail change mutations are accepted by X168 --check."
+    },
+    {
+      "severity": "medium",
+      "title": "Source commit is syntax-checked but not bound",
+      "evidence": "An all-zero 40-hex source commit is accepted by X168 --check."
+    },
+    {
+      "severity": "low",
+      "title": "Resource metadata is only partially checked",
+      "evidence": "node_hours can be changed from 0 to 999 while X168 --check remains at PASS."
+    }
+  ],
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "reference_qualification": "No physical C_T accuracy or experimental comparison is claimed; this audit checks evidence integrity only.",
+  "independence_limitations": [
+    "Same repository and same executor; no second model has reviewed this audit.",
+    "The strict gate freezes one canonical X168 artifact by semantic SHA-256; it is not a general validator for future X168 schema versions.",
+    "The X168 default-reproduction rows contain no raw force history, so X181 can bind them to the frozen artifact but cannot independently reconstruct them."
+  ],
+  "checks_not_run": [
+    "full solver execution",
+    "remote or accelerated computation",
+    "primary experimental-document acquisition",
+    "independent human review"
+  ],
+  "disposition": "request changes to the X168 evidence gate; retain the X128/H5 audit conclusion only with frozen raw-artifact binding and complete derived-field validation"
+}
