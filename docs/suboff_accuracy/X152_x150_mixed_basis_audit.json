@@ -1,0 +1,446 @@
+{
+  "cases": [
+    {
+      "analytic_area_lu2": 45.47013858488901,
+      "anchor_error_drift_pp": 145.9143187267764,
+      "correct_anchor_rel_err_pct": 135541.85160948112,
+      "corrected_invariance_relative_error": 2.1472209587771259e-16,
+      "ct_ref_analytic_basis": 0.003145446292654411,
+      "ct_ref_wsa_basis": 0.0031420662705313055,
+      "ct_tail_analytic_basis": 4.266541592738221,
+      "experimental_wsa_lu2": 45.5190522808855,
+      "hull_length_lu": 12.0,
+      "mixed_basis_detected": true,
+      "name": "L12_rest",
+      "original_x48_anchor_rel_err_pct": 135541.85160948115,
+      "tail_force_from_ct": 0.34920042749999997,
+      "tail_force_from_history": 0.3492004275,
+      "tail_force_relative_error": 1.5896644694473584e-16,
+      "x150_anchor_rel_err_pct": 135687.7659282079
+    },
+    {
+      "analytic_area_lu2": 45.47013858488901,
+      "anchor_error_drift_pp": 146.4725604453124,
+      "correct_anchor_rel_err_pct": 136060.79273193606,
+      "corrected_invariance_relative_error": 4.2780627500933955e-16,
+      "ct_ref_analytic_basis": 0.003145446292654411,
+      "ct_ref_wsa_basis": 0.0031420662705313055,
+      "ct_tail_analytic_basis": 4.28286460703554,
+      "experimental_wsa_lu2": 45.5190522808855,
+      "hull_length_lu": 12.0,
+      "mixed_basis_detected": true,
+      "name": "L12_uniform",
+      "original_x48_anchor_rel_err_pct": 136060.79273193612,
+      "tail_force_from_ct": 0.35053640499999994,
+      "tail_force_from_history": 0.350536405,
+      "tail_force_relative_error": 1.5836058805720287e-16,
+      "x150_anchor_rel_err_pct": 136207.26529238137
+    },
+    {
+      "analytic_area_lu2": 126.30594051358058,
+      "anchor_error_drift_pp": 78.46398890792625,
+      "correct_anchor_rel_err_pct": 72840.07081008372,
+      "corrected_invariance_relative_error": 1.9977898245470038e-16,
+      "ct_ref_analytic_basis": 0.003145446292654411,
+      "ct_ref_wsa_basis": 0.0031420662705313055,
+      "ct_tail_analytic_basis": 2.2942907531552805,
+      "experimental_wsa_lu2": 126.4418118913486,
+      "hull_length_lu": 20.0,
+      "mixed_basis_detected": true,
+      "name": "L20_rest",
+      "original_x48_anchor_rel_err_pct": 72840.07081008374,
+      "tail_force_from_ct": 0.5216085924999999,
+      "tail_force_from_history": 0.5216085925,
+      "tail_force_relative_error": 2.128459999679082e-16,
+      "x150_anchor_rel_err_pct": 72918.53479899165
+    },
+    {
+      "analytic_area_lu2": 126.30594051358058,
+      "anchor_error_drift_pp": 79.3809566120326,
+      "correct_anchor_rel_err_pct": 73692.48336517753,
+      "corrected_invariance_relative_error": 0.0,
+      "ct_ref_analytic_basis": 0.003145446292654411,
+      "ct_ref_wsa_basis": 0.0031420662705313055,
+      "ct_tail_analytic_basis": 2.3211029322675993,
+      "experimental_wsa_lu2": 126.4418118913486,
+      "hull_length_lu": 20.0,
+      "mixed_basis_detected": true,
+      "name": "L20_uniform",
+      "original_x48_anchor_rel_err_pct": 73692.48336517753,
+      "tail_force_from_ct": 0.52770436,
+      "tail_force_from_history": 0.52770436,
+      "tail_force_relative_error": 0.0,
+      "x150_anchor_rel_err_pct": 73771.86432178956
+    }
+  ],
+  "checks_not_run": [
+    "No flow-solver step or new force history was produced.",
+    "Stationarity and the frozen three-part statistical gate were not assessed.",
+    "No physical C_T error against the SUBOFF experiment was evaluated.",
+    "No different-model or human review was performed.",
+    "No concurrency, permissions, rollback, or resource-exhaustion test was performed."
+  ],
+  "disposition": "request_changes_to_X150_reference_basis_handling; pending_independent_review",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": {
+        "ct_ref_analytic_basis": 0.003145446292654411,
+        "ct_ref_wsa_basis": 0.0031420662705313055,
+        "max_abs_anchor_error_drift_pp": 146.4725604453124,
+        "n_mixed_basis_cases": 4
+      },
+      "finding": "X150 migrates simulated C_T to analytic area but leaves ct_ref on the frozen WSA basis, so ct_tail_anchor_rel_err_pct is a mixed-basis diagnostic.",
+      "id": "X152-F1",
+      "likelihood": "certain",
+      "remediation": "Convert the reference with C_T_ref_analytic = C_T_ref_WSA * S_WSA / S_analytic, store both basis labels, and recompute the anchor error only after the conversion.",
+      "scope": "all four migrated X48 cases and the proposed X48 producer patch",
+      "severity": "major"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "max_anchor_error_drift_pp": 146.4725604453124,
+        "max_corrected_invariance_relative_error": 4.2780627500933955e-16,
+        "min_anchor_error_drift_pp": 78.46398890792625
+      },
+      "finding": "A consistent basis conversion leaves the physical relative error unchanged, but X150 changes it by 78.46398890792625 to 146.4725604453124 percentage points.",
+      "id": "X152-F2",
+      "likelihood": "certain",
+      "remediation": "Add an anchor-error invariance regression test and exclude mixed-basis anchor fields from the error budget.",
+      "scope": "X150 repair_proposal_valid claim and downstream error-budget consumers",
+      "severity": "major"
+    },
+    {
+      "evidence": {
+        "max_tail_force_relative_error": 2.128459999679082e-16,
+        "target_force_invariance_claim": 3.2896452241432685e-16
+      },
+      "finding": "The force-invariance and C_T/C_D identity claims are reproduced; the defect is confined to reference-basis handling rather than the force migration algebra.",
+      "id": "X152-F3",
+      "likelihood": "certain",
+      "remediation": "Retain the force-invariance tests and add reference-basis tests.",
+      "scope": "X150 force-invariance claim",
+      "severity": "info"
+    }
+  ],
+  "reference": {
+    "analytic_area_m2": 5.991554691192238,
+    "analytic_richardson_m2": 5.991554691192238,
+    "ct_ref_analytic": 0.003145446292654411,
+    "ct_ref_wsa": 0.0031420662705313055,
+    "frustum_coarse_m2": 5.991554674715083,
+    "frustum_fine_m2": 5.9915546870729495,
+    "length_m": 4.356,
+    "reference_conversion_factor": 1.0010757322831814,
+    "samples_coarse": 100001.0,
+    "samples_fine": 200001.0,
+    "wsa_m2": 5.998
+  },
+  "schema": "suboff-accuracy/x152-x150-mixed-basis-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "stationarity_assessed": false
+  },
+  "source_files": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "docs/suboff_accuracy/X152_target_X150_evidence.json": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8",
+    "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19"
+  },
+  "static_checks": {
+    "patch_changes_ct_denominator_to_analytic": true,
+    "patch_has_no_analytic_reference_conversion": true,
+    "patch_leaves_ct_ref_unchanged": true,
+    "target_reports_repair_proposal_valid": true
+  },
+  "strict_validator_suite": {
+    "all_legal_controls_accepted": true,
+    "all_mutations_rejected": true,
+    "legal_controls": [
+      {
+        "accepted": true,
+        "name": "repaired_target_case"
+      },
+      {
+        "accepted": true,
+        "name": "reordered_coefficient_keys"
+      },
+      {
+        "accepted": true,
+        "name": "extra_metadata"
+      },
+      {
+        "accepted": true,
+        "name": "explicit_dual_reference_fields"
+      }
+    ],
+    "n_accepted": 4,
+    "n_legal_controls": 4,
+    "n_mutations": 16,
+    "n_rejected": 16,
+    "predeclared_mutations": [
+      {
+        "errors": [
+          "ct_ref does not match the expected basis value"
+        ],
+        "name": "ct_ref_left_on_wsa_basis",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_tail_anchor_rel_err_pct is inconsistent with the analytic-basis reference"
+        ],
+        "name": "anchor_error_left_on_wsa_basis",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_ref_normalization must explicitly use S_analytic and not S_WSA"
+        ],
+        "name": "missing_reference_basis_label",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_ref_normalization must explicitly use S_analytic and not S_WSA"
+        ],
+        "name": "reference_label_uses_wsa",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "missing area_analytic_lu2",
+          "'area_analytic_lu2'",
+          "'area_analytic_lu2'",
+          "'area_analytic_lu2'"
+        ],
+        "name": "missing_analytic_area",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "area_analytic_lu2 does not match the expected basis value",
+          "C_T tail does not reproduce the archived tail force",
+          "ct_series[0] does not reproduce raw force",
+          "ct_series[1] does not reproduce raw force",
+          "ct_series[2] does not reproduce raw force",
+          "ct_series[3] does not reproduce raw force",
+          "ct_series[4] does not reproduce raw force",
+          "ct_series[5] does not reproduce raw force",
+          "ct_series[6] does not reproduce raw force",
+          "ct_series[7] does not reproduce raw force",
+          "ct_series[8] does not reproduce raw force",
+          "ct_series[9] does not reproduce raw force",
+          "ct_series[10] does not reproduce raw force",
+          "ct_series[11] does not reproduce raw force",
+          "ct_series[12] does not reproduce raw force",
+          "ct_series[13] does not reproduce raw force",
+          "ct_series[14] does not reproduce raw force",
+          "ct_series[15] does not reproduce raw force",
+          "ct_series[16] does not reproduce raw force",
+          "ct_series[17] does not reproduce raw force",
+          "ct_series[18] does not reproduce raw force",
+          "ct_series[19] does not reproduce raw force",
+          "ct_series[20] does not reproduce raw force",
+          "ct_series[21] does not reproduce raw force",
+          "ct_series[22] does not reproduce raw force",
+          "ct_series[23] does not reproduce raw force",
+          "ct_series[24] does not reproduce raw force",
+          "ct_series[25] does not reproduce raw force",
+          "ct_series[26] does not reproduce raw force",
+          "ct_series[27] does not reproduce raw force",
+          "ct_series[28] does not reproduce raw force",
+          "ct_series[29] does not reproduce raw force",
+          "ct_series[30] does not reproduce raw force",
+          "ct_series[31] does not reproduce raw force",
+          "ct_series[32] does not reproduce raw force",
+          "ct_series[33] does not reproduce raw force",
+          "ct_series[34] does not reproduce raw force",
+          "ct_series[35] does not reproduce raw force",
+          "ct_series[36] does not reproduce raw force",
+          "ct_series[37] does not reproduce raw force",
+          "ct_series[38] does not reproduce raw force",
+          "ct_series[39] does not reproduce raw force",
+          "C_T/C_D identity is inconsistent with analytic area"
+        ],
+        "name": "analytic_area_replaced_by_wsa",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "area_wsa_lu2 does not match the expected basis value"
+        ],
+        "name": "wsa_metadata_replaced_by_analytic",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_normalization must explicitly use S_analytic and not S_WSA"
+        ],
+        "name": "normalization_label_uses_wsa",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_normalization must explicitly use S_analytic and not S_WSA"
+        ],
+        "name": "normalization_label_mixed",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_tail_anchor_rel_err_pct is inconsistent with the analytic-basis reference"
+        ],
+        "name": "anchor_error_plus_1e_6",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_tail_anchor_rel_err_pct is inconsistent with the analytic-basis reference",
+          "C_T tail does not reproduce the archived tail force"
+        ],
+        "name": "ct_tail_scaled",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_series[0] does not reproduce raw force",
+          "cd_series[0] does not reproduce raw force"
+        ],
+        "name": "raw_force_changed",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_ref must be a JSON number"
+        ],
+        "name": "ct_ref_is_string",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "ct_ref must be finite"
+        ],
+        "name": "ct_ref_is_nan",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "C_T tail does not reproduce the archived tail force",
+          "ct_series[0] does not reproduce raw force",
+          "cd_series[0] does not reproduce raw force",
+          "ct_series[1] does not reproduce raw force",
+          "cd_series[1] does not reproduce raw force",
+          "ct_series[2] does not reproduce raw force",
+          "cd_series[2] does not reproduce raw force",
+          "ct_series[3] does not reproduce raw force",
+          "cd_series[3] does not reproduce raw force",
+          "ct_series[4] does not reproduce raw force",
+          "cd_series[4] does not reproduce raw force",
+          "ct_series[5] does not reproduce raw force",
+          "cd_series[5] does not reproduce raw force",
+          "ct_series[6] does not reproduce raw force",
+          "cd_series[6] does not reproduce raw force",
+          "ct_series[7] does not reproduce raw force",
+          "cd_series[7] does not reproduce raw force",
+          "ct_series[8] does not reproduce raw force",
+          "cd_series[8] does not reproduce raw force",
+          "ct_series[9] does not reproduce raw force",
+          "cd_series[9] does not reproduce raw force",
+          "ct_series[10] does not reproduce raw force",
+          "cd_series[10] does not reproduce raw force",
+          "ct_series[11] does not reproduce raw force",
+          "cd_series[11] does not reproduce raw force",
+          "ct_series[12] does not reproduce raw force",
+          "cd_series[12] does not reproduce raw force",
+          "ct_series[13] does not reproduce raw force",
+          "cd_series[13] does not reproduce raw force",
+          "ct_series[14] does not reproduce raw force",
+          "cd_series[14] does not reproduce raw force",
+          "ct_series[15] does not reproduce raw force",
+          "cd_series[15] does not reproduce raw force",
+          "ct_series[16] does not reproduce raw force",
+          "cd_series[16] does not reproduce raw force",
+          "ct_series[17] does not reproduce raw force",
+          "cd_series[17] does not reproduce raw force",
+          "ct_series[18] does not reproduce raw force",
+          "cd_series[18] does not reproduce raw force",
+          "ct_series[19] does not reproduce raw force",
+          "cd_series[19] does not reproduce raw force",
+          "ct_series[20] does not reproduce raw force",
+          "cd_series[20] does not reproduce raw force",
+          "ct_series[21] does not reproduce raw force",
+          "cd_series[21] does not reproduce raw force",
+          "ct_series[22] does not reproduce raw force",
+          "cd_series[22] does not reproduce raw force",
+          "ct_series[23] does not reproduce raw force",
+          "cd_series[23] does not reproduce raw force",
+          "ct_series[24] does not reproduce raw force",
+          "cd_series[24] does not reproduce raw force",
+          "ct_series[25] does not reproduce raw force",
+          "cd_series[25] does not reproduce raw force",
+          "ct_series[26] does not reproduce raw force",
+          "cd_series[26] does not reproduce raw force",
+          "ct_series[27] does not reproduce raw force",
+          "cd_series[27] does not reproduce raw force",
+          "ct_series[28] does not reproduce raw force",
+          "cd_series[28] does not reproduce raw force",
+          "ct_series[29] does not reproduce raw force",
+          "cd_series[29] does not reproduce raw force",
+          "ct_series[30] does not reproduce raw force",
+          "cd_series[30] does not reproduce raw force",
+          "ct_series[31] does not reproduce raw force",
+          "cd_series[31] does not reproduce raw force",
+          "ct_series[32] does not reproduce raw force",
+          "cd_series[32] does not reproduce raw force",
+          "ct_series[33] does not reproduce raw force",
+          "cd_series[33] does not reproduce raw force",
+          "ct_series[34] does not reproduce raw force",
+          "cd_series[34] does not reproduce raw force",
+          "ct_series[35] does not reproduce raw force",
+          "cd_series[35] does not reproduce raw force",
+          "ct_series[36] does not reproduce raw force",
+          "cd_series[36] does not reproduce raw force",
+          "ct_series[37] does not reproduce raw force",
+          "cd_series[37] does not reproduce raw force",
+          "ct_series[38] does not reproduce raw force",
+          "cd_series[38] does not reproduce raw force",
+          "ct_series[39] does not reproduce raw force",
+          "cd_series[39] does not reproduce raw force"
+        ],
+        "name": "dynamic_pressure_wrong",
+        "rejected": true
+      },
+      {
+        "errors": [
+          "C_T/C_D identity is inconsistent with analytic area"
+        ],
+        "name": "ct_over_cd_wrong",
+        "rejected": true
+      }
+    ]
+  },
+  "summary": {
+    "force_invariance_reproduced": true,
+    "max_abs_anchor_error_drift_pp": 146.4725604453124,
+    "max_anchor_error_drift_pp": 146.4725604453124,
+    "max_corrected_invariance_relative_error": 4.2780627500933955e-16,
+    "max_tail_force_relative_error": 2.128459999679082e-16,
+    "min_anchor_error_drift_pp": 78.46398890792625,
+    "mixed_basis_defect_reproduced": true,
+    "n_cases": 4,
+    "n_mixed_basis_cases": 4
+  },
+  "target": {
+    "commit": "ec1555786bf75a95545671999a3b15d2e8aac149",
+    "evidence_path": "docs/suboff_accuracy/X150_x55_normalization_repair.json",
+    "evidence_sha256": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8",
+    "snapshot_path": "docs/suboff_accuracy/X152_target_X150_evidence.json",
+    "source_path": "tools/suboff_accuracy/x150_x55_normalization_repair.py",
+    "source_sha256": "fc7998d12b430d2933f02d500f7b7c7caa574b4a3fa58f6422ce27e7d1233289"
+  }
+}

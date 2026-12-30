@@ -1,0 +1,114 @@
+{
+  "base_commit": "cfabd5d7a4b05ddea2a4d2ece2c272e589efe5d4",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py"
+      ],
+      "exit_code": 0,
+      "name": "pytest_x152",
+      "parsed": {
+        "failed": 0,
+        "passed": 39,
+        "skipped": 0
+      },
+      "stderr": "",
+      "stdout": ".......................................                                  [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n39 passed, 1 warning in 3.86s\n",
+      "wall_s": 5.395937830209732
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py",
+        "tools/suboff_accuracy/x55_test_normalization_provenance.py"
+      ],
+      "exit_code": 0,
+      "name": "pytest_x152_x55",
+      "parsed": {
+        "failed": 0,
+        "passed": 78,
+        "skipped": 0
+      },
+      "stderr": "",
+      "stdout": "........................................................................ [ 92%]\n......                                                                   [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n78 passed, 1 warning in 5.20s\n",
+      "wall_s": 6.903794348239899
+    },
+    {
+      "command": [
+        "python3",
+        "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "evidence_check",
+      "parsed": null,
+      "stderr": "",
+      "stdout": "CHECK PASS\n",
+      "wall_s": 4.0779001377522945
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py",
+        "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py"
+      ],
+      "exit_code": 0,
+      "name": "py_compile",
+      "parsed": null,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.06367706879973412
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "git_diff_check",
+      "parsed": null,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.03394130989909172
+    }
+  ],
+  "disposition": "pending_independent_review",
+  "harness_note": "An initial verification harness replaced the inherited environment and triggered backend-autoload import errors; the final commands were rerun with the inherited environment and PYTHONPATH set explicitly.",
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "verification_wall_s": 16.47525069490075
+  },
+  "schema": "suboff-accuracy/x152-verification/v1",
+  "site_gate": {
+    "all_empty": true,
+    "results": {
+      "docs/suboff_accuracy/X152_claim.md": [],
+      "docs/suboff_accuracy/X152_prereg.json": [],
+      "docs/suboff_accuracy/X152_target_X150_evidence.json": [],
+      "docs/suboff_accuracy/X152_target_code_reproduction.json": [],
+      "docs/suboff_accuracy/X152_x150_mixed_basis_audit.json": [],
+      "docs/suboff_accuracy/X152_x150_mixed_basis_audit.md": [],
+      "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py": [],
+      "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py": []
+    }
+  },
+  "summary": {
+    "all_commands_exit_zero": true,
+    "all_site_scans_empty": true,
+    "physical_accuracy_claimed": false,
+    "stationarity_claimed": false
+  }
+}

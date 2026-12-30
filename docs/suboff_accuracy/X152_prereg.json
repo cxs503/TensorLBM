@@ -1,0 +1,25 @@
+{
+  "lane": "X152",
+  "kind": "audit",
+  "target": "X150",
+  "target_commit": "ec1555786bf75a95545671999a3b15d2e8aac149",
+  "hypothesis": "X150 correctly preserves force while migrating simulated C_T from experimental WSA to analytic area, but it leaves the WSA-basis experimental reference unchanged; therefore its migrated ct_tail_anchor_rel_err_pct is a mixed-basis diagnostic and drifts positive even though a consistent basis conversion leaves the physical relative error invariant.",
+  "predicted_sign": "X150 migrated anchor error minus the correct analytic-basis anchor error is positive for all four cases.",
+  "predicted_magnitude": "The drift is 78.46398890792625 to 146.4725604453124 percentage points; the analytic-basis reference is 0.003145446292654411.",
+  "distinguishing_experiment": "Execute the pinned X150 migrate_case on the four current X48 archives, then convert the frozen WSA reference to analytic basis and recompute the relative error. A correct repair must reproduce the original X48 relative errors within 1e-12 rather than changing them.",
+  "falsification_condition": "The hypothesis is falsified if X150 already converts ct_ref to analytic basis, if all four drifts are <=1e-12 percentage points, or if the corrected relative errors differ from the original X48 values by more than 1e-12 relative error.",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x152_x150_mixed_basis_audit.py --target-commit ec1555786bf75a95545671999a3b15d2e8aac149 --out docs/suboff_accuracy/X152_x150_mixed_basis_audit.json --md-out docs/suboff_accuracy/X152_x150_mixed_basis_audit.md",
+    "python3 -m pytest -q tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py",
+    "python3 tools/suboff_accuracy/x152_x150_mixed_basis_audit.py --check"
+  ],
+  "thresholds": {
+    "basis_drift_detection_pp": 1.0e-9,
+    "corrected_invariance_relative_tolerance": 1.0e-12,
+    "strict_mutation_rejections_minimum": 12,
+    "legal_controls_minimum": 4,
+    "pytest_minimum_passed": 20
+  },
+  "stopping_rule": "Stop after the pinned reproduction, strict validator, mutation/control suite, and one-command check are complete; do not run solver or remote jobs.",
+  "created_at": "2026-12-30T06:07:21Z"
+}
