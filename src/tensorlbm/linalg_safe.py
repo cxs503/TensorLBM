@@ -17,6 +17,7 @@ before conversion so imaginary parts cannot be silently discarded.
 from __future__ import annotations
 
 import math
+from numbers import Real
 
 import numpy as np
 import torch
@@ -40,6 +41,35 @@ def _as_f64_matrix(matrix: np.ndarray, *, square: bool) -> np.ndarray:
     if not np.all(np.isfinite(array)):
         raise ValueError("matrix must contain only finite values")
     return array
+
+
+def _coerce_tolerance(
+    tol: object, *, allow_none: bool, positive: bool
+) -> float | None:
+    """Validate and normalize a public tolerance without silent coercion.
+
+    ``float()`` alone accepts booleans, numeric strings, zero-dimensional
+    arrays, tensor scalars, and arbitrary ``__float__`` objects.  Those values
+    can turn a configuration mistake into a much looser numerical gate, so the
+    public helpers accept only non-boolean real scalars.
+    """
+    if tol is None:
+        if allow_none:
+            return None
+        raise ValueError("tol must be a finite real scalar")
+    if isinstance(tol, (bool, np.bool_)) or not isinstance(tol, Real):
+        raise ValueError("tol must be a finite real scalar")
+    try:
+        value = float(tol)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("tol must be a finite real scalar") from exc
+    if not math.isfinite(value):
+        raise ValueError("tol must be finite")
+    if positive and value <= 0.0:
+        raise ValueError("tol must be finite and positive")
+    if not positive and value < 0.0:
+        raise ValueError("tol must be finite and non-negative")
+    return value
 
 
 def _equilibration_scales(matrix: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -201,9 +231,8 @@ def inverse_f64(matrix: np.ndarray, tol: float = _DEFAULT_TOL) -> np.ndarray:
     matrix = _as_f64_matrix(matrix, square=True)
     if matrix.shape[0] == 0:
         raise ValueError("matrix must be non-empty")
-    tol = float(tol)
-    if not np.isfinite(tol) or tol <= 0.0:
-        raise ValueError("tol must be finite and positive")
+    tol = _coerce_tolerance(tol, allow_none=False, positive=True)
+    assert tol is not None
 
     candidates: list[tuple[str, np.ndarray]] = []
     try:
@@ -256,10 +285,7 @@ def rank_f64(matrix: np.ndarray, tol: float | None = None) -> int:
     absolute singular-value cutoff forwarded to the fallback.
     """
     matrix = _as_f64_matrix(matrix, square=False)
-    if tol is not None:
-        tol = float(tol)
-        if not np.isfinite(tol) or tol < 0.0:
-            raise ValueError("tol must be finite and non-negative")
+    tol = _coerce_tolerance(tol, allow_none=True, positive=False)
     try:
         return int(torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64), tol=tol))
     except Exception:  # pragma: no cover - depends on the installed wheel

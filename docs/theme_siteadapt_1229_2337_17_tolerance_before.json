@@ -1,0 +1,636 @@
+{
+  "schema": "theme-siteadapt-1229-2337-17-tolerance-v1",
+  "summary": {
+    "invalid_cases": 48,
+    "invalid_rejected_with_value_error": 13,
+    "invalid_rejected_without_warnings": 13,
+    "valid_inverse_cases": 6,
+    "valid_inverse_bitwise_equal": true,
+    "valid_rank_cases": 8,
+    "valid_rank_passed": true,
+    "no_lapack_passed": true,
+    "counterexamples_blocked": false,
+    "passed": false
+  },
+  "invalid": [
+    {
+      "api": "inverse_f64",
+      "case": "python_true",
+      "value_type": "bool",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "python_false",
+      "value_type": "bool",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and positive",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "numpy_true",
+      "value_type": "bool",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "numpy_false",
+      "value_type": "bool",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and positive",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "numeric_string",
+      "value_type": "str",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "bytes",
+      "value_type": "bytes",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "nan_string",
+      "value_type": "str",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and positive",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "python_complex",
+      "value_type": "complex",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'complex'",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "numpy_complex",
+      "value_type": "complex128",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 1
+    },
+    {
+      "api": "inverse_f64",
+      "case": "zero_dimensional_array",
+      "value_type": "ndarray",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "one_dimensional_array",
+      "value_type": "ndarray",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "only 0-dimensional arrays can be converted to Python scalars",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "torch_scalar_tensor",
+      "value_type": "Tensor",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "list",
+      "value_type": "list",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'list'",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "tuple",
+      "value_type": "tuple",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'tuple'",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "mapping",
+      "value_type": "dict",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'dict'",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "bare_object",
+      "value_type": "object",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'object'",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "float_like_object",
+      "value_type": "FloatLike",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "decimal",
+      "value_type": "Decimal",
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          1.0
+        ]
+      ],
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "overflowing_integer",
+      "value_type": "int",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "OverflowError",
+      "message": "int too large to convert to float",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "nan",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and positive",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "positive_infinity",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and positive",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "negative_infinity",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and positive",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "negative_value",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and positive",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "zero",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and positive",
+      "warning_count": 0
+    },
+    {
+      "api": "inverse_f64",
+      "case": "none",
+      "value_type": "NoneType",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'NoneType'",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "python_true",
+      "value_type": "bool",
+      "outcome": "ACCEPTED",
+      "value": 0,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "python_false",
+      "value_type": "bool",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "numpy_true",
+      "value_type": "bool",
+      "outcome": "ACCEPTED",
+      "value": 0,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "numpy_false",
+      "value_type": "bool",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "numeric_string",
+      "value_type": "str",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "bytes",
+      "value_type": "bytes",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "nan_string",
+      "value_type": "str",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and non-negative",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "python_complex",
+      "value_type": "complex",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'complex'",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "numpy_complex",
+      "value_type": "complex128",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 1
+    },
+    {
+      "api": "rank_f64",
+      "case": "zero_dimensional_array",
+      "value_type": "ndarray",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "one_dimensional_array",
+      "value_type": "ndarray",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "only 0-dimensional arrays can be converted to Python scalars",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "torch_scalar_tensor",
+      "value_type": "Tensor",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "list",
+      "value_type": "list",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'list'",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "tuple",
+      "value_type": "tuple",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'tuple'",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "mapping",
+      "value_type": "dict",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'dict'",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "bare_object",
+      "value_type": "object",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "TypeError",
+      "message": "float() argument must be a string or a real number, not 'object'",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "float_like_object",
+      "value_type": "FloatLike",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "decimal",
+      "value_type": "Decimal",
+      "outcome": "ACCEPTED",
+      "value": 2,
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "overflowing_integer",
+      "value_type": "int",
+      "outcome": "REJECTED_OTHER",
+      "exception_type": "OverflowError",
+      "message": "int too large to convert to float",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "nan",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and non-negative",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "positive_infinity",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and non-negative",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "negative_infinity",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and non-negative",
+      "warning_count": 0
+    },
+    {
+      "api": "rank_f64",
+      "case": "negative_value",
+      "value_type": "float",
+      "outcome": "REJECTED_VALUEERROR",
+      "exception_type": "ValueError",
+      "message": "tol must be finite and non-negative",
+      "warning_count": 0
+    }
+  ],
+  "valid": {
+    "inverse": {
+      "count": 6,
+      "rows": [
+        {
+          "case": "python_float",
+          "value_type": "float",
+          "bitwise_equal": true
+        },
+        {
+          "case": "python_integer",
+          "value_type": "int",
+          "bitwise_equal": true
+        },
+        {
+          "case": "numpy_float64",
+          "value_type": "float64",
+          "bitwise_equal": true
+        },
+        {
+          "case": "numpy_float32",
+          "value_type": "float32",
+          "bitwise_equal": true
+        },
+        {
+          "case": "numpy_integer",
+          "value_type": "int64",
+          "bitwise_equal": true
+        },
+        {
+          "case": "fraction",
+          "value_type": "Fraction",
+          "bitwise_equal": true
+        }
+      ]
+    },
+    "rank": {
+      "count": 8,
+      "rows": [
+        {
+          "case": "none",
+          "value_type": "NoneType",
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "case": "python_zero_float",
+          "value_type": "float",
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "case": "python_zero_integer",
+          "value_type": "int",
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "case": "python_float",
+          "value_type": "float",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "case": "numpy_float64",
+          "value_type": "float64",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "case": "numpy_float32",
+          "value_type": "float32",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "case": "numpy_integer",
+          "value_type": "int64",
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "case": "fraction_zero",
+          "value_type": "Fraction",
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "no_lapack": {
+    "inverse_bitwise_equal": true,
+    "rank_equal": true,
+    "rank": 1
+  },
+  "counterexamples": {
+    "garbage_inverse_with_boolean_tolerance": {
+      "outcome": "ACCEPTED",
+      "value": [
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.5
+        ]
+      ],
+      "warning_count": 0,
+      "residual_if_accepted": 0.5
+    },
+    "rank_false_pass_with_boolean_tolerance": {
+      "outcome": "ACCEPTED",
+      "value": 0,
+      "warning_count": 0,
+      "expected_rank": 2
+    }
+  }
+}
