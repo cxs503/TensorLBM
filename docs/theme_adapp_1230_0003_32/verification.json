@@ -1,0 +1,63 @@
+{
+  "local_suites": [
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_theme_adapp_1230_0003_32_stream_cache_immutable.py --disable-warnings --maxfail=1",
+      "exit_code": 0,
+      "failed": 0,
+      "log_sha256": "2d62959048442fff961d5eb646c12d1500ad5109666234b9d3ca0d20bcbdfbe9",
+      "name": "new_contract",
+      "passed": 33,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_gemm_step.py tests/test_differentiable_step_equivalence.py --disable-warnings --maxfail=1",
+      "exit_code": 0,
+      "failed": 0,
+      "log_sha256": "7be1d3f5172bd99f72247b2a65d4561f9528188e330012bc959406321ef55c13",
+      "name": "gemm_equivalence",
+      "passed": 41,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_suboff_ad.py tests/test_mixed_ad.py --disable-warnings --maxfail=1",
+      "exit_code": 0,
+      "failed": 0,
+      "log_sha256": "b26ab4a5f31ad17864fed679556f7b7793ad39405447043dbe51c622db31b417",
+      "name": "suboff_mixed_ad",
+      "passed": 10,
+      "skipped": 0
+    }
+  ],
+  "notes": [
+    "A local repeat of the stream suite was intercepted by the compute guard before execution; the same command was then run through the queue.",
+    "The queued repeat log reports 71 passed, 1 warning and rc 0."
+  ],
+  "one_shot": {
+    "all_pass": true,
+    "fd_cases": 3,
+    "fd_cases_passed": 3,
+    "gemm_integration_pass": true,
+    "max_fd_relative_error": 7.778497281296751e-11,
+    "mutations": 6,
+    "mutations_passed": 6,
+    "valid_cases": 12,
+    "valid_cases_passed": 12
+  },
+  "queued_repeat_suite": {
+    "exit_code": 0,
+    "failed": 0,
+    "log_sha256": "4624485ce9099e1f2c42e79971b54a21e73272b9dd3f62faa2338663689b76ae",
+    "name": "stream_cache_and_autograd",
+    "passed": 71,
+    "reported_test_wall_s": 65.2,
+    "skipped": 0
+  },
+  "schema": "tensorlbm.stream-cache-immutable-verification/1",
+  "site_gate": {
+    "docs/theme_adapp_1230_0003_32/report.md": [],
+    "docs/theme_adapp_1230_0003_32/results.json": [],
+    "src/tensorlbm/_lattice3d_primitives.py": [],
+    "tests/test_theme_adapp_1230_0003_32_stream_cache_immutable.py": [],
+    "tools/theme_adapp_1230_0003_32_stream_cache_immutable.py": []
+  }
+}
