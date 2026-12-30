@@ -1,0 +1,51 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x196.report_receipt.v1",
+  "created_at": "2026-12-30T13:59:07.294688+00:00",
+  "title": "DONE — X196 finds 12/12 X194 prereg semantic false accepts; strict binding rejects 12/12",
+  "mission_id": 36780,
+  "http_status": 200,
+  "report_id": 40334,
+  "ok": true,
+  "readback": {
+    "ok": true,
+    "record_missing": false,
+    "checks": [
+      {
+        "field": "title",
+        "ok": true,
+        "expected_digest": "2ffac770f21ef8c27cdd9f609be59a4cd0a976cb5fb9ab63942111558c76a493",
+        "observed_digest": "2ffac770f21ef8c27cdd9f609be59a4cd0a976cb5fb9ab63942111558c76a493"
+      },
+      {
+        "field": "mission_id",
+        "ok": true,
+        "expected_digest": "366d185674777862598df421372579c733b5f17a34d0d7ec23db975eb0ca298a",
+        "observed_digest": "366d185674777862598df421372579c733b5f17a34d0d7ec23db975eb0ca298a"
+      },
+      {
+        "field": "markdown",
+        "ok": true,
+        "expected_digest": "d923962c15050567f1b7a13fc8cdc4b4d2d4930bb5a68c6ecb4b375b9a253f78",
+        "observed_digest": "d923962c15050567f1b7a13fc8cdc4b4d2d4930bb5a68c6ecb4b375b9a253f78"
+      },
+      {
+        "field": "figure_metadata",
+        "ok": true,
+        "expected_digest": "282a512e11bdc6e261cb2c3df7372fdd087fded35686a21a509817a8e311cc7b",
+        "observed_digest": "282a512e11bdc6e261cb2c3df7372fdd087fded35686a21a509817a8e311cc7b"
+      }
+    ],
+    "checked_fields": [
+      "title",
+      "mission_id",
+      "markdown",
+      "figure_metadata"
+    ],
+    "figure_payload": "not_exposed_by_detail_endpoint"
+  },
+  "markdown_sha256": "db2e3cf65b03d48fe915ea4f70b2b0de490c7184d85395044506af7f2e269725",
+  "figures_sha256": "282a512e11bdc6e261cb2c3df7372fdd087fded35686a21a509817a8e311cc7b",
+  "report_status": "published",
+  "report_created_at": "2026-12-30T13:59:06.715398+00:00",
+  "site_gate": []
+}

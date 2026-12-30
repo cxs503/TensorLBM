@@ -1,0 +1,31 @@
+{
+  "lane": "X196",
+  "task_key": "theme-suboff-1230-1325-96",
+  "kind": "audit",
+  "target": "X194 strict prereg-semantic validation layer (commit 7628b6f94)",
+  "hypothesis": "X194 strict_validate 只绑定 X191 预注册的 lane/kind/target、非空文本/列表/字典与 UTC 顺序，仍会接受语义相反或数值/键集/时间身份被篡改但非空的预注册；新增精确语义绑定后可拒绝全部 12 类预声明变异。",
+  "predicted_sign": "X194 strict_accepted=True；X196 strict_accepted=False；canonical 与 4 类语义保持控件两者均接受。",
+  "predicted_magnitude": {
+    "predeclared_mutations": 12,
+    "x194_false_accepts": "12/12",
+    "x196_false_accepts": "0/12",
+    "legal_controls": "4/4",
+    "independent_hash_max_abs_difference": 0.0,
+    "pytest_min_passed": 24
+  },
+  "distinguishing_experiment": "对 X191 prereg 逐项实施 12 类单概念语义变异（假设、预测符号、预测量叶值/嵌套容差/额外键、区分实验、证伪条件条目/删短、计划条目/删短、作用域、预注册时间），仅刷新 prereg.sha256 与 canonical_sha256；分别调用 X194 strict_validate 与 X196 精确语义门。合法控件只改变字典顺序或 JSON 序列化，不改变解析后的语义对象。",
+  "falsification_condition": [
+    "X194 拒绝任一预声明语义变异",
+    "X196 接受任一预声明语义变异",
+    "X196 拒绝 canonical 或任一语义保持合法控件",
+    "独立哈希/摘要复算最大差不为 0"
+  ],
+  "planned_runs": [
+    "x196_x194_semantic_mutation_campaign",
+    "x196_exact_prereg_binding_controls",
+    "x196_independent_hash_recompute",
+    "x196_pytest_and_check"
+  ],
+  "created_at": "2026-12-30T13:43:10.383596+00:00",
+  "scope": "container-local static/algebraic evidence audit only; no solver steps, no C_T, no remote or GPU jobs"
+}

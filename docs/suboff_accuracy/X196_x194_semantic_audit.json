@@ -1,0 +1,326 @@
+{
+  "schema": "suboff-accuracy/x196-x194-semantic-audit/v1",
+  "created_at": "2026-12-30T13:53:42.013831+00:00",
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "C_T": null,
+    "C_T_ref": null,
+    "rel_err": null,
+    "stationarity": "not_applicable_evidence_audit"
+  },
+  "target": {
+    "reviewed_commit": "7628b6f942ff3162a088e460f2670b983cf50776",
+    "audit_tool_path": "tools/suboff_accuracy/x196_x194_semantic_audit.py",
+    "audit_tool_sha256": "cf4946175e1958a30f10fc43a73eaa53b5ede57b24a6fe329f3b04b357bf4859",
+    "audit_prereg_path": "docs/suboff_accuracy/X196_prereg.json",
+    "audit_prereg_sha256": "37c81c0987ec72085f9477b6a4240944658b724cf932e62ea43affdd0e703f01",
+    "x194_tool_path": "tools/suboff_accuracy/x194_x191_prereg_audit.py",
+    "x194_tool_sha256": "e9b684d8166887b7d7446531a5847a29af19202a65fe5e41162411617e8e4d1d",
+    "x194_evidence_path": "docs/suboff_accuracy/X194_x191_prereg_audit.json",
+    "x194_evidence_sha256": "cbd889de7a6e50af8bed38b59a2a327ecd9ece90418e879c8cef634e05aeede4",
+    "x191_tool_path": "tools/suboff_accuracy/x191_free_slip_contract.py",
+    "x191_tool_sha256": "5c1cce4f71cba7d6aab031d7bc124827174f93c37561808c6dd07fc909d2682d",
+    "x191_evidence_path": "docs/suboff_accuracy/X191_free_slip_contract.json",
+    "x191_evidence_sha256": "f57e14d198365bb2ad773d5ee81d0d5b7bba011bae7d768fe94239352ebca64f",
+    "x191_prereg_path": "docs/suboff_accuracy/X191_prereg.json",
+    "x191_prereg_sha256": "d447fd29807826084f22449cd33d0fad3ec806d13fff29686343860517f92d8f"
+  },
+  "method": {
+    "target_gate": "X194 strict_validate",
+    "mutation_hash_refresh": [
+      "prereg.sha256",
+      "canonical_sha256"
+    ],
+    "memoized_target_components": [
+      "operator_matrix",
+      "wrapper_probe",
+      "wrong_operator_controls",
+      "source_hashes"
+    ],
+    "cache_rationale": "deterministic X191 subroutines are computed once per campaign; X194 validation logic is unchanged",
+    "strict_additions": [
+      "exact parsed-object equality with the frozen X191 prereg",
+      "dictionary key-set, list-length, leaf-value and timestamp identity binding",
+      "frozen X191/X194 artifact hash cross-check",
+      "JSON serialization and dictionary-order controls remain legal"
+    ]
+  },
+  "independent_recompute": {
+    "recomputed_summary": {
+      "mutations_total": 12,
+      "target_false_accepts": 12,
+      "strict_false_accepts": 0,
+      "legal_controls_total": 4,
+      "legal_controls_accepted": 4,
+      "independent_cases": 24,
+      "independent_exact": 24,
+      "independent_max_abs_difference": 0.0
+    },
+    "stored_summary": {
+      "mutations_total": 12,
+      "target_false_accepts": 12,
+      "strict_false_accepts": 0,
+      "legal_controls_total": 4,
+      "legal_controls_accepted": 4,
+      "independent_cases": 24,
+      "independent_exact": 24,
+      "independent_max_abs_difference": 0.0
+    },
+    "absolute_differences": {
+      "mutations_total": 0.0,
+      "target_false_accepts": 0.0,
+      "strict_false_accepts": 0.0,
+      "legal_controls_total": 0.0,
+      "legal_controls_accepted": 0.0,
+      "independent_cases": 0.0,
+      "independent_exact": 0.0,
+      "independent_max_abs_difference": 0.0
+    },
+    "max_abs_difference": 0.0,
+    "x194_validate_payload": {
+      "max_recomputation_difference": 0.0,
+      "target_false_accepts": 12,
+      "strict_false_accepts": 0,
+      "legal_controls_accepted": 4,
+      "independent_exact": 24
+    },
+    "frozen_target_hashes": {
+      "hashes": {
+        "x194_tool_sha256": "e9b684d8166887b7d7446531a5847a29af19202a65fe5e41162411617e8e4d1d",
+        "x194_evidence_sha256": "cbd889de7a6e50af8bed38b59a2a327ecd9ece90418e879c8cef634e05aeede4",
+        "x191_tool_sha256": "5c1cce4f71cba7d6aab031d7bc124827174f93c37561808c6dd07fc909d2682d",
+        "x191_evidence_sha256": "f57e14d198365bb2ad773d5ee81d0d5b7bba011bae7d768fe94239352ebca64f",
+        "x191_prereg_sha256": "d447fd29807826084f22449cd33d0fad3ec806d13fff29686343860517f92d8f"
+      },
+      "checks": {
+        "x191_tool": true,
+        "x191_evidence": true,
+        "x191_prereg": true,
+        "x191_payload_prereg": true
+      },
+      "all_match": true
+    }
+  },
+  "mutation_campaign": [
+    {
+      "id": "prereg_hypothesis_contradicted",
+      "field": "hypothesis",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.hypothesis: value mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_predicted_sign_reversed",
+      "field": "predicted_sign",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.predicted_sign: value mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_predicted_magnitude_leaf_changed",
+      "field": "predicted_magnitude.production_equivalence_cases",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.predicted_magnitude.production_equivalence_cases: value mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_predicted_magnitude_tolerance_changed",
+      "field": "predicted_magnitude.invariant_tolerance.float64",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.predicted_magnitude.invariant_tolerance.float64: value mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_predicted_magnitude_extra_key",
+      "field": "predicted_magnitude.unregistered_acceptance",
+      "kind": "add_key",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.predicted_magnitude: key set mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_distinguishing_experiment_replaced",
+      "field": "distinguishing_experiment",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.distinguishing_experiment: value mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_falsification_condition_item_changed",
+      "field": "falsification_condition[0]",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.falsification_condition[0]: value mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_falsification_condition_shortened",
+      "field": "falsification_condition",
+      "kind": "shorten",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.falsification_condition: list length mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_planned_runs_item_changed",
+      "field": "planned_runs[0]",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.planned_runs[0]: value mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_planned_runs_shortened",
+      "field": "planned_runs",
+      "kind": "shorten",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.planned_runs: list length mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_scope_replaced",
+      "field": "scope",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.scope: value mismatch",
+      "strict_result": null
+    },
+    {
+      "id": "prereg_created_at_backdated",
+      "field": "created_at",
+      "kind": "replace",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.created_at: value mismatch",
+      "strict_result": null
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "canonical",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": true,
+      "strict_error": null,
+      "strict_result": {
+        "target_accepted": true,
+        "exact_semantic_match": true,
+        "prereg_sha256": "d447fd29807826084f22449cd33d0fad3ec806d13fff29686343860517f92d8f"
+      }
+    },
+    {
+      "id": "deep_copy",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": true,
+      "strict_error": null,
+      "strict_result": {
+        "target_accepted": true,
+        "exact_semantic_match": true,
+        "prereg_sha256": "d447fd29807826084f22449cd33d0fad3ec806d13fff29686343860517f92d8f"
+      }
+    },
+    {
+      "id": "json_roundtrip",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": true,
+      "strict_error": null,
+      "strict_result": {
+        "target_accepted": true,
+        "exact_semantic_match": true,
+        "prereg_sha256": "d447fd29807826084f22449cd33d0fad3ec806d13fff29686343860517f92d8f"
+      }
+    },
+    {
+      "id": "reversed_dict_order",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": true,
+      "strict_error": null,
+      "strict_result": {
+        "target_accepted": true,
+        "exact_semantic_match": true,
+        "prereg_sha256": "71ab6d0714e60fac3eb73c468fa7de851b6bdf5fbe949dc73591208cd739b5d5"
+      }
+    }
+  ],
+  "summary": {
+    "mutations_total": 12,
+    "x194_false_accepts": 12,
+    "x196_false_accepts": 0,
+    "legal_controls_total": 4,
+    "legal_controls_accepted": 4,
+    "independent_hash_max_abs_difference": 0.0,
+    "x194_summary_max_abs_difference": 0.0
+  },
+  "findings": [
+    {
+      "id": "X196-F1",
+      "severity": "HIGH",
+      "scope": "prereg narrative semantics",
+      "finding": "X194 accepts contradictory non-empty hypothesis, predicted sign, distinguishing experiment and scope text.",
+      "evidence": "4/4 narrative semantic mutations accepted by X194."
+    },
+    {
+      "id": "X196-F2",
+      "severity": "HIGH",
+      "scope": "prereg predicted magnitude",
+      "finding": "X194 accepts changed predicted-magnitude leaves, relaxed tolerances and unregistered keys.",
+      "evidence": "3/3 predicted-magnitude semantic mutations accepted by X194."
+    },
+    {
+      "id": "X196-F3",
+      "severity": "HIGH",
+      "scope": "prereg falsification and plan",
+      "finding": "X194 accepts replaced or shortened falsification conditions and planned runs.",
+      "evidence": "4/4 falsification/plan semantic mutations accepted by X194."
+    },
+    {
+      "id": "X196-F4",
+      "severity": "HIGH",
+      "scope": "prereg time identity",
+      "finding": "X194 accepts a backdated prereg timestamp when evidence remains later, so ordering alone does not bind the frozen prediction time.",
+      "evidence": "1/1 prereg timestamp identity mutation accepted by X194."
+    },
+    {
+      "id": "X196-F5",
+      "severity": "INFO",
+      "scope": "strict repair",
+      "finding": "Exact parsed-object binding rejects all predeclared semantic mutations while preserving serialization controls.",
+      "evidence": "X196 rejected 12/12 mutations and accepted 4/4 legal controls."
+    }
+  ],
+  "canonical_sha256": "abfd779f2c4a9e216001bf25552d80893198d7c82268fb79e444686a96e7f699"
+}
