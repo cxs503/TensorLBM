@@ -1,0 +1,151 @@
+{
+  "task_key": "theme-adapp-1230-0711-08",
+  "audited_source_commit": "234ce825050edd908c314085748547686044881c",
+  "summary": {
+    "cases_total": 7,
+    "cases_strict_accepted": 7,
+    "real_strict_accepted": true,
+    "real_legacy_accepted": true,
+    "controls_total": 4,
+    "controls_strict_accepted": 4,
+    "mutations_total": 20,
+    "mutations_legacy_false_accepts": 20,
+    "mutations_legacy_crashes": 0,
+    "mutations_strict_rejected": 20
+  },
+  "recomputation": {
+    "max_absolute_difference": 0.0,
+    "tolerance": 1e-12
+  },
+  "commands": [
+    {
+      "name": "collector",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 tools/theme_adapp_1230_0711_08_ad_fd_evidence_audit.py --collect --output docs/theme_adapp_1230_0711_08/evidence.json --report docs/theme_adapp_1230_0711_08/REPORT.md",
+      "returncode": 0,
+      "log": "docs/theme_adapp_1230_0711_08/collector.txt"
+    },
+    {
+      "name": "strict_check",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 tools/theme_adapp_1230_0711_08_ad_fd_evidence_audit.py --check docs/theme_adapp_1230_0711_08/evidence.json",
+      "returncode": 0,
+      "log": "docs/theme_adapp_1230_0711_08/check.txt"
+    },
+    {
+      "name": "pytest_new",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_adapp_1230_0711_08_ad_fd_evidence_audit.py",
+      "returncode": 0,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "log": "docs/theme_adapp_1230_0711_08/pytest_new.txt"
+    },
+    {
+      "name": "pytest_related",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_adapp_1230_0625_85_ad_fd_harness.py",
+      "returncode": 0,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "log": "docs/theme_adapp_1230_0711_08/pytest_related.txt"
+    },
+    {
+      "name": "ruff",
+      "command": "ruff check tools/theme_adapp_1230_0711_08_ad_fd_evidence_audit.py tests/test_theme_adapp_1230_0711_08_ad_fd_evidence_audit.py",
+      "returncode": 0,
+      "log": "docs/theme_adapp_1230_0711_08/ruff.txt"
+    }
+  ],
+  "artifacts": {
+    "tools/theme_adapp_1230_0711_08_ad_fd_evidence_audit.py": {
+      "sha256": "0bdb23a9230a8431b2f258c82d21ad53924d80614d3c032abcef63f44a60fb2c",
+      "size_bytes": 36398,
+      "site_gate": []
+    },
+    "tests/test_theme_adapp_1230_0711_08_ad_fd_evidence_audit.py": {
+      "sha256": "9dfb0d5d0f8d69179251529708e8b6ee0f0efb24d13f0903b089d28b24e1f938",
+      "size_bytes": 10350,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/REPORT.md": {
+      "sha256": "eb6a52e2d7d0a95b31f0842b258c00f37c455b93b75f607c7b4fe76ce734da50",
+      "size_bytes": 7051,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/check.rc": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/check.txt": {
+      "sha256": "8675e551eb8274b145c1026c4efd7100696684d89b9a0a40a022930ee402b646",
+      "size_bytes": 101,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/collector.rc": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/collector.txt": {
+      "sha256": "1b29cadc048ed25e87458291340ef56a789b3cd9095f737dd1e15b479ab70141",
+      "size_bytes": 477,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/evidence.json": {
+      "sha256": "9884dcc228e6457f429d0fcda12a64ca6bc3f24fc9f33619e37dafbf4edb180c",
+      "size_bytes": 52816,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/pytest_new.rc": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/pytest_new.txt": {
+      "sha256": "80dfd682f9fcea861bd9a2e8f413a62101aaa19ce5b5d702f87079e64a57ec44",
+      "size_bytes": 828,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/pytest_related.rc": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/pytest_related.txt": {
+      "sha256": "a5e4ec12f32891e22df6a0b7912f18774b045391ff240fa6ccbe7bcccbf78014",
+      "size_bytes": 828,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/ruff.rc": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "site_gate": []
+    },
+    "docs/theme_adapp_1230_0711_08/ruff.txt": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "size_bytes": 19,
+      "site_gate": []
+    }
+  },
+  "site_gate_all_empty": true,
+  "independence_limitations": "The executor implemented and ran the audit; no separate reviewer or cross-model reproduction was available.",
+  "not_run": [
+    "production-resolution SUBOFF",
+    "experimental drag comparison",
+    "GPU execution",
+    "remote compute",
+    "long-horizon gradient stability"
+  ],
+  "resource_usage": {
+    "wall_seconds_approx": 465,
+    "tool_calls_approx": 60,
+    "remote_jobs": []
+  },
+  "progress_report": {
+    "id": 40125,
+    "status": 200,
+    "title": "DONE — implementation complete, pending independent verification — AD/FD gate: 20/20 mutations rejected, 53 tests"
+  }
+}
