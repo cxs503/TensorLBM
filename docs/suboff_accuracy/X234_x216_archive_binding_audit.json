@@ -1,0 +1,353 @@
+{
+  "canonical_archives": [
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "run_id": "S0-A1-G0",
+      "sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "x216_accepted": true,
+      "x234_accepted": true
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "run_id": "S0-A1",
+      "sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "x216_accepted": true,
+      "x234_accepted": true
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "run_id": "S0-A3",
+      "sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "x216_accepted": true,
+      "x234_accepted": true
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "run_id": "S0-A5",
+      "sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "x216_accepted": true,
+      "x234_accepted": true
+    }
+  ],
+  "disposition": "REQUEST_CHANGES",
+  "findings": [
+    {
+      "evidence": {
+        "affected_scope": "any semantically valid JSON archive passed to strict_validate_archive",
+        "false_accepts": 12,
+        "mutations": [
+          "run_id_alias",
+          "total_steps_decrement",
+          "warmup_window_alias",
+          "grid_shape_alias",
+          "lattice_speed_alias",
+          "ct_sample_alias",
+          "extra_benchmark_meta_key",
+          "extra_configuration_key",
+          "extra_history_row_key",
+          "result_ct_alias",
+          "schema_alias",
+          "y_plus_history_alias"
+        ]
+      },
+      "id": "X234-F1",
+      "severity": "high",
+      "title": "X216 strict archive validation is not bound to frozen archive identity"
+    },
+    {
+      "evidence": {
+        "canonical_archives": 4,
+        "categories": [
+          "auxiliary_history",
+          "derived_result",
+          "document_identity",
+          "force_history",
+          "identity",
+          "physics_metadata",
+          "run_metadata",
+          "unbound_metadata"
+        ]
+      },
+      "id": "X234-F2",
+      "severity": "high",
+      "title": "Run identity, physics metadata, force samples, and derived results can all change without rejection"
+    },
+    {
+      "evidence": {
+        "direct_call_false_accepts": 12,
+        "note": "the public archive validator checks syntax and semantics but not membership in the frozen set"
+      },
+      "id": "X234-F3",
+      "severity": "medium",
+      "title": "X216 canonical bundle checks do not protect direct strict_validate_archive callers"
+    }
+  ],
+  "limitations": [
+    "Static evidence-gate audit only; no flow-solver step or physical C_T accuracy claim.",
+    "Mutated archives are constructed serialization controls, not solver runs.",
+    "The four canonical archives remain the only accepted byte sequences.",
+    "Future stationarity after extension is not predicted.",
+    "Independent different-model review remains required."
+  ],
+  "mutations": [
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "identity",
+      "mutated_sha256": "f36c0fe3b59bb14b717884f3adc010696bb9a77136e971a7a672fad6a44f51e4",
+      "mutation": "run_id_alias",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: f36c0fe3b59bb14b717884f3adc010696bb9a77136e971a7a672fad6a44f51e4"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0-copy",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "run_metadata",
+      "mutated_sha256": "9197e6ee565b4fac3f19ebb07894c127cc051b9ba445fdf400d606b9e6e7b7bd",
+      "mutation": "total_steps_decrement",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: 9197e6ee565b4fac3f19ebb07894c127cc051b9ba445fdf400d606b9e6e7b7bd"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1199
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "run_metadata",
+      "mutated_sha256": "7079266547c7f4573f25b2b8231bb4ad155a5181fadbed0ffb66831985b5e5e6",
+      "mutation": "warmup_window_alias",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: 7079266547c7f4573f25b2b8231bb4ad155a5181fadbed0ffb66831985b5e5e6"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "physics_metadata",
+      "mutated_sha256": "a8eaf9d787e77ff6b85eaba33958e32691d86f78795723220a4d041eb6683864",
+      "mutation": "grid_shape_alias",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: a8eaf9d787e77ff6b85eaba33958e32691d86f78795723220a4d041eb6683864"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "physics_metadata",
+      "mutated_sha256": "6eb8fdb5166fe9e149b5076bd0727d612d068d0b09a087add32c7ab45f100be4",
+      "mutation": "lattice_speed_alias",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: 6eb8fdb5166fe9e149b5076bd0727d612d068d0b09a087add32c7ab45f100be4"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "force_history",
+      "mutated_sha256": "a4cde9a96e6d6f48951186c5e42b9a14589df557d3cf54cf21d4435663005c6a",
+      "mutation": "ct_sample_alias",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: a4cde9a96e6d6f48951186c5e42b9a14589df557d3cf54cf21d4435663005c6a"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "unbound_metadata",
+      "mutated_sha256": "27509b17b638d8c81b3fb0947186fc554b65130c32271e4cb3dfff9dde539028",
+      "mutation": "extra_benchmark_meta_key",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: 27509b17b638d8c81b3fb0947186fc554b65130c32271e4cb3dfff9dde539028"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "unbound_metadata",
+      "mutated_sha256": "16bd3b5c82393a7918cedf4829f70c8e4bffd4e558955e8600f75c522f727ec5",
+      "mutation": "extra_configuration_key",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: 16bd3b5c82393a7918cedf4829f70c8e4bffd4e558955e8600f75c522f727ec5"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "unbound_metadata",
+      "mutated_sha256": "67764432831634f89b2af6696ab4c7845e7055b928796850dc76514c4b82fed8",
+      "mutation": "extra_history_row_key",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: 67764432831634f89b2af6696ab4c7845e7055b928796850dc76514c4b82fed8"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "derived_result",
+      "mutated_sha256": "ac0c9aa902bb42321656398d957d173f52d5d3151c2392e4c3f98f326679efbd",
+      "mutation": "result_ct_alias",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: ac0c9aa902bb42321656398d957d173f52d5d3151c2392e4c3f98f326679efbd"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "document_identity",
+      "mutated_sha256": "8c38e0bba978c36f11f65a92e9276070f751152d3e7b0d6245f5258c8dcbe469",
+      "mutation": "schema_alias",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: 8c38e0bba978c36f11f65a92e9276070f751152d3e7b0d6245f5258c8dcbe469"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    },
+    {
+      "canonical_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "category": "auxiliary_history",
+      "mutated_sha256": "bc4a39421c52cab64576c01180b839600b0319b68392aef32c8e51cf73390206",
+      "mutation": "y_plus_history_alias",
+      "strict_errors": [
+        "archive sha256 is not one of the four frozen sources: bc4a39421c52cab64576c01180b839600b0319b68392aef32c8e51cf73390206"
+      ],
+      "strict_x234_rejected": true,
+      "target_x216": {
+        "errors": [],
+        "outcome": "false_accept"
+      },
+      "x208_semantic_loader": {
+        "accepted": true,
+        "run_id": "S0-A1-G0",
+        "samples": 1200
+      }
+    }
+  ],
+  "prereg": {
+    "path": "docs/suboff_accuracy/X234_prereg.json",
+    "sha256": "266e2a56f8f0500308aa9b7d89b39b24f6226182537bc69001314666cb3d87a2"
+  },
+  "schema": "suboff-accuracy/x234/x216-archive-binding-audit/v1",
+  "scope": {
+    "canonical_archives": 4,
+    "predeclared_mutations": 12,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "summary": {
+    "all_predictions_reproduced": true,
+    "canonical_archives_accepted": 4,
+    "x208_semantic_loader_accepts": 12,
+    "x216_false_accepts": 12,
+    "x234_mutations_rejected": 12
+  },
+  "target": {
+    "commit": "08d9f8e0ecbb56e9b49fb50751166324e7cf98bd",
+    "dependency_path": "tools/suboff_accuracy/x208_archive_stationarity_audit.py",
+    "dependency_sha256": "86f3b9db8d8c41fdb92d6d4dc980bb68f68925469e2219eca3ca2bff52cd5a2f",
+    "json_path": "docs/suboff_accuracy/X216_x208_residual_audit.json",
+    "json_sha256": "5acfaaabf5862ce98858e893e45326bc9feb976b3b7453d9f1838e08919a5cca",
+    "markdown_path": "docs/suboff_accuracy/X216_x208_residual_audit.md",
+    "markdown_sha256": "c3a98d66e411e8061647efd31e8849520b423b3080d86bb1bb558b1f47823502",
+    "source_path": "tools/suboff_accuracy/x216_x208_residual_audit.py",
+    "source_sha256": "5b7a6f163e1f70b059e7b5b80d2adecc28cd78689503fb46d598ed8b5c64cd5e",
+    "test_path": "tools/suboff_accuracy/x216_test_x208_residual_audit.py",
+    "test_sha256": "842b1737613253ac70ffb78a4d910bfb98616f86b6baf03dacd261744376dfa9"
+  }
+}
