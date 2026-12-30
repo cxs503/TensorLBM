@@ -1,0 +1,6703 @@
+{
+  "lane": "X233",
+  "target_commit": "0726065b7534e91d64a4ca820112fec308e98cb8",
+  "prereg_created_at": "2026-12-30T18:51:04.013066+00:00",
+  "scope": "deterministic local stationarity-contract audit",
+  "target_source_sha256": {
+    "tools/suboff_accuracy/x226_x221_input_ratio_audit.py": "63be7df60da06a1877a5797913711261b05da25f837f3bfafe80a8a4420912d7",
+    "tools/suboff_accuracy/x226_test_x221_input_ratio_audit.py": "eb30c77b64fd2603dd6f3426511c5c6b0fdc2f6b2a013c7bbdae13517f662aa9",
+    "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py": "34c04d9037c95bb1895386c873dc3f7660021ca3c98980ba8d47ea39adf65e7e",
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": "c45564e8d1485e1d401904f6f9013603abea78acc78d2baffca9fcb992a86838"
+  },
+  "source_sha256": {
+    "tools/suboff_accuracy/x233_x226_full_window_trend_audit.py": "acdef5f783dd92071c841bc52ca5b8716865f2e63e9aa006a906c97eb6bf1543",
+    "tools/suboff_accuracy/x233_test_x226_full_window_trend_audit.py": "b2e685a0515dfe7e6064962d58896979c9abb2fe14a405536b040c2a38e1a897",
+    "docs/suboff_accuracy/X233_prereg.json": "fbc82013af8dedc484938950e78719da6a0bc9daae6fb264289dd8b9c0417085",
+    "tools/suboff_accuracy/x226_x221_input_ratio_audit.py": "63be7df60da06a1877a5797913711261b05da25f837f3bfafe80a8a4420912d7",
+    "tools/suboff_accuracy/x226_test_x221_input_ratio_audit.py": "eb30c77b64fd2603dd6f3426511c5c6b0fdc2f6b2a013c7bbdae13517f662aa9",
+    "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py": "34c04d9037c95bb1895386c873dc3f7660021ca3c98980ba8d47ea39adf65e7e",
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": "c45564e8d1485e1d401904f6f9013603abea78acc78d2baffca9fcb992a86838"
+  },
+  "target_hashes_ok": {
+    "tools/suboff_accuracy/x226_x221_input_ratio_audit.py": true,
+    "tools/suboff_accuracy/x226_test_x221_input_ratio_audit.py": true,
+    "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py": true,
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": true
+  },
+  "summary": {
+    "n_mutations": 12,
+    "x226_false_accepts": 12,
+    "full_window_trend_above_limit": 12,
+    "x233_rejections": 12,
+    "n_legal_controls": 10,
+    "x233_legal_control_accepts": 10,
+    "prior_x226_mutations": 4,
+    "prior_x226_mutations_rejected": 4,
+    "prior_x226_legal_controls": 6,
+    "prior_x226_legal_control_accepts": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "mutations": [
+    {
+      "name": "full_window_trend_n16_a1",
+      "series_sha256_le_f64": "a874e98ad2fd130c88c9920a0de4c4e0f8db69aa74e2f83ab8b124f7330bb059",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.00105,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.6800000000000228,
+        "trend_pct_half_window_reference": 0.8400000000000114,
+        "trend_slope": 3.2991000000000444e-06,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.001046,
+        "ci95_pct": 0.1484,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.001046,
+        "ci95_pct": 0.1484,
+        "note": "All criteria met; Full-window trend 1.6800% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.6800000000000228,
+          "trend_pct_half_window_reference": 0.8400000000000114,
+          "trend_slope": 3.2991000000000444e-06,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.6800000000000228,
+        "trend_pct_x226_half_window": 0.8400000000000114,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n16_a2",
+      "series_sha256_le_f64": "077c480731e2c518b977d87df863b44fda9544a83cb6072c51a03cfe48dd2cba",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0011,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.759999999999995,
+        "trend_pct_half_window_reference": 0.8799999999999975,
+        "trend_slope": 3.45619999999999e-06,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.001096,
+        "ci95_pct": 0.1554,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.001096,
+        "ci95_pct": 0.1554,
+        "note": "All criteria met; Full-window trend 1.7600% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.759999999999995,
+          "trend_pct_half_window_reference": 0.8799999999999975,
+          "trend_slope": 3.45619999999999e-06,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.759999999999995,
+        "trend_pct_x226_half_window": 0.8799999999999975,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n16_a3",
+      "series_sha256_le_f64": "4b55069b3406abf6a4452941d2d009360f6c7a1dcd4ed6e19ff59cf79cc71bb0",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.00115,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.8399999999999723,
+        "trend_pct_half_window_reference": 0.9199999999999862,
+        "trend_slope": 3.613299999999945e-06,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.001145,
+        "ci95_pct": 0.1625,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.001145,
+        "ci95_pct": 0.1625,
+        "note": "All criteria met; Full-window trend 1.8400% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.8399999999999723,
+          "trend_pct_half_window_reference": 0.9199999999999862,
+          "trend_slope": 3.613299999999945e-06,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.8399999999999723,
+        "trend_pct_x226_half_window": 0.9199999999999862,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n16_a4",
+      "series_sha256_le_f64": "596c3855ae91cf49658fabc1250ada4bb7d573b5f07ee3569e87e91653b06bbd",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0012,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.9199999999999575,
+        "trend_pct_half_window_reference": 0.9599999999999788,
+        "trend_slope": 3.7703999999999165e-06,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.001195,
+        "ci95_pct": 0.1696,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.001195,
+        "ci95_pct": 0.1696,
+        "note": "All criteria met; Full-window trend 1.9200% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.9199999999999575,
+          "trend_pct_half_window_reference": 0.9599999999999788,
+          "trend_slope": 3.7703999999999165e-06,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.9199999999999575,
+        "trend_pct_x226_half_window": 0.9599999999999788,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n24_a1",
+      "series_sha256_le_f64": "19d740711f9959bd35eca44d3e38fe5f9ebd1d4818bac9c847773be12dbce32c",
+      "kwargs": {
+        "total_steps": 36,
+        "warmup_steps": 12,
+        "flow_through_time": 3.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0007,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.6800000000000068,
+        "trend_pct_half_window_reference": 0.8400000000000034,
+        "trend_slope": 2.199400000000009e-06,
+        "trend_window_steps": 24,
+        "trend_fit_steps": 12,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000697,
+        "ci95_pct": 0.1484,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000697,
+        "ci95_pct": 0.1484,
+        "note": "All criteria met; Full-window trend 1.6800% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.6800000000000068,
+          "trend_pct_half_window_reference": 0.8400000000000034,
+          "trend_slope": 2.199400000000009e-06,
+          "trend_window_steps": 24,
+          "trend_fit_steps": 12,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.6800000000000068,
+        "trend_pct_x226_half_window": 0.8400000000000034,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n24_a2",
+      "series_sha256_le_f64": "d27eadd018c683f78ee9a509a34aa0ab45e0178da9dc6d8cc36018900317ecb6",
+      "kwargs": {
+        "total_steps": 36,
+        "warmup_steps": 12,
+        "flow_through_time": 3.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.00075,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.8000000000000034,
+        "trend_pct_half_window_reference": 0.9000000000000017,
+        "trend_slope": 2.3565000000000045e-06,
+        "trend_window_steps": 24,
+        "trend_fit_steps": 12,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000747,
+        "ci95_pct": 0.159,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000747,
+        "ci95_pct": 0.159,
+        "note": "All criteria met; Full-window trend 1.8000% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.8000000000000034,
+          "trend_pct_half_window_reference": 0.9000000000000017,
+          "trend_slope": 2.3565000000000045e-06,
+          "trend_window_steps": 24,
+          "trend_fit_steps": 12,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.8000000000000034,
+        "trend_pct_x226_half_window": 0.9000000000000017,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n24_a3",
+      "series_sha256_le_f64": "a8e72ae29791f8f566140908e2f96c264443dada7c66b3d0237a9091a35462c0",
+      "kwargs": {
+        "total_steps": 36,
+        "warmup_steps": 12,
+        "flow_through_time": 3.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0008,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.9199999999999922,
+        "trend_pct_half_window_reference": 0.9599999999999961,
+        "trend_slope": 2.51359999999999e-06,
+        "trend_window_steps": 24,
+        "trend_fit_steps": 12,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000796,
+        "ci95_pct": 0.1696,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000796,
+        "ci95_pct": 0.1696,
+        "note": "All criteria met; Full-window trend 1.9200% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.9199999999999922,
+          "trend_pct_half_window_reference": 0.9599999999999961,
+          "trend_slope": 2.51359999999999e-06,
+          "trend_window_steps": 24,
+          "trend_fit_steps": 12,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.9199999999999922,
+        "trend_pct_x226_half_window": 0.9599999999999961,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n24_a4",
+      "series_sha256_le_f64": "5e6ca9ca214cb0d82d447d8dd777c6dc2657dfec20d6ba4dec670ead7b141641",
+      "kwargs": {
+        "total_steps": 36,
+        "warmup_steps": 12,
+        "flow_through_time": 3.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.000825,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.9800000000000217,
+        "trend_pct_half_window_reference": 0.9900000000000109,
+        "trend_slope": 2.5921500000000286e-06,
+        "trend_window_steps": 24,
+        "trend_fit_steps": 12,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000821,
+        "ci95_pct": 0.1749,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000821,
+        "ci95_pct": 0.1749,
+        "note": "All criteria met; Full-window trend 1.9800% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.9800000000000217,
+          "trend_pct_half_window_reference": 0.9900000000000109,
+          "trend_slope": 2.5921500000000286e-06,
+          "trend_window_steps": 24,
+          "trend_fit_steps": 12,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.9800000000000217,
+        "trend_pct_x226_half_window": 0.9900000000000109,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n32_a1",
+      "series_sha256_le_f64": "fa27449ba91e4407f660794cd9582b29380c0689a2c7d4bac477e369abc99e5c",
+      "kwargs": {
+        "total_steps": 48,
+        "warmup_steps": 16,
+        "flow_through_time": 4.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.000525,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.6800000000000033,
+        "trend_pct_half_window_reference": 0.8400000000000016,
+        "trend_slope": 1.6495500000000031e-06,
+        "trend_window_steps": 32,
+        "trend_fit_steps": 16,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000523,
+        "ci95_pct": 0.1484,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000523,
+        "ci95_pct": 0.1484,
+        "note": "All criteria met; Full-window trend 1.6800% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.6800000000000033,
+          "trend_pct_half_window_reference": 0.8400000000000016,
+          "trend_slope": 1.6495500000000031e-06,
+          "trend_window_steps": 32,
+          "trend_fit_steps": 16,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.6800000000000033,
+        "trend_pct_x226_half_window": 0.8400000000000016,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n32_a2",
+      "series_sha256_le_f64": "4948b7364f795d1459079989612aafb1532c2c68dfc7c50cfcfb0622e353f3f0",
+      "kwargs": {
+        "total_steps": 48,
+        "warmup_steps": 16,
+        "flow_through_time": 4.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0005625,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.7999999999999887,
+        "trend_pct_half_window_reference": 0.8999999999999944,
+        "trend_slope": 1.7673749999999887e-06,
+        "trend_window_steps": 32,
+        "trend_fit_steps": 16,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.00056,
+        "ci95_pct": 0.159,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.00056,
+        "ci95_pct": 0.159,
+        "note": "All criteria met; Full-window trend 1.8000% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.7999999999999887,
+          "trend_pct_half_window_reference": 0.8999999999999944,
+          "trend_slope": 1.7673749999999887e-06,
+          "trend_window_steps": 32,
+          "trend_fit_steps": 16,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.7999999999999887,
+        "trend_pct_x226_half_window": 0.8999999999999944,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n32_a3",
+      "series_sha256_le_f64": "5d79ab67d16abf16fc5cd919125d6ed969c505e6d3fa1597f436cada9ceaa890",
+      "kwargs": {
+        "total_steps": 48,
+        "warmup_steps": 16,
+        "flow_through_time": 4.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0006,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.9200000000000064,
+        "trend_pct_half_window_reference": 0.9600000000000032,
+        "trend_slope": 1.8852000000000063e-06,
+        "trend_window_steps": 32,
+        "trend_fit_steps": 16,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000597,
+        "ci95_pct": 0.1696,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000597,
+        "ci95_pct": 0.1696,
+        "note": "All criteria met; Full-window trend 1.9200% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.9200000000000064,
+          "trend_pct_half_window_reference": 0.9600000000000032,
+          "trend_slope": 1.8852000000000063e-06,
+          "trend_window_steps": 32,
+          "trend_fit_steps": 16,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.9200000000000064,
+        "trend_pct_x226_half_window": 0.9600000000000032,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    },
+    {
+      "name": "full_window_trend_n32_a4",
+      "series_sha256_le_f64": "2b7a06a057dcbd760851df8d654286f29566b4a7efc47827e4c4d55bb4526777",
+      "kwargs": {
+        "total_steps": 48,
+        "warmup_steps": 16,
+        "flow_through_time": 4.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.00061875,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 1.9799999999999613,
+        "trend_pct_half_window_reference": 0.9899999999999807,
+        "trend_slope": 1.944112499999962e-06,
+        "trend_window_steps": 32,
+        "trend_fit_steps": 16,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": false,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000616,
+        "ci95_pct": 0.1749,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000616,
+        "ci95_pct": 0.1749,
+        "note": "All criteria met; Full-window trend 1.9800% > 1%",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 1.9799999999999613,
+          "trend_pct_half_window_reference": 0.9899999999999807,
+          "trend_slope": 1.944112499999962e-06,
+          "trend_window_steps": 32,
+          "trend_fit_steps": 16,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": false,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 1.9799999999999613,
+        "trend_pct_x226_half_window": 0.9899999999999807,
+        "x226_stationary": true
+      },
+      "x226_false_accept": true,
+      "x233_rejected": true
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "constant_16",
+      "series_sha256_le_f64": "f380a6cd01a13c124417ef62bb619aa22a5a9d7222464bdfdd87d4c19c875426",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.0,
+        "trend_pct_half_window_reference": 0.0,
+        "trend_slope": 0.0,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "constant_24",
+      "series_sha256_le_f64": "0c64c6f0d1025f82bd539df6c492850ec94358ec3ca605d72aa138422dc21772",
+      "kwargs": {
+        "total_steps": 36,
+        "warmup_steps": 12,
+        "flow_through_time": 3.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.0,
+        "trend_pct_half_window_reference": 0.0,
+        "trend_slope": 0.0,
+        "trend_window_steps": 24,
+        "trend_fit_steps": 12,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 24,
+          "trend_fit_steps": 12,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "constant_32",
+      "series_sha256_le_f64": "35b5141b18d08d8132deaf02be383f921311de801698b6c870211cdb24bf3a07",
+      "kwargs": {
+        "total_steps": 48,
+        "warmup_steps": 16,
+        "flow_through_time": 4.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.0,
+        "trend_pct_half_window_reference": 0.0,
+        "trend_slope": 0.0,
+        "trend_window_steps": 32,
+        "trend_fit_steps": 16,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 32,
+          "trend_fit_steps": 16,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "positive_ramp_16",
+      "series_sha256_le_f64": "5e25d4c18b865ed23ebcd6cb851447ef3b78e670a8068aecd163b22c7769bd05",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0005,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.8000000000000056,
+        "trend_pct_half_window_reference": 0.4000000000000028,
+        "trend_slope": 1.5710000000000109e-06,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000499,
+        "ci95_pct": 0.0707,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000499,
+        "ci95_pct": 0.0707,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.8000000000000056,
+          "trend_pct_half_window_reference": 0.4000000000000028,
+          "trend_slope": 1.5710000000000109e-06,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.8000000000000056,
+        "trend_pct_x226_half_window": 0.4000000000000028,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "positive_ramp_24",
+      "series_sha256_le_f64": "29db92a48b6a048d5a8d13d42897e6abb89a5f11be5046307300ba9897bd211b",
+      "kwargs": {
+        "total_steps": 36,
+        "warmup_steps": 12,
+        "flow_through_time": 3.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0003,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.7199999999999862,
+        "trend_pct_half_window_reference": 0.3599999999999931,
+        "trend_slope": 9.425999999999821e-07,
+        "trend_window_steps": 24,
+        "trend_fit_steps": 12,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0003,
+        "ci95_pct": 0.0636,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            21,
+            24
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0003,
+        "ci95_pct": 0.0636,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 3.0,
+          "dt": 1.0,
+          "float_quotient": 3.0,
+          "exact_ratio": "3/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              12,
+              15
+            ],
+            [
+              15,
+              18
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.7199999999999862,
+          "trend_pct_half_window_reference": 0.3599999999999931,
+          "trend_slope": 9.425999999999821e-07,
+          "trend_window_steps": 24,
+          "trend_fit_steps": 12,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.7199999999999862,
+        "trend_pct_x226_half_window": 0.3599999999999931,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "positive_ramp_32",
+      "series_sha256_le_f64": "f1322d57c67063974ae4d7a63ccda587929da782704dc4cdd15c5f2068c8d1b6",
+      "kwargs": {
+        "total_steps": 48,
+        "warmup_steps": 16,
+        "flow_through_time": 4.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.00025,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.8000000000000023,
+        "trend_pct_half_window_reference": 0.40000000000000113,
+        "trend_slope": 7.855000000000023e-07,
+        "trend_window_steps": 32,
+        "trend_fit_steps": 16,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.00025,
+        "ci95_pct": 0.0707,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            16,
+            20
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            28,
+            32
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.00025,
+        "ci95_pct": 0.0707,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 4.0,
+          "dt": 1.0,
+          "float_quotient": 4.0,
+          "exact_ratio": "4/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              16,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              28,
+              32
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.8000000000000023,
+          "trend_pct_half_window_reference": 0.40000000000000113,
+          "trend_slope": 7.855000000000023e-07,
+          "trend_window_steps": 32,
+          "trend_fit_steps": 16,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.8000000000000023,
+        "trend_pct_x226_half_window": 0.40000000000000113,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "low_scale_constant_16",
+      "series_sha256_le_f64": "558ca0ed6fc09fb0bcfbaffb34effd7f684ded8b7fd791491a69a09bfa7513c4",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0,
+      "scale": 1e-25,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.0,
+        "trend_pct_half_window_reference": 0.0,
+        "trend_slope": 0.0,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "low_scale_ramp_16",
+      "series_sha256_le_f64": "32abcfe2a5b8eae731f34c4024cce84dbb8314438bfbe36ef179fa03ffdef780",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0005,
+      "scale": 1e-25,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.799999999999985,
+        "trend_pct_half_window_reference": 0.3999999999999925,
+        "trend_slope": 1.5709999999999705e-31,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000499,
+        "ci95_pct": 0.0707,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000499,
+        "ci95_pct": 0.0707,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.799999999999985,
+          "trend_pct_half_window_reference": 0.3999999999999925,
+          "trend_slope": 1.5709999999999705e-31,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.799999999999985,
+        "trend_pct_x226_half_window": 0.3999999999999925,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "float32_ramp_16",
+      "series_sha256_le_f64": "5c7e64478eabca9efa4f28f52405bf6dfba5f6bd91c02f6dfe9b440f43e483a0",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0005,
+      "scale": 1.0,
+      "dtype": "float32",
+      "reference": {
+        "trend_pct_full_window": 0.8000013278495951,
+        "trend_pct_half_window_reference": 0.40000066021965697,
+        "trend_slope": 1.5710025937074706e-06,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000499,
+        "ci95_pct": 0.0707,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000499,
+        "ci95_pct": 0.0707,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.8000013278495951,
+          "trend_pct_half_window_reference": 0.40000066021965697,
+          "trend_slope": 1.5710025937074706e-06,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.8000013278495951,
+        "trend_pct_x226_half_window": 0.40000066021965697,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "full_trend_near_boundary_16",
+      "series_sha256_le_f64": "5a15621347a7102b1ade914ab8d267a35e196b34237a4f6419aea6921773b5aa",
+      "kwargs": {
+        "total_steps": 24,
+        "warmup_steps": 8,
+        "flow_through_time": 2.0,
+        "dt": 1.0
+      },
+      "amplitude": 0.0006249,
+      "scale": 1.0,
+      "dtype": "float64",
+      "reference": {
+        "trend_pct_full_window": 0.9998399999999966,
+        "trend_pct_half_window_reference": 0.4999199999999983,
+        "trend_slope": 1.963435799999993e-06,
+        "trend_window_steps": 16,
+        "trend_fit_steps": 8,
+        "trend_threshold_pct": 1.0,
+        "trend_ok": true,
+        "method": "second_half_slope_times_full_post_warmup_window"
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000624,
+        "ci95_pct": 0.0883,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.000624,
+        "ci95_pct": 0.0883,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 2.0,
+          "dt": 1.0,
+          "float_quotient": 2.0,
+          "exact_ratio": "2/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.9998399999999966,
+          "trend_pct_half_window_reference": 0.4999199999999983,
+          "trend_slope": 1.963435799999993e-06,
+          "trend_window_steps": 16,
+          "trend_fit_steps": 8,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.9998399999999966,
+        "trend_pct_x226_half_window": 0.4999199999999983,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    }
+  ],
+  "prior_x226_mutations": [
+    {
+      "name": "rounded_quotient_10_case_1",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 9.999999999999998,
+        "dt": 0.9999999999999998
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 9.999999999999998,
+          "dt": 0.9999999999999998,
+          "float_quotient": 10.0,
+          "exact_ratio": "45035996273704952/4503599627370495",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 9.999999999999998,
+          "dt": 0.9999999999999998,
+          "float_quotient": 10.0,
+          "exact_ratio": "45035996273704952/4503599627370495",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": false
+      },
+      "x233_rejected": true
+    },
+    {
+      "name": "rounded_quotient_10_case_2",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 9.999999999999995,
+        "dt": 0.9999999999999994
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 9.999999999999995,
+          "dt": 0.9999999999999994,
+          "float_quotient": 10.0,
+          "exact_ratio": "90071992547409872/9007199254740987",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 9.999999999999995,
+          "dt": 0.9999999999999994,
+          "float_quotient": 10.0,
+          "exact_ratio": "90071992547409872/9007199254740987",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": false
+      },
+      "x233_rejected": true
+    },
+    {
+      "name": "rounded_quotient_10_case_3",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.000000000000005,
+        "dt": 1.0000000000000004
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 10.000000000000005,
+          "dt": 1.0000000000000004,
+          "float_quotient": 10.0,
+          "exact_ratio": "22517998136852492/2251799813685249",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 10.000000000000005,
+          "dt": 1.0000000000000004,
+          "float_quotient": 10.0,
+          "exact_ratio": "22517998136852492/2251799813685249",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": false
+      },
+      "x233_rejected": true
+    },
+    {
+      "name": "rounded_quotient_10_case_4",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.000000000000007,
+        "dt": 1.0000000000000007
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 10.000000000000007,
+          "dt": 1.0000000000000007,
+          "float_quotient": 10.0,
+          "exact_ratio": "45035996273704992/4503599627370499",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 10.000000000000007,
+          "dt": 1.0000000000000007,
+          "float_quotient": 10.0,
+          "exact_ratio": "45035996273704992/4503599627370499",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": false
+      },
+      "x233_rejected": true
+    }
+  ],
+  "prior_x226_legal_controls": [
+    {
+      "name": "canonical_integer_10",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.0,
+        "dt": 1.0
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 10.0,
+          "dt": 1.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 10.0,
+          "dt": 1.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "canonical_scaled_integer_20_2",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 20.0,
+        "dt": 2.0
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 20.0,
+          "dt": 2.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 20.0,
+          "dt": 2.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "canonical_fractional_7p5",
+      "series_sha256_le_f64": "fe208d58f042450cc8a71b58208f2f3d4f9ba2f4b219ba08b9457016e7d16e9d",
+      "kwargs": {
+        "total_steps": 75,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 7.5,
+          "dt": 1.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 7.5,
+          "dt": 1.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 60,
+          "trend_fit_steps": 30,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "canonical_nonunit_fractional_15_2",
+      "series_sha256_le_f64": "fe208d58f042450cc8a71b58208f2f3d4f9ba2f4b219ba08b9457016e7d16e9d",
+      "kwargs": {
+        "total_steps": 75,
+        "warmup_steps": 15,
+        "flow_through_time": 15.0,
+        "dt": 2.0
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 15.0,
+          "dt": 2.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 15.0,
+          "dt": 2.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 60,
+          "trend_fit_steps": 30,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "low_scale_integer_10",
+      "series_sha256_le_f64": "f662cb49eddd0fbe9a31af8bfa9529c2e74a075aa16b33a5ec44d6ebc88401ee",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.0,
+        "dt": 1.0
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 10.0,
+          "dt": 1.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 10.0,
+          "dt": 1.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 80,
+          "trend_fit_steps": 40,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    },
+    {
+      "name": "float32_fractional_7p5",
+      "series_sha256_le_f64": "22192fcbd7155ed457ce99d2ae15c210314910e3ee06f20a32a41d2f4924a7a5",
+      "kwargs": {
+        "total_steps": 75,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 7.5,
+          "dt": 1.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": null,
+        "trend_pct": null,
+        "trend_pct_x226_half_window": null,
+        "x226_stationary": null
+      },
+      "x233": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 7.5,
+          "dt": 1.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        },
+        "trend_validation": {
+          "trend_pct_full_window": 0.0,
+          "trend_pct_half_window_reference": 0.0,
+          "trend_slope": 0.0,
+          "trend_window_steps": 60,
+          "trend_fit_steps": 30,
+          "trend_threshold_pct": 1.0,
+          "trend_ok": true,
+          "method": "second_half_slope_times_full_post_warmup_window"
+        },
+        "trend_pct": 0.0,
+        "trend_pct_x226_half_window": 0.0,
+        "x226_stationary": true
+      },
+      "x233_accepted": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "X233-F1",
+      "severity": "HIGH",
+      "title": "X226 normalizes the fitted trend by the half-window length",
+      "evidence": "12/12 predeclared symmetric-ramp histories have full-window trend above 1% but are accepted by X226 because its half-window trend remains at or below 1%.",
+      "affected_scope": "Any X226 stationarity evidence with a second-half drift can enter SP1 without satisfying the frozen full-sampling-window trend item.",
+      "remediation": "Keep X226 input-ratio and scale checks, independently fit the second half, and multiply the slope by the full post-warm-up sample count before applying the 1% limit."
+    }
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X226_TREND_WINDOW_BEFORE_REUSE",
+  "limits": {
+    "solver_steps": 0,
+    "physical_C_T_accuracy": "not_evaluated",
+    "independent_review": "not_run",
+    "same_executor": true,
+    "note": "Static numerical audit only; no engineering-acceptance claim."
+  }
+}
