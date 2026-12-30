@@ -1,0 +1,59 @@
+$ python3 benchmarks/theme-siteadapt-1230-1903-84_gemm_finite_rate_audit.py --out docs/theme-siteadapt-1230-1903-84/after.json --baseline docs/theme-siteadapt-1230-1903-84/before.json --check
+exit_code=0
+{"invalid_accepted": 0, "invalid_other_error": 0, "invalid_total": 24, "invalid_value_error": 24, "max_eager_max_rel_error": {"torch.float32": 1.828332329978366e-07, "torch.float64": 4.2055000507839133e-16}, "max_gradient_max_rel_error": {"torch.float32": 3.843213676191226e-07, "torch.float64": 9.584627044533972e-16}, "valid_bitwise_match_baseline": 24, "valid_total": 24}
+PASS: finite-rate contract and valid-control preservation
+
+
+$ pytest -q tests/test_theme_siteadapt_1230_1903_84_gemm_finite_rate_contract.py
+exit_code=0
+.........................................................                [100%]
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+57 passed, 1 warning in 4.07s
+
+
+$ pytest -q tests/test_common_trt_gemm.py tests/test_ad_mrt_cumulant_gemm_m35967.py tests/test_theme_adapp_1230_1443_33_mrt_rate_order.py
+exit_code=0
+........................                                                 [100%]
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+24 passed, 1 warning in 10.67s
+
+
+$ pytest -q tests/test_common_bgk_gemm.py tests/test_common_fused_bgk_gemm.py tests/test_common_mixed_gemm.py tests/test_common_rlbm_gemm.py tests/test_common_split_gemm.py tests/test_common_trt_gemm.py tests/test_conservative_mixed_gemm.py
+exit_code=0
+....................................                                     [100%]
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+36 passed, 1 warning in 6.31s
+
+
+$ git diff --check
+exit_code=0
