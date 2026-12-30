@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "observed_main": "4a4516ed60c780183aac03fc1e785c1177e4f8ec",
+  "observed_main_tree": "5c40fdb3597516d5cd1e8f915a38d753a2848fbd",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "source_prs": [
+    {
+      "pr": 4344,
+      "base": "main",
+      "merge_commit": "9ab286f9fa92d4769848b377b7df008affbdad40"
+    },
+    {
+      "pr": 4349,
+      "base": "main",
+      "merge_commit": "4a4516ed60c780183aac03fc1e785c1177e4f8ec"
+    }
+  ],
+  "original_solver_source_commit": "6ef063a716f596c90ac050d61208d356fdae23fa",
+  "original_assets": [
+    {
+      "old_path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+      "new_path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+      "role": "results",
+      "git_blob": "0bc6fe4e1a3d1fb0e282397eb42094b5031a8685",
+      "git_mode": "100644",
+      "size_bytes": 423304,
+      "sha256": "e58b964dac960bb09916ff9f88ef65679291ca8cf2a66fc23244ba69a726cc76"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.md",
+      "new_path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.md",
+      "role": "documentation",
+      "git_blob": "d254cee30824fd75b418f8c5ffe954fb09fdcff1",
+      "git_mode": "100644",
+      "size_bytes": 6406,
+      "sha256": "f32e3122887c7121956f10faa2b8f889e003f15710a02eaa98def311aefb1c7d"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X170_independent_check.json",
+      "new_path": "docs/suboff_accuracy/X170_independent_check.json",
+      "role": "evidence",
+      "git_blob": "cd4d7a87559d1997ffbb7706190ab5aed84a544c",
+      "git_mode": "100644",
+      "size_bytes": 963,
+      "sha256": "45eac29d7f85edb1430ab0f153a6618daf5d4992a27935239f89a26fc9d39d0d"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X170_prereg.json",
+      "new_path": "docs/suboff_accuracy/X170_prereg.json",
+      "role": "config",
+      "git_blob": "3091b45feccaf87954af138072556fcceac35a5f",
+      "git_mode": "100644",
+      "size_bytes": 3184,
+      "sha256": "defcd82ba04ccb65dedc2e4d3466e2a176c3125766e61e3f5c67ba88e1d12015"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X173_prereg.json",
+      "new_path": "docs/suboff_accuracy/X173_prereg.json",
+      "role": "config",
+      "git_blob": "cdb2b31a0aae6f8b40d4847b62b5a0f031da9cc4",
+      "git_mode": "100644",
+      "size_bytes": 2889,
+      "sha256": "2ae75c3fa3896256878607e257c68a8f2aadbb5d2f53f72f9fbf8446fec501a5"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X173_x170_observable_audit.json",
+      "new_path": "docs/suboff_accuracy/X173_x170_observable_audit.json",
+      "role": "results",
+      "git_blob": "68d0bf76dc2ecdfc8e3c468f3b3d119f9bf6b7d7",
+      "git_mode": "100644",
+      "size_bytes": 22137,
+      "sha256": "e7e53a6c5407ebd8a2b25bfddfe2226a72f429316148c666219eec89f8ded30e"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X173_x170_observable_audit.md",
+      "new_path": "docs/suboff_accuracy/X173_x170_observable_audit.md",
+      "role": "documentation",
+      "git_blob": "bd0109ccc1de090176e109226931c4725b2172f1",
+      "git_mode": "100644",
+      "size_bytes": 8804,
+      "sha256": "8d4744f6752f8b80f96824dc58f9b5ce693531dc086823205a4439b30333017e"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x170_fixed_re_ma_sensitivity.py",
+      "new_path": "tools/suboff_accuracy/x170_fixed_re_ma_sensitivity.py",
+      "role": "source",
+      "git_blob": "a26737efda030d009cf3b4a03a6da8ca0355af9a",
+      "git_mode": "100644",
+      "size_bytes": 39807,
+      "sha256": "d30d7f6bc8f086ebf80fc7e58c9858172e35e7bc137a82e970d61357f0b49718"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x170_independent_recompute.py",
+      "new_path": "tools/suboff_accuracy/x170_independent_recompute.py",
+      "role": "source",
+      "git_blob": "3d481a1fef95c5d90a099867306795db35ec2fe0",
+      "git_mode": "100644",
+      "size_bytes": 6179,
+      "sha256": "625cbe8be68afd1ff53426362fe16496dc71c1522a0c2baaa61ceae143092add"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x170_test_fixed_re_ma_sensitivity.py",
+      "new_path": "tools/suboff_accuracy/x170_test_fixed_re_ma_sensitivity.py",
+      "role": "source",
+      "git_blob": "1580b5f45bdf57cec425c5b7e721f9251773eeb8",
+      "git_mode": "100644",
+      "size_bytes": 12673,
+      "sha256": "21b11ef60e0321667409ccf09c8d637286e1c24a56fcf5e392c3931d973a7671"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x173_test_x170_observable_audit.py",
+      "new_path": "tools/suboff_accuracy/x173_test_x170_observable_audit.py",
+      "role": "source",
+      "git_blob": "4d42f4d6bd0c29afb7a9d595fdc28000cc5a2f54",
+      "git_mode": "100644",
+      "size_bytes": 13655,
+      "sha256": "3ca6ceb0bbc7b7c4abdbc6c1272d5f0787cafafdba0670ad88911546b3ede043"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x173_x170_observable_audit.py",
+      "new_path": "tools/suboff_accuracy/x173_x170_observable_audit.py",
+      "role": "source",
+      "git_blob": "3caac0ccfb29a50a813b98b2413dc5ff40eccf15",
+      "git_mode": "100644",
+      "size_bytes": 39016,
+      "sha256": "137b139e93d4b6af4266747de6ae668590f29721eab53ac4719329d57d9959df"
+    }
+  ],
+  "current_call_dependencies": [
+    {
+      "path": "src/tensorlbm/suboff_cad.py",
+      "git_blob": "9cc377e67150aa5f942a46e5c661e4ae512cea19",
+      "git_mode": "100644",
+      "size_bytes": 85529,
+      "sha256": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b"
+    },
+    {
+      "path": "src/tensorlbm/suboff_wallmodel_les_runner.py",
+      "git_blob": "5c3649407642f779a765bddf155a930485e7c5b5",
+      "git_mode": "100644",
+      "size_bytes": 29431,
+      "sha256": "45fcb3e14c1df7e1b576fedadf7ee924a3b93d09538e3a85c11c33fabacfc7ad"
+    },
+    {
+      "path": "tools/suboff_accuracy/x59_stationarity_gate.py",
+      "git_blob": "e5041aa74b9bacb6a5edd47386b5c812d3409e58",
+      "git_mode": "100644",
+      "size_bytes": 30922,
+      "sha256": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+    }
+  ],
+  "verified_evidence_bindings": [
+    {
+      "path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+      "sha256": "e58b964dac960bb09916ff9f88ef65679291ca8cf2a66fc23244ba69a726cc76"
+    },
+    {
+      "path": "docs/suboff_accuracy/X173_prereg.json",
+      "sha256": "2ae75c3fa3896256878607e257c68a8f2aadbb5d2f53f72f9fbf8446fec501a5"
+    },
+    {
+      "path": "tools/suboff_accuracy/x170_fixed_re_ma_sensitivity.py",
+      "sha256": "d30d7f6bc8f086ebf80fc7e58c9858172e35e7bc137a82e970d61357f0b49718"
+    }
+  ],
+  "archived_audit": {
+    "recomputed_arms": 12,
+    "max_ct_mean_delta": 0,
+    "all_runs_stationary": false,
+    "observer_slope_sign_disagreements": 2
+  },
+  "validation": {
+    "registry_paths": "checked against the captured Git tree with the ledger added in this candidate",
+    "original_assets": "Git blob, mode, length and SHA-256 verified",
+    "scientific_acceptance": "not_evaluated",
+    "executable_checks": "pending"
+  }
+}
