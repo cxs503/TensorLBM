@@ -25,8 +25,8 @@ import torch
 
 from ._collision_primitives import mrt_relax, regularized_relax, trt_relax
 from ._lattice3d_primitives import bgk_3d, equilibrium_3d, moments_3d, roll_stream_3d
-from .linalg_safe import rank_f64
 from .registry import capability
+from .theme_siteadapt_1230_0753_29_rank import rank_f64_robust as rank_f64
 
 # Cache for streaming index tensors keyed by (nz, ny, nx, device_type, device_index)
 _stream27_cache: dict[

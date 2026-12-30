@@ -43,7 +43,8 @@ from .d3q19 import C as _C19
 from .d3q19 import equilibrium3d, macroscopic3d
 from .d3q27 import C as _C27
 from .d3q27 import equilibrium27, macroscopic27
-from .linalg_safe import inverse_f64, rank_f64
+from .linalg_safe import inverse_f64
+from .theme_siteadapt_1230_0753_29_rank import rank_f64_robust as rank_f64
 
 # ---------------------------------------------------------------------------
 # Moment degree orderings
