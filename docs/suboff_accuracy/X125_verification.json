@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x125_test_confirm_budget_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 66,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x119_test_confirm_budget.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 50,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x125_confirm_budget_audit.py --check",
+      "exit_code": 1,
+      "expected": true,
+      "reason": "evidence reproduced and target_gate_pass=false"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x125_confirm_budget_audit.py tools/suboff_accuracy/x125_test_confirm_budget_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "date": "2026-12-30T00:44:26.006101+00:00",
+  "independence_limitations": [
+    "same executor and working-tree context",
+    "no second model or human reviewer"
+  ],
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-adversarial-audit-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X125_confirm_budget_audit.json": [],
+    "docs/suboff_accuracy/X125_confirm_budget_audit.md": [],
+    "docs/suboff_accuracy/X125_verification.json": [],
+    "tools/suboff_accuracy/x125_confirm_budget_audit.py": [],
+    "tools/suboff_accuracy/x125_test_confirm_budget_audit.py": []
+  },
+  "status": "PASS_WITH_EXPECTED_TARGET_DEFECT",
+  "status_note": "Executor verification only; independent review pending.",
+  "target_last_commit": "5812a190786faddec631f83ab621012beaf57c28",
+  "tool": "X125",
+  "verification_base_commit": "3dfda019c4a8f5cbd252b8e26a67d38acd348d60"
+}

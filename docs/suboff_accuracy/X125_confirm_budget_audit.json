@@ -1,0 +1,233 @@
+{
+  "checks_not_run": [
+    "Remote solver execution",
+    "Independent run-length wall-clock validation",
+    "Main-anchor C_T accuracy or stationarity",
+    "Same-batch Ma/lattice/GEMM/checkpoint factorial sweep",
+    "Full repository test suite",
+    "Independent second-model review"
+  ],
+  "disposition": "REQUEST_CHANGES",
+  "disposition_reason": "The current zero-eligible snapshot is numerically reproduced, but the public validator and future selection path fail open on predeclared counterexamples.",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": "P1-P5: 5/5 accepted by X119 and 5/5 rejected by the strict reference.",
+      "id": "F1",
+      "remediation": "Validate all step-count fields and their algebraic consistency, including 0.2 <= sample_fraction <= 1.0.",
+      "severity": "HIGH",
+      "title": "Protocol validator accepts internally inconsistent plans"
+    },
+    {
+      "blocking": true,
+      "evidence": "P6-P8: 3/3 returned ELIGIBLE despite null Ma, source-hash mismatch, or zero completed runs with rc=255.",
+      "id": "F2",
+      "remediation": "Require non-null REAL values, no withheld reasons, matching source hashes, and successful completed-run metadata.",
+      "severity": "HIGH",
+      "title": "Selection gate ignores null REAL values and provenance failures"
+    },
+    {
+      "blocking": true,
+      "evidence": "P9: X119 build_payload listed a root_step row as ELIGIBLE when given a numeric budget.",
+      "id": "F3",
+      "remediation": "Require step_semantics == lattice_step before eligibility.",
+      "severity": "HIGH",
+      "title": "A root-step row can be promoted to a lattice-budget candidate"
+    },
+    {
+      "blocking": true,
+      "evidence": "Two eligible rows at L=120 and L=240 selected eligible_l120 by wall time alone.",
+      "id": "F4",
+      "remediation": "Group by resolution and step semantics before selecting; return ambiguous when multiple accuracy-non-equivalent groups remain.",
+      "severity": "HIGH",
+      "title": "Future validated_cheapest can compare different resolutions"
+    },
+    {
+      "blocking": false,
+      "evidence": "X119 exports minimum_sample_fraction=0.8, while frozen protocol section 4 states a 20% minimum; 80% is only the derived minimum-plan fraction after 2 warm-up plus 8 sampled flow-throughs.",
+      "id": "F5",
+      "remediation": "Keep protocol_minimum_sample_fraction=0.2 and minimum_plan_sample_fraction=0.8 as separate fields.",
+      "severity": "MEDIUM",
+      "title": "Protocol minimum sample fraction is mislabeled"
+    }
+  ],
+  "hypothesis_supported": true,
+  "independence_limitations": [
+    "Same executor and same working-tree context as the merged X119 evidence",
+    "No second model or human reviewer repeated the audit",
+    "Independent arithmetic shares the frozen raw evidence and Table 14 transcription"
+  ],
+  "probes": {
+    "cross_resolution": {
+      "cross_resolution_selection_reproduced": true,
+      "eligible_ids": [
+        "eligible_l120",
+        "eligible_l240"
+      ],
+      "strict_comparability_groups": [
+        [
+          120.0,
+          "lattice_step"
+        ],
+        [
+          240.0,
+          "lattice_step"
+        ]
+      ],
+      "strict_validated_cheapest": null,
+      "x119_selected_L": 120.0,
+      "x119_validated_cheapest": "eligible_l120"
+    },
+    "false_accept_count": 9,
+    "probes": [
+      {
+        "id": "P1",
+        "mutation": "total_steps=1",
+        "strict_rejected": true,
+        "strict_result": "REJECT:ValueError:total steps are inconsistent with flow-through counts",
+        "x119_accepted": true,
+        "x119_result": "ACCEPT"
+      },
+      {
+        "id": "P2",
+        "mutation": "warmup_steps=0",
+        "strict_rejected": true,
+        "strict_result": "REJECT:ValueError:warmup_steps must be a positive integer",
+        "x119_accepted": true,
+        "x119_result": "ACCEPT"
+      },
+      {
+        "id": "P3",
+        "mutation": "sample_steps=0",
+        "strict_rejected": true,
+        "strict_result": "REJECT:ValueError:sample_steps must be a positive integer",
+        "x119_accepted": true,
+        "x119_result": "ACCEPT"
+      },
+      {
+        "id": "P4",
+        "mutation": "sample_fraction=1.5",
+        "strict_rejected": true,
+        "strict_result": "REJECT:ValueError:sample fraction must be between 0.2 and 1.0",
+        "x119_accepted": true,
+        "x119_result": "ACCEPT"
+      },
+      {
+        "id": "P5",
+        "mutation": "missing steps_per_flow_through",
+        "strict_rejected": true,
+        "strict_result": "REJECT:ValueError:missing protocol fields: ['steps_per_flow_through']",
+        "x119_accepted": true,
+        "x119_result": "ACCEPT"
+      },
+      {
+        "id": "P6",
+        "mutation": "REAL Ma with null value",
+        "strict_rejected": true,
+        "strict_result": "WITHHELD",
+        "x119_accepted": true,
+        "x119_result": "ELIGIBLE"
+      },
+      {
+        "id": "P7",
+        "mutation": "all REAL but measured source hash differs",
+        "strict_rejected": true,
+        "strict_result": "WITHHELD",
+        "x119_accepted": true,
+        "x119_result": "ELIGIBLE"
+      },
+      {
+        "id": "P8",
+        "mutation": "all REAL but failed probe completed zero runs",
+        "strict_rejected": true,
+        "strict_result": "WITHHELD",
+        "x119_accepted": true,
+        "x119_result": "ELIGIBLE"
+      },
+      {
+        "id": "P9",
+        "mutation": "root-step row with a numeric budget and all dimensions REAL",
+        "strict_rejected": true,
+        "strict_result": "NOT_SUPPORTED",
+        "x119_accepted": true,
+        "x119_result": "ELIGIBLE"
+      }
+    ],
+    "strict_reject_count": 9
+  },
+  "reproduction": {
+    "all_five_rows_reproduced": true,
+    "current_zero_eligible_reproduced": true,
+    "four_budget_rows_reproduced": true,
+    "overall_max_rel_diff": 0.0,
+    "rows": [
+      {
+        "budget_reproduced": true,
+        "id": "l240_single_node_six_repeats",
+        "max_rel_diff": 0.0,
+        "mismatch_paths": [],
+        "source_hashes_match": true
+      },
+      {
+        "budget_reproduced": true,
+        "id": "l240_two_node_carried_over",
+        "max_rel_diff": 0.0,
+        "mismatch_paths": [],
+        "source_hashes_match": true
+      },
+      {
+        "budget_reproduced": true,
+        "id": "l240_fast_reference_failed_probe",
+        "max_rel_diff": 0.0,
+        "mismatch_paths": [],
+        "source_hashes_match": true
+      },
+      {
+        "budget_reproduced": true,
+        "id": "l120_ad_timed_loop",
+        "max_rel_diff": 0.0,
+        "mismatch_paths": [],
+        "source_hashes_match": true
+      },
+      {
+        "budget_reproduced": true,
+        "id": "l90_mixed_precision_pilot",
+        "max_rel_diff": 0.0,
+        "mismatch_paths": [],
+        "source_hashes_match": true
+      }
+    ],
+    "target_anchor_max_rel_diff": 0.0,
+    "target_anchor_mismatch_paths": []
+  },
+  "reviewed_commit": "5812a190786faddec631f83ab621012beaf57c28",
+  "schema": "suboff-confirmation-budget-adversarial-audit/v1",
+  "scope": [
+    "Read-only reconstruction of five X119 evidence rows and four cost budgets",
+    "Nine predeclared validator/gate counterexamples",
+    "One synthetic cross-resolution cheapest-path counterexample",
+    "No solver steps, remote jobs, GPU jobs, or physical C_T validation"
+  ],
+  "source_sha256": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "docs/evidence/ad_opt120/timing.json": "2f97c21118505ac54300ce06103f0907f51f2967d47b00152a064663a4ae5382",
+    "docs/evidence/bench_l2401/node-A.json": "d447889b159036fbb3511c8ad774a1c02e1c95b72e52433e45d259f54f615331",
+    "docs/evidence/bench_l2401/node-B.json": "e7ed582adeccace031a54cc1deb37119c47517344bb7c5fe5ed942b85d414a54",
+    "docs/evidence/bench_l2401/node-C.json": "ea6f9a1958710def515d6a223b0f822780e71c6627ede899c92550e42fcd2ad5",
+    "docs/evidence/mn_r3/summary_mnr3a_17.json": "62919f1dfd6aa50cf01589c0ede04960dfd146000f398ed8e9b4092589cf6bad",
+    "docs/evidence/mn_r3/summary_mnr3a_4.json": "4ae746c28592bc42b7e7cda056b5ee40107e516fefb839703130b5019b5adadd",
+    "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4",
+    "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json": "491075f69cd102e49e6130b2a53c53a91c8826555c1f161b600adf1a4707b3cf",
+    "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf",
+    "docs/suboff_accuracy/X119_confirm_budget.json": "7ac2f45dd460a1d030ccc2d82f1424a953f2457f6ffc877e3a5040b996dd8041",
+    "docs/suboff_accuracy/X119_confirm_budget.md": "e88a2f0118e0ebc3cbce5a6a0695f9c18721f63ecd85f9ea0c57da5d6c0d5cb7",
+    "docs/suboff_accuracy/X119_review.md": "b465f255bb3baf494aa28f4735430b2fce98e300bd2baa601cd7ff7ff1069404",
+    "src/tensorlbm/suboff_reference_data.py": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+    "tools/suboff_accuracy/x119_confirm_budget.py": "1dfbac0ca7c50071fd6ab02fe86e81118f7dae8960ae9b8ff6c1359711379fbe",
+    "tools/suboff_accuracy/x119_test_confirm_budget.py": "f0f979b3f4ebe060b7c7e74ae9e7492eb3847a308b609c78d8e4c0c9663e64cc"
+  },
+  "target": "X119",
+  "target_gate_pass": false,
+  "target_last_commit": "5812a190786faddec631f83ab621012beaf57c28",
+  "tool": "X125"
+}
