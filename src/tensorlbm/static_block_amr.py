@@ -261,6 +261,7 @@ class StaticBlockAMR3D:
         *,
         fine_solid: torch.Tensor | None = None,
         fine_device: torch.device | str | None = None,
+        fine_dtype: torch.dtype | None = None,
     ) -> None:
         _validate_parent_and_box(coarse_f, config)
         self.coarse_f = coarse_f
@@ -268,6 +269,13 @@ class StaticBlockAMR3D:
         self.fine_device = torch.device(
             coarse_f.device if fine_device is None else fine_device,
         )
+        self._mixed_leaf_storage = fine_dtype is not None and fine_dtype != coarse_f.dtype
+        if self._mixed_leaf_storage and (
+            coarse_f.dtype != torch.float64 or fine_dtype != torch.float32
+            or coarse_f.device.type != "cpu" or self.fine_device.type != "cpu"
+            or coarse_f.requires_grad or not config.reflux
+        ):
+            raise ValueError("mixed leaf storage requires FP64 CPU parent, FP32 CPU leaf, reflux, no AD")
         self.fine_f = _sample_parent_with_ghost(
             coarse_f,
             config,
@@ -281,6 +289,10 @@ class StaticBlockAMR3D:
                 self.fine_f,
             )
             self._record_prolongation_positivity(diagnostic)
+        if self._mixed_leaf_storage:
+            self.fine_f = self.fine_f.to(dtype=fine_dtype)
+            if not bool(torch.isfinite(self.fine_f).all()) or bool((self.fine_f < 0).any()):
+                raise FloatingPointError("invalid mixed-precision leaf initialization")
         self._interface_filter_blend = interface_shell_blend(
             self.fine_f.shape[1:],
             ghost=config.ghost,
@@ -489,9 +501,9 @@ class StaticBlockAMR3D:
             wz, wy, wx = plan.wz, plan.wy, plan.wx
             assert z1 is not None and y1 is not None and x1 is not None
             assert wz is not None and wy is not None and wx is not None
-            wx = wx.unsqueeze(0)
-            wy = wy.unsqueeze(0)
-            wz = wz.unsqueeze(0)
+            wx = wx.unsqueeze(0).to(dtype=parent_time_state.dtype)
+            wy = wy.unsqueeze(0).to(dtype=parent_time_state.dtype)
+            wz = wz.unsqueeze(0).to(dtype=parent_time_state.dtype)
             v00 = torch.lerp(
                 parent_time_state[:, plan.z0, plan.y0, plan.x0],
                 parent_time_state[:, plan.z0, plan.y0, x1],
@@ -531,6 +543,10 @@ class StaticBlockAMR3D:
             )
             sampled = sampled_4d[:, 0, 0, :]
             self._record_prolongation_positivity(diagnostic)
+        if self._mixed_leaf_storage:
+            sampled = sampled.to(dtype=self.fine_f.dtype)
+            if not bool(torch.isfinite(sampled).all()) or bool((sampled < 0).any()):
+                raise FloatingPointError("invalid mixed-precision leaf ghost populations")
         self.fine_f.reshape(self.fine_f.shape[0], -1)[:, plan.target_flat] = sampled
 
     def _restrict_physical(
@@ -539,7 +555,13 @@ class StaticBlockAMR3D:
         tau_source: float | None = None,
         tau_target: float | None = None,
     ) -> torch.Tensor:
-        restricted = restrict_populations_2to1(self.fine_physical)
+        # A cast after the FP32 mean cannot recover lost conserved moments.
+        # Decode actual stored fine populations before arithmetic, then apply
+        # non-equilibrium rescaling in the parent precision.
+        physical = self.fine_physical
+        if self._mixed_leaf_storage:
+            physical = physical.to(dtype=self.coarse_f.dtype)
+        restricted = restrict_populations_2to1(physical)
         restricted = rescale_nonequilibrium(
             restricted,
             tau_source=(self.config.tau_fine if tau_source is None else tau_source),
@@ -604,6 +626,15 @@ class StaticBlockAMR3D:
             )
         return populations, post_collision
 
+    @staticmethod
+    def _validate_precision_result(state: torch.Tensor, populations: torch.Tensor,
+                                   post: torch.Tensor | None) -> None:
+        for candidate in (populations, post):
+            if candidate is None or candidate.dtype != state.dtype or candidate.device != state.device:
+                raise ValueError("mixed leaf advance must preserve dtype and device")
+            if candidate.requires_grad:
+                raise ValueError("mixed leaf advance does not support AD")
+
     def step(
         self,
         advance: Advance3D,
@@ -640,6 +671,8 @@ class StaticBlockAMR3D:
             self.coarse_f.shape,
             require_flux_state=self.config.reflux,
         )
+        if self._mixed_leaf_storage:
+            self._validate_precision_result(self.coarse_f, coarse_new, coarse_post)
         self.coarse_f = coarse_new
         coarse_transfer = (
             observe_kinetic_interface_transfer(
@@ -664,6 +697,8 @@ class StaticBlockAMR3D:
                 self.fine_f.shape,
                 require_flux_state=self.config.reflux,
             )
+            if self._mixed_leaf_storage:
+                self._validate_precision_result(self.fine_f, fine_new, fine_post)
             fine_new = self._filter_fine_interface(fine_new)
             if fine_post is not None:
                 observed = observe_kinetic_interface_transfer(
@@ -750,6 +785,7 @@ class NestedStaticBlockAMR3D:
         *,
         fine_solids: Sequence[torch.Tensor | None] | None = None,
         fine_devices: Sequence[torch.device | str | None] | None = None,
+        precision_policy: str = "uniform",
     ) -> None:
         if not configs:
             raise ValueError("nested AMR requires at least one fine-level configuration")
@@ -764,6 +800,15 @@ class NestedStaticBlockAMR3D:
         if len(fine_devices) != len(configs):
             raise ValueError("fine_devices must have one entry per interface")
 
+        if precision_policy not in ("uniform", "fp64_parents_fp32_leaf"):
+            raise ValueError("unknown nested AMR precision policy")
+        if precision_policy == "fp64_parents_fp32_leaf" and (
+            coarse_f.dtype != torch.float64 or coarse_f.device.type != "cpu"
+            or coarse_f.requires_grad
+            or any(d is not None and torch.device(d).type != "cpu" for d in fine_devices)
+        ):
+            raise ValueError("fp64_parents_fp32_leaf requires FP64 CPU root, CPU levels, no AD")
+        self.precision_policy = precision_policy
         self.interfaces: list[StaticBlockAMR3D] = []
         parent = coarse_f
         previous_tau_fine: float | None = None
@@ -782,6 +827,8 @@ class NestedStaticBlockAMR3D:
                 config,
                 fine_solid=fine_solid,
                 fine_device=fine_device,
+                fine_dtype=(torch.float32 if precision_policy == "fp64_parents_fp32_leaf"
+                            and level == len(configs) - 1 else None),
             )
             self.interfaces.append(interface)
             parent = interface.fine_f
@@ -875,6 +922,8 @@ class NestedStaticBlockAMR3D:
             require_flux_state=True,
         )
         assert coarse_post is not None
+        if self.precision_policy != "uniform":
+            interface._validate_precision_result(interface.coarse_f, coarse_new, coarse_post)
         interface.coarse_f = coarse_new
         coarse_transfer = observe_kinetic_interface_transfer(
             coarse_post,
@@ -925,6 +974,8 @@ class NestedStaticBlockAMR3D:
                 assert unpacked_post is not None
                 fine_post = unpacked_post
 
+            if self.precision_policy != "uniform":
+                interface._validate_precision_result(interface.fine_f, fine_new, fine_post)
             fine_new = interface._filter_fine_interface(fine_new)
             interface.fine_f = fine_new
             observed = observe_kinetic_interface_transfer(

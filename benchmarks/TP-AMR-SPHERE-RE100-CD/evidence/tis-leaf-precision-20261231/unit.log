@@ -1,0 +1,10 @@
+test_checkpoint_twin_and_dtype_rejection (test_tis_leaf_precision.LeafPrecisionTests.test_checkpoint_twin_and_dtype_rejection) ... ok
+test_invalid_policy_and_callback_rejected (test_tis_leaf_precision.LeafPrecisionTests.test_invalid_policy_and_callback_rejected) ... ok
+test_precision_storage_and_real_reflux (test_tis_leaf_precision.LeafPrecisionTests.test_precision_storage_and_real_reflux) ... ok
+test_restriction_decodes_before_averaging (test_tis_leaf_precision.LeafPrecisionTests.test_restriction_decodes_before_averaging) ... ok
+test_uniform_default_unchanged (test_tis_leaf_precision.LeafPrecisionTests.test_uniform_default_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.079s
+
+OK

@@ -21,13 +21,17 @@ from tensorlbm.static_block_amr import (
 )
 
 
-def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native", *, progress=None):
+def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native", *, progress=None, precision_policy="uniform"):
     if collision_policy not in ("native", "fp64_nearest", "four_moment", "four_moment_consensus","four_moment_consensus_cost"):
         raise ValueError("unknown collision policy")
-    if collision_policy != "native" and dtype != torch.float32:
+    if precision_policy not in ("uniform", "fp64_parents_fp32_leaf"):
+        raise ValueError("unknown precision policy")
+    if precision_policy != "uniform" and (depth < 1 or dtype != torch.float64):
+        raise ValueError("mixed leaf requires depth >= 1 and FP64 root")
+    if collision_policy != "native" and dtype != torch.float32 and precision_policy == "uniform":
         raise ValueError("mixed collision policies require float32")
     def collision_step(state, tau):
-        if collision_policy == "native":
+        if collision_policy == "native" or state.dtype == torch.float64:
             return collide_bgk3d(state, tau)
         return collide_bgk3d_mixed(state, tau, policy=collision_policy)
 
@@ -71,7 +75,7 @@ def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native", *, pro
             maximum_reflux_correction_fraction=cap)
         configs.append(config)
         tau=config.tau_fine
-    amr=NestedStaticBlockAMR3D(f,configs)
+    amr=NestedStaticBlockAMR3D(f,configs,precision_policy=precision_policy)
     ledger=ShellAMRConservationLedger(depth)
     initial=measure_composite_inventory(amr.level_populations,configs)
     history=[]
@@ -99,7 +103,13 @@ def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native", *, pro
             progress(row)
         if not snapshot.finite:
             raise FloatingPointError("nonfinite owned state")
-    return {"depth":depth,"steps":steps,"dtype":str(dtype),"collision_policy":collision_policy,"rounding":rounding,
+    storage = {}
+    if precision_policy != "uniform":
+        storage = {"precision_policy": precision_policy,
+                   "level_dtypes": [str(x.dtype) for x in amr.level_populations],
+                   "population_storage_bytes": sum(x.numel()*x.element_size() for x in amr.level_populations),
+                   "fp64_population_storage_bytes": sum(x.numel()*8 for x in amr.level_populations)}
+    return {**storage, "depth":depth,"steps":steps,"dtype":str(dtype),"collision_policy":collision_policy,"rounding":rounding,
             "correction_cap":cap,"initial":asdict(initial),"history":history,
             "max_abs_mass_drift":max(abs(s["mass_drift"]) for s in history),
             "max_abs_momentum_drift":max(abs(v) for s in history for v in s["momentum_drift"]),
@@ -118,6 +128,7 @@ def main():
     p.add_argument("--dtype",choices=("float32","float64"),default="float32")
     p.add_argument("--rounding",choices=("nearest","balanced","joint"),default="joint")
     p.add_argument("--collision-policy",choices=("native","fp64_nearest","four_moment","four_moment_consensus","four_moment_consensus_cost"),default="native")
+    p.add_argument("--precision-policy",choices=("uniform","fp64_parents_fp32_leaf"),default="uniform")
     p.add_argument("--cap",type=float,default=.2)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--progress-jsonl",type=Path,help="append each completed root step immediately")
@@ -126,14 +137,14 @@ def main():
         p.error("depth must be 0..8 and steps positive")
     torch.set_num_threads(2)
     if a.progress_jsonl is None:
-        result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap,a.collision_policy)
+        result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap,a.collision_policy,precision_policy=a.precision_policy)
     else:
         with a.progress_jsonl.open("w") as trace:
             def emit(row):
                 trace.write(json.dumps(row,allow_nan=False)+"\n")
                 trace.flush()
                 print(f"completed root step {row['step']}/{a.steps}",flush=True)
-            result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap,a.collision_policy,progress=emit)
+            result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap,a.collision_policy,progress=emit,precision_policy=a.precision_policy)
     a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
 
 
