@@ -1,0 +1,65 @@
+{
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x154_test_x127_adversarial_audit.py tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 101,
+      "skipped": 0,
+      "wall_s": 19.36,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py check",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "summary": {
+        "n_crashes": 0,
+        "n_x154_correct_reject": 1,
+        "n_x154_false_accept": 11,
+        "n_x240_honest_accept": 4,
+        "n_x240_invalid_reject": 12,
+        "target_gate_pass": false,
+        "thresholds_passed": true
+      }
+    },
+    {
+      "command": "git diff --check origin/main...HEAD",
+      "exit_code": 0
+    }
+  ],
+  "generated_utc": "2026-12-30T19:31:52.926975+00:00",
+  "independence": "same executor; pending independent review",
+  "progress_report": {
+    "embedded_figures": 1,
+    "generated_utc": "2026-12-30T19:31:04.288396+00:00",
+    "id": 40548,
+    "markdown_sha256": "3a8af348db479eefa398e55da9d97e5e1a79cfd44f9c262b20ea7239346c8706",
+    "mission_match": true,
+    "note": "Paper-level progress report published; no solver field cloud because the audit performed zero solver steps.",
+    "payload_bytes": 51547,
+    "png_bytes": 34885,
+    "post_http": 200,
+    "readback_http": 200,
+    "status": "published",
+    "title_match": true
+  },
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x240-post-commit-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X240_report_receipt.json": [],
+    "docs/suboff_accuracy/X240_verification.json": [],
+    "docs/suboff_accuracy/X240_x154_filesystem_boundary_audit.json": [],
+    "docs/suboff_accuracy/X240_x154_filesystem_boundary_audit.md": [],
+    "tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py": [],
+    "tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py": []
+  },
+  "source_commit": "da6317e3f245e6d0817af01b83a7960254653226",
+  "status": "pending_independent_review",
+  "worktree_clean": true
+}

@@ -1,0 +1,96 @@
+{
+  "artifacts": {
+    "docs/suboff_accuracy/X240_x154_filesystem_boundary_audit.json": {
+      "bytes": 18721,
+      "sha256": "2ef71d00e0c89cab2dfd377c1ba49e9c0fd0f40822629acc50d0418444ac93c6"
+    },
+    "docs/suboff_accuracy/X240_x154_filesystem_boundary_audit.md": {
+      "bytes": 6281,
+      "sha256": "2e1183054fa3fbca8025ba04aa16ef21b1a395e9245b4a9e959594095a59faf1"
+    },
+    "tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py": {
+      "bytes": 9368,
+      "sha256": "350d60744f7bd65f7f83d747cb2c686a48acaf400e113962125308cdec42a1f3"
+    },
+    "tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py": {
+      "bytes": 30423,
+      "sha256": "c3db95e5f05c68b54d23a7917d53e41ad861995218ba10031b4aa6dfb74e003d"
+    }
+  },
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py audit",
+      "exit_code": 0,
+      "summary": {
+        "crashes": 0,
+        "thresholds_passed": true,
+        "x154_correct_reject": 1,
+        "x154_false_accept": 11,
+        "x240_honest_accept": 4,
+        "x240_invalid_reject": 12
+      }
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py check",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "reason": "target_gate_pass=false reproduces the real X154 defect",
+      "summary": {
+        "target_gate_pass": false,
+        "x154_false_accept": 11,
+        "x240_invalid_reject": 12
+      }
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 -O tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py check",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "reason": "optimized mode preserves the fail-closed audit result"
+    },
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 41,
+      "skipped": 0,
+      "wall_s": 9.2,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x154_test_x127_adversarial_audit.py tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 101,
+      "skipped": 0,
+      "wall_s": 15.9,
+      "warnings": 1
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "generated_utc": "2026-12-30T19:30:16.937247+00:00",
+  "independence": "same executor; pending independent review",
+  "physical_accuracy": "not_evaluated_static_evidence_gate_audit",
+  "resource": {
+    "audit_wall_s": 4.45764647051692,
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x240-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X240_x154_filesystem_boundary_audit.json": [],
+    "docs/suboff_accuracy/X240_x154_filesystem_boundary_audit.md": [],
+    "tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py": [],
+    "tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py": []
+  },
+  "source_commit": "1869add00806e53507923a1ae2fb3de654fd852a",
+  "status": "pending_independent_review"
+}
