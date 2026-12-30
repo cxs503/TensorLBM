@@ -151,7 +151,7 @@ churchill_bernstein(100, 7.0) = 11.82  # 文献值 ~11.8 ✓
 ### 7.1 代码产物
 - `src/tensorlbm/heat_convection_benchmarks.py`: 主模块（~550 行）
 - `tests/test_heat_convection_benchmarks.py`: 测试（10 项，全部通过）
-- `scripts/run_p67n01_benchmark.py`: 基准测试脚本
+- [归档基准测试脚本](../development/verification/p67_n01_heat_convection/run_p67n01_benchmark.py)。从仓库根目录运行，先创建 `runs/`。原始入口与校验和见[迁移台账](architecture/migrations/p67-n01-heat-convection-driver-2026-12-30.json)。
 - `runs/p67n01_benchmark_results.json`: 结果数据
 
 ### 7.2 测试执行
