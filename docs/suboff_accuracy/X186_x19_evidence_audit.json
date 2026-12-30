@@ -1,0 +1,458 @@
+{
+  "schema": "suboff-acc/x186-x19-evidence-audit/v1",
+  "lane": "X186",
+  "target": {
+    "lane": "X19",
+    "commit": "def9c5a5f1ccc731874ea63245932f69169c5128",
+    "tool_sha256": "acdec56de3f392f6dc74428f1aca07d9c452b831504983f83db13bbbcd99acd3",
+    "evidence_sha256": "7441a1c3cf4835caecc5954145731ca02a3757ffadc1e38e460ef6e4cac7cc51",
+    "extract_sha256": "7e7cf83d5ae99404ca2597672dc72e038444435f9fecd26166dcab2cece77215",
+    "source_commit": "02998076c",
+    "source_sha256": "47d9047893167ae19d02048ae92f1b3865f5ea8fa61abaee9e0cd720a71dab0e"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "stationarity_assessed": false,
+    "physical_accuracy_claim": false,
+    "note": "Static evidence-gate audit plus independent arithmetic and dense geometry cross-check; no flow-solver run."
+  },
+  "canonical": {
+    "x19_check": {
+      "rc": 0,
+      "stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "stderr": ""
+    },
+    "strict_accept": true,
+    "strict_reasons": [],
+    "stable_sha256": "c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710",
+    "all_pass": true
+  },
+  "mutations": [
+    {
+      "id": "M01",
+      "severity": "high",
+      "path": "summary/max_x12_relative_change",
+      "description": "erase the maximum elasticity change",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.summary.max_x12_relative_change: float bits differ",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M02",
+      "severity": "high",
+      "path": "summary/sign_flip_tags",
+      "description": "erase all sign flips",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.summary.sign_flip_tags: length 0 != 3",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M03",
+      "severity": "high",
+      "path": "verdicts/x12_ct_elasticity_changed",
+      "description": "flip the elasticity-change verdict",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.verdicts.x12_ct_elasticity_changed: value False != True",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M04",
+      "severity": "high",
+      "path": "all_pass",
+      "description": "mark the saved report as failed",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.all_pass: value False != True",
+        "$.stable_sha256: does not authenticate the saved object",
+        "$.all_pass: saved artifact is not a passing report"
+      ]
+    },
+    {
+      "id": "M05",
+      "severity": "high",
+      "path": "x12_recompute/rows/0/elasticity_variant",
+      "description": "replace a force-arm elasticity",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.x12_recompute.rows[0].elasticity_variant: float bits differ",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M06",
+      "severity": "high",
+      "path": "x12_recompute/rows/0/fx1",
+      "description": "replace a raw force value",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.x12_recompute.rows[0].fx1: float bits differ",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M07",
+      "severity": "medium",
+      "path": "x12_recompute/rows/0/stationary",
+      "description": "promote a transient to stationary",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.x12_recompute.rows[0].stationary: value 'stationary' != 'not_stationary'",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M08",
+      "severity": "high",
+      "path": "x12_recompute/source/sha256",
+      "description": "rebind the source hash",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.x12_recompute.source.sha256: source hash mismatch",
+        "$.x12_recompute.source.sha256: value '0000000000000000000000000000000000000000000000000000000000000000' != '47d9047893167ae19d02048ae92f1b3865f5ea8fa61abaee9e0cd720a71dab0e'",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M09",
+      "severity": "high",
+      "path": "x12_recompute/source/commit",
+      "description": "rebind the source commit",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.x12_recompute.source.commit: source commit mismatch",
+        "$.x12_recompute.source.commit: value 'deadbee' != '02998076c'",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M10",
+      "severity": "high",
+      "path": "x12_recompute/source_payload_sha256",
+      "description": "rebind the extracted payload hash",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.x12_recompute.source_payload_sha256: value '0000000000000000000000000000000000000000000000000000000000000000' != 'c80f5eadd0c1bc3dcee221f204e7f24e63acaeb60f99ef351d03e447a88017ed'",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M11",
+      "severity": "high",
+      "path": "x12_recompute/rho0",
+      "description": "change the density used in C_T",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.x12_recompute.rho0: float bits differ",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M12",
+      "severity": "high",
+      "path": "analytic_scan/rows/0/area_elasticity_8000",
+      "description": "erase an analytic area elasticity",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.analytic_scan.rows[0].area_elasticity_8000: float bits differ",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M13",
+      "severity": "medium",
+      "path": "analytic_scan/mother_parity/0/relative_difference",
+      "description": "break mother-helper parity",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.analytic_scan.mother_parity[0].relative_difference: float bits differ",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M14",
+      "severity": "medium",
+      "path": "scope/solver_steps",
+      "description": "change an integer scope count to bool",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.scope.solver_steps: type bool != int",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M15",
+      "severity": "medium",
+      "path": "scope/note",
+      "description": "replace the scope limitation",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.scope.note: value 'fabricated scope' != 'Pure variant geometry and reanalysis of existing X12 raw force summaries.'",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    },
+    {
+      "id": "M16",
+      "severity": "medium",
+      "path": "lane",
+      "description": "relabel the evidence lane",
+      "x19_rc": 0,
+      "x19_false_accept": true,
+      "x19_stdout": "CHECK PASS\nstable_sha256=c0f7740b1e9b6d105684f5ae8dbcbce75bd95283d1c9e1a113f098cc2704c710\nall_pass=True",
+      "strict_accept": false,
+      "strict_reject": true,
+      "strict_reasons": [
+        "$.lane: value 'X999' != 'X19'",
+        "$.stable_sha256: does not authenticate the saved object"
+      ]
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "indent_2",
+      "strict_accept": true,
+      "strict_reasons": []
+    },
+    {
+      "name": "sorted_compact",
+      "strict_accept": true,
+      "strict_reasons": []
+    },
+    {
+      "name": "ascii_escaped",
+      "strict_accept": true,
+      "strict_reasons": []
+    },
+    {
+      "name": "extra_newlines",
+      "strict_accept": true,
+      "strict_reasons": []
+    },
+    {
+      "name": "crlf",
+      "strict_accept": true,
+      "strict_reasons": []
+    },
+    {
+      "name": "reversed_top_level_keys",
+      "strict_accept": true,
+      "strict_reasons": []
+    },
+    {
+      "name": "zero_wall_time",
+      "strict_accept": true,
+      "strict_reasons": []
+    },
+    {
+      "name": "changed_wall_time",
+      "strict_accept": true,
+      "strict_reasons": []
+    }
+  ],
+  "independent_recompute": {
+    "row_count": 7,
+    "rows": [
+      {
+        "tag": "u_in_p1pct",
+        "elasticity_variant": -0.3999892153636475,
+        "sign_flip": false,
+        "independent_S1_lu2": 45.47013857017415,
+        "geometry_relative_error": 7.995894214502387e-09
+      },
+      {
+        "tag": "re_p10pct",
+        "elasticity_variant": -0.07137852979819392,
+        "sign_flip": false,
+        "independent_S1_lu2": 45.47013857017415,
+        "geometry_relative_error": 7.995894214502387e-09
+      },
+      {
+        "tag": "eps_m20pct",
+        "elasticity_variant": 1.7025440313111548,
+        "sign_flip": false,
+        "independent_S1_lu2": 45.47013857017415,
+        "geometry_relative_error": 7.995894214502387e-09
+      },
+      {
+        "tag": "r_over_l_p1pct",
+        "elasticity_variant": -0.8290801615253867,
+        "sign_flip": false,
+        "independent_S1_lu2": 45.934337828079705,
+        "geometry_relative_error": 7.941430963563559e-09
+      },
+      {
+        "tag": "l_over_d_p1pct",
+        "elasticity_variant": 0.5333372333390147,
+        "sign_flip": true,
+        "independent_S1_lu2": 45.091671517728415,
+        "geometry_relative_error": 7.904133017433793e-09
+      },
+      {
+        "tag": "nose_len_p1pct",
+        "elasticity_variant": 0.04256330838463548,
+        "sign_flip": true,
+        "independent_S1_lu2": 45.446631488874196,
+        "geometry_relative_error": 8.133163430539801e-09
+      },
+      {
+        "tag": "stern_len_p1pct",
+        "elasticity_variant": 0.11457795020080032,
+        "sign_flip": true,
+        "independent_S1_lu2": 45.41113598400844,
+        "geometry_relative_error": 8.006886136249583e-09
+      }
+    ],
+    "algebraic_comparison_count": 70,
+    "algebraic_max_relative_error": 0.0,
+    "geometry_comparison_count": 8,
+    "geometry_max_relative_error": 8.133163364391454e-09,
+    "geometry_tolerance": 1e-06,
+    "summary_recomputed": {
+      "max_hull_form_area_elasticity": 0.8403663055789337,
+      "max_area_convergence_rel": 7.085620523822397e-07,
+      "max_volume_convergence_rel": 2.5521818463109493e-07,
+      "max_mother_parity_rel": 7.055832140778762e-09,
+      "max_x12_relative_change": 8.47317175220193
+    },
+    "sign_flip_tags": [
+      "l_over_d_p1pct",
+      "nose_len_p1pct",
+      "stern_len_p1pct"
+    ],
+    "verdicts_recomputed": {
+      "variant_area_response_nonzero": true,
+      "area_quadrature_converged": true,
+      "volume_quadrature_converged": true,
+      "mother_helper_parity": true,
+      "x12_ct_elasticity_changed": true
+    }
+  },
+  "summary": {
+    "mutation_count": 16,
+    "x19_false_accepts": 16,
+    "strict_rejections": 16,
+    "legal_control_count": 8,
+    "legal_controls_accepted": 8,
+    "independent_row_count": 7,
+    "independent_algebraic_max_relative_error": 0.0,
+    "independent_geometry_max_relative_error": 8.133163364391454e-09,
+    "gate_pass": true
+  },
+  "findings": [
+    {
+      "id": "X186-F1",
+      "severity": "HIGH",
+      "title": "Saved X19 evidence is not compared with the recomputed report",
+      "evidence": "X19 --check falsely accepted 16/16 predeclared saved-artifact mutations.",
+      "impact": "Arbitrary saved numeric results, summaries, verdicts, and provenance can be changed while --check still reports PASS.",
+      "remediation": "Compare the complete saved object to a fresh report, excluding only the documented non-deterministic wall_s field; authenticate the saved stable hash."
+    },
+    {
+      "id": "X186-F2",
+      "severity": "HIGH",
+      "title": "Source and payload provenance are not authenticated by the X19 check",
+      "evidence": "M08-M11 changed source hash, source commit, payload hash, and density; all were falsely accepted.",
+      "impact": "A saved report can claim a different raw source or normalization density without detection.",
+      "remediation": "Bind the source path, source commit, source file hash, extract hash, and density to the audited values."
+    },
+    {
+      "id": "X186-F3",
+      "severity": "MEDIUM",
+      "title": "Scope, stationarity, lane, and type semantics are unchecked",
+      "evidence": "M03, M04, M07, and M14-M16 were falsely accepted.",
+      "impact": "A transient can be relabeled stationary, a failed report can be saved as all_pass, and bool/int confusion can pass silently.",
+      "remediation": "Use duplicate-key-safe JSON parsing and recursive type-sensitive comparison; gate stationarity and scope fields explicitly."
+    },
+    {
+      "id": "X186-F4",
+      "severity": "MEDIUM",
+      "title": "Existing X19 tests do not test saved-artifact tampering",
+      "evidence": "The target suite passes 20/20 while the real --check accepts all 16 saved-artifact mutations.",
+      "impact": "The test suite checks extract tampering but not the evidence file that users actually consume.",
+      "remediation": "Add saved-artifact mutation tests and legal serialization controls; keep the existing extract-tamper tests."
+    }
+  ],
+  "checks_not_run": [
+    "Flow-solver execution, stationarity, grid convergence, and experimental C_T accuracy.",
+    "Independent reproduction of the original X12 force histories.",
+    "External primary-source verification of the experimental anchor.",
+    "Different-model independent review."
+  ],
+  "overstated_claims": [
+    "X19 --check establishes saved-artifact integrity; it only compares the saved stable_sha256 string.",
+    "The short X12 force rows are valid steady C_T values; X19 correctly labels them not_stationary."
+  ],
+  "independence_limitations": [
+    "Same repository and executor; no different-model review.",
+    "The target implementation is used to regenerate the canonical report and to replay its checker.",
+    "Force arithmetic and summary logic are independently recomputed; geometry is cross-checked by a separately coded dense frustum integration."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X19_EVIDENCE_GATE",
+  "stable_sha256": "88a8468a25b369dd8fb8ad4696781657199be9e0a77902534ed3946c9dcff88e"
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "suboff-acc/x186-verification/v1",
+  "lane": "X186",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x186_test_x19_evidence_audit.py",
+      "exit_code": 0,
+      "wall_s": 32.549309611320496,
+      "tests": 47,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x19_test_variant_sensitivity.py",
+      "exit_code": 0,
+      "wall_s": 6.107931569218636,
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x186_x19_evidence_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 16.237379398196936,
+      "stdout": "CHECK PASS\nstable_sha256=88a8468a25b369dd8fb8ad4696781657199be9e0a77902534ed3946c9dcff88e\ngate_pass=True",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "wall_s": 0.036286938935518265,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "site_gate": [
+    {
+      "path": "tools/suboff_accuracy/x186_x19_evidence_audit.py",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x186_test_x19_evidence_audit.py",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X186_x19_evidence_audit.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X186_x19_evidence_audit.md",
+      "findings": []
+    }
+  ],
+  "resources": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "solver_steps": 0,
+    "hardware": "generic local CPU runner"
+  },
+  "completion": {
+    "implementation": "completed",
+    "static_audit": "measured",
+    "container_micro_smoke": "not_applicable",
+    "physical_accuracy": "not_evaluated",
+    "independent_review": "pending"
+  },
+  "notes": [
+    "No existing source, test, or assertion was modified.",
+    "The strict gate binds the target tool, raw extract, X12 source, and complete saved X19 object.",
+    "No physical C_T accuracy or engineering-usability claim is made."
+  ]
+}
