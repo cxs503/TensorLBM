@@ -1,0 +1,463 @@
+{
+ "lane": "X238",
+ "checks": {
+  "drag_invalid_total": 16,
+  "drag_legacy_accepted": 11,
+  "drag_new_rejected": 16,
+  "drag_valid_total": 12,
+  "drag_valid_bitwise_equal": 12,
+  "drag_valid_formula_equal": 12,
+  "sidecar_malformed_total": 10,
+  "sidecar_legacy_accepted": 5,
+  "sidecar_new_rejected": 10,
+  "sidecar_valid_total": 2,
+  "sidecar_valid_equal": 2
+ },
+ "contract_ok": true,
+ "drag_cases": [
+  {
+   "name": "fx_nan",
+   "args": [
+    "nan",
+    "0.0583",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_nonfinite",
+   "legacy_returned": true,
+   "legacy_value": "nan",
+   "new_status": "rejected",
+   "new_message": "fx must be a finite real scalar"
+  },
+  {
+   "name": "fx_pos_inf",
+   "args": [
+    "inf",
+    "0.0583",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_nonfinite",
+   "legacy_returned": true,
+   "legacy_value": "inf",
+   "new_status": "rejected",
+   "new_message": "fx must be a finite real scalar"
+  },
+  {
+   "name": "fx_neg_inf",
+   "args": [
+    "-inf",
+    "0.0583",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_nonfinite",
+   "legacy_returned": true,
+   "legacy_value": "-inf",
+   "new_status": "rejected",
+   "new_message": "fx must be a finite real scalar"
+  },
+  {
+   "name": "fx_string",
+   "args": [
+    "'1.0'",
+    "0.0583",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "raised_TypeError",
+   "legacy_returned": false,
+   "legacy_value": null,
+   "new_status": "rejected",
+   "new_message": "fx must be a finite real scalar"
+  },
+  {
+   "name": "fx_bool",
+   "args": [
+    "True",
+    "0.0583",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_finite",
+   "legacy_returned": true,
+   "legacy_value": "79.92880677526095",
+   "new_status": "rejected",
+   "new_message": "fx must be a finite real scalar"
+  },
+  {
+   "name": "r_over_l_nan",
+   "args": [
+    "1.0",
+    "nan",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_nonfinite",
+   "legacy_returned": true,
+   "legacy_value": "nan",
+   "new_status": "rejected",
+   "new_message": "r_over_l must be a finite positive real scalar"
+  },
+  {
+   "name": "r_over_l_inf",
+   "args": [
+    "1.0",
+    "inf",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_finite",
+   "legacy_returned": true,
+   "legacy_value": "0.0",
+   "new_status": "rejected",
+   "new_message": "r_over_l must be a finite positive real scalar"
+  },
+  {
+   "name": "r_over_l_zero",
+   "args": [
+    "1.0",
+    "0.0",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "raised_ZeroDivisionError",
+   "legacy_returned": false,
+   "legacy_value": null,
+   "new_status": "rejected",
+   "new_message": "r_over_l must be a finite positive real scalar"
+  },
+  {
+   "name": "r_over_l_negative",
+   "args": [
+    "1.0",
+    "-0.0583",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_finite",
+   "legacy_returned": true,
+   "legacy_value": "-79.92880677526095",
+   "new_status": "rejected",
+   "new_message": "r_over_l must be a finite positive real scalar"
+  },
+  {
+   "name": "r_over_l_bool",
+   "args": [
+    "1.0",
+    "True",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_finite",
+   "legacy_returned": true,
+   "legacy_value": "4.659849434997713",
+   "new_status": "rejected",
+   "new_message": "r_over_l must be a finite positive real scalar"
+  },
+  {
+   "name": "r_over_l_string",
+   "args": [
+    "1.0",
+    "'0.0583'",
+    "4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "raised_TypeError",
+   "legacy_returned": false,
+   "legacy_value": null,
+   "new_status": "rejected",
+   "new_message": "r_over_l must be a finite positive real scalar"
+  },
+  {
+   "name": "L_zero",
+   "args": [
+    "1.0",
+    "0.0583",
+    "0.0",
+    "0.06"
+   ],
+   "legacy_outcome": "raised_ZeroDivisionError",
+   "legacy_returned": false,
+   "legacy_value": null,
+   "new_status": "rejected",
+   "new_message": "L must be a finite positive real scalar"
+  },
+  {
+   "name": "L_negative",
+   "args": [
+    "1.0",
+    "0.0583",
+    "-4.356",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_finite",
+   "legacy_returned": true,
+   "legacy_value": "79.92880677526095",
+   "new_status": "rejected",
+   "new_message": "L must be a finite positive real scalar"
+  },
+  {
+   "name": "L_nan",
+   "args": [
+    "1.0",
+    "0.0583",
+    "nan",
+    "0.06"
+   ],
+   "legacy_outcome": "returned_nonfinite",
+   "legacy_returned": true,
+   "legacy_value": "nan",
+   "new_status": "rejected",
+   "new_message": "L must be a finite positive real scalar"
+  },
+  {
+   "name": "u_in_zero",
+   "args": [
+    "1.0",
+    "0.0583",
+    "4.356",
+    "0.0"
+   ],
+   "legacy_outcome": "raised_ZeroDivisionError",
+   "legacy_returned": false,
+   "legacy_value": null,
+   "new_status": "rejected",
+   "new_message": "u_in must be a finite positive real scalar"
+  },
+  {
+   "name": "u_in_negative",
+   "args": [
+    "1.0",
+    "0.0583",
+    "4.356",
+    "-0.06"
+   ],
+   "legacy_outcome": "returned_finite",
+   "legacy_returned": true,
+   "legacy_value": "79.92880677526095",
+   "new_status": "rejected",
+   "new_message": "u_in must be a finite positive real scalar"
+  }
+ ],
+ "valid_drag_cases": [
+  {
+   "name": "canonical",
+   "new_status": "returned",
+   "legacy_value": "79.92880677526095",
+   "new_value": "79.92880677526095",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "canonical_rho2",
+   "new_status": "returned",
+   "legacy_value": "39.964403387630476",
+   "new_value": "39.964403387630476",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "negative_fx",
+   "new_status": "returned",
+   "legacy_value": "-79.92880677526095",
+   "new_value": "-79.92880677526095",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "zero_fx",
+   "new_status": "returned",
+   "legacy_value": "0.0",
+   "new_value": "0.0",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "large_fx",
+   "new_status": "returned",
+   "legacy_value": "79928806.77526096",
+   "new_value": "79928806.77526096",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "small_fx",
+   "new_status": "returned",
+   "legacy_value": "7.992880677526096e-08",
+   "new_value": "7.992880677526096e-08",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "integer_inputs",
+   "new_status": "returned",
+   "legacy_value": "0.3183098861837907",
+   "new_value": "0.3183098861837907",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "lattice_units",
+   "new_status": "returned",
+   "legacy_value": "0.0037915700183889694",
+   "new_value": "0.0037915700183889694",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "rho_0p5",
+   "new_status": "returned",
+   "legacy_value": "479.5728406515657",
+   "new_value": "479.5728406515657",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "numpy_like_float",
+   "new_status": "returned",
+   "legacy_value": "25.584320841675567",
+   "new_value": "25.584320841675567",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "tiny_u",
+   "new_status": "returned",
+   "legacy_value": "287743.7043909394",
+   "new_value": "287743.7043909394",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  },
+  {
+   "name": "big_L",
+   "new_status": "returned",
+   "legacy_value": "0.1974776051244255",
+   "new_value": "0.1974776051244255",
+   "bitwise_equal_legacy": true,
+   "bitwise_equal_formula": true
+  }
+ ],
+ "sidecar_cases": [
+  {
+   "name": "missing_key",
+   "kind": "malformed",
+   "legacy_outcome": "returned_nan",
+   "legacy_returned": true,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "invalid_json",
+   "kind": "malformed",
+   "legacy_outcome": "raised_JSONDecodeError",
+   "legacy_returned": false,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "list_root",
+   "kind": "malformed",
+   "legacy_outcome": "raised_AttributeError",
+   "legacy_returned": false,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "string_root",
+   "kind": "malformed",
+   "legacy_outcome": "raised_AttributeError",
+   "legacy_returned": false,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "nan_string",
+   "kind": "malformed",
+   "legacy_outcome": "returned_nan",
+   "legacy_returned": true,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "null_value",
+   "kind": "malformed",
+   "legacy_outcome": "raised_TypeError",
+   "legacy_returned": false,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "bool_value",
+   "kind": "malformed",
+   "legacy_outcome": "returned_1.0",
+   "legacy_returned": true,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "zero_value",
+   "kind": "malformed",
+   "legacy_outcome": "returned_0.0",
+   "legacy_returned": true,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "negative_value",
+   "kind": "malformed",
+   "legacy_outcome": "returned_-0.0583",
+   "legacy_returned": true,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "nonexistent_file",
+   "kind": "malformed",
+   "legacy_outcome": "raised_FileNotFoundError",
+   "legacy_returned": false,
+   "new_status": "rejected",
+   "new_value": null
+  },
+  {
+   "name": "bare_r_over_l",
+   "kind": "valid",
+   "legacy_outcome": "returned_0.0583",
+   "legacy_returned": true,
+   "new_status": "returned",
+   "new_value": "0.0583",
+   "equal_to_legacy": true
+  },
+  {
+   "name": "full_sidecar",
+   "kind": "valid",
+   "legacy_outcome": "returned_0.0583",
+   "legacy_returned": true,
+   "new_status": "returned",
+   "new_value": "0.0583",
+   "equal_to_legacy": true
+  }
+ ],
+ "created_at": "2026-12-30T19:22:33.851963+00:00",
+ "cli_smoke": {
+  "sidecar": {
+   "rc": 0,
+   "r_over_l": 0.0583,
+   "r_over_l_source": "sidecar",
+   "drag_normalization_ready": true,
+   "finite": true
+  },
+  "no_sidecar": {
+   "rc": 0,
+   "r_over_l": "nan",
+   "r_over_l_source": "none",
+   "drag_normalization_ready": false
+  },
+  "bad_sidecar": {
+   "rc": 1,
+   "sres_seen": false,
+   "rejected_sidecar": true
+  }
+ },
+ "L": 12.0
+}
