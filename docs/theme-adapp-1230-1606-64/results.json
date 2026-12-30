@@ -1,0 +1,584 @@
+{
+  "audit_tool_sha256": "db7a6e2fa816adbdc614b9a65377a3527a62a18e468cb5155295c32969d4686e",
+  "controls": {
+    "accepted": 4,
+    "rows": [
+      {
+        "description": "row order is not semantic",
+        "name": "reverse_main_rows",
+        "strict_accepted": true,
+        "strict_error": null
+      },
+      {
+        "description": "supplemental order is not semantic",
+        "name": "reverse_supplemental",
+        "strict_accepted": true,
+        "strict_error": null
+      },
+      {
+        "description": "integral floats are numerically equivalent",
+        "name": "integral_float_counts",
+        "strict_accepted": true,
+        "strict_error": null
+      },
+      {
+        "description": "negative zero is numerically equivalent to zero",
+        "name": "negative_zero",
+        "strict_accepted": true,
+        "strict_error": null
+      }
+    ],
+    "total": 4
+  },
+  "input": {
+    "json": "docs/theme-adapp-1230-1529-46/results.json",
+    "report": "docs/theme-adapp-1230-1529-46/report.md"
+  },
+  "mutations": {
+    "legacy_accepted": 16,
+    "rows": [
+      {
+        "description": "alter a raw GEMM HVP",
+        "legacy_accepted": true,
+        "name": "main_hvp_raw",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').hvp_eager_relative_error mismatch: got=4.726184058108771e-13, expected=0.0012086792024225013"
+      },
+      {
+        "description": "alter the eager HVP reference",
+        "legacy_accepted": true,
+        "name": "main_eager_hvp_raw",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').hvp_eager_relative_error mismatch: got=4.726184058108771e-13, expected=0.0012101418766866418"
+      },
+      {
+        "description": "alter the Richardson finite-difference reference",
+        "legacy_accepted": true,
+        "name": "main_fd_raw",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').hvp_fd_relative_error mismatch: got=2.2235340671370424e-11, expected=0.0012101418985020678"
+      },
+      {
+        "description": "alter a raw forward loss",
+        "legacy_accepted": true,
+        "name": "main_loss_raw",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').forward_relative_error mismatch: got=0.0, expected=3.930094281317817e-06"
+      },
+      {
+        "description": "alter a raw first derivative",
+        "legacy_accepted": true,
+        "name": "main_gradient_raw",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').gradient_relative_error mismatch: got=1.7331106759648204e-12, expected=0.010272582506583978"
+      },
+      {
+        "description": "replace a stored error metric with zero",
+        "legacy_accepted": true,
+        "name": "stored_metric",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').hvp_fd_relative_error mismatch: got=0.0, expected=2.2235340671370424e-11"
+      },
+      {
+        "description": "set a row pass flag to false",
+        "legacy_accepted": true,
+        "name": "pass_flag",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').pass flag is inconsistent with recomputed gates"
+      },
+      {
+        "description": "set a row finite flag to false",
+        "legacy_accepted": true,
+        "name": "finite_flag",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').finite must be true for the canonical record"
+      },
+      {
+        "description": "replace a stored split/packed error with one",
+        "legacy_accepted": true,
+        "name": "form_metric",
+        "strict_accepted": false,
+        "strict_error": "('periodic', 'split').form_hvp_relative_error mismatch: got=1.0, expected=4.1223274919089384e-13"
+      },
+      {
+        "description": "relax the predeclared HVP/FD threshold",
+        "legacy_accepted": true,
+        "name": "threshold_relax",
+        "strict_accepted": false,
+        "strict_error": "thresholds.hvp_fd_relative_error mismatch: got=1.0, expected=1e-06"
+      },
+      {
+        "description": "change the declared random seed",
+        "legacy_accepted": true,
+        "name": "config_seed",
+        "strict_accepted": false,
+        "strict_error": "config.seed mismatch: got=47.0, expected=46.0"
+      },
+      {
+        "description": "replace a solver source hash",
+        "legacy_accepted": true,
+        "name": "source_hash",
+        "strict_accepted": false,
+        "strict_error": "provenance.source_sha256.gemm_step.py mismatch"
+      },
+      {
+        "description": "replace the harness hash",
+        "legacy_accepted": true,
+        "name": "harness_hash",
+        "strict_accepted": false,
+        "strict_error": "provenance.harness_sha256 mismatch"
+      },
+      {
+        "description": "alter a raw full-band HVP",
+        "legacy_accepted": true,
+        "name": "supplemental_hvp",
+        "strict_accepted": false,
+        "strict_error": "supplemental split.hvp_fd_relative_error mismatch: got=1.1778170968046354e-10, expected=0.002847057484261885"
+      },
+      {
+        "description": "alter a full-band finite-difference reference",
+        "legacy_accepted": true,
+        "name": "supplemental_fd",
+        "strict_accepted": false,
+        "strict_error": "supplemental split.hvp_fd_relative_error mismatch: got=1.1778170968046354e-10, expected=0.002855186127395138"
+      },
+      {
+        "description": "alter a stored summary count",
+        "legacy_accepted": true,
+        "name": "summary_count",
+        "strict_accepted": false,
+        "strict_error": "summary.main_passed mismatch: got=5.0, expected=6.0"
+      }
+    ],
+    "strict_accepted": 0,
+    "strict_rejected": 16,
+    "total": 16
+  },
+  "report_audit": {
+    "duplicate_main_keys": {
+      "boundaries/packed": 2,
+      "boundaries/split": 2,
+      "periodic/packed": 2,
+      "periodic/split": 2,
+      "soft-band/packed": 2,
+      "soft-band/split": 2
+    },
+    "duplicate_supplemental_forms": {
+      "packed": 2,
+      "split": 2
+    },
+    "expected_main_rows": 6,
+    "expected_supplemental_rows": 2,
+    "json_sha256": "d63b75a34a3f75860e6f7c29e5d137c28ca86070702b966f4929ff8f621fa9f3",
+    "ok": false,
+    "problems": [
+      {
+        "expected": 6,
+        "kind": "main_row_count",
+        "reported": 12
+      },
+      {
+        "expected": 2,
+        "kind": "supplemental_row_count",
+        "reported": 4
+      },
+      {
+        "counts": {
+          "boundaries/packed": 2,
+          "boundaries/split": 2,
+          "periodic/packed": 2,
+          "periodic/split": 2,
+          "soft-band/packed": 2,
+          "soft-band/split": 2
+        },
+        "kind": "duplicate_main_keys"
+      },
+      {
+        "counts": {
+          "packed": 2,
+          "split": 2
+        },
+        "kind": "duplicate_supplemental_forms"
+      },
+      {
+        "count": 28,
+        "kind": "value_mismatch"
+      }
+    ],
+    "report_sha256": "2f01c0966c0d7db4a19d9586bb4dcc6c5aea3b165eee16f7988ccf92a14f4320",
+    "reported_main_rows": 12,
+    "reported_supplemental_rows": 4,
+    "value_mismatches": [
+      {
+        "field": "forward_relative_error",
+        "key": "periodic/split",
+        "kind": "main_value",
+        "shown": "2.234e-16"
+      },
+      {
+        "field": "gradient_relative_error",
+        "key": "periodic/split",
+        "kind": "main_value",
+        "shown": "2.224e-11"
+      },
+      {
+        "field": "hvp_eager_relative_error",
+        "key": "periodic/split",
+        "kind": "main_value",
+        "shown": "7.673e-11"
+      },
+      {
+        "field": "hvp_fd_relative_error",
+        "key": "periodic/split",
+        "kind": "main_value",
+        "shown": "1.220e-09"
+      },
+      {
+        "field": "form_hvp_relative_error",
+        "key": "periodic/split",
+        "kind": "main_value",
+        "shown": "0.000e+00"
+      },
+      {
+        "field": "forward_relative_error",
+        "key": "periodic/packed",
+        "kind": "main_value",
+        "shown": "2.234e-16"
+      },
+      {
+        "field": "gradient_relative_error",
+        "key": "periodic/packed",
+        "kind": "main_value",
+        "shown": "9.002e-12"
+      },
+      {
+        "field": "hvp_eager_relative_error",
+        "key": "periodic/packed",
+        "kind": "main_value",
+        "shown": "7.673e-11"
+      },
+      {
+        "field": "hvp_fd_relative_error",
+        "key": "periodic/packed",
+        "kind": "main_value",
+        "shown": "1.220e-09"
+      },
+      {
+        "field": "form_hvp_relative_error",
+        "key": "periodic/packed",
+        "kind": "main_value",
+        "shown": "0.000e+00"
+      },
+      {
+        "field": "forward_relative_error",
+        "key": "soft-band/split",
+        "kind": "main_value",
+        "shown": "0.000e+00"
+      },
+      {
+        "field": "gradient_relative_error",
+        "key": "soft-band/split",
+        "kind": "main_value",
+        "shown": "1.698e-14"
+      },
+      {
+        "field": "hvp_eager_relative_error",
+        "key": "soft-band/split",
+        "kind": "main_value",
+        "shown": "2.301e-14"
+      },
+      {
+        "field": "hvp_fd_relative_error",
+        "key": "soft-band/split",
+        "kind": "main_value",
+        "shown": "3.793e-11"
+      },
+      {
+        "field": "form_hvp_relative_error",
+        "key": "soft-band/split",
+        "kind": "main_value",
+        "shown": "1.950e-16"
+      },
+      {
+        "field": "forward_relative_error",
+        "key": "soft-band/packed",
+        "kind": "main_value",
+        "shown": "2.235e-16"
+      },
+      {
+        "field": "gradient_relative_error",
+        "key": "soft-band/packed",
+        "kind": "main_value",
+        "shown": "1.772e-14"
+      },
+      {
+        "field": "hvp_eager_relative_error",
+        "key": "soft-band/packed",
+        "kind": "main_value",
+        "shown": "2.321e-14"
+      },
+      {
+        "field": "hvp_fd_relative_error",
+        "key": "soft-band/packed",
+        "kind": "main_value",
+        "shown": "3.794e-11"
+      },
+      {
+        "field": "form_hvp_relative_error",
+        "key": "soft-band/packed",
+        "kind": "main_value",
+        "shown": "1.950e-16"
+      },
+      {
+        "field": "forward_relative_error",
+        "key": "boundaries/split",
+        "kind": "main_value",
+        "shown": "1.134e-16"
+      },
+      {
+        "field": "forward_relative_error",
+        "key": "boundaries/packed",
+        "kind": "main_value",
+        "shown": "1.134e-16"
+      },
+      {
+        "field": "hvp",
+        "form": "split",
+        "kind": "supplemental_value",
+        "shown": "-3.181904440207e-01"
+      },
+      {
+        "field": "hvp_fd",
+        "form": "split",
+        "kind": "supplemental_value",
+        "shown": "-3.181904440276e-01"
+      },
+      {
+        "field": "hvp_fd_relative_error",
+        "form": "split",
+        "kind": "supplemental_value",
+        "shown": "2.148e-11"
+      },
+      {
+        "field": "hvp",
+        "form": "packed",
+        "kind": "supplemental_value",
+        "shown": "-3.181904440207e-01"
+      },
+      {
+        "field": "hvp_fd",
+        "form": "packed",
+        "kind": "supplemental_value",
+        "shown": "-3.181904440276e-01"
+      },
+      {
+        "field": "hvp_fd_relative_error",
+        "form": "packed",
+        "kind": "supplemental_value",
+        "shown": "2.148e-11"
+      }
+    ]
+  },
+  "schema": "tensorlbm.adapp.bgk-gemm-second-order-audit/v1",
+  "summary": {
+    "canonical_json_accepted": true,
+    "legacy_mutation_accepts": 16,
+    "legal_control_total": 4,
+    "legal_controls_accepted": 4,
+    "max_abs_metric_diff": 0.0,
+    "mutation_total": 16,
+    "report_ok": false,
+    "report_row_count_mismatches": 2,
+    "strict_mutation_rejects": 16
+  },
+  "validation": {
+    "main": {
+      "max_abs_metric_diff": 0.0,
+      "rows": [
+        {
+          "form": "split",
+          "form_hvp_relative_error": 4.1223274919089384e-13,
+          "metrics": {
+            "forward_relative_error": 0.0,
+            "gradient_relative_error": 1.7331106759648204e-12,
+            "hvp_eager_relative_error": 4.726184058108771e-13,
+            "hvp_fd_relative_error": 2.2235340671370424e-11
+          },
+          "pass": true,
+          "raw": {
+            "eager_gradient": 0.09734650459393106,
+            "eager_hvp": -0.8273493889898373,
+            "eager_loss": -254.44682199060642,
+            "fd_h": -0.8273494410246385,
+            "fd_richardson": -0.827349388971832,
+            "gradient": 0.09734650459409977,
+            "hvp": -0.8273493889902284,
+            "loss": -254.44682199060642
+          },
+          "scope": "periodic"
+        },
+        {
+          "form": "packed",
+          "form_hvp_relative_error": 4.1223274919089384e-13,
+          "metrics": {
+            "forward_relative_error": 1.116999976971741e-16,
+            "gradient_relative_error": 3.4848968062811576e-12,
+            "hvp_eager_relative_error": 8.848511550019658e-13,
+            "hvp_fd_relative_error": 2.2647573420570485e-11
+          },
+          "pass": true,
+          "raw": {
+            "eager_gradient": 0.09734650459393106,
+            "eager_hvp": -0.8273493889898373,
+            "eager_loss": -254.44682199060642,
+            "fd_h": -0.8273494410246385,
+            "fd_richardson": -0.827349388971832,
+            "gradient": 0.0973465045942703,
+            "hvp": -0.8273493889905694,
+            "loss": -254.4468219906064
+          },
+          "scope": "periodic"
+        },
+        {
+          "form": "split",
+          "form_hvp_relative_error": 4.766173668795954e-15,
+          "metrics": {
+            "forward_relative_error": 1.1175116784632853e-16,
+            "gradient_relative_error": 2.2374784788818115e-14,
+            "hvp_eager_relative_error": 2.7730464982086317e-14,
+            "hvp_fd_relative_error": 1.413034006716e-10
+          },
+          "pass": true,
+          "raw": {
+            "eager_gradient": 0.11474482408111196,
+            "eager_hvp": 0.06405795360978492,
+            "eager_loss": -254.3303124087913,
+            "fd_h": 0.06405795353742194,
+            "fd_richardson": 0.0640579536188383,
+            "gradient": 0.11474482408111453,
+            "hvp": 0.0640579536097867,
+            "loss": -254.33031240879131
+          },
+          "scope": "soft-band"
+        },
+        {
+          "form": "packed",
+          "form_hvp_relative_error": 4.766173668795954e-15,
+          "metrics": {
+            "forward_relative_error": 1.1175116784632853e-16,
+            "gradient_relative_error": 2.551934913751688e-14,
+            "hvp_eager_relative_error": 3.2496638650882405e-14,
+            "hvp_fd_relative_error": 1.4129863449793188e-10
+          },
+          "pass": true,
+          "raw": {
+            "eager_gradient": 0.11474482408111196,
+            "eager_hvp": 0.06405795360978492,
+            "eager_loss": -254.3303124087913,
+            "fd_h": 0.06405795353742194,
+            "fd_richardson": 0.0640579536188383,
+            "gradient": 0.11474482408111489,
+            "hvp": 0.064057953609787,
+            "loss": -254.33031240879131
+          },
+          "scope": "soft-band"
+        },
+        {
+          "form": "split",
+          "form_hvp_relative_error": 0.0,
+          "metrics": {
+            "forward_relative_error": 2.266305791080119e-16,
+            "gradient_relative_error": 0.0,
+            "hvp_eager_relative_error": 0.0,
+            "hvp_fd_relative_error": 7.389296018879249e-13
+          },
+          "pass": true,
+          "raw": {
+            "eager_gradient": -9.162306001973903,
+            "eager_hvp": 24.544426537997566,
+            "eager_loss": -250.8197220539974,
+            "fd_h": 24.54442653799127,
+            "fd_richardson": 24.54442653797943,
+            "gradient": -9.162306001973903,
+            "hvp": 24.544426537997566,
+            "loss": -250.81972205399745
+          },
+          "scope": "boundaries"
+        },
+        {
+          "form": "packed",
+          "form_hvp_relative_error": 0.0,
+          "metrics": {
+            "forward_relative_error": 2.266305791080119e-16,
+            "gradient_relative_error": 0.0,
+            "hvp_eager_relative_error": 0.0,
+            "hvp_fd_relative_error": 7.389296018879249e-13
+          },
+          "pass": true,
+          "raw": {
+            "eager_gradient": -9.162306001973903,
+            "eager_hvp": 24.544426537997566,
+            "eager_loss": -250.8197220539974,
+            "fd_h": 24.54442653799127,
+            "fd_richardson": 24.54442653797943,
+            "gradient": -9.162306001973903,
+            "hvp": 24.544426537997566,
+            "loss": -250.81972205399745
+          },
+          "scope": "boundaries"
+        }
+      ]
+    },
+    "max_abs_metric_diff": 0.0,
+    "provenance": {
+      "device": "cpu",
+      "dtype": "float64",
+      "harness_sha256": "10a1737db76495b83c2975846d8733d8f45b9243830f9f6a891585f9e8d8b466",
+      "source_sha256": {
+        "autograd_path.py": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+        "gemm_step.py": "fd8763830f4988ac32977605051014fd5ecd482b39ff3e084ae8e8c5ae683af6",
+        "soft_geometry.py": "857735695a3d8ed59d9f5696fb3409b9bec0ccb81fcce9aeef8ceea6a7bcfefe"
+      },
+      "torch_version": "2.7.1"
+    },
+    "status": "ok",
+    "summary": {
+      "all_passed": true,
+      "exit_code": 0,
+      "main_combinations": 6,
+      "main_passed": 6,
+      "max_hvp_eager_relative_error": 8.848511550019658e-13,
+      "max_hvp_fd_relative_error": 1.413034006716e-10,
+      "supplemental_passed": 2
+    },
+    "supplemental": {
+      "max_abs_metric_diff": 0.0,
+      "rows": [
+        {
+          "form": "split",
+          "form_hvp_relative_error": 6.321737282134486e-16,
+          "hvp_fd_relative_error": 1.1778170968046354e-10,
+          "pass": true,
+          "raw": {
+            "gradient": -0.13277219771389298,
+            "hvp": -0.3512398491353625,
+            "hvp_fd": -0.3512398491767321,
+            "loss": -253.56636314339818
+          }
+        },
+        {
+          "form": "packed",
+          "form_hvp_relative_error": 6.321737282134486e-16,
+          "hvp_fd_relative_error": 1.1778234185419169e-10,
+          "pass": true,
+          "raw": {
+            "gradient": -0.1327721977138929,
+            "hvp": -0.35123984913536227,
+            "hvp_fd": -0.3512398491767321,
+            "loss": -253.5663631433982
+          }
+        }
+      ]
+    }
+  }
+}

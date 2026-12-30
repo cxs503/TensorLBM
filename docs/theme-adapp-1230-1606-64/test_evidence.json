@@ -1,0 +1,10 @@
+{
+  "command": "PYTHONPATH=src python3 -m pytest -q --disable-warnings tests/test_theme_adapp_1230_1606_64_bgk_second_order_audit.py tests/test_theme_adapp_1230_1529_46_bgk_gemm_second_order.py",
+  "exit_code": 0,
+  "failed": 0,
+  "log": "pytest.txt",
+  "passed": 56,
+  "skipped": 0,
+  "wall_seconds": 19.67,
+  "warnings": 1
+}
