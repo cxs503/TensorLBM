@@ -1,9 +1,11 @@
 """Portable CPU BF16 matrix multiplication with FP64 accumulation.
 
 The public helpers in this module deliberately avoid native instruction-set
-extensions.  BF16 operands are converted exactly to FP64 and multiplied in
-bounded K-chunks, so the result container and every accumulation step are
-FP64.  This is a numerical reference path, not a performance fast path.
+extensions.  FP64 sources are quantized directly to BF16 with round-half-even
+bit arithmetic, avoiding the historical double rounding through FP32.  BF16
+operands are converted exactly to FP64 and multiplied in bounded K-chunks, so
+the result container and every accumulation step are FP64.  This is a
+numerical reference path, not a performance fast path.
 """
 
 from __future__ import annotations
@@ -32,6 +34,80 @@ def _validate_bf16_matrix(value: torch.Tensor, name: str) -> None:
 def _validate_chunk(k_chunk: int) -> None:
     if isinstance(k_chunk, bool) or not isinstance(k_chunk, int) or k_chunk < 1:
         raise ValueError("k_chunk must be a positive integer")
+
+
+def _fp64_to_bf16_rne(value: torch.Tensor) -> torch.Tensor:
+    """Convert finite FP64 values to BF16 with one exact RNE rounding.
+
+    The conversion is performed on the FP64 sign/exponent/mantissa bits.  In
+    particular, it does not pass through FP32, so values immediately below a
+    BF16 midpoint cannot be lifted onto that midpoint by a second rounding.
+    The caller is responsible for the dtype/device/finite preconditions.
+    """
+
+    shape = value.shape
+    flat = value.contiguous().reshape(-1)
+    raw = flat.view(torch.int64)
+    sign = (raw >> 63) & 1
+    exponent = (raw >> 52) & 0x7FF
+    mantissa = raw & ((1 << 52) - 1)
+    is_normal = exponent != 0
+    significand = torch.where(is_normal, mantissa + (1 << 52), mantissa)
+
+    # Normal BF16 results retain eight significand bits.  The low 45 FP64
+    # mantissa bits are discarded with ties-to-even.
+    shift = 45
+    retained = significand >> shift
+    remainder = significand & ((1 << shift) - 1)
+    halfway = 1 << (shift - 1)
+    round_up = (remainder > halfway) | ((remainder == halfway) & ((retained & 1) == 1))
+    retained = retained + round_up.to(torch.int64)
+    binary_exponent = exponent - 1023
+    carry = retained >= 256
+    retained = torch.where(carry, retained >> 1, retained)
+    binary_exponent = torch.where(carry, binary_exponent + 1, binary_exponent)
+    normal_bits = (sign << 15) | ((binary_exponent + 127) << 7) | (retained - 128)
+    normal_bits = torch.where(
+        binary_exponent > 127, (sign << 15) | 0x7F80, normal_bits
+    )
+
+    # Subnormal BF16 results are integer multiples of 2**-133.  FP64
+    # subnormals and all smaller values round to signed zero.  Clamping the
+    # shift keeps unused normal-range arithmetic well-defined.
+    sub_shift = 942 - exponent
+    clamped_shift = torch.clamp(sub_shift, min=1, max=62)
+    sub_retained = significand >> clamped_shift
+    sub_remainder = significand & ((1 << clamped_shift) - 1)
+    sub_halfway = 1 << (clamped_shift - 1)
+    sub_round_up = (sub_remainder > sub_halfway) | (
+        (sub_remainder == sub_halfway) & ((sub_retained & 1) == 1)
+    )
+    sub_retained = sub_retained + sub_round_up.to(torch.int64)
+    sub_retained = torch.where(sub_shift >= 63, torch.zeros_like(sub_retained), sub_retained)
+    subnormal_bits = (sign << 15) | sub_retained
+
+    normal_target = is_normal & (exponent >= 897)
+    bits = torch.where(normal_target, normal_bits, subnormal_bits)
+    return bits.to(torch.int16).view(torch.bfloat16).reshape(shape)
+
+
+class _QuantizeBF16RNE(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, value: torch.Tensor) -> torch.Tensor:
+        ctx.input_dtype = value.dtype
+        if value.dtype == torch.float32:
+            return value.to(torch.bfloat16)
+        return _fp64_to_bf16_rne(value)
+
+    @staticmethod
+    def backward(ctx, grad_output: torch.Tensor):
+        return grad_output.to(ctx.input_dtype)
+
+
+def _quantize_bf16_rne(value: torch.Tensor) -> torch.Tensor:
+    """Quantize FP32/FP64 with the same straight-through gradient as ``to``."""
+
+    return _QuantizeBF16RNE.apply(value)
 
 
 def _shares_storage(a: torch.Tensor, b: torch.Tensor) -> bool:
@@ -125,7 +201,9 @@ def bf16_forward_fp64_mm(
             raise ValueError(f"{name} must be a strided 2-D matrix")
         if not bool(torch.isfinite(value).all()):
             raise ValueError(f"{name} must contain only finite values")
-    return bf16_mm_fp64(A.to(torch.bfloat16), X.to(torch.bfloat16), k_chunk=k_chunk)
+    return bf16_mm_fp64(
+        _quantize_bf16_rne(A), _quantize_bf16_rne(X), k_chunk=k_chunk
+    )
 
 
 def relative_max_error(got: torch.Tensor, ref: torch.Tensor) -> float:

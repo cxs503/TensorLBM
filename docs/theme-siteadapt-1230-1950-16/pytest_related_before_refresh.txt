@@ -1,0 +1,49 @@
+....................................................................F... [ 63%]
+...................F......................                               [100%]
+=================================== FAILURES ===================================
+______________________ test_stored_audit_is_reproducible _______________________
+
+    def test_stored_audit_is_reproducible() -> None:
+        assert _STORED_AUDIT.exists()
+>       assert audit.main(["--check", str(_STORED_AUDIT)]) == 0
+E       AssertionError: assert 3 == 0
+E        +  where 3 = <function main at 0x7f622b813640>(['--check', '[runner repo]/docs/evidence/theme_siteadapt_1229_2030_78/audit.json'])
+E        +    where <function main at 0x7f622b813640> = audit.main
+
+tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py:247: AssertionError
+----------------------------- Captured stderr call -----------------------------
+audit mismatch at .conditioning.randomized[1].failure_fraction (0.975 vs 0.945)
+___________ test_evidence_is_bound_to_the_modified_benchmark_source ____________
+
+    def test_evidence_is_bound_to_the_modified_benchmark_source() -> None:
+        before = json.loads((DOCS / "before.json").read_text(encoding="utf-8"))
+        after = json.loads((DOCS / "after.json").read_text(encoding="utf-8"))
+        assert before["benchmark_source_sha256"] != after["benchmark_source_sha256"]
+        assert after["benchmark_source_sha256"] == tool._sha256(BENCHMARK_PATH)
+>       assert after["operator_source_sha256"] == tool._sha256(tool.OPERATOR_SOURCE)
+E       AssertionError: assert '99fd3f75dccd...143ecef0cd593' == '59eec69a6991...45541d6b5303b'
+E
+E         - 59eec69a69916553b3636866ee7272abdf09dec3be981b090d445541d6b5303b
+E         + 99fd3f75dccd88dd17682598520515453c366da733fb3d8e44c143ecef0cd593
+
+tests/test_theme-siteadapt-1230-1826-57_bf16_timing_witness.py:129: AssertionError
+=============================== warnings summary ===============================
+[runner packages]/anyio/pytest_plugin.py:14
+  [runner packages]/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+[runner packages]/_pytest/config/__init__.py:1636
+  [runner packages]/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py::test_stored_audit_is_reproducible
+FAILED tests/test_theme-siteadapt-1230-1826-57_bf16_timing_witness.py::test_evidence_is_bound_to_the_modified_benchmark_source
+2 failed, 112 passed, 2 warnings in 36.05s

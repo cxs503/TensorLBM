@@ -1,0 +1,33 @@
+# Commands and exit codes
+
+```text
+PYTHONPATH=src python3 tools/theme-siteadapt-1230-1950-16_bf16_rne_audit.py --out docs/theme-siteadapt-1230-1950-16/results.json --md docs/theme-siteadapt-1230-1950-16/REPORT.md
+# exit 0 (initial replay; final replay below also exit 0)
+
+PYTHONPATH=src python3 tools/theme-siteadapt-1230-1950-16_bf16_rne_audit.py --check docs/theme-siteadapt-1230-1950-16/results.json
+# exit 0
+
+PYTHONPATH=src python3 -m pytest tests/test_theme-siteadapt-1230-1950-16_bf16_rne.py tests/test_theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py tests/test_theme_siteadapt_1229_1646_02_bf16_fp64_benchmark.py -q
+# exit 0; 101 passed
+
+PYTHONPATH=src python3 -m pytest tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py tests/test_theme_siteadapt_1230_0141_74_bf16_gemm_equiv.py tests/test_theme_siteadapt_1230_1826_57_bf16_timing_witness.py tests/test_theme_siteadapt_1230_1044_19_bf16_out_alias.py -q
+# exit 4; mistyped path, retained
+
+PYTHONPATH=src python3 -m pytest tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py tests/test_theme_siteadapt_1230_0141_74_bf16_gemm_equiv.py tests/test_theme-siteadapt-1230-1826-57_bf16_timing_witness.py tests/test_theme_siteadapt_1230_1044_19_bf16_out_alias.py -q
+# exit 1; stale witness hash plus pre-existing stored-audit mismatch, retained
+
+PYTHONPATH=src python3 -m pytest tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py::test_stored_audit_is_reproducible -q
+# exit 1 on the exact parent commit; same pre-existing mismatch
+
+PYTHONPATH=src python3 tools/theme-siteadapt-1230-1826-57_bf16_timing_witness.py --benchmark benchmarks/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py --out docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/after.json --expect fixed
+# exit 0; 3/3 witness rejections, 0 fault reports
+
+PYTHONPATH=src python3 -m pytest tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py tests/test_theme_siteadapt_1230_0141_74_bf16_gemm_equiv.py tests/test_theme-siteadapt-1230-1826-57_bf16_timing_witness.py tests/test_theme_siteadapt_1230_1044_19_bf16_out_alias.py --deselect tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py::test_stored_audit_is_reproducible -q
+# exit 0; 113 passed, 1 deselected
+
+PYTHONPATH=src python3 -m pytest tests/test_theme-siteadapt-1230-1950-16_bf16_rne.py tests/test_theme-siteadapt-1230-1826-57_bf16_timing_witness.py::test_evidence_is_bound_to_the_modified_benchmark_source -q
+# exit 0; 21 passed
+
+python3 -m ruff check src/tensorlbm/kernels/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py tests/test_theme-siteadapt-1230-1950-16_bf16_rne.py tools/theme-siteadapt-1230-1950-16_bf16_rne_audit.py
+# exit 0
+```

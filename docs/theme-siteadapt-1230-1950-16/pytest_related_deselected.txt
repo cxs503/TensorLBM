@@ -1,0 +1,12 @@
+........................................................................ [ 63%]
+.........................................                                [100%]
+=============================== warnings summary ===============================
+[runner packages]/_pytest/config/__init__.py:1636
+  [runner packages]/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+(fastapi absent): 6 files: test_apps_api.py, test_data_catalog_api.py, test_demo_mount.py, test_drag_echo_api.py, test_drag_surrogate_api.py, test_general_sim_d3q27.py
+113 passed, 1 deselected, 1 warning in 6.27s

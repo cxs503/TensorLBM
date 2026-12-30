@@ -1,0 +1,33 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_stored_audit_is_reproducible _______________________
+
+    def test_stored_audit_is_reproducible() -> None:
+        assert _STORED_AUDIT.exists()
+>       assert audit.main(["--check", str(_STORED_AUDIT)]) == 0
+E       AssertionError: assert 3 == 0
+E        +  where 3 = <function main at 0x7f907f0c3010>(['--check', '[runner repo]/docs/evidence/theme_siteadapt_1229_2030_78/audit.json'])
+E        +    where <function main at 0x7f907f0c3010> = audit.main
+
+tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py:247: AssertionError
+----------------------------- Captured stderr call -----------------------------
+audit mismatch at .conditioning.randomized[1].failure_fraction (0.975 vs 0.945)
+=============================== warnings summary ===============================
+[runner packages]/anyio/pytest_plugin.py:14
+  [runner packages]/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+[runner packages]/_pytest/config/__init__.py:1636
+  [runner packages]/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme_siteadapt_1229_2030_78_bf16_fp64_gemm_audit.py::test_stored_audit_is_reproducible
+1 failed, 2 warnings in 18.52s

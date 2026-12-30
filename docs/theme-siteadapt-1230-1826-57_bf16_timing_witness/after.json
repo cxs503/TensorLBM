@@ -1,7 +1,7 @@
 {
   "schema": "tensorlbm.bf16_timing_witness.v1",
   "benchmark_source_sha256": "e15d790821052a2d8420f4dfb56fef6d43eb7e2fb232cd3b27bd76e4a000fe2f",
-  "operator_source_sha256": "99fd3f75dccd88dd17682598520515453c366da733fb3d8e44c143ecef0cd593",
+  "operator_source_sha256": "59eec69a69916553b3636866ee7272abdf09dec3be981b090d445541d6b5303b",
   "python_version": "3.11.6",
   "torch_version": "2.7.1",
   "repeats": 3,
