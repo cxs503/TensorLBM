@@ -1,0 +1,23 @@
+{
+  "scope": "Historical D3Q19 convective outlet history contract across the boundary, eager AD and GEMM paths.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/theme_adapp_1230_0050_46_outlet_history_contract.py",
+    "tests/test_theme_adapp_1230_0050_46_outlet_history_contract.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/evidence/theme_adapp_1230_0050_46/report.md",
+    "docs/evidence/theme_adapp_1230_0050_46/baseline.md",
+    "docs/architecture/migrations/ad-contract-concurrent-evidence-2026-12-30.json"
+  ],
+  "results": [
+    "docs/evidence/theme_adapp_1230_0050_46/results.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1230_0050_46/baseline.json"
+  ]
+}

@@ -134,3 +134,10 @@ Related registry IDs (not aliases): `benchmarks/pending/suboff_hybrid`, `benchma
 | [wall-traction-source-moment-audit-r1.json](../../docs/evidence/wall-traction-source-moment-audit-r1.json) | evidence | corrected_and_regression_tested | not declared |
 
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
+
+## V3, V4 and V12 launchers
+
+The V3 equivalent-level, V4 continuation and V12 four-level L90 launchers
+live in [tools](tools/). Existing callers in `scripts/` still use their published
+commands. The [migration ledger](../../docs/architecture/migrations/suboff-nested-launcher-chain-2026-12-30.json) records the original
+files, compatibility commands, and hardware and checkpoint requirements.

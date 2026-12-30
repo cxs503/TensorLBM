@@ -42,5 +42,5 @@ arguments=("$level" "$gpu" "$result_dir")
 if [[ -n $wait_for_pid ]]; then
   arguments+=("$wait_for_pid")
 fi
-exec "$root/scripts/run_suboff_nested_v12_four_level_l90.sh" \
+exec "$root/benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh" \
   "${arguments[@]}"

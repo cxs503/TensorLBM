@@ -52,5 +52,5 @@ export TENSORLBM_VISCOSITY_RAMP_END_STEP=${TENSORLBM_VISCOSITY_RAMP_END_STEP:-$v
 export TENSORLBM_HEALTH_INTERVAL=${TENSORLBM_HEALTH_INTERVAL:-$health_interval}
 export TENSORLBM_STRESS_EXCHANGE_DISTANCE=${TENSORLBM_STRESS_EXCHANGE_DISTANCE:-$stress_exchange_distance}
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-exec "$root/scripts/run_suboff_nested_v3_equivalent_level.sh" "$@"
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
+exec "$root/benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v3_equivalent_level.sh" "$@"

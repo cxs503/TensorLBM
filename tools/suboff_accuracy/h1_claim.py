@@ -325,8 +325,8 @@ def build_cell_budget(*, verify_masks: bool = True) -> dict[str, Any]:
                 "existing nested scripts, not a pre-existing grid-convergence sequence."
             ),
             "margin_rule_sources": [
-                "scripts/run_suboff_nested_v12_four_level_l90.sh",
-                "scripts/run_suboff_nested_v3_equivalent_level.sh",
+                "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh",
+                "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v3_equivalent_level.sh",
             ],
             "deep_extent_method": (
                 "Exact nonzero extents are computed from the same float32 axial-profile "

@@ -37,5 +37,5 @@ export TENSORLBM_INTERFACE_FILTER_STRENGTH=${TENSORLBM_INTERFACE_FILTER_STRENGTH
 export TENSORLBM_COLLISION_MODEL=${TENSORLBM_COLLISION_MODEL:-natural_kbc}
 export TENSORLBM_CS_SMAG=${TENSORLBM_CS_SMAG:-0}
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-exec "$root/scripts/run_suboff_nested_v4_continuation_level.sh" "$@"
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
+exec "$root/benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v4_continuation_level.sh" "$@"
