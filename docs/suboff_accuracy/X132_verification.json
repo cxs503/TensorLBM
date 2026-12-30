@@ -1,0 +1,63 @@
+{
+  "schema": "suboff-adversarial-audit-verification/v1",
+  "tool": "X132",
+  "date": "2026-12-30T02:09:30.704555+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x132_x21_adversarial_audit.py --selftest",
+      "exit_code": 0,
+      "result": "strict_reference_pass=true; target_gate_pass=false"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x132_x21_adversarial_audit.py --check",
+      "exit_code": 1,
+      "expected": true,
+      "reason": "evidence reproduced and target_gate_pass=false"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x132_test_x21_adversarial_audit.py",
+      "exit_code": 0,
+      "passed": 68,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x21_test_implied_re_audit.py tools/suboff_accuracy/x132_test_x21_adversarial_audit.py",
+      "exit_code": 0,
+      "passed": 117,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x132_x21_adversarial_audit.py tools/suboff_accuracy/x132_test_x21_adversarial_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x132_x21_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x132_test_x21_adversarial_audit.py": [],
+    "docs/suboff_accuracy/X132_prereg.json": [],
+    "docs/suboff_accuracy/X132_x21_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X132_x21_adversarial_audit.md": []
+  },
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "independence_limitations": [
+    "same executor and working-tree context",
+    "no second model or human reviewer"
+  ],
+  "status": "PASS_WITH_EXPECTED_TARGET_DEFECT",
+  "status_note": "Executor verification only; independent review pending.",
+  "target_last_commit": "623ef73ba9b1546f75462c097a1af13aa71b0326",
+  "verification_base_commit": "5ac88ec1f7326e0288631b1bb41428d76f5e6854"
+}

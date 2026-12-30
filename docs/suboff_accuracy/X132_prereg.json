@@ -1,0 +1,12 @@
+{
+  "hypothesis": "X21 能复现其提交时归档语料的 94 行与预注册预测，但 build_report 对重复 JSON 键、非有限数、布尔/数值串、上下文类型混淆、序列非有限/溢出聚合及指针/派生一致性缺乏 fail-closed 证据门；预声明畸形源变异会被静默接受，而严格参考门全部拒绝。",
+  "predicted_sign": "X21 build_report 对多数预声明畸形源返回 rc=0 并输出报告；严格门对全部变异拒绝。当前默认语料可能已漂移，因此提交时快照复算与当前 HEAD 复算分开报告。",
+  "predicted_magnitude": "目标提交快照 89 文件、94 行、70 仿真行、24 参考行、59/59 sign 预测、68/68 ladder 预测；>=14 类源变异中 >=12 类被 X21 接受，严格门 14/14 拒绝；>=8 类数值/类型边界存在缺陷。",
+  "distinguishing_experiment": "从目标提交快照与当前 HEAD 分别独立复算 X21；在隔离临时仓中每次只施加一个预声明源证据变异，比较 X21 build_report 是否完成并产出报告与严格门是否拒绝；合法干净对照必须通过。",
+  "falsification_condition": "若目标快照 94 行或 59/59、68/68 预测不能复算；或 X21 对 <10/14 变异完成输出；或严格门拒绝 <14/14；或干净对照失败，则相应假设证伪。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x132_x21_adversarial_audit.py --check",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x132_test_x21_adversarial_audit.py"
+  ],
+  "created_at": "2026-12-30T01:58:46.625243+00:00"
+}

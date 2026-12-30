@@ -1,0 +1,1043 @@
+{
+  "schema": "suboff-accuracy-x132-x21-adversarial-audit/v1",
+  "target": {
+    "name": "X21 archived Reynolds-number bookkeeping audit",
+    "commit": "623ef73ba9b1546f75462c097a1af13aa71b0326",
+    "tool": "tools/suboff_accuracy/x21_implied_re_audit.py",
+    "evidence": "docs/suboff_accuracy/X21_implied_re_audit.json",
+    "tool_sha256": "f2712a785b4acbf5f39ea7ec2c70e49d03057c2e0c22c80068c6e8ad19c18744",
+    "evidence_json_sha256": "35ec3f48170e984e0da5204a40526189c79cc55e24d24841fc52d7c6f321f219",
+    "evidence_markdown_sha256": "e1151058d7f45fd577c70d3fd01b10a6788e32844e55afbe21fa7f17513a415c"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "independence_limitation": "Implemented and executed by one agent; no second model or external reviewer has repeated it."
+  },
+  "summary": {
+    "n_inputs": 89,
+    "n_baseline_rows": 94,
+    "n_baseline_row_matches": 94,
+    "max_baseline_relative_error": 3.68660124718245e-15,
+    "committed_evidence_matches": true,
+    "target_snapshot_rows_equal": true,
+    "target_snapshot_row_matches": 94,
+    "clean_control_pass": true,
+    "n_mutations": 16,
+    "n_target_false_accepts": 16,
+    "n_strict_rejections": 16,
+    "n_numeric_edges": 11,
+    "n_numeric_defects": 11,
+    "n_reference_handled": 11,
+    "baseline_pass": true,
+    "target_gate_pass": false,
+    "strict_reference_pass": true
+  },
+  "baseline": {
+    "n_files": 89,
+    "n_rows": 94,
+    "n_row_matches": 94,
+    "max_relative_error": 3.68660124718245e-15,
+    "errors": [],
+    "source_hashes": {
+      "benchmarks/LBM-SUBOFF-BENCH/results.json": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "docs/evidence/suboff-cd-blockage-normalized-r1.json": "145c6e9296706170febf149458f4df5b8eaac901a4b9d3f4339654e64232e7a9",
+      "docs/evidence/suboff-d3q19-mrt-bounceback-r1.json": "0682c76b272d3eefeb4253dfa6925061513dbfa610d579ed78ed0eb782447362",
+      "docs/evidence/suboff-d3q19-mrt-wallfunction-admitted-r1.json": "d49a2255290e775c7bfcf826f646f65b3a8f8d55eb808e6c110a9a42f57697f1",
+      "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json": "ae1d06ef78648375a5b90f64143bd45620caa634a4702ff4775713ea626290be",
+      "docs/evidence/suboff-nested-gradient-sgs-defaults-rejected-r1.json": "be0de9528801363aa1d33dd8dab7af93cf8da4ca0f0e931021032b12d096f288",
+      "docs/evidence/suboff-nested-gradient-sgs-periodic-boundary-rejected-r1.json": "c0a66693f48211235446fd4e51dbf4376eb193e8b4756b8322860b54e6e03d7d",
+      "docs/evidence/suboff-nested-gradient-sgs-unmasked-solid-rejected-r1.json": "450cd93c390e7648a5199cb15bf9e23e3aa266b6b82c3ce7d9e57003af9e03f4",
+      "docs/evidence/suboff-nested-l120-interface-instability-rejected-r1.json": "079e062a484ab814e073bcc4c724d45b44b2eba7cef2510307f06af9de0202b7",
+      "docs/evidence/suboff-nested-l150-interface-instability-rejected-r1.json": "5a9462a88dc59a6efbd23d2e2ed7453aeae0c27a150430a82957f280dcf17a87",
+      "docs/evidence/suboff-nested-l150-re2k-startup-r1.json": "904cb845c1a1ee0f4b1617a6b8b5fea8dc68ed2446a3aa8f8771972a472c5a11",
+      "docs/evidence/suboff-nested-l90-bidirectional-transfer-rejected-r1.json": "a02026e68aab1d1d5bb2147e26c0642f308d784c0ce9d68f5ce762ce37c6d31a",
+      "docs/evidence/suboff-nested-l90-continuation-startup-r1.json": "369f65b998332b9a73bcd407dbfd9acd92a1a6d7866b9f776e3949691768961d",
+      "docs/evidence/suboff-nested-l90-crossing-link-reflux-rejected-r1.json": "8ecd98446eff8b803798bf39efbe2b867fda725b8880366a7b45109a698efa4c",
+      "docs/evidence/suboff-nested-l90-expanded-wall24-rejected-r1.json": "6203c7659deb3966da7841ddf050a7536195c0ada0448c154e4eeb53e43ec7bc",
+      "docs/evidence/suboff-nested-l90-expanded-wall32-rejected-r1.json": "86ea1a7dbf71df52e776227670a4443febf44679e48b44bb10fc6c8c633d7a61",
+      "docs/evidence/suboff-nested-l90-injection-rejected-r1.json": "2725ddf16a1e6e5cae0eefe6698e16904e38b1a2300d435023a4dd6b7ccc9e88",
+      "docs/evidence/suboff-nested-l90-kinetic-filter-w2s10-rejected-r1.json": "b09c854f1d576daff2ad9da2ab6a3dbf860a2dda3da5f7505e3cfb36b93b8b1e",
+      "docs/evidence/suboff-nested-l90-kinetic-filter-w4s02-rejected-r1.json": "8a597938d43db83d86980c7b6fb125a3a527b2de5bb34cd0c82cfb29de7ff1aa",
+      "docs/evidence/suboff-nested-l90-no-wall-stress-rejected-r1.json": "d257007522e03bc509d9c2be2f353bd6b46078197c6b7f89b4b12620f5fb9feb",
+      "docs/evidence/suboff-nested-l90-regularized-prolongation-rejected-r1.json": "9d4c659804a03b4e2d82eeb4f008d59c77457b21f9551086b9a5da36bb01eb08",
+      "docs/evidence/suboff-nested-l90-slow-re-ramp-rejected-r1.json": "86ae94fe7a75eec37b9d1ad85d9ad2af6fc4dbc7ba60ff846c1d713d517b37a5",
+      "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json": "1282f72b8f238ea22065fe6b7e2ef4e10f8ba936487272d66857b4e9654888af",
+      "docs/evidence/suboff-nested-l90-split-wall-rejected-r1.json": "ff9fb5d24d7a42f7ebf286fd94b57d4c3f3d3753a04bdb8e3bb36d7c9a861e9e",
+      "docs/evidence/suboff-nested-l90-v3-rejected-r1.json": "fe8377c24ba452d19a12ef7f73f4a41722195de0d87ec7c44c82c7c2ee35cbb7",
+      "docs/evidence/suboff-nested-v10-l90-rejected-r1.json": "149013d69955553ab40076663e60daa08a956868792395c6468c86eeffeae77c",
+      "docs/evidence/suboff-nested-v13-no-inlet-sponge-rejected-r1.json": "fb147068c962c90ab4c00db8cec89a6bc944c74e13a983485f6cff317f7bb9f0",
+      "docs/evidence/suboff-nested-v14-crosses-v32-failure-window-r1.json": "989dfa648e773d46ec76dd0d6f58f4a551c5c46e353405d1af5840cbe50f5024",
+      "docs/evidence/suboff-nested-v19-sgs-audit-step900-r1.json": "eae9ea0f37f0426601de449d14aaf9ab9bc2ff99796414b138f6557612452f62",
+      "docs/evidence/suboff-nested-v20-equivalent-l90-12k-wall-audit-r1.json": "c217b4ff8572bf8e8a218cc4e3aa90fe51623957e460dabe8e84907f100a4b99",
+      "docs/evidence/suboff-nested-v20-l90-integration-r1.json": "c8396f8f736964f0e2574d1cd844e04cedfcf626bf8f0079ca16f12dedd6b863",
+      "docs/evidence/suboff-nested-v20-l90-longtime-sensitivity-r1.json": "4f5980c98850420da10f9ad52e830e489eb4f3559981b710a4a822d80264a91d",
+      "docs/evidence/suboff-nested-v20-sgs-audit-step1500-r1.json": "55568700cd2f2e691d932dbe31009bbf4ff98a0f74e3bbb816a9b7fb6462beed",
+      "docs/evidence/suboff-nested-v20-sgs-audit-step2400-r1.json": "1d7afc0ae3227a30c6af83197f267f20ae26a79e5c64a1fd5410b2f4b891afd6",
+      "docs/evidence/suboff-nested-v20-sgs-audit-step5250-r1.json": "246380e3d9d4f048339415a0025c203a5e3b0db967351eb318f44c5582ad2686",
+      "docs/evidence/suboff-nested-v20-sgs-audit-step600-r1.json": "56baf724194e3bd480e4c67da45ff10ef63675b018df4906ff929c73b2b4bc00",
+      "docs/evidence/suboff-nested-v21-sgs-audit-step2400-r1.json": "1197b50d6c6adb9c86378ec250806d59db6036e05895496bfaff4bf19e1dd16b",
+      "docs/evidence/suboff-nested-v21-sgs-audit-step600-r1.json": "3b277e7f636bcf5247ab5664f506bf0541b74adf456c8851c4e3c2b83f0646cd",
+      "docs/evidence/suboff-nested-v22-sgs-audit-step2400-r1.json": "9a470f65f7f00b3538e1eb5e407409e1539c7ee9e78ee9da102458635d1d2b3b",
+      "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r1.json": "d4a66eabd569976d3a4d17f8c31c7609a4703b523a77facf1240f3b96898902d",
+      "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r2.json": "b484a9e7218711bba51755823de9a365210e408d01415d50d690fef5d1b31e19",
+      "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r3.json": "39931c82e1d3c0825746611c31cd3f982b9fdd559af47266785e978c002fdcdd",
+      "docs/evidence/suboff-nested-v23-natural-kbc-integration-r1.json": "ef413ef2ad349a5a3ae037766a46dd90a5f9ed2f9be353e492ea55cc6012bb66",
+      "docs/evidence/suboff-nested-v23-natural-kbc-longtime-rejected-r1.json": "6547ee1071e01414a446eea9593fbbbaae91b3fa41503a95afc4515daac21f71",
+      "docs/evidence/suboff-nested-v23-surface-pressure-observer-rejected-r1.json": "cff54185a1f17d339ceb0f1a75f10a05a425b4a4c0ee1169e2a220dcdf184438",
+      "docs/evidence/suboff-nested-v25-re500k-short-rejected-r1.json": "14e30d548e115e6744aeab1ae39b442f8160bca5ef4729d57db198cb8e3b54b4",
+      "docs/evidence/suboff-nested-v28-gradient-sgs-audit-step300-r1.json": "f66079b15adefb2511515d038fcd8f60b9e5f2ea49f4ead169a87bd406429b9b",
+      "docs/evidence/suboff-nested-v28-gradient-sgs-audit-step600-r1.json": "6b0b411da76a9987fcfd8aaff9714c8bbde56529388440c57baff2cf74c0997e",
+      "docs/evidence/suboff-nested-v29-gradient-sgs-audit-step300-r1.json": "208e0b5350f5a7e7d69bac89aa6b4559e1837e4ba46d0cd1b534ecec91d82fde",
+      "docs/evidence/suboff-nested-v29-gradient-sgs-audit-step600-r1.json": "f8df4c63ed19d2ab2562c2d30505a96dd81b59e08b7a96048f10a6d6f0b6f7f5",
+      "docs/evidence/suboff-nested-v30-gradient-sgs-audit-step600-r1.json": "c2e1322625c45e43b7c6c92683dac4ddf1d1652fcad4c3bfad4e38caae215bca",
+      "docs/evidence/suboff-nested-v30-re200k-12k-rejected-r1.json": "4ab4db2f51e697d77eba6debdfafbd497f8f213ec7ec79384c0cd3e547916493",
+      "docs/evidence/suboff-nested-v30-step6000-wall-persistence-r1.json": "488be545fb12f500c7f6f7aa3cac859abc934023b5a4fd2b7e78bbf829d2ae0a",
+      "docs/evidence/suboff-nested-v30-wale100-rejected-r1.json": "8c71f072735399896c92585142324dc03bdafb94ecbe983959be606ca09fe86d",
+      "docs/evidence/suboff-nested-v31-vreman100-rejected-r1.json": "b2506cdc5e083940f972c10cc3c16de2d8c854ac47b02ab72d0e9ffe96e022d5",
+      "docs/evidence/suboff-nested-v32-natural-kbc-root-failure-r1.json": "4c76af850e57bf2356065922b16d91036ecf1e5cb397d5dd3fff476f286a4020",
+      "docs/evidence/suboff-nested-v33-cs010-longtime-rejected-r1.json": "5fd45e9ba87f36905ff2f56fc75bad51deffccc94c86b6325b25f411f1ac87a4",
+      "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json": "e8b29f4de2c04f027313bb721ad3d09be2983b8a27be6aa32e1754d1eac44f0e",
+      "docs/evidence/suboff-nested-wall-exchange-scaling-r1.json": "d3376ebc570626a8fe2c76cda59d53c421399bb76ae516bbae7f25b960fc6f40",
+      "docs/evidence/suboff-physical-re-collision-viscosity-exact-weights-admitted-r1.json": "1e734ca891f309963af36e68e5d8a10fb24cec734ad8aa220cc5fc9b841dc712",
+      "docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json": "1b9f78bfbf0956f6361750de51450d7b5912957130b60f200d8fe736c18ecc2c",
+      "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4",
+      "docs/evidence/suboff-re2m-collision-viscosity-mixed-admitted-r1.json": "b035dde83c5094cd4efd7c95a7cba70960f07422bb9c61c3501b487b7912f038",
+      "docs/evidence/suboff-re4m-collision-viscosity-exact-weights-admitted-r1.json": "b400a5a319748afafa16aee3669998d125e3eaf6ca845fee4d366264afe93f03",
+      "docs/evidence/suboff-re4m-collision-viscosity-mixed-rejected-r1.json": "c74d382bee59edafdc3d065a6e7f56b888ae1fce87071ced353953bdb309f2de",
+      "docs/evidence/suboff-re8m-collision-viscosity-exact-weights-admitted-r1.json": "b176fa6ced941a20b7d684165bb456b6e5c8201e84fcf8bed3959e51bf5fdff6",
+      "docs/evidence/suboff-surface-pressure-observer-candidates-rejected-r1.json": "ac21c9d8423a3760432261b30a3c7ac81927bfde56e4d2f43dccf5b6ae5790b9",
+      "docs/evidence/suboff-v12-aff8-four-level-l90-preflight-r1.json": "f987576223ff043873a790c4eaff6292b6d694330f8ff555a10cc0cb877b35ae",
+      "docs/evidence/suboff-v12-four-level-force-aggregation-rejected-r1.json": "aeb4747e8293e6a5f03b504a155edfeae1b4f482b1bc32387807b0ab825ef0b3",
+      "docs/evidence/suboff-v12-four-level-l120-memory-preflight-r1.json": "3a4e1e73a4aedf31fb689c4610d2a44051e3c37f53df0f0929a97a70cd17044e",
+      "docs/evidence/suboff-v12-four-level-l90-3k-rejected-r1.json": "964db7277e51c36f4270fce81c88d7f9e550346228ed76ecec74a80899cb5b28",
+      "docs/evidence/suboff-v12-four-level-l90-allocation-rejected-r1.json": "e579ca673a8d9d0d97aee91a27cb0a660503fb36d86ba1a8b22411f79e9f0d5b",
+      "docs/evidence/suboff-v12-four-level-l90-step750-integration-r1.json": "ebc0379559739ca36ff688586bc599593ead1168977de025463da16f9fd2cb8c",
+      "docs/evidence/suboff-v17-chunked-memory-calibration-r1.json": "d77418e2293c9d469498e60afc03e2f6217a57dea63252d7bba7800c62767c04",
+      "docs/evidence/suboff-v23-compiled-step750-throughput-r1.json": "fb4a0d13842f3416159f0756a1e3d0e09792e75a6c6c29bf96d202422f78ace4",
+      "docs/evidence/suboff-v23-re200k-l90-3k-rejected-r1.json": "8bfd0e17084073e44a95cd7bbce4221cef80dc8b71c11cb845c8656d4edd1f20",
+      "docs/evidence/suboff-v23-re200k-step1500-components-r1.json": "06958f1bc5beab1b3e88dc2fc691a047520c0fb32edd83a84e74f8a8901590f0",
+      "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json": "f98ab69198bb8db8437280bd35f470d6c519d18093b8b26f7cd33e1594f9d14f",
+      "docs/evidence/suboff-v23-v29-wall-exchange-ab-step1500-r1.json": "eaafeb98f194eaa1f44f622b0008832c100cd363a57d8567c2e586452b06bffa",
+      "docs/evidence/suboff-v28-scaled-wall-allocation-r1.json": "3c3f260a6a97ced049e2813291fe27fdf92919250e716adb64537118da944ba1",
+      "docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json": "20916f046559e90597b7c5d27af531dc15f02f1637d7c284654a3f9e7458a2f4",
+      "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json": "88fce5a6bc9f506ab08a32584593da41f914192932e8c660038ef3eb33aab473",
+      "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json": "fc5412e27b125246e4fd54a78bc1edd7457db1ef8fdf3c01ed2148fab65221a4",
+      "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json": "d4a9e46a03e16e63c5d20ede6657d199a955d7f59218f82beecbdf94767efa39",
+      "docs/evidence/suboff-wall-exchange-yplus-policy-r1.json": "c5efdad27f324df72102104daebf056fb3be5b8fdb59ab039b942e943a9ed900"
+    },
+    "fresh_rows_equal": true,
+    "fresh_counts_equal": true,
+    "fresh_verdict_counts_equal": true,
+    "fresh_predictions_equal": true,
+    "predictions": {
+      "sign_records": 59,
+      "sign_violations": 0,
+      "ladder_records": 68,
+      "ladder_violations": 0
+    }
+  },
+  "target_snapshot": {
+    "commit": "623ef73ba9b1546f75462c097a1af13aa71b0326",
+    "n_archived_files": 91,
+    "n_source_files": 89,
+    "n_rows": 94,
+    "n_row_matches": 94,
+    "max_relative_error": 3.68660124718245e-15,
+    "fresh_rows_equal": true,
+    "fresh_counts_equal": true,
+    "fresh_verdict_counts_equal": true,
+    "fresh_predictions_equal": true,
+    "predictions": {
+      "sign_records": 59,
+      "sign_violations": 0,
+      "ladder_records": 68,
+      "ladder_violations": 0
+    },
+    "source_hashes": {
+      "benchmarks/LBM-SUBOFF-BENCH/results.json": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "docs/evidence/suboff-cd-blockage-normalized-r1.json": "145c6e9296706170febf149458f4df5b8eaac901a4b9d3f4339654e64232e7a9",
+      "docs/evidence/suboff-d3q19-mrt-bounceback-r1.json": "0682c76b272d3eefeb4253dfa6925061513dbfa610d579ed78ed0eb782447362",
+      "docs/evidence/suboff-d3q19-mrt-wallfunction-admitted-r1.json": "d49a2255290e775c7bfcf826f646f65b3a8f8d55eb808e6c110a9a42f57697f1",
+      "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json": "ae1d06ef78648375a5b90f64143bd45620caa634a4702ff4775713ea626290be",
+      "docs/evidence/suboff-nested-gradient-sgs-defaults-rejected-r1.json": "be0de9528801363aa1d33dd8dab7af93cf8da4ca0f0e931021032b12d096f288",
+      "docs/evidence/suboff-nested-gradient-sgs-periodic-boundary-rejected-r1.json": "c0a66693f48211235446fd4e51dbf4376eb193e8b4756b8322860b54e6e03d7d",
+      "docs/evidence/suboff-nested-gradient-sgs-unmasked-solid-rejected-r1.json": "450cd93c390e7648a5199cb15bf9e23e3aa266b6b82c3ce7d9e57003af9e03f4",
+      "docs/evidence/suboff-nested-l120-interface-instability-rejected-r1.json": "079e062a484ab814e073bcc4c724d45b44b2eba7cef2510307f06af9de0202b7",
+      "docs/evidence/suboff-nested-l150-interface-instability-rejected-r1.json": "5a9462a88dc59a6efbd23d2e2ed7453aeae0c27a150430a82957f280dcf17a87",
+      "docs/evidence/suboff-nested-l150-re2k-startup-r1.json": "904cb845c1a1ee0f4b1617a6b8b5fea8dc68ed2446a3aa8f8771972a472c5a11",
+      "docs/evidence/suboff-nested-l90-bidirectional-transfer-rejected-r1.json": "a02026e68aab1d1d5bb2147e26c0642f308d784c0ce9d68f5ce762ce37c6d31a",
+      "docs/evidence/suboff-nested-l90-continuation-startup-r1.json": "369f65b998332b9a73bcd407dbfd9acd92a1a6d7866b9f776e3949691768961d",
+      "docs/evidence/suboff-nested-l90-crossing-link-reflux-rejected-r1.json": "8ecd98446eff8b803798bf39efbe2b867fda725b8880366a7b45109a698efa4c",
+      "docs/evidence/suboff-nested-l90-expanded-wall24-rejected-r1.json": "6203c7659deb3966da7841ddf050a7536195c0ada0448c154e4eeb53e43ec7bc",
+      "docs/evidence/suboff-nested-l90-expanded-wall32-rejected-r1.json": "86ea1a7dbf71df52e776227670a4443febf44679e48b44bb10fc6c8c633d7a61",
+      "docs/evidence/suboff-nested-l90-injection-rejected-r1.json": "2725ddf16a1e6e5cae0eefe6698e16904e38b1a2300d435023a4dd6b7ccc9e88",
+      "docs/evidence/suboff-nested-l90-kinetic-filter-w2s10-rejected-r1.json": "b09c854f1d576daff2ad9da2ab6a3dbf860a2dda3da5f7505e3cfb36b93b8b1e",
+      "docs/evidence/suboff-nested-l90-kinetic-filter-w4s02-rejected-r1.json": "8a597938d43db83d86980c7b6fb125a3a527b2de5bb34cd0c82cfb29de7ff1aa",
+      "docs/evidence/suboff-nested-l90-no-wall-stress-rejected-r1.json": "d257007522e03bc509d9c2be2f353bd6b46078197c6b7f89b4b12620f5fb9feb",
+      "docs/evidence/suboff-nested-l90-regularized-prolongation-rejected-r1.json": "9d4c659804a03b4e2d82eeb4f008d59c77457b21f9551086b9a5da36bb01eb08",
+      "docs/evidence/suboff-nested-l90-slow-re-ramp-rejected-r1.json": "86ae94fe7a75eec37b9d1ad85d9ad2af6fc4dbc7ba60ff846c1d713d517b37a5",
+      "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json": "1282f72b8f238ea22065fe6b7e2ef4e10f8ba936487272d66857b4e9654888af",
+      "docs/evidence/suboff-nested-l90-split-wall-rejected-r1.json": "ff9fb5d24d7a42f7ebf286fd94b57d4c3f3d3753a04bdb8e3bb36d7c9a861e9e",
+      "docs/evidence/suboff-nested-l90-v3-rejected-r1.json": "fe8377c24ba452d19a12ef7f73f4a41722195de0d87ec7c44c82c7c2ee35cbb7",
+      "docs/evidence/suboff-nested-v10-l90-rejected-r1.json": "149013d69955553ab40076663e60daa08a956868792395c6468c86eeffeae77c",
+      "docs/evidence/suboff-nested-v13-no-inlet-sponge-rejected-r1.json": "fb147068c962c90ab4c00db8cec89a6bc944c74e13a983485f6cff317f7bb9f0",
+      "docs/evidence/suboff-nested-v14-crosses-v32-failure-window-r1.json": "989dfa648e773d46ec76dd0d6f58f4a551c5c46e353405d1af5840cbe50f5024",
+      "docs/evidence/suboff-nested-v19-sgs-audit-step900-r1.json": "eae9ea0f37f0426601de449d14aaf9ab9bc2ff99796414b138f6557612452f62",
+      "docs/evidence/suboff-nested-v20-equivalent-l90-12k-wall-audit-r1.json": "c217b4ff8572bf8e8a218cc4e3aa90fe51623957e460dabe8e84907f100a4b99",
+      "docs/evidence/suboff-nested-v20-l90-integration-r1.json": "c8396f8f736964f0e2574d1cd844e04cedfcf626bf8f0079ca16f12dedd6b863",
+      "docs/evidence/suboff-nested-v20-l90-longtime-sensitivity-r1.json": "4f5980c98850420da10f9ad52e830e489eb4f3559981b710a4a822d80264a91d",
+      "docs/evidence/suboff-nested-v20-sgs-audit-step1500-r1.json": "55568700cd2f2e691d932dbe31009bbf4ff98a0f74e3bbb816a9b7fb6462beed",
+      "docs/evidence/suboff-nested-v20-sgs-audit-step2400-r1.json": "1d7afc0ae3227a30c6af83197f267f20ae26a79e5c64a1fd5410b2f4b891afd6",
+      "docs/evidence/suboff-nested-v20-sgs-audit-step5250-r1.json": "246380e3d9d4f048339415a0025c203a5e3b0db967351eb318f44c5582ad2686",
+      "docs/evidence/suboff-nested-v20-sgs-audit-step600-r1.json": "56baf724194e3bd480e4c67da45ff10ef63675b018df4906ff929c73b2b4bc00",
+      "docs/evidence/suboff-nested-v21-sgs-audit-step2400-r1.json": "1197b50d6c6adb9c86378ec250806d59db6036e05895496bfaff4bf19e1dd16b",
+      "docs/evidence/suboff-nested-v21-sgs-audit-step600-r1.json": "3b277e7f636bcf5247ab5664f506bf0541b74adf456c8851c4e3c2b83f0646cd",
+      "docs/evidence/suboff-nested-v22-sgs-audit-step2400-r1.json": "9a470f65f7f00b3538e1eb5e407409e1539c7ee9e78ee9da102458635d1d2b3b",
+      "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r1.json": "d4a66eabd569976d3a4d17f8c31c7609a4703b523a77facf1240f3b96898902d",
+      "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r2.json": "b484a9e7218711bba51755823de9a365210e408d01415d50d690fef5d1b31e19",
+      "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r3.json": "39931c82e1d3c0825746611c31cd3f982b9fdd559af47266785e978c002fdcdd",
+      "docs/evidence/suboff-nested-v23-natural-kbc-integration-r1.json": "ef413ef2ad349a5a3ae037766a46dd90a5f9ed2f9be353e492ea55cc6012bb66",
+      "docs/evidence/suboff-nested-v23-natural-kbc-longtime-rejected-r1.json": "6547ee1071e01414a446eea9593fbbbaae91b3fa41503a95afc4515daac21f71",
+      "docs/evidence/suboff-nested-v23-surface-pressure-observer-rejected-r1.json": "cff54185a1f17d339ceb0f1a75f10a05a425b4a4c0ee1169e2a220dcdf184438",
+      "docs/evidence/suboff-nested-v25-re500k-short-rejected-r1.json": "14e30d548e115e6744aeab1ae39b442f8160bca5ef4729d57db198cb8e3b54b4",
+      "docs/evidence/suboff-nested-v28-gradient-sgs-audit-step300-r1.json": "f66079b15adefb2511515d038fcd8f60b9e5f2ea49f4ead169a87bd406429b9b",
+      "docs/evidence/suboff-nested-v28-gradient-sgs-audit-step600-r1.json": "6b0b411da76a9987fcfd8aaff9714c8bbde56529388440c57baff2cf74c0997e",
+      "docs/evidence/suboff-nested-v29-gradient-sgs-audit-step300-r1.json": "208e0b5350f5a7e7d69bac89aa6b4559e1837e4ba46d0cd1b534ecec91d82fde",
+      "docs/evidence/suboff-nested-v29-gradient-sgs-audit-step600-r1.json": "f8df4c63ed19d2ab2562c2d30505a96dd81b59e08b7a96048f10a6d6f0b6f7f5",
+      "docs/evidence/suboff-nested-v30-gradient-sgs-audit-step600-r1.json": "c2e1322625c45e43b7c6c92683dac4ddf1d1652fcad4c3bfad4e38caae215bca",
+      "docs/evidence/suboff-nested-v30-re200k-12k-rejected-r1.json": "4ab4db2f51e697d77eba6debdfafbd497f8f213ec7ec79384c0cd3e547916493",
+      "docs/evidence/suboff-nested-v30-step6000-wall-persistence-r1.json": "488be545fb12f500c7f6f7aa3cac859abc934023b5a4fd2b7e78bbf829d2ae0a",
+      "docs/evidence/suboff-nested-v30-wale100-rejected-r1.json": "8c71f072735399896c92585142324dc03bdafb94ecbe983959be606ca09fe86d",
+      "docs/evidence/suboff-nested-v31-vreman100-rejected-r1.json": "b2506cdc5e083940f972c10cc3c16de2d8c854ac47b02ab72d0e9ffe96e022d5",
+      "docs/evidence/suboff-nested-v32-natural-kbc-root-failure-r1.json": "4c76af850e57bf2356065922b16d91036ecf1e5cb397d5dd3fff476f286a4020",
+      "docs/evidence/suboff-nested-v33-cs010-longtime-rejected-r1.json": "5fd45e9ba87f36905ff2f56fc75bad51deffccc94c86b6325b25f411f1ac87a4",
+      "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json": "e8b29f4de2c04f027313bb721ad3d09be2983b8a27be6aa32e1754d1eac44f0e",
+      "docs/evidence/suboff-nested-wall-exchange-scaling-r1.json": "d3376ebc570626a8fe2c76cda59d53c421399bb76ae516bbae7f25b960fc6f40",
+      "docs/evidence/suboff-physical-re-collision-viscosity-exact-weights-admitted-r1.json": "1e734ca891f309963af36e68e5d8a10fb24cec734ad8aa220cc5fc9b841dc712",
+      "docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json": "1b9f78bfbf0956f6361750de51450d7b5912957130b60f200d8fe736c18ecc2c",
+      "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4",
+      "docs/evidence/suboff-re2m-collision-viscosity-mixed-admitted-r1.json": "b035dde83c5094cd4efd7c95a7cba70960f07422bb9c61c3501b487b7912f038",
+      "docs/evidence/suboff-re4m-collision-viscosity-exact-weights-admitted-r1.json": "b400a5a319748afafa16aee3669998d125e3eaf6ca845fee4d366264afe93f03",
+      "docs/evidence/suboff-re4m-collision-viscosity-mixed-rejected-r1.json": "c74d382bee59edafdc3d065a6e7f56b888ae1fce87071ced353953bdb309f2de",
+      "docs/evidence/suboff-re8m-collision-viscosity-exact-weights-admitted-r1.json": "b176fa6ced941a20b7d684165bb456b6e5c8201e84fcf8bed3959e51bf5fdff6",
+      "docs/evidence/suboff-surface-pressure-observer-candidates-rejected-r1.json": "ac21c9d8423a3760432261b30a3c7ac81927bfde56e4d2f43dccf5b6ae5790b9",
+      "docs/evidence/suboff-v12-aff8-four-level-l90-preflight-r1.json": "f987576223ff043873a790c4eaff6292b6d694330f8ff555a10cc0cb877b35ae",
+      "docs/evidence/suboff-v12-four-level-force-aggregation-rejected-r1.json": "aeb4747e8293e6a5f03b504a155edfeae1b4f482b1bc32387807b0ab825ef0b3",
+      "docs/evidence/suboff-v12-four-level-l120-memory-preflight-r1.json": "3a4e1e73a4aedf31fb689c4610d2a44051e3c37f53df0f0929a97a70cd17044e",
+      "docs/evidence/suboff-v12-four-level-l90-3k-rejected-r1.json": "964db7277e51c36f4270fce81c88d7f9e550346228ed76ecec74a80899cb5b28",
+      "docs/evidence/suboff-v12-four-level-l90-allocation-rejected-r1.json": "e579ca673a8d9d0d97aee91a27cb0a660503fb36d86ba1a8b22411f79e9f0d5b",
+      "docs/evidence/suboff-v12-four-level-l90-step750-integration-r1.json": "ebc0379559739ca36ff688586bc599593ead1168977de025463da16f9fd2cb8c",
+      "docs/evidence/suboff-v17-chunked-memory-calibration-r1.json": "d77418e2293c9d469498e60afc03e2f6217a57dea63252d7bba7800c62767c04",
+      "docs/evidence/suboff-v23-compiled-step750-throughput-r1.json": "fb4a0d13842f3416159f0756a1e3d0e09792e75a6c6c29bf96d202422f78ace4",
+      "docs/evidence/suboff-v23-re200k-l90-3k-rejected-r1.json": "8bfd0e17084073e44a95cd7bbce4221cef80dc8b71c11cb845c8656d4edd1f20",
+      "docs/evidence/suboff-v23-re200k-step1500-components-r1.json": "06958f1bc5beab1b3e88dc2fc691a047520c0fb32edd83a84e74f8a8901590f0",
+      "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json": "f98ab69198bb8db8437280bd35f470d6c519d18093b8b26f7cd33e1594f9d14f",
+      "docs/evidence/suboff-v23-v29-wall-exchange-ab-step1500-r1.json": "eaafeb98f194eaa1f44f622b0008832c100cd363a57d8567c2e586452b06bffa",
+      "docs/evidence/suboff-v28-scaled-wall-allocation-r1.json": "3c3f260a6a97ced049e2813291fe27fdf92919250e716adb64537118da944ba1",
+      "docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json": "20916f046559e90597b7c5d27af531dc15f02f1637d7c284654a3f9e7458a2f4",
+      "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json": "88fce5a6bc9f506ab08a32584593da41f914192932e8c660038ef3eb33aab473",
+      "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json": "fc5412e27b125246e4fd54a78bc1edd7457db1ef8fdf3c01ed2148fab65221a4",
+      "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json": "d4a9e46a03e16e63c5d20ede6657d199a955d7f59218f82beecbdf94767efa39",
+      "docs/evidence/suboff-wall-exchange-yplus-policy-r1.json": "c5efdad27f324df72102104daebf056fb3be5b8fdb59ab039b942e943a9ed900"
+    },
+    "current_identical_source_files": 88,
+    "current_changed_source_files": [
+      "benchmarks/LBM-SUBOFF-BENCH/results.json"
+    ],
+    "errors": []
+  },
+  "clean_control": {
+    "strict_errors": [],
+    "rows": 2
+  },
+  "mutations": [
+    {
+      "name": "duplicate_ct_key",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 2
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: ValueError: duplicate JSON key: Ct_cv"
+      ]
+    },
+    {
+      "name": "bool_ct",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 1,
+            "simulation_rows": 1,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 1
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "/result/Ct_cv: TypeError: C_T must be a real JSON number"
+      ]
+    },
+    {
+      "name": "string_ct",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 1,
+            "simulation_rows": 1,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 1
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "/result/Ct_cv: TypeError: C_T must be a real JSON number"
+      ]
+    },
+    {
+      "name": "nan_ct",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 1,
+            "no_positive_ct": 1
+          },
+          "contains_nonfinite": true
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: ValueError: non-finite JSON constant: NaN",
+        "X21 report contains non-finite numbers"
+      ]
+    },
+    {
+      "name": "inf_ct",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 1,
+            "no_positive_ct": 1
+          },
+          "contains_nonfinite": true
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: ValueError: non-finite JSON constant: Infinity",
+        "X21 report contains non-finite numbers"
+      ]
+    },
+    {
+      "name": "bool_re",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_anchor_re": 2
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "/configuration/reynolds: TypeError: re_declared must be a real JSON number"
+      ]
+    },
+    {
+      "name": "string_re",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_anchor_re": 2
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "/configuration/reynolds: TypeError: re_declared must be a real JSON number"
+      ]
+    },
+    {
+      "name": "nan_collision_nu",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 2
+          },
+          "contains_nonfinite": true
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: ValueError: non-finite JSON constant: NaN",
+        "X21 report contains non-finite numbers"
+      ]
+    },
+    {
+      "name": "string_tau",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 2
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "/configuration/tau: TypeError: tau must be a real JSON number"
+      ]
+    },
+    {
+      "name": "bool_y_plus_bound",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 2
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "/result/y_plus_bounds: TypeError: y_plus_low must be a real JSON number"
+      ]
+    },
+    {
+      "name": "series_nan",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 1,
+            "no_positive_ct": 1
+          },
+          "contains_nonfinite": true
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: ValueError: non-finite JSON constant: NaN",
+        "X21 report contains non-finite numbers"
+      ]
+    },
+    {
+      "name": "series_sum_overflow",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 1,
+            "no_positive_ct": 1
+          },
+          "contains_nonfinite": true
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "/ct_time_series/ct_cv: ValueError: series sum overflows",
+        "X21 report contains non-finite numbers"
+      ]
+    },
+    {
+      "name": "duplicate_re_key",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 2
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: ValueError: duplicate JSON key: reynolds"
+      ]
+    },
+    {
+      "name": "underflow_ct",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 1,
+            "no_positive_ct": 1
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: ValueError: JSON float underflows the finite range: 1e-400"
+      ]
+    },
+    {
+      "name": "inverted_y_plus_bounds",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 2
+          },
+          "contains_nonfinite": false
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "/result/y_plus_bounds: ValueError: y_plus_bounds must be ordered low to high"
+      ]
+    },
+    {
+      "name": "nonfinite_y_plus_mean",
+      "target_accepted": true,
+      "target_behavior": {
+        "returned": true,
+        "value": {
+          "counts": {
+            "files_scanned": 1,
+            "parse_failures": 0,
+            "rows": 2,
+            "simulation_rows": 2,
+            "reference_rows": 0,
+            "context_free_rows": 0,
+            "simulation_source_files": 1,
+            "distinct_run_ids": 1,
+            "rows_below_credibility_floor": 0,
+            "force_only_files": 0,
+            "rows_excluded_by_path": 0
+          },
+          "verdict_counts": {
+            "above_line_at_declared_re": 2
+          },
+          "contains_nonfinite": true
+        },
+        "finite": true
+      },
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: ValueError: non-finite JSON constant: NaN",
+        "X21 report contains non-finite numbers"
+      ]
+    }
+  ],
+  "numeric_edges": [
+    {
+      "name": "bool_positive_float",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": 1.0,
+        "finite": true
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "TypeError",
+        "error": "value must be a real JSON number"
+      }
+    },
+    {
+      "name": "numeric_string_positive_float",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": 1.0,
+        "finite": true
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "TypeError",
+        "error": "value must be a real JSON number"
+      }
+    },
+    {
+      "name": "huge_integer_untyped_overflow",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": false,
+        "error_type": "OverflowError",
+        "error": "int too large to convert to float"
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "value is outside the finite float range"
+      }
+    },
+    {
+      "name": "ratio_to_line_overflow",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": "Infinity",
+        "finite": false
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "ratio is non-finite"
+      }
+    },
+    {
+      "name": "quantization_levels_overflow",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": "Infinity",
+        "finite": false
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "levels is non-finite"
+      }
+    },
+    {
+      "name": "relative_quantization_error_overflow",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": "Infinity",
+        "finite": false
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "relative_rounding is non-finite"
+      }
+    },
+    {
+      "name": "derive_ladder_overflow",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": "Infinity",
+        "finite": false
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "re_collision_over_declared is non-finite"
+      }
+    },
+    {
+      "name": "derive_lattice_re_overflow",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": "Infinity",
+        "finite": false
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "u_times_L is non-finite"
+      }
+    },
+    {
+      "name": "derive_tau_consistency_nonfinite",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": "NaN",
+        "finite": false
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "tau_from_collision_nu is non-finite"
+      }
+    },
+    {
+      "name": "series_mean_overflow",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": true,
+        "value": "Infinity",
+        "finite": false
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "series sum overflows"
+      }
+    },
+    {
+      "name": "optional_positive_huge_int",
+      "target_defect": true,
+      "target_behavior": {
+        "returned": false,
+        "error_type": "OverflowError",
+        "error": "int too large to convert to float"
+      },
+      "reference_handled": true,
+      "reference_behavior": {
+        "returned": false,
+        "error_type": "ValueError",
+        "error": "value is outside the finite float range"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "X132-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Duplicate JSON keys in source evidence are silently accepted, so the effective Reynolds number or C_T depends on parser last-key-wins behavior.",
+      "evidence": [
+        "duplicate_ct_key",
+        "duplicate_re_key"
+      ],
+      "remediation": "Parse evidence with duplicate-key rejection and bind each row to a canonical source hash."
+    },
+    {
+      "id": "X132-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Non-finite constants and float underflow are accepted; invalid coefficients can be classified as no_positive_ct instead of causing a typed evidence failure.",
+      "evidence": [
+        "nan_ct",
+        "inf_ct",
+        "underflow_ct",
+        "nonfinite_y_plus_mean"
+      ],
+      "remediation": "Reject NaN/Infinity and unrepresentable float literals during JSON parsing."
+    },
+    {
+      "id": "X132-F3",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Booleans and numeric strings in coefficient or Reynolds context are ignored or coerced, allowing malformed records to disappear or become context-free.",
+      "evidence": [
+        "bool_ct",
+        "string_ct",
+        "bool_re",
+        "string_re",
+        "string_tau",
+        "bool_y_plus_bound"
+      ],
+      "remediation": "Require real JSON numbers for numeric evidence fields and reject booleans explicitly."
+    },
+    {
+      "id": "X132-F4",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Series aggregation uses naive summation and accepts non-finite samples, producing NaN or infinite means that are still emitted as audit rows.",
+      "evidence": [
+        "series_nan",
+        "series_sum_overflow",
+        "series_mean_overflow"
+      ],
+      "remediation": "Validate every sample and use overflow-checked summation before computing a mean."
+    },
+    {
+      "id": "X132-F5",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "Derived Reynolds, quantization, and viscosity arithmetic can overflow to non-finite values without a typed error.",
+      "evidence": [
+        "ratio_to_line_overflow",
+        "quantization_levels_overflow",
+        "relative_quantization_error_overflow",
+        "derive_ladder_overflow",
+        "derive_lattice_re_overflow",
+        "derive_tau_consistency_nonfinite"
+      ],
+      "remediation": "Check every intermediate and final derived value for finiteness and representability."
+    },
+    {
+      "id": "X132-F6",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "The X21 evidence bundle has no source-hash manifest or fail-closed validator; a saved report cannot be authenticated against the exact input snapshot by itself.",
+      "evidence": [
+        "target_snapshot.source_hashes",
+        "strict_validate_bundle"
+      ],
+      "remediation": "Store source hashes and re-derive the complete report before accepting archived evidence."
+    }
+  ],
+  "checks_not_run": [
+    "flow-solver run or physical C_T accuracy assessment",
+    "remote execution",
+    "concurrency, permissions, and rollback testing",
+    "large-allocation resource-exhaustion testing",
+    "independent second-model reproduction"
+  ],
+  "disposition": "request_changes_to_X21_before_use_as_a_strict_evidence_gate"
+}
