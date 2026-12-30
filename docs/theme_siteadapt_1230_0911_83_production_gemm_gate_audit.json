@@ -1,0 +1,359 @@
+{
+  "schema": "theme-siteadapt-1230-0911-83-production-gemm-gate-audit/v1",
+  "task_key": "theme-siteadapt-1230-0911-83",
+  "reviewed_commit": "b37c1698d2c8e98265024b2548253af83cf4b57a",
+  "reviewed_evidence_sha256": "3ac42d6a23d4cff59e66695aca44c8f8b03a1227438a241a3ecc6a5e81e30584",
+  "reviewed_tool_sha256": "2ce3cbb375f09d033957649daabc0e81f7cdc3a47c372f8c2f05be344fc0e8e7",
+  "prereg_sha256": "63febff9b170d2ac3a3eee7a3ad6361bb69318ef25d2852c8c11f91620c614ac",
+  "scope": {
+    "solver_rerun": false,
+    "remote_compute": false,
+    "physical_accuracy_claim": false,
+    "engineering_acceptance_claim": false,
+    "raw_final_state_arrays_available": false
+  },
+  "canonical_strict_errors": [],
+  "summary": {
+    "mutations_total": 20,
+    "old_gate_false_accepts": 18,
+    "old_gate_rejects": 2,
+    "old_gate_crashes": 0,
+    "strict_gate_rejections": 20,
+    "legal_controls_total": 4,
+    "legal_controls_accepted": 4
+  },
+  "mutations": [
+    {
+      "name": "force_value_finite_drift",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "cpu_torch.force_history_sha256: raw history hash mismatch"
+        ]
+      }
+    },
+    {
+      "name": "force_step_drift",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 2,
+        "errors": [
+          "cpu_torch.force_history[1]: step index mismatch",
+          "cpu_torch.force_history_sha256: raw history hash mismatch"
+        ]
+      }
+    },
+    {
+      "name": "force_hash_rebound",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 2,
+        "errors": [
+          "cpu_torch.force_history_sha256: canonical anchor mismatch",
+          "comparisons.cpu: force-history hashes differ"
+        ]
+      }
+    },
+    {
+      "name": "source_commit_forged",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 5,
+        "errors": [
+          "provenance.source_commit: canonical anchor mismatch",
+          "provenance.subject_sha256.suboff_fast_cpu.py: source commit is not bound",
+          "provenance.subject_sha256.suboff_fast_dist.py: source commit is not bound",
+          "provenance.subject_sha256.gemm_step.py: source commit is not bound",
+          "provenance.subject_sha256.kernels/small_k_gemm.py: source commit is not bound"
+        ]
+      }
+    },
+    {
+      "name": "source_commit_nonhex",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 2,
+        "errors": [
+          "provenance.source_commit: expected lowercase hexadecimal digest",
+          "provenance.source_commit: canonical anchor mismatch"
+        ]
+      }
+    },
+    {
+      "name": "extra_root_claim",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "root: key mismatch missing=[] extra=['engineering_usable']"
+        ]
+      }
+    },
+    {
+      "name": "extra_arm_claim",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "cpu_smallk: key mismatch missing=[] extra=['physical_validation']"
+        ]
+      }
+    },
+    {
+      "name": "versions_extra_key",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "versions: key mismatch missing=[] extra=['unexpected']"
+        ]
+      }
+    },
+    {
+      "name": "config_extra_key",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "config: key mismatch missing=[] extra=['unexpected']"
+        ]
+      }
+    },
+    {
+      "name": "config_type_coercion",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "config.threads: type or value mismatch"
+        ]
+      }
+    },
+    {
+      "name": "zero_error_with_distinct_state_hash",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 2,
+        "errors": [
+          "cpu_smallk.final_state_sha256: canonical anchor mismatch",
+          "comparisons.cpu: final-state hashes differ"
+        ]
+      }
+    },
+    {
+      "name": "dispatch_ok_flags_forged",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 2,
+        "errors": [
+          "cpu_smallk.fallback_dispatches: dispatch ok semantics mismatch",
+          "cpu_smallk.native_launch_calls: successful dispatch semantics mismatch"
+        ]
+      }
+    },
+    {
+      "name": "native_pid_not_worker",
+      "old_gate": {
+        "outcome": "reject",
+        "error_count": 1
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 4,
+        "errors": [
+          "cpu_smallk.events[1]: pid is not a worker pid",
+          "cpu_smallk.events[2]: unpaired native return",
+          "cpu_smallk.events: native calls without returns",
+          "cpu_smallk.native_calls_by_pid: raw event mismatch"
+        ]
+      }
+    },
+    {
+      "name": "native_return_unpaired",
+      "old_gate": {
+        "outcome": "reject",
+        "error_count": 1
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 2,
+        "errors": [
+          "cpu_smallk.events[3]: unpaired native return",
+          "cpu_smallk.native_successes: mismatch"
+        ]
+      }
+    },
+    {
+      "name": "worker_rank_drift",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "dist_smallk.worker_events: worker ranks mismatch"
+        ]
+      }
+    },
+    {
+      "name": "disabled_force_drift",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "disabled_smallk.force_history_sha256: raw history hash mismatch"
+        ]
+      }
+    },
+    {
+      "name": "mutation_row_extra_claim",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "mutations[0]: key mismatch missing=[] extra=['engineering_usable']"
+        ]
+      }
+    },
+    {
+      "name": "duplicate_json_key",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "StrictJSONError: duplicate JSON key: schema"
+        ]
+      }
+    },
+    {
+      "name": "nonfinite_json_constant",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "StrictJSONError: non-finite JSON constant: NaN"
+        ]
+      }
+    },
+    {
+      "name": "comparison_extra_claim",
+      "old_gate": {
+        "outcome": "accept",
+        "error_count": 0
+      },
+      "strict_gate": {
+        "outcome": "reject",
+        "error_count": 1,
+        "errors": [
+          "comparisons.cpu: key mismatch missing=[] extra=['engineering_usable']"
+        ]
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "canonical_json",
+      "strict_gate": {
+        "outcome": "accept",
+        "error_count": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "sorted_keys",
+      "strict_gate": {
+        "outcome": "accept",
+        "error_count": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "pretty_whitespace",
+      "strict_gate": {
+        "outcome": "accept",
+        "error_count": 0,
+        "errors": []
+      }
+    },
+    {
+      "name": "ascii_escaped",
+      "strict_gate": {
+        "outcome": "accept",
+        "error_count": 0,
+        "errors": []
+      }
+    }
+  ],
+  "limitations": [
+    "The canonical JSON stores final-state hashes and ranges but not raw final-state arrays; the strict gate binds those fields to preregistered anchors and cross-arm hashes, not to recomputed array bytes.",
+    "Force/SRES equality is a stored boolean because the SRES object is not archived in the JSON; raw force histories themselves are recomputed and anchor-bound.",
+    "No solver rerun, performance measurement, experimental comparison, or engineering acceptance is claimed."
+  ]
+}

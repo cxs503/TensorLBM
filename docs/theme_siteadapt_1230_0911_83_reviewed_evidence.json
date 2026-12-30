@@ -1,0 +1,1336 @@
+{
+  "schema": "tensorlbm.production_gemm_provenance/v1",
+  "task_key": "theme-siteadapt-1230-0044-44",
+  "config": {
+    "L": 20.0,
+    "steps": 3,
+    "warm": 1,
+    "threads": 2,
+    "pin": "none",
+    "init": "uniform",
+    "log_every": 1,
+    "rel_tol": 1e-12,
+    "relative_error_definition": "max(abs(actual-reference))/max(1e-30,max(abs(reference)))"
+  },
+  "versions": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "torch": "2.7.1"
+  },
+  "provenance": {
+    "source_commit": "b37c1698d2c8e98265024b2548253af83cf4b57a",
+    "tool_sha256": "2ce3cbb375f09d033957649daabc0e81f7cdc3a47c372f8c2f05be344fc0e8e7",
+    "subject_sha256": {
+      "suboff_fast_cpu.py": "6703134a13051280712cb0fb6dc0e69fd7adb96dc5e8502fdddfd4ea816014bc",
+      "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8",
+      "gemm_step.py": "fd8763830f4988ac32977605051014fd5ecd482b39ff3e084ae8e8c5ae683af6",
+      "kernels/small_k_gemm.py": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53"
+    },
+    "run_id": "38385002a69cac76"
+  },
+  "arms": {
+    "cpu_torch": {
+      "solver": "cpu",
+      "requested_backend": "torch",
+      "actual_backend": "torch",
+      "small_k_disabled": false,
+      "expected_workers": 1,
+      "worker_pids": [
+        1699908
+      ],
+      "dispatch_attempts": 0,
+      "dispatch_attempts_by_pid": {},
+      "native_launch_calls": 0,
+      "fallback_dispatches": 0,
+      "native_successes": 0,
+      "native_failures": 0,
+      "native_calls_by_pid": {},
+      "native_shape_counts": [],
+      "force_history": [
+        [
+          1.0,
+          4.343529224395752,
+          -4.76837158203125e-07,
+          0.0
+        ],
+        [
+          2.0,
+          4.209925651550293,
+          -9.5367431640625e-07,
+          0.0
+        ],
+        [
+          3.0,
+          2.575824737548828,
+          9.5367431640625e-07,
+          0.0
+        ]
+      ],
+      "force_history_sha256": "4cc0eab0707d8da546e666f5c6d0785341d1fec1a6bc9c79b48d0651a3d1f40b",
+      "force_last_matches_sres": true,
+      "final_state_shape": [
+        19,
+        42,
+        42,
+        120
+      ],
+      "final_state_dtype": "float32",
+      "final_state_sha256": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8",
+      "final_state_min": 0.02283114194869995,
+      "final_state_max": 0.3439334034919739,
+      "sres_finite": true,
+      "sres_gemm_backend": "torch",
+      "events": [],
+      "worker_events": [
+        {
+          "event": "worker_start",
+          "pid": 1699908,
+          "rank": 0
+        },
+        {
+          "event": "profile_capture",
+          "pid": 1699908,
+          "rank": 0
+        }
+      ],
+      "final_state_commitment": "97698d3e34ac6740ab9a44ee77cbc235f1a2b8392c6d8b92d1355a952c2f41f9",
+      "force_history_commitment": "8d95b161853db6f37dbe9370fa8e6c0a829c7852d1e1f30e05e68b4eb70ece1d",
+      "backend_claim_errors": []
+    },
+    "cpu_smallk": {
+      "solver": "cpu",
+      "requested_backend": "smallk",
+      "actual_backend": "smallk+torch",
+      "small_k_disabled": false,
+      "expected_workers": 1,
+      "worker_pids": [
+        1699990
+      ],
+      "dispatch_attempts": 8,
+      "dispatch_attempts_by_pid": {
+        "1699990": 8
+      },
+      "native_launch_calls": 4,
+      "fallback_dispatches": 4,
+      "native_successes": 4,
+      "native_failures": 0,
+      "native_calls_by_pid": {
+        "1699990": 4
+      },
+      "native_shape_counts": [
+        {
+          "suffix": "f32",
+          "R": 19,
+          "K": 29,
+          "N": 211680,
+          "threads": 0,
+          "count": 4
+        }
+      ],
+      "force_history": [
+        [
+          1.0,
+          4.343529224395752,
+          -4.76837158203125e-07,
+          0.0
+        ],
+        [
+          2.0,
+          4.209925651550293,
+          -9.5367431640625e-07,
+          0.0
+        ],
+        [
+          3.0,
+          2.575824737548828,
+          9.5367431640625e-07,
+          0.0
+        ]
+      ],
+      "force_history_sha256": "4cc0eab0707d8da546e666f5c6d0785341d1fec1a6bc9c79b48d0651a3d1f40b",
+      "force_last_matches_sres": true,
+      "final_state_shape": [
+        19,
+        42,
+        42,
+        120
+      ],
+      "final_state_dtype": "float32",
+      "final_state_sha256": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8",
+      "final_state_min": 0.02283114194869995,
+      "final_state_max": 0.3439334034919739,
+      "sres_finite": true,
+      "sres_gemm_backend": "smallk",
+      "events": [
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            211680
+          ],
+          "pid": 1699990,
+          "x_shape": [
+            19,
+            211680
+          ]
+        },
+        {
+          "K": 29,
+          "N": 211680,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1699990,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 211680,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1699990,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            211680
+          ],
+          "pid": 1699990,
+          "x_shape": [
+            29,
+            211680
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            211680
+          ],
+          "pid": 1699990,
+          "x_shape": [
+            19,
+            211680
+          ]
+        },
+        {
+          "K": 29,
+          "N": 211680,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1699990,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 211680,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1699990,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            211680
+          ],
+          "pid": 1699990,
+          "x_shape": [
+            29,
+            211680
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            211680
+          ],
+          "pid": 1699990,
+          "x_shape": [
+            19,
+            211680
+          ]
+        },
+        {
+          "K": 29,
+          "N": 211680,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1699990,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 211680,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1699990,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            211680
+          ],
+          "pid": 1699990,
+          "x_shape": [
+            29,
+            211680
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            211680
+          ],
+          "pid": 1699990,
+          "x_shape": [
+            19,
+            211680
+          ]
+        },
+        {
+          "K": 29,
+          "N": 211680,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1699990,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 211680,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1699990,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            211680
+          ],
+          "pid": 1699990,
+          "x_shape": [
+            29,
+            211680
+          ]
+        }
+      ],
+      "worker_events": [
+        {
+          "event": "worker_start",
+          "pid": 1699990,
+          "rank": 0
+        },
+        {
+          "event": "profile_capture",
+          "pid": 1699990,
+          "rank": 0
+        }
+      ],
+      "final_state_commitment": "97698d3e34ac6740ab9a44ee77cbc235f1a2b8392c6d8b92d1355a952c2f41f9",
+      "force_history_commitment": "8d95b161853db6f37dbe9370fa8e6c0a829c7852d1e1f30e05e68b4eb70ece1d",
+      "backend_claim_errors": []
+    },
+    "dist_torch": {
+      "solver": "dist",
+      "requested_backend": "torch",
+      "actual_backend": "torch",
+      "small_k_disabled": false,
+      "expected_workers": 2,
+      "worker_pids": [
+        1700199,
+        1700200
+      ],
+      "dispatch_attempts": 0,
+      "dispatch_attempts_by_pid": {},
+      "native_launch_calls": 0,
+      "fallback_dispatches": 0,
+      "native_successes": 0,
+      "native_failures": 0,
+      "native_calls_by_pid": {},
+      "native_shape_counts": [],
+      "force_history": [
+        [
+          1.0,
+          4.343527317047119,
+          -1.430511474609375e-06,
+          0.0
+        ],
+        [
+          2.0,
+          4.209925651550293,
+          4.76837158203125e-07,
+          0.0
+        ],
+        [
+          3.0,
+          2.575824737548828,
+          4.76837158203125e-07,
+          -1.9073486328125e-06
+        ]
+      ],
+      "force_history_sha256": "7646bc1cd43a543f1d76a4674195721e206545a5f3e9b85e29e153af0eaac7d5",
+      "force_last_matches_sres": true,
+      "final_state_shape": [
+        19,
+        42,
+        42,
+        120
+      ],
+      "final_state_dtype": "float32",
+      "final_state_sha256": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8",
+      "final_state_min": 0.02283114194869995,
+      "final_state_max": 0.3439334034919739,
+      "sres_finite": true,
+      "sres_gemm_backend": null,
+      "events": [],
+      "worker_events": [
+        {
+          "event": "worker_start",
+          "pid": 1700200,
+          "rank": 1
+        },
+        {
+          "event": "worker_start",
+          "pid": 1700199,
+          "rank": 0
+        },
+        {
+          "event": "profile_capture",
+          "pid": 1700199,
+          "rank": 0
+        },
+        {
+          "event": "profile_capture",
+          "pid": 1700200,
+          "rank": 1
+        },
+        {
+          "event": "wrapper_exit",
+          "pid": 1700199,
+          "rank": 0
+        },
+        {
+          "event": "wrapper_exit",
+          "pid": 1700200,
+          "rank": 1
+        }
+      ],
+      "final_state_commitment": "97698d3e34ac6740ab9a44ee77cbc235f1a2b8392c6d8b92d1355a952c2f41f9",
+      "force_history_commitment": "c46bc876624c6a16b9d2f31ca43a58ff2b95bf6574c744d75ca71eef672ea48a",
+      "backend_claim_errors": []
+    },
+    "dist_smallk": {
+      "solver": "dist",
+      "requested_backend": "smallk",
+      "actual_backend": "smallk+torch",
+      "small_k_disabled": false,
+      "expected_workers": 2,
+      "worker_pids": [
+        1700310,
+        1700311
+      ],
+      "dispatch_attempts": 16,
+      "dispatch_attempts_by_pid": {
+        "1700310": 8,
+        "1700311": 8
+      },
+      "native_launch_calls": 8,
+      "fallback_dispatches": 8,
+      "native_successes": 8,
+      "native_failures": 0,
+      "native_calls_by_pid": {
+        "1700310": 4,
+        "1700311": 4
+      },
+      "native_shape_counts": [
+        {
+          "suffix": "f32",
+          "R": 19,
+          "K": 29,
+          "N": 105840,
+          "threads": 0,
+          "count": 8
+        }
+      ],
+      "force_history": [
+        [
+          1.0,
+          4.343527317047119,
+          -1.430511474609375e-06,
+          0.0
+        ],
+        [
+          2.0,
+          4.209925651550293,
+          4.76837158203125e-07,
+          0.0
+        ],
+        [
+          3.0,
+          2.575824737548828,
+          4.76837158203125e-07,
+          -1.9073486328125e-06
+        ]
+      ],
+      "force_history_sha256": "7646bc1cd43a543f1d76a4674195721e206545a5f3e9b85e29e153af0eaac7d5",
+      "force_last_matches_sres": true,
+      "final_state_shape": [
+        19,
+        42,
+        42,
+        120
+      ],
+      "final_state_dtype": "float32",
+      "final_state_sha256": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8",
+      "final_state_min": 0.02283114194869995,
+      "final_state_max": 0.3439334034919739,
+      "sres_finite": true,
+      "sres_gemm_backend": null,
+      "events": [
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            105840
+          ],
+          "pid": 1700311,
+          "x_shape": [
+            19,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            105840
+          ],
+          "pid": 1700310,
+          "x_shape": [
+            19,
+            105840
+          ]
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1700311,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1700310,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1700311,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            105840
+          ],
+          "pid": 1700311,
+          "x_shape": [
+            29,
+            105840
+          ]
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1700310,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            105840
+          ],
+          "pid": 1700310,
+          "x_shape": [
+            29,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            105840
+          ],
+          "pid": 1700311,
+          "x_shape": [
+            19,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            105840
+          ],
+          "pid": 1700310,
+          "x_shape": [
+            19,
+            105840
+          ]
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1700311,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1700310,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1700311,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1700310,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            105840
+          ],
+          "pid": 1700311,
+          "x_shape": [
+            29,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            105840
+          ],
+          "pid": 1700310,
+          "x_shape": [
+            29,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            105840
+          ],
+          "pid": 1700311,
+          "x_shape": [
+            19,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            105840
+          ],
+          "pid": 1700310,
+          "x_shape": [
+            19,
+            105840
+          ]
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1700311,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1700310,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1700311,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1700310,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            105840
+          ],
+          "pid": 1700311,
+          "x_shape": [
+            29,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            105840
+          ],
+          "pid": 1700310,
+          "x_shape": [
+            29,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            105840
+          ],
+          "pid": 1700311,
+          "x_shape": [
+            19,
+            105840
+          ]
+        },
+        {
+          "a_shape": [
+            4,
+            19
+          ],
+          "event": "dispatch",
+          "ok": false,
+          "out_shape": [
+            4,
+            105840
+          ],
+          "pid": 1700310,
+          "x_shape": [
+            19,
+            105840
+          ]
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1700311,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_call",
+          "pid": 1700310,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1700311,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            105840
+          ],
+          "pid": 1700311,
+          "x_shape": [
+            29,
+            105840
+          ]
+        },
+        {
+          "K": 29,
+          "N": 105840,
+          "R": 19,
+          "event": "native_return",
+          "pid": 1700310,
+          "rc": 0,
+          "suffix": "f32",
+          "threads": 0
+        },
+        {
+          "a_shape": [
+            19,
+            29
+          ],
+          "event": "dispatch",
+          "ok": true,
+          "out_shape": [
+            19,
+            105840
+          ],
+          "pid": 1700310,
+          "x_shape": [
+            29,
+            105840
+          ]
+        }
+      ],
+      "worker_events": [
+        {
+          "event": "worker_start",
+          "pid": 1700311,
+          "rank": 1
+        },
+        {
+          "event": "worker_start",
+          "pid": 1700310,
+          "rank": 0
+        },
+        {
+          "event": "profile_capture",
+          "pid": 1700311,
+          "rank": 1
+        },
+        {
+          "event": "profile_capture",
+          "pid": 1700310,
+          "rank": 0
+        },
+        {
+          "event": "wrapper_exit",
+          "pid": 1700310,
+          "rank": 0
+        },
+        {
+          "event": "wrapper_exit",
+          "pid": 1700311,
+          "rank": 1
+        }
+      ],
+      "final_state_commitment": "97698d3e34ac6740ab9a44ee77cbc235f1a2b8392c6d8b92d1355a952c2f41f9",
+      "force_history_commitment": "c46bc876624c6a16b9d2f31ca43a58ff2b95bf6574c744d75ca71eef672ea48a",
+      "backend_claim_errors": []
+    }
+  },
+  "comparisons": {
+    "cpu": {
+      "final_state_max_rel": 0.0,
+      "final_state_bitwise": true,
+      "force_history_max_rel": 0.0,
+      "force_history_bitwise": true
+    },
+    "dist": {
+      "final_state_max_rel": 0.0,
+      "final_state_bitwise": true,
+      "force_history_max_rel": 0.0,
+      "force_history_bitwise": true
+    }
+  },
+  "disabled_smallk": {
+    "solver": "cpu",
+    "requested_backend": "smallk",
+    "actual_backend": "torch_fallback",
+    "small_k_disabled": true,
+    "expected_workers": 1,
+    "worker_pids": [
+      1700344
+    ],
+    "dispatch_attempts": 8,
+    "dispatch_attempts_by_pid": {
+      "1700344": 8
+    },
+    "native_launch_calls": 0,
+    "fallback_dispatches": 8,
+    "native_successes": 0,
+    "native_failures": 0,
+    "native_calls_by_pid": {},
+    "native_shape_counts": [],
+    "force_history": [
+      [
+        1.0,
+        4.343529224395752,
+        -4.76837158203125e-07,
+        0.0
+      ],
+      [
+        2.0,
+        4.209925651550293,
+        -9.5367431640625e-07,
+        0.0
+      ],
+      [
+        3.0,
+        2.575824737548828,
+        9.5367431640625e-07,
+        0.0
+      ]
+    ],
+    "force_history_sha256": "4cc0eab0707d8da546e666f5c6d0785341d1fec1a6bc9c79b48d0651a3d1f40b",
+    "force_last_matches_sres": true,
+    "final_state_shape": [
+      19,
+      42,
+      42,
+      120
+    ],
+    "final_state_dtype": "float32",
+    "final_state_sha256": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8",
+    "final_state_min": 0.02283114194869995,
+    "final_state_max": 0.3439334034919739,
+    "sres_finite": true,
+    "sres_gemm_backend": "smallk",
+    "events": [
+      {
+        "a_shape": [
+          4,
+          19
+        ],
+        "event": "dispatch",
+        "ok": false,
+        "out_shape": [
+          4,
+          211680
+        ],
+        "pid": 1700344,
+        "x_shape": [
+          19,
+          211680
+        ]
+      },
+      {
+        "a_shape": [
+          19,
+          29
+        ],
+        "event": "dispatch",
+        "ok": false,
+        "out_shape": [
+          19,
+          211680
+        ],
+        "pid": 1700344,
+        "x_shape": [
+          29,
+          211680
+        ]
+      },
+      {
+        "a_shape": [
+          4,
+          19
+        ],
+        "event": "dispatch",
+        "ok": false,
+        "out_shape": [
+          4,
+          211680
+        ],
+        "pid": 1700344,
+        "x_shape": [
+          19,
+          211680
+        ]
+      },
+      {
+        "a_shape": [
+          19,
+          29
+        ],
+        "event": "dispatch",
+        "ok": false,
+        "out_shape": [
+          19,
+          211680
+        ],
+        "pid": 1700344,
+        "x_shape": [
+          29,
+          211680
+        ]
+      },
+      {
+        "a_shape": [
+          4,
+          19
+        ],
+        "event": "dispatch",
+        "ok": false,
+        "out_shape": [
+          4,
+          211680
+        ],
+        "pid": 1700344,
+        "x_shape": [
+          19,
+          211680
+        ]
+      },
+      {
+        "a_shape": [
+          19,
+          29
+        ],
+        "event": "dispatch",
+        "ok": false,
+        "out_shape": [
+          19,
+          211680
+        ],
+        "pid": 1700344,
+        "x_shape": [
+          29,
+          211680
+        ]
+      },
+      {
+        "a_shape": [
+          4,
+          19
+        ],
+        "event": "dispatch",
+        "ok": false,
+        "out_shape": [
+          4,
+          211680
+        ],
+        "pid": 1700344,
+        "x_shape": [
+          19,
+          211680
+        ]
+      },
+      {
+        "a_shape": [
+          19,
+          29
+        ],
+        "event": "dispatch",
+        "ok": false,
+        "out_shape": [
+          19,
+          211680
+        ],
+        "pid": 1700344,
+        "x_shape": [
+          29,
+          211680
+        ]
+      }
+    ],
+    "worker_events": [
+      {
+        "event": "worker_start",
+        "pid": 1700344,
+        "rank": 0
+      },
+      {
+        "event": "profile_capture",
+        "pid": 1700344,
+        "rank": 0
+      }
+    ],
+    "final_state_commitment": "97698d3e34ac6740ab9a44ee77cbc235f1a2b8392c6d8b92d1355a952c2f41f9",
+    "force_history_commitment": "8d95b161853db6f37dbe9370fa8e6c0a829c7852d1e1f30e05e68b4eb70ece1d",
+    "backend_claim_errors": [
+      "requested smallk but no native kernel launch was observed"
+    ],
+    "strict_gate_rejected": true
+  },
+  "mutations": [
+    {
+      "name": "missing_cpu_smallk_arm",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "swapped_smallk_request",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "zero_native_calls",
+      "rejected": true,
+      "error_count": 5
+    },
+    {
+      "name": "inflate_torch_native",
+      "rejected": true,
+      "error_count": 5
+    },
+    {
+      "name": "native_failure_hidden",
+      "rejected": true,
+      "error_count": 5
+    },
+    {
+      "name": "worker_pid_missing",
+      "rejected": true,
+      "error_count": 5
+    },
+    {
+      "name": "nonfinite_force",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "short_force_history",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "final_error_over_tol",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "force_error_over_tol",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "disabled_claim_accepted",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "disabled_native_inflated",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "wrong_task_key",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "wrong_steps",
+      "rejected": true,
+      "error_count": 5
+    },
+    {
+      "name": "missing_mutation_result",
+      "rejected": true,
+      "error_count": 3
+    },
+    {
+      "name": "false_pass_with_errors",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "name": "state_hash_changed",
+      "rejected": true,
+      "error_count": 4
+    },
+    {
+      "name": "dispatch_count_wrong",
+      "rejected": true,
+      "error_count": 5
+    },
+    {
+      "name": "raw_native_event_removed",
+      "rejected": true,
+      "error_count": 7
+    }
+  ],
+  "validation_errors": [],
+  "verdict": "PASS"
+}
