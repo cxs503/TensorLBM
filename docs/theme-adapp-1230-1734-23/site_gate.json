@@ -1,0 +1,16 @@
+{
+  "all_clear": true,
+  "results": {
+    "docs/theme-adapp-1230-1734-23/PLAN.md": [],
+    "docs/theme-adapp-1230-1734-23/REPORT.md": [],
+    "docs/theme-adapp-1230-1734-23/audit.png": [],
+    "docs/theme-adapp-1230-1734-23/bundle.json": [],
+    "docs/theme-adapp-1230-1734-23/environment.json": [],
+    "docs/theme-adapp-1230-1734-23/results.json": [],
+    "docs/theme-adapp-1230-1734-23/verification.json": [],
+    "tests/test_theme-adapp-1230-1734-23_t10_provenance_gate.py": [],
+    "tools/theme-adapp-1230-1734-23_t10_provenance_gate.py": []
+  },
+  "schema": "theme-adapp-1230-1734-23/site-gate/v1",
+  "task_key": "theme-adapp-1230-1734-23"
+}
