@@ -1,0 +1,27 @@
+Commands and exit codes
+
+1. Benchmark and evidence generation
+PYTHONPATH=src python3 benchmarks/theme_siteadapt_1230_1116_37_rank_scale.py --output docs/theme-siteadapt-1230-1116-37/results.json --markdown docs/theme-siteadapt-1230-1116-37/README.md
+Exit code: 0
+
+2. Evidence check
+PYTHONPATH=src python3 benchmarks/theme_siteadapt_1230_1116_37_rank_scale.py --check docs/theme-siteadapt-1230-1116-37/results.json
+Exit code: 0
+
+3. Targeted regression suite
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1230_1116_37_rank_scale.py tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py tests/test_theme_siteadapt_1229_2337_17_tolerance_contract.py tests/test_theme_siteadapt_1229_1902_10_rank_fallback.py tests/test_theme_siteadapt_1229_1533_39_linalg_safe.py tests/test_solver3d.py
+Exit code: 0
+Result: 229 passed, 2 warnings, 0 failed, 0 skipped
+
+4. New-test collection check
+PYTHONPATH=src python3 -m pytest --collect-only -q tests/test_theme_siteadapt_1230_1116_37_rank_scale.py
+Exit code: 0
+Result: 40 tests collected
+
+5. Syntax check
+python3 -m py_compile benchmarks/theme_siteadapt_1230_1116_37_rank_scale.py tests/test_theme_siteadapt_1230_1116_37_rank_scale.py src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py
+Exit code: 0
+
+6. Site-information gate
+site_gate.scan_strict(file_text)
+Exit code: 0 for every added or modified file; every result was [].
