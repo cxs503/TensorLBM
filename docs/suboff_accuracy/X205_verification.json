@@ -1,0 +1,94 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x205.verification.v1",
+  "verified_at": "2026-12-30T16:07:35.958565+00:00",
+  "evidence_sha256": "d62bb55c77d258e61a9312e837221dad0fc40e0914f65bfa0684f44584682544",
+  "target_pytest_replay_sha256": "d34f5395579b11efbe664d602fb66cca7815089ec7538a64e58a32607abcfd29",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x205_x198_fastpath_audit.py --replay-target-pytest",
+      "exit_code": 0,
+      "result": {
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x205_x198_fastpath_audit.py --write",
+      "exit_code": 0,
+      "result": {
+        "mutations_rejected": 17,
+        "legal_controls_accepted": 4
+      }
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x205_x198_fastpath_audit.py --check",
+      "exit_code": 0,
+      "result": {
+        "status": "ok"
+      }
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 -m pytest -q tools/suboff_accuracy/x205_test_x198_fastpath_audit.py",
+      "exit_code": 0,
+      "result": {
+        "passed": 38,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": "progress report publish and readback",
+      "exit_code": 0,
+      "result": {
+        "report_id": 40395,
+        "readback_ok": true,
+        "title_match": true,
+        "payload_bytes": 105193
+      }
+    }
+  ],
+  "site_gate": {
+    "docs/suboff_accuracy/X205_prereg.json": [],
+    "docs/suboff_accuracy/X205_target_pytest_replay.json": [],
+    "docs/suboff_accuracy/X205_x198_fastpath_audit.json": [],
+    "docs/suboff_accuracy/X205_x198_fastpath_audit.md": [],
+    "docs/suboff_accuracy/X205_x198_target_snapshot.json": [],
+    "tools/suboff_accuracy/x205_x198_fastpath_audit.py": [],
+    "tools/suboff_accuracy/x205_test_x198_fastpath_audit.py": [],
+    "docs/suboff_accuracy/X205_report.md": [],
+    "docs/suboff_accuracy/X205_report_receipt.json": []
+  },
+  "file_sha256": {
+    "docs/suboff_accuracy/X205_prereg.json": "e51bbc4d53e8d79e6234390e39770e157dd6512428bb62330959f39c078e6977",
+    "docs/suboff_accuracy/X205_target_pytest_replay.json": "d34f5395579b11efbe664d602fb66cca7815089ec7538a64e58a32607abcfd29",
+    "docs/suboff_accuracy/X205_x198_fastpath_audit.json": "d62bb55c77d258e61a9312e837221dad0fc40e0914f65bfa0684f44584682544",
+    "docs/suboff_accuracy/X205_x198_fastpath_audit.md": "b98d1d1370f4ce87216d66cff7f7c0c2ab7fcc52f4c12f971b93273f8c3f7f0d",
+    "docs/suboff_accuracy/X205_x198_target_snapshot.json": "74a59aa5906f66a18c6caed0ad55a57d7e42a594d70ff9bafb621669852058aa",
+    "tools/suboff_accuracy/x205_x198_fastpath_audit.py": "5745962c489ea25dee8a2160de9e96562375c14df264c1cb525c75cfde37e185",
+    "tools/suboff_accuracy/x205_test_x198_fastpath_audit.py": "15a91d145a4ceeb4ade6befd8c07f20e89661d4e34991c06b4870e840dd8b658",
+    "docs/suboff_accuracy/X205_report.md": "26064dd96ef68fdde8eba06b686936fbe1e081b2aa19b9fc33849a168b8dbc79",
+    "docs/suboff_accuracy/X205_report_receipt.json": "b6c9f92505d7c601b3d7cfe86ff3abff93bc155041c1708dedf64428fae19399"
+  },
+  "checks_not_run": [
+    "remote compute",
+    "GPU",
+    "concurrency",
+    "permissions",
+    "rollback",
+    "resource exhaustion",
+    "stationary physical C_T",
+    "experimental-anchor error",
+    "grid convergence",
+    "engineering acceptance"
+  ],
+  "independence_limitations": [
+    "Same executor and production kernels; different-model independent review remains pending.",
+    "Target source was reviewed from a read-only snapshot of an unmerged commit."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X198; pending independent review",
+  "physical_C_T_claim": false,
+  "engineering_acceptance": false
+}
