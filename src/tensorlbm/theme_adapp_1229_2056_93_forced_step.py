@@ -60,7 +60,8 @@ def validate_force(
     Accepted: a floating-point tensor (no bool / integer / complex) of finite values, shaped
     ``(3,)``, ``(3, 1, 1, 1)`` or ``(3, nz, ny, nx)`` matching *spatial_shape*.  Returns the
     force reshaped to ``(3, 1)`` (broadcast) or ``(3, N)`` on *device* / *dtype*; a tensor that
-    requires grad keeps its graph connection through the cast.
+    requires grad keeps its graph connection through the cast.  Finiteness is checked again
+    after the cast because a finite wider-dtype value can overflow the state dtype.
     """
     if not isinstance(force, torch.Tensor):
         raise ValueError("force must be a torch.Tensor")
@@ -83,6 +84,8 @@ def validate_force(
     if not bool(torch.isfinite(force.detach()).all()):
         raise ValueError("force must be finite (no NaN or Inf)")
     f = force.to(dtype=dtype, device=device)
+    if not bool(torch.isfinite(f.detach()).all()):
+        raise ValueError(f"force must remain finite after conversion to {dtype} on {device}")
     if f.ndim == 1 or f.shape[1:] == (1, 1, 1):
         return f.reshape(3, 1)
     return f.reshape(3, -1)
