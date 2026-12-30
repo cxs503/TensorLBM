@@ -1,0 +1,46 @@
+{
+  "lane": "X200",
+  "kind": "audit",
+  "target": "H5-r2 BFL force-observation ordering correction",
+  "hypothesis": "在相同 LBM 轨迹上，BFL 壁面算子后观测的控制体力与壁面算子前观测之差，精确等于控制体积内 BFL 改写流体种群所贡献的动量变化反号；stair 半程反弹只改固体细胞，两种观测顺序的控制体力不变。",
+  "predicted_sign": "BFL：F_post_wall_x - F_pre_wall_x > 0（壁面把负 x 动量传给流体，故恢复后的体力更大）；stair：差值为 0。",
+  "predicted_magnitude": "每个采样步 |(F_post-F_pre) + delta_P_BFL_x| <= 1e-10 lattice momentum units；非零时相对残差 <= 1e-6；stair |F_post-F_pre| <= 1e-12。",
+  "distinguishing_experiment": "L=20、Re=1000、Ma=0.1、D3Q19 BGK、40 步；每步保留 collision/stream/far-field 后、wall 前、wall 后三种种群，用同一控制体积分别观测 pre/post 力，并独立按 BFL 链接逐方向求和 wall 前后动量差。stair 臂作顺序不变性对照。",
+  "falsification_condition": "BFL 残差超过 1e-10 或相对残差超过 1e-6；BFL 差值符号与独立动量转移反号关系不符；或 stair pre/post 力差超过 1e-12。",
+  "planned_runs": [
+    {
+      "run_id": "x200_bfl_L020_re1000_ma0p1_40step",
+      "wall": "bfl",
+      "L": 20,
+      "Re": 1000,
+      "Ma": 0.1,
+      "steps": 40,
+      "remote": false
+    },
+    {
+      "run_id": "x200_stair_L020_re1000_ma0p1_40step",
+      "wall": "stair",
+      "L": 20,
+      "Re": 1000,
+      "Ma": 0.1,
+      "steps": 40,
+      "remote": false
+    }
+  ],
+  "created_at": "2026-12-30T14:33:06.106338+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T14:44:30.593375+00:00",
+      "update": "L=20 paired identity reproduced exactly, but voxel Cb differed by 13.6585621608%, so L=20 C_T is diagnostic only. Added paired L=30 geometry-qualified micro arm (Cb difference 0.719601306375%). The predeclared positive mean post-minus-pre sign was falsified (12 positive, 18 negative, 0 zero at L=20); the exact anti-symmetry with BFL momentum transfer held at every sampled step.",
+      "observed": {
+        "L20_bfl_max_abs_residual": 0.0,
+        "L20_stair_max_abs_order_difference": 0.0,
+        "L20_cb_difference_pct": 13.65856216081899,
+        "L30_cb_difference_pct": 0.7196013063745578,
+        "L20_positive_steps": 12,
+        "L20_negative_steps": 18,
+        "L20_zero_steps": 0
+      }
+    }
+  ]
+}

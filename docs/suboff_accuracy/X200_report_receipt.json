@@ -1,0 +1,12 @@
+{
+  "schema": "suboff-x200-report-receipt/v1",
+  "created_utc": "2026-12-30T14:46:06.990025+00:00",
+  "post_status": 200,
+  "report_id": 40356,
+  "readback_status": 200,
+  "title": "DONE — X200 BFL observer identity residual 0.0; sign prediction falsified; pending review",
+  "payload_bytes": 138525,
+  "figures": 1,
+  "readback_title_match": true,
+  "readback_mission_match": true
+}
