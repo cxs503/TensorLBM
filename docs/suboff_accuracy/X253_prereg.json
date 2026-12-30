@@ -1,0 +1,57 @@
+{
+  "lane": "X253",
+  "kind": "audit",
+  "target": "X249 validate/_safe_result delegate result contract",
+  "hypothesis": "X249 `_safe_result` 对委派结果使用 bool()/int() 且未验证 errors 类型或 ok/errors 一致性；14 类预声明变异中 11 类被假接受、3 类抛出异常。X253 严格代理要求精确键集、布尔 ok、字符串列表 errors、非负整数检查计数及 ok/errors 一致性，从而拒绝 14/14 并接受 4/4 合法控件。",
+  "predicted_sign": "X249 malformed delegate result -> false accept or crash; X253 -> structured reject",
+  "predicted_magnitude": {
+    "mutation_total": 14,
+    "x249_false_accepts": 11,
+    "x249_crashes": 3,
+    "x253_rejections": 14,
+    "legal_control_total": 4,
+    "x253_legal_accepts": 4
+  },
+  "distinguishing_experiment": "用可注入 delegate 直接调用 X249.validate，分别施加 ok 字符串/映射/列表/整数、errors 字符串/映射/None/整数、n_independent_checks 字符串/布尔/负数/浮点/None 共 14 类单概念变异；X253 在相同原始 delegate 结果上执行严格合同校验。合法控件覆盖规范接受、规范拒绝、Unicode 拒绝与零检查拒绝。",
+  "falsification_condition": "若 X249 假接受或崩溃计数不等于 11/3，或 X253 未拒绝 14/14，或 X253 拒绝任一合法控件，则相应预测证伪并如实记录。",
+  "planned_runs": [
+    {
+      "run_id": "x253_local_delegate_result_contract_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "purpose": "static/container-only mutation audit of X249 delegate result handling"
+    }
+  ],
+  "mutations": [
+    "ok_string_false",
+    "ok_string_no",
+    "ok_mapping",
+    "ok_list",
+    "ok_integer",
+    "errors_string",
+    "errors_mapping",
+    "errors_none",
+    "errors_integer",
+    "n_checks_string",
+    "n_checks_bool",
+    "n_checks_negative",
+    "n_checks_float",
+    "n_checks_none"
+  ],
+  "controls": [
+    "canonical_accept",
+    "canonical_reject",
+    "unicode_reject",
+    "zero_checks_reject"
+  ],
+  "resource_limits": {
+    "container_only": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "created_at": "2026-12-30T20:52:47.680360+00:00",
+  "updates": []
+}
