@@ -1,0 +1,4023 @@
+{
+  "canonical_numeric_control": {
+    "x211_accepted": true,
+    "x211_additional_reasons": [],
+    "x211_crashed": false,
+    "x211_reasons": [],
+    "x212_accepted": true,
+    "x212_additional_reasons": [],
+    "x212_reasons": [],
+    "x218_accepted": true,
+    "x218_additional_reasons": [],
+    "x218_reasons": [],
+    "x222_accepted": true,
+    "x222_additional_reasons": [],
+    "x222_reasons": [],
+    "x230_accepted": true,
+    "x230_additional_reasons": [],
+    "x230_reasons": []
+  },
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "remote or GPU execution",
+    "experimental C_T accuracy and engineering acceptance",
+    "filesystem, concurrency, retry, permission, and rollback tests",
+    "full-repository test suite"
+  ],
+  "disposition": "REQUEST_CHANGES to X222 before its strict gate is reused; X230 companion gate is pending independent review",
+  "findings": [
+    {
+      "evidence": "R01-R07 are accepted by X222; R03/R07 preserve the wall-time identity while still changing the frozen timing pair, and R02 is X222's own C06 wall_seconds+1 control.",
+      "id": "X230-F1",
+      "likelihood": "confirmed",
+      "remediation": "Require wall_seconds=(cell_steps/cells_total)*s_per_step and bind the complete performance object to an independently rebuilt frozen snapshot.",
+      "scope": "performance timing identity and snapshot binding",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "R08-R10 are accepted by X222, including a +08:00 timestamp, a future instant, and X222's arbitrary-date C05 control.",
+      "id": "X230-F2",
+      "likelihood": "confirmed",
+      "remediation": "Require a zero UTC offset and bind the parsed instant to the frozen snapshot while allowing equivalent Z/+00:00 serialization.",
+      "scope": "UTC timestamp qualification and provenance binding",
+      "severity": "MEDIUM"
+    },
+    {
+      "evidence": "R11-R12 are accepted by X222; C04 labels an unbound audit_note harmless even though the same field can carry an engineering-acceptance claim.",
+      "id": "X230-F3",
+      "likelihood": "confirmed",
+      "remediation": "Bind audit_note presence and value to the frozen snapshot for active runs; retain schema-only checks for isolated smoke runs.",
+      "scope": "audit_note claim semantics",
+      "severity": "MEDIUM"
+    },
+    {
+      "evidence": "X230 rejects 12/12 residual mutations, 3/3 reclassified X222 controls, and 80/80 prior mutations while accepting 6/6 legal or equivalent controls.",
+      "id": "X230-F4",
+      "likelihood": "confirmed",
+      "remediation": "Use X230 in strict mode before H5-r2 performance metadata enters a confirmation budget; keep numeric-only mode solely for isolated diagnostics.",
+      "scope": "cumulative regression",
+      "severity": "INFO"
+    }
+  ],
+  "generated_utc": "2026-12-30T18:34:32.565623+00:00",
+  "identity_normalized_control": {
+    "x211_accepted": true,
+    "x211_additional_reasons": [],
+    "x211_crashed": false,
+    "x211_reasons": [],
+    "x212_accepted": true,
+    "x212_additional_reasons": [],
+    "x212_reasons": [],
+    "x218_accepted": true,
+    "x218_additional_reasons": [],
+    "x218_reasons": [],
+    "x222_accepted": true,
+    "x222_additional_reasons": [],
+    "x222_reasons": [],
+    "x230_accepted": true,
+    "x230_additional_reasons": [],
+    "x230_reasons": []
+  },
+  "independence_limitations": [
+    "The audit reuses X222's frozen snapshot loader but rebuilds expected records independently and uses a separate canonical hash implementation.",
+    "No physical resistance result is recomputed; the scope is metadata/evidence integrity only."
+  ],
+  "legal_controls": [
+    {
+      "description": "canonical numeric control",
+      "id": "C01",
+      "require_pair_identity": false,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": true,
+      "x230_additional_reasons": [],
+      "x230_reasons": []
+    },
+    {
+      "description": "identity-normalized canonical full control",
+      "id": "C02",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": true,
+      "x230_additional_reasons": [],
+      "x230_reasons": []
+    },
+    {
+      "description": "reversed run order",
+      "id": "C03",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": true,
+      "x230_additional_reasons": [],
+      "x230_reasons": []
+    },
+    {
+      "description": "extra smoke run ignored",
+      "id": "C07",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": true,
+      "x230_additional_reasons": [],
+      "x230_reasons": []
+    },
+    {
+      "description": "equivalent UTC timestamp serialization",
+      "id": "C05e",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": true,
+      "x230_additional_reasons": [],
+      "x230_reasons": []
+    },
+    {
+      "description": "wall time recomputed from the frozen timing identity",
+      "id": "C06e",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": true,
+      "x230_additional_reasons": [],
+      "x230_reasons": []
+    }
+  ],
+  "mutations": [
+    {
+      "description": "both L60 s_per_step values doubled while wall_seconds stays fixed",
+      "id": "R01",
+      "probe": {
+        "performance": {
+          "cell_steps": 13483151640,
+          "s_per_step": 0.027863801272517447,
+          "wall_seconds": 434.64743604999967
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ]
+    },
+    {
+      "description": "both L60 wall_seconds values increased by one second (X222 C06)",
+      "id": "R02",
+      "probe": {
+        "performance": {
+          "cell_steps": 13483151640,
+          "s_per_step": 0.013931900636258723,
+          "wall_seconds": 435.64743604999967
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ]
+    },
+    {
+      "description": "both L60 timing pairs doubled coherently but differ from the snapshot",
+      "id": "R03",
+      "probe": {
+        "performance": {
+          "cell_steps": 13483151640,
+          "s_per_step": 0.027863801272517447,
+          "wall_seconds": 869.2948720999993
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 s_per_step and wall_seconds values swapped",
+      "id": "R04",
+      "probe": {
+        "performance": {
+          "cell_steps": 13483151640,
+          "s_per_step": 434.64743604999967,
+          "wall_seconds": 0.013931900636258723
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ]
+    },
+    {
+      "description": "both L60 s_per_step values inflated by one percent",
+      "id": "R05",
+      "probe": {
+        "performance": {
+          "cell_steps": 13483151640,
+          "s_per_step": 0.014071219642621311,
+          "wall_seconds": 434.64743604999967
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ]
+    },
+    {
+      "description": "both L60 wall_seconds values deflated by one percent",
+      "id": "R06",
+      "probe": {
+        "performance": {
+          "cell_steps": 13483151640,
+          "s_per_step": 0.013931900636258723,
+          "wall_seconds": 430.3009616894997
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity"
+      ]
+    },
+    {
+      "description": "both L60 timing pairs scaled by ten coherently but differ from the snapshot",
+      "id": "R07",
+      "probe": {
+        "performance": {
+          "cell_steps": 13483151640,
+          "s_per_step": 0.13931900636258723,
+          "wall_seconds": 4346.474360499997
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 timestamps serialized with a non-UTC +08:00 offset",
+      "id": "R08",
+      "probe": {
+        "created_utc": "2026-12-30T22:47:24.187802+08:00"
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_not_utc",
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_not_utc",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_snapshot_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_not_utc",
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_not_utc",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 timestamps replaced by a future UTC instant",
+      "id": "R09",
+      "probe": {
+        "created_utc": "2099-01-01T00:00:00Z"
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_snapshot_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 timestamps replaced by an arbitrary UTC instant (X222 C05)",
+      "id": "R10",
+      "probe": {
+        "created_utc": "2026-12-30T00:00:00+00:00"
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_snapshot_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 runs gain an unbound audit_note (X222 C04)",
+      "id": "R11",
+      "probe": {
+        "audit_note": "harmless metadata"
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_audit_note_presence_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_audit_note_presence_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 runs gain a claim-bearing audit_note",
+      "id": "R12",
+      "probe": {
+        "audit_note": "engineering acceptance PASS"
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_audit_note_presence_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_audit_note_presence_mismatch"
+      ]
+    }
+  ],
+  "overstated_claims": [
+    "X222's metadata audit does not establish performance timing identity or snapshot binding.",
+    "X222's timezone-aware timestamp check does not establish UTC qualification or provenance binding.",
+    "X222 C04-C06 are not harmless legal controls for strict evidence use."
+  ],
+  "prior_mutations": [
+    {
+      "description": "both L60 backend labels changed from c to python while remaining pair-identical",
+      "id": "X218-M01",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:parameters"
+      ]
+    },
+    {
+      "description": "both L90 thread counts changed from 32 to 64",
+      "id": "X218-M02",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:parameters"
+      ]
+    },
+    {
+      "description": "both L120 wall budgets changed from 3300 s to 1 s",
+      "id": "X218-M03",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:parameters"
+      ]
+    },
+    {
+      "description": "both L60 grid-parity declarations changed",
+      "id": "X218-M04",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:parameters"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:parameters"
+      ]
+    },
+    {
+      "description": "both L90 analytic displacements and Cb values increased by 1 percent with aliases recomputed",
+      "id": "X218-M05",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ]
+    },
+    {
+      "description": "both L120 wetted areas, force denominators, and raw forces scaled by 1 percent",
+      "id": "X218-M06",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:samples"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:samples"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:samples"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:samples"
+      ]
+    },
+    {
+      "description": "both L60 reference notes replaced by an unsupported accuracy claim",
+      "id": "X218-M07",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:force"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:force"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:force"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:force",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:force"
+      ]
+    },
+    {
+      "description": "both L60 analytic bow fractions increased by 0.01",
+      "id": "X218-M08",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L060_stair:snapshot_field_mismatch:geometry"
+      ]
+    },
+    {
+      "description": "both L90 analytic stern fractions increased by 0.01",
+      "id": "X218-M09",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ]
+    },
+    {
+      "description": "both L120 analytic r_over_l values increased by 0.001",
+      "id": "X218-M10",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:geometry"
+      ]
+    },
+    {
+      "description": "both L90 analytic wetted-area methods changed",
+      "id": "X218-M11",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:snapshot_field_mismatch:geometry",
+        "sah5r2_re1e3_L090_stair:snapshot_field_mismatch:geometry"
+      ]
+    },
+    {
+      "description": "both L120 warmup/completed/requested steps and sample timestamps shifted by 20",
+      "id": "X218-M12",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": false,
+      "x218_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:stationarity",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:stationarity"
+      ],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:stationarity",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:stationarity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:stationarity",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:stationarity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_bfl:snapshot_field_mismatch:stationarity",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:parameters",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:samples",
+        "sah5r2_re1e3_L120_stair:snapshot_field_mismatch:stationarity"
+      ]
+    },
+    {
+      "description": "run_id labels permuted across lengths",
+      "id": "X212-M01",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_stair:run_id_length_mismatch",
+        "sah5r2_re1e3_L090_stair:run_id_length_mismatch"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_stair:run_id_length_mismatch",
+        "sah5r2_re1e3_L090_stair:run_id_length_mismatch"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_stair:run_id_length_mismatch",
+        "sah5r2_re1e3_L090_stair:run_id_length_mismatch"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_stair:run_id_length_mismatch",
+        "sah5r2_re1e3_L090_stair:run_id_length_mismatch"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_stair:run_id_length_mismatch",
+        "sah5r2_re1e3_L090_stair:run_id_length_mismatch"
+      ]
+    },
+    {
+      "description": "source_commit pair replaced by another allowed commit",
+      "id": "X212-M02",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot"
+      ]
+    },
+    {
+      "description": "control-volume x bounds shifted by one cell",
+      "id": "X212-M03",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L090_stair:control_volume_bounds_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L090_stair:control_volume_bounds_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L090_stair:control_volume_bounds_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L090_stair:control_volume_bounds_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L090_stair:control_volume_bounds_identity"
+      ]
+    },
+    {
+      "description": "control-volume margin changed to 999",
+      "id": "X212-M04",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:control_volume_margin_identity",
+        "sah5r2_re1e3_L060_stair:control_volume_margin_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:control_volume_margin_identity",
+        "sah5r2_re1e3_L060_stair:control_volume_margin_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:control_volume_margin_identity",
+        "sah5r2_re1e3_L060_stair:control_volume_margin_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:control_volume_margin_identity",
+        "sah5r2_re1e3_L060_stair:control_volume_margin_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:control_volume_margin_identity",
+        "sah5r2_re1e3_L060_stair:control_volume_margin_identity"
+      ]
+    },
+    {
+      "description": "hull center x/y moved outside the grid",
+      "id": "X212-M05",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ]
+    },
+    {
+      "description": "domain scaling x component made negative",
+      "id": "X212-M06",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:domain_scaling_positive",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_positive"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:domain_scaling_positive",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_positive"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:domain_scaling_positive",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_positive"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:domain_scaling_positive",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_positive"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:domain_scaling_positive",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_positive"
+      ]
+    },
+    {
+      "description": "analytic displacement increased by 1 percent",
+      "id": "X212-M07",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L060_stair:analytic_displacement_cb_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L060_stair:analytic_displacement_cb_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L060_stair:analytic_displacement_cb_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L060_stair:analytic_displacement_cb_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L060_stair:analytic_displacement_cb_identity"
+      ]
+    },
+    {
+      "description": "bare-hull wetted-area alias changed to 999",
+      "id": "X212-M08",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ]
+    },
+    {
+      "description": "analytic hull type changed to appendage",
+      "id": "X212-M09",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_hull_type",
+        "sah5r2_re1e3_L090_stair:analytic_hull_type"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_hull_type",
+        "sah5r2_re1e3_L090_stair:analytic_hull_type"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_hull_type",
+        "sah5r2_re1e3_L090_stair:analytic_hull_type"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_hull_type",
+        "sah5r2_re1e3_L090_stair:analytic_hull_type"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_hull_type",
+        "sah5r2_re1e3_L090_stair:analytic_hull_type"
+      ]
+    },
+    {
+      "description": "initial/final mass scaled by two with drift preserved",
+      "id": "X212-M10",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity",
+        "sah5r2_re1e3_L060_stair:conservation_initial_mass_grid_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity",
+        "sah5r2_re1e3_L060_stair:conservation_initial_mass_grid_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity",
+        "sah5r2_re1e3_L060_stair:conservation_initial_mass_grid_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity",
+        "sah5r2_re1e3_L060_stair:conservation_initial_mass_grid_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity",
+        "sah5r2_re1e3_L060_stair:conservation_initial_mass_grid_identity"
+      ]
+    },
+    {
+      "description": "BFL diagnostics removed from a BFL pair",
+      "id": "X212-M11",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:bfl_diagnostics_missing"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:bfl_diagnostics_missing"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:bfl_diagnostics_missing"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:bfl_diagnostics_missing"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:bfl_diagnostics_missing"
+      ]
+    },
+    {
+      "description": "BFL q range inverted",
+      "id": "X212-M12",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:bfl_q_order"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:bfl_q_order"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:bfl_q_order"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:bfl_q_order"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:bfl_q_order"
+      ]
+    },
+    {
+      "description": "both L60 stationarity block sizes set to one sample and summaries recomputed",
+      "id": "X211-M01",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ]
+    },
+    {
+      "description": "both L90 physical flow-through step counts halved with ratios recomputed",
+      "id": "X211-M02",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ]
+    },
+    {
+      "description": "both L60 primitive voxel/analytic Cb fields removed",
+      "id": "X211-M03",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ]
+    },
+    {
+      "description": "both L90 voxel solid-cell counts set to -1",
+      "id": "X211-M04",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ]
+    },
+    {
+      "description": "both L120 voxel solid-cell counts set above cells_total",
+      "id": "X211-M05",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ]
+    },
+    {
+      "description": "both L60 voxel solid-cell counts set to non-integer 1.5",
+      "id": "X211-M06",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ]
+    },
+    {
+      "description": "both L90 nested analytic Cb values incremented by 0.01",
+      "id": "X211-M07",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L090_stair:analytic_displacement_cb_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_displacement_cb_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_displacement_cb_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_displacement_cb_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_displacement_cb_identity"
+      ]
+    },
+    {
+      "description": "both L120 nested analytic wetted areas incremented by 1 lu^2",
+      "id": "X211-M08",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ]
+    },
+    {
+      "description": "both L60 mass-drift summaries set to 999 percent",
+      "id": "X211-M09",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ]
+    },
+    {
+      "description": "both L90 sample intervals set to fractional 20.5",
+      "id": "X211-M10",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ]
+    },
+    {
+      "description": "both L120 warmup/completed/requested steps made fractional with ratios recomputed",
+      "id": "X211-M11",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ]
+    },
+    {
+      "description": "both L60 expected stationarity block counts made float 8.0",
+      "id": "X211-M12",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ]
+    },
+    {
+      "description": "raw L60 stair sample history replaced by a same-mean linear ramp",
+      "id": "X209-M01",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_stair:force_sample_std",
+        "sah5r2_re1e3_L060_stair:stationarity_block_means",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_half_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_half_mean_drift_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_linear_trend_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_mean",
+        "sah5r2_re1e3_L060_stair:stationarity_relative_range_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_standard_error_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_stair:force_sample_std",
+        "sah5r2_re1e3_L060_stair:stationarity_block_means",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_half_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_half_mean_drift_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_linear_trend_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_mean",
+        "sah5r2_re1e3_L060_stair:stationarity_relative_range_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_standard_error_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_stair:force_sample_std",
+        "sah5r2_re1e3_L060_stair:stationarity_block_means",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_half_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_half_mean_drift_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_linear_trend_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_mean",
+        "sah5r2_re1e3_L060_stair:stationarity_relative_range_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_standard_error_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_stair:force_sample_std",
+        "sah5r2_re1e3_L060_stair:stationarity_block_means",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_half_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_half_mean_drift_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_linear_trend_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_mean",
+        "sah5r2_re1e3_L060_stair:stationarity_relative_range_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_standard_error_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_stair:force_sample_std",
+        "sah5r2_re1e3_L060_stair:stationarity_block_means",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_half_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_half_mean_drift_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_linear_trend_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_mean",
+        "sah5r2_re1e3_L060_stair:stationarity_relative_range_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_standard_error_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary"
+      ]
+    },
+    {
+      "description": "L90 stair sample Fx values rotated without changing Ct",
+      "id": "X209-M02",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_stair:force_row_normalization"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_stair:force_row_normalization"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_stair:force_row_normalization"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_stair:force_row_normalization"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_stair:force_row_normalization"
+      ]
+    },
+    {
+      "description": "L120 BFL force sample standard deviation set to zero",
+      "id": "X209-M03",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:force_sample_std"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:force_sample_std"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:force_sample_std"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:force_sample_std"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:force_sample_std"
+      ]
+    },
+    {
+      "description": "L60 BFL cells_total incremented without changing grid shape",
+      "id": "X209-M04",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:cells_total_product"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:cells_total_product",
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:cells_total_product",
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:cells_total_product",
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:cells_total_product",
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity"
+      ]
+    },
+    {
+      "description": "L90 BFL nx incremented without changing domain metadata",
+      "id": "X209-M05",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:cells_total_product",
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:hull_center_grid_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:cells_total_product",
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:hull_center_grid_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:cells_total_product",
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:hull_center_grid_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:cells_total_product",
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:hull_center_grid_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:cells_total_product",
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:hull_center_grid_identity"
+      ]
+    },
+    {
+      "description": "L120 stair thread count set to zero",
+      "id": "X209-M06",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_stair:threads_positive"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_stair:threads_positive"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_stair:threads_positive"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_stair:threads_positive"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_stair:threads_positive"
+      ]
+    },
+    {
+      "description": "both L90 domain x lengths incremented without changing nx",
+      "id": "X209-M07",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:domain_lengths_grid",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:domain_lengths_grid",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:domain_lengths_grid",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:domain_lengths_grid",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:domain_lengths_grid",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ]
+    },
+    {
+      "description": "both L120 half-domain flags cleared while half-domain geometry remains",
+      "id": "X209-M08",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:full_domain_center",
+        "sah5r2_re1e3_L120_bfl:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L120_bfl:full_domain_center",
+        "sah5r2_re1e3_L120_bfl:full_domain_scaling",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L120_bfl:full_domain_center",
+        "sah5r2_re1e3_L120_bfl:full_domain_scaling",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L120_bfl:full_domain_center",
+        "sah5r2_re1e3_L120_bfl:full_domain_scaling",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L120_bfl:full_domain_center",
+        "sah5r2_re1e3_L120_bfl:full_domain_scaling",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ]
+    },
+    {
+      "description": "both L60 expected stationarity block counts set to 999",
+      "id": "X209-M09",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_block_count",
+        "sah5r2_re1e3_L060_stair:expected_block_count"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_block_count",
+        "sah5r2_re1e3_L060_stair:expected_block_count"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_block_count",
+        "sah5r2_re1e3_L060_stair:expected_block_count"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_block_count",
+        "sah5r2_re1e3_L060_stair:expected_block_count"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_block_count",
+        "sah5r2_re1e3_L060_stair:expected_block_count"
+      ]
+    },
+    {
+      "description": "both L60 sample flow-through summaries incremented by one",
+      "id": "X209-M10",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_stair:sample_flowthrough_identity"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_stair:sample_flowthrough_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_stair:sample_flowthrough_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_stair:sample_flowthrough_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_stair:sample_flowthrough_identity"
+      ]
+    },
+    {
+      "description": "both L60 voxel Cb relative-difference summaries set to zero",
+      "id": "X209-M11",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L060_stair:voxel_cb_difference_identity"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L060_stair:voxel_cb_difference_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L060_stair:voxel_cb_difference_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L060_stair:voxel_cb_difference_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L060_stair:voxel_cb_difference_identity"
+      ]
+    },
+    {
+      "description": "L90 BFL stationarity block count set to seven",
+      "id": "X209-M12",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ]
+    },
+    {
+      "description": "stair L60 marked nonstationary",
+      "id": "X206-M01",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_stair:insufficient_stationarity_samples",
+        "sah5r2_re1e3_L060_stair:not_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_block_count",
+        "sah5r2_re1e3_L060_stair:stationarity_blocks_lt_8",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_sufficiently_sampled"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_stair:insufficient_stationarity_samples",
+        "sah5r2_re1e3_L060_stair:not_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_block_count",
+        "sah5r2_re1e3_L060_stair:stationarity_blocks_lt_8",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_sufficiently_sampled"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_stair:insufficient_stationarity_samples",
+        "sah5r2_re1e3_L060_stair:not_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_block_count",
+        "sah5r2_re1e3_L060_stair:stationarity_blocks_lt_8",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_sufficiently_sampled"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_stair:insufficient_stationarity_samples",
+        "sah5r2_re1e3_L060_stair:not_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_block_count",
+        "sah5r2_re1e3_L060_stair:stationarity_blocks_lt_8",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_sufficiently_sampled"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_stair:insufficient_stationarity_samples",
+        "sah5r2_re1e3_L060_stair:not_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_block_count",
+        "sah5r2_re1e3_L060_stair:stationarity_blocks_lt_8",
+        "sah5r2_re1e3_L060_stair:stationarity_ci_alias",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L060_stair:stationarity_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_sufficiently_sampled"
+      ]
+    },
+    {
+      "description": "BFL L90 marked nonstationary/nonfinite",
+      "id": "X206-M02",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:not_stationary",
+        "sah5r2_re1e3_L090_bfl:stationarity_ci_alias",
+        "sah5r2_re1e3_L090_bfl:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L090_bfl:stationarity_finite",
+        "sah5r2_re1e3_L090_bfl:stationarity_nonfinite",
+        "sah5r2_re1e3_L090_bfl:stationarity_stationary"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:not_stationary",
+        "sah5r2_re1e3_L090_bfl:stationarity_ci_alias",
+        "sah5r2_re1e3_L090_bfl:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L090_bfl:stationarity_finite",
+        "sah5r2_re1e3_L090_bfl:stationarity_nonfinite",
+        "sah5r2_re1e3_L090_bfl:stationarity_stationary"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:not_stationary",
+        "sah5r2_re1e3_L090_bfl:stationarity_ci_alias",
+        "sah5r2_re1e3_L090_bfl:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L090_bfl:stationarity_finite",
+        "sah5r2_re1e3_L090_bfl:stationarity_nonfinite",
+        "sah5r2_re1e3_L090_bfl:stationarity_stationary"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:not_stationary",
+        "sah5r2_re1e3_L090_bfl:stationarity_ci_alias",
+        "sah5r2_re1e3_L090_bfl:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L090_bfl:stationarity_finite",
+        "sah5r2_re1e3_L090_bfl:stationarity_nonfinite",
+        "sah5r2_re1e3_L090_bfl:stationarity_stationary"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:not_stationary",
+        "sah5r2_re1e3_L090_bfl:stationarity_ci_alias",
+        "sah5r2_re1e3_L090_bfl:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L090_bfl:stationarity_finite",
+        "sah5r2_re1e3_L090_bfl:stationarity_nonfinite",
+        "sah5r2_re1e3_L090_bfl:stationarity_stationary"
+      ]
+    },
+    {
+      "description": "stair L120 partial wall-budget completion",
+      "id": "X206-M03",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_stair:completed_step_sum",
+        "sah5r2_re1e3_L120_stair:incomplete_steps",
+        "sah5r2_re1e3_L120_stair:not_completed",
+        "sah5r2_re1e3_L120_stair:status_not_ok"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_stair:completed_step_sum",
+        "sah5r2_re1e3_L120_stair:incomplete_steps",
+        "sah5r2_re1e3_L120_stair:not_completed",
+        "sah5r2_re1e3_L120_stair:status_not_ok"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_stair:completed_step_sum",
+        "sah5r2_re1e3_L120_stair:incomplete_steps",
+        "sah5r2_re1e3_L120_stair:not_completed",
+        "sah5r2_re1e3_L120_stair:status_not_ok"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_stair:completed_step_sum",
+        "sah5r2_re1e3_L120_stair:incomplete_steps",
+        "sah5r2_re1e3_L120_stair:not_completed",
+        "sah5r2_re1e3_L120_stair:status_not_ok"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_stair:completed_step_sum",
+        "sah5r2_re1e3_L120_stair:incomplete_steps",
+        "sah5r2_re1e3_L120_stair:not_completed",
+        "sah5r2_re1e3_L120_stair:status_not_ok"
+      ]
+    },
+    {
+      "description": "BFL L60 source commit mismatch",
+      "id": "X206-M04",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_source_commit:L60",
+        "sah5r2_re1e3_L060_bfl:source_commit"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot"
+      ],
+      "x212_reasons": [
+        "pair_source_commit:L60",
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_source_commit:L60",
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_source_commit:L60",
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_source_commit:L60",
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot"
+      ]
+    },
+    {
+      "description": "stair L90 runner hash mismatch",
+      "id": "X206-M05",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_runner_sha256:L90",
+        "sah5r2_re1e3_L090_stair:runner_sha256"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "pair_runner_sha256:L90",
+        "sah5r2_re1e3_L090_stair:runner_sha256"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_runner_sha256:L90",
+        "sah5r2_re1e3_L090_stair:runner_sha256"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_runner_sha256:L90",
+        "sah5r2_re1e3_L090_stair:runner_sha256"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_runner_sha256:L90",
+        "sah5r2_re1e3_L090_stair:runner_sha256"
+      ]
+    },
+    {
+      "description": "BFL L120 geometry/Cb mismatch",
+      "id": "X206-M06",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_geometry_geometry_validation:L120",
+        "pair_geometry_voxel_cb_relative_difference_pct:L120",
+        "pair_geometry_voxel_prismatic_coefficient:L120",
+        "sah5r2_re1e3_L120_bfl:geometry_voxel_cb_within_3pct",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_flag",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_gt_3pct"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "pair_geometry_geometry_validation:L120",
+        "pair_geometry_voxel_cb_relative_difference_pct:L120",
+        "pair_geometry_voxel_prismatic_coefficient:L120",
+        "sah5r2_re1e3_L120_bfl:geometry_voxel_cb_within_3pct",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_flag",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_gt_3pct"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_geometry_geometry_validation:L120",
+        "pair_geometry_voxel_cb_relative_difference_pct:L120",
+        "pair_geometry_voxel_prismatic_coefficient:L120",
+        "sah5r2_re1e3_L120_bfl:geometry_voxel_cb_within_3pct",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_flag",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_gt_3pct"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_geometry_geometry_validation:L120",
+        "pair_geometry_voxel_cb_relative_difference_pct:L120",
+        "pair_geometry_voxel_prismatic_coefficient:L120",
+        "sah5r2_re1e3_L120_bfl:geometry_voxel_cb_within_3pct",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_flag",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_gt_3pct"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_geometry_geometry_validation:L120",
+        "pair_geometry_voxel_cb_relative_difference_pct:L120",
+        "pair_geometry_voxel_prismatic_coefficient:L120",
+        "sah5r2_re1e3_L120_bfl:geometry_voxel_cb_within_3pct",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_difference_identity",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_flag",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_gt_3pct"
+      ]
+    },
+    {
+      "description": "BFL L60 domain-length mismatch",
+      "id": "X206-M07",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:physical_ftt_identity"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_parameter_identity:L60:domain_lengths_lat",
+        "sah5r2_re1e3_L060_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L060_bfl:physical_ftt_identity"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "pair_parameter_identity:L60:domain_lengths_lat",
+        "sah5r2_re1e3_L060_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L060_bfl:physical_ftt_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_parameter_identity:L60:domain_lengths_lat",
+        "sah5r2_re1e3_L060_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L060_bfl:physical_ftt_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_parameter_identity:L60:domain_lengths_lat",
+        "sah5r2_re1e3_L060_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L060_bfl:physical_ftt_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_parameter_identity:L60:domain_lengths_lat",
+        "sah5r2_re1e3_L060_bfl:domain_lengths_grid",
+        "sah5r2_re1e3_L060_bfl:physical_ftt_identity"
+      ]
+    },
+    {
+      "description": "stair L90 backend mismatch",
+      "id": "X206-M08",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_parameter_identity:L90:backend"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "pair_parameter_identity:L90:backend"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_parameter_identity:L90:backend"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_parameter_identity:L90:backend"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_parameter_identity:L90:backend"
+      ]
+    },
+    {
+      "description": "stair L120 nonfinite C_T",
+      "id": "X206-M09",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_C_T:L120",
+        "paired_point_count",
+        "sah5r2_re1e3_L120_stair:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_stair:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_stair:force_row_normalization",
+        "sah5r2_re1e3_L120_stair:force_sample_mean",
+        "sah5r2_re1e3_L120_stair:stationarity_mean"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "pair_C_T:L120",
+        "paired_point_count",
+        "sah5r2_re1e3_L120_stair:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_stair:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_stair:force_row_normalization",
+        "sah5r2_re1e3_L120_stair:force_sample_mean",
+        "sah5r2_re1e3_L120_stair:stationarity_mean"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_C_T:L120",
+        "paired_point_count",
+        "sah5r2_re1e3_L120_stair:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_stair:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_stair:force_row_normalization",
+        "sah5r2_re1e3_L120_stair:force_sample_mean",
+        "sah5r2_re1e3_L120_stair:stationarity_mean"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_C_T:L120",
+        "paired_point_count",
+        "sah5r2_re1e3_L120_stair:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_stair:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_stair:force_row_normalization",
+        "sah5r2_re1e3_L120_stair:force_sample_mean",
+        "sah5r2_re1e3_L120_stair:stationarity_mean"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_C_T:L120",
+        "paired_point_count",
+        "sah5r2_re1e3_L120_stair:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_stair:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_stair:force_row_normalization",
+        "sah5r2_re1e3_L120_stair:force_sample_mean",
+        "sah5r2_re1e3_L120_stair:stationarity_mean"
+      ]
+    },
+    {
+      "description": "BFL L120 negative C_T",
+      "id": "X206-M10",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ]
+    },
+    {
+      "description": "duplicate L60 stair configuration",
+      "id": "X206-M11",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "active_run_count_7",
+        "duplicate_config:(1000.0, 0.1, 60.0, 'stair')",
+        "pair_cardinality:L60",
+        "paired_point_count",
+        "run_id_set",
+        "sah5r2_re1e3_L060_stair_duplicate:C_T_not_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:force_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:stationarity_mean"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_stair_duplicate:run_id_not_bound_to_snapshot"
+      ],
+      "x212_reasons": [
+        "active_run_count_7",
+        "duplicate_config:(1000.0, 0.1, 60.0, 'stair')",
+        "pair_cardinality:L60",
+        "paired_point_count",
+        "run_id_set",
+        "sah5r2_re1e3_L060_stair_duplicate:C_T_not_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:force_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:run_id_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair_duplicate:stationarity_mean"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "active_run_count_7",
+        "duplicate_config:(1000.0, 0.1, 60.0, 'stair')",
+        "pair_cardinality:L60",
+        "paired_point_count",
+        "run_id_set",
+        "sah5r2_re1e3_L060_stair_duplicate:C_T_not_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:force_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:run_id_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair_duplicate:stationarity_mean"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "active_run_count_7",
+        "duplicate_config:(1000.0, 0.1, 60.0, 'stair')",
+        "pair_cardinality:L60",
+        "paired_point_count",
+        "run_id_set",
+        "sah5r2_re1e3_L060_stair_duplicate:C_T_not_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:force_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:run_id_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair_duplicate:stationarity_mean"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "active_run_count_7",
+        "duplicate_config:(1000.0, 0.1, 60.0, 'stair')",
+        "pair_cardinality:L60",
+        "paired_point_count",
+        "run_id_set",
+        "sah5r2_re1e3_L060_stair_duplicate:C_T_not_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:force_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:run_id_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair_duplicate:stationarity_mean"
+      ]
+    },
+    {
+      "description": "all source commits rebound",
+      "id": "X206-M12",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_stair:source_commit",
+        "sah5r2_re1e3_L090_bfl:source_commit",
+        "sah5r2_re1e3_L090_stair:source_commit",
+        "sah5r2_re1e3_L120_bfl:source_commit",
+        "sah5r2_re1e3_L120_stair:source_commit"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_bfl:source_commit",
+        "sah5r2_re1e3_L090_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_stair:source_commit",
+        "sah5r2_re1e3_L090_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_bfl:source_commit",
+        "sah5r2_re1e3_L120_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_stair:source_commit",
+        "sah5r2_re1e3_L120_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_bfl:source_commit",
+        "sah5r2_re1e3_L090_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_stair:source_commit",
+        "sah5r2_re1e3_L090_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_bfl:source_commit",
+        "sah5r2_re1e3_L120_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_stair:source_commit",
+        "sah5r2_re1e3_L120_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_bfl:source_commit",
+        "sah5r2_re1e3_L090_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_stair:source_commit",
+        "sah5r2_re1e3_L090_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_bfl:source_commit",
+        "sah5r2_re1e3_L120_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_stair:source_commit",
+        "sah5r2_re1e3_L120_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_bfl:source_commit",
+        "sah5r2_re1e3_L090_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L090_stair:source_commit",
+        "sah5r2_re1e3_L090_stair:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_bfl:source_commit",
+        "sah5r2_re1e3_L120_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L120_stair:source_commit",
+        "sah5r2_re1e3_L120_stair:source_commit_not_bound_to_snapshot"
+      ]
+    },
+    {
+      "description": "stair L60 normalization semantics changed",
+      "id": "X206-M13",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_stair:ct_normalization"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_stair:ct_normalization"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_stair:ct_normalization"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_stair:ct_normalization"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_stair:ct_normalization"
+      ]
+    },
+    {
+      "description": "BFL L90 only seven stationarity blocks",
+      "id": "X206-M14",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_block_count",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ]
+    },
+    {
+      "description": "stair L120 warmup below two flow-throughs",
+      "id": "X206-M15",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_stair:warmup_flowthrough_identity",
+        "sah5r2_re1e3_L120_stair:warmup_lt_2_ftt"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_stair:warmup_flowthrough_identity",
+        "sah5r2_re1e3_L120_stair:warmup_lt_2_ftt"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_stair:warmup_flowthrough_identity",
+        "sah5r2_re1e3_L120_stair:warmup_lt_2_ftt"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_stair:warmup_flowthrough_identity",
+        "sah5r2_re1e3_L120_stair:warmup_lt_2_ftt"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_stair:warmup_flowthrough_identity",
+        "sah5r2_re1e3_L120_stair:warmup_lt_2_ftt"
+      ]
+    },
+    {
+      "description": "BFL L60 sampling below five flow-throughs",
+      "id": "X206-M16",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:completed_step_sum",
+        "sah5r2_re1e3_L060_bfl:sample_count",
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_bfl:sample_lt_5_ftt"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:completed_step_sum",
+        "sah5r2_re1e3_L060_bfl:sample_count",
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_bfl:sample_lt_5_ftt"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L060_bfl:completed_step_sum",
+        "sah5r2_re1e3_L060_bfl:sample_count",
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_bfl:sample_lt_5_ftt"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:completed_step_sum",
+        "sah5r2_re1e3_L060_bfl:sample_count",
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_bfl:sample_lt_5_ftt"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:completed_step_sum",
+        "sah5r2_re1e3_L060_bfl:sample_count",
+        "sah5r2_re1e3_L060_bfl:sample_flowthrough_identity",
+        "sah5r2_re1e3_L060_bfl:sample_lt_5_ftt"
+      ]
+    },
+    {
+      "description": "stair L90 force denominator changed",
+      "id": "X206-M17",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_force_normalization_denominator:L90",
+        "sah5r2_re1e3_L090_stair:force_row_normalization",
+        "sah5r2_re1e3_L090_stair:force_sample_mean",
+        "sah5r2_re1e3_L090_stair:normalization_denominator"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "pair_force_normalization_denominator:L90",
+        "sah5r2_re1e3_L090_stair:force_row_normalization",
+        "sah5r2_re1e3_L090_stair:force_sample_mean",
+        "sah5r2_re1e3_L090_stair:normalization_denominator"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_force_normalization_denominator:L90",
+        "sah5r2_re1e3_L090_stair:force_row_normalization",
+        "sah5r2_re1e3_L090_stair:force_sample_mean",
+        "sah5r2_re1e3_L090_stair:normalization_denominator"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_force_normalization_denominator:L90",
+        "sah5r2_re1e3_L090_stair:force_row_normalization",
+        "sah5r2_re1e3_L090_stair:force_sample_mean",
+        "sah5r2_re1e3_L090_stair:normalization_denominator"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_force_normalization_denominator:L90",
+        "sah5r2_re1e3_L090_stair:force_row_normalization",
+        "sah5r2_re1e3_L090_stair:force_sample_mean",
+        "sah5r2_re1e3_L090_stair:normalization_denominator"
+      ]
+    },
+    {
+      "description": "BFL L120 C_T differs from sample mean",
+      "id": "X206-M18",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ]
+    },
+    {
+      "description": "stair L120 half-domain flag changed",
+      "id": "X206-M19",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_parameter_identity:L120:half_domain_symmetry",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x212_reasons": [
+        "pair_parameter_identity:L120:half_domain_symmetry",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_parameter_identity:L120:half_domain_symmetry",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_parameter_identity:L120:half_domain_symmetry",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_parameter_identity:L120:half_domain_symmetry",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L120_stair:full_domain_center",
+        "sah5r2_re1e3_L120_stair:full_domain_scaling",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ]
+    },
+    {
+      "description": "BFL L90 lattice changed",
+      "id": "X206-M20",
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "pair_parameter_identity:L90:lattice",
+        "sah5r2_re1e3_L090_bfl:lattice"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "pair_parameter_identity:L90:lattice",
+        "sah5r2_re1e3_L090_bfl:lattice"
+      ],
+      "x218_accepted": false,
+      "x218_additional_reasons": [],
+      "x218_reasons": [
+        "pair_parameter_identity:L90:lattice",
+        "sah5r2_re1e3_L090_bfl:lattice"
+      ],
+      "x222_accepted": false,
+      "x222_additional_reasons": [],
+      "x222_reasons": [
+        "pair_parameter_identity:L90:lattice",
+        "sah5r2_re1e3_L090_bfl:lattice"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "pair_parameter_identity:L90:lattice",
+        "sah5r2_re1e3_L090_bfl:lattice"
+      ]
+    },
+    {
+      "description": "both L60 runs gain a top-level engineering_acceptance PASS claim",
+      "id": "R01",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_unexpected_top_level:engineering_acceptance",
+        "sah5r2_re1e3_L060_stair:metadata_unexpected_top_level:engineering_acceptance"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_unexpected_top_level:engineering_acceptance",
+        "sah5r2_re1e3_L060_stair:metadata_unexpected_top_level:engineering_acceptance"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_unexpected_top_level:engineering_acceptance",
+        "sah5r2_re1e3_L060_stair:metadata_unexpected_top_level:engineering_acceptance"
+      ]
+    },
+    {
+      "description": "both L60 runs gain a top-level C_T_ref experimental value",
+      "id": "R02",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_unexpected_top_level:C_T_ref",
+        "sah5r2_re1e3_L060_stair:metadata_unexpected_top_level:C_T_ref"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_unexpected_top_level:C_T_ref",
+        "sah5r2_re1e3_L060_stair:metadata_unexpected_top_level:C_T_ref"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_unexpected_top_level:C_T_ref",
+        "sah5r2_re1e3_L060_stair:metadata_unexpected_top_level:C_T_ref"
+      ]
+    },
+    {
+      "description": "both L60 performance objects gain a nested engineering_acceptance PASS claim",
+      "id": "R03",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_schema",
+        "sah5r2_re1e3_L060_stair:metadata_performance_schema"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_schema",
+        "sah5r2_re1e3_L060_stair:metadata_performance_schema"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_schema",
+        "sah5r2_re1e3_L060_stair:metadata_performance_schema"
+      ]
+    },
+    {
+      "description": "both L60 environment backend SHA256 values are forged",
+      "id": "R04",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 environment NumPy versions are replaced by 0.0.0",
+      "id": "R05",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 environment Torch versions are replaced by a forged string",
+      "id": "R06",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 environment objects are removed",
+      "id": "R07",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_schema",
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:metadata_missing_top_level:environment",
+        "sah5r2_re1e3_L060_stair:metadata_environment_schema",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_missing_top_level:environment"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_schema",
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:metadata_missing_top_level:environment",
+        "sah5r2_re1e3_L060_stair:metadata_environment_schema",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_missing_top_level:environment"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_environment_schema",
+        "sah5r2_re1e3_L060_bfl:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:metadata_missing_top_level:environment",
+        "sah5r2_re1e3_L060_stair:metadata_environment_schema",
+        "sah5r2_re1e3_L060_stair:metadata_environment_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_missing_top_level:environment"
+      ]
+    },
+    {
+      "description": "both L60 performance cell_steps values are replaced by 1",
+      "id": "R08",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_cell_steps_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_performance_cell_steps_snapshot_mismatch"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_cell_steps_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_performance_cell_steps_snapshot_mismatch"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_cell_steps_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:metadata_performance_cell_steps_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "both L60 performance wall_seconds values are replaced by NaN",
+      "id": "R09",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_wall_seconds_schema",
+        "sah5r2_re1e3_L060_stair:metadata_performance_wall_seconds_schema"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_wall_seconds_schema",
+        "sah5r2_re1e3_L060_stair:metadata_performance_wall_seconds_schema"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_performance_wall_seconds_schema",
+        "sah5r2_re1e3_L060_stair:metadata_performance_wall_seconds_schema"
+      ]
+    },
+    {
+      "description": "both L60 created_utc values are replaced by NaN",
+      "id": "R10",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_created_utc_schema",
+        "sah5r2_re1e3_L060_stair:metadata_created_utc_schema"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_created_utc_schema",
+        "sah5r2_re1e3_L060_stair:metadata_created_utc_schema"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_created_utc_schema",
+        "sah5r2_re1e3_L060_stair:metadata_created_utc_schema"
+      ]
+    },
+    {
+      "description": "both L60 created_utc values are replaced by null",
+      "id": "R11",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_created_utc_schema",
+        "sah5r2_re1e3_L060_stair:metadata_created_utc_schema"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_created_utc_schema",
+        "sah5r2_re1e3_L060_stair:metadata_created_utc_schema"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_created_utc_schema",
+        "sah5r2_re1e3_L060_stair:metadata_created_utc_schema"
+      ]
+    },
+    {
+      "description": "both L60 audit_note values are replaced by a verdict object",
+      "id": "R12",
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": false,
+      "x222_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_audit_note_schema",
+        "sah5r2_re1e3_L060_stair:metadata_audit_note_schema"
+      ],
+      "x222_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_audit_note_schema",
+        "sah5r2_re1e3_L060_stair:metadata_audit_note_schema"
+      ],
+      "x230_accepted": false,
+      "x230_additional_reasons": [],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:metadata_audit_note_schema",
+        "sah5r2_re1e3_L060_stair:metadata_audit_note_schema"
+      ]
+    }
+  ],
+  "reclassified_x222_controls": [
+    {
+      "description": "harmless top-level metadata",
+      "id": "C04",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L090_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L090_stair:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L120_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L120_stair:x230_audit_note_presence_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L090_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L090_stair:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L120_bfl:x230_audit_note_presence_mismatch",
+        "sah5r2_re1e3_L120_stair:x230_audit_note_presence_mismatch"
+      ]
+    },
+    {
+      "description": "timestamp metadata changed",
+      "id": "C05",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L090_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L090_stair:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L120_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L120_stair:x230_created_utc_snapshot_mismatch"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L090_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L090_stair:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L120_bfl:x230_created_utc_snapshot_mismatch",
+        "sah5r2_re1e3_L120_stair:x230_created_utc_snapshot_mismatch"
+      ]
+    },
+    {
+      "description": "wall-time metadata changed",
+      "id": "C06",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": [],
+      "x218_accepted": true,
+      "x218_additional_reasons": [],
+      "x218_reasons": [],
+      "x222_accepted": true,
+      "x222_additional_reasons": [],
+      "x222_reasons": [],
+      "x230_accepted": false,
+      "x230_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity",
+        "sah5r2_re1e3_L090_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L090_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L090_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L090_stair:x230_performance_wall_identity",
+        "sah5r2_re1e3_L120_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L120_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L120_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L120_stair:x230_performance_wall_identity"
+      ],
+      "x230_reasons": [
+        "sah5r2_re1e3_L060_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L060_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L060_stair:x230_performance_wall_identity",
+        "sah5r2_re1e3_L090_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L090_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L090_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L090_stair:x230_performance_wall_identity",
+        "sah5r2_re1e3_L120_bfl:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L120_bfl:x230_performance_wall_identity",
+        "sah5r2_re1e3_L120_stair:x230_performance_snapshot_mismatch",
+        "sah5r2_re1e3_L120_stair:x230_performance_wall_identity"
+      ]
+    }
+  ],
+  "resource_usage": {
+    "audit_wall_s": 8.516961928457022,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-x230-x222-residual-metadata-audit/v1",
+  "summary": {
+    "canonical_numeric_x230_accepted": true,
+    "identity_normalized_full_x230_accepted": true,
+    "independent_canonical_checks": {
+      "active_runs": 6,
+      "all_frozen_hashes_ok": true,
+      "bound_field_comparisons": 90,
+      "independent_snapshot_mismatches": 0,
+      "method": "independent raw-snapshot rebuild plus X230 type-tagged SHA-256 comparison",
+      "mismatches": [],
+      "top_level_key_set_mismatches": 0,
+      "x230_expected_objects_aliased": false
+    },
+    "legal_control_total": 6,
+    "mutation_total": 12,
+    "prior_mutation_total": 80,
+    "reclassified_control_total": 3,
+    "x222_false_accepts": 12,
+    "x222_reclassified_accepts": 3,
+    "x230_legal_control_accepts": 6,
+    "x230_mutation_rejections": 12,
+    "x230_prior_mutation_rejections": 80,
+    "x230_reclassified_rejections": 3
+  },
+  "target": {
+    "all_hashes_ok": true,
+    "x222_commit": "37249975fce8ec35bf2a6eb355861993c30f38cd",
+    "x222_hash_ok": true,
+    "x222_json_hash_ok": true,
+    "x222_json_path": "docs/suboff_accuracy/X222_x218_metadata_audit.json",
+    "x222_json_sha256": "5058432147c7410b0344ee8a3e798135a4e919c15fb5bd2fa656ec9a0f44d006",
+    "x222_md_hash_ok": true,
+    "x222_md_path": "docs/suboff_accuracy/X222_x218_metadata_audit.md",
+    "x222_md_sha256": "d101395020ec73f5c6145fc405c88482e21c42e90382306c339460e001118c4c",
+    "x222_path": "tools/suboff_accuracy/x222_x218_metadata_audit.py",
+    "x222_sha256": "cef5b8d5b11e731f28109b53ad26af1b5692c0135227b5c57936ceebafe150b7"
+  }
+}
