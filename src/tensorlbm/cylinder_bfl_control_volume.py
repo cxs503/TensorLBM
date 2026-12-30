@@ -185,6 +185,68 @@ def estimate_strouhal_from_lift(
     return strouhal, frequency * count
 
 
+def assess_cylinder_wake_stationarity(
+    lift_coefficients: list[float],
+    *,
+    lattice_speed: float,
+    diameter: float,
+    minimum_shedding_cycles: float = 8.0,
+) -> dict[str, object]:
+    """Require stable lift envelope and frequency in independent half windows.
+
+    This supplemental engineering gate rejects developing wakes even when
+    time-averaged drag and a full-window FFT happen to match references.
+    The 10% amplitude / 5% frequency tolerances are explicit, conservative
+    screening criteria; they do not replace the existing drag/St gates.
+    """
+    values = torch.tensor(lift_coefficients, dtype=torch.float64)
+    finite = bool(values.numel()) and bool(torch.isfinite(values).all())
+    minimum_half_cycles = max(2.0, minimum_shedding_cycles / 2.0 - 0.5)
+    report = {
+        "sample_count": len(lift_coefficients),
+        "half_windows": [],
+        "amplitude_drift_target_pct": 10.0,
+        "frequency_drift_target_pct": 5.0,
+        "minimum_half_cycles": minimum_half_cycles,
+        "amplitude_drift_pct": None,
+        "frequency_drift_pct": None,
+        "finite": finite,
+        "sufficiently_sampled": False,
+        "admitted": False,
+    }
+    if not finite or len(lift_coefficients) < 32:
+        return report
+    windows = []
+    for half in (values[:len(values)//2], values[len(values)//2:]):
+        centered = half - half.mean()
+        rms = float(centered.square().mean().sqrt())
+        st, cycles = estimate_strouhal_from_lift(
+            half.tolist(), lattice_speed=lattice_speed, diameter=diameter,
+        )
+        windows.append({
+            "samples": len(half), "lift_rms": rms,
+            "strouhal": st if math.isfinite(st) else None,
+            "cycles": cycles,
+        })
+    report["half_windows"] = windows
+    if any(w["strouhal"] is None or w["lift_rms"] <= 1e-12 for w in windows):
+        return report
+    a, b = windows
+    amp_drift = 200.0 * abs(a["lift_rms"] - b["lift_rms"]) / (a["lift_rms"] + b["lift_rms"])
+    st_sum = a["strouhal"] + b["strouhal"]
+    if st_sum <= 0.0:
+        return report
+    freq_drift = 200.0 * abs(a["strouhal"] - b["strouhal"]) / st_sum
+    sampled = min(a["cycles"], b["cycles"]) >= minimum_half_cycles
+    report.update(
+        amplitude_drift_pct=amp_drift,
+        frequency_drift_pct=freq_drift,
+        sufficiently_sampled=sampled,
+        admitted=sampled and amp_drift <= 10.0 and freq_drift <= 5.0,
+    )
+    return report
+
+
 def run_cylinder_bfl_control_volume(
     config: CylinderBFLControlVolumeConfig,
 ) -> dict[str, object]:
@@ -412,7 +474,7 @@ def run_cylinder_bfl_control_volume(
         cv_force = float(cv_vector[0].item())
         if step > config.warmup_steps:
             forces.append(cv_force)
-            bfl_forces.append(bfl_force[0])
+            bfl_forces.append(float(bfl_force[0].item()))
             lift_forces.append(float(cv_vector[1].item()))
         if not bool(torch.isfinite(f).all()):
             raise FloatingPointError(f"cylinder benchmark diverged at step {step}")
@@ -440,8 +502,8 @@ def run_cylinder_bfl_control_volume(
     selected_forces = forces[-statistics_window:]
     selected_bfl_forces = bfl_forces[-statistics_window:]
     selected_lift_forces = lift_forces[-statistics_window:]
-    mean_force = sum(selected_forces) / len(selected_forces)
-    mean_bfl = sum(selected_bfl_forces) / len(selected_bfl_forces)
+    mean_force = math.fsum(selected_forces) / len(selected_forces)
+    mean_bfl = math.fsum(selected_bfl_forces) / len(selected_bfl_forces)
     denominator = 0.5 * config.lattice_speed**2 * (2.0 * config.radius) * config.nz
     cd, cd_bfl = mean_force / denominator, mean_bfl / denominator
     cd_history = [force / denominator for force in selected_forces]
@@ -455,6 +517,10 @@ def run_cylinder_bfl_control_volume(
         lattice_speed=config.lattice_speed,
         diameter=2.0 * config.radius,
     )
+    wake_stationarity = assess_cylinder_wake_stationarity(
+        cy_history, lattice_speed=config.lattice_speed, diameter=2.0 * config.radius,
+        minimum_shedding_cycles=config.minimum_shedding_cycles,
+    )
     reference_error = abs(cd - CYLINDER_RE100_CD_REFERENCE) / CYLINDER_RE100_CD_REFERENCE * 100.0
     strouhal_error = (
         abs(strouhal - CYLINDER_RE100_ST_REFERENCE) / CYLINDER_RE100_ST_REFERENCE * 100.0
@@ -467,6 +533,7 @@ def run_cylinder_bfl_control_volume(
         and stationarity.meets(1.0)
         and observer_difference <= 1.0
         and shedding_cycles >= config.minimum_shedding_cycles
+        and wake_stationarity["admitted"]
     )
     domain_clearance_diameters = config.domain_clearance_diameters
     domain_reference_adequate = config.domain_reference_adequate
@@ -520,6 +587,7 @@ def run_cylinder_bfl_control_volume(
             "strouhal_reference_error_pct": strouhal_error,
             "shedding_cycles_observed": shedding_cycles,
             "drag_stationarity": stationarity.to_dict(),
+            "wake_stationarity": wake_stationarity,
             "density_mean": float(final_rho.mean().item()),
             "density_min_max": [
                 float(final_rho.min().item()),
@@ -545,6 +613,7 @@ def run_cylinder_bfl_control_volume(
             "drag_target_met": reference_error <= 5.0,
             "strouhal_target_met": strouhal_error <= 5.0,
             "stationarity_target_met": stationarity.meets(1.0),
+            "wake_stationarity_target_met": wake_stationarity["admitted"],
             "force_observer_target_met": bool(observer_difference <= 1.0),
             "cycle_target_met": (shedding_cycles >= config.minimum_shedding_cycles),
             "domain_reference_target_met": domain_reference_adequate,
@@ -566,5 +635,6 @@ __all__ = [
     "CYLINDER_RE100_VISCOUS_CD_REFERENCE",
     "CylinderBFLControlVolumeConfig",
     "estimate_strouhal_from_lift",
+    "assess_cylinder_wake_stationarity",
     "run_cylinder_bfl_control_volume",
 ]

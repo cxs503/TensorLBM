@@ -13,6 +13,7 @@ on:
       - 'tests/test_cylinder_domain_convergence.py'
       - 'examples/cylinder_bfl_cv_validate.py'
       - 'tests/test_tis_bfl_moving_wall.py'
+      - 'benchmarks/cylinder_drag_geometry_history/tis_wake_evidence_20261231/audit_checkpoint.py'
       - '.github/workflows/tis-cylinder-bfl-cpu.yml'
   workflow_dispatch:
 permissions:
@@ -68,7 +69,8 @@ jobs:
           python -m pip freeze > reports/dependencies.txt
           set -o pipefail
           python examples/cylinder_bfl_cv_validate.py --device cpu --bfl-backend sparse_stationary --nx ${{ matrix.size }} --ny ${{ matrix.size }} --nz 1 --radius ${{ matrix.radius }} --reynolds 100 --lattice-speed .08 --collision-model planar_cumulant_d2q9 --steps ${{ matrix.steps }} --warmup-steps ${{ matrix.warmup }} --ramp-steps 2000 --sponge-width 20 --report-interval 500 --checkpoint-interval 1000 --checkpoint reports/checkpoint.pt --minimum-shedding-cycles 8 --output reports/result.json 2>&1 | tee reports/run.log
-          python -c 'import json; d=json.load(open("reports/result.json")); assert d["acceptance"]["admitted"], d["acceptance"]'
+          python benchmarks/cylinder_drag_geometry_history/tis_wake_evidence_20261231/audit_checkpoint.py --checkpoint reports/checkpoint.pt --expected-steps ${{ matrix.steps }} --out reports/independent-audit
+          python -c 'import json; d=json.load(open("reports/result.json")); a=json.load(open("reports/independent-audit/audit.json")); assert d["acceptance"]["admitted"] and a["admitted"], (d["acceptance"], a["gates"])'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

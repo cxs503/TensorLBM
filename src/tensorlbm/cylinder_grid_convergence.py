@@ -84,7 +84,10 @@ def assess_cylinder_grid_convergence(
                 result,
             )
         )
-        source_quality &= acceptance.get("numerical_quality_admitted") is True
+        source_quality &= (
+            acceptance.get("numerical_quality_admitted") is True
+            and acceptance.get("wake_stationarity_target_met") is True
+        )
     parsed.sort(key=lambda item: item[0])
     radii = [item[0] for item in parsed]
     if len(set(radii)) != len(radii) or any(radius <= 0.0 for radius in radii):

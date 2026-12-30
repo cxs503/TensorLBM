@@ -293,3 +293,55 @@ def test_sparse_stationary_cylinder_matches_dense_trajectory(tmp_path, nz):
         states.append(torch.load(path, weights_only=True))
     for field in ("populations", "drag_force_history", "bfl_drag_history", "lift_force_history"):
         assert torch.equal(states[0][field], states[1][field]), field
+
+
+def test_wake_stationarity_rejects_growing_envelope():
+    from tensorlbm.cylinder_bfl_control_volume import assess_cylinder_wake_stationarity
+
+    # Known mathematical signals test the diagnostic; actual CFD tests below
+    # and in the benchmark archive provide independent physical evidence.
+    speed, diameter, st = .08, 10., .164
+    period = diameter / (speed * st)
+    steps = int(12 * period)
+    steady = [0.2 * math.sin(2 * math.pi * i / period) for i in range(steps)]
+    growing = [value * (0.05 + i / steps) for i, value in enumerate(steady)]
+    kwargs = dict(lattice_speed=speed, diameter=diameter)
+    assert assess_cylinder_wake_stationarity(steady, **kwargs)["admitted"]
+    result = assess_cylinder_wake_stationarity(growing, **kwargs)
+    assert result["sufficiently_sampled"]
+    assert result["amplitude_drift_pct"] > 10
+    assert not result["admitted"]
+    for signal in ([0.0] * steps, [float("nan")] * steps, steady[:20]):
+        assert not assess_cylinder_wake_stationarity(signal, **kwargs)["admitted"]
+
+
+def test_wake_stationarity_rejects_frequency_change():
+    from tensorlbm.cylinder_bfl_control_volume import assess_cylinder_wake_stationarity
+
+    speed, diameter = .08, 10.
+    n = 5000
+    first = [0.2 * math.sin(2 * math.pi * .14 * speed * i / diameter) for i in range(n)]
+    second = [0.2 * math.sin(2 * math.pi * .18 * speed * i / diameter) for i in range(n)]
+    result = assess_cylinder_wake_stationarity(
+        first + second, lattice_speed=speed, diameter=diameter,
+    )
+    assert result["sufficiently_sampled"]
+    assert result["frequency_drift_pct"] > 5
+    assert not result["admitted"]
+
+
+def test_bfl_mean_matches_fp64_checkpoint_history(tmp_path):
+    ck = tmp_path / "force.pt"
+    cfg = CylinderBFLControlVolumeConfig(
+        nx=48, ny=40, nz=1, radius=4, reynolds=30, lattice_speed=.04,
+        warmup_steps=2, ramp_steps=4, sponge_width=3, cv_margin=2,
+        report_interval=0, steps=24, device="cpu",
+        collision_model="planar_cumulant_d2q9", checkpoint_path=str(ck),
+        bfl_backend="sparse_stationary",
+    )
+    result = run_cylinder_bfl_control_volume(cfg)
+    state = torch.load(ck, weights_only=True)
+    history = state["bfl_drag_history"].tolist()
+    den = .5 * cfg.lattice_speed**2 * 2 * cfg.radius * cfg.nz
+    expected = math.fsum(history) / len(history) / den
+    assert result["result"]["cd_bfl_link"] == expected

@@ -43,7 +43,7 @@ def _record(radius: float) -> dict[str, object]:
             "cd_reference": 1.33,
             "strouhal_reference": 0.164,
         },
-        "acceptance": {"numerical_quality_admitted": True},
+        "acceptance": {"numerical_quality_admitted": True, "wake_stationarity_target_met": True},
     }
 
 
@@ -107,4 +107,15 @@ def test_old_moving_wall_evidence_cannot_be_promoted(records, version):
             record["configuration"]["bfl_moving_wall_correction"] = version
     result = assess_cylinder_grid_convergence(records)
     assert not result["configuration_identity"]["current_moving_wall_contract"]
+    assert not result["admitted"]
+
+
+@pytest.mark.parametrize("wake", [None, False])
+def test_missing_or_failed_wake_gate_rejects_promotion(records, wake):
+    if wake is None:
+        records[0]["acceptance"].pop("wake_stationarity_target_met")
+    else:
+        records[0]["acceptance"]["wake_stationarity_target_met"] = wake
+    result = assess_cylinder_grid_convergence(records)
+    assert not result["source_numerical_quality_admitted"]
     assert not result["admitted"]
