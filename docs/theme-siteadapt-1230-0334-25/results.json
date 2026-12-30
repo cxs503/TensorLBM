@@ -1,0 +1,840 @@
+{
+  "baseline_replay": {
+    "accepted": true,
+    "first_mismatch": null
+  },
+  "gate": {
+    "installed": {
+      "checks": [
+        {
+          "errors": [],
+          "name": "environment",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "name": "tensorlbm",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "name": "torch",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "name": "numpy",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "name": "wheel_match",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "name": "smoke",
+          "status": "PASS"
+        }
+      ],
+      "duration_s": 5.071626849472523,
+      "environment": {
+        "cwd_shadow": false,
+        "expected_thread_count": 1,
+        "python_implementation": "CPython",
+        "python_version": "3.11.6",
+        "pythonpath_entry_count": 1,
+        "pythonpath_shadow_count": 0,
+        "sys_path_shadow_count": 0,
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "execution": {
+        "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+        "mode": "single_process_child",
+        "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+        "threads": 1,
+        "wheel_file_count": 1612,
+        "wheel_sha256": "2d46fe7f07b048d984ce342d03567c4459db203d0ab5e5dcf26641982f7a5b48"
+      },
+      "finished_at": "2026-12-30T04:30:59Z",
+      "packages": {
+        "numpy": {
+          "direct_url_hash": null,
+          "direct_url_present": false,
+          "distribution_file_count": 1039,
+          "distribution_root_class": "site_packages",
+          "distribution_root_within_expected_root": true,
+          "distribution_version": "2.4.6",
+          "editable_install": false,
+          "expected_root_class": "site_packages",
+          "file_list_required": false,
+          "module_listed_by_distribution": true,
+          "origin_class": "expected_distribution",
+          "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+          "origin_within_expected_root": true,
+          "version": "2.4.6",
+          "version_matches": true
+        },
+        "tensorlbm": {
+          "direct_url_hash": null,
+          "direct_url_present": false,
+          "distribution_file_count": 1612,
+          "distribution_root_class": "site_packages",
+          "distribution_root_within_expected_root": true,
+          "distribution_version": "0.3.0",
+          "editable_install": false,
+          "expected_root_class": "site_packages",
+          "file_list_required": true,
+          "module_listed_by_distribution": true,
+          "origin_class": "expected_distribution",
+          "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+          "origin_within_expected_root": true,
+          "version": "0.3.0",
+          "version_matches": true
+        },
+        "torch": {
+          "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+          "direct_url_present": true,
+          "distribution_file_count": 6086,
+          "distribution_root_class": "site_packages",
+          "distribution_root_within_expected_root": true,
+          "distribution_version": "2.7.1",
+          "editable_install": false,
+          "expected_root_class": "site_packages",
+          "file_list_required": true,
+          "module_listed_by_distribution": true,
+          "origin_class": "expected_distribution",
+          "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+          "origin_within_expected_root": true,
+          "version": "2.7.1",
+          "version_matches": true
+        }
+      },
+      "schema_version": "1.0",
+      "smoke": {
+        "checks": [
+          {
+            "duration_s": 3.310931719839573,
+            "metrics": {
+              "numpy_version": "2.4.6",
+              "public_api_ok": true,
+              "public_api_symbols": [
+                "equilibrium",
+                "macroscopic",
+                "collide_bgk",
+                "stream"
+              ],
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "name": "import",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.02282826229929924,
+            "metrics": {
+              "inverse_residual_max": 4.440892098500626e-16,
+              "matrix_size": 8,
+              "numpy_linalg_inv_available": true,
+              "rank": 8,
+              "tolerance": 1e-12,
+              "torch_linalg_inv_available": true
+            },
+            "name": "linalg",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.0012882426381111145,
+            "metrics": {
+              "absolute_max_error": 1.3322676295501878e-15,
+              "dtype": "float64",
+              "finite": true,
+              "relative_max_error": 1.7935364305017586e-16,
+              "shape": [
+                16,
+                19,
+                13
+              ],
+              "tolerance": 1e-12
+            },
+            "name": "gemm",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.0024502910673618317,
+            "metrics": {
+              "finite": true,
+              "grid": [
+                16,
+                16
+              ],
+              "mass_after": 255.69393143822828,
+              "mass_before": 255.69393143822833,
+              "mass_relative_drift": 2.2231039485792604e-16,
+              "min_population": 0.02355551282146607,
+              "reference_max_abs_error": 0.0,
+              "tau": 0.8,
+              "tolerance": 1e-12
+            },
+            "name": "single_step",
+            "status": "PASS"
+          }
+        ],
+        "duration_s": 3.3375445678830147,
+        "environment": {
+          "numpy_version": "2.4.6",
+          "python_version": "3.11.6",
+          "tensorlbm_version": "0.3.0",
+          "torch_num_threads": 1,
+          "torch_version": "2.7.1"
+        },
+        "finished_at": "2026-12-30T04:30:57.391658+00:00",
+        "schema_version": "1.0",
+        "started_at": "2026-12-30T04:30:54.054117+00:00",
+        "suite": "tensorlbm.torch_wheel_smoke",
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 4,
+          "skipped": 0,
+          "total": 4
+        }
+      },
+      "started_at": "2026-12-30T04:30:54Z",
+      "suite": "tensorlbm-installed-wheel-isolation-gate",
+      "summary": {
+        "failed": 0,
+        "overall": "PASS",
+        "passed": 6,
+        "total": 6
+      },
+      "wheel_match": {
+        "file_count": 1612,
+        "matched_runtime_files": 1607,
+        "metadata_name": "tensorlbm",
+        "metadata_version": "0.3.0",
+        "mismatched_runtime_files": 0,
+        "missing_runtime_files": 0,
+        "runtime_file_count": 1607,
+        "sha256": "2d46fe7f07b048d984ce342d03567c4459db203d0ab5e5dcf26641982f7a5b48"
+      }
+    },
+    "source": {
+      "checks": [
+        {
+          "errors": [
+            "PYTHONPATH contains a shadowing package directory",
+            "sys.path contains a shadowing package directory"
+          ],
+          "name": "environment",
+          "status": "FAIL"
+        },
+        {
+          "errors": [
+            "module origin is outside the expected installation root",
+            "module origin failed containment",
+            "distribution root failed containment",
+            "module is not listed by the distribution"
+          ],
+          "name": "tensorlbm",
+          "status": "FAIL"
+        },
+        {
+          "errors": [],
+          "name": "torch",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "name": "numpy",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "name": "wheel_match",
+          "status": "PASS"
+        },
+        {
+          "errors": [],
+          "name": "smoke",
+          "status": "PASS"
+        }
+      ],
+      "duration_s": 5.795900098979473,
+      "environment": {
+        "cwd_shadow": false,
+        "expected_thread_count": 1,
+        "python_implementation": "CPython",
+        "python_version": "3.11.6",
+        "pythonpath_entry_count": 1,
+        "pythonpath_shadow_count": 1,
+        "sys_path_shadow_count": 2,
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "execution": {
+        "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+        "mode": "single_process_child",
+        "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+        "threads": 1,
+        "wheel_file_count": 1612,
+        "wheel_sha256": "2d46fe7f07b048d984ce342d03567c4459db203d0ab5e5dcf26641982f7a5b48"
+      },
+      "finished_at": "2026-12-30T04:31:05Z",
+      "packages": {
+        "numpy": {
+          "direct_url_hash": null,
+          "direct_url_present": false,
+          "distribution_file_count": 1039,
+          "distribution_root_class": "site_packages",
+          "distribution_root_within_expected_root": true,
+          "distribution_version": "2.4.6",
+          "editable_install": false,
+          "expected_root_class": "site_packages",
+          "file_list_required": false,
+          "module_listed_by_distribution": true,
+          "origin_class": "expected_distribution",
+          "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+          "origin_within_expected_root": true,
+          "version": "2.4.6",
+          "version_matches": true
+        },
+        "tensorlbm": {
+          "direct_url_hash": "2e37b5feca206d82e1751d3c4a2d0ecac4710893af164c953322947d2b2f4b69",
+          "direct_url_present": true,
+          "distribution_file_count": 3149,
+          "distribution_root_class": "site_packages",
+          "distribution_root_within_expected_root": false,
+          "distribution_version": "0.3.0",
+          "editable_install": false,
+          "expected_root_class": "site_packages",
+          "file_list_required": true,
+          "module_listed_by_distribution": false,
+          "origin_class": "source_checkout",
+          "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+          "origin_within_expected_root": false,
+          "version": "0.3.0",
+          "version_matches": true
+        },
+        "torch": {
+          "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+          "direct_url_present": true,
+          "distribution_file_count": 6086,
+          "distribution_root_class": "site_packages",
+          "distribution_root_within_expected_root": true,
+          "distribution_version": "2.7.1",
+          "editable_install": false,
+          "expected_root_class": "site_packages",
+          "file_list_required": true,
+          "module_listed_by_distribution": true,
+          "origin_class": "expected_distribution",
+          "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+          "origin_within_expected_root": true,
+          "version": "2.7.1",
+          "version_matches": true
+        }
+      },
+      "schema_version": "1.0",
+      "smoke": {
+        "checks": [
+          {
+            "duration_s": 3.975436542183161,
+            "metrics": {
+              "numpy_version": "2.4.6",
+              "public_api_ok": true,
+              "public_api_symbols": [
+                "equilibrium",
+                "macroscopic",
+                "collide_bgk",
+                "stream"
+              ],
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "name": "import",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.027713049203157425,
+            "metrics": {
+              "inverse_residual_max": 4.440892098500626e-16,
+              "matrix_size": 8,
+              "numpy_linalg_inv_available": true,
+              "rank": 8,
+              "tolerance": 1e-12,
+              "torch_linalg_inv_available": true
+            },
+            "name": "linalg",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.0013793706893920898,
+            "metrics": {
+              "absolute_max_error": 1.3322676295501878e-15,
+              "dtype": "float64",
+              "finite": true,
+              "relative_max_error": 1.7935364305017586e-16,
+              "shape": [
+                16,
+                19,
+                13
+              ],
+              "tolerance": 1e-12
+            },
+            "name": "gemm",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.0029186606407165527,
+            "metrics": {
+              "finite": true,
+              "grid": [
+                16,
+                16
+              ],
+              "mass_after": 255.69393143822828,
+              "mass_before": 255.69393143822833,
+              "mass_relative_drift": 2.2231039485792604e-16,
+              "min_population": 0.02355551282146607,
+              "reference_max_abs_error": 0.0,
+              "tau": 0.8,
+              "tolerance": 1e-12
+            },
+            "name": "single_step",
+            "status": "PASS"
+          }
+        ],
+        "duration_s": 4.0075374096632,
+        "environment": {
+          "numpy_version": "2.4.6",
+          "python_version": "3.11.6",
+          "tensorlbm_version": "0.3.0",
+          "torch_num_threads": 1,
+          "torch_version": "2.7.1"
+        },
+        "finished_at": "2026-12-30T04:31:04.086263+00:00",
+        "schema_version": "1.0",
+        "started_at": "2026-12-30T04:31:00.078754+00:00",
+        "suite": "tensorlbm.torch_wheel_smoke",
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 4,
+          "skipped": 0,
+          "total": 4
+        }
+      },
+      "started_at": "2026-12-30T04:31:00Z",
+      "suite": "tensorlbm-installed-wheel-isolation-gate",
+      "summary": {
+        "failed": 2,
+        "overall": "FAIL",
+        "passed": 4,
+        "total": 6
+      },
+      "wheel_match": {
+        "file_count": 1612,
+        "matched_runtime_files": 1607,
+        "metadata_name": "tensorlbm",
+        "metadata_version": "0.3.0",
+        "mismatched_runtime_files": 0,
+        "missing_runtime_files": 0,
+        "runtime_file_count": 1607,
+        "sha256": "2d46fe7f07b048d984ce342d03567c4459db203d0ab5e5dcf26641982f7a5b48"
+      }
+    }
+  },
+  "legacy_smoke": {
+    "installed": {
+      "checks": [
+        {
+          "duration_s": 3.386856831610203,
+          "metrics": {
+            "numpy_version": "2.4.6",
+            "public_api_ok": true,
+            "public_api_symbols": [
+              "equilibrium",
+              "macroscopic",
+              "collide_bgk",
+              "stream"
+            ],
+            "python_version": "3.11.6",
+            "tensorlbm_version": "0.3.0",
+            "torch_num_threads": 1,
+            "torch_version": "2.7.1"
+          },
+          "name": "import",
+          "status": "PASS"
+        },
+        {
+          "duration_s": 0.023011572659015656,
+          "metrics": {
+            "inverse_residual_max": 4.440892098500626e-16,
+            "matrix_size": 8,
+            "numpy_linalg_inv_available": true,
+            "rank": 8,
+            "tolerance": 1e-12,
+            "torch_linalg_inv_available": true
+          },
+          "name": "linalg",
+          "status": "PASS"
+        },
+        {
+          "duration_s": 0.0012790299952030182,
+          "metrics": {
+            "absolute_max_error": 1.3322676295501878e-15,
+            "dtype": "float64",
+            "finite": true,
+            "relative_max_error": 1.7935364305017586e-16,
+            "shape": [
+              16,
+              19,
+              13
+            ],
+            "tolerance": 1e-12
+          },
+          "name": "gemm",
+          "status": "PASS"
+        },
+        {
+          "duration_s": 0.0024928413331508636,
+          "metrics": {
+            "finite": true,
+            "grid": [
+              16,
+              16
+            ],
+            "mass_after": 255.69393143822828,
+            "mass_before": 255.69393143822833,
+            "mass_relative_drift": 2.2231039485792604e-16,
+            "min_population": 0.02355551282146607,
+            "reference_max_abs_error": 0.0,
+            "tau": 0.8,
+            "tolerance": 1e-12
+          },
+          "name": "single_step",
+          "status": "PASS"
+        }
+      ],
+      "duration_s": 3.413694091141224,
+      "environment": {
+        "numpy_version": "2.4.6",
+        "python_version": "3.11.6",
+        "tensorlbm_version": "0.3.0",
+        "torch_num_threads": 1,
+        "torch_version": "2.7.1"
+      },
+      "finished_at": "2026-12-30T04:30:49.121251+00:00",
+      "schema_version": "1.0",
+      "started_at": "2026-12-30T04:30:45.707566+00:00",
+      "suite": "tensorlbm.torch_wheel_smoke",
+      "summary": {
+        "failed": 0,
+        "overall": "PASS",
+        "passed": 4,
+        "skipped": 0,
+        "total": 4
+      }
+    },
+    "source": {
+      "checks": [
+        {
+          "duration_s": 3.317178599536419,
+          "metrics": {
+            "numpy_version": "2.4.6",
+            "public_api_ok": true,
+            "public_api_symbols": [
+              "equilibrium",
+              "macroscopic",
+              "collide_bgk",
+              "stream"
+            ],
+            "python_version": "3.11.6",
+            "tensorlbm_version": "0.3.0",
+            "torch_num_threads": 1,
+            "torch_version": "2.7.1"
+          },
+          "name": "import",
+          "status": "PASS"
+        },
+        {
+          "duration_s": 0.022898349910974503,
+          "metrics": {
+            "inverse_residual_max": 4.440892098500626e-16,
+            "matrix_size": 8,
+            "numpy_linalg_inv_available": true,
+            "rank": 8,
+            "tolerance": 1e-12,
+            "torch_linalg_inv_available": true
+          },
+          "name": "linalg",
+          "status": "PASS"
+        },
+        {
+          "duration_s": 0.0012928098440170288,
+          "metrics": {
+            "absolute_max_error": 1.3322676295501878e-15,
+            "dtype": "float64",
+            "finite": true,
+            "relative_max_error": 1.7935364305017586e-16,
+            "shape": [
+              16,
+              19,
+              13
+            ],
+            "tolerance": 1e-12
+          },
+          "name": "gemm",
+          "status": "PASS"
+        },
+        {
+          "duration_s": 0.002458348870277405,
+          "metrics": {
+            "finite": true,
+            "grid": [
+              16,
+              16
+            ],
+            "mass_after": 255.69393143822828,
+            "mass_before": 255.69393143822833,
+            "mass_relative_drift": 2.2231039485792604e-16,
+            "min_population": 0.02355551282146607,
+            "reference_max_abs_error": 0.0,
+            "tau": 0.8,
+            "tolerance": 1e-12
+          },
+          "name": "single_step",
+          "status": "PASS"
+        }
+      ],
+      "duration_s": 3.343885477632284,
+      "environment": {
+        "numpy_version": "2.4.6",
+        "python_version": "3.11.6",
+        "tensorlbm_version": "0.3.0",
+        "torch_num_threads": 1,
+        "torch_version": "2.7.1"
+      },
+      "finished_at": "2026-12-30T04:30:53.217921+00:00",
+      "schema_version": "1.0",
+      "started_at": "2026-12-30T04:30:49.874048+00:00",
+      "suite": "tensorlbm.torch_wheel_smoke",
+      "summary": {
+        "failed": 0,
+        "overall": "PASS",
+        "passed": 4,
+        "skipped": 0,
+        "total": 4
+      }
+    }
+  },
+  "mutations": [
+    {
+      "description": "source origin relabelled as installed",
+      "id": "tensorlbm_origin_class",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.packages.tensorlbm.origin_class: 'expected_distribution' != 'source_checkout'",
+      "severity": "high",
+      "validator_error": "check tensorlbm errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "module origin hash changed",
+      "id": "tensorlbm_origin_hash",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.packages.tensorlbm.origin_sha256: '401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a' != '001abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a'",
+      "severity": "high",
+      "validator_error": "accepted",
+      "validator_rejected": false
+    },
+    {
+      "description": "imported distribution version changed",
+      "id": "tensorlbm_version",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.packages.tensorlbm.version: '0.3.0' != '0.0.0'",
+      "severity": "high",
+      "validator_error": "check tensorlbm errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "module removed from distribution file list",
+      "id": "tensorlbm_file_listing",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.packages.tensorlbm.module_listed_by_distribution: True != False",
+      "severity": "high",
+      "validator_error": "check tensorlbm errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "wheel relabelled as editable install",
+      "id": "tensorlbm_editable",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.packages.tensorlbm.editable_install: False != True",
+      "severity": "high",
+      "validator_error": "check tensorlbm errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "torch origin relabelled as source",
+      "id": "torch_origin",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.packages.torch.origin_class: 'expected_distribution' != 'source_checkout'",
+      "severity": "high",
+      "validator_error": "check torch errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "numpy origin relabelled as source",
+      "id": "numpy_origin",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.packages.numpy.origin_class: 'expected_distribution' != 'source_checkout'",
+      "severity": "high",
+      "validator_error": "check numpy errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "PYTHONPATH shadow count erased",
+      "id": "pythonpath_shadow",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.environment.pythonpath_shadow_count: 0 != 1",
+      "severity": "high",
+      "validator_error": "check environment errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "sys.path shadow count erased",
+      "id": "sys_path_shadow",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.environment.sys_path_shadow_count: 0 != 1",
+      "severity": "high",
+      "validator_error": "check environment errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "working-directory shadow flag erased",
+      "id": "cwd_shadow",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.environment.cwd_shadow: False != True",
+      "severity": "medium",
+      "validator_error": "check environment errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "thread environment changed",
+      "id": "thread_environment",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.environment.thread_environment.OMP_NUM_THREADS: '1' != '2'",
+      "severity": "medium",
+      "validator_error": "check environment errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "candidate wheel hash changed",
+      "id": "wheel_hash",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.execution.wheel_sha256: '2d46fe7f07b048d984ce342d03567c4459db203d0ab5e5dcf26641982f7a5b48' != '0d46fe7f07b048d984ce342d03567c4459db203d0ab5e5dcf26641982f7a5b48'",
+      "severity": "high",
+      "validator_error": "wheel hash drift",
+      "validator_rejected": true
+    },
+    {
+      "description": "installed runtime mismatch hidden",
+      "id": "wheel_mismatch",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.wheel_match.matched_runtime_files: 1607 != 1606",
+      "severity": "high",
+      "validator_error": "check wheel_match errors drifted",
+      "validator_rejected": true
+    },
+    {
+      "description": "GEMM error moved outside the numerical gate",
+      "id": "smoke_numerics",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.smoke.checks[2].metrics.relative_max_error: 1.7935364305017586e-16 != 2e-12",
+      "severity": "high",
+      "validator_error": "smoke report is invalid: gemm.relative_max_error",
+      "validator_rejected": true
+    },
+    {
+      "description": "overall result changed without check changes",
+      "id": "overall",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.summary.overall: 'PASS' != 'FAIL'",
+      "severity": "high",
+      "validator_error": "summary",
+      "validator_rejected": true
+    },
+    {
+      "description": "check status changed without errors",
+      "id": "check_status",
+      "rejected": true,
+      "replay_accepted": false,
+      "replay_mismatch": "$.checks[0].status: 'PASS' != 'FAIL'",
+      "severity": "high",
+      "validator_error": "check environment status drifted",
+      "validator_rejected": true
+    }
+  ],
+  "positive_controls": {
+    "installed_gate_valid": true,
+    "source_failure_report_valid": true,
+    "source_gate_rejected": true,
+    "source_smoke_passed": true
+  },
+  "schema_version": "1.0",
+  "subject": {
+    "commit": "187136e088cd11e8bed97acdf17effe27bcd79c0",
+    "files": {
+      "benchmarks/theme-siteadapt-1230-0334-25_wheel_isolation_audit.py": "1cbac93d83da4116f2e5b803380da5ff6482ae3cdbba6b4c5488e343d84fda54",
+      "tools/theme-siteadapt-1230-0334-25_wheel_isolation_gate.py": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+      "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0"
+    },
+    "git_available": true
+  },
+  "suite": "tensorlbm-wheel-isolation-audit",
+  "summary": {
+    "all_mutations_rejected": true,
+    "gate_installed_passed": 6,
+    "gate_installed_total": 6,
+    "gate_source_passed": 4,
+    "gate_source_smoke_passed": 4,
+    "gate_source_total": 6,
+    "legacy_installed_passed": 4,
+    "legacy_source_passed": 4,
+    "mutation_count": 16,
+    "mutation_rejected_count": 16,
+    "source_origin_class": "source_checkout"
+  },
+  "wheel": {
+    "file_count": 1612,
+    "matched_runtime_files": 1607,
+    "runtime_file_count": 1607,
+    "sha256": "2d46fe7f07b048d984ce342d03567c4459db203d0ab5e5dcf26641982f7a5b48"
+  }
+}
