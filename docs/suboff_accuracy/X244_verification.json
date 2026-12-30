@@ -1,0 +1,93 @@
+{
+  "base_commit": "27a216692e094d6f02a429d4825917a2c30272f2",
+  "commands": {
+    "check": {
+      "cmd": [
+        "/usr/bin/python3",
+        "tools/suboff_accuracy/x244_x240_toctou_audit.py",
+        "check"
+      ],
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\n  \"baseline_x240_reproduced\": true,\n  \"n_crashes\": 0,\n  \"n_honest_controls\": 4,\n  \"n_invalid_cases\": 12,\n  \"n_x240_false_accept\": 12,\n  \"n_x240_honest_accept\": 4,\n  \"n_x244_honest_accept\": 4,\n  \"n_x244_invalid_reject\": 12,\n  \"target_gate_pass\": false,\n  \"thresholds_passed\": true,\n  \"x240_hash_matches\": true\n}\n"
+    },
+    "extended_pytest": {
+      "cmd": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x244_test_x240_toctou_audit.py",
+        "tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py",
+        "tools/suboff_accuracy/x154_test_x127_adversarial_audit.py",
+        "tools/suboff_accuracy/x127_test_x113_adversarial_audit.py",
+        "tools/suboff_accuracy/x62_test_x07_mutation_audit.py"
+      ],
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": "tml#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_baseline_x113_is_independently_reproduced\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_invalid_case_is_target_false_accept_and_reference_reject[manifest_duplicate_x07_report]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_invalid_case_is_target_false_accept_and_reference_reject[manifest_duplicate_files]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_invalid_case_is_target_false_accept_and_reference_reject[manifest_duplicate_raw_sha256]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_invalid_case_is_target_false_accept_and_reference_reject[manifest_duplicate_semantic_sha256]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_invalid_case_is_target_false_accept_and_reference_reject[manifest_duplicate_file_entry_sha256]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_invalid_case_is_target_false_accept_and_reference_reject[timestamp_evidence_relabel]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_honest_control_is_accepted_by_both_gates[baseline_source_repo]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_honest_control_is_accepted_by_both_gates[no_git_archive_null_commit]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_honest_control_is_accepted_by_both_gates[nested_no_git_archive_null_commit]\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_summary_matches_predeclared_thresholds\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_timestamp_evidence_relabel_uses_default_cli\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_nested_no_git_honest_control_is_accepted\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_reference_requires_explicit_timestamp\nFAILED tools/suboff_accuracy/x127_test_x113_adversarial_audit.py::test_cli_check_returns_one_for_real_target_defect\nFAILED tools/suboff_accuracy/x62_test_x07_mutation_audit.py::test_baseline_passes_independent_gate\nFAILED tools/suboff_accuracy/x62_test_x07_mutation_audit.py::test_cli_check_round_trip\n17 failed, 206 passed, 1 warning in 28.82s\n"
+    },
+    "focused_pytest": {
+      "cmd": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x244_test_x240_toctou_audit.py",
+        "tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py",
+        "tools/suboff_accuracy/x154_test_x127_adversarial_audit.py"
+      ],
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "........................................................................ [ 46%]\n........................................................................ [ 92%]\n...........                                                              [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n155 passed, 1 warning in 24.29s\n"
+    },
+    "git_diff_cached_check": {
+      "cmd": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    }
+  },
+  "counts": {
+    "extended_pytest": {
+      "failed": 17,
+      "passed": 206,
+      "skipped": 0
+    },
+    "focused_pytest": {
+      "failed": 0,
+      "passed": 155,
+      "skipped": 0
+    }
+  },
+  "generated_utc": "2026-12-30T20:02:52.265309+00:00",
+  "known_baseline_failure": {
+    "cause": "The current benchmarks/LBM-SUBOFF-BENCH/results.json SHA-256 differs from the hash pinned by docs/suboff_accuracy/X62_x07_input_manifest.json; X244 does not modify either file.",
+    "disposition": "Retained as an honest pre-existing baseline failure; no existing assertion or production file changed.",
+    "failed": 17,
+    "tests": [
+      "tools/suboff_accuracy/x127_test_x113_adversarial_audit.py",
+      "tools/suboff_accuracy/x62_test_x07_mutation_audit.py"
+    ]
+  },
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x244-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X244_prereg_snapshot.json": [],
+    "docs/suboff_accuracy/X244_x240_toctou_audit.json": [],
+    "docs/suboff_accuracy/X244_x240_toctou_audit.md": [],
+    "tools/suboff_accuracy/x244_test_x240_toctou_audit.py": [],
+    "tools/suboff_accuracy/x244_x240_toctou_audit.py": []
+  },
+  "status": "pending_independent_review"
+}

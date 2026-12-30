@@ -1,0 +1,84 @@
+{
+  "figures": 0,
+  "generated_utc": "2026-12-30T20:04:01.142514+00:00",
+  "get_status": 200,
+  "markdown_sha256": "22af804ed598166b605d7b69bfe92eb88d55ce72b11b1a81cee1c695c4ba9891",
+  "mission_id": 37010,
+  "payload_bytes": 5720,
+  "post_status": 200,
+  "readback_found": true,
+  "readback_status": "published",
+  "report_id": 40576,
+  "response": {
+    "created_at": "2026-12-30T20:03:58.114514+00:00",
+    "created_by": 1,
+    "figures": [],
+    "id": 40576,
+    "markdown": "# X244 — X240 TOCTOU 与可执行工具内容绑定审计\n\n## 1 案例介绍：物理背景、对象与参数\n本单属于 SUBOFF 确认算证据链的工程可信度审计，不运行流体求解器，因此没有船舶几何、雷诺数或阻力场。审计对象是 X240→X154→X127/X62/X07 归档验证链：X240 在核心验证前检查符号链接、硬链接与常规文件类型，X154 随后按路径加载可执行工具并读取报告、清单和 Markdown。审查的工程问题是：**检查时的文件身份/字节是否等于最终归档被使用的文件身份/字节**。\n\n固定审查工件：X240 提交 `6a5145fa0f6513593857778d6e63b57208bbd4d9`；X127/X62/X07 使用 X154 固定提交 `28eff7742259017015b7e25f64b262992db3b835`。预声明 12 类无效案例与 4 类合法控件，0 远端作业、0 GPU、0 求解器步。\n\n## 2 方法：流程、关键设置与工具链\n先复现 X240 基线，再在临时归档中分别构造：常规 X127/X62/X07 文件代码替换、X62 在验证期间改写 report/manifest/X07、验证返回后改写 report/manifest/Markdown，以及验证后把 X07 变成硬链接。每个案例分别从全新夹具运行 X240 与 X244，避免前一个门改变后一个门的输入。\n\nX244 严格参考使用 `O_NOFOLLOW` 目录描述符逐层读取，要求常规文件且 `nlink == 1`；固定 X127/X62/X07 的 SHA-256；核对清单哈希与字节数；调用 X240；最后比较同一文件描述符读取的前后字节哈希和 `(dev, ino, mode, nlink, size, mtime_ns, ctime_ns)` 身份。证据由 `x244_x240_toctou_audit.py` 一键生成。\n\n## 3 计算结果\n- X240 基线复现：**True**；X240 工件哈希匹配：**True**。\n- X240 假接受：**12/12**。\n- X244 无效案例拒绝：**12/12**；合法控件接受：**4/4**；崩溃：**0**。\n- 聚焦回归 X244+X240+X154：**155 passed / 0 failed / 0 skipped**。\n- 扩展回归：**206 passed / 17 failed / 0 skipped**；17 个失败均为既有 X127/X62 源哈希基线漂移，未修改任何既有文件或断言。\n\n| 案例 | 类别 | X240 ok | X244 ok |\n|---|---|---:|---:|\n| x127_regular_code_substitution | tool_content | True | False |\n| x62_regular_code_substitution | tool_content | True | False |\n| x07_regular_code_substitution_with_x62_bypass | tool_content | True | False |\n| x62_rewrites_x07_after_boundary_check | during_validation | True | False |\n| x62_rewrites_report_after_load | during_validation | True | False |\n| x62_rewrites_manifest_after_load | during_validation | True | False |\n| x62_replaces_report_with_symlink_after_check | during_validation | True | False |\n| x62_hardlinks_x07_after_check | during_validation | True | False |\n| postcheck_report_mutation | after_validation | True | False |\n| postcheck_manifest_mutation | after_validation | True | False |\n| postcheck_markdown_mutation | after_validation | True | False |\n| postcheck_x07_hardlink | after_validation | True | False |\n| own_git_baseline | honest_control | True | True |\n| no_git_null_source_commit | honest_control | True | True |\n| nested_no_git_null_source_commit | honest_control | True | True |\n| canonical_utc_z_timestamp | honest_control | True | True |\n\n## 4 结果图\n本单是静态证据门/文件系统审计，不产生速度场、压力场、阻力时程或物理对比曲线，因此**不附场量云图或物理解析对比图**；上表即为全部案例的原始判定矩阵。该缺失是任务性质决定，而非未运行的验证项。\n\n## 5 注意点：踩坑、局限与适用范围\n- X240 的 `nlink == 1` 与 no-follow 检查不能阻止**常规文件内容替换**；X127/X62 作为可执行 Python 工具必须绑定可信哈希。\n- 单次哈希验证不等于快照合同：验证期间或返回后持久改写 report/manifest/Markdown，会留下与已验证字节不同的最终归档。\n- X244 只证明所测**持久漂移**被拒绝；能在后检前恢复所有字节与 inode 的瞬态竞态不在本单证明范围内。\n- 审计与严格参考由同一执行者完成，独立性受限，结论为**待独立复核**。\n- 扩展回归的 17 个失败来自当前 `benchmarks/LBM-SUBOFF-BENCH/results.json` 与 X62 清单固定哈希不一致；本单没有掩盖或修改该基线。\n\n## 6 误差判定与是否 <3%\n本单没有 C_T、实验阻力值或解析物理基准，故“关键量 vs 基准误差是否 <3%”**不适用**。可判定的是工程门禁：X240 假接受 12/12，X244 拒绝 12/12 并接受 4/4 合法控件，满足预声明阈值；这不是物理精度验证，也不自证工程可用。\n\n## 7 复现与处置\n```bash\npython3 tools/suboff_accuracy/x244_x240_toctou_audit.py audit\npython3 tools/suboff_accuracy/x244_x240_toctou_audit.py check\nPYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x244_test_x240_toctou_audit.py tools/suboff_accuracy/x240_test_x154_filesystem_boundary_audit.py tools/suboff_accuracy/x154_test_x127_adversarial_audit.py\n```\n处置：X240 作为完整 check/use 边界门 **request changes**；X244 严格参考与证据 **pending independent review**。\n",
+    "mission_id": 37010,
+    "ownership": {
+      "bypass": null,
+      "figures_checked": 0,
+      "mission_id": 37010,
+      "owner": "1"
+    },
+    "readback": {
+      "ledger_error": null,
+      "ledger_ok": true,
+      "ok": true,
+      "readback": {
+        "checked_fields": [
+          "markdown",
+          "figures",
+          "mission_id"
+        ],
+        "checks": [
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "8a9140922487e3e5e7c9f90f67d076a6bea0a8653713c7fc67c32080bdcde118",
+            "field": "markdown",
+            "observed_digest": "8a9140922487e3e5e7c9f90f67d076a6bea0a8653713c7fc67c32080bdcde118",
+            "ok": true
+          },
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "field": "figures",
+            "observed_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "ok": true
+          },
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "cb831a97193eab116ef27042494305b0bf927e6d48da269890656b400e56a077",
+            "field": "mission_id",
+            "observed_digest": "cb831a97193eab116ef27042494305b0bf927e6d48da269890656b400e56a077",
+            "ok": true
+          }
+        ],
+        "codes": [],
+        "ok": true,
+        "record_missing": false
+      },
+      "report_id": 40576,
+      "submission_id": "7bd05306dd3a408eaa75f2c700cb3d06"
+    },
+    "scenario_key": "suboff/evidence-gate/x240-toctou",
+    "stage": null,
+    "status": "published",
+    "summary": "X244 found 12/12 persistent TOCTOU or regular-file tool-substitution false accepts in X240; the strict reference rejects 12/12, accepts 4/4 controls, and passes 155 focused regressions. 17 extended baseline failures are retained as pre-existing source-hash drift.",
+    "tags": [
+      "TensorLBM",
+      "SUBOFF",
+      "evidence-gate",
+      "TOCTOU",
+      "adversarial-audit",
+      "pending-independent-review"
+    ],
+    "title": "DONE — X244 audits X240 TOCTOU gate: 12/12 false accepts, strict rejects 12/12"
+  },
+  "schema": "suboff-accuracy-x244-report-receipt/v1",
+  "title": "DONE — X244 audits X240 TOCTOU gate: 12/12 false accepts, strict rejects 12/12"
+}

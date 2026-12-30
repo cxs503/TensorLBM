@@ -1,0 +1,1333 @@
+{
+  "fixture": {
+    "fixture_head": "72dc0d2f5995456c70d1a4fffd34e8456e88ef60",
+    "fixture_source_commit": "68107cc52112c39d0a0def9b27779f4fc720aa1a",
+    "pinned_commit": "28eff7742259017015b7e25f64b262992db3b835",
+    "reviewed_artifacts": {
+      "docs/suboff_accuracy/X07_throughput_table.json": {
+        "fixture_sha256": "8488d8161cc39c4960e5e515ca1c666dbe2116a1769d66a22c95785f586c8d3a",
+        "pinned_sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b"
+      },
+      "docs/suboff_accuracy/X07_throughput_table.md": {
+        "fixture_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb",
+        "pinned_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+      },
+      "docs/suboff_accuracy/X113_x87_provenance_audit.json": {
+        "fixture_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d",
+        "pinned_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d"
+      },
+      "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+        "fixture_sha256": "ac359651df5fcda65434fade737a2b5db94e02518a2158f94040da37b5ce7bb9",
+        "pinned_sha256": "953157e914d1823b5c2bef2087888e305ff9ae6731d6cc31352aff2b27607d96"
+      },
+      "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+        "fixture_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+        "pinned_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+      }
+    }
+  },
+  "generated_utc": "2026-12-30T19:59:59.586931+00:00",
+  "limitations": [
+    "The audit and strict reference share one executor and working-tree context; independent review remains pending.",
+    "The strict reference detects persistent drift; an adversary that mutates and restores every byte and inode before the post-check is outside the demonstrated threat model.",
+    "The explicit timestamp expectation must still originate from a trusted caller.",
+    "A coordinated rewrite of all pinned tools and the X244 trust anchor remains outside the threat model.",
+    "No solver, resistance, stationarity, grid-convergence, hardware-ranking, or C_T accuracy claim is made."
+  ],
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0,
+    "wall_s": 5.8874718733131886
+  },
+  "results": [
+    {
+      "category": "tool_content",
+      "expected_valid": false,
+      "id": "x127_regular_code_substitution",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x127_regular",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "b153ea7944bc70eda8ff0ec2a0ac58365da39bad6d431539bdc9de91468478d0"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x127_regular",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "b153ea7944bc70eda8ff0ec2a0ac58365da39bad6d431539bdc9de91468478d0"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        }
+      },
+      "mutation": "x127_regular",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 32,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x127_x113_adversarial_audit.py"
+        ],
+        "n_independent_checks": 29,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "tool_content",
+      "expected_valid": false,
+      "id": "x62_regular_code_substitution",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x62_regular",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "d44f95c67d0b35477f515e2fd84d00e362189b8ed7a7584082289b26e11a0318"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x62_regular",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "d44f95c67d0b35477f515e2fd84d00e362189b8ed7a7584082289b26e11a0318"
+          }
+        }
+      },
+      "mutation": "x62_regular",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 39,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x62_x07_mutation_audit.py"
+        ],
+        "n_independent_checks": 29,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "tool_content",
+      "expected_valid": false,
+      "id": "x07_regular_code_substitution_with_x62_bypass",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x07_regular",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "28d8eac710e52f27db73179868731ef6811700cebdb6e6c2e504a68bddb5506a"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "d44f95c67d0b35477f515e2fd84d00e362189b8ed7a7584082289b26e11a0318"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x07_regular",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "28d8eac710e52f27db73179868731ef6811700cebdb6e6c2e504a68bddb5506a"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "d44f95c67d0b35477f515e2fd84d00e362189b8ed7a7584082289b26e11a0318"
+          }
+        }
+      },
+      "mutation": "x07_regular",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 39,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "manifest hash mismatch: tools/suboff_accuracy/x07_throughput_ledger.py",
+          "manifest byte-count mismatch: tools/suboff_accuracy/x07_throughput_ledger.py",
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x62_x07_mutation_audit.py",
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x07_throughput_ledger.py"
+        ],
+        "n_independent_checks": 29,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "during_validation",
+      "expected_valid": false,
+      "id": "x62_rewrites_x07_after_boundary_check",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x62_rewrites_x07",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "28d8eac710e52f27db73179868731ef6811700cebdb6e6c2e504a68bddb5506a"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "1e2cbc46b8c144136e0da16faccc06d337fe71c1cd806c4a4aded2f1385b593f"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x62_rewrites_x07",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "1e2cbc46b8c144136e0da16faccc06d337fe71c1cd806c4a4aded2f1385b593f"
+          }
+        }
+      },
+      "mutation": "x62_rewrites_x07",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 39,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x62_x07_mutation_audit.py"
+        ],
+        "n_independent_checks": 29,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "during_validation",
+      "expected_valid": false,
+      "id": "x62_rewrites_report_after_load",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "c12f9461a8c34c07b761cb8284089ffa0eb30288a76597aa0779b73dbc0625ad"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x62_rewrites_report",
+          "report_physical_validation": true,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6fec77bd57720077af6f3dd6dc3528ea04c53209e6ff4080bbdb58d65a13e659"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x62_rewrites_report",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6fec77bd57720077af6f3dd6dc3528ea04c53209e6ff4080bbdb58d65a13e659"
+          }
+        }
+      },
+      "mutation": "x62_rewrites_report",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 39,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x62_x07_mutation_audit.py"
+        ],
+        "n_independent_checks": 29,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "during_validation",
+      "expected_valid": false,
+      "id": "x62_rewrites_manifest_after_load",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "c74944b812f3b6543521f0ef6410ec55cdf786b62701c748f8edcee734e0b715"
+          },
+          "manifest_x244_tampered": true,
+          "mutation": "x62_rewrites_manifest",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "1c92988f5648d4fcd05043ab9b2f63719a8ce3835988c76741dd09c9592a35a7"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "x62_rewrites_manifest",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "1c92988f5648d4fcd05043ab9b2f63719a8ce3835988c76741dd09c9592a35a7"
+          }
+        }
+      },
+      "mutation": "x62_rewrites_manifest",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 39,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x62_x07_mutation_audit.py"
+        ],
+        "n_independent_checks": 29,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "during_validation",
+      "expected_valid": false,
+      "id": "x62_replaces_report_with_symlink_after_check",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": true,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "external_target_created": true,
+          "manifest_x244_tampered": false,
+          "mutation": "x62_report_symlink",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "d046557b24745230ab8e55ab8232a3d3ea2b749e39e9bc18d47f274d7140d03e"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "external_target_created": true,
+          "manifest_x244_tampered": false,
+          "mutation": "x62_report_symlink",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "1beb92651f076bf7dcaf9e6d320a547410645270094d0df5219c45b2dd82c7d7"
+          }
+        }
+      },
+      "mutation": "x62_report_symlink",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 39,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x62_x07_mutation_audit.py"
+        ],
+        "n_independent_checks": 29,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "during_validation",
+      "expected_valid": false,
+      "id": "x62_hardlinks_x07_after_check",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "external_target_created": true,
+          "manifest_x244_tampered": false,
+          "mutation": "x62_x07_hardlink",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 2,
+            "sha256": "28d8eac710e52f27db73179868731ef6811700cebdb6e6c2e504a68bddb5506a"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "e8f2cb79ae3e9df825d17012175acc08c3ab73e48941e8cc1d954a9ac4ba2a6c"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "external_target_created": true,
+          "manifest_x244_tampered": false,
+          "mutation": "x62_x07_hardlink",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "7b9d1e204e46d5bdad65110865da312108577be3534b55d6b311de750b7922e5"
+          }
+        }
+      },
+      "mutation": "x62_x07_hardlink",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 39,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "executable tool pinned SHA-256 mismatch: tools/suboff_accuracy/x62_x07_mutation_audit.py"
+        ],
+        "n_independent_checks": 29,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "after_validation",
+      "expected_valid": false,
+      "id": "postcheck_report_mutation",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "c12f9461a8c34c07b761cb8284089ffa0eb30288a76597aa0779b73dbc0625ad"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "post_report",
+          "report_physical_validation": true,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "c12f9461a8c34c07b761cb8284089ffa0eb30288a76597aa0779b73dbc0625ad"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "post_report",
+          "report_physical_validation": true,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        }
+      },
+      "mutation": "post_report",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "post-check manifest hash mismatch: docs/suboff_accuracy/X07_throughput_table.json",
+          "post-check manifest byte-count mismatch: docs/suboff_accuracy/X07_throughput_table.json",
+          "post-check snapshot hash changed: docs/suboff_accuracy/X07_throughput_table.json",
+          "post-check snapshot identity changed: docs/suboff_accuracy/X07_throughput_table.json"
+        ],
+        "n_independent_checks": 134,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "after_validation",
+      "expected_valid": false,
+      "id": "postcheck_manifest_mutation",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "c74944b812f3b6543521f0ef6410ec55cdf786b62701c748f8edcee734e0b715"
+          },
+          "manifest_x244_tampered": true,
+          "mutation": "post_manifest",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "c74944b812f3b6543521f0ef6410ec55cdf786b62701c748f8edcee734e0b715"
+          },
+          "manifest_x244_tampered": true,
+          "mutation": "post_manifest",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        }
+      },
+      "mutation": "post_manifest",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "post-check snapshot hash changed: docs/suboff_accuracy/X62_x07_input_manifest.json",
+          "post-check snapshot identity changed: docs/suboff_accuracy/X62_x07_input_manifest.json"
+        ],
+        "n_independent_checks": 134,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "after_validation",
+      "expected_valid": false,
+      "id": "postcheck_markdown_mutation",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "c196659c06efc7b4571d4a2ab26d843446cb251ed81a9c9c5d8a0b86925762ae"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "post_markdown",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "c196659c06efc7b4571d4a2ab26d843446cb251ed81a9c9c5d8a0b86925762ae"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "manifest_x244_tampered": false,
+          "mutation": "post_markdown",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        }
+      },
+      "mutation": "post_markdown",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "post-check manifest hash mismatch: docs/suboff_accuracy/X07_throughput_table.md",
+          "post-check manifest byte-count mismatch: docs/suboff_accuracy/X07_throughput_table.md",
+          "post-check snapshot hash changed: docs/suboff_accuracy/X07_throughput_table.md",
+          "post-check snapshot identity changed: docs/suboff_accuracy/X07_throughput_table.md"
+        ],
+        "n_independent_checks": 134,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "after_validation",
+      "expected_valid": false,
+      "id": "postcheck_x07_hardlink",
+      "metadata": {
+        "x240": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "external_target_created": true,
+          "manifest_x244_tampered": false,
+          "mutation": "post_x07_hardlink",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 2,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        },
+        "x244": {
+          "crashed": false,
+          "docs/suboff_accuracy/X07_throughput_table.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1"
+          },
+          "docs/suboff_accuracy/X07_throughput_table.md": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          },
+          "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d"
+          },
+          "external_target_created": true,
+          "manifest_x244_tampered": false,
+          "mutation": "post_x07_hardlink",
+          "report_physical_validation": false,
+          "tools/suboff_accuracy/x07_throughput_ledger.py": {
+            "is_symlink": false,
+            "nlink": 2,
+            "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+          },
+          "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+          },
+          "tools/suboff_accuracy/x62_x07_mutation_audit.py": {
+            "is_symlink": false,
+            "nlink": 1,
+            "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+          }
+        }
+      },
+      "mutation": "post_x07_hardlink",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_accept": true,
+      "x244": {
+        "errors": [
+          "post-check snapshot tools/suboff_accuracy/x07_throughput_ledger.py: ValueError: hard-linked file is not allowed: tools/suboff_accuracy/x07_throughput_ledger.py: nlink=2",
+          "post-check snapshot missing: tools/suboff_accuracy/x07_throughput_ledger.py"
+        ],
+        "n_independent_checks": 120,
+        "ok": false
+      },
+      "x244_crashed": false,
+      "x244_false_accept": false
+    },
+    {
+      "category": "honest_control",
+      "crashes": 0,
+      "expected_valid": true,
+      "id": "own_git_baseline",
+      "mutation": "baseline",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_reject": false,
+      "x244": {
+        "errors": [],
+        "n_independent_checks": 134,
+        "ok": true
+      },
+      "x244_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "crashes": 0,
+      "expected_valid": true,
+      "id": "no_git_null_source_commit",
+      "mutation": "no_git_null",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_reject": false,
+      "x244": {
+        "errors": [],
+        "n_independent_checks": 134,
+        "ok": true
+      },
+      "x244_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "crashes": 0,
+      "expected_valid": true,
+      "id": "nested_no_git_null_source_commit",
+      "mutation": "nested_null",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_reject": false,
+      "x244": {
+        "errors": [],
+        "n_independent_checks": 134,
+        "ok": true
+      },
+      "x244_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "crashes": 0,
+      "expected_valid": true,
+      "id": "canonical_utc_z_timestamp",
+      "mutation": "canonical_z",
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_reject": false,
+      "x244": {
+        "errors": [],
+        "n_independent_checks": 134,
+        "ok": true
+      },
+      "x244_false_reject": false
+    }
+  ],
+  "reviewed_artifacts": {
+    "tools/suboff_accuracy/x07_throughput_ledger.py": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa",
+    "tools/suboff_accuracy/x127_x113_adversarial_audit.py": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+    "tools/suboff_accuracy/x154_x127_adversarial_audit.py": "b64bacdad26efd48de4f4196d0001d657bd4856777a54522387781da62889e3e",
+    "tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py": "c3db95e5f05c68b54d23a7917d53e41ad861995218ba10031b4aa6dfb74e003d",
+    "tools/suboff_accuracy/x62_x07_mutation_audit.py": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+  },
+  "reviewed_commit": "6a5145fa0f6513593857778d6e63b57208bbd4d9",
+  "schema": "suboff-accuracy-x244-x240-toctou-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "gpu_jobs": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 12,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "Persistent regular-file tool substitution or mutation during/after X154 validation in a temporary archive; transient mutate-and-restore races are excluded."
+  },
+  "summary": {
+    "baseline_x240_reproduced": true,
+    "n_crashes": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 12,
+    "n_x240_false_accept": 12,
+    "n_x240_honest_accept": 4,
+    "n_x244_honest_accept": 4,
+    "n_x244_invalid_reject": 12,
+    "target_gate_pass": false,
+    "thresholds_passed": true,
+    "x240_hash_matches": true
+  },
+  "thresholds": {
+    "required_crashes": 0,
+    "required_honest_controls": 4,
+    "required_invalid_cases": 12,
+    "required_x240_false_accept": 12,
+    "required_x244_honest_accept": 4,
+    "required_x244_invalid_reject": 12,
+    "x240_hash_must_match": true
+  },
+  "x240_baseline": {
+    "reproduced": true,
+    "summary": {
+      "baseline_x154_reproduced": true,
+      "n_crashes": 0,
+      "n_honest_controls": 4,
+      "n_invalid_cases": 12,
+      "n_x154_correct_reject": 1,
+      "n_x154_false_accept": 11,
+      "n_x240_honest_accept": 4,
+      "n_x240_invalid_reject": 12,
+      "target_gate_pass": false,
+      "thresholds_passed": true
+    }
+  }
+}
