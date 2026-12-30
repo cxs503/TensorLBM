@@ -85,18 +85,25 @@ def _copy_pieces(dst: torch.Tensor, src: torch.Tensor, tables) -> None:
 
 
 def _inverse(tables):
-    return [[(s, d) for d, s in pieces] for pieces in tables]
+    return tuple(tuple((s, d) for d, s in pieces) for pieces in tables)
+
+
+def _freeze_stream_tables(tables):
+    """Return a deeply immutable snapshot of streaming slice metadata."""
+    return tuple(tuple((dst, src) for dst, src in pieces) for pieces in tables)
 
 
 @lru_cache(maxsize=128)
 def stream_shift_pieces_cached(shape, shifts):
-    """Cached public-table variant for repeated fixed-grid streaming calls.
+    """Cached immutable table variant for repeated fixed-grid streaming calls.
 
-    ``shape`` and ``shifts`` must be hashable tuples.  The returned table is
-    private-by-convention and read-only; callers that need a mutable copy should
-    use :func:`stream_shift_pieces`.
+    ``shape`` and ``shifts`` must be hashable tuples.  The returned nested
+    tuples are read-only: slice objects are immutable, so neither the forward
+    nor inverse metadata can be poisoned by a caller and reused by a later
+    graph.  Callers that need a mutable copy should use
+    :func:`stream_shift_pieces`.
     """
-    return stream_shift_pieces(shape, shifts)
+    return _freeze_stream_tables(stream_shift_pieces(shape, shifts))
 
 
 @lru_cache(maxsize=128)

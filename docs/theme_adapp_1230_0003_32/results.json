@@ -1,0 +1,344 @@
+{
+  "config": {
+    "device": "cpu",
+    "dtype": "float64",
+    "fd_limit": 1e-06,
+    "fd_step": 1e-06,
+    "mutation_count": 6,
+    "valid_case_count": 12
+  },
+  "environment": {
+    "threads": 128,
+    "torch_version": "2.7.1"
+  },
+  "finite_difference": [
+    {
+      "ad_directional": -54.22990617921271,
+      "fd_directional": -54.22990617827745,
+      "pass": true,
+      "relative_error": 1.724618475792405e-11,
+      "shape": [
+        2,
+        3,
+        4
+      ],
+      "step": 1e-06
+    },
+    {
+      "ad_directional": -23.22981424376925,
+      "fd_directional": -23.229814243978776,
+      "pass": true,
+      "relative_error": 9.019652060939217e-12,
+      "shape": [
+        3,
+        4,
+        5
+      ],
+      "step": 1e-06
+    },
+    {
+      "ad_directional": -10.685743089928252,
+      "fd_directional": -10.685743089321383,
+      "pass": true,
+      "relative_error": 5.67924211198922e-11,
+      "shape": [
+        4,
+        5,
+        6
+      ],
+      "step": 1e-06
+    }
+  ],
+  "gemm_integration": {
+    "finite_output": true,
+    "pass": true,
+    "relative_error": 7.778497281296751e-11,
+    "shape": [
+      4,
+      4,
+      4
+    ],
+    "tau_fd": -16023.855893763539,
+    "tau_gradient": -16023.855892517124
+  },
+  "mutations": [
+    {
+      "cache_unchanged": true,
+      "error_type": "TypeError",
+      "legacy_max_abs_diff": 0.9556307276008471,
+      "legacy_mutable_control_changed": true,
+      "legacy_nonzero_count": 240,
+      "mutation": "forward_direction_swap",
+      "pass": true,
+      "production_forward_and_vjp_bitwise": true,
+      "public_cache_identity": true,
+      "rejected_type_error": true
+    },
+    {
+      "cache_unchanged": true,
+      "error_type": "TypeError",
+      "legacy_max_abs_diff": 0.969570070842103,
+      "legacy_mutable_control_changed": true,
+      "legacy_nonzero_count": 2160,
+      "mutation": "forward_direction_reverse",
+      "pass": true,
+      "production_forward_and_vjp_bitwise": true,
+      "public_cache_identity": true,
+      "rejected_type_error": true
+    },
+    {
+      "cache_unchanged": true,
+      "error_type": "TypeError",
+      "legacy_max_abs_diff": 0.7273483387059911,
+      "legacy_mutable_control_changed": true,
+      "legacy_nonzero_count": 20,
+      "mutation": "forward_source_shift",
+      "pass": true,
+      "production_forward_and_vjp_bitwise": true,
+      "public_cache_identity": true,
+      "rejected_type_error": true
+    },
+    {
+      "cache_unchanged": true,
+      "error_type": "TypeError",
+      "legacy_max_abs_diff": 4.033898061352094,
+      "legacy_mutable_control_changed": true,
+      "legacy_nonzero_count": 240,
+      "mutation": "inverse_direction_swap",
+      "pass": true,
+      "production_forward_and_vjp_bitwise": true,
+      "public_cache_identity": true,
+      "rejected_type_error": true
+    },
+    {
+      "cache_unchanged": true,
+      "error_type": "TypeError",
+      "legacy_max_abs_diff": 5.538280384525683,
+      "legacy_mutable_control_changed": true,
+      "legacy_nonzero_count": 2160,
+      "mutation": "inverse_direction_reverse",
+      "pass": true,
+      "production_forward_and_vjp_bitwise": true,
+      "public_cache_identity": true,
+      "rejected_type_error": true
+    },
+    {
+      "cache_unchanged": true,
+      "error_type": "TypeError",
+      "legacy_max_abs_diff": 3.181880637177728,
+      "legacy_mutable_control_changed": true,
+      "legacy_nonzero_count": 100,
+      "mutation": "inverse_source_shift",
+      "pass": true,
+      "production_forward_and_vjp_bitwise": true,
+      "public_cache_identity": true,
+      "rejected_type_error": true
+    }
+  ],
+  "schema": "tensorlbm.stream-cache-immutable/1",
+  "summary": {
+    "all_pass": true,
+    "fd_cases": 3,
+    "fd_cases_passed": 3,
+    "gemm_integration_pass": true,
+    "max_fd_relative_error": 7.778497281296751e-11,
+    "mutations": 6,
+    "mutations_passed": 6,
+    "valid_cases": 12,
+    "valid_cases_passed": 12
+  },
+  "valid_cases": [
+    {
+      "directions": 19,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "shift_set": "d3q19",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 19,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "shift_set": "inverse",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 27,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "shift_set": "all27",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 19,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        2,
+        3,
+        4
+      ],
+      "shift_set": "d3q19",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 19,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        2,
+        3,
+        4
+      ],
+      "shift_set": "inverse",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 27,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        2,
+        3,
+        4
+      ],
+      "shift_set": "all27",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 19,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        3,
+        4,
+        5
+      ],
+      "shift_set": "d3q19",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 19,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        3,
+        4,
+        5
+      ],
+      "shift_set": "inverse",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 27,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        3,
+        4,
+        5
+      ],
+      "shift_set": "all27",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 19,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        4,
+        5,
+        6
+      ],
+      "shift_set": "d3q19",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 19,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        4,
+        5,
+        6
+      ],
+      "shift_set": "inverse",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    },
+    {
+      "directions": 27,
+      "double_backward_bitwise": true,
+      "double_backward_max_abs_diff": 0.0,
+      "forward_bitwise": true,
+      "forward_max_abs_diff": 0.0,
+      "pass": true,
+      "shape": [
+        4,
+        5,
+        6
+      ],
+      "shift_set": "all27",
+      "vjp_bitwise": true,
+      "vjp_max_abs_diff": 0.0
+    }
+  ]
+}
