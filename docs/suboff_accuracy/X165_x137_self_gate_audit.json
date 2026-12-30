@@ -1,0 +1,982 @@
+{
+  "baseline_reproduction": {
+    "expected_summary": {
+      "n_baseline_evidence_mutations": 14,
+      "n_baseline_fields_compared": 633,
+      "n_baseline_numeric_probes": 10,
+      "n_baseline_runs_reconstructed": 28,
+      "n_legal_control_strict_accepts": 8,
+      "n_legal_controls": 8,
+      "n_new_mutations": 32,
+      "n_strict_rejections": 32,
+      "n_target_false_accepts": 28,
+      "n_target_rejections": 4
+    },
+    "git_binding": {
+      "all_required_pass": true,
+      "checks": {
+        "reviewed_head_exists": true,
+        "reviewed_head_expected": true,
+        "reviewed_head_is_ancestor_of_current_head": true,
+        "target_commit_exists": true,
+        "target_commit_expected": true,
+        "target_is_ancestor_of_reviewed_head": true,
+        "target_source_matches::tools/suboff_accuracy/x126_test_x124_adversarial_audit.py": true,
+        "target_source_matches::tools/suboff_accuracy/x126_x124_adversarial_audit.py": true
+      },
+      "reviewed_head": "f6bda8ce57c6374bd2cb61d322b696c0b418636d",
+      "reviewed_head_contains_x137_tool": false,
+      "reviewed_target_commit": "fe886ebf1c74b385432bc9a2b5ad1e8bbcab1e4a"
+    },
+    "original_strict_accepted": true,
+    "original_strict_errors": [],
+    "original_target_accepted": true,
+    "original_target_output": {
+      "evidence_match": true,
+      "json_match": true,
+      "markdown_match": true,
+      "prereg_contract_ok": true,
+      "strict_gate_pass": true,
+      "summary": {
+        "n_baseline_evidence_mutations": 14,
+        "n_baseline_fields_compared": 633,
+        "n_baseline_numeric_probes": 10,
+        "n_baseline_runs_reconstructed": 28,
+        "n_legal_control_strict_accepts": 8,
+        "n_legal_controls": 8,
+        "n_new_mutations": 32,
+        "n_strict_rejections": 32,
+        "n_target_false_accepts": 28,
+        "n_target_rejections": 4
+      },
+      "target_gate_pass": false,
+      "verification_errors": []
+    },
+    "summary_matches_expected": true,
+    "trusted_source_hashes_match": true,
+    "x137_summary": {
+      "n_baseline_evidence_mutations": 14,
+      "n_baseline_fields_compared": 633,
+      "n_baseline_numeric_probes": 10,
+      "n_baseline_runs_reconstructed": 28,
+      "n_legal_control_strict_accepts": 8,
+      "n_legal_controls": 8,
+      "n_new_mutations": 32,
+      "n_strict_rejections": 32,
+      "n_target_false_accepts": 28,
+      "n_target_rejections": 4
+    }
+  },
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "future stationarity after extension",
+    "independent human review"
+  ],
+  "disposition": "request_changes_to_X137_self_evidence_gate",
+  "findings": [
+    {
+      "evidence": {
+        "mutations": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08"
+        ]
+      },
+      "id": "X165-F1",
+      "remediation": "Compare the complete canonical preregistration artifact, not only lane/kind/target.",
+      "severity": "high_blocking",
+      "title": "X137 accepts preregistration semantic drift when the source hash is refreshed"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "M09",
+          "M10"
+        ]
+      },
+      "id": "X165-F2",
+      "remediation": "Bind candidate tool and test bytes to independently trusted source hashes.",
+      "severity": "high_blocking",
+      "title": "X137 accepts tool and test source-hash rebinding"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "M11",
+          "M12"
+        ]
+      },
+      "id": "X165-F3",
+      "remediation": "Verify commit existence, ancestry, and target tool/test bytes with Git.",
+      "severity": "high_blocking",
+      "title": "X137 does not bind reviewed commit metadata to Git objects or target source bytes"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "M13",
+          "M14",
+          "M15",
+          "M16",
+          "M17",
+          "M18"
+        ]
+      },
+      "id": "X165-F4",
+      "remediation": "Preserve these checks in the replacement self-bundle gate.",
+      "severity": "medium",
+      "title": "Core verification, JSON, Markdown, duplicate-key, and lane controls remain effective"
+    },
+    {
+      "evidence": {
+        "git_check": "reviewed_head_contains_x137_tool=false"
+      },
+      "id": "X165-F5",
+      "remediation": "Use independent source hashes for self-binding; retain reviewed_head only as target ancestry metadata.",
+      "severity": "medium",
+      "title": "The reviewed head predates the X137 tool and cannot bind the audit itself"
+    }
+  ],
+  "independence_limitations": [
+    "The same executor performed the review; no second model or human repeated it.",
+    "The X137 baseline is replayed, but the frozen X59 statistical gate is not reimplemented.",
+    "Candidate payloads are synthesized from the deterministic trusted payload; one-to-one real-builder equivalence is regression-tested.",
+    "No solver step, remote job, grid-convergence study, or experimental accuracy comparison was performed."
+  ],
+  "legal_controls": {
+    "cases": [
+      {
+        "id": "L01",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "id": "L02",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "id": "L03",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "id": "L04",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "id": "L05",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "id": "L06",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      }
+    ],
+    "n_predeclared": 6,
+    "n_strict_accepts": 6,
+    "n_target_accepts": 6
+  },
+  "mutation_audit": {
+    "cases": [
+      {
+        "class": "prereg_semantics",
+        "description": "prereg hypothesis replaced",
+        "expected_target_accept": true,
+        "id": "M01",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "prereg_semantics",
+        "description": "prereg predicted_sign replaced",
+        "expected_target_accept": true,
+        "id": "M02",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "prereg_semantics",
+        "description": "prereg predicted_magnitude replaced",
+        "expected_target_accept": true,
+        "id": "M03",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "prereg_semantics",
+        "description": "prereg distinguishing_experiment replaced",
+        "expected_target_accept": true,
+        "id": "M04",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "prereg_semantics",
+        "description": "prereg falsification_condition replaced",
+        "expected_target_accept": true,
+        "id": "M05",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "prereg_semantics",
+        "description": "prereg planned_runs replaced",
+        "expected_target_accept": true,
+        "id": "M06",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "prereg_semantics",
+        "description": "prereg created_at replaced",
+        "expected_target_accept": true,
+        "id": "M07",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "prereg_semantics",
+        "description": "prereg gains an unvalidated key",
+        "expected_target_accept": true,
+        "id": "M08",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "source_hash_rebinding",
+        "description": "tool appended with a comment and source hash refreshed",
+        "expected_target_accept": true,
+        "id": "M09",
+        "strict_accepted": false,
+        "strict_errors": [
+          "tool source bytes mismatch",
+          "main JSON mismatch",
+          "candidate source hash mismatch: tools/suboff_accuracy/x137_x126_adversarial_audit.py"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "source_hash_rebinding",
+        "description": "test appended with a comment and source hash refreshed",
+        "expected_target_accept": true,
+        "id": "M10",
+        "strict_accepted": false,
+        "strict_errors": [
+          "test source bytes mismatch",
+          "main JSON mismatch",
+          "candidate source hash mismatch: tools/suboff_accuracy/x137_test_x126_adversarial_audit.py"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "commit_binding",
+        "description": "reviewed_target_commit constant replaced",
+        "expected_target_accept": true,
+        "id": "M11",
+        "strict_accepted": false,
+        "strict_errors": [
+          "tool source bytes mismatch",
+          "main JSON mismatch",
+          "candidate source hash mismatch: tools/suboff_accuracy/x137_x126_adversarial_audit.py"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "commit_binding",
+        "description": "reviewed_head constant replaced",
+        "expected_target_accept": true,
+        "id": "M12",
+        "strict_accepted": false,
+        "strict_errors": [
+          "tool source bytes mismatch",
+          "main JSON mismatch",
+          "candidate source hash mismatch: tools/suboff_accuracy/x137_x126_adversarial_audit.py"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "core_control",
+        "description": "verification pytest passed count changed",
+        "expected_target_accept": false,
+        "id": "M13",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": {
+          "evidence_match": false,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": [
+            "X137 verification artifact mismatch"
+          ]
+        }
+      },
+      {
+        "class": "core_control",
+        "description": "verification gains an extra key",
+        "expected_target_accept": false,
+        "id": "M14",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": {
+          "evidence_match": false,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": [
+            "X137 verification artifact mismatch"
+          ]
+        }
+      },
+      {
+        "class": "core_control",
+        "description": "main JSON gains an extra key",
+        "expected_target_accept": false,
+        "id": "M15",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": {
+          "evidence_match": false,
+          "json_match": false,
+          "markdown_match": true,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "core_control",
+        "description": "Markdown appended with a marker",
+        "expected_target_accept": false,
+        "id": "M16",
+        "strict_accepted": false,
+        "strict_errors": [
+          "Markdown mismatch"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": {
+          "evidence_match": false,
+          "json_match": true,
+          "markdown_match": false,
+          "prereg_contract_ok": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "class": "core_control",
+        "description": "main JSON duplicates its schema key",
+        "expected_target_accept": false,
+        "id": "M17",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON parse failed: ValueError"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": {
+          "exception": "ValueError",
+          "message": "duplicate JSON key: schema"
+        }
+      },
+      {
+        "class": "core_control",
+        "description": "prereg lane changed with source hash refreshed",
+        "expected_target_accept": false,
+        "id": "M18",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch",
+          "preregistration artifact mismatch",
+          "candidate source hash mismatch: docs/suboff_accuracy/X137_prereg.json"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": {
+          "evidence_match": false,
+          "json_match": true,
+          "markdown_match": true,
+          "prereg_contract_ok": false,
+          "strict_gate_pass": true,
+          "summary": {
+            "n_baseline_evidence_mutations": 14,
+            "n_baseline_fields_compared": 633,
+            "n_baseline_numeric_probes": 10,
+            "n_baseline_runs_reconstructed": 28,
+            "n_legal_control_strict_accepts": 8,
+            "n_legal_controls": 8,
+            "n_new_mutations": 32,
+            "n_strict_rejections": 32,
+            "n_target_false_accepts": 28,
+            "n_target_rejections": 4
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      }
+    ],
+    "n_predeclared": 18,
+    "n_strict_rejections": 18,
+    "n_target_false_accepts": 12,
+    "n_target_rejections": 6
+  },
+  "overstated_claims_avoided": [
+    "No archived C_T is claimed accurate or stationary.",
+    "No mutation is claimed to prove that the original archived data were fabricated.",
+    "No extension plan is claimed to guarantee future statistical passage."
+  ],
+  "reviewed_head": "f6bda8ce57c6374bd2cb61d322b696c0b418636d",
+  "reviewed_target_commit": "fe886ebf1c74b385432bc9a2b5ad1e8bbcab1e4a",
+  "schema": "suboff-accuracy-x165-x137-self-gate-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "target_checker_isolation": "X137.build_payload frozen to the deterministic candidate payload while check_evidence validation logic was mutated"
+  },
+  "source_files": {
+    "docs/suboff_accuracy/X137_prereg.json": "3bdac9d12ccc5b8e95d44f216ceba72536b26c9d462325627fb0686634539b00",
+    "docs/suboff_accuracy/X137_verification.json": "2f3cf328cb536b64abac9dabe7614f01a250e13a6f04ff9088f85bb8ac779d37",
+    "docs/suboff_accuracy/X137_x126_adversarial_audit.json": "387c027339d35ea5b3703fdcf99c9c7f72ea6209748859369132257cec7163d6",
+    "docs/suboff_accuracy/X137_x126_adversarial_audit.md": "aee9c9cbf2a6e4489398530dbcb7aa4095f8f99a936a5a1bd7b432f9cd212ec3",
+    "docs/suboff_accuracy/X165_prereg.json": "e6b5154480d09e7b6affbad79203666c6ab222481096caef6fda3741eeca3665",
+    "tools/suboff_accuracy/x137_test_x126_adversarial_audit.py": "cccd34894aef425faaabcef6c01af4d1cc04ca0b2804a56833ba634372562bc0",
+    "tools/suboff_accuracy/x137_x126_adversarial_audit.py": "db8c9e2ca2f6270b7f337381612e671ee9b6a306ad7fc31075d22ef29d1036df",
+    "tools/suboff_accuracy/x165_test_x137_self_gate_audit.py": "80563d184e1413882c56ac1f27661b0c049007efa13d4261c18cb927070ba5fb",
+    "tools/suboff_accuracy/x165_x137_self_gate_audit.py": "b85fb9c4d96b2b37c2b2ff0a7e89eee55c84d296e617533a087d73bd83ebc7cb"
+  },
+  "strict_gate_pass": true,
+  "summary": {
+    "n_baseline_evidence_mutations": 14,
+    "n_baseline_fields_compared": 633,
+    "n_baseline_legal_controls": 8,
+    "n_baseline_numeric_probes": 10,
+    "n_baseline_runs_reconstructed": 28,
+    "n_baseline_strict_rejections": 32,
+    "n_legal_control_strict_accepts": 6,
+    "n_legal_control_target_accepts": 6,
+    "n_legal_controls": 6,
+    "n_new_mutations": 18,
+    "n_strict_rejections": 18,
+    "n_target_false_accepts": 12,
+    "n_target_rejections": 6,
+    "n_trusted_source_hashes": 6
+  },
+  "target": "X137",
+  "target_gate_pass": false
+}
