@@ -1,0 +1,318 @@
+{
+  "schema": "tensorlbm-fluid-weight-tensor-contract-v1",
+  "task_key": "theme-adapp-1230-1842-68",
+  "config": {
+    "shape": [
+      2,
+      3,
+      4
+    ],
+    "tau": 0.9,
+    "invalid_cases": 14,
+    "valid_cases": 10,
+    "fd_eps": 1e-06,
+    "fd_limit": 1e-06,
+    "expected_pre_fix_silent_accepts": 8
+  },
+  "invalid": [
+    {
+      "name": "direct_complex64",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must be a real floating-point tensor, got torch.complex64",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_complex128",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must be a real floating-point tensor, got torch.complex128",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_bool",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must be a real floating-point tensor, got torch.bool",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_int64",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must be a real floating-point tensor, got torch.int64",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_sparse_coo",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must be a dense strided tensor",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_wrong_z",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must have shape (2, 3, 4); got (1, 3, 4)",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_wrong_y",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must have shape (2, 3, 4); got (2, 1, 4)",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_wrong_x",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must have shape (2, 3, 4); got (2, 3, 1)",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_list",
+      "accepted": false,
+      "raised": "TypeError",
+      "message": "fluid weight must be a torch.Tensor, got list",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "direct_python_float",
+      "accepted": false,
+      "raised": "TypeError",
+      "message": "fluid weight must be a torch.Tensor, got float",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "soft_complex128",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must be a real floating-point tensor, got torch.complex128",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "soft_bool",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must be a real floating-point tensor, got torch.bool",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "soft_sparse_coo",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must be a dense strided tensor",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    },
+    {
+      "name": "soft_wrong_z",
+      "accepted": false,
+      "raised": "ValueError",
+      "message": "fluid weight must have shape (2, 3, 4); got (1, 3, 4)",
+      "controlled_rejection": true,
+      "warning_count": 0,
+      "output_sha256": null
+    }
+  ],
+  "valid": [
+    {
+      "name": "valid_f64",
+      "state_dtype": "float64",
+      "output_dtype": "float64",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "baseline_output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_f32",
+      "state_dtype": "float32",
+      "output_dtype": "float32",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "d055089e9cee18fa724d47e74ebb5fff1f966ac9b063d1e1286da7addf4ffb39",
+      "baseline_output_sha256": "d055089e9cee18fa724d47e74ebb5fff1f966ac9b063d1e1286da7addf4ffb39",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_f16_weight",
+      "state_dtype": "float64",
+      "output_dtype": "float64",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "baseline_output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_bf16_weight",
+      "state_dtype": "float64",
+      "output_dtype": "float64",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "baseline_output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_cross_f64_to_f32",
+      "state_dtype": "float32",
+      "output_dtype": "float32",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "d055089e9cee18fa724d47e74ebb5fff1f966ac9b063d1e1286da7addf4ffb39",
+      "baseline_output_sha256": "d055089e9cee18fa724d47e74ebb5fff1f966ac9b063d1e1286da7addf4ffb39",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_cross_f32_to_f64",
+      "state_dtype": "float64",
+      "output_dtype": "float64",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "baseline_output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_noncontig_f64",
+      "state_dtype": "float64",
+      "output_dtype": "float64",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "b0c56017f138c1b90f30e5e4142e3cf38b6d1c7b705be254fc7f5d0fcb79d97e",
+      "baseline_output_sha256": "b0c56017f138c1b90f30e5e4142e3cf38b6d1c7b705be254fc7f5d0fcb79d97e",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_noncontig_f32",
+      "state_dtype": "float64",
+      "output_dtype": "float64",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "b0c56017f138c1b90f30e5e4142e3cf38b6d1c7b705be254fc7f5d0fcb79d97e",
+      "baseline_output_sha256": "b0c56017f138c1b90f30e5e4142e3cf38b6d1c7b705be254fc7f5d0fcb79d97e",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_soft_f64",
+      "state_dtype": "float64",
+      "output_dtype": "float64",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "baseline_output_sha256": "16c160cb76bc9c04b125002bf48b0eb31f925e6f8e8fa708492d0ee25ca5275a",
+      "bitwise_equal_to_baseline": true
+    },
+    {
+      "name": "valid_soft_f32",
+      "state_dtype": "float32",
+      "output_dtype": "float32",
+      "output_shape": [
+        19,
+        2,
+        3,
+        4
+      ],
+      "finite": true,
+      "output_sha256": "d055089e9cee18fa724d47e74ebb5fff1f966ac9b063d1e1286da7addf4ffb39",
+      "baseline_output_sha256": "d055089e9cee18fa724d47e74ebb5fff1f966ac9b063d1e1286da7addf4ffb39",
+      "bitwise_equal_to_baseline": true
+    }
+  ],
+  "gradient": {
+    "fd_eps": 1e-06,
+    "limit": 1e-06,
+    "gradient_sha256": "52462bd02cc6340b4b1d9712b8e235664d91d934cf9fbcaef579a106f8230b9d",
+    "fd_sha256": "660e867221b94d20387f0de796a8606aba9fd28d7b50a4d716c4052cac2d3910",
+    "gradient_finite": true,
+    "fd_finite": true,
+    "max_abs_difference": 9.925298360968782e-10,
+    "relative_l2_error": 2.3680552557925707e-07,
+    "within_limit": true,
+    "baseline_gradient_sha256": "52462bd02cc6340b4b1d9712b8e235664d91d934cf9fbcaef579a106f8230b9d",
+    "bitwise_equal_to_baseline": true
+  },
+  "summary": {
+    "silent_accept_count": 0,
+    "silent_accept_names": [],
+    "controlled_rejection_count": 14,
+    "valid_bitwise_equal_count": 10,
+    "pre_fix_silent_accept_count": 8,
+    "pass": true
+  }
+}
