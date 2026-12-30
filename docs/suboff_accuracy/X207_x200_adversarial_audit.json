@@ -1,0 +1,492 @@
+{
+  "audit_commit": "dafb8e56717f1edb7a0e5f5331672a15c871ac9a",
+  "canonical_evidence": {
+    "path": "docs/suboff_accuracy/X200_bfl_observer_audit.json",
+    "recorded_source_commit": "aeba3976a918c251bd9131f4de6e3d11d42dd183",
+    "semantic_sha256": "fc623bb47ab592626647d41d0fc647de2c6375f85858f526ba588729b71a80b5"
+  },
+  "checks_not_run": [
+    "long-run stationarity",
+    "remote or GPU execution",
+    "grid convergence",
+    "experimental C_T accuracy",
+    "different-model independent review"
+  ],
+  "created_utc": "2026-12-30T16:13:27.468155+00:00",
+  "independence_limitations": [
+    "same executor and same geometry helpers as X200",
+    "production parity uses the public sparse BFL kernel but the same X200 micro-trajectory",
+    "no different-model review has been performed"
+  ],
+  "mutation_replay": {
+    "canonical_semantic_sha256": "fc623bb47ab592626647d41d0fc647de2c6375f85858f526ba588729b71a80b5",
+    "legal_controls": [
+      {
+        "description": "reorder top-level keys",
+        "id": "top_level_key_order",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "reorder one case dictionary",
+        "id": "nested_case_key_order",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "reorder one sample row",
+        "id": "sample_row_key_order",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "change only the volatile top-level timestamp",
+        "id": "top_level_created_utc",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "change only a volatile case timestamp",
+        "id": "case_created_utc",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "change JSON whitespace and indentation",
+        "id": "json_whitespace_roundtrip",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      }
+    ],
+    "mutations": [
+      {
+        "description": "change the recorded source commit",
+        "id": "source_commit",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change one raw sample step index",
+        "id": "sample_step",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:sample_steps",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change one raw pre-wall C_T",
+        "id": "prewall_C_T",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:sample:0:prewall_C_T",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change one raw post-wall C_T",
+        "id": "postwall_C_T",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:sample:0:postwall_C_T",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the force normalization denominator",
+        "id": "normalization_denominator",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:sample:0:prewall_C_T",
+          "cases:bfl:sample:0:postwall_C_T",
+          "cases:bfl:sample:1:prewall_C_T",
+          "cases:bfl:sample:1:postwall_C_T",
+          "cases:bfl:sample:2:prewall_C_T",
+          "cases:bfl:sample:2:postwall_C_T",
+          "cases:bfl:sample:3:prewall_C_T",
+          "cases:bfl:sample:3:postwall_C_T",
+          "cases:bfl:sample:4:prewall_C_T",
+          "cases:bfl:sample:4:postwall_C_T",
+          "cases:bfl:sample:5:prewall_C_T",
+          "cases:bfl:sample:5:postwall_C_T",
+          "cases:bfl:sample:6:prewall_C_T",
+          "cases:bfl:sample:6:postwall_C_T",
+          "cases:bfl:sample:7:prewall_C_T",
+          "cases:bfl:sample:7:postwall_C_T",
+          "cases:bfl:sample:8:prewall_C_T",
+          "cases:bfl:sample:8:postwall_C_T",
+          "cases:bfl:sample:9:prewall_C_T",
+          "cases:bfl:sample:9:postwall_C_T",
+          "cases:bfl:sample:10:prewall_C_T",
+          "cases:bfl:sample:10:postwall_C_T",
+          "cases:bfl:sample:11:prewall_C_T",
+          "cases:bfl:sample:11:postwall_C_T",
+          "cases:bfl:sample:12:prewall_C_T",
+          "cases:bfl:sample:12:postwall_C_T",
+          "cases:bfl:sample:13:prewall_C_T",
+          "cases:bfl:sample:13:postwall_C_T",
+          "cases:bfl:sample:14:prewall_C_T",
+          "cases:bfl:sample:14:postwall_C_T",
+          "cases:bfl:sample:15:prewall_C_T",
+          "cases:bfl:sample:15:postwall_C_T",
+          "cases:bfl:sample:16:prewall_C_T",
+          "cases:bfl:sample:16:postwall_C_T",
+          "cases:bfl:sample:17:prewall_C_T",
+          "cases:bfl:sample:17:postwall_C_T",
+          "cases:bfl:sample:18:prewall_C_T",
+          "cases:bfl:sample:18:postwall_C_T",
+          "cases:bfl:sample:19:prewall_C_T",
+          "cases:bfl:sample:19:postwall_C_T",
+          "cases:bfl:sample:20:prewall_C_T",
+          "cases:bfl:sample:20:postwall_C_T",
+          "cases:bfl:sample:21:prewall_C_T",
+          "cases:bfl:sample:21:postwall_C_T",
+          "cases:bfl:sample:22:prewall_C_T",
+          "cases:bfl:sample:22:postwall_C_T",
+          "cases:bfl:sample:23:prewall_C_T",
+          "cases:bfl:sample:23:postwall_C_T",
+          "cases:bfl:sample:24:prewall_C_T",
+          "cases:bfl:sample:24:postwall_C_T",
+          "cases:bfl:sample:25:prewall_C_T",
+          "cases:bfl:sample:25:postwall_C_T",
+          "cases:bfl:sample:26:prewall_C_T",
+          "cases:bfl:sample:26:postwall_C_T",
+          "cases:bfl:sample:27:prewall_C_T",
+          "cases:bfl:sample:27:postwall_C_T",
+          "cases:bfl:sample:28:prewall_C_T",
+          "cases:bfl:sample:28:postwall_C_T",
+          "cases:bfl:sample:29:prewall_C_T",
+          "cases:bfl:sample:29:postwall_C_T",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the normalization declaration",
+        "id": "normalization_text",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the mean post-minus-pre force summary",
+        "id": "mean_force_difference",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:identity:mean_post_minus_pre_Fx",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the mean BFL momentum summary",
+        "id": "mean_momentum_difference",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:identity:mean_independent_delta_P_BFL_x",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the positive-difference count",
+        "id": "positive_count",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:identity:positive_difference_steps",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the negative-difference count",
+        "id": "negative_count",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:identity:negative_difference_steps",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the zero-difference count",
+        "id": "zero_count",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:identity:zero_difference_steps",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "forge the stationarity mean",
+        "id": "stationarity_mean",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:stationarity:mean",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "forge the half-window drift",
+        "id": "stationarity_half_drift",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:stationarity:half_mean_drift_pct",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "forge the linear trend",
+        "id": "stationarity_trend",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "cases:bfl:stationarity:linear_trend_pct",
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the analytic wetted area",
+        "id": "analytic_area",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256"
+        ]
+      },
+      {
+        "description": "change the recorded runtime version",
+        "id": "environment_version",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256"
+        ]
+      }
+    ],
+    "old_canonical_errors": [],
+    "strict_canonical_errors": [],
+    "summary": {
+      "n_legal_controls": 6,
+      "n_mutations": 16,
+      "old_false_accepts": 16,
+      "old_legal_accepts": 6,
+      "strict_legal_accepts": 6,
+      "strict_rejections": 16
+    }
+  },
+  "parity": {
+    "L20": {
+      "L": 20.0,
+      "geometry": {
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 126.30594035397053,
+        "geometry_qualified": false,
+        "local_bfl_diagnostics": {
+          "boundary_link_count": 794,
+          "q_linear_fraction": 0.5340050377833753,
+          "q_max": 0.99951171875,
+          "q_mean": 0.5699816494804786,
+          "q_method": "analytic SUBOFF surface bisection",
+          "q_min": 0.00537109375
+        },
+        "voxel_cb_relative_difference_pct": 13.65856216081899,
+        "voxel_prismatic_coefficient": 0.9000621537515257
+      },
+      "link_comparison": {
+        "extra_examples": [],
+        "extra_in_local": 0,
+        "link_set_identical": true,
+        "local_link_count": 794,
+        "missing_examples": [],
+        "missing_in_local": 0,
+        "production_link_count": 794,
+        "q_mismatch_count": 0,
+        "q_mismatch_examples": [],
+        "symmetric_difference": 0
+      },
+      "parameters": {
+        "Ma": 0.1,
+        "Re": 1000.0,
+        "collision": "BGK",
+        "complete_flow_through_blocks": 0,
+        "dtype": "float32",
+        "flow_through_steps": 1039.2304845413262,
+        "lattice": "D3Q19",
+        "nx": 60,
+        "ny": 17,
+        "nz": 17,
+        "sample_count": 30,
+        "sample_window_fraction": 0.75,
+        "steps": 40,
+        "warmup_flowthroughs": 0.009622504486493764,
+        "warmup_steps": 10
+      },
+      "parity": {
+        "bitwise_identical_all_samples": false,
+        "compared_population_entries": 9883800,
+        "differing_population_entries": 2973,
+        "max_abs_C_T_difference": 1.3272381565030347e-07,
+        "max_abs_force_difference": 5.587935447692871e-08,
+        "max_abs_momentum_delta_difference": 5.587935447692871e-08,
+        "max_abs_population_difference": 7.450580596923828e-09,
+        "max_relative_population_difference_abs_floor_1e-6": 1.438144323628876e-07
+      },
+      "physical_C_T_claim": false,
+      "reference_note": "No experimental reference is used at Re=1000; parity is diagnostic only.",
+      "source_commit": "dafb8e56717f1edb7a0e5f5331672a15c871ac9a",
+      "source_sha256": {
+        "bfl_common": "5e127f3bd7c76310829f00afe39e82e5f6ca8a314f6ae77e41123b6cef897e8c",
+        "boundary_primitives": "6f3a1b3d38378a30fd1882816047bc77145a20c0abd081f192b1eaee1b7791e6",
+        "control_volume_force": "cf039c4f46a76947047aba124e5cd4ca12b8e00821891b9552c67fcad7bfae32",
+        "d3q19": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+        "force_convergence": "2ede0658dc537062f484c408618028445b895b4226b6bd3e4a63b67449483ca1",
+        "interpolated_bc_suboff": "41cdd0bf80b917c6910d2ca1400f492025dd375ba84ee8f902cd5f7612e8ae33",
+        "perf_solver": "f901e0312a2227701a481c8c00f61ccb1bae4607ae7abd6c39a186c8849c2997",
+        "suboff_cad": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+        "x200_audit_tool": "7344a1ae13171348fe968ac970c8d93d1bd5d043b738baf2d4d9a57a0b35383a",
+        "x207_audit_tool": "31966177a604a641842ffa536b055bfd220bc98d1b9d1c632216ed9d5c50501c"
+      },
+      "stationarity": {
+        "label": "未定常",
+        "reason": "micro-run has fewer than eight complete flow-through blocks",
+        "stationary": false
+      },
+      "wall_s": 1.6127331480383873
+    },
+    "L30": {
+      "L": 30.0,
+      "geometry": {
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 284.1883657964337,
+        "geometry_qualified": true,
+        "local_bfl_diagnostics": {
+          "boundary_link_count": 1530,
+          "q_linear_fraction": 0.4470588235294118,
+          "q_max": 0.99951171875,
+          "q_mean": 0.5054630055147059,
+          "q_method": "analytic SUBOFF surface bisection",
+          "q_min": 0.04931640625
+        },
+        "voxel_cb_relative_difference_pct": 0.7196013063745578,
+        "voxel_prismatic_coefficient": 0.7862014772548199
+      },
+      "link_comparison": {
+        "extra_examples": [],
+        "extra_in_local": 0,
+        "link_set_identical": true,
+        "local_link_count": 1530,
+        "missing_examples": [],
+        "missing_in_local": 0,
+        "production_link_count": 1530,
+        "q_mismatch_count": 0,
+        "q_mismatch_examples": [],
+        "symmetric_difference": 0
+      },
+      "parameters": {
+        "Ma": 0.1,
+        "Re": 1000.0,
+        "collision": "BGK",
+        "complete_flow_through_blocks": 0,
+        "dtype": "float32",
+        "flow_through_steps": 1558.8457268119894,
+        "lattice": "D3Q19",
+        "nx": 90,
+        "ny": 25,
+        "nz": 25,
+        "sample_count": 30,
+        "sample_window_fraction": 0.75,
+        "steps": 40,
+        "warmup_flowthroughs": 0.006415002990995842,
+        "warmup_steps": 10
+      },
+      "parity": {
+        "bitwise_identical_all_samples": false,
+        "compared_population_entries": 32062500,
+        "differing_population_entries": 7319,
+        "max_abs_C_T_difference": 1.219092825232417e-07,
+        "max_abs_force_difference": 6.332993507385254e-08,
+        "max_abs_momentum_delta_difference": 6.332993507385254e-08,
+        "max_abs_population_difference": 7.450580596923828e-09,
+        "max_relative_population_difference_abs_floor_1e-6": 1.436116718878111e-07
+      },
+      "physical_C_T_claim": false,
+      "reference_note": "No experimental reference is used at Re=1000; parity is diagnostic only.",
+      "source_commit": "dafb8e56717f1edb7a0e5f5331672a15c871ac9a",
+      "source_sha256": {
+        "bfl_common": "5e127f3bd7c76310829f00afe39e82e5f6ca8a314f6ae77e41123b6cef897e8c",
+        "boundary_primitives": "6f3a1b3d38378a30fd1882816047bc77145a20c0abd081f192b1eaee1b7791e6",
+        "control_volume_force": "cf039c4f46a76947047aba124e5cd4ca12b8e00821891b9552c67fcad7bfae32",
+        "d3q19": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+        "force_convergence": "2ede0658dc537062f484c408618028445b895b4226b6bd3e4a63b67449483ca1",
+        "interpolated_bc_suboff": "41cdd0bf80b917c6910d2ca1400f492025dd375ba84ee8f902cd5f7612e8ae33",
+        "perf_solver": "f901e0312a2227701a481c8c00f61ccb1bae4607ae7abd6c39a186c8849c2997",
+        "suboff_cad": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+        "x200_audit_tool": "7344a1ae13171348fe968ac970c8d93d1bd5d043b738baf2d4d9a57a0b35383a",
+        "x207_audit_tool": "31966177a604a641842ffa536b055bfd220bc98d1b9d1c632216ed9d5c50501c"
+      },
+      "stationarity": {
+        "label": "未定常",
+        "reason": "micro-run has fewer than eight complete flow-through blocks",
+        "stationary": false
+      },
+      "wall_s": 3.0671105794608593
+    }
+  },
+  "parity_summary": {
+    "bitwise_identical": false,
+    "link_sets_identical": true,
+    "max_abs_force_difference": 6.332993507385254e-08,
+    "max_abs_population_difference": 7.450580596923828e-09,
+    "max_relative_population_difference_abs_floor_1e-6": 1.438144323628876e-07,
+    "within_preregistered_tolerance": true
+  },
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "parity_wall_s": 4.679843727499247,
+    "remote_jobs": 0
+  },
+  "schema": "suboff-x207-x200-adversarial-audit/v1",
+  "scope": "local micro-state parity and static evidence mutation replay; no experimental accuracy claim",
+  "target_commit": "ea63d44a990bc9130ea22d8749856ea251ce30a8"
+}
