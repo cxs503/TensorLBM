@@ -1,0 +1,17 @@
+# All commands run from the repository root.
+
+python3 -m py_compile tools/theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py
+# exit 0
+
+python3 tools/theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py --check
+# exit 0
+# {"verdict": "PASS", "legacy_false_accepts": 16, "strict_rejects": 16, "strict_control_accepts": 4, ...}
+
+PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py
+# exit 0: 45 passed, 1 warning
+
+PYTHONPATH=$PWD/src pytest -q tests/test_theme_siteadapt_1229_1733_34_t08_audit.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_evidence.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_gate.py tests/test_theme_siteadapt_1229_2348_22_t08_config.py tests/test_theme_siteadapt_t08_micro.py
+# exit 0: 163 passed, 1 warning
+
+python3 tools/theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py --baseline docs/evidence/theme_siteadapt_t08/micro.json --candidate docs/evidence/theme_siteadapt_t08/micro.json
+# exit 0: PASS, compared 12, regressed 0
