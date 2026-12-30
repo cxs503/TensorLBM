@@ -1,0 +1,4 @@
+$ python3 -m ruff check src/tensorlbm/diff3d.py benchmarks/gap_difflbm_3d_cost/run.py benchmarks/theme_adapp_1229_2219_60_peak_memory.py tests/test_theme_adapp_1229_2219_60_peak_memory.py
+All checks passed!
+
+exit_code=0

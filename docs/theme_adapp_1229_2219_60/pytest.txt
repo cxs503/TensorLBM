@@ -1,0 +1,8 @@
+$ PYTHONPATH=src python3 -m pytest tests/test_theme_adapp_1229_2219_60_peak_memory.py tests/test_diff3d_checkpoint_gradient.py tests/test_theme_adapp_1229_1748_49_checkpoint_accounting.py tests/test_diff3d_envelope.py tests/test_solver3d.py -q --disable-warnings
+........................................................................ [ 98%]
+.                                                                        [100%]
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+73 passed, 1 warning in 71.33s (0:01:11)
+
+exit_code=0

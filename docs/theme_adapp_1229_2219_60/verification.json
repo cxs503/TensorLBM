@@ -1,0 +1,66 @@
+{
+  "benchmark": {
+    "cases": 20,
+    "max_gradient_relative_error": 0.0,
+    "new_model_covers": 20,
+    "old_model_underestimates": 20,
+    "status": "PASS",
+    "step_growth_ratio": 1.205123987854251
+  },
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 -m pytest tests/test_theme_adapp_1229_2219_60_peak_memory.py tests/test_diff3d_checkpoint_gradient.py tests/test_theme_adapp_1229_1748_49_checkpoint_accounting.py tests/test_diff3d_envelope.py tests/test_solver3d.py -q --disable-warnings",
+      "exit_code": 0,
+      "log": "pytest.txt"
+    },
+    {
+      "command": "PYTHONPATH=src python3 benchmarks/theme_adapp_1229_2219_60_peak_memory.py --output-dir docs/theme_adapp_1229_2219_60 --check",
+      "exit_code": 0,
+      "log": "benchmark_check.txt"
+    },
+    {
+      "command": "python3 -m ruff check src/tensorlbm/diff3d.py benchmarks/gap_difflbm_3d_cost/run.py benchmarks/theme_adapp_1229_2219_60_peak_memory.py tests/test_theme_adapp_1229_2219_60_peak_memory.py",
+      "exit_code": 0,
+      "log": "ruff.txt"
+    }
+  ],
+  "disposition": "pending independent review",
+  "not_run": [
+    "accelerator memory measurement",
+    "production-scale resident-memory measurement"
+  ],
+  "pytest": {
+    "failed": 0,
+    "passed": 73,
+    "seconds": 71.33,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "result_summary": {
+    "cases": 20,
+    "max_gradient_relative_error": 0.0,
+    "max_old_underestimate_factor": 9.687828947368422,
+    "max_value_relative_error": 0.0,
+    "min_new_model_margin_states": 1.26377467105263,
+    "new_model_covers": 20,
+    "old_model_underestimates": 20
+  },
+  "ruff": {
+    "exit_code": 0,
+    "summary": "All checks passed!"
+  },
+  "schema": "tensorlbm-checkpoint-peak-memory-verification-v1",
+  "sha256": {
+    "benchmarks/gap_difflbm_3d_cost/run.py": "7b372ad4a83cab587e84ccbf0f30857490709bcc2e6f8b85b1406798a78218a1",
+    "benchmarks/theme_adapp_1229_2219_60_peak_memory.py": "b71b46b6d81cc9908d86d901a9f2bd36d6ed237a503e8e991fbac13842e265e3",
+    "docs/theme_adapp_1229_2219_60/PLAN.md": "0e4b5b9927975bcaf9bb3fea84e7cbcc2fc3960a309560e56fe49fd08fa285bd",
+    "docs/theme_adapp_1229_2219_60/REPORT.md": "c1d259e50641022b0795adba88bd04b1620a345f7c768b7f0081dd84e6868c85",
+    "docs/theme_adapp_1229_2219_60/results.json": "ce8caf6ebc1fe6f8a9ded30590e6dbf1d055bf8d8d0312aa498b3491f44c5ee7",
+    "src/tensorlbm/diff3d.py": "84826559937e64e8196b871ebba59a3ee7101b4cc1fe10ef385695bafef20764",
+    "tests/test_theme_adapp_1229_2219_60_peak_memory.py": "5a3dace48fbe3f29ecbf23edaaa6b8b6d135cf32d98e8f555a00ef6c0bc1ad4c"
+  },
+  "site_gate": {
+    "files_scanned": 13,
+    "files_with_findings": 0
+  }
+}
