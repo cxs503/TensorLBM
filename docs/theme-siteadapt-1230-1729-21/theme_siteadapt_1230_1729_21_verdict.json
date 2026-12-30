@@ -1,0 +1,30 @@
+{
+  "schema_version": "tensorlbm.siteadapt.t08.cumulative_strict.v1",
+  "kind": "t08_cumulative_strict_verdict",
+  "status": "PASS",
+  "mutation_total": 16,
+  "preceding_strict_false_accepts": 16,
+  "cumulative_rejects": 16,
+  "control_total": 4,
+  "cumulative_control_accepts": 4,
+  "canonical_status": "ACCEPT",
+  "sources": {
+    "archive": {
+      "path": "docs/evidence/theme_siteadapt_t08/micro.json",
+      "sha256": "594243b5f9d3b03500c4cfc1c4e8a69549ecf50eed8aef381e56a4d6c1d5fcfe"
+    },
+    "preceding_strict_gate": {
+      "path": "tools/theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py",
+      "sha256": "043c355c23a7fb33fc4561944b4cd85715e0f37fc602ea239fcf9e58af2f60d8"
+    },
+    "semantic_audit": {
+      "path": "tools/theme_siteadapt_1229_1733_34_t08_audit.py",
+      "sha256": "06c485c13056f45244f8f877b756fc0ca5ebb61bc8bc5edb97671258b6afe637"
+    },
+    "cumulative_gate": {
+      "path": "tools/theme_siteadapt_1230_1729_21_t08_cumulative_strict_gate.py",
+      "sha256": "b490a6848bce2c8374e7f99344efe62f9e55e20efb062af6ad6c6cbba0738b82"
+    }
+  },
+  "disposition": "pending independent review"
+}
