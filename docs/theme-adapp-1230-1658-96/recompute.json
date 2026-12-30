@@ -1,0 +1,108 @@
+{
+  "schema": "tensorlbm.adapp.mrt-cumulant-first-order-audit/v1/recompute",
+  "max_abs_diff": 0.0,
+  "rows": [
+    {
+      "metric": "forward_gradient_parity.mrt_periodic.grad_tau_rel",
+      "stored": 0.0,
+      "recomputed": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "forward_gradient_parity.cumulant_periodic.grad_tau_rel",
+      "stored": 0.0,
+      "recomputed": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "forward_gradient_parity.mrt_mask.grad_tau_rel",
+      "stored": 0.0,
+      "recomputed": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "forward_gradient_parity.cumulant_mask.grad_tau_rel",
+      "stored": 0.0,
+      "recomputed": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[0].rel_h1e-04",
+      "stored": 1.5012601880567123e-08,
+      "recomputed": 1.5012601880567123e-08,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[0].rel_h1e-05",
+      "stored": 6.378798039608757e-10,
+      "recomputed": 6.378798039608757e-10,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[1].rel_h1e-04",
+      "stored": 9.669526294914106e-11,
+      "recomputed": 9.669526294914106e-11,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[1].rel_h1e-05",
+      "stored": 8.318743459916246e-09,
+      "recomputed": 8.318743459916246e-09,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[2].rel_h1e-04",
+      "stored": 4.5003248412228245e-09,
+      "recomputed": 4.5003248412228245e-09,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[2].rel_h1e-05",
+      "stored": 3.7217950527491313e-10,
+      "recomputed": 3.7217950527491313e-10,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[3].rel_h1e-04",
+      "stored": 2.701389288320689e-10,
+      "recomputed": 2.701389288320689e-10,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[3].rel_h1e-05",
+      "stored": 1.944814251610894e-09,
+      "recomputed": 1.944814251610894e-09,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[4].rel_h1e-04",
+      "stored": 1.6682451103762963e-12,
+      "recomputed": 1.6682451103762963e-12,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "ad_vs_fd[4].rel_h1e-05",
+      "stored": 5.5526395630568945e-11,
+      "recomputed": 5.5526395630568945e-11,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "rate_gradient_parity_vs_eager.mrt.s_e.rel",
+      "stored": 0.0,
+      "recomputed": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "rate_gradient_parity_vs_eager.cumulant.omega_b.rel",
+      "stored": 0.0,
+      "recomputed": 0.0,
+      "abs_diff": 0.0
+    },
+    {
+      "metric": "rate_gradient_parity_vs_eager.cumulant.omega_even.rel",
+      "stored": 0.0,
+      "recomputed": 0.0,
+      "abs_diff": 0.0
+    }
+  ]
+}

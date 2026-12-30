@@ -1,0 +1,476 @@
+{
+  "schema": "suboff-acc/x213-x210-residual-audit/v1",
+  "lane": "X213",
+  "target": "X210 stationarity input contract residual audit",
+  "target_commit": "cef72cc386bc1776591226d97ddaa81d1729ceb2",
+  "prereg_created_at": "2026-12-30T16:59:03.762440+00:00",
+  "source_sha256": {
+    "tools/suboff_accuracy/x213_x210_residual_audit.py": "f3d2547eb7a9cee3a8427d4213c297520c7577a06012a1a6425d552e2cd67009",
+    "tools/suboff_accuracy/x213_test_x210_residual_audit.py": "f1af93c3853653564da146034b28ee11b8267433d5a26fff317c4886ccc63f8b",
+    "docs/suboff_accuracy/X213_prereg.json": "80dd0f6e8d48ee12f01f6c6cc47eee170faf3d89df3f1ede1539646c167d59f0",
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": "3b19edf656c388386b1f2181736bd10445300884989f13389d24c0d62934b061",
+    "tools/suboff_accuracy/x210_test_stationarity_input_audit.py": "05182ffb404a638d11fdc51c4fd229ccdd40176d7984fbe91243a928630d2905",
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": "4832ff36de4d3ce351b32b42d6fbf02d92a57da6bfbb7c1ff45c7096beba6983",
+    "tools/suboff_accuracy/x201_test_x06_stationarity_fix.py": "90a748660c7d6ee93a662d3102bd351fa342492493b58e159f411073a5e39a5c",
+    "tools/suboff_accuracy/x06_stationarity.py": "ff905f950256cf91712af4708441446190bcc8ada7524b29fff3147fdbd774eb",
+    "tools/suboff_accuracy/x53_stationarity_audit.py": "14e47e063e0a31e26fda9f8fcd8f5e5cff53f9cc68d96f84fc1027e162af8e6f",
+    "docs/suboff_accuracy/X210_x201_stationarity_input_audit.json": "0a8022ea3610b58b88b90cba9f168a6945dc4300d38714cb924d3570b35f0f72",
+    "docs/suboff_accuracy/X210_x201_stationarity_input_audit.md": "c24e317123e66ecf64a3ee7f8309318b9f943e9545208a49e426434d6d5d12ca"
+  },
+  "dependency_sha256": {
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": "3b19edf656c388386b1f2181736bd10445300884989f13389d24c0d62934b061",
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": "4832ff36de4d3ce351b32b42d6fbf02d92a57da6bfbb7c1ff45c7096beba6983",
+    "tools/suboff_accuracy/x06_stationarity.py": "ff905f950256cf91712af4708441446190bcc8ada7524b29fff3147fdbd774eb",
+    "tools/suboff_accuracy/x53_stationarity_audit.py": "14e47e063e0a31e26fda9f8fcd8f5e5cff53f9cc68d96f84fc1027e162af8e6f"
+  },
+  "base_case": {
+    "description": "independent deterministic low-noise positive C_T control",
+    "total_steps": 3000,
+    "warmup_steps": 600,
+    "flow_through_time": 100.0,
+    "dt": 0.5,
+    "series_sha256_le_f64": "a3535b1f0133156f69ada4ae90718048089c6c58cd06361cfb9c248d2b32ca3b"
+  },
+  "summary": {
+    "n_mutations": 12,
+    "x210_false_accepts": 12,
+    "x213_strict_rejections": 12,
+    "n_canonical_cases": 6,
+    "canonical_mismatches": 0,
+    "n_legal_stricter_controls": 5,
+    "legal_controls_accepted": 5,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "mutations": [
+    {
+      "name": "bool_series",
+      "category": "non_floating_dtype",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must have a real floating dtype",
+        "warnings": []
+      }
+    },
+    {
+      "name": "complex_series",
+      "category": "non_real_dtype",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0011,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": [
+          {
+            "type": "ComplexWarning",
+            "message": "Casting complex values to real discards the imaginary part"
+          }
+        ]
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must have a real floating dtype",
+        "warnings": []
+      }
+    },
+    {
+      "name": "string_series",
+      "category": "non_numeric_dtype",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0011,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must have a real floating dtype",
+        "warnings": []
+      }
+    },
+    {
+      "name": "zero_series",
+      "category": "non_positive_ct",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must contain only strictly positive C_T values",
+        "warnings": []
+      }
+    },
+    {
+      "name": "negative_series",
+      "category": "non_positive_ct",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0011,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must contain only strictly positive C_T values",
+        "warnings": []
+      }
+    },
+    {
+      "name": "masked_series",
+      "category": "masked_semantics",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0011,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must not be a masked array",
+        "warnings": []
+      }
+    },
+    {
+      "name": "object_series",
+      "category": "non_numeric_dtype",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0011,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must have a real floating dtype",
+        "warnings": []
+      }
+    },
+    {
+      "name": "datetime_series",
+      "category": "non_numeric_dtype",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must have a real floating dtype",
+        "warnings": []
+      }
+    },
+    {
+      "name": "negative_zero_series",
+      "category": "non_positive_ct",
+      "overrides": {},
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0,
+        "flow_through": 15.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "ct_series must contain only strictly positive C_T values",
+        "warnings": []
+      }
+    },
+    {
+      "name": "substep_ftt",
+      "category": "timing_domain",
+      "overrides": {
+        "flow_through_time": 0.1,
+        "dt": 0.5
+      },
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 2400,
+        "ci95_pct": 0.0024,
+        "flow_through": 15000.0,
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "flow_through_time/dt must be finite and at least one lattice step",
+        "warnings": []
+      }
+    },
+    {
+      "name": "overflow_ftt",
+      "category": "derived_overflow",
+      "overrides": {
+        "flow_through_time": 1e-308,
+        "dt": 1.0
+      },
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 2400,
+        "ci95_pct": 0.0024,
+        "flow_through": "Infinity",
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "flow_through_time/dt must be finite and at least one lattice step",
+        "warnings": []
+      }
+    },
+    {
+      "name": "overflow_dt",
+      "category": "derived_overflow",
+      "overrides": {
+        "flow_through_time": 1e+306,
+        "dt": 1e+306
+      },
+      "x210": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 2400,
+        "ci95_pct": 0.0024,
+        "flow_through": "Infinity",
+        "note": "All criteria met",
+        "warnings": []
+      },
+      "x213": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "derived flow-through must be finite",
+        "warnings": []
+      }
+    }
+  ],
+  "canonical_regression": [
+    {
+      "name": "zero_ftt_blocks_equal_block_fallback",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "x210_stationary": false,
+      "x213_stationary": false,
+      "x53_stationary": false,
+      "x213_ci95_pct": null,
+      "x213_n_blocks": 0
+    },
+    {
+      "name": "sample_window_below_20pct",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "x210_stationary": false,
+      "x213_stationary": false,
+      "x53_stationary": false,
+      "x213_ci95_pct": null,
+      "x213_n_blocks": 0
+    },
+    {
+      "name": "nonunit_dt_ftt_block_aliasing",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "x210_stationary": false,
+      "x213_stationary": false,
+      "x53_stationary": false,
+      "x213_ci95_pct": 2.7517,
+      "x213_n_blocks": 16
+    },
+    {
+      "name": "stationary_positive_control",
+      "expected_stationary": true,
+      "x06_stationary": true,
+      "x210_stationary": true,
+      "x213_stationary": true,
+      "x53_stationary": true,
+      "x213_ci95_pct": 0.0013,
+      "x213_n_blocks": 18
+    },
+    {
+      "name": "nonstationary_ramp",
+      "expected_stationary": false,
+      "x06_stationary": false,
+      "x210_stationary": false,
+      "x213_stationary": false,
+      "x53_stationary": false,
+      "x213_ci95_pct": 17.7069,
+      "x213_n_blocks": 18
+    },
+    {
+      "name": "nonstationary_oscillation",
+      "expected_stationary": false,
+      "x06_stationary": false,
+      "x210_stationary": false,
+      "x213_stationary": false,
+      "x53_stationary": false,
+      "x213_ci95_pct": 1.8131,
+      "x213_n_blocks": 18
+    }
+  ],
+  "legal_stricter_controls": [
+    {
+      "overrides": {
+        "min_blocks": 9
+      },
+      "stationary": true,
+      "ci95_pct": 0.0014,
+      "n_blocks": 12
+    },
+    {
+      "overrides": {
+        "min_window_fraction": 0.3
+      },
+      "stationary": true,
+      "ci95_pct": 0.0014,
+      "n_blocks": 12
+    },
+    {
+      "overrides": {
+        "ci_threshold_pct": 0.5
+      },
+      "stationary": true,
+      "ci95_pct": 0.0014,
+      "n_blocks": 12
+    },
+    {
+      "overrides": {
+        "half_window_diff_threshold_pct": 1.0
+      },
+      "stationary": true,
+      "ci95_pct": 0.0014,
+      "n_blocks": 12
+    },
+    {
+      "overrides": {
+        "trend_threshold_pct": 0.5
+      },
+      "stationary": true,
+      "ci95_pct": 0.0014,
+      "n_blocks": 12
+    }
+  ],
+  "source_integrity": {
+    "x210_report_binds_own_tool": false,
+    "x210_check_rc_after_self_drift": 0,
+    "x210_check_accepts_self_drift": true,
+    "new_2d_input_stationary_after_drift": true,
+    "x213_report_binds_own_tool": true,
+    "x213_self_hash_changed": true,
+    "x213_check_rejects_self_drift": true
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "title": "X210 silently coerces non-floating and non-real series to float64",
+      "evidence": "bool, complex, string, object, and datetime series all returned stationary=True; complex input additionally emitted ComplexWarning.",
+      "affected_scope": "Any archived force history with ambiguous dtype semantics.",
+      "remediation": "Require an unmasked real floating dtype before conversion; reject bool, complex, object, string, datetime, and timedelta arrays."
+    },
+    {
+      "id": "F2",
+      "severity": "HIGH",
+      "title": "X210 accepts zero, negative, and negative-zero C_T series as stationary",
+      "evidence": "zero_series, negative_series, and negative_zero_series returned stationary=True with CI95=0.0%.",
+      "affected_scope": "Malformed resistance histories can satisfy every statistical criterion.",
+      "remediation": "Require every sampled C_T value to be finite and strictly positive before stationarity analysis."
+    },
+    {
+      "id": "F3",
+      "severity": "HIGH",
+      "title": "X210 drops masked-array semantics without rejection",
+      "evidence": "masked_series returned stationary=True because np.asarray discarded the mask.",
+      "affected_scope": "Missing or invalid samples can be hidden while the underlying buffer is analyzed.",
+      "remediation": "Reject masked arrays explicitly rather than silently stripping their mask."
+    },
+    {
+      "id": "F4",
+      "severity": "HIGH",
+      "title": "X210 accepts sub-step FTT timing and infinite derived flow-through",
+      "evidence": "substep_ftt produced 2400 one-step blocks; overflow_ftt and overflow_dt returned stationary=True with flow_through=Infinity.",
+      "affected_scope": "Invalid timing metadata can alias blocks and invalidate the frozen stationarity account.",
+      "remediation": "Require finite flow_through_time/dt >= 1, finite 2*flow_through_time, and finite derived flow-through before delegation."
+    },
+    {
+      "id": "F5",
+      "severity": "MEDIUM",
+      "title": "X210 evidence does not bind the X210 tool itself",
+      "evidence": "A temporary self-edit that newly accepts 2-D column input left X210 --check at rc=0 and the new input stationary=True.",
+      "affected_scope": "Behavior-changing edits outside the existing mutation campaign are not detected by the evidence check.",
+      "remediation": "Include the audit tool and all runtime dependencies in source_sha256; X213 implements this and rejects its own source drift."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step or physical C_T computation.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model independent review.",
+    "No concurrency, persistence, permission, retry, or rollback behavior; this is a pure numerical gate."
+  ],
+  "independence_limitations": [
+    "The audit was executed by the same worker family as the target implementation.",
+    "The six-case regression reuses X201 fixtures; the twelve residual mutations use an independently constructed base series.",
+    "X53 is a same-repository reference implementation, not an external standard.",
+    "The source-drift probe is a temporary-copy reproduction and does not modify the repository."
+  ],
+  "overstated_claims": [
+    "X210 selfcheck_pass establishes only its committed fixtures and mutation campaign; it does not establish a complete malformed-input contract.",
+    "No engineering-acceptance, physical stationarity, or experimental-accuracy claim is made by this audit."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X210_BEFORE_GENERAL_REUSE"
+}

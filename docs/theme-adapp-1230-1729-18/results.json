@@ -1,0 +1,70 @@
+{
+  "invalid": {
+    "nested": {
+      "collision_guard": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a dense strided tensor"
+      },
+      "is_nested": true,
+      "layout": "torch.strided",
+      "natural": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a dense strided tensor"
+      }
+    },
+    "sparse_coo": {
+      "collision_guard": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a dense strided tensor"
+      },
+      "is_nested": false,
+      "layout": "torch.sparse_coo",
+      "natural": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a dense strided tensor"
+      }
+    },
+    "sparse_csr": {
+      "collision_guard": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a dense strided tensor"
+      },
+      "is_nested": false,
+      "layout": "torch.sparse_csr",
+      "natural": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a dense strided tensor"
+      }
+    }
+  },
+  "schema": 1,
+  "summary": {
+    "fixed_contract_ok": true,
+    "invalid_cases": 3,
+    "natural_runtime_error_leaks": 0,
+    "natural_value_error_rejections": 3,
+    "pre_collision_value_error_rejections": 3,
+    "valid_hashes_match_baseline": true,
+    "valid_mask_equals_weight_bitwise": true
+  },
+  "valid_mask_hashes": {
+    "forward": "5e9846492531ef4ef37899e0019c50cc6d137ef40e458f2a29a1e0c2dd1ba5d4",
+    "hvp_f": "8981cbb41980b33cada1dce678d9f521074ed2cc8c31da2a5f3931505b358a03",
+    "probe": "198b325d6e99022839813454541993db536b3a3b80d8689d11d14931fc882987",
+    "vjp_f": "7da818e8bacbf46434f0f30c23d9e56ed612702f6ebc8016a983847a3f51706e",
+    "vjp_tau": "28dbdad7e85dea37c53b13466030d9bc2b3cf588f1e93cff81a3d71f84228912"
+  },
+  "valid_weight_hashes": {
+    "forward": "5e9846492531ef4ef37899e0019c50cc6d137ef40e458f2a29a1e0c2dd1ba5d4",
+    "hvp_f": "8981cbb41980b33cada1dce678d9f521074ed2cc8c31da2a5f3931505b358a03",
+    "probe": "198b325d6e99022839813454541993db536b3a3b80d8689d11d14931fc882987",
+    "vjp_f": "7da818e8bacbf46434f0f30c23d9e56ed612702f6ebc8016a983847a3f51706e",
+    "vjp_tau": "28dbdad7e85dea37c53b13466030d9bc2b3cf588f1e93cff81a3d71f84228912"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "benchmarks/theme-siteadapt-1230-1724-12_t07_residual_audit.py": [],
+  "benchmarks/theme-siteadapt-1230-1724-12_history/benchmark_case.json": [],
+  "tests/test_theme-siteadapt-1230-1724-12_t07_residual_audit.py": [],
+  "docs/evidence/theme-siteadapt-1230-1724-12/README.md": [],
+  "docs/evidence/theme-siteadapt-1230-1724-12/recomputed_baseline.json": [],
+  "docs/evidence/theme-siteadapt-1230-1724-12/results.json": [],
+  "docs/evidence/theme-siteadapt-1230-1724-12/mutation_report.json": [],
+  "docs/evidence/theme-siteadapt-1230-1724-12/validation.json": [],
+  "docs/evidence/theme-siteadapt-1230-1724-12/site_gate.json": []
+}

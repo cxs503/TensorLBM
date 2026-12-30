@@ -1,0 +1,275 @@
+{
+  "archived_solver_runs": {
+    "S0-A1-G0.json": {
+      "Ct_cv": 0.11180782894106057,
+      "ct_reference": 0.003667,
+      "recorded_reference_error_pct_reproduces": true,
+      "reference_error_pct": 2949.0272413706184
+    },
+    "S0-A1.json": {
+      "Ct_cv": 0.07815020425913304,
+      "ct_reference": 0.003667,
+      "recorded_reference_error_pct_reproduces": true,
+      "reference_error_pct": 2031.1754638432787
+    },
+    "S0-A3.json": {
+      "Ct_cv": 0.07492496150260548,
+      "ct_reference": 0.003667,
+      "recorded_reference_error_pct_reproduces": true,
+      "reference_error_pct": 1943.2222934989222
+    },
+    "S0-A5.json": {
+      "Ct_cv": 0.035875263147258175,
+      "ct_reference": 0.003667,
+      "recorded_reference_error_pct_reproduces": false,
+      "reference_error_pct": 2506.030465213586
+    }
+  },
+  "driver_arms": {
+    "after": {
+      "S0-A1": {
+        "anchor": "A1",
+        "bias_pct_vs_table14": 0.0,
+        "ct_reference": 0.0031420662705313055,
+        "hull_type": "BARE_HULL",
+        "independent_table14_ct": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "rel_diff_vs_table14": 0.0,
+        "steps": 1,
+        "warmup_steps": 0
+      },
+      "S0-A3": {
+        "anchor": "A3",
+        "bias_pct_vs_table14": 0.0,
+        "ct_reference": 0.002991973287928694,
+        "hull_type": "BARE_HULL",
+        "independent_table14_ct": 0.002991973287928694,
+        "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "rel_diff_vs_table14": 0.0,
+        "steps": 1,
+        "warmup_steps": 0
+      },
+      "S0-A5": {
+        "anchor": "A5",
+        "bias_pct_vs_table14": 0.0,
+        "ct_reference": 0.002839277854784622,
+        "hull_type": "BARE_HULL",
+        "independent_table14_ct": 0.002839277854784622,
+        "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "rel_diff_vs_table14": 0.0,
+        "steps": 1,
+        "warmup_steps": 0
+      }
+    },
+    "before": {
+      "S0-A1": {
+        "anchor": "A1",
+        "bias_pct_vs_table14": 16.70664092581126,
+        "ct_reference": 0.003667,
+        "hull_type": "BARE_HULL",
+        "independent_table14_ct": 0.0031420662705313055,
+        "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+        "rel_diff_vs_table14": 0.1670664092581126,
+        "steps": 1,
+        "warmup_steps": 0
+      },
+      "S0-A3": {
+        "anchor": "A3",
+        "bias_pct_vs_table14": 22.561254634015086,
+        "ct_reference": 0.003667,
+        "hull_type": "BARE_HULL",
+        "independent_table14_ct": 0.002991973287928694,
+        "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+        "rel_diff_vs_table14": 0.22561254634015085,
+        "steps": 1,
+        "warmup_steps": 0
+      },
+      "S0-A5": {
+        "anchor": "A5",
+        "bias_pct_vs_table14": 29.152558768439608,
+        "ct_reference": 0.003667,
+        "hull_type": "BARE_HULL",
+        "independent_table14_ct": 0.002839277854784622,
+        "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+        "rel_diff_vs_table14": 0.29152558768439607,
+        "steps": 1,
+        "warmup_steps": 0
+      }
+    },
+    "prefix_driver_commit": "247954a4cf4217d68f9724ee556dd3d5d3223906",
+    "primary_ref_ct_table14": 0.0031420662705313055
+  },
+  "lane": "X224",
+  "micro_smoke": {
+    "ct_reference": 0.0031420662705313055,
+    "ct_reference_matches_injected": true,
+    "n_series_samples": 2,
+    "reference_error_pct": 15836.560821376097,
+    "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+    "reference_source_matches_injected": true,
+    "shape_zyx": [
+      24,
+      24,
+      48
+    ],
+    "steps": 3,
+    "wall_s": 0.7150635719299316
+  },
+  "reference_normalization": "C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2); rho and WSA read from refs_lock, V and RT from Table 14 configuration 1",
+  "results_json_reference": {
+    "S0-A1": {
+      "CT_ref_S0": 0.0031420662705313055,
+      "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+      "anchor": "A1"
+    },
+    "S0-A1-G0": {
+      "CT_ref_S0": 0.0031420662705313055,
+      "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+      "anchor": "A1"
+    },
+    "S0-A3": {
+      "CT_ref_S0": 0.002991973287928694,
+      "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+      "anchor": "A3"
+    },
+    "S0-A5": {
+      "CT_ref_S0": 0.002839277854784622,
+      "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+      "anchor": "A5"
+    }
+  },
+  "schema": "tensorlbm.suboff_accuracy.x224-aff1-reference-binding/v1",
+  "summary": {
+    "aff1_a1_reference_ct": 0.0031420662705313055,
+    "aff8_default_bias_pct_at_a1": 0.0,
+    "after_all_exact_table14_1e15": true,
+    "anchor_count": 3,
+    "archived_runs_aff8_default": 4,
+    "archived_runs_total": 4,
+    "before_aff8_bias_pct": {
+      "S0-A1": 16.706641,
+      "S0-A3": 22.561255,
+      "S0-A5": 29.152559
+    },
+    "before_all_aff8_default": true,
+    "micro_smoke_ok": true,
+    "results_json_crosscheck_max_rel_diff": 0.0,
+    "validation_matrix_matches": 11,
+    "validation_matrix_total": 11
+  },
+  "table14_configuration1": {
+    "A1": {
+      "configuration": 1,
+      "ct_reference": 0.0031420662705313055,
+      "resistance_n": 87.4,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+      "speed_kn": 5.92,
+      "speed_mps": 3.04550848
+    },
+    "A3": {
+      "configuration": 1,
+      "ct_reference": 0.002991973287928694,
+      "resistance_n": 332.9,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+      "speed_kn": 11.84,
+      "speed_mps": 6.09101696
+    },
+    "A5": {
+      "configuration": 1,
+      "ct_reference": 0.002839277854784622,
+      "resistance_n": 576.9,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+      "speed_kn": 16.0,
+      "speed_mps": 8.231104
+    }
+  },
+  "table14_vs_results_json": {
+    "S0-A1": {
+      "independent_table14_ct": 0.0031420662705313055,
+      "rel_diff": 0.0,
+      "results_json_CT_ref_S0": 0.0031420662705313055
+    },
+    "S0-A3": {
+      "independent_table14_ct": 0.002991973287928694,
+      "rel_diff": 0.0,
+      "results_json_CT_ref_S0": 0.002991973287928694
+    },
+    "S0-A5": {
+      "independent_table14_ct": 0.002839277854784622,
+      "rel_diff": 0.0,
+      "results_json_CT_ref_S0": 0.002839277854784622
+    }
+  },
+  "validation_matrix": {
+    "cases": {
+      "bare_aff1_a1": {
+        "accepted": true,
+        "ct_reference": 0.0031420662705313055,
+        "expected_accepted": true,
+        "matches_expected": true
+      },
+      "bare_aff1_a3": {
+        "accepted": true,
+        "ct_reference": 0.002991973287928694,
+        "expected_accepted": true,
+        "matches_expected": true
+      },
+      "bare_aff1_a5": {
+        "accepted": true,
+        "ct_reference": 0.002839277854784622,
+        "expected_accepted": true,
+        "matches_expected": true
+      },
+      "bare_aff8_derived_value": {
+        "accepted": false,
+        "error": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct",
+        "expected_accepted": false,
+        "matches_expected": true
+      },
+      "bare_default_aff8_value": {
+        "accepted": false,
+        "error": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct",
+        "expected_accepted": false,
+        "matches_expected": true
+      },
+      "bare_inf_reference": {
+        "accepted": false,
+        "error": "ct_reference must be finite and non-negative",
+        "expected_accepted": false,
+        "matches_expected": true
+      },
+      "bare_nan_reference": {
+        "accepted": false,
+        "error": "ct_reference must be finite and non-negative",
+        "expected_accepted": false,
+        "matches_expected": true
+      },
+      "bare_negative_reference": {
+        "accepted": false,
+        "error": "ct_reference must be finite and non-negative",
+        "expected_accepted": false,
+        "matches_expected": true
+      },
+      "bare_reference_disabled_zero": {
+        "accepted": true,
+        "ct_reference": 0.0,
+        "expected_accepted": true,
+        "matches_expected": true
+      },
+      "full_default_aff8_accepted": {
+        "accepted": true,
+        "ct_reference": 0.003667,
+        "expected_accepted": true,
+        "matches_expected": true
+      },
+      "full_with_sail_default_accepted": {
+        "accepted": true,
+        "ct_reference": 0.003667,
+        "expected_accepted": true,
+        "matches_expected": true
+      }
+    },
+    "n_cases": 11,
+    "n_matches_expected": 11
+  }
+}

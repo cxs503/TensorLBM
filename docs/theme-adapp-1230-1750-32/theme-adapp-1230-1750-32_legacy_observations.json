@@ -1,0 +1,95 @@
+{
+  "schema": "suboff-ad-legacy-multiplier-observations-v1",
+  "source_commit": "13787396ffd645cfd90d0fb932f4801c7a842750",
+  "cases": [
+    {
+      "case": "unknown_key",
+      "mults": {
+        "l_over_d_mul": 1.05
+      },
+      "config_constructor_accepted": true,
+      "geometry_constructor_accepted": true,
+      "effective_l_over_d_mult": 1.0,
+      "weight_finite": true,
+      "weight_min": 0.38538707575117226,
+      "weight_max": 0.999999999994891,
+      "weight_sum": 1524.1449803488936
+    },
+    {
+      "case": "r_over_l_zero",
+      "mults": {
+        "r_over_l": 0.0
+      },
+      "config_constructor_accepted": true,
+      "geometry_constructor_accepted": true,
+      "weight_finite": true,
+      "weight_min": 0.5,
+      "weight_max": 0.999999999994891,
+      "weight_sum": 1525.9197585948102
+    },
+    {
+      "case": "r_over_l_nan",
+      "mults": {
+        "r_over_l": "nan"
+      },
+      "config_constructor_accepted": true,
+      "geometry_constructor_accepted": true,
+      "weight_finite": false,
+      "weight_min": null,
+      "weight_max": null,
+      "weight_sum": null,
+      "rollout_error": "ValueError: fluid weight must contain only finite values"
+    },
+    {
+      "case": "l_over_d_zero",
+      "mults": {
+        "l_over_d_mult": 0.0
+      },
+      "config_constructor_accepted": true,
+      "geometry_constructor_accepted": true,
+      "weight_finite": false,
+      "weight_min": null,
+      "weight_max": null,
+      "weight_sum": null,
+      "rollout_error": "ValueError: fluid weight must contain only finite values"
+    },
+    {
+      "case": "l_over_d_negative",
+      "mults": {
+        "l_over_d_mult": -1.0
+      },
+      "config_constructor_accepted": true,
+      "geometry_constructor_accepted": true,
+      "weight_finite": true,
+      "weight_min": 0.9820137900379085,
+      "weight_max": 1.0,
+      "weight_sum": 1535.3950342662915
+    },
+    {
+      "case": "collapsed_segment_layout",
+      "mults": {
+        "l_over_d_mult": 0.7,
+        "nose_len_mult": 2.6,
+        "stern_len_mult": 2.6
+      },
+      "config_constructor_accepted": true,
+      "geometry_constructor_accepted": true,
+      "weight_finite": true,
+      "weight_min": 0.3474093141023286,
+      "weight_max": 0.9999999875307474,
+      "weight_sum": 1522.6927400523305
+    },
+    {
+      "case": "sail_off_deck",
+      "mults": {
+        "sail_x_mult": 3.0
+      },
+      "config_constructor_accepted": true,
+      "geometry_constructor_accepted": true,
+      "weight_finite": true,
+      "weight_min": 0.38538707575117226,
+      "weight_max": 0.999999999994891,
+      "weight_sum": 1524.1449803488936
+    }
+  ]
+}

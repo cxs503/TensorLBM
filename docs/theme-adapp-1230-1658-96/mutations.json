@@ -1,0 +1,101 @@
+{
+  "schema": "tensorlbm.adapp.mrt-cumulant-first-order-audit/v1/mutations",
+  "rows": [
+    {
+      "mutation": "config_grid",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "config.grid mismatch"
+    },
+    {
+      "mutation": "config_seed",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "config.seed mismatch"
+    },
+    {
+      "mutation": "config_steps",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "config.steps mismatch"
+    },
+    {
+      "mutation": "threshold_forward",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "thresholds.forward_rel mismatch: got=0.001, expected=1e-12"
+    },
+    {
+      "mutation": "threshold_gradient",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "thresholds.grad_rel_vs_eager mismatch: got=0.001, expected=1e-09"
+    },
+    {
+      "mutation": "threshold_ad_fd",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "thresholds.ad_vs_fd_rel mismatch: got=0.001, expected=1e-06"
+    },
+    {
+      "mutation": "parity_forward_abs_without_rel",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "forward_gradient_parity.mrt_periodic.forward_max_rel inconsistent with non-zero absolute error"
+    },
+    {
+      "mutation": "parity_grad_abs_without_rel",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "forward_gradient_parity.mrt_periodic.grad_f_max_rel inconsistent with non-zero absolute error"
+    },
+    {
+      "mutation": "parity_tau_scalar",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "forward_gradient_parity.mrt_periodic.grad_tau_rel mismatch: got=0.0, expected=0.012027495401939467"
+    },
+    {
+      "mutation": "ad_scalar",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "ad_vs_fd[0].rel_h1e-04 mismatch: got=1.5012601880567123e-08, expected=0.012027510233977348"
+    },
+    {
+      "mutation": "fd_scalar",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "ad_vs_fd[0].rel_h1e-04 mismatch: got=1.5012601880567123e-08, expected=0.01217390175394465"
+    },
+    {
+      "mutation": "ad_derived_rel",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "ad_vs_fd[0].rel_h1e-04 mismatch: got=0.0, expected=1.5012601880567123e-08"
+    },
+    {
+      "mutation": "rate_scalar",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "rate_gradient_parity_vs_eager.mrt.s_e.rel mismatch: got=0.0, expected=0.1722270426998089"
+    },
+    {
+      "mutation": "duplicate_ad_case",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "ad_vs_fd[1] case mismatch"
+    },
+    {
+      "mutation": "verdict_count",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "verdict.passed mismatch"
+    },
+    {
+      "mutation": "omega_odd_gradient",
+      "legacy_accepted": true,
+      "strict_accepted": false,
+      "strict_error": "verdict.passed mismatch"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "lane": "X223",
+  "kind": "audit",
+  "target": "X219 tools/suboff_accuracy/x219_x213_scale_invariance_audit.py numeric JSON parser and float comparator",
+  "hypothesis": "X219 的严格证据门仍把解析为 ±0.0 的非规范浮点表示当作 canonical +0.0；对 summary.node_hours、mutations[0].x213.ci95_pct、mutations[0].x219.half_metric_pct 三个零浮点字段分别使用 1e-9999、-1e-9999、-0.0、-0e-9999，12/12 会被接受。增加 Decimal 非零下溢拒绝与浮点位模式比较的 X223 门将 12/12 拒绝，同时保持 canonical 与 6/6 合法序列化控件可接受。",
+  "predicted_sign": "positive false-accept rate for noncanonical numeric representations; X223 rejection rate 12/12",
+  "predicted_magnitude": {
+    "n_mutations": 12,
+    "x219_false_accepts": 12,
+    "x223_rejections": 12,
+    "n_legal_controls": 6,
+    "legal_controls_accepted": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "distinguishing_experiment": "在同一个 X219 重算 canonical result 上仅替换三个零浮点字段的 JSON token，分别调用 X219.main(--check) 与 X223.validate_evidence；合法控件只改变 JSON 空白/键序/ASCII 转义/尾随换行。",
+  "falsification_condition": "若 X219 拒绝任一预声明变异，或 X223 拒绝 canonical/任一合法控件，或 X223 接受任一预声明变异，则相应预测证伪。",
+  "planned_runs": {
+    "lane": "X223",
+    "runs": [
+      "three_zero_float_fields_x_four_tokens"
+    ],
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0
+  },
+  "created_at": "2026-12-30T17:51:58.802458+00:00",
+  "pilot_disclosure": "预注册前只读取了 X219 源码与测试，未运行变异探针；主审计矩阵在预注册后固定。"
+}

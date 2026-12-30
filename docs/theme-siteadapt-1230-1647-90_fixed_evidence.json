@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "kind": "sme_f64_variant_output_witness_probe",
+  "is_performance_measurement": false,
+  "source_sha256": "f35a512addbc434e9e69c559d0e19297f2171952f3628683d18085ebc3662150",
+  "witness_supported": true,
+  "failure_case_count": 18,
+  "failures": [
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (19, 19, 257)/(8, 8, 32)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (19, 19, 257)/(8, 8, 32)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (19, 19, 257)/(16, 16, 64)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (19, 19, 257)/(16, 16, 64)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (19, 19, 257)/(32, 32, 128)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (19, 19, 257)/(32, 32, 128)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (27, 19, 257)/(8, 8, 32)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (27, 19, 257)/(8, 8, 32)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (27, 19, 257)/(16, 16, 64)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (27, 19, 257)/(16, 16, 64)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (27, 19, 257)/(32, 32, 128)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (27, 19, 257)/(32, 32, 128)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (64, 64, 64)/(8, 8, 32)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (64, 64, 64)/(8, 8, 32)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (64, 64, 64)/(16, 16, 64)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (64, 64, 64)/(16, 16, 64)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 1,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (64, 64, 64)/(32, 32, 128)/warmup produced non-finite output during warmup",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 2,
+      "rejected": true,
+      "raised": true,
+      "error": "AssertionError: (64, 64, 64)/(32, 32, 128)/timed produced non-finite output during timing",
+      "sample_count": 0,
+      "finite_gflops": false,
+      "gflops": null,
+      "output_finite": false,
+      "output_relative_error": null
+    }
+  ],
+  "legal_control_count": 9,
+  "legal_controls": [
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 3.056321201514996e-16
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 2.037547467676664e-16
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 0.0
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 2.7631097977140366e-16
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 1.8420731984760243e-16
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 0.0
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 4.057741222668635e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 5.072176528335793e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 6.086611834002952e-16
+    }
+  ],
+  "summary": {
+    "failure_cases": 18,
+    "failure_rejected": 18,
+    "failure_false_accepts": 0,
+    "expected_messages": 18,
+    "legal_controls": 9,
+    "legal_passed": 9,
+    "status": "PASS"
+  }
+}

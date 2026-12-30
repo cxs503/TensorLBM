@@ -1,0 +1,21 @@
+{
+  "output": "docs/theme-adapp-1230-1658-96/audit.json",
+  "canonical": {
+    "valid": true,
+    "checks": 29,
+    "passed": 29,
+    "recompute_metrics": 17,
+    "recompute_max_abs_diff": 0.0,
+    "regeneration_max_abs_diff": 0.0
+  },
+  "mutations": {
+    "legacy_accepted": 16,
+    "strict_rejected": 16,
+    "total": 16
+  },
+  "controls": {
+    "strict_accepted": 6,
+    "total": 6
+  },
+  "pass": true
+}

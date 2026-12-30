@@ -1,0 +1,47 @@
+{
+  "acceptance": {
+    "checkpoint_plain_pairs": 36,
+    "gradient_bitwise_matches": 36,
+    "loss_bitwise_matches": 36,
+    "minimum_new_pytest_cases": 12,
+    "new_model_covers": 72,
+    "old_checkpoint_covers": 0,
+    "trace_close_tolerance_bytes": 4096
+  },
+  "matrix": {
+    "L": [
+      4.0,
+      8.0
+    ],
+    "checkpoint": [
+      false,
+      true
+    ],
+    "dtype": [
+      "float32",
+      "float64"
+    ],
+    "expected_cases": 72,
+    "solver_form": [
+      [
+        "eager",
+        "split"
+      ],
+      [
+        "gemm",
+        "split"
+      ],
+      [
+        "gemm",
+        "packed"
+      ]
+    ],
+    "window": [
+      4,
+      8,
+      16
+    ]
+  },
+  "reference_qualification": "PyTorch CPU memory events are an allocator peak reference, not experimental resistance data or engineering acceptance.",
+  "schema": "tensorlbm-suboff-ad-peak-window-case/v1"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "suboff-x218-report-receipt/v1",
+  "title": "DONE — X218 audits X212 snapshot binding: 12/12 false accepts, 12/12 strict rejections",
+  "report_id": 40444,
+  "http_status": 200,
+  "published_utc": "2026-12-30T17:23:49.382246+00:00",
+  "payload_bytes": 87758,
+  "figure_count": 1,
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "title_matches": true,
+    "mission_id_matches": true,
+    "status": "published",
+    "ok": true,
+    "ledger_ok": true,
+    "checked_fields": [
+      "markdown",
+      "figures",
+      "mission_id"
+    ]
+  }
+}

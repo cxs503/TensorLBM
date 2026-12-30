@@ -1,0 +1,42 @@
+{
+  "thresholds": {
+    "relative_frobenius_error_max": 1e-12,
+    "two_sided_residual_max": 1e-12,
+    "expected_rank": 19
+  },
+  "inverse_pure_torch": {
+    "matrix_size": [
+      19,
+      19
+    ],
+    "relative_frobenius_error": 0.0,
+    "two_sided_residual": 8.881784197001252e-16,
+    "rel_frob_pass": true,
+    "residual_pass": true
+  },
+  "rank_pure_torch": {
+    "matrix_size": [
+      19,
+      19
+    ],
+    "expected_rank": 19,
+    "lapack_reference_rank": 19,
+    "pure_torch_rank": 19,
+    "rank_matches_expected": true,
+    "rank_matches_lapack": true
+  },
+  "direct_inverse_pure_torch": {
+    "relative_frobenius_error": 5.374936620148582e-16,
+    "two_sided_residual": 2.1316282072803006e-14,
+    "rel_frob_pass": true,
+    "residual_pass": true
+  },
+  "direct_rank_pure_torch": {
+    "expected_rank": 19,
+    "lapack_reference_rank": 19,
+    "pure_torch_rank": 19,
+    "rank_matches_expected": true,
+    "rank_matches_lapack": true
+  },
+  "passed": true
+}

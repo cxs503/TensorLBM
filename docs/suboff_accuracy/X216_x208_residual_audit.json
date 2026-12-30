@@ -1,0 +1,282 @@
+{
+  "schema": "suboff-accuracy/x216/x208-residual-audit/v1",
+  "target": {
+    "commit": "e13fa3070726a1bd835941b30fd9fe7bb1dc1a36",
+    "source_path": "tools/suboff_accuracy/x208_archive_stationarity_audit.py",
+    "source_sha256": "86f3b9db8d8c41fdb92d6d4dc980bb68f68925469e2219eca3ca2bff52cd5a2f",
+    "json_path": "docs/suboff_accuracy/X208_archive_stationarity_audit.json",
+    "json_sha256": "43f615bf039928119a06c3e60d680231a0fb7bd95c1b32a1e21ac8b989a5e262",
+    "markdown_path": "docs/suboff_accuracy/X208_archive_stationarity_audit.md",
+    "markdown_sha256": "c622d58c93c8de9c324a9003a35b064965bc16f23d53f2a482363c7a861d5cda",
+    "test_path": "tools/suboff_accuracy/x208_test_archive_stationarity_audit.py",
+    "test_sha256": "ad2340226671be3818523d768caf1073e566efff8310da1e463180b3fb34cb3f"
+  },
+  "prereg": {
+    "path": "docs/suboff_accuracy/X216_prereg.json",
+    "sha256": "d561fadaf203a6321ea0055a841bfd4245ebe133573ab666af8acf49c8697cfd"
+  },
+  "report_markdown": {
+    "path": "docs/suboff_accuracy/X216_x208_residual_audit.md",
+    "sha256": "c3a98d66e411e8061647efd31e8849520b423b3080d86bb1bb558b1f47823502"
+  },
+  "scope": {
+    "predeclared_mutations": 14,
+    "type_confusions": 8,
+    "identity_crashes": 2,
+    "file_mutations": 4,
+    "legal_ordering_controls": 4,
+    "solver_steps": 0,
+    "remote_jobs": 0
+  },
+  "summary": {
+    "x208_type_confusion_false_accepts": 8,
+    "x208_identity_type_crashes": 2,
+    "x208_file_false_accepts": 4,
+    "x216_mutations_rejected": 14,
+    "canonical_accepted": true,
+    "legal_controls_accepted": 4
+  },
+  "mutations": [
+    {
+      "mutation": "n_blocks_false",
+      "category": "type_confusion",
+      "target_x208": {
+        "outcome": "false_accept",
+        "errors": []
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "run row mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "stationary_zero",
+      "category": "type_confusion",
+      "target_x208": {
+        "outcome": "false_accept",
+        "errors": []
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "run row mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "can_save_zero",
+      "category": "type_confusion",
+      "target_x208": {
+        "outcome": "false_accept",
+        "errors": []
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "run row mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "statistical_guarantee_zero",
+      "category": "type_confusion",
+      "target_x208": {
+        "outcome": "false_accept",
+        "errors": []
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "run row mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "total_steps_float",
+      "category": "type_confusion",
+      "target_x208": {
+        "outcome": "false_accept",
+        "errors": []
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "run row mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "warmup_steps_float",
+      "category": "type_confusion",
+      "target_x208": {
+        "outcome": "false_accept",
+        "errors": []
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "run row mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "target_warmup_float",
+      "category": "type_confusion",
+      "target_x208": {
+        "outcome": "false_accept",
+        "errors": []
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "run row mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "min_additional_float",
+      "category": "type_confusion",
+      "target_x208": {
+        "outcome": "false_accept",
+        "errors": []
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "run row mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "run_id_list",
+      "category": "identity_type",
+      "target_x208": {
+        "outcome": "crash",
+        "error": "TypeError: unhashable type: 'list'"
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "runs[0].run_id must be a string",
+        "run set does not match the four frozen archives"
+      ]
+    },
+    {
+      "mutation": "source_path_list",
+      "category": "identity_type",
+      "target_x208": {
+        "outcome": "crash",
+        "error": "TypeError: unhashable type: 'list'"
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "sources[0].path must be a string",
+        "source set does not match the frozen artifact set"
+      ]
+    },
+    {
+      "mutation": "duplicate_key_check",
+      "category": "serialization_or_document_binding",
+      "target_x208": {
+        "outcome": "false_accept",
+        "rc": 0
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "strict JSON load failed: duplicate JSON key is not allowed: schema"
+      ]
+    },
+    {
+      "mutation": "hidden_nonfinite_check",
+      "category": "serialization_or_document_binding",
+      "target_x208": {
+        "outcome": "false_accept",
+        "rc": 0
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "strict JSON load failed: non-finite JSON constant is not allowed: NaN"
+      ]
+    },
+    {
+      "mutation": "markdown_tamper_check",
+      "category": "serialization_or_document_binding",
+      "target_x208": {
+        "outcome": "false_accept",
+        "rc": 0,
+        "markdown_read_by_target": false
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "Markdown report hash mismatch"
+      ]
+    },
+    {
+      "mutation": "archive_duplicate_ct_key",
+      "category": "serialization_or_document_binding",
+      "target_x208": {
+        "outcome": "false_accept",
+        "samples": 1200
+      },
+      "strict_x216_rejected": true,
+      "strict_errors": [
+        "strict archive JSON load failed: non-finite JSON constant is not allowed: NaN"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "X216-F1",
+      "severity": "high",
+      "title": "X208 accepts bool/int/float type confusions through Python equality",
+      "evidence": {
+        "false_accepts": 8,
+        "mutations": [
+          "n_blocks_false",
+          "stationary_zero",
+          "can_save_zero",
+          "statistical_guarantee_zero",
+          "total_steps_float",
+          "warmup_steps_float",
+          "target_warmup_float",
+          "min_additional_float"
+        ]
+      }
+    },
+    {
+      "id": "X216-F2",
+      "severity": "high",
+      "title": "X208 crashes on unhashable run_id or source path instead of returning violations",
+      "evidence": {
+        "crashes": 2,
+        "mutations": [
+          "run_id_list",
+          "source_path_list"
+        ]
+      }
+    },
+    {
+      "id": "X216-F3",
+      "severity": "high",
+      "title": "X208 --check accepts duplicate keys and hidden non-finite constants",
+      "evidence": {
+        "false_accepts": 2,
+        "mutations": [
+          "duplicate_key_check",
+          "hidden_nonfinite_check"
+        ]
+      }
+    },
+    {
+      "id": "X216-F4",
+      "severity": "medium",
+      "title": "X208 --check does not bind or read the Markdown report",
+      "evidence": {
+        "false_accepts": 1,
+        "mutation": "markdown_tamper_check"
+      }
+    },
+    {
+      "id": "X216-F5",
+      "severity": "medium",
+      "title": "X208 archive loader accepts duplicate ct_cv keys on its unhashed path",
+      "evidence": {
+        "false_accepts": 1,
+        "mutation": "archive_duplicate_ct_key"
+      }
+    }
+  ],
+  "disposition": "REQUEST_CHANGES",
+  "limitations": [
+    "Static evidence-gate audit only; no flow-solver step or physical C_T accuracy claim.",
+    "The duplicated-key archive is a constructed serialization control, not a solver run.",
+    "The audit binds X208 source, JSON, Markdown, tests, and four source archives by SHA-256.",
+    "Future stationarity after extension is not predicted.",
+    "Independent different-model review remains required."
+  ]
+}

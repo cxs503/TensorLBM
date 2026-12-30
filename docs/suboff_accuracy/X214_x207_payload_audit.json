@@ -1,0 +1,277 @@
+{
+  "audit_commit": "5535893307c6b271f316eb6cee9566fb6eb27ca7",
+  "canonical_artifact": {
+    "file_sha256": "5b1a27ab2d39fafd1693ea901a4249f9d8547b8d1ee805e0ee389c2103d561f9",
+    "path": "docs/suboff_accuracy/X207_x200_adversarial_audit.json",
+    "semantic_sha256": "b306aedaccc1dfd3760827e6bf5e80f79daac9826f7df894c4daa1651fd6fe2b"
+  },
+  "checks_not_run": [
+    "physical solver replay",
+    "long-run stationarity",
+    "grid convergence",
+    "experimental C_T accuracy",
+    "different-model independent review"
+  ],
+  "created_utc": "2026-12-30T17:03:46.565869+00:00",
+  "independence_limitations": [
+    "same repository and executor as X207",
+    "no physical solver replay or different-model review",
+    "legal wall-time controls are metadata-only and are not physical evidence repairs"
+  ],
+  "mutation_replay": {
+    "canonical_semantic_sha256": "b306aedaccc1dfd3760827e6bf5e80f79daac9826f7df894c4daa1651fd6fe2b",
+    "legal_controls": [
+      {
+        "description": "change only the volatile top-level timestamp",
+        "id": "top_level_created_utc",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "change only the positive L20 wall time",
+        "id": "parity_L20_wall_s",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "change only the positive L30 wall time",
+        "id": "parity_L30_wall_s",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "change only the positive aggregate wall time",
+        "id": "resources_parity_wall_s",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "reverse dictionary insertion order recursively",
+        "id": "reverse_dict_order",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      },
+      {
+        "description": "round-trip through JSON whitespace",
+        "id": "json_whitespace_roundtrip",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": true,
+        "strict_errors": []
+      }
+    ],
+    "mutations": [
+      {
+        "description": "change L20 recorded source commit",
+        "id": "parity_source_commit",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:source_commit"
+        ]
+      },
+      {
+        "description": "change L20 physical Reynolds number",
+        "id": "parity_Re",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:parameters:Re"
+        ]
+      },
+      {
+        "description": "change L20 physical step count",
+        "id": "parity_steps",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:parameters:steps"
+        ]
+      },
+      {
+        "description": "change L20 analytic prismatic coefficient",
+        "id": "parity_analytic_cb",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:analytic_cb"
+        ]
+      },
+      {
+        "description": "forge L20 maximum force difference",
+        "id": "parity_force_delta",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:metric_tolerance:max_abs_force_difference",
+          "parity_summary:recompute:max_abs_force_difference"
+        ]
+      },
+      {
+        "description": "forge L20 maximum C_T difference",
+        "id": "parity_ct_delta",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:metric_tolerance:max_abs_C_T_difference"
+        ]
+      },
+      {
+        "description": "forge L20 maximum momentum-delta difference",
+        "id": "parity_momentum_delta",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:metric_tolerance:max_abs_momentum_delta_difference"
+        ]
+      },
+      {
+        "description": "forge L20 compared population count",
+        "id": "parity_compared_entries",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:compared_population_entries"
+        ]
+      },
+      {
+        "description": "change L20 label to stationary while flag remains false",
+        "id": "parity_stationarity_label",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity:L20:stationarity"
+        ]
+      },
+      {
+        "description": "flip one mutation row strict result without changing summary",
+        "id": "mutation_row_result",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "mutation_replay:summary",
+          "mutation_row:source_commit:strict_result"
+        ]
+      },
+      {
+        "description": "flip one legal-control row strict result without changing summary",
+        "id": "legal_control_row_result",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "legal_row:top_level_key_order:strict_result",
+          "mutation_replay:summary"
+        ]
+      },
+      {
+        "description": "set aggregate parity wall time negative",
+        "id": "parity_wall_negative",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "resources:parity_wall_s"
+        ]
+      },
+      {
+        "description": "remove independence limitations",
+        "id": "independence_empty",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "independence_limitations"
+        ]
+      },
+      {
+        "description": "remove checks-not-run disclosures",
+        "id": "checks_not_run_empty",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "checks_not_run"
+        ]
+      },
+      {
+        "description": "forge parity-summary maximum force difference",
+        "id": "parity_summary_force",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_semantic_sha256",
+          "parity_summary:recompute:max_abs_force_difference"
+        ]
+      },
+      {
+        "description": "change canonical evidence recorded source commit",
+        "id": "canonical_source_commit",
+        "old_accepted": true,
+        "old_errors": [],
+        "strict_accepted": false,
+        "strict_errors": [
+          "canonical_evidence",
+          "canonical_semantic_sha256"
+        ]
+      }
+    ],
+    "old_canonical_errors": [],
+    "strict_canonical_errors": [],
+    "summary": {
+      "n_legal_controls": 6,
+      "n_mutations": 16,
+      "old_false_accepts": 16,
+      "old_legal_accepts": 6,
+      "strict_legal_accepts": 6,
+      "strict_rejections": 16
+    }
+  },
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-x214-x207-payload-audit/v1",
+  "scope": "static audit-payload mutation replay; no solver steps or experimental accuracy claim",
+  "source_sha256": {
+    "x207_audit_tool": "31966177a604a641842ffa536b055bfd220bc98d1b9d1c632216ed9d5c50501c",
+    "x214_audit_tool": "1dd101a8e2a39dc9dbff6d8e03e635655b34847118e7c461698e4ef1409e301f"
+  },
+  "target_commit": "b000382d0c6eec9a083ca94fbb8f9c97897c3ec1"
+}
