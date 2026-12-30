@@ -1,0 +1,228 @@
+{
+  "auditor_sha256": "165d842b68a0a0b2e24ec966c13dbf920a6cc8eb53fc9575f0413766bad71454",
+  "disposition": "request_changes",
+  "findings": [
+    {
+      "evidence": "d2_h_only, d2_half_only, coherent_scalar_forgery",
+      "id": "F1",
+      "impact": "A coherently rescaled v.Hv/Richardson record keeps pass=true.",
+      "severity": "high",
+      "title": "Scalar second-derivative chain is not bound to the run"
+    },
+    {
+      "evidence": "output_hashes_zero, output_hash_swap, legacy_hash_equal_fixed",
+      "id": "F2",
+      "impact": "Archived tensor identity cannot be trusted from the old gate alone.",
+      "severity": "high",
+      "title": "Output hashes are format-only and can contradict forward errors"
+    },
+    {
+      "evidence": "loss_only, eager_loss_only, legacy_loss_only",
+      "id": "F3",
+      "impact": "The reported objective values can be changed without detection.",
+      "severity": "high",
+      "title": "Loss fields are not bound to output hashes or a fresh run"
+    },
+    {
+      "evidence": "zero_gradient_raw",
+      "id": "F4",
+      "impact": "The old gate accepts a perfect gradient record without tensor evidence.",
+      "severity": "medium",
+      "title": "Gradient sufficient statistics can be replaced by zero"
+    },
+    {
+      "evidence": "verdict_interpretation, extra_top_level, nonfinite_extra_field",
+      "id": "F5",
+      "impact": "Unsupported acceptance claims or hidden non-finite values can be added.",
+      "severity": "medium",
+      "title": "Interpretation and extra fields are outside the old schema"
+    },
+    {
+      "evidence": "duplicate_json_key",
+      "id": "F6",
+      "impact": "Duplicate keys make the effective evidence parser-dependent.",
+      "severity": "medium",
+      "title": "The old CLI accepts ambiguous JSON"
+    },
+    {
+      "evidence": "torch_version_forged, config_steps_float",
+      "id": "F7",
+      "impact": "The record can claim an unrun environment or change integer semantics.",
+      "severity": "low",
+      "title": "Environment and numeric types are weakly bound"
+    }
+  ],
+  "legal_control_summary": {
+    "accepted": 6,
+    "declared": 6
+  },
+  "legal_controls": [
+    {
+      "accepted": true,
+      "control": "archived",
+      "error": ""
+    },
+    {
+      "accepted": true,
+      "control": "fresh",
+      "error": ""
+    },
+    {
+      "accepted": true,
+      "control": "compact_roundtrip",
+      "error": ""
+    },
+    {
+      "accepted": true,
+      "control": "top_level_key_order",
+      "error": ""
+    },
+    {
+      "accepted": true,
+      "control": "row_key_order",
+      "error": ""
+    },
+    {
+      "accepted": true,
+      "control": "provenance_key_order",
+      "error": ""
+    }
+  ],
+  "limitations": [
+    "The auditor reruns the original numerical harness; it does not reimplement the LBM kernels.",
+    "Fresh-run binding is specific to the recorded source hashes and runtime environment.",
+    "No physical SUBOFF run or experimental reference is evaluated; engineering acceptance remains pending."
+  ],
+  "mutation_summary": {
+    "declared": 16,
+    "old_gate_false_accepts": 16,
+    "strict_gate_false_accepts": 0,
+    "strict_gate_rejections": 16
+  },
+  "mutations": [
+    {
+      "mutation": "loss_only",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: rows[0] equal output hashes require equal eager losses",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "eager_loss_only",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: rows[0] equal output hashes require equal eager losses",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "legacy_loss_only",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: payload.rows[0].legacy_loss mismatch: got=0.999247718137412, expected=-0.0007522818625880694",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "d2_h_only",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: rows[0].scalar_second Richardson relation mismatch: got=-2.676578938233069e-07, expected=-0.3333336009912271",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "d2_half_only",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: rows[0].scalar_second Richardson relation mismatch: got=-2.676578938233069e-07, expected=1.3333330656754396",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "output_hashes_zero",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: rows[0] legacy forward error and output hashes are inconsistent",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "output_hash_swap",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: rows[0] forward error and output hashes are inconsistent",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "legacy_hash_equal_fixed",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: rows[0] legacy forward error and output hashes are inconsistent",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "verdict_interpretation",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: verdict.interpretation mismatch: got='engineering acceptance passed', expected='Numerical second-order consistency for the declared small synthetic cases only; not an engineering acceptance or physical-flow validation.'",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "extra_top_level",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: payload keys mismatch: missing=[], extra=['engineering_acceptance']",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "nonfinite_extra_field",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: payload.rows[0].hidden_error must be finite",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "torch_version_forged",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: provenance.torch_version mismatch: got='forged-version', expected='2.7.1'",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "config_steps_float",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: config.steps type mismatch: got=float",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "coherent_scalar_forgery",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: payload.rows[0].v_dot_hv mismatch: got=-5.353186583142553e-07, expected=-2.6765932915712763e-07",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "zero_gradient_raw",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: payload.rows[0].raw.gradient.scale_l2 mismatch: got=1.0, expected=0.004871668075216026",
+      "strict_gate_rejected": true
+    },
+    {
+      "mutation": "duplicate_json_key",
+      "old_gate_accepted": true,
+      "strict_error": "EvidenceError: duplicate JSON key: summary",
+      "strict_gate_rejected": true
+    }
+  ],
+  "recompute": {
+    "case_count": 12,
+    "failed": 0,
+    "legacy_detected": 12,
+    "loss_hash_max_abs_residual": 0.0,
+    "max_abs_diff_path": null,
+    "max_abs_diff_vs_fresh": 0.0,
+    "output_hash_mismatches": 0,
+    "output_hashes_compared": 36,
+    "passed": 12,
+    "raw_ratio_max_abs_residual": 0.0,
+    "richardson_max_abs_residual": 0.0,
+    "scalar_raw_max_abs_residual": 0.0,
+    "sha256_compared": 45,
+    "summary_matches": true
+  },
+  "review_status": "pending_independent_review",
+  "schema": "tensorlbm.ad.mrt_full_rate_second_order.audit/v1",
+  "source_harness_sha256": "cdfb78df28fa23eacdf5437ba3790dc9fa5c572189e5615ad0fccb076315fdb4",
+  "summary": {
+    "all_passed": true,
+    "legal_controls_accepted": 6,
+    "max_abs_diff_vs_fresh": 0.0,
+    "old_gate_false_accepts": 16,
+    "output_hash_mismatches": 0,
+    "strict_gate_rejections": 16
+  },
+  "task_key": "theme-adapp-1230-1632-82"
+}

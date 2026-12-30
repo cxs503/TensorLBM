@@ -1,0 +1,20 @@
+{
+  "recompute": {
+    "case_count": 12,
+    "failed": 0,
+    "legacy_detected": 12,
+    "loss_hash_max_abs_residual": 0.0,
+    "max_abs_diff_path": null,
+    "max_abs_diff_vs_fresh": 0.0,
+    "output_hash_mismatches": 0,
+    "output_hashes_compared": 36,
+    "passed": 12,
+    "raw_ratio_max_abs_residual": 0.0,
+    "richardson_max_abs_residual": 0.0,
+    "scalar_raw_max_abs_residual": 0.0,
+    "sha256_compared": 45,
+    "summary_matches": true
+  },
+  "schema": "tensorlbm.ad.mrt_full_rate_second_order.recompute/v1",
+  "task_key": "theme-adapp-1230-1632-82"
+}

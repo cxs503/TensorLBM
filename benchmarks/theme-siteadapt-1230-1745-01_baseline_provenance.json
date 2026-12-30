@@ -1,0 +1,29 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.baseline_provenance.v1",
+  "task_key": "theme-siteadapt-1230-1745-01",
+  "baseline_file": "benchmarks/baseline.json",
+  "what": "Real measured GEMM throughput baseline for the T08 CI-friendly micro benchmark (benchmarks/lbm_micro_gemm_bench.py). Replaces the placeholder values that shipped with the original micro-benchmark commit.",
+  "hardware": {
+    "instruction_set_family": "loongarch64",
+    "runner": "the CPU runner (single node, no accelerator)",
+    "note": "The baseline is hardware-specific: it is valid for regression gating on the same instruction-set family. Regenerate it (run the micro benchmark several times and take the mean) before gating on a different hardware class."
+  },
+  "method": {
+    "benchmark": "benchmarks/lbm_micro_gemm_bench.py",
+    "runs": 4,
+    "aggregation": "arithmetic mean of the per-run throughput_gflops for each label",
+    "single_run_wall_s": "about 8 s (within the <=10 s CI-friendly target)"
+  },
+  "observed_run_to_run_cv_percent": {
+    "FP64_64x64x64": 0.6,
+    "FP64_128x128x128": 2.2,
+    "FP64_256x256x256": 16.0,
+    "BF16_64x64x64": 10.9,
+    "BF16_128x128x128": 8.8,
+    "FP16_64x64x64": 2.8,
+    "FP16_128x128x128": 0.7
+  },
+  "gate_tolerance_percent": 40.0,
+  "tolerance_rationale": "The gate flags a regression when a label's throughput drops by more than 40% below the baseline. The largest observed run-to-run coefficient of variation is 16% (FP64_256x256x256), so 40% is about 2.5x the worst-case noise and still catches a real GEMM dispatch regression (typically a 2-10x slowdown).",
+  "measured_utc": "2026-12-30T17:44:00Z"
+}

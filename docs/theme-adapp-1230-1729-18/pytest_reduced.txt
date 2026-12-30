@@ -1,0 +1,32 @@
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+../../../.local/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  python/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+../../../.local/lib/python3.10/site-packages/_pytest/config/__init__.py:1636
+  python/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:22
+  repo/tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:22: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at runtime/aten/src/ATen/Context.cpp:848.)
+    "sparse_coo": torch.sparse_coo_tensor(
+
+tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:25
+  repo/tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:25: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at runtime/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+    "sparse_csr": torch.sparse_csr_tensor(
+
+../../../.local/lib/python3.10/site-packages/torch/nested/__init__.py:255
+  python/site-packages/torch/nested/__init__.py:255: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at runtime/aten/src/ATen/NestedTensorImpl.cpp:177.)
+    return _nested.nested_tensor(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+152 passed, 5 warnings in 14.63s

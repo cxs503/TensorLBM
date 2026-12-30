@@ -1,0 +1,19 @@
+{
+  "independent_review": "pending",
+  "schema_version": 1,
+  "status": "PASS",
+  "summary": {
+    "after_control_accepts": 6,
+    "after_coverage_detections": 4,
+    "after_rejections": 15,
+    "before_coverage_false_accepts": 4,
+    "before_false_accepts": 14,
+    "ci_wired": true,
+    "controls": 6,
+    "coverage_probes": 4,
+    "invalid_cases": 15,
+    "legacy_live_findings": 0,
+    "snapshot_live_findings": 0
+  },
+  "task_key": "theme-siteadapt-1230-1632-81"
+}

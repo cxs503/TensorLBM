@@ -1,0 +1,122 @@
+{
+  "schema": "suboff-acc/x229-verification/v1",
+  "lane": "X229",
+  "target_commit": "8573987b63b50a7c53684666f4d6282edeb7e6f3",
+  "implementation_commit": "040f1f8ed",
+  "created_at": "2026-12-30T18:35:32.820461+00:00",
+  "summary": {
+    "n_mutations": 12,
+    "x223_false_accepts": 12,
+    "x229_mutation_rejections": 12,
+    "n_legal_controls": 6,
+    "x223_legal_control_accepts": 6,
+    "x229_legal_control_accepts": 6,
+    "n_exact_equality_controls": 4,
+    "x229_exact_equality_accepts": 4,
+    "n_loader_negatives": 7,
+    "x223_loader_false_accepts": 0,
+    "x229_loader_rejections": 7,
+    "n_signed_zero_controls": 1,
+    "x223_signed_zero_rejections": 1,
+    "x229_signed_zero_rejections": 1,
+    "canonical_x223_accepted": true,
+    "canonical_x229_accepted": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "commands": [
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x229_x223_numeric_lexical_audit.py tools/suboff_accuracy/x229_test_x223_numeric_lexical_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x229_x223_numeric_lexical_audit.py --write",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x229_x223_numeric_lexical_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 -O tools/suboff_accuracy/x229_x223_numeric_lexical_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x229_test_x223_numeric_lexical_audit.py",
+      "exit_code": 0,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x223_test_x219_numeric_representation_audit.py tools/suboff_accuracy/x229_test_x223_numeric_lexical_audit.py",
+      "exit_code": 0,
+      "passed": 94,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "log": "docs/suboff_accuracy/X229_test_output.txt"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "docs/suboff_accuracy/X229_prereg.json": [],
+    "docs/suboff_accuracy/X229_experiment_plan.md": [],
+    "docs/suboff_accuracy/X229_report.md": [],
+    "docs/suboff_accuracy/X229_test_output.txt": [],
+    "docs/suboff_accuracy/X229_x223_numeric_lexical_audit.json": [],
+    "docs/suboff_accuracy/X229_x223_numeric_lexical_audit.md": [],
+    "tools/suboff_accuracy/x229_x223_numeric_lexical_audit.py": [],
+    "tools/suboff_accuracy/x229_test_x223_numeric_lexical_audit.py": [],
+    "docs/suboff_accuracy/X229_verification.json": [],
+    "docs/suboff_accuracy/X229_report_receipt.json": []
+  },
+  "artifact_sha256": {
+    "docs/suboff_accuracy/X229_prereg.json": "d81315eb55ef39fff69bbd555a2417dfc550602f15b07f69617bd24d488e9f95",
+    "docs/suboff_accuracy/X229_experiment_plan.md": "ba630d607c31d5ef121589525256ecf6cfb800638a1e082f818b0f4771a9b675",
+    "docs/suboff_accuracy/X229_report.md": "b3b6dce27aefaa0733bbd8881a9e90487ced0454e13300441f2dbd644cce36a6",
+    "docs/suboff_accuracy/X229_test_output.txt": "9ab6a3f382b67ef825697202a3131a64b0e4b50579202fbbb5acd9f8472fdd58",
+    "docs/suboff_accuracy/X229_x223_numeric_lexical_audit.json": "024f99a467766bdc4837bbec4d51a5accdcdb09b818dd3664e7ff7a9f541bcac",
+    "docs/suboff_accuracy/X229_x223_numeric_lexical_audit.md": "7107ea03cb01770cf65441075da7b80551de95cf4e5b14783521ea4761ca8419",
+    "tools/suboff_accuracy/x229_x223_numeric_lexical_audit.py": "26940b677a64860af2ee3cc464712ec36697f41fcb9635f3d0dd41dbe894d8ac",
+    "tools/suboff_accuracy/x229_test_x223_numeric_lexical_audit.py": "8690185181d97a73f1c200977b226f56f58c890b5143f87aa60eca2e97509246"
+  },
+  "resources": {
+    "local_wall_s": 429.622,
+    "tool_calls": null,
+    "tool_calls_note": "Not instrumented; no remote jobs were submitted.",
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "waited_s": null,
+    "remote_rc": null
+  },
+  "completion": {
+    "static_numeric_audit": "已实测",
+    "pytest": "已实测",
+    "physical_C_T_accuracy": "未做",
+    "independent_review": "未做/待独立复核"
+  },
+  "limitations": [
+    "different-model independent review",
+    "physical solver replay",
+    "grid or time-step convergence replay",
+    "experimental C_T accuracy and engineering acceptance",
+    "filesystem, concurrency, retry, permission, and rollback tests",
+    "full-repository test suite"
+  ],
+  "report_receipt": {
+    "report_id": 40503,
+    "status": "published",
+    "markdown_sha256": "b3b6dce27aefaa0733bbd8881a9e90487ced0454e13300441f2dbd644cce36a6",
+    "figures": 1,
+    "readback_matched": true
+  }
+}

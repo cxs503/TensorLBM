@@ -1,0 +1,8 @@
+command: PYTHONPATH=$PWD/src pytest -q --disable-warnings tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py tests/test_theme_siteadapt_1229_1943_37_repro_semantics.py tests/test_theme_siteadapt_1229_2112_09_node_selection.py tests/test_theme-siteadapt-1230-1627-76_strict_json_evidence.py
+rc: 0
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+...........                                                              [100%]
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+155 passed, 1 warning in 7.25s

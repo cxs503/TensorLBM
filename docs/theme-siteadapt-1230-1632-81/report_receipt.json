@@ -1,0 +1,11 @@
+{
+  "http_status": 200,
+  "mission_id": 36868,
+  "note": "Final evidence repost after adding the report receipt refreshed the live tracked-entry count.",
+  "posted_at": "2026-12-30T16:51:20.102837+00:00",
+  "report_id": 40419,
+  "schema_version": 1,
+  "supersedes_report_id": 40418,
+  "task_key": "theme-siteadapt-1230-1632-81",
+  "title": "DONE — T15 strict policy rejects 15/15 invalid cases; 4/4 artifact probes caught (final)"
+}

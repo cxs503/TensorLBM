@@ -1,0 +1,242 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.output-witness-audit.v1",
+  "task_key": "theme-siteadapt-1230-1755-35",
+  "mode": "before",
+  "benchmark": {
+    "path": "benchmarks/theme_siteadapt_t12_thread_scale.py",
+    "sha256": "cbd129834d039c7b28024a4502faaf35c3b7a7d9c37abbcb01815f0d376130f7",
+    "base_commit": "f84a02f01"
+  },
+  "probe": {
+    "path": "tools/theme-siteadapt-1230-1755-35_t12_output_witness_probe.py",
+    "sha256": "5e2c6fa6ae75d7331fbdd412bf36834356262939c796d51ab9b46252b451338f"
+  },
+  "config": {
+    "threads": 1,
+    "repeats": 2,
+    "warmup": 1,
+    "seed": 20261230,
+    "gemm_shapes": [
+      [
+        19,
+        19,
+        4096
+      ],
+      [
+        19,
+        19,
+        65536
+      ]
+    ],
+    "step_grids": [
+      8,
+      32
+    ],
+    "gemm_faults": [
+      "none",
+      "zeros",
+      "cached"
+    ],
+    "step_faults": [
+      "collision_identity",
+      "stream_identity",
+      "stream_cached"
+    ]
+  },
+  "fault_cases": [
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 0.0019408762454986572,
+      "calls": 3
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "fault": "zeros",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 3.7120413035154343,
+      "calls": 3
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "fault": "cached",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 4.714876413345337,
+      "calls": 3
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 0.004071742296218872,
+      "calls": 3
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "fault": "zeros",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 5.600776523351669,
+      "calls": 3
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "fault": "cached",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 21.963614970445633,
+      "calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 8,
+      "fault": "collision_identity",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 2.289155498147011,
+      "collide_calls": 3,
+      "stream_calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 8,
+      "fault": "stream_identity",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 1.522790640592575,
+      "collide_calls": 3,
+      "stream_calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 8,
+      "fault": "stream_cached",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 2.9708389192819595,
+      "collide_calls": 3,
+      "stream_calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 32,
+      "fault": "collision_identity",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 7.208865135908127,
+      "collide_calls": 3,
+      "stream_calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 32,
+      "fault": "stream_identity",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 71.74479961395264,
+      "collide_calls": 3,
+      "stream_calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 32,
+      "fault": "stream_cached",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 79.94408532977104,
+      "collide_calls": 3,
+      "stream_calls": 3
+    }
+  ],
+  "legal_controls": [
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 4.755429923534393,
+      "calls": 3
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 5.312250927090645,
+      "calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 8,
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 3.6690067499876022,
+      "collide_calls": 3,
+      "stream_calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 32,
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 67.27617979049683,
+      "collide_calls": 3,
+      "stream_calls": 3
+    }
+  ],
+  "summary": {
+    "fault_count": 12,
+    "false_accepts": 12,
+    "rejected": 0,
+    "crashed": 0,
+    "control_count": 4,
+    "controls_accepted": 4
+  }
+}

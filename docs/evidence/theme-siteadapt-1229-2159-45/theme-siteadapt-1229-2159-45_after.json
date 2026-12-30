@@ -1,7 +1,7 @@
 {
   "schema": "tensorlbm.inverse_scale_audit/v1",
-  "source_sha256": "95da974203b7cba1af1c3625d71ba0274ada677884b0c3cbda2fe033f526fdc6",
-  "audit_sha256": "553ccb028edfdfcea9afca37b037b52deffe42d24f80fb460967090a357b9f40",
+  "source_sha256": "9df17cbd6152cec5427e6c424325f5a0d8f2c6d5bc25a26ee62fb71dda4542a3",
+  "audit_sha256": "02188a2aea1ae7f2c1c12c67a867ea35a41598337420fceb6ff3326444359970",
   "environment": {
     "python": "3.11.6",
     "numpy": "2.4.6",

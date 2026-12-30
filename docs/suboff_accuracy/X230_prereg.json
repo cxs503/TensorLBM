@@ -1,0 +1,14 @@
+{
+  "lane": "X230",
+  "kind": "audit",
+  "target": "X222 at commit 37249975fce8ec35bf2a6eb355861993c30f38cd",
+  "hypothesis": "X222 的 performance、created_utc 与 audit_note 合同仍只做局部类型/正数检查，未绑定冻结快照；因此 12/12 预声明残余变异（含 C04-C06 三条被误列为合法的变异）会被 X222 假接受，而累积严格门 X230 会全部拒绝。",
+  "predicted_sign": "X222 accepted=True 且 X230 accepted=False（12/12）；合法与等价控件 X230 accepted=True（6/6）。",
+  "predicted_magnitude": "12/12 false accepts; 6/6 legal controls retained; 80/80 prior X222 mutations rejected; 0 solver steps; 0 remote jobs.",
+  "distinguishing_experiment": "在冻结 H5-r2 快照上逐条施加单概念变异：performance 正数耗时单独/协同篡改、非 UTC 与未来时间戳、claim-bearing audit_note；分别调用 X222 与 X230，并用独立原始快照重建期望值，避免 expected_by_id 自别名。",
+  "falsification_condition": "任一预声明变异被 X230 接受，或任一合法/等价控件被 X230 拒绝，或 80 条既有变异未能全部拒绝，则本假设证伪并如实记录。",
+  "planned_runs": [
+    "local deterministic audit only: L=60/90/120 frozen H5-r2 records; no solver; no remote submission"
+  ],
+  "created_at": "2026-12-30T18:31:24.243620+00:00"
+}

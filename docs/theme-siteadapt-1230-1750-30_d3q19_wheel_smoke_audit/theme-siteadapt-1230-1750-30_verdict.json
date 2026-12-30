@@ -1,0 +1,55 @@
+{
+  "additional_findings": {
+    "import_failure": {
+      "environment_error_reproduced": true,
+      "returncode": 1,
+      "structured_report_written": false
+    },
+    "source_drift": {
+      "check_returncode": 0,
+      "old_check_ok": true,
+      "run_returncode": 0,
+      "solver_hash_after": "d60eb7f8bc8d05de2d7ebe2409dce6524417df52b0291154e5d68d16e677ee05",
+      "solver_hash_before": "01e2220e6f4f3279b0a72fce890fc8b441e56946ca26c54701189669843d1c92",
+      "solver_hash_changed": true,
+      "source_identity_equal_to_canonical": true
+    }
+  },
+  "audit_json_sha256": "d9fc15555ccb4264909e7aec2bd70e87faa4c6dcbbc3a459139bbbc470dedc8a",
+  "independent_review": "pending",
+  "physical_error_below_3_percent": null,
+  "physical_error_note": "Not applicable: no experimental or literature baseline; no physical-accuracy claim.",
+  "pytest_receipt": {
+    "exit_code": 0,
+    "raw_output_sha256": "216b07a58003025fe36dec6a386d1e533d4571cdcdf9173c487d1ae7bb05f6c6",
+    "result": "33 passed, 3 warnings in 30.25s"
+  },
+  "recomputed": {
+    "base_check_count": 4,
+    "base_metrics_match": true,
+    "input_sha256_match": true,
+    "mass_relative_drift": 0.0,
+    "output_sha256_match": true,
+    "reference_max_abs_error": 1.6653345369377348e-16,
+    "stream_roll_max_abs_error": 0.0,
+    "summary_matches": true
+  },
+  "remaining_work": [
+    "Independent adversarial review of the cumulative strict gate.",
+    "Separate subject fix so real import failures produce structured honest-failure evidence."
+  ],
+  "scenario": "infra-for:suboff",
+  "schema": "tensorlbm-residual-audit-verdict/1",
+  "serves": "pending-card: candidate wheel fail-closed behavior and runtime source traceability",
+  "subject_disposition": "request_changes",
+  "summary": {
+    "all_expected": true,
+    "baseline_overall": "PASS",
+    "baseline_passed": 5,
+    "control_count": 6,
+    "controls_accepted_count": 6,
+    "mutation_count": 16,
+    "old_accepted_count": 16,
+    "strict_rejected_count": 16
+  }
+}

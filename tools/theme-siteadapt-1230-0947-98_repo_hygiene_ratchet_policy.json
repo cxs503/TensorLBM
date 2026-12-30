@@ -2798,7 +2798,10 @@
     ".pkl",
     ".pickle",
     ".pt",
-    ".pth"
+    ".pth",
+    ".ckpt",
+    ".onnx",
+    ".safetensors"
   ],
   "max_bytes": 20971520,
   "schema_version": 1,

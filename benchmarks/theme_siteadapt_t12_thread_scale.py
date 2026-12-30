@@ -172,21 +172,93 @@ def _measure(fn: Callable[[], None], repeats: int, warmup: int) -> list[float]:
     return samples
 
 
-def _gemm_fn(a: torch.Tensor, x: torch.Tensor) -> Callable[[], None]:
-    def run() -> None:
-        torch.mm(a, x)
+def _gemm_fn(a: torch.Tensor, x: torch.Tensor) -> Callable[[], torch.Tensor]:
+    def run() -> torch.Tensor:
+        return torch.mm(a, x)
 
     return run
 
 
-def _step_fn(f: torch.Tensor) -> Callable[[], None]:
-    from tensorlbm.solver3d import collide_bgk3d, stream3d
+def _step_fn(f: torch.Tensor) -> Callable[[], torch.Tensor]:
+    from tensorlbm import solver3d
 
-    def run() -> None:
-        g = collide_bgk3d(f, TAU)
-        stream3d(g)
+    def run() -> torch.Tensor:
+        g = solver3d.collide_bgk3d(f, TAU)
+        return solver3d.stream3d(g)
 
     return run
+
+
+def _reference_collision(f: torch.Tensor) -> torch.Tensor:
+    """Independent BGK reference used only outside the timed region."""
+    from tensorlbm import solver3d
+
+    rho, ux, uy, uz = solver3d.macroscopic3d(f)
+    feq = solver3d.equilibrium3d(rho, ux, uy, uz)
+    return f - (f - feq) / TAU
+
+
+def _reference_step(f: torch.Tensor) -> torch.Tensor:
+    """Independent collision plus roll-stream reference for witness values."""
+    from tensorlbm import solver3d
+
+    return solver3d.stream3d_roll(_reference_collision(f))
+
+
+def _assert_scalar_witness(
+    got: object, expected: torch.Tensor, index: int, label: str
+) -> None:
+    """Require every timed call to return the precomputed witness value."""
+    if not isinstance(got, torch.Tensor):
+        raise AssertionError(f"{label} witness: kernel returned no tensor")
+    if got.numel() <= index:
+        raise AssertionError(f"{label} witness: kernel returned an undersized tensor")
+    actual = got.reshape(-1)[index]
+    if not bool(torch.isfinite(actual)):
+        raise AssertionError(f"{label} witness: kernel returned a non-finite value")
+    if not bool(torch.isclose(actual, expected, rtol=1e-12, atol=1e-15)):
+        raise AssertionError(
+            f"{label} witness mismatch: expected {float(expected)!r}, "
+            f"got {float(actual)!r}"
+        )
+
+
+def _measure_witnessed(
+    fn: Callable[[], torch.Tensor],
+    repeats: int,
+    warmup: int,
+    *,
+    witness_index: int,
+    expected: list[torch.Tensor],
+    activate: Callable[[int], None],
+    restore: Callable[[], None],
+) -> list[float]:
+    """Time calls only after arming a distinct input/output witness per call.
+
+    Input activation and witness checks stay outside the timed region.  A
+    route that stops writing, returns a wrong value, or replays an earlier
+    cached result therefore cannot contribute a timing sample.
+    """
+    if len(expected) != warmup + repeats:
+        raise ValueError("witness references must cover every warmup and timed call")
+    call_index = 0
+    samples: list[float] = []
+    try:
+        for _ in range(warmup):
+            activate(call_index)
+            call_index += 1
+            got = fn()
+            _assert_scalar_witness(got, expected[call_index - 1], witness_index, "warmup")
+        for _ in range(repeats):
+            activate(call_index)
+            call_index += 1
+            start = time.perf_counter()
+            got = fn()
+            samples.append((time.perf_counter() - start) * 1e3)
+            _assert_scalar_witness(got, expected[call_index - 1], witness_index, "timed")
+    finally:
+        restore()
+    return samples
 
 
 def _run_gemm_shape(
@@ -200,7 +272,29 @@ def _run_gemm_shape(
     torch.manual_seed(seed + 1000 * m + 31 * k + n)
     a = torch.randn(m, k, dtype=torch.float64)
     x = torch.randn(k, n, dtype=torch.float64)
-    samples = _measure(_gemm_fn(a, x), repeats, warmup)
+    row = int(a.abs().amax(dim=1).argmin())
+    column = int(x.abs().amax(dim=0).argmax())
+    reduction = int(x[:, column].abs().argmax())
+    original = float(a[row, reduction].item())
+    baseline = torch.dot(a[row], x[:, column])
+    deltas = [float(index + 1) for index in range(warmup + repeats)]
+    expected = [baseline + delta * x[reduction, column] for delta in deltas]
+
+    def activate(call_index: int) -> None:
+        a[row, reduction] = original + deltas[call_index]
+
+    def restore() -> None:
+        a[row, reduction] = original
+
+    samples = _measure_witnessed(
+        _gemm_fn(a, x),
+        repeats,
+        warmup,
+        witness_index=row * n + column,
+        expected=expected,
+        activate=activate,
+        restore=restore,
+    )
     return {
         "shape": list(shape),
         "threads": threads,
@@ -208,6 +302,14 @@ def _run_gemm_shape(
         "min_ms": min(samples),
         "max_ms": max(samples),
         "samples_ms": samples,
+        "witness": {
+            "kind": "scalar_output",
+            "input_index": [row, reduction],
+            "output_index": [row, column],
+            "calls": warmup + repeats,
+            "rtol": 1e-12,
+            "atol": 1e-15,
+        },
     }
 
 
@@ -220,7 +322,53 @@ def _run_step_grid(
 ) -> dict[str, object]:
     torch.manual_seed(seed + 1000 * grid)
     f = torch.randn(19, grid, grid, grid, dtype=torch.float64) * 0.01 + 0.1
-    samples = _measure(_step_fn(f), repeats, warmup)
+    run = _step_fn(f)
+    baseline = _reference_step(f)
+    collision_only = _reference_collision(f)
+    stream_sensitive = (baseline - collision_only).abs().reshape(-1) > 1e-12
+    input_index = int(f.abs().argmax())
+    original = float(f.reshape(-1)[input_index].item())
+    delta = 1.0
+    witness_index = -1
+    separation = 0.0
+    try:
+        for _ in range(8):
+            f.reshape(-1)[input_index] = original + delta
+            perturbed = _reference_step(f)
+            difference = (perturbed - baseline).abs().reshape(-1)
+            if bool(stream_sensitive.any()):
+                difference = torch.where(stream_sensitive, difference, torch.zeros_like(difference))
+            witness_index = int(difference.argmax())
+            separation = float(difference[witness_index].item())
+            if separation > 1e-12:
+                break
+            delta *= 2.0
+        else:  # pragma: no cover - deterministic random workloads never take this path
+            raise AssertionError("step input witness is not distinguishable")
+
+        deltas = [float(index + 1) for index in range(warmup + repeats)]
+        expected: list[torch.Tensor] = []
+        for call_delta in deltas:
+            f.reshape(-1)[input_index] = original + call_delta
+            expected.append(_reference_step(f).reshape(-1)[witness_index].detach().clone())
+    finally:
+        f.reshape(-1)[input_index] = original
+
+    def activate(call_index: int) -> None:
+        f.reshape(-1)[input_index] = original + deltas[call_index]
+
+    def restore() -> None:
+        f.reshape(-1)[input_index] = original
+
+    samples = _measure_witnessed(
+        run,
+        repeats,
+        warmup,
+        witness_index=witness_index,
+        expected=expected,
+        activate=activate,
+        restore=restore,
+    )
     return {
         "grid": grid,
         "cells": grid**3,
@@ -229,6 +377,15 @@ def _run_step_grid(
         "min_ms": min(samples),
         "max_ms": max(samples),
         "samples_ms": samples,
+        "witness": {
+            "kind": "scalar_output",
+            "input_index": input_index,
+            "output_index": witness_index,
+            "separation": separation,
+            "calls": warmup + repeats,
+            "rtol": 1e-12,
+            "atol": 1e-15,
+        },
     }
 
 

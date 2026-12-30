@@ -1,0 +1,27 @@
+{
+  "lane": "X219",
+  "kind": "audit",
+  "target": "X213 tools/suboff_accuracy/x213_x210_residual_audit.py and its X201 absolute-scale stationarity metrics",
+  "hypothesis": "X213 对严格正浮点力史的校验未消除 X201 的绝对 1e-15 尺度退化；3 类分块波形在 4 个低尺度下共 12/12 会被 X213 误判为定常，而 X59 全部拒绝；先按最大值归一化再委托 X213 的 X219 门将 12/12 拒绝并保持合法尺度控件判定不变。",
+  "predicted_sign": "X213 false_accept_count=12; X59 rejection_count=12; X219 rejection_count=12; legal_control_accept_count=6",
+  "predicted_magnitude": {
+    "n_mutations": 12,
+    "x213_false_accepts": 12,
+    "x59_rejections": 12,
+    "x219_strict_rejections": 12,
+    "n_legal_controls": 6,
+    "legal_controls_accepted": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "distinguishing_experiment": "固定 600 步热身、200 步/FTT 与 12/8/16 个完整 FTT 块；仅改变正尺度与块均值波形，比较 X213、X59、X219 的 stationary 判定。合法控件保持相同相对波形并把尺度恢复到 1 或改变 dtype/视图。",
+  "falsification_condition": "若 X213 假接受少于 12/12、X59 未拒绝 12/12、X219 未拒绝 12/12，或 canonical/6 个合法控件任一判定改变，则假设证伪并如实报告。",
+  "planned_runs": [
+    "local static mutation campaign",
+    "targeted pytest",
+    "X219 --write/--check",
+    "strict site scans"
+  ],
+  "created_at": "2026-12-30T17:30:04.308576+00:00"
+}

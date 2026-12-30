@@ -1,0 +1,6 @@
+command: PYTHONPATH=$PWD/src pytest -q --disable-warnings tests/test_theme-siteadapt-1230-1806-44_t14_residual_gate.py
+rc: 0
+..............................                                           [100%]
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+30 passed, 1 warning in 0.91s

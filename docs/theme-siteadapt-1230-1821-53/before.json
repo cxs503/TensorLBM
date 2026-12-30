@@ -1,0 +1,20 @@
+[
+  {
+    "fail_at": 2,
+    "created": 1,
+    "leaked": 1,
+    "exception_identity": true
+  },
+  {
+    "fail_at": 3,
+    "created": 2,
+    "leaked": 2,
+    "exception_identity": true
+  },
+  {
+    "fail_at": 4,
+    "created": 3,
+    "leaked": 3,
+    "exception_identity": true
+  }
+]

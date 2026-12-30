@@ -1,0 +1,74 @@
+{
+  "http_status": 200,
+  "response": {
+    "created_at": "2026-12-30T18:21:42.650840+00:00",
+    "created_by": 1,
+    "figures": [],
+    "id": 40489,
+    "markdown": "DONE — implementation complete, pending independent verification — 16/16 snapshot report false accepts closed\n\n# T15 residual snapshot-report semantics audit\n\n## 1. Case introduction\n\nThe singular `snapshot/` ratchet computes a Git-index inventory and a frozen policy digest, but its supplemental `validate_report` function is also used as an evidence gate. That validator previously checked only top-level keys, non-negative counts, finding kind/reason presence, and two count identities. It did not bind the report policy, schema type, tracked count, or finding payload to the repository audit.\n\nThis is a software evidence-integrity case for `infra-for:suboff`: a forged clean report could otherwise hide tracked snapshot drift from the artifact-hygiene gate. No physical geometry, mesh, or flow parameters apply.\n\n| Item | Value |\n|---|---|\n| Reviewed baseline commit | `e379c749745b24ac290bfba723cc4d1b23972bd7` |\n| Implementation commit | `076f7c4ef` |\n| Reviewed snapshot tool SHA-256 | `e22fe0c910e1020ca404b5428c2854c42cfd9fcf7f763c87a683bb454277b09c` |\n| Imported legacy ratchet SHA-256 | `baed514e666deb545a9e6032f8d756303a3fd995b3318e29c34aaed73f91c7ea` |\n| Frozen policy SHA-256 | `992cb9e94f917759d895010df593bab37109d0dd8c1a35483f5371adc92cbe48` |\n| Predeclared report mutations | 16 |\n| Legitimate controls | 5 |\n| Live snapshot findings | 0 |\n\n## 2. Method\n\n1. Reconstructed the old execution path: `load_policy` → `audit_repository` → `validate_report`.\n2. Predeclared 16 single-concept mutations covering policy fields, count fields, schema numeric aliases, and finding payload semantics.\n3. Ran each mutation through the old validator and through a new strict validator.\n4. The strict validator requires matching snapshot-tool, legacy-tool, and policy SHA-256 values, reloads the policy, recomputes the live Git-index audit, and compares the complete report with recursive type-sensitive equality.\n5. Added five controls: canonical report, compact JSON, recursively reordered keys, a genuine inventory-drift failure report, and a genuine oversize failure report. The two failure controls use temporary Git repositories and prove the strict gate accepts legitimate failing evidence rather than merely requiring `all_pass=true`.\n6. Ran the new tests together with the existing T15 snapshot and policy-strictness tests.\n\nThe predeclared decision rule was: old false accepts = 16, strict rejections = 16, strict control accepts = 5, and live findings = 0. No threshold was changed after observing results.\n\n## 3. Results\n\n| Metric | Observed | Predeclared | Deviation |\n|---|---:|---:|---:|\n| Old-validator false accepts | 16/16 | 16/16 | 0 cases |\n| Strict-gate rejections | 16/16 | 16/16 | 0 cases |\n| Strict-gate control accepts | 5/5 | 5/5 | 0 cases |\n| Live snapshot findings | 0 | 0 | 0 findings |\n| Pytest | 80 passed, 1 warning in 32.47s | at least 24 passed | 0 failures |\n\n### Mutation matrix\n\n| Mutation | Old accepted | Strict accepted |\n|---|---|---|\n| `policy_max_bytes_bool` | true | false |\n| `policy_entry_count_negative` | true | false |\n| `policy_inventory_digest_bad` | true | false |\n| `policy_snapshot_dir_wrong` | true | false |\n| `policy_extra_key` | true | false |\n| `counts_tracked_mismatch` | true | false |\n| `schema_version_bool` | true | false |\n| `schema_version_float` | true | false |\n| `policy_not_object` | true | false |\n| `counts_tracked_zero` | true | false |\n| `policy_digest_uppercase` | true | false |\n| `policy_max_bytes_zero` | true | false |\n| `drift_missing_fields` | true | false |\n| `oversize_missing_fields` | true | false |\n| `finding_extra_key` | true | false |\n| `finding_reason_whitespace` | true | false |\n\n### Control matrix\n\n| Control | Strict accepted |\n|---|---|\n| `canonical` | true |\n| `compact_json` | true |\n| `reordered_keys` | true |\n| `legitimate_inventory_drift` | true |\n| `legitimate_oversize` | true |\n\n## 4. Figures\n\nNo figure is included. This task audits a deterministic software evidence gate; it has no field quantity, contour, or physical comparison curve. The raw mutation/control matrices and source hashes above are the appropriate evidence in place of a plot.\n\n## 5. Notes, severity, and limitations\n\n- **High severity, confirmed:** the old validator accepts forged clean reports with invalid policy objects, invalid digests, wrong directories, zero caps, mismatched tracked counts, and bool/float schema aliases. Reproduction: any row in the mutation matrix with `old accepted=true`.\n- **High severity, confirmed:** the old validator accepts malformed finding payloads that omit required drift/oversize fields, add arbitrary keys, or use a whitespace-only reason.\n- **Medium severity, confirmed:** Python equality aliases (`True == 1`, `1 == 1.0`) make type-sensitive comparison mandatory; ordinary dictionary equality is insufficient.\n- **Remediation delivered:** `tools/theme-siteadapt-1230-1811-48_snapshot_report_audit.py` provides `validate_report_strict`, one-command audit generation, and exact evidence recheck.\n- **Disposition:** request changes for any workflow that treats the old structural validator as a trust boundary. The supplemental strict gate is complete pending independent review.\n- **Independence limitation:** this review and implementation were performed in the same agent session; no different-model reviewer has yet reproduced the findings.\n- **Not run:** full repository test suite, CI workflow execution, remote compute, performance measurement, and any physics or engineering acceptance.\n- **Additional checks:** the focused repository-layout pytest passed (23 tests, 300 subtests). The standalone layout checker still reports four pre-existing findings (`regression_report.md`, `src/tensorlbm/shape_gradient.py.bak`, `claims/`, `themes/`); this change adds none of them.\n- **Overclaim boundary:** these results establish software gate behavior only. They do not establish SUBOFF accuracy, solver maturity, or engineering usability.\n\n## 6. Error and acceptance statement\n\nThe reference for this audit is the reviewed implementation identified by the SHA-256 values above, not an experimental or scientific reference. The observed software deviation from the predeclared expectation is **0 cases** for all three primary metrics. A physical error criterion such as “<3%” is not applicable because no physical observable or reference dataset is involved.\n\nThe evidence supports the narrow conclusion that the old report validator false-accepts 16/16 predeclared mutations and the supplemental strict gate rejects 16/16 while accepting 5/5 legitimate controls. **待独立复核。**\n",
+    "mission_id": 36938,
+    "ownership": {
+      "bypass": null,
+      "figures_checked": 0,
+      "mission_id": 36938,
+      "owner": "1"
+    },
+    "readback": {
+      "ledger_error": null,
+      "ledger_ok": true,
+      "ok": true,
+      "readback": {
+        "checked_fields": [
+          "markdown",
+          "figures",
+          "mission_id"
+        ],
+        "checks": [
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "2ebbe7f4e88fc6855708eb13321fa554c239a1e206e3d14555b587221f412c0c",
+            "field": "markdown",
+            "observed_digest": "2ebbe7f4e88fc6855708eb13321fa554c239a1e206e3d14555b587221f412c0c",
+            "ok": true
+          },
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "field": "figures",
+            "observed_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "ok": true
+          },
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "85859db8505c1455a685e6c02b06d2235b957d1006538c024e522e9a8495dda7",
+            "field": "mission_id",
+            "observed_digest": "85859db8505c1455a685e6c02b06d2235b957d1006538c024e522e9a8495dda7",
+            "ok": true
+          }
+        ],
+        "codes": [],
+        "ok": true,
+        "record_missing": false
+      },
+      "report_id": 40489,
+      "submission_id": "d2f511c767524cf18948d16ec869f06f"
+    },
+    "scenario_key": "SITE_ADAPT-T15",
+    "stage": null,
+    "status": "published",
+    "summary": "T15 residual audit: the old singular-snapshot report validator false-accepted 16/16 predeclared mutations; a source/policy-bound typed recomputation gate rejected 16/16 and accepted 5/5 legitimate controls. Focused pytest: 80 passed. No remote compute. Pending independent review.",
+    "tags": [
+      "SITE_ADAPT",
+      "T15",
+      "snapshot",
+      "evidence-gate",
+      "infra-for:suboff"
+    ],
+    "title": "DONE — implementation complete, pending independent verification — 16/16 snapshot report false accepts closed"
+  },
+  "schema_version": 1,
+  "task_key": "theme-siteadapt-1230-1811-48"
+}

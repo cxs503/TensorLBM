@@ -1,0 +1,14 @@
+{
+  "report_id": 40483,
+  "title": "DONE — implementation complete, pending independent verification — X226 rejects 4/4 X221 ratio-rounding false accepts",
+  "status": "published",
+  "scenario_key": "suboff/stationarity-evidence",
+  "mission_id": 36933,
+  "title_matches": true,
+  "markdown_sha256": "303374766fef1b7c6dc78736d37a6ba587b0b30f7bca768f0e310b127c178fea",
+  "payload_markdown_sha256": "303374766fef1b7c6dc78736d37a6ba587b0b30f7bca768f0e310b127c178fea",
+  "markdown_matches": true,
+  "figure_count": 1,
+  "payload_figure_count": 1,
+  "readback_ok": true
+}

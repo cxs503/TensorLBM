@@ -1,0 +1,26 @@
+{
+  "status": "implementation-complete-pending-independent-verification",
+  "canonical_strict_accepted": true,
+  "reproduction": {
+    "ad_rows": 4,
+    "fd_raw_loss_samples": 16,
+    "archived_fd_derivatives": 8,
+    "max_relative_difference": 0.0
+  },
+  "mutation_suite": {
+    "old_gate_false_accepts": 24,
+    "strict_gate_rejections": 24,
+    "legal_controls_accepted": 4
+  },
+  "pytest": {
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2
+  },
+  "limitations": [
+    "L=12, 20 steps, FP64 numerical consistency only",
+    "central finite difference of the same solver is not an experimental reference",
+    "full repository suite and production-scale engineering validation not run"
+  ]
+}

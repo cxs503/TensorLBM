@@ -1,0 +1,16 @@
+{
+  "schema": "suboff-x215-report-receipt/v1",
+  "title": "DONE — X215 audits X210 evidence checker: 12/12 false accepts, 12/12 strict rejections",
+  "report_id": 40430,
+  "http_status": 200,
+  "published_utc": "2026-12-30T17:04:58.258075+00:00",
+  "payload_bytes": 106945,
+  "figure_count": 1,
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "title_matches": true,
+    "mission_id_matches": true,
+    "status": "published"
+  }
+}

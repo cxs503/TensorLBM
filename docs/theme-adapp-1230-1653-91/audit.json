@@ -1,0 +1,312 @@
+{
+  "schema": "tensorlbm.adapp-x183-residual-audit/v1",
+  "task_key": "theme-adapp-1230-1653-91",
+  "audited_task_key": "theme-adapp-1230-1152-52",
+  "audited_tool": "tools/theme-adapp-1230-1152-52_l120_confirmation_audit.py",
+  "audited_tool_sha256": "fb98bb8791b687720d2c318e45c35954d113ec4ceb83017c356cbb9d1ecbdd8a",
+  "audited_corrected_artifact": "docs/theme-adapp-1230-1152-52/corrected_results.json",
+  "audited_corrected_artifact_sha256": "a0e877743657c70f041cca8c34c193c9e36a0d8d849a1563e409fb242c3e0842",
+  "scope": {
+    "raw_records": 20,
+    "groups": 15,
+    "cross_validation_rows": 45,
+    "memory_caps_gib_per_rank": [
+      6.0,
+      8.0,
+      12.0
+    ],
+    "min_confirmation_window": 20
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "title": "Duplicate and non-object group rows are silently ignored",
+      "evidence": [
+        "duplicate_group_row",
+        "nonobject_group_row"
+      ],
+      "impact": "The artifact can claim 15 groups while carrying extra unbound rows."
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "title": "Duplicate cap rows are silently overwritten",
+      "evidence": [
+        "duplicate_cap_row"
+      ],
+      "impact": "A later duplicate can hide a contradictory recommendation row."
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "title": "Cross-validation detail rows and tolerance are not bound",
+      "evidence": [
+        "cross_validation_value",
+        "cross_validation_flag",
+        "cross_validation_identity",
+        "cross_validation_details_removed",
+        "cross_validation_tolerance"
+      ],
+      "impact": "All 45 detail rows can be false or absent while the summary still passes."
+    },
+    {
+      "id": "F4",
+      "severity": "high",
+      "title": "Stale derived claims and audit hashes are accepted",
+      "evidence": [
+        "stale_verdict",
+        "stale_comparison",
+        "audited_tool_hash"
+      ],
+      "impact": "A corrected artifact can retain contradictory old claims or unbound provenance."
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "title": "Boolean and floating-point aliases pass integer fields",
+      "evidence": [
+        "boolean_wmax_alias",
+        "float_window_alias"
+      ],
+      "impact": "Type-confused evidence can satisfy numeric comparisons through Python equality."
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "title": "Unbound approval claims can be added to semantic containers",
+      "evidence": [
+        "unbound_approval_claim"
+      ],
+      "impact": "The checker accepts an engineering_approved flag that no contract defines."
+    }
+  ],
+  "mutation_suite": {
+    "predeclared": 14,
+    "old_false_accepts": 14,
+    "strict_rejects": 14,
+    "rows": [
+      {
+        "name": "duplicate_group_row",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "groups_unique_schema"
+        ]
+      },
+      {
+        "name": "nonobject_group_row",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "groups_unique_schema"
+        ]
+      },
+      {
+        "name": "duplicate_cap_row",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "caps_unique_schema"
+        ]
+      },
+      {
+        "name": "cross_validation_value",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "cross_validation_binding"
+        ]
+      },
+      {
+        "name": "cross_validation_flag",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "cross_validation_binding"
+        ]
+      },
+      {
+        "name": "cross_validation_identity",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "cross_validation_binding"
+        ]
+      },
+      {
+        "name": "cross_validation_details_removed",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "cross_validation_binding"
+        ]
+      },
+      {
+        "name": "cross_validation_tolerance",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "cross_validation_binding"
+        ]
+      },
+      {
+        "name": "stale_verdict",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "stale_derived_fields_absent"
+        ]
+      },
+      {
+        "name": "stale_comparison",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "stale_derived_fields_absent"
+        ]
+      },
+      {
+        "name": "audited_tool_hash",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "audit_metadata_binding"
+        ]
+      },
+      {
+        "name": "boolean_wmax_alias",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "group_value_types"
+        ]
+      },
+      {
+        "name": "float_window_alias",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "group_value_types"
+        ]
+      },
+      {
+        "name": "unbound_approval_claim",
+        "old_checker_pass": true,
+        "strict_checker_pass": false,
+        "old_error": null,
+        "strict_failed_checks": [
+          "caps_unique_schema"
+        ]
+      }
+    ]
+  },
+  "legal_controls": {
+    "total": 6,
+    "strict_accepts": 6,
+    "rows": [
+      {
+        "name": "reversed_groups",
+        "strict_checker_pass": true
+      },
+      {
+        "name": "reversed_caps",
+        "strict_checker_pass": true
+      },
+      {
+        "name": "reversed_cross_checks",
+        "strict_checker_pass": true
+      },
+      {
+        "name": "reversed_sources",
+        "strict_checker_pass": true
+      },
+      {
+        "name": "extra_top_level_metadata",
+        "strict_checker_pass": true
+      },
+      {
+        "name": "reordered_config",
+        "strict_checker_pass": true
+      }
+    ]
+  },
+  "strict_json_suite": {
+    "predeclared": 4,
+    "rejected": 4,
+    "rows": [
+      {
+        "name": "duplicate_top_level_key",
+        "rejected": true,
+        "error": "duplicate object key: schema"
+      },
+      {
+        "name": "duplicate_nested_key",
+        "rejected": true,
+        "error": "duplicate object key: value"
+      },
+      {
+        "name": "nan_constant",
+        "rejected": true,
+        "error": "non-finite JSON constant: NaN"
+      },
+      {
+        "name": "overflow_to_infinity",
+        "rejected": true,
+        "error": "non-finite number at $.value"
+      }
+    ]
+  },
+  "corrected_artifact_check": {
+    "checks": {
+      "finite_numbers": true,
+      "x183_baseline_pass": true,
+      "groups_unique_schema": true,
+      "group_value_types": true,
+      "config_scalar_types": true,
+      "caps_unique_schema": true,
+      "cross_validation_binding": true,
+      "stale_derived_fields_absent": true,
+      "audit_metadata_binding": true
+    },
+    "passed": 9,
+    "total": 9,
+    "pass": true,
+    "details": {
+      "group_contract_errors": [],
+      "group_type_errors": [],
+      "config_type_errors": [],
+      "cap_contract_errors": [],
+      "cross_validation_errors": []
+    }
+  },
+  "disposition": "request changes to the X183 evidence gate; use the cumulative gate and sanitized artifact",
+  "overstated_claims": [
+    "The X183 checker's pass flag does not imply unique evidence rows.",
+    "The X183 cross-validation pass flag does not bind its 45 detail rows.",
+    "The X183 corrected artifact's inherited verdict and comparison fields are stale and contradictory."
+  ],
+  "independence_limitations": "Same-executor adversarial reconstruction; no cross-model review and no new L=120 solver run.",
+  "checks_not_run": [
+    "new L=120 solver execution",
+    "physical C_T accuracy assessment",
+    "cross-model independent review"
+  ],
+  "resource_usage": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0
+  }
+}

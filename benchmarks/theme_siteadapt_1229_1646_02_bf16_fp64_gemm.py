@@ -46,13 +46,70 @@ def _inputs(shape: tuple[int, int, int]) -> tuple[torch.Tensor, torch.Tensor, in
     return A, X, seed
 
 
+def _bitwise_equal(left: torch.Tensor, right: torch.Tensor) -> bool:
+    if left.dtype != right.dtype or left.shape != right.shape:
+        return False
+    return torch.equal(
+        left.contiguous().view(torch.int64), right.contiguous().view(torch.int64)
+    )
+
+
+def _timing_variants(
+    A: torch.Tensor, X: torch.Tensor, count: int
+) -> list[tuple[torch.Tensor, torch.Tensor]]:
+    """Return distinct, deterministic inputs for warmup and timed calls."""
+
+    variants: list[tuple[torch.Tensor, torch.Tensor]] = []
+    for index in range(count):
+        left = A.clone()
+        right = X.clone()
+        left.reshape(-1)[0] = float(index + 1)
+        right.reshape(-1)[-1] = float(2 * index + 1)
+        variants.append((left, right))
+    return variants
+
+
+def _check_timing_witness(
+    got: torch.Tensor,
+    reference: torch.Tensor,
+    A: torch.Tensor,
+    X: torch.Tensor,
+    before_A: torch.Tensor,
+    before_X: torch.Tensor,
+) -> None:
+    if got.dtype != torch.float64 or got.shape != reference.shape:
+        raise RuntimeError("timing output witness failed: dtype or shape mismatch")
+    if not bool(torch.isfinite(got).all()) or not bool(torch.isfinite(reference).all()):
+        raise RuntimeError("timing output witness failed: non-finite result")
+    if op.relative_max_error(got, reference) > op.FP64_REL_TOL:
+        raise RuntimeError("timing output witness failed: result mismatch")
+    if not _bitwise_equal(A, before_A) or not _bitwise_equal(X, before_X):
+        raise RuntimeError("timing input witness failed: operator mutated its inputs")
+
+
 def _measure(A: torch.Tensor, X: torch.Tensor, k_chunk: int, repeats: int) -> list[float]:
-    op.bf16_forward_fp64_mm(A, X, k_chunk=k_chunk)
+    """Time changing inputs and reject cached, stopped, or mutating operators."""
+
+    prepared: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]] = []
+    for left, right in _timing_variants(A, X, repeats + 1):
+        before_left = left.clone()
+        before_right = right.clone()
+        reference = op.fsum_reference(
+            left.to(torch.bfloat16), right.to(torch.bfloat16)
+        )
+        prepared.append((left, right, before_left, before_right, reference))
+
+    left, right, before_left, before_right, reference = prepared[0]
+    warmup = op.bf16_forward_fp64_mm(left, right, k_chunk=k_chunk)
+    _check_timing_witness(warmup, reference, left, right, before_left, before_right)
+
     samples: list[float] = []
-    for _ in range(repeats):
+    for left, right, before_left, before_right, reference in prepared[1:]:
         start = time.perf_counter()
-        op.bf16_forward_fp64_mm(A, X, k_chunk=k_chunk)
-        samples.append((time.perf_counter() - start) * 1000.0)
+        got = op.bf16_forward_fp64_mm(left, right, k_chunk=k_chunk)
+        elapsed_ms = (time.perf_counter() - start) * 1000.0
+        _check_timing_witness(got, reference, left, right, before_left, before_right)
+        samples.append(elapsed_ms)
     return samples
 
 

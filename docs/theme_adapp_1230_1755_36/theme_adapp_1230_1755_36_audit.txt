@@ -1,0 +1,7 @@
+command: PYTHONPATH=src python3 tools/theme_adapp_1230_1755_36_regression_binding_audit.py --check
+exit_code: 0
+old_false_accepts: 16
+new_rejections: 16
+baseline_pinned_rejections: 12
+controls_passed: 6
+all_checks_passed: true

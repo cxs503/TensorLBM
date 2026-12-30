@@ -1,0 +1,4 @@
+....................................                                     [100%]
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+36 passed, 1 warning in 0.53s

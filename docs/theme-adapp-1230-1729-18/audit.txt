@@ -1,0 +1,1 @@
+{"fixed_contract_ok": true, "invalid_cases": 3, "natural_runtime_error_leaks": 0, "natural_value_error_rejections": 3, "pre_collision_value_error_rejections": 3, "valid_hashes_match_baseline": true, "valid_mask_equals_weight_bitwise": true}

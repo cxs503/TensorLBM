@@ -1,0 +1,28 @@
+{
+  "lane": "X222",
+  "kind": "audit",
+  "target": "X218 at commit 09ab501ae7c3d7fad92f8aa8a5fc86c407135910; source SHA256 33a6f629afd834bb3e2997e95dfb559baacbd7ff32236e92b36ef388747c25e6",
+  "hypothesis": "X218 的严格快照绑定仍遗漏 environment、performance 与顶层元数据语义，并将对同一 normalized 对象的自比较称为独立检查；因此 12/12 预声明单概念元数据/来源变异会被 X218 假接受，而 X222 累积门会全部拒绝并保留 7/7 合法控件。",
+  "predicted_sign": "X218 false-accept sign positive; X222 false-accept sign negative.",
+  "predicted_magnitude": {
+    "x218_false_accepts": "12/12",
+    "x222_mutation_rejections": "12/12",
+    "x222_legal_control_accepts": "7/7",
+    "cumulative_mutation_rejections": "80/80",
+    "independent_snapshot_mismatches": 0
+  },
+  "distinguishing_experiment": "在身份归一化 canonical 控件上每次只改一个未绑定字段（顶层验收声明、环境哈希/版本、性能 cell_steps、非有限时间戳等），并以 canonical、反转顺序、无害元数据、合法时间戳、合法 wall-time 和额外 smoke 作为对照；X222 另从原始 snapshot 独立重建两份已知身份归一化后比较全部绑定字段。",
+  "falsification_condition": "若 X218 拒绝任一预声明变异、X222 接受任一变异、X222 拒绝任一合法控件、独立快照重建出现失配、或累计既有变异未全部拒绝，则本假设证伪并如实报告。",
+  "planned_runs": [
+    {
+      "run_id": "x222_static_metadata_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "node_hours": 0.0,
+      "scope": "deterministic local static audit and pytest"
+    }
+  ],
+  "created_at": "2026-12-30T17:47:51.724309+00:00",
+  "pilot_disclosure": "Exploratory in-memory probes before preregistration confirmed candidate acceptance; the final 12-case matrix was frozen afterward. This is pilot-informed, not fully blind."
+}

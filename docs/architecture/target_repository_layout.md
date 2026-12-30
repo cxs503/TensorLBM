@@ -6,8 +6,6 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
-The [m36811 root-recovery ledger](migrations/m36811-root-recovery-2026-12-31.json) records the original claim files and source snapshot under the mission archive. The formal solver and benchmark paths retain their existing entry points.
-
 The [later December 30 evidence ledger](migrations/concurrent-benchmark-evidence-wave-2026-12-30.json)
 indexes the original SUBOFF audits, CPU diagnostics and queue-blocked H2 campaign.
 
@@ -1537,3 +1535,9 @@ The [source-conflict and inverse-audit ledger](migrations/concurrent-source-conf
 The [AD step Schema placement ledger](migrations/ad-step-schema-placement-2026-12-30.json) records the case-owned Schema, its unchanged Git object and the published command and evidence paths for the original microbenchmark.
 
 The [AD rate and fast-path evidence ledger](migrations/ad-rate-and-fastpath-evidence-2026-12-30.json) records the archived rate-contract and minimal-example files and the repaired guide links.
+
+The [m36811 root recovery ledger](migrations/m36811-root-recovery-2026-12-31.json)
+records the original claim, claim registry and source snapshot. The
+[concurrent root recovery ledger](migrations/concurrent-root-recovery-2026-12-31.json)
+also records the T06 claim and the GEMM diagnostic report added while that
+recovery was pending. The GEMM runner retains its local report filename.

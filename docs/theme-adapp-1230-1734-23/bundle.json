@@ -1,0 +1,152 @@
+{
+  "audit_environment": {
+    "device": "cpu",
+    "dtype": "float64",
+    "note": "Environment of this evidence audit only; the original T10 rollout environment was not recorded.",
+    "numpy": "2.4.6",
+    "python": "3.11.6",
+    "schema": "theme-adapp-1230-1734-23/audit-environment/v1",
+    "torch": "2.7.1"
+  },
+  "payload": {
+    "gates": {
+      "bf16_max": 0.05,
+      "fd_max": 1e-05,
+      "fp32_max": 0.0001,
+      "stability": "rel(40) <= 2*rel(20) + 1e-6"
+    },
+    "gates_passed": {
+      "bf16_20": true,
+      "bf16_40": true,
+      "fd_20": true,
+      "fd_40": true,
+      "fp32_20": true,
+      "fp32_40": true,
+      "stability_bf16": true,
+      "stability_fp32": true
+    },
+    "pass": true,
+    "rows": [
+      {
+        "grad_bf16": {
+          "l_over_d_mult": -5.360096134666591,
+          "nose_len_mult": -0.17477038413543838,
+          "r_over_l": -146.09820566418654,
+          "stern_len_mult": -0.44758318056814694
+        },
+        "grad_fd": {
+          "l_over_d_mult": -5.38065257948972,
+          "nose_len_mult": -0.17555710307703976,
+          "r_over_l": -145.78478017117646,
+          "stern_len_mult": -0.4498011296760751
+        },
+        "grad_fp32": {
+          "l_over_d_mult": -5.3805828052423585,
+          "nose_len_mult": -0.17555711678513633,
+          "r_over_l": -145.784772457723,
+          "stern_len_mult": -0.4498011758858426
+        },
+        "grad_fp64": {
+          "l_over_d_mult": -5.380582327854215,
+          "nose_len_mult": -0.1755570958932077,
+          "r_over_l": -145.78478011671268,
+          "stern_len_mult": -0.4498011209793155
+        },
+        "loss_bf16": 12.31110645076564,
+        "loss_fp32": 12.31110645076564,
+        "loss_fp64": 12.31110645076564,
+        "rel_bf16": 0.002153089835309368,
+        "rel_fd": 4.815555699439622e-07,
+        "rel_fp32": 5.260367112984741e-08,
+        "steps": 20
+      },
+      {
+        "grad_bf16": {
+          "l_over_d_mult": -3.5461026677140834,
+          "nose_len_mult": -0.10401971968119361,
+          "r_over_l": -104.12045695128771,
+          "stern_len_mult": -0.26577236346817057
+        },
+        "grad_fd": {
+          "l_over_d_mult": -3.575334876160241,
+          "nose_len_mult": -0.1053177554055651,
+          "r_over_l": -103.68182545242632,
+          "stern_len_mult": -0.2682007380627738
+        },
+        "grad_fp32": {
+          "l_over_d_mult": -3.575266286473867,
+          "nose_len_mult": -0.10531778032199363,
+          "r_over_l": -103.68181324317288,
+          "stern_len_mult": -0.26820080656650225
+        },
+        "grad_fp64": {
+          "l_over_d_mult": -3.575265519340889,
+          "nose_len_mult": -0.1053177473456786,
+          "r_over_l": -103.68182531707158,
+          "stern_len_mult": -0.26820073351748963
+        },
+        "loss_bf16": 8.321493745825322,
+        "loss_fp32": 8.321493745825322,
+        "loss_fp64": 8.321493745825322,
+        "rel_bf16": 0.004237442974362262,
+        "rel_fd": 6.685403543869132e-07,
+        "rel_fp32": 1.1661905812483783e-07,
+        "steps": 40
+      }
+    ],
+    "scheme": {
+      "backward": "constant-left GEMM VJP quantized to the arm dtype, FP32 accumulation for bf16 (bf16_mm_fp32), cast to FP64",
+      "cpu_bf16_optin": "TENSORLBM_BF16_CPU=1",
+      "fd_relative_step": 1e-06,
+      "forward": "FP64 GEMM (differentiable_step_gemm, checkpoint=True)",
+      "grid": "L=12 SUBOFF bare hull, 25x25x72 cells, Re=1000, u_in=0.06",
+      "params": [
+        "r_over_l",
+        "l_over_d_mult",
+        "nose_len_mult",
+        "stern_len_mult"
+      ]
+    },
+    "task_key": "theme-adapp-1230-0019-40"
+  },
+  "provenance": {
+    "audit_environment_file": "docs/theme-adapp-1230-1734-23/environment.json",
+    "audit_environment_file_sha256": "db90dcf67fb6a23d89a1825ee9da211193fdb4410085b6f31f603b4d724f2a2e",
+    "engineering_acceptance": false,
+    "fd_raw_losses": {
+      "archived_records": 0,
+      "expected_records": 16,
+      "reason": "The archived T10 payload stores final FD gradients but not the 16 perturbed losses.",
+      "status": "withheld"
+    },
+    "payload_file": "docs/theme-adapp-1230-0019-40/results.json",
+    "payload_file_sha256": "1fd17add19c8dba7c273dbf358ddc90a3a7880d6f3d267978a8b583f2650f71d",
+    "payload_object_sha256": "6fefd5fa139ad9ea774ddb59da691cad7b7c7fdd4d4538b2d705b49341874842",
+    "reference_qualification": {
+      "experimental_reference": "none",
+      "fd_check": "final central-difference gradients only; raw perturbed losses withheld",
+      "gradient_reference": "archived FP64 AD gradient"
+    },
+    "source_sha256": {
+      "src/tensorlbm/_collision_primitives.py": "defea1dda88935137406274cc63e298096a4201ccef4af22c04b5a6f44bb57a4",
+      "src/tensorlbm/_lattice3d_primitives.py": "8670980e36261e48e87d6887aa49e2f6a37742d1fc0e6899c42e84041bee8a08",
+      "src/tensorlbm/autograd_path.py": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+      "src/tensorlbm/d3q19.py": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+      "src/tensorlbm/diff_voxelize.py": "f29c788972a81d7acd6e8e8db0685d43ee034c1a9e66da6840276575a0ce65fc",
+      "src/tensorlbm/gemm_step.py": "84eef93a79191ba08e826ef917f256844a6631581a5dfa3d90d1ec43bcd08895",
+      "src/tensorlbm/kernels/small_k_gemm.py": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53",
+      "src/tensorlbm/mixed_ad.py": "7b3e0f599ad6e3eb7b09ee943bd2df4dea9fee6c7fa6d259d234c90244fad04a",
+      "src/tensorlbm/soft_geometry.py": "857735695a3d8ed59d9f5696fb3409b9bec0ccb81fcce9aeef8ceea6a7bcfefe",
+      "src/tensorlbm/solver3d.py": "01e2220e6f4f3279b0a72fce890fc8b441e56946ca26c54701189669843d1c92",
+      "src/tensorlbm/suboff_ad.py": "0d5c562a204c177f09b56ddae8254f0981740c8f02be1778ae8c12464a697e33",
+      "src/tensorlbm/suboff_cad.py": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+      "src/tensorlbm/suboff_fast_cpu.py": "6703134a13051280712cb0fb6dc0e69fd7adb96dc5e8502fdddfd4ea816014bc",
+      "src/tensorlbm/voxelize.py": "dce97e5b9aaa80f67efbba4d464a6915e93000eda4b28c34a933fc353b1af7b3",
+      "tests/test_theme-adapp-1230-0019-40_bf16_bound.py": "fed85e8ef9426857ce79d58fa0465971a3c8dd78f2acff7169619b16f7a093cd",
+      "tools/theme-adapp-1230-0019-40_bf16_bound.py": "c0b82d30a0cc5cab661a98c5cc8ca389007b9087db2749cb6f3805f4c67101f8",
+      "tools/theme-adapp-1230-0732-17_t10_evidence_audit.py": "f42ce9356216cdbc35440fbe31ddbaac907ba900c2bc916cf04afefbe549a13e"
+    }
+  },
+  "schema": "theme-adapp-1230-1734-23/t10-provenance-bundle/v1",
+  "task_key": "theme-adapp-1230-1734-23"
+}

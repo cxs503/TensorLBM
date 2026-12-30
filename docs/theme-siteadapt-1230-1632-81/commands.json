@@ -1,0 +1,80 @@
+{
+  "commands": [
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme-siteadapt-1230-1632-81_policy_strictness.py tests/test_theme-siteadapt-1230-1632-81_snapshot_ratchet.py tests/test_theme-siteadapt-1230-1632-81_policy_audit.py tests/test_theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py tests/test_theme-siteadapt-1230-1309-86_index_ratchet.py",
+      "evidence": "pytest.txt",
+      "exit_code": 0,
+      "result": "74 passed"
+    },
+    {
+      "command": "python3 tools/theme-siteadapt-1230-1632-81_policy_audit.py --output docs/theme-siteadapt-1230-1632-81/results.json --verdict docs/theme-siteadapt-1230-1632-81/verdict.json",
+      "evidence": "results.json",
+      "exit_code": 0,
+      "result": {
+        "after_control_accepts": 6,
+        "after_coverage_detections": 4,
+        "after_rejections": 15,
+        "before_coverage_false_accepts": 4,
+        "before_false_accepts": 14,
+        "ci_wired": true,
+        "controls": 6,
+        "coverage_probes": 4,
+        "invalid_cases": 15,
+        "legacy_live_findings": 0,
+        "snapshot_live_findings": 0
+      }
+    },
+    {
+      "command": "python3 tools/theme-siteadapt-1230-1632-81_policy_audit.py --check docs/theme-siteadapt-1230-1632-81/results.json",
+      "evidence": "results.json",
+      "exit_code": 0,
+      "result": "strict policy evidence: PASS"
+    },
+    {
+      "command": "python3 tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py --policy tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet_policy.json",
+      "evidence": "results.json",
+      "exit_code": 0,
+      "result": {
+        "allowlist_drift": 0,
+        "allowlist_entries": 556,
+        "allowlist_stale": 0,
+        "heavy_tracked": 556,
+        "new_heavy_tracked": 0,
+        "oversize_tracked": 0,
+        "total_findings": 0,
+        "tracked_entries": 25181
+      }
+    },
+    {
+      "command": "python3 tools/theme-siteadapt-1230-1632-81_snapshot_ratchet.py --policy tools/theme-siteadapt-1230-1632-81_snapshot_policy.json",
+      "evidence": "results.json",
+      "exit_code": 0,
+      "result": {
+        "oversize_snapshot_tracked": 0,
+        "total_findings": 0,
+        "tracked_snapshot_entries": 8
+      }
+    },
+    {
+      "command": "bash -n tools/check_repository_governance.sh",
+      "evidence": "test_repository_governance_invokes_both_ratchets",
+      "exit_code": 0,
+      "result": "syntax OK"
+    },
+    {
+      "command": "git diff --check",
+      "evidence": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": "python3 site_gate scan over every added/modified file",
+      "evidence": "site_gate.json",
+      "exit_code": 0,
+      "result": "all []"
+    }
+  ],
+  "remote_jobs": [],
+  "schema_version": 1,
+  "task_key": "theme-siteadapt-1230-1632-81"
+}

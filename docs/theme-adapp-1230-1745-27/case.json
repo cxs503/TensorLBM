@@ -1,0 +1,37 @@
+{
+  "schema": "wall-field-low-speed-case-v1",
+  "decision": "Determine whether the broadcastable wall-law field AD returns accurate roots and gradients at positive near-wall speeds many orders below one.",
+  "alternatives": [
+    "retain the legacy absolute bracket and residual-only gate",
+    "scale composite-law brackets by the viscous estimate, stabilise small-y+ law evaluation, and gate on relative bracket width"
+  ],
+  "hypothesis": "The legacy field AD falsely accepts inaccurate Reichardt and Spalding roots below u=1e-24 because a fixed upper-bracket floor and nested inverse resolution dominate; the scaled/stable implementation removes the error without changing ordinary-speed forward values.",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: wall-model parameter sensitivity and C_T error budget; move the wall-model AD gradient correctness and fail-closed convergence indicator",
+  "laws": ["log", "reichardt", "spalding"],
+  "velocities": [1e-12, 1e-18, 1e-24, 1e-30, 1e-40, 1e-100, 1e-300],
+  "baseline": {
+    "y": 2.0,
+    "nu": 1e-4,
+    "nu_floor": 2e-4,
+    "kappa": 0.41,
+    "b": 5.2
+  },
+  "metrics": {
+    "forward_relative_error": "<=1e-10 for all 21 cases against an independent scalar solve",
+    "comparable_gradient_relative_error": "<=1e-6 for AD against independent scalar central differences",
+    "legacy_false_acceptance": "all 8 composite-law cases with u<=1e-30 exceed 1e-6 forward relative error",
+    "legacy_extreme_error": "worst legacy error at u<=1e-30 exceeds 1e6",
+    "iteration_budget": "iterations=1 rejects all three laws at u=1e-30",
+    "compatibility": "ordinary-speed forward values are bitwise equal to the legacy vectorised path"
+  },
+  "analysis": "Report every case; no outliers are removed. Forward error is abs(actual-reference)/abs(reference). Gradient error is abs(AD-FD)/abs(FD) for predeclared comparable parameters. Log-law u gradients are excluded because the finite small-u root changes below FP64 resolution; log-law y, nu_floor, kappa and b remain comparable.",
+  "stopping_rule": "Stop after the fixed 21-case grid and regression suite; do not tune thresholds after inspecting results.",
+  "resource_limits": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "container_scope": "micro numerical probe only"
+  },
+  "reference_qualification": "Numerical reference only: independent Python standard-library scalar bisection with stable expm1/series evaluation. No experimental ship-performance reference is used.",
+  "safety_statement": "This numerical closure probe does not replace professional review or sign-off for ship engineering."
+}

@@ -1,0 +1,1 @@
+{"all_passed": true, "legal_controls_accepted": 6, "max_abs_diff_vs_fresh": 0.0, "old_gate_false_accepts": 16, "output_hash_mismatches": 0, "strict_gate_rejections": 16}

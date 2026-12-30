@@ -1,0 +1,80 @@
+{
+  "all_pass": true,
+  "cases": [
+    {
+      "created_count": 0,
+      "error_type": "InjectedAllocationFailure",
+      "exception_identity": true,
+      "expected_created_count": 0,
+      "fail_at": 1,
+      "leaked_names": [],
+      "passed": true,
+      "processes": 2,
+      "workers_started": []
+    },
+    {
+      "created_count": 1,
+      "error_type": "InjectedAllocationFailure",
+      "exception_identity": true,
+      "expected_created_count": 1,
+      "fail_at": 2,
+      "leaked_names": [],
+      "passed": true,
+      "processes": 2,
+      "workers_started": []
+    },
+    {
+      "created_count": 2,
+      "error_type": "InjectedAllocationFailure",
+      "exception_identity": true,
+      "expected_created_count": 2,
+      "fail_at": 3,
+      "leaked_names": [],
+      "passed": true,
+      "processes": 2,
+      "workers_started": []
+    },
+    {
+      "created_count": 3,
+      "error_type": "InjectedAllocationFailure",
+      "exception_identity": true,
+      "expected_created_count": 3,
+      "fail_at": 4,
+      "leaked_names": [],
+      "passed": true,
+      "processes": 2,
+      "workers_started": []
+    }
+  ],
+  "legal": {
+    "L": 4.0,
+    "P": 1,
+    "cells": 1536,
+    "dtype": "float64",
+    "enabled": false,
+    "fallback_calls": 80,
+    "finite": true,
+    "grid": [
+      8,
+      8,
+      24
+    ],
+    "kind": "app",
+    "native_calls": 0,
+    "steps": 40,
+    "tag": "off",
+    "threads_per_worker": 1,
+    "warmup": 0,
+    "workers": [
+      {
+        "fallback_calls": 80,
+        "finite": true,
+        "native_calls": 0,
+        "nzl": 8,
+        "rank": 0,
+        "threads": 1,
+        "z0": 0
+      }
+    ]
+  }
+}

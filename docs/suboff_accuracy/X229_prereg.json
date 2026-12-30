@@ -1,0 +1,30 @@
+{
+  "lane": "X229",
+  "kind": "audit",
+  "target": "X223 tools/suboff_accuracy/x223_x219_numeric_representation_audit.py numeric parser and evidence comparator",
+  "target_commit": "8573987b63b50a7c53684666f4d6282edeb7e6f3",
+  "target_source_sha256": "26705f5ac21678fda03068cc7c0efca5f7dd6ab40155950c6657299efe0eaf55",
+  "hypothesis": "X223 的 Decimal 检查只拒绝非零下溢和符号零；3 个非零 float 字段各替换为 4 个数学值不同但 float(Decimal(token)) 与 canonical 相同的 token，共 12/12 会被 X223 validate_evidence 接受。保留 Decimal 并逐 token 精确比较的 X229 累积门将 12/12 拒绝，同时接受 canonical、6/6 合法序列化控件和 4/4 精确等值 lexical 控件。",
+  "predicted_sign": "X223 false accepts = positive (12/12); X229 rejections = 12/12.",
+  "predicted_magnitude": "12/12 false accepts across 3 nonzero fields × 4 precision-loss tokens; 0 false accepts for X229; 6/6 baseline legal controls plus 4/4 exact-equality lexical controls accepted.",
+  "distinguishing_experiment": "在 canonical X219 结果 JSON 上做单字段 token 替换；以 Decimal(token) != Decimal(canonical_token) 且 float(Decimal(token)) == canonical float 为独立精确参考标签，分别调用 X223 与 X229 的 validate_evidence。合法控件只改变 JSON 排版/转义，精确等值控件使用数学相等的不同 token。",
+  "falsification_condition": "若 X223 拒绝任一预声明 12 例，或 X229 未拒绝全部 12 例，或 X229 拒绝 canonical/6 个合法序列化控件/4 个精确等值控件，则本假设证伪。",
+  "planned_runs": [
+    "x229_static_numeric_lexical_audit: 0 solver steps, 0 remote jobs"
+  ],
+  "created_at": "2026-12-30T18:28:23.198407+00:00",
+  "updates": [
+    {
+      "timestamp": "2026-12-30T18:31:13.374869+00:00",
+      "type": "pilot_falsification_and_harness_correction",
+      "observation": "Pilot X229 implementation rejected canonical X219 because the artifact legitimately contains -0.0; loader-level signed-zero rejection was too strict. The ci95 token needle also matched the longer x59 value prefix, so only 8/12 intended X223 mutations were exercised.",
+      "decision": "Preserve signed zero in ExactFloat and compare zero sign in validate_evidence; restore 7/7 loader negatives and add a separate signed-zero evidence control. Use trailing-comma-delimited numeric needles so the intended path is mutated. Original hypothesis and thresholds remain unchanged; corrected campaign will be run after this update."
+    },
+    {
+      "timestamp": "2026-12-30T18:32:38.546057+00:00",
+      "type": "corrected_campaign_result",
+      "observation": "X223 false accepts=12/12; X229 mutation rejections=12/12; legal serialization accepts=6/6; exact-equality accepts=4/4; strict-loader rejections=7/7; signed-zero evidence rejections=1/1 for both gates.",
+      "decision": "Original hypothesis confirmed after harness corrections; companion gate pending independent review."
+    }
+  ]
+}

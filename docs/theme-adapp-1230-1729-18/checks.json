@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "exit_code": 0,
+    "expected_fixed_contract_ok": false
+  },
+  "diff_check": {
+    "exit_code": 0
+  },
+  "fixed_audit": {
+    "exit_code": 0,
+    "fixed_contract_ok": true
+  },
+  "full_post_rebase_regression": {
+    "cores": 25,
+    "failed": 1,
+    "failure": "ModuleNotFoundError: einops in existing test_suboff_drag_and_geometry_gradients_are_bitwise",
+    "job_id": "cj17932",
+    "passed": 183,
+    "pytest_seconds": 9.69,
+    "rc": 1,
+    "skipped": 0,
+    "state": "failed",
+    "waited_s": null,
+    "wall_s": null
+  },
+  "independent_verification": "pending",
+  "new_tests": {
+    "collected": 27,
+    "collection_exit_code": 0,
+    "included_in_reduced_regression": true,
+    "isolated_post_extension_run": "not_run"
+  },
+  "pre_rebase_regression": {
+    "cores": 25,
+    "failed": 0,
+    "job_id": "cj17928",
+    "passed": 157,
+    "pytest_seconds": 28.98,
+    "rc": 0,
+    "skipped": 0,
+    "state": "succeeded",
+    "waited_s": null,
+    "wall_s": null
+  },
+  "py_compile": {
+    "exit_code": 0
+  },
+  "reduced_regression": {
+    "cores": 25,
+    "failed": 0,
+    "job_id": "cj17933",
+    "passed": 152,
+    "pytest_seconds": 14.63,
+    "rc": 0,
+    "skipped": 0,
+    "state": "succeeded",
+    "waited_s": null,
+    "wall_s": null
+  },
+  "remote_physical_jobs": 0,
+  "timing_note": "queue and job wall fields were not exposed by compute receipts; pytest wall times are recorded in raw logs"
+}

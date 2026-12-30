@@ -1,0 +1,49 @@
+{
+  "schema": "suboff-x215-verification/v1",
+  "lane": "X215",
+  "checks": [
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x215_test_x210_evidence_audit.py tools/suboff_accuracy/x210_test_stationarity_input_audit.py",
+      "exit_code": 0,
+      "passed": 93,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_seconds": 6.54
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x215_x210_evidence_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x215_x210_evidence_audit.py tools/suboff_accuracy/x215_test_x210_evidence_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff HEAD~2 --check",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": [
+    {
+      "path": "tools/suboff_accuracy/x215_x210_evidence_audit.py",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x215_test_x210_evidence_audit.py",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X215_x210_evidence_audit.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X215_x210_evidence_audit.md",
+      "findings": []
+    }
+  ],
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "suboff-acc/x229-report-receipt/v1",
+  "lane": "X229",
+  "report_id": 40503,
+  "title": "DONE — implementation complete, pending independent verification — X229 rejects 12/12 X223 precision-loss false accepts",
+  "status": "published",
+  "scenario_key": "suboff",
+  "mission_id": 36948,
+  "markdown_sha256": "b3b6dce27aefaa0733bbd8881a9e90487ced0454e13300441f2dbd644cce36a6",
+  "figures": 1,
+  "readback": {
+    "http_status": 200,
+    "id_matched": true,
+    "title_matched": true,
+    "mission_id_matched": true,
+    "markdown_sha256_matched": true,
+    "figure_count_matched": true
+  },
+  "created_at": "2026-12-30T18:36:24.656269+00:00"
+}

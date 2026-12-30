@@ -1,0 +1,33 @@
+{
+  "evidence_sha256": "662a8ccb35633cff2b7e1fdfcf3cbdbf4db79c0a85ee371427918ce50e8991c0",
+  "limitations": [
+    "The audit covers the reviewed report-validator semantics only.",
+    "No physics, performance, or engineering acceptance is claimed.",
+    "Independent review remains required."
+  ],
+  "schema_version": 1,
+  "sources": {
+    "legacy_tool": {
+      "path": "tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py",
+      "sha256": "baed514e666deb545a9e6032f8d756303a3fd995b3318e29c34aaed73f91c7ea"
+    },
+    "policy": {
+      "path": "tools/theme-siteadapt-1230-1632-81_snapshot_policy.json",
+      "sha256": "992cb9e94f917759d895010df593bab37109d0dd8c1a35483f5371adc92cbe48"
+    },
+    "snapshot_tool": {
+      "path": "tools/theme-siteadapt-1230-1632-81_snapshot_ratchet.py",
+      "sha256": "e22fe0c910e1020ca404b5428c2854c42cfd9fcf7f763c87a683bb454277b09c"
+    }
+  },
+  "status": "COMPLETE_PENDING_INDEPENDENT_REVIEW",
+  "summary": {
+    "cases": 16,
+    "controls": 5,
+    "live_findings": 0,
+    "old_false_accepts": 16,
+    "strict_control_accepts": 5,
+    "strict_rejections": 16
+  },
+  "task_key": "theme-siteadapt-1230-1811-48"
+}

@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "lane": "X220",
+  "target": "X215 strict JSON evidence checker numeric representation",
+  "target_commit": "927f2fdd152f37eea5d96cd3e2776faf34977886",
+  "prereg_created_at": "2026-12-30T17:32:56.895373+00:00",
+  "source_sha256": {
+    "tools/suboff_accuracy/x215_x210_evidence_audit.py": "7db22fdf6150273508fa125162d779e905cf5a63d5c6d911c4f9916f2e1a6b98",
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": "3b19edf656c388386b1f2181736bd10445300884989f13389d24c0d62934b061"
+  },
+  "target_hashes_ok": {
+    "x215": true,
+    "x210": true
+  },
+  "base_case": {
+    "description": "canonical X210 result serialized by X215 deterministic renderers",
+    "json_sha256": "0a8022ea3610b58b88b90cba9f168a6945dc4300d38714cb924d3570b35f0f72",
+    "markdown_sha256": "c24e317123e66ecf64a3ee7f8309318b9f943e9545208a49e426434d6d5d12ca"
+  },
+  "summary": {
+    "n_mutations": 12,
+    "x215_false_accepts": 12,
+    "x220_mutation_rejections": 12,
+    "n_underflow_mutations": 6,
+    "x215_underflow_false_accepts": 6,
+    "n_signed_zero_mutations": 6,
+    "x215_signed_zero_false_accepts": 6,
+    "n_legal_controls": 6,
+    "x220_legal_control_accepts": 6,
+    "n_loader_negatives": 7,
+    "x215_loader_false_accepts": 2,
+    "x220_loader_rejections": 7,
+    "canonical_x215_accepted": true,
+    "canonical_x220_accepted": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "canonical_control": {
+    "x215": {
+      "status": "accepted",
+      "error_type": null,
+      "message": null
+    },
+    "x220": {
+      "status": "accepted",
+      "error_type": null,
+      "message": null
+    }
+  },
+  "mutations": [
+    {
+      "name": "summary.node_hours:1e-9999",
+      "field": "summary.node_hours",
+      "token": "1e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: 1e-9999"
+      }
+    },
+    {
+      "name": "summary.node_hours:-1e-9999",
+      "field": "summary.node_hours",
+      "token": "-1e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: -1e-9999"
+      }
+    },
+    {
+      "name": "summary.node_hours:-0.0",
+      "field": "summary.node_hours",
+      "token": "-0.0",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "summary.node_hours:-0e-9999",
+      "field": "summary.node_hours",
+      "token": "-0e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "mutations[4].x201.flow_through:1e-9999",
+      "field": "mutations[4].x201.flow_through",
+      "token": "1e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: 1e-9999"
+      }
+    },
+    {
+      "name": "mutations[4].x201.flow_through:-1e-9999",
+      "field": "mutations[4].x201.flow_through",
+      "token": "-1e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: -1e-9999"
+      }
+    },
+    {
+      "name": "mutations[4].x201.flow_through:-0.0",
+      "field": "mutations[4].x201.flow_through",
+      "token": "-0.0",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "mutations[4].x201.flow_through:-0e-9999",
+      "field": "mutations[4].x201.flow_through",
+      "token": "-0e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "mutations[11].overrides.min_window_fraction:1e-9999",
+      "field": "mutations[11].overrides.min_window_fraction",
+      "token": "1e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: 1e-9999"
+      }
+    },
+    {
+      "name": "mutations[11].overrides.min_window_fraction:-1e-9999",
+      "field": "mutations[11].overrides.min_window_fraction",
+      "token": "-1e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: -1e-9999"
+      }
+    },
+    {
+      "name": "mutations[11].overrides.min_window_fraction:-0.0",
+      "field": "mutations[11].overrides.min_window_fraction",
+      "token": "-0.0",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "mutations[11].overrides.min_window_fraction:-0e-9999",
+      "field": "mutations[11].overrides.min_window_fraction",
+      "token": "-0e-9999",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "canonical",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "sorted_keys",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "compact_json",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "indent_four",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "ascii_escapes",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "extra_trailing_newline",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    }
+  ],
+  "loader_negatives": [
+    {
+      "name": "duplicate_key",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: a"
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: a"
+      }
+    },
+    {
+      "name": "nan",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: NaN"
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: NaN"
+      }
+    },
+    {
+      "name": "infinity",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: Infinity"
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: Infinity"
+      }
+    },
+    {
+      "name": "negative_infinity",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: -Infinity"
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: -Infinity"
+      }
+    },
+    {
+      "name": "overflow_float",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON number is not allowed: 1e999"
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON number is not allowed: 1e999"
+      }
+    },
+    {
+      "name": "positive_underflow",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: 1e-9999"
+      }
+    },
+    {
+      "name": "negative_underflow",
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: -1e-9999"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "title": "Non-zero decimal tokens can underflow to canonical zero",
+      "evidence": "X215 accepted 6/6 underflow mutations across node_hours, flow_through, and min_window_fraction.",
+      "affected_scope": "Zero resource accounts and physical timing fields can hide mathematically non-zero values.",
+      "remediation": "Parse floats through Decimal and reject non-zero values that convert to 0.0."
+    },
+    {
+      "id": "F2",
+      "severity": "MEDIUM",
+      "title": "Float equality does not distinguish signed zero",
+      "evidence": "X215 accepted 6/6 signed-zero mutations because -0.0 == 0.0 in Python.",
+      "affected_scope": "Canonical evidence can change float bit pattern without detection.",
+      "remediation": "Compare finite floats by their IEEE-754 bit patterns."
+    },
+    {
+      "id": "F3",
+      "severity": "MEDIUM",
+      "title": "The strict-loader contract omits underflow",
+      "evidence": "X215 load_json_strict accepted 1e-9999 and -1e-9999 while rejecting overflow 1e999.",
+      "affected_scope": "Callers cannot rely on the loader for lossless numeric evidence parsing.",
+      "remediation": "Document and enforce both overflow and underflow rejection."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step or physical C_T computation.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model independent review.",
+    "No filesystem permission, symlink, concurrent-writer, retry, or rollback testing."
+  ],
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The canonical result is recomputed from X210 through X215 rather than from an external reference.",
+    "A local API probe before preregistration confirmed the node_hours behavior; the main matrix is pilot-informed, not fully blind."
+  ],
+  "overstated_claims": [
+    "X215 strict validation does not establish lossless numeric representation because float underflow is accepted.",
+    "No engineering-acceptance or experimental-accuracy claim is made by this audit."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X215_NUMERIC_CHECKER_BEFORE_REUSE"
+}

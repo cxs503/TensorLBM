@@ -1,0 +1,242 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.output-witness-audit.v1",
+  "task_key": "theme-siteadapt-1230-1755-35",
+  "mode": "after",
+  "benchmark": {
+    "path": "benchmarks/theme_siteadapt_t12_thread_scale.py",
+    "sha256": "a6bf3900fe908e5d5cbf13056deef3b33aed1ac7accbfdc093671cadcb18ac16",
+    "base_commit": null
+  },
+  "probe": {
+    "path": "tools/theme-siteadapt-1230-1755-35_t12_output_witness_probe.py",
+    "sha256": "5e2c6fa6ae75d7331fbdd412bf36834356262939c796d51ab9b46252b451338f"
+  },
+  "config": {
+    "threads": 1,
+    "repeats": 2,
+    "warmup": 1,
+    "seed": 20261230,
+    "gemm_shapes": [
+      [
+        19,
+        19,
+        4096
+      ],
+      [
+        19,
+        19,
+        65536
+      ]
+    ],
+    "step_grids": [
+      8,
+      32
+    ],
+    "gemm_faults": [
+      "none",
+      "zeros",
+      "cached"
+    ],
+    "step_faults": [
+      "collision_identity",
+      "stream_identity",
+      "stream_cached"
+    ]
+  },
+  "fault_cases": [
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "fault": "none",
+      "accepted": false,
+      "rejected": true,
+      "error": "warmup witness: kernel returned no tensor",
+      "calls": 1
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "fault": "zeros",
+      "accepted": false,
+      "rejected": true,
+      "error": "warmup witness mismatch: expected 0.11115737024131533, got 0.0",
+      "calls": 1
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "fault": "cached",
+      "accepted": false,
+      "rejected": true,
+      "error": "timed witness mismatch: expected 4.596548324192296, got 0.11115737024131497",
+      "calls": 2
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "fault": "none",
+      "accepted": false,
+      "rejected": true,
+      "error": "warmup witness: kernel returned no tensor",
+      "calls": 1
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "fault": "zeros",
+      "accepted": false,
+      "rejected": true,
+      "error": "warmup witness mismatch: expected -4.147625313298181, got 0.0",
+      "calls": 1
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "fault": "cached",
+      "accepted": false,
+      "rejected": true,
+      "error": "timed witness mismatch: expected -9.328422917943746, got -4.147625313298181",
+      "calls": 2
+    },
+    {
+      "kind": "step",
+      "grid": 8,
+      "fault": "collision_identity",
+      "accepted": false,
+      "rejected": true,
+      "error": "warmup witness mismatch: expected 0.4470508653010275, got 0.08219765014919744",
+      "collide_calls": 1,
+      "stream_calls": 1
+    },
+    {
+      "kind": "step",
+      "grid": 8,
+      "fault": "stream_identity",
+      "accepted": false,
+      "rejected": true,
+      "error": "warmup witness mismatch: expected 0.4470508653010275, got 0.10970613563233206",
+      "collide_calls": 1,
+      "stream_calls": 1
+    },
+    {
+      "kind": "step",
+      "grid": 8,
+      "fault": "stream_cached",
+      "accepted": false,
+      "rejected": true,
+      "error": "timed witness mismatch: expected 0.7984974184234549, got 0.4470508653010275",
+      "collide_calls": 2,
+      "stream_calls": 2
+    },
+    {
+      "kind": "step",
+      "grid": 32,
+      "fault": "collision_identity",
+      "accepted": false,
+      "rejected": true,
+      "error": "warmup witness mismatch: expected 0.18327083852037923, got 0.10596328540957038",
+      "collide_calls": 1,
+      "stream_calls": 1
+    },
+    {
+      "kind": "step",
+      "grid": 32,
+      "fault": "stream_identity",
+      "accepted": false,
+      "rejected": true,
+      "error": "warmup witness mismatch: expected 0.18327083852037923, got 0.108222855946849",
+      "collide_calls": 1,
+      "stream_calls": 1
+    },
+    {
+      "kind": "step",
+      "grid": 32,
+      "fault": "stream_cached",
+      "accepted": false,
+      "rejected": true,
+      "error": "timed witness mismatch: expected 0.2527201787880242, got 0.18327083852037923",
+      "collide_calls": 2,
+      "stream_calls": 2
+    }
+  ],
+  "legal_controls": [
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 1.8963497132062912,
+      "calls": 3
+    },
+    {
+      "kind": "gemm",
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 36.26733832061291,
+      "calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 8,
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 3.350205719470978,
+      "collide_calls": 3,
+      "stream_calls": 3
+    },
+    {
+      "kind": "step",
+      "grid": 32,
+      "fault": "none",
+      "accepted": true,
+      "rejected": false,
+      "median_ms": 69.80586796998978,
+      "collide_calls": 3,
+      "stream_calls": 3
+    }
+  ],
+  "summary": {
+    "fault_count": 12,
+    "false_accepts": 0,
+    "rejected": 12,
+    "crashed": 0,
+    "control_count": 4,
+    "controls_accepted": 4
+  }
+}

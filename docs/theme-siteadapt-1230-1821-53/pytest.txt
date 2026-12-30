@@ -1,0 +1,11 @@
+Command:
+PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_theme-siteadapt-1230-1821-53_shm_cleanup.py tests/test_theme_siteadapt_1230_0447_52_sme_deadline.py tests/test_theme_siteadapt_1230_1427_22_sme_output_witness.py tests/test_sme_f64_gemm.py tests/test_theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.py tests/test_theme-siteadapt-1229-2143-27_sme_f64_variants.py
+
+Exit code: 0
+Result: 228 passed, 8 skipped, 1 warning in 54.46s
+Warning: PytestRemovedIn10Warning for the _pytest.python.CallSpec2 alias.
+
+Focused command:
+PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_theme-siteadapt-1230-1821-53_shm_cleanup.py
+Exit code: 0
+Result: 17 passed, 1 warning in 15.00s

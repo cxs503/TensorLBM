@@ -1,0 +1,44 @@
+{
+  "lane": "X225",
+  "kind": "audit",
+  "target": "X220 tools/suboff_accuracy/x220_x215_numeric_audit.py numeric JSON parser and float comparator",
+  "hypothesis": "X220 的严格证据门仍把数学值不同、但舍入为同一 IEEE-754 float 的非零十进制 token 当作 canonical；对 base_case.dt、mutations[0].x201.flow_through、canonical_regression[2].x210_ci95_pct 三个字段各使用 4 个预声明 token，12/12 会被接受。保留 Decimal 精确值并与 expected float 的最短十进制表示比较的 X225 门将 12/12 拒绝，同时接受 canonical、6/6 既有合法序列化控件与 4/4 精确等值 lexical 控件。",
+  "predicted_sign": "X220 false-accept rate positive for all 12 mathematically distinct tokens; X225 rejection rate 12/12 with no false rejection of exact-value controls.",
+  "predicted_magnitude": "12/12 X220 false accepts; 12/12 X225 rejections; 10/10 X225 legal-control accepts; 0 solver steps; 0 remote jobs; 0 node-hours.",
+  "distinguishing_experiment": "Hold canonical result and Markdown fixed; change only one JSON float token at a time to a decimal with a different exact Decimal value but identical float bit pattern. Compare X220 and X225 outcomes. Exact Decimal-equivalent spelling changes are positive controls.",
+  "falsification_condition": "If X220 rejects any of the 12 predeclared mutations, or X225 accepts any mutation, or X225 rejects canonical or any of the 10 legal controls, the preregistered claim is falsified and must be reported as HONEST-FAIL without changing the matrix.",
+  "planned_runs": [
+    "x225_static_numeric_lexical_audit: deterministic local replay of X220 canonical artifacts; no solver or remote job"
+  ],
+  "created_at": "2026-12-30T18:04:19.124004+00:00",
+  "decision": "Whether X220 can be reused as a lossless numeric evidence gate for SUBOFF stationarity and resistance evidence.",
+  "alternatives": [
+    "H0: X220 float parsing is lossless enough for canonical evidence",
+    "H1: X220 silently accepts mathematically distinct decimals that round to the same float"
+  ],
+  "metrics": [
+    "x220_false_accepts",
+    "x225_mutation_rejections",
+    "x225_legal_control_accepts",
+    "loader_negative_rejections",
+    "pytest_pass_count"
+  ],
+  "baseline_control": "X220 canonical JSON/Markdown recomputed from X215/X210; canonical and exact-value lexical variants are positive controls.",
+  "predeclared_thresholds": {
+    "x220_false_accepts": 12,
+    "x225_mutation_rejections": 12,
+    "x225_legal_control_accepts": 10,
+    "pytest_min_pass": 30,
+    "remote_jobs": 0
+  },
+  "stopping_rule": "Stop after the frozen 12-mutation matrix and 10 controls are executed once deterministically; any mismatch is reported, not retuned.",
+  "variables_confounders": [
+    "Only the JSON numeric token changes; result object, Markdown, target source hash, and Python runtime are held fixed.",
+    "Pilot inspection of canonical fields is disclosed; no outcome-dependent token selection after results."
+  ],
+  "repetition_rationale": "Deterministic parser/comparator audit: exhaustive predeclared field-token matrix, not statistical sampling; one replay plus independent pytest assertions.",
+  "environment": "Record Python version and generic CPU; no solver, network, GPU, or remote computation.",
+  "analysis": "Exact outcome counts plus per-case raw token, Decimal value, float bits, and validator error; no tolerance is applied to mutation rejection.",
+  "safety_resource_limits": "Local static files only; evidence <5 MB; no remote submission; no production service access.",
+  "interpretation_limits": "Same executor/repository; no different-model review, physical C_T computation, full-repository suite, filesystem/concurrency/rollback test, or engineering acceptance claim."
+}

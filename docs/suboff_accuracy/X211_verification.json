@@ -1,0 +1,124 @@
+{
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "field/grid-convergence replay",
+    "high-Re stair/BFL pair",
+    "experimental C_T accuracy and engineering acceptance"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x211_x209_gate_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x211_test_x209_gate_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 45,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 -m py_compile tools/suboff_accuracy/x211_x209_gate_audit.py tools/suboff_accuracy/x211_test_x209_gate_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0
+    },
+    {
+      "command": "site_gate.scan_strict on six manifested files",
+      "exit_code": 0,
+      "files_scanned": 6,
+      "note": "The verification file itself was scanned separately after writing and returned [].",
+      "violations": 0
+    }
+  ],
+  "completion_levels": {
+    "different_model_independent_review": "阻塞/待派发",
+    "engineering_acceptance": "未做/待独立复核",
+    "experimental_accuracy": "未做",
+    "frozen_target_load": "已实测",
+    "mutation_and_control_audit": "已实测",
+    "physical_solver_replay": "未做",
+    "strict_wrapper_regression": "已实测"
+  },
+  "disposition": "REQUEST_CHANGES to X209 before its strict gate is reused in SP1; X211 companion gate is pending independent review",
+  "generated_utc": "2026-12-30T16:39:39.987147+00:00",
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The identity-normalized control isolates gate behavior and is not a physical evidence repair.",
+    "No solver steps, field replay, remote jobs, high-Re pair, or experimental reference were used."
+  ],
+  "manifest": [
+    {
+      "bytes": 3277,
+      "path": "docs/suboff_accuracy/X211_prereg.json",
+      "sha256": "f0072bc1c77a583c3560dbaa4d36ba625560bb39cae469d89087b1c6b6bfd768"
+    },
+    {
+      "bytes": 16348,
+      "path": "docs/suboff_accuracy/X211_x209_gate_audit.json",
+      "sha256": "fd5af39ae7e93f92b5fbdda6e4a9505c8132962627b0ca330a3b202ce369f3fa"
+    },
+    {
+      "bytes": 7533,
+      "path": "docs/suboff_accuracy/X211_x209_gate_audit.md",
+      "sha256": "2c2a8e0d7fb7127368ec87718e2384057fefa9603ff3f108f23492e93093b453"
+    },
+    {
+      "bytes": 437,
+      "path": "docs/suboff_accuracy/X211_report_receipt.json",
+      "sha256": "88ab6fab7de7d43b15c5552959b8c1aac029af0212d6cf565001215f4ccbb7e8"
+    },
+    {
+      "bytes": 28643,
+      "path": "tools/suboff_accuracy/x211_x209_gate_audit.py",
+      "sha256": "e562cc242bc712909d2a1b17b287b5c79c1312a1076ca27bb646e9e99c73bb99"
+    },
+    {
+      "bytes": 7516,
+      "path": "tools/suboff_accuracy/x211_test_x209_gate_audit.py",
+      "sha256": "b4592b3b83737b0fc669a769a0e1d95effe44313562b7ba97290b41c1ddf5f67"
+    }
+  ],
+  "manifest_note": "The verification file itself is excluded from its manifest to avoid a self-referential hash.",
+  "preregistration_deviation": {
+    "detail": "Observed X209 false accepts 12/12 met the preregistered >=10/12 prediction; X211 rejected 12/12 and accepted 7/7 controls.",
+    "status": "none"
+  },
+  "report": {
+    "figure_count": 1,
+    "http_status": 200,
+    "payload_bytes": 109695,
+    "readback": {
+      "http_status": 200,
+      "id_matches": true,
+      "mission_id_matches": true,
+      "status": "published",
+      "title_matches": true
+    },
+    "report_id": 40409
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "tool_calls": 101,
+    "tool_calls_note": "84 individual calls inside 21 parallel wrappers plus 17 single calls; 38 wrapper-level invocations.",
+    "wall_seconds": 646.726
+  },
+  "schema": "suboff-x211-verification/v1",
+  "summary": {
+    "canonical_numeric_accepted": true,
+    "identity_normalized_full_accepted": true,
+    "legal_control_total": 7,
+    "mutation_total": 12,
+    "x209_false_accepts": 12,
+    "x211_false_accepts": 0,
+    "x211_legal_control_accepts": 7
+  },
+  "target_commit": "9e86e24def1388bfa8e6aae01afcfa5f6a0b97cc"
+}

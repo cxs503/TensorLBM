@@ -1,0 +1,3 @@
+command: PYTHONPATH=src timeout 115s pytest -q tests/test_suboff_ad_shard.py
+rc: 124
+9 passing dots were emitted before the wall-clock timeout; no failure was reported. The remaining FP64 FD, checkpoint, and halo tests passed in the targeted run.

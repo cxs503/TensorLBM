@@ -1,0 +1,46 @@
+{
+  "lane": "X212",
+  "kind": "audit",
+  "target": "X211 H5-r2 strict evidence gate at commit d9684e7c8f67",
+  "hypothesis": "X211 累积门仍未绑定控制体几何、run_id/source_commit 到冻结快照、解析位移/Cb 与湿面积别名、初始质量到格点数、BFL 诊断和畸形容器；在身份归一化控件上，12/12 预声明残余单概念变异会被 X211 假接受，3/3 畸形容器会触发未捕获异常。X212 累积严格门将拒绝全部变异并接受 canonical 与 7/7 合法控件。",
+  "predicted_sign": "positive_false_accept_and_uncaught_exception",
+  "predicted_magnitude": {
+    "x211_false_accepts": "12/12",
+    "x211_malformed_crashes": "3/3",
+    "x212_mutation_rejections": "12/12",
+    "x212_legal_control_accepts": "7/7"
+  },
+  "distinguishing_experiment": "在 X211 身份归一化快照上施加预声明 12 类语义变异与 3 类畸形容器探针；分别执行 X211 与 X212 累积严格门，并复算控制体、解析 Cb、质量与 BFL 契约。",
+  "falsification_condition": "若 X211 拒绝任一预声明语义变异，或 X212 拒绝 canonical/任一合法控件，或无法复现 3/3 畸形容器异常，则本假设证伪并如实报告。",
+  "planned_runs": [
+    "local_static_audit",
+    "pytest_targeted"
+  ],
+  "created_at": "2026-12-30T16:53:29.470470+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-30T16:58:24.267309+00:00",
+      "observed": {
+        "canonical_numeric_accepted": true,
+        "identity_normalized_full_accepted": true,
+        "independent_canonical_checks": {
+          "control_volume_mismatches": 0,
+          "max_analytic_cb_relative_difference": 5.32054752274155e-05,
+          "max_initial_mass_relative_difference": 1.4610655258667041e-07
+        },
+        "legal_control_total": 7,
+        "malformed_probe_total": 3,
+        "mutation_total": 12,
+        "prior_mutation_total": 12,
+        "x211_false_accepts": 12,
+        "x211_malformed_crashes": 3,
+        "x212_legal_control_accepts": 7,
+        "x212_malformed_rejections": 3,
+        "x212_mutation_rejections": 12,
+        "x212_prior_mutation_rejections": 12
+      },
+      "verification": "docs/suboff_accuracy/X212_verification.json",
+      "note": "Blind prediction confirmed for all predeclared residual mutations and malformed-container probes; independent review remains pending."
+    }
+  ]
+}

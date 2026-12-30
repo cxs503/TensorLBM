@@ -1,0 +1,25 @@
+{
+  "decision": "Apply the audited fail-closed equilibration-underflow guard to the current inverse helper.",
+  "engineering_metric": "no-LAPACK MRT/moment inverse reliability and auditable failure rate",
+  "environment": "container CPU micro tests; no remote compute",
+  "hypothesis": "The unguarded source returns finite wrong inverses for 12/12 deterministic underflow cases; the guarded source rejects 12/12 while preserving the original 3/3 counterexamples and 100/100 scale family.",
+  "reference": {
+    "input": "stored float64 matrix entries",
+    "method": "independent 80-digit Decimal Gauss-Jordan inverse",
+    "qualification": "numerical regression reference; not experimental data"
+  },
+  "safety": "fail closed on lossy equilibration; no engineering acceptance or statutory approval claimed",
+  "scenario": "infra-for:suboff",
+  "schema": "tensorlbm-inverse-underflow-guard-case/1",
+  "serves": "pending-card",
+  "stop_rule": "Do not claim the fix if any new case is accepted or any original scale case regresses.",
+  "task_key": "theme-siteadapt-1230-1708-03",
+  "thresholds": {
+    "equilibrated_residual_max_exclusive": 1e-10,
+    "new_false_accepts_max": 0,
+    "new_runtime_error_rejections": 12,
+    "original_counterexamples_accepted": 3,
+    "original_family_accepted": 100,
+    "relative_frobenius_max": 1e-12
+  }
+}

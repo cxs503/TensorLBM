@@ -1,0 +1,59 @@
+{
+  "after": {
+    "guarded": true,
+    "new_cases": 12,
+    "new_false_accepts": 0,
+    "new_finite_returns": 0,
+    "new_runtime_error_rejections": 12,
+    "original_counterexamples_accepted": 3,
+    "original_family_accepted": 100,
+    "original_max_equilibrated_two_sided_residual": 2.000888343900442e-11,
+    "original_max_relative_frobenius_error": 5.684237806060323e-13
+  },
+  "before": {
+    "guarded": false,
+    "new_cases": 12,
+    "new_false_accepts": 12,
+    "new_finite_returns": 12,
+    "new_runtime_error_rejections": 0,
+    "original_counterexamples_accepted": 3,
+    "original_family_accepted": 100,
+    "original_max_equilibrated_two_sided_residual": 2.000888343900442e-11,
+    "original_max_relative_frobenius_error": 5.684237806060323e-13
+  },
+  "engineering_acceptance": "not_claimed",
+  "evidence_refresh": {
+    "action": "Re-ran the unchanged benchmark and refreshed its after.json and verdict.json from raw output.",
+    "initial_extra_run": "1 failed due to stale archived source_sha256; preserved in pytest_inverse_extra_stale_hash.txt",
+    "reason": "The source guard changes the SHA-256 bound by the pre-existing inverse-scale evidence test.",
+    "rerun": "156 passed, 1 warning"
+  },
+  "independent_verification": "pending",
+  "limitations": [
+    "The guard rejects the 12 representable-inverse cases instead of recovering them.",
+    "No production SUBOFF run or experimental drag comparison was performed.",
+    "Independent engineering verification remains pending."
+  ],
+  "reference_qualification": "numerical regression reference; not experimental data",
+  "schema": "tensorlbm-inverse-underflow-guard-verdict/1",
+  "source_sha256": "9df17cbd6152cec5427e6c424325f5a0d8f2c6d5bc25a26ee62fb71dda4542a3",
+  "status": "implementation-complete-pending-independent-verification",
+  "tests": {
+    "inverse_extra": {
+      "failed": 0,
+      "passed": 156,
+      "skipped": 0,
+      "warnings": 1
+    },
+    "primary": {
+      "failed": 0,
+      "passed": 138,
+      "skipped": 0,
+      "warnings": 1
+    },
+    "total_failed": 0,
+    "total_passed": 294,
+    "total_skipped": 0,
+    "total_warnings": 2
+  }
+}

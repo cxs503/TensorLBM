@@ -1,0 +1,31 @@
+baseline:
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 tools/theme_adapp_1230_1729_18_mask_layout_contract.py --output docs/theme-adapp-1230-1729-18/baseline.json
+exit_code: 0 (expected baseline fixed_contract_ok=false)
+
+fixed audit:
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 tools/theme_adapp_1230_1729_18_mask_layout_contract.py --baseline docs/theme-adapp-1230-1729-18/baseline.json --output docs/theme-adapp-1230-1729-18/results.json --require-fixed
+exit_code: 0
+
+new-suite collection:
+PYTHONPATH=$PWD/src python3 -m pytest --collect-only -q tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py
+exit_code: 0; 27 tests collected
+
+reduced regression (queued):
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py tests/test_theme_adapp_1230_1711_05_roll_mask_contract.py tests/test_theme_adapp_1229_2020_70_hard_mask_contract.py tests/test_gemm_step.py
+exit_code: 0; 152 passed, 0 failed, 0 skipped; pytest reported 14.63 s
+
+full post-rebase regression (queued):
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py tests/test_theme_adapp_1230_1711_05_roll_mask_contract.py tests/test_theme_adapp_1229_2020_70_hard_mask_contract.py tests/test_gemm_step.py tests/test_theme_adapp_1230_0850_71_roll_step.py
+exit_code: 1; 183 passed, 1 failed; failure: ModuleNotFoundError: einops in an existing roll-stream test
+
+pre-rebase combined regression (queued):
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py tests/test_theme_adapp_1229_2020_70_hard_mask_contract.py tests/test_gemm_step.py tests/test_theme_adapp_1230_0850_71_roll_step.py
+exit_code: 0; 157 passed, 0 failed, 0 skipped; pytest reported 28.98 s
+
+syntax:
+python3 -m py_compile src/tensorlbm/gemm_step.py tools/theme_adapp_1230_1729_18_mask_layout_contract.py tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py
+exit_code: 0
+
+diff check:
+git diff --check
+exit_code: 0

@@ -1,0 +1,44 @@
+{
+  "commands": [
+    {
+      "controls_accepted": "4/4",
+      "cumulative_rejections": "16/16",
+      "exit_code": 0,
+      "max_recompute_abs_error": 0.0,
+      "name": "residual_audit",
+      "preceding_false_accepts": "16/16"
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "residual_pytest",
+      "passed": 63,
+      "seconds": 57.92,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "exit_code": 0,
+      "failed": 0,
+      "name": "probe_pytest",
+      "passed": 10,
+      "seconds": 10.1,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "exit_code": 1,
+      "failed": 6,
+      "name": "legacy_pytest",
+      "note": "pre-existing archived fixture source hashes are stale; no legacy source or test modified",
+      "passed": 45,
+      "seconds": 3.39,
+      "skipped": 0,
+      "warnings": 1
+    }
+  ],
+  "remote_jobs": 0,
+  "schema": "x218-checks/v1",
+  "site_gate_all_clear": true,
+  "source_commit": "4fba527f5"
+}

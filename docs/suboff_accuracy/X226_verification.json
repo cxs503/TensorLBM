@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "lane": "X226",
+  "base_commit": "e379c749745b24ac290bfba723cc4d1b23972bd7",
+  "target_commit": "76b72bb2deaf0ed077700f5e7b6629f79e17de5d",
+  "checks": [
+    {
+      "name": "x226_check",
+      "command": [
+        "python3",
+        "tools/suboff_accuracy/x226_x221_input_ratio_audit.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "summary": {
+        "exact_input_ratio_seven_block_counts": 4,
+        "gpu_jobs": 0,
+        "n_legal_controls": 6,
+        "n_mutations": 4,
+        "node_hours": 0.0,
+        "remote_jobs": 0,
+        "solver_steps": 0,
+        "x221_false_accepts": 4,
+        "x226_legal_control_accepts": 6,
+        "x226_rejections": 4
+      }
+    },
+    {
+      "name": "x226_check_optimized",
+      "command": [
+        "python3",
+        "-O",
+        "tools/suboff_accuracy/x226_x221_input_ratio_audit.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "summary": {
+        "exact_input_ratio_seven_block_counts": 4,
+        "gpu_jobs": 0,
+        "n_legal_controls": 6,
+        "n_mutations": 4,
+        "node_hours": 0.0,
+        "remote_jobs": 0,
+        "solver_steps": 0,
+        "x221_false_accepts": 4,
+        "x226_legal_control_accepts": 6,
+        "x226_rejections": 4
+      }
+    },
+    {
+      "name": "x226_pytest",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x226_test_x221_input_ratio_audit.py"
+      ],
+      "exit_code": 0,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "warning_count": 1,
+      "warning": "third-party deprecation warning"
+    },
+    {
+      "name": "combined_x217_x221_x226_pytest",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py",
+        "tools/suboff_accuracy/x221_test_x217_fractional_scale_boundary_audit.py",
+        "tools/suboff_accuracy/x226_test_x221_input_ratio_audit.py"
+      ],
+      "exit_code": 0,
+      "passed": 183,
+      "failed": 0,
+      "skipped": 0,
+      "warning_count": 1,
+      "warning": "third-party deprecation warning"
+    },
+    {
+      "name": "py_compile",
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/suboff_accuracy/x226_x221_input_ratio_audit.py",
+        "tools/suboff_accuracy/x226_test_x221_input_ratio_audit.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "site_scans": {
+    "docs/suboff_accuracy/X226_prereg.json": [],
+    "docs/suboff_accuracy/X226_x221_input_ratio_audit.json": [],
+    "docs/suboff_accuracy/X226_x221_input_ratio_audit.md": [],
+    "tools/suboff_accuracy/x226_x221_input_ratio_audit.py": [],
+    "tools/suboff_accuracy/x226_test_x221_input_ratio_audit.py": []
+  },
+  "all_site_scans_empty": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "independent_review": "not_run",
+  "physical_C_T_accuracy": "not_evaluated",
+  "notes": [
+    "The original ratio<10 preregistered direction was falsified by a pilot and retained in prereg updates.",
+    "The corrected ratio>10 direction was predeclared before the reported campaign.",
+    "No existing test assertion or production file was modified.",
+    "Post-rebase checks were rerun on the final merge base."
+  ]
+}

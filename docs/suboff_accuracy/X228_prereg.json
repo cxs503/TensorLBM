@@ -1,0 +1,16 @@
+{
+  "lane": "X228",
+  "kind": "audit",
+  "target": "X224 SuboffWallModelLesConfig reference-value/source validation at commit 25119dcad",
+  "hypothesis": "X224 的 BARE_HULL 参考门仍只排除 AFF-8 默认值，未把正参考值绑定到 Table 14 configuration 1 注册表，也未绑定 reference_source；预声明 12 类非法组合中至少 10 类会被 X224 validate 接受。X228 严格门将 12/12 拒绝，并保留 6/6 Table 14 锚点、2/2 诊断控件与 3/3 FULL 控件。",
+  "predicted_sign": "X224 false-accepts invalid reference/source combinations; X228 rejects them while preserving legal controls.",
+  "predicted_magnitude": ">=10/12 X224 false accepts; 12/12 X228 mutation rejections; 11/11 legal-control accepts.",
+  "distinguishing_experiment": "在同一 SuboffWallModelLesConfig 基线上仅替换 ct_reference/reference_source，比较 X224 validate 与从 Table 14 注册表独立重算的 X228 严格合同；合法锚点使用六个 configuration 1 精确 C_T。",
+  "falsification_condition": "若 X224 false accepts <10/12，或 X228 拒绝任一合法 Table 14 锚点/诊断/FULL 控件，则假设证伪或严格门过窄。",
+  "planned_runs": [
+    "static config mutation matrix",
+    "one optional 48x24x24 3-step artifact provenance micro smoke",
+    "pytest and --check"
+  ],
+  "created_at": "2026-12-30T18:25:41.304000+00:00"
+}

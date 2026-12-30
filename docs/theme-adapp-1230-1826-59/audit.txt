@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "output": "docs/theme-adapp-1230-1826-59/results.json",
+  "canonical_cases": 10,
+  "canonical_all_gated_pass": true,
+  "mutations_total": 36,
+  "legacy_false_accepts": 36,
+  "strict_rejections": 36,
+  "legal_controls_total": 5,
+  "legal_controls_accepted": 5,
+  "harness_sha256": "12aaf65a5c93e39b2856e02b25c9923b58a81d2d69aad3cb6f68041d2d7d8f46"
+}
