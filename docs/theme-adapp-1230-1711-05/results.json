@@ -1,0 +1,124 @@
+{
+  "invalid": {
+    "broadcast_wrong_shape": {
+      "reference": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have shape (4, 4, 4)"
+      },
+      "roll": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have shape (4, 4, 4)"
+      }
+    },
+    "float_nan": {
+      "reference": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have dtype torch.bool"
+      },
+      "roll": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have dtype torch.bool"
+      }
+    },
+    "float_zero": {
+      "reference": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have dtype torch.bool"
+      },
+      "roll": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have dtype torch.bool"
+      }
+    },
+    "integer": {
+      "reference": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have dtype torch.bool"
+      },
+      "roll": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have dtype torch.bool"
+      }
+    },
+    "numpy_array": {
+      "reference": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a boolean torch.Tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a boolean torch.Tensor"
+      }
+    },
+    "python_list": {
+      "reference": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a boolean torch.Tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be a boolean torch.Tensor"
+      }
+    },
+    "wrong_device_meta": {
+      "reference": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be on the same device as f"
+      },
+      "roll": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must be on the same device as f"
+      }
+    },
+    "wrong_ndim": {
+      "reference": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have shape (4, 4, 4)"
+      },
+      "roll": {
+        "accepted": false,
+        "exception_type": "ValueError",
+        "message": "mask must have shape (4, 4, 4)"
+      }
+    }
+  },
+  "schema": 1,
+  "summary": {
+    "fixed_contract_ok": true,
+    "invalid_cases": 8,
+    "reference_value_error_rejections": 8,
+    "roll_false_accepts": 0,
+    "roll_value_error_rejections": 8,
+    "valid_cases": 3,
+    "valid_forward_backward_hvp_bitwise": true
+  },
+  "valid": {
+    "boundary": {
+      "forward_backward_bitwise": true,
+      "hvp_bitwise": true
+    },
+    "empty": {
+      "forward_backward_bitwise": true,
+      "hvp_bitwise": true
+    },
+    "interior": {
+      "forward_backward_bitwise": true,
+      "hvp_bitwise": true
+    }
+  }
+}

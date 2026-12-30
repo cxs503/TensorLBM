@@ -1,0 +1,7 @@
+command: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1230_1711_05_roll_mask_contract.py
+exit_code: 0
+tests: 15
+failures: 0
+errors: 0
+skipped: 0
+seconds: 4.031000

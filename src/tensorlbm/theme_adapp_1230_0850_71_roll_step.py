@@ -186,6 +186,8 @@ def differentiable_step_gemm_roll(
         raise ValueError("pass collide=None; select the built-in operator with collision=")
     if mask is not None and (soft is not None or weight is not None):
         raise ValueError("pass either mask (hard solid) or a soft solid weight, not both")
+    if mask is not None:
+        _gs._validate_mask(mask, f)
     if form not in ("split", "packed"):
         raise ValueError(f"form must be 'split' or 'packed', got {form!r}")
     if collision not in ("bgk", "mrt", "cumulant"):
