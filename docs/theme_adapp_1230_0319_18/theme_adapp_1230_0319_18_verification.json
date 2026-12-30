@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "task_key": "theme_adapp_1230_0319_18",
+  "mission_id": "m36493",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/theme_adapp_1230_0319_18_epsilon_gradient_probe.py --json docs/theme_adapp_1230_0319_18/theme_adapp_1230_0319_18_results.json --markdown docs/theme_adapp_1230_0319_18/theme_adapp_1230_0319_18_report.md",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme_adapp_1230_0319_18_epsilon_gradient.py --junitxml=/tmp/theme_adapp_1230_0319_18_pytest.xml",
+      "exit_code": 0,
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 35.13
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tests/test_suboff_ad.py",
+      "exit_code": 0,
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 76.66
+    }
+  ],
+  "acceptance": {
+    "fp64_primary": {
+      "expected": "12/12 relative error <= 1e-6 at predeclared h=1e-3",
+      "actual_passed": 10,
+      "total": 12,
+      "max_relative_error": 1.23259531478261e-06,
+      "met": false
+    },
+    "fp32_primary": {
+      "expected": "12/12 relative error <= 1e-3",
+      "actual_passed": 12,
+      "total": 12,
+      "max_relative_error": 9.837644791180019e-05,
+      "met": true
+    },
+    "predeclared_saturation": {
+      "expected": "epsilon=0.05 gives 4/4 finite zero gradients",
+      "actual_passed": 0,
+      "total": 4,
+      "max_abs_gradient": 16.332049539729695,
+      "met": false
+    },
+    "overall_predeclared": {
+      "met": false,
+      "disposition": "HONEST-FAIL"
+    }
+  },
+  "confirmatory_and_diagnostic": {
+    "fp64_h1e_4": {
+      "passed": 12,
+      "total": 12,
+      "max_relative_error": 1.2317303778587088e-08,
+      "threshold_unchanged": true
+    },
+    "fully_saturated_epsilon_scan": [
+      2e-05,
+      1e-05
+    ],
+    "diagnostic_saturated_probe": {
+      "passed": 4,
+      "total": 4,
+      "max_abs_gradient": 0.0
+    },
+    "note": "Confirmatory and diagnostic runs explain the failure; they do not replace the predeclared acceptance gate."
+  },
+  "site_gate": {
+    "tools/theme_adapp_1230_0319_18_epsilon_gradient_probe.py": [],
+    "tests/test_theme_adapp_1230_0319_18_epsilon_gradient.py": [],
+    "docs/theme_adapp_1230_0319_18/theme_adapp_1230_0319_18_report.md": [],
+    "docs/theme_adapp_1230_0319_18/theme_adapp_1230_0319_18_results.json": [],
+    "docs/theme_adapp_1230_0319_18/theme_adapp_1230_0319_18_pytest.txt": []
+  },
+  "independent_review": "pending"
+}
