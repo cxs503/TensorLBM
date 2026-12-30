@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "lane": "X215",
+  "target": "X210 stationarity audit evidence checker",
+  "target_commit": "cef72cc386bc1776591226d97ddaa81d1729ceb2",
+  "prereg_created_at": "2026-12-30T17:01:05.449241+00:00",
+  "source_sha256": {
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": "3b19edf656c388386b1f2181736bd10445300884989f13389d24c0d62934b061",
+    "tools/suboff_accuracy/x210_test_stationarity_input_audit.py": "05182ffb404a638d11fdc51c4fd229ccdd40176d7984fbe91243a928630d2905",
+    "docs/suboff_accuracy/X210_x201_stationarity_input_audit.json": "0a8022ea3610b58b88b90cba9f168a6945dc4300d38714cb924d3570b35f0f72",
+    "docs/suboff_accuracy/X210_x201_stationarity_input_audit.md": "c24e317123e66ecf64a3ee7f8309318b9f943e9545208a49e426434d6d5d12ca"
+  },
+  "base_case": {
+    "description": "canonical X210 result serialized with deterministic JSON and Markdown renderers",
+    "json_sha256": "0a8022ea3610b58b88b90cba9f168a6945dc4300d38714cb924d3570b35f0f72",
+    "markdown_sha256": "c24e317123e66ecf64a3ee7f8309318b9f943e9545208a49e426434d6d5d12ca"
+  },
+  "summary": {
+    "n_mutations": 12,
+    "x210_false_accepts": 12,
+    "x215_strict_rejections": 12,
+    "n_legal_controls": 6,
+    "legal_control_rejections": 0,
+    "n_loader_negatives": 4,
+    "loader_rejections": 4,
+    "canonical_x210_rc": 0,
+    "canonical_strict_accepted": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "canonical_control": {
+    "x210_rc": 0,
+    "x215": {
+      "status": "accepted",
+      "error_type": null,
+      "message": null
+    }
+  },
+  "mutations": [
+    {
+      "name": "duplicate_top_level_same_value",
+      "category": "duplicate_key",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: lane"
+      }
+    },
+    {
+      "name": "duplicate_top_level_shadowed_value",
+      "category": "duplicate_key",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: lane"
+      }
+    },
+    {
+      "name": "duplicate_nested_shadowed_value",
+      "category": "duplicate_key",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: n_mutations"
+      }
+    },
+    {
+      "name": "duplicate_unicode_escaped_key",
+      "category": "duplicate_key",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: lane"
+      }
+    },
+    {
+      "name": "hidden_nan_in_shadowed_duplicate",
+      "category": "nonfinite_constant",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: NaN"
+      }
+    },
+    {
+      "name": "hidden_infinity_in_shadowed_duplicate",
+      "category": "nonfinite_constant",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: Infinity"
+      }
+    },
+    {
+      "name": "hidden_negative_infinity_in_shadowed_duplicate",
+      "category": "nonfinite_constant",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: -Infinity"
+      }
+    },
+    {
+      "name": "hidden_overflow_float_in_shadowed_duplicate",
+      "category": "nonfinite_number",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON number is not allowed: 1e999"
+      }
+    },
+    {
+      "name": "markdown_appended_claim",
+      "category": "markdown_not_checked",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "Markdown evidence does not exactly match the recomputed rendering"
+      }
+    },
+    {
+      "name": "markdown_emptied",
+      "category": "markdown_not_checked",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "Markdown evidence does not exactly match the recomputed rendering"
+      }
+    },
+    {
+      "name": "schema_version_boolean",
+      "category": "type_coercion",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "solver_steps_boolean",
+      "category": "type_coercion",
+      "x210_rc": 0,
+      "x210_false_accept": true,
+      "x215": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "canonical",
+      "x210_rc": 0,
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "sorted_keys",
+      "x210_rc": 0,
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "compact_json",
+      "x210_rc": 0,
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "indent_four",
+      "x210_rc": 0,
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "ascii_escapes",
+      "x210_rc": 0,
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "extra_trailing_newline",
+      "x210_rc": 0,
+      "x215": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    }
+  ],
+  "loader_negatives": [
+    {
+      "name": "duplicate_key",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: a"
+      }
+    },
+    {
+      "name": "nan",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: NaN"
+      }
+    },
+    {
+      "name": "infinity",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: Infinity"
+      }
+    },
+    {
+      "name": "overflow_float",
+      "x215": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON number is not allowed: 1e999"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "title": "X210 accepts duplicate keys and hidden non-finite JSON numbers",
+      "evidence": "Eight predeclared serialization mutations returned rc=0 in X210 --check.",
+      "affected_scope": "Any evidence pipeline that treats X210 --check as proof of unambiguous, finite JSON.",
+      "remediation": "Reject duplicate decoded keys and non-finite constants/numbers during parsing."
+    },
+    {
+      "id": "F2",
+      "severity": "HIGH",
+      "title": "X210 --check never reads or compares the Markdown artifact",
+      "evidence": "Appending an unverified claim and emptying the Markdown both returned rc=0.",
+      "affected_scope": "Published audit narratives can diverge from the machine-checked JSON without detection.",
+      "remediation": "Recompute and compare both JSON and Markdown artifacts."
+    },
+    {
+      "id": "F3",
+      "severity": "HIGH",
+      "title": "Python equality coerces booleans and floats in evidence comparisons",
+      "evidence": "schema_version=true and solver_steps=false matched integer 1 and 0 respectively.",
+      "affected_scope": "Resource accounts and schema versions can change type while --check still returns success.",
+      "remediation": "Use recursive type-strict equality for committed evidence."
+    },
+    {
+      "id": "F4",
+      "severity": "MEDIUM",
+      "title": "The --check help text overstates the verified artifact scope",
+      "evidence": "The help says committed evidence, but the implementation reads only OUT_JSON.",
+      "affected_scope": "Users may infer that the human-readable report is covered by the reproducibility gate.",
+      "remediation": "Either verify both artifacts or narrow the documented claim."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step or physical C_T computation.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model independent review.",
+    "No filesystem permission, symlink, concurrent-writer, retry, or rollback testing."
+  ],
+  "independence_limitations": [
+    "The audit was executed by the same worker family as the target implementation.",
+    "The canonical result is recomputed from X210 rather than from an external reference.",
+    "The strict comparator is a new in-repository implementation pending independent review."
+  ],
+  "overstated_claims": [
+    "X210 --check establishes only permissive JSON dictionary equality, not strict evidence integrity.",
+    "No engineering-acceptance or experimental-accuracy claim is made by this audit."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X210_EVIDENCE_CHECKER_BEFORE_REUSE"
+}
