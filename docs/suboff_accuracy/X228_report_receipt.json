@@ -1,0 +1,32 @@
+{
+  "schema": "tensorlbm.suboff-accuracy/x228-report-receipt/v1",
+  "report_id": 40496,
+  "submission_id": "9028cf52c66947f4a1945bfc93d2b640",
+  "title": "DONE — implementation complete, pending independent verification — X228: 10/12 false accepts, 12/12 strict rejections",
+  "mission_id": 36942,
+  "scenario_key": "suboff",
+  "local_markdown_sha256": "6301fac92019916487e0a446dd11081a90c89ec8e6fce3c93f5f3920b7d96ace",
+  "readback": {
+    "ok": true,
+    "ledger_ok": true,
+    "checked_fields": [
+      "markdown",
+      "figures",
+      "mission_id"
+    ],
+    "markdown_expected_digest": "547d025d3d305479b1e7d40db68f67f95b739f07d0d75bd179351ab8bfabf6fe",
+    "markdown_observed_digest": "547d025d3d305479b1e7d40db68f67f95b739f07d0d75bd179351ab8bfabf6fe",
+    "figures_expected_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "figures_observed_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "mission_id_expected_digest": "c8e2e1db743b0b83d811131aa0d43eb97f255acc546f31b64c57276b40178922",
+    "mission_id_observed_digest": "c8e2e1db743b0b83d811131aa0d43eb97f255acc546f31b64c57276b40178922"
+  },
+  "figures": 0,
+  "figure_omission_reason": "Static configuration/source contract audit; no physical field or C_T result exists to plot.",
+  "resource_use": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  }
+}
