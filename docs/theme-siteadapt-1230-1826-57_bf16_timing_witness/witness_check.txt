@@ -1,0 +1,7 @@
+$ python3 tools/theme-siteadapt-1230-1826-57_bf16_timing_witness.py --check --expect vulnerable --out docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/before.json
+{"gate": {"expect": "vulnerable", "expected_false_accepts": 3, "false_accepts": 3, "passed": true}, "ok": true}
+exit_code=0
+
+$ python3 tools/theme-siteadapt-1230-1826-57_bf16_timing_witness.py --check --expect fixed --out docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/after.json
+{"gate": {"expect": "fixed", "expected_witness_rejections": 3, "fault_reports_written": 0, "passed": true, "witness_rejections": 3}, "ok": true}
+exit_code=0

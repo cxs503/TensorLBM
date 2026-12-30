@@ -1,0 +1,70 @@
+{
+  "schema": "tensorlbm.bf16_timing_witness.v1",
+  "benchmark_source_sha256": "e15d790821052a2d8420f4dfb56fef6d43eb7e2fb232cd3b27bd76e4a000fe2f",
+  "operator_source_sha256": "99fd3f75dccd88dd17682598520515453c366da733fb3d8e44c143ecef0cd593",
+  "python_version": "3.11.6",
+  "torch_version": "2.7.1",
+  "repeats": 3,
+  "legal_control": {
+    "fault": "legal",
+    "outcome": "accepted",
+    "exception": null,
+    "message": "",
+    "report_written": true,
+    "report_passed": true,
+    "sample_counts": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "operator_calls": 60
+  },
+  "fault_cases": [
+    {
+      "fault": "cache_by_shape",
+      "outcome": "rejected",
+      "exception": "RuntimeError",
+      "message": "timing output witness failed: result mismatch",
+      "report_written": false,
+      "report_passed": null,
+      "sample_counts": [],
+      "operator_calls": 2
+    },
+    {
+      "fault": "stopwrite_after_warmup",
+      "outcome": "rejected",
+      "exception": "RuntimeError",
+      "message": "timing output witness failed: result mismatch",
+      "report_written": false,
+      "report_passed": null,
+      "sample_counts": [],
+      "operator_calls": 3
+    },
+    {
+      "fault": "mutate_after_first",
+      "outcome": "rejected",
+      "exception": "RuntimeError",
+      "message": "timing input witness failed: operator mutated its inputs",
+      "report_written": false,
+      "report_passed": null,
+      "sample_counts": [],
+      "operator_calls": 3
+    }
+  ],
+  "gate": {
+    "expect": "fixed",
+    "passed": true,
+    "witness_rejections": 3,
+    "expected_witness_rejections": 3,
+    "fault_reports_written": 0
+  }
+}
