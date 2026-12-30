@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import torch
 
-from .reflux_accuracy import RefluxAccuracy, assess_reflux_accuracy
+from .reflux_accuracy import RefluxAccuracy, assess_reflux_accuracy, fp32_storage_quantum
 
 
 def _lattice_velocities(q: int, device: torch.device) -> torch.Tensor:
@@ -532,6 +532,9 @@ def apply_face_local_reflux(
         requested = project_onto_conserved_moments(raw_mismatch)
         exterior_cells = exterior_links.any(dim=0)
         correction_mask = exterior_cells.unsqueeze(0).expand_as(exterior_links)
+    storage_quantum = fp32_storage_quantum(
+        coarse_populations, correction_mask, c, maximum_correction_fraction
+    )
     (
         corrected,
         applied,
@@ -560,6 +563,7 @@ def apply_face_local_reflux(
         correction_inventory,
         c,
         limited,
+        storage_quantum,
     )
     return corrected, FaceLocalRefluxReport(
         raw_mismatch,

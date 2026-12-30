@@ -1,4 +1,6 @@
 """Real collision regression; independent direction-wise moment reduction."""
+import itertools
+import math
 import unittest
 
 import torch
@@ -102,6 +104,86 @@ class MixedCollisionTest(unittest.TestCase):
         self.assertTrue((after <= before + 1e-15).all())
         self.assertTrue(after.sum() < before.sum())
         self.assertTrue((public >= 0).all())
+
+
+    def test_cost_consensus_reflection_and_local_invariant(self):
+        original = self.f.reshape(19, -1).double()
+        ideal = collide_bgk3d(original.reshape(19, 1, 1, -1), 0.7).reshape_as(original)
+        candidate = _round_four_moments(original, ideal, consensus=True, cost_tiebreak=True)
+        for axes in ((1, 0, 2), (2, 1, 0), (0, 1, 2)):
+            velocities = C[:, list(axes)].clone()
+            velocities[:, 0] *= -1
+            permutation = ((velocities[:, None, :] == C[None, :, :]).all(-1)
+                           .to(torch.int64).argmax(1))
+            actual = _round_four_moments(original[permutation], ideal[permutation],
+                                         consensus=True, cost_tiebreak=True)
+            self.assertTrue(torch.equal(actual, candidate[permutation]))
+        public = collide_bgk3d_mixed(self.f, 0.7, policy="four_moment_consensus_cost")
+        self.assertTrue(torch.equal(public, candidate.reshape_as(self.f)))
+        self.assertTrue((residual(self.f, public).abs() <=
+                         residual(self.f, ideal.float().reshape_as(self.f)).abs() + 1e-15).all())
+        self.assertTrue((public >= 0).all())
+
+    def test_cost_consensus_independent_pair_oracle(self):
+        original = self.f.reshape(19, -1).double()
+        ideal = collide_bgk3d(original.reshape(19, 1, 1, -1), 0.7).reshape_as(original)
+        actual = _round_four_moments(original, ideal, consensus=True, cost_tiebreak=True)
+        nearest = ideal.float()
+        velocity = [(1, *map(int, v)) for v in C.tolist()]
+        for cell in range(original.shape[1]):
+            source = original[:, cell].tolist()
+            target = ideal[:, cell].tolist()
+            baseline = nearest[:, cell].tolist()
+
+            def moments(state):
+                return tuple(math.fsum((a-b)*v[k] for a,b,v in
+                                       zip(source, state, velocity)) for k in range(4))
+
+            baseline_residual = moments(baseline)
+            adjacent = {}
+            for d, (a, b) in enumerate(zip(target, baseline)):
+                if a == b:
+                    continue
+                n = float(torch.nextafter(nearest[d, cell],
+                          torch.tensor(float("inf") if a > b else -float("inf"))))
+                if math.isfinite(n) and n >= 0 and (n-a)*(a-b) >= 0:
+                    adjacent[d] = n
+            best_key = None
+            winners = []
+            for length in (1, 2):
+                for pair in itertools.combinations(adjacent, length):
+                    state = baseline.copy()
+                    for d in pair:
+                        state[d] = adjacent[d]
+                    r = moments(state)
+                    score = sum(map(abs, r))
+                    if any(abs(a)>abs(b) for a,b in zip(r, baseline_residual)) or score >= sum(map(abs, baseline_residual)):
+                        continue
+                    cost = sum(1 - 2*abs(target[d]-baseline[d])/abs(adjacent[d]-baseline[d]) for d in pair)
+                    key = (score, cost)
+                    if best_key is None or key < best_key:
+                        best_key, winners = key, [set(pair)]
+                    elif key == best_key:
+                        winners.append(set(pair))
+            state = baseline.copy()
+            if winners:
+                for d in set.intersection(*winners):
+                    state[d] = adjacent[d]
+            r = moments(state)
+            if any(abs(a)>abs(b) for a,b in zip(r, baseline_residual)) or sum(map(abs,r)) >= sum(map(abs,baseline_residual)):
+                state = baseline
+            self.assertEqual(actual[:, cell].tolist(), state)
+
+    def test_public_cost_consensus_all_lattice_symmetries(self):
+        for tau in (0.55, 0.7, 1.1):
+            reference = collide_bgk3d_mixed(self.f, tau, policy="four_moment_consensus_cost")
+            for axes in itertools.permutations(range(3)):
+                for signs in itertools.product((-1, 1), repeat=3):
+                    velocities = C[:, list(axes)] * torch.tensor(signs)
+                    perm = ((velocities[:, None, :] == C[None, :, :]).all(-1)
+                            .to(torch.int64).argmax(1))
+                    result = collide_bgk3d_mixed(self.f[perm], tau, policy="four_moment_consensus_cost")
+                    self.assertTrue(torch.equal(result, reference[perm]))
 
     def test_scope_rejections(self):
         for f in (self.f.double(), self.f.clone().requires_grad_(), -self.f):

@@ -1,0 +1,424 @@
+{
+  "scope": "periodic enclosed fluid; 8 interfaces; 64 root steps",
+  "cases": {
+    "fp64-native": {
+      "prefixes": {
+        "8": {
+          "relative_mass": 5.684341886080802e-16,
+          "momentum_over_initial_mass": 8.526512829121202e-17
+        },
+        "16": {
+          "relative_mass": 1.3642420526593924e-15,
+          "momentum_over_initial_mass": 9.947598300641403e-17
+        },
+        "32": {
+          "relative_mass": 2.6147972675971686e-15,
+          "momentum_over_initial_mass": 1.6342482922482304e-16
+        },
+        "64": {
+          "relative_mass": 5.229594535194337e-15,
+          "momentum_over_initial_mass": 2.1316282072803005e-16
+        }
+      },
+      "momentum_by_axis": {
+        "8": [
+          8.526512829121202e-17,
+          5.684341886080802e-17,
+          4.9737991503207014e-17
+        ],
+        "16": [
+          9.947598300641403e-17,
+          8.526512829121202e-17,
+          4.9737991503207014e-17
+        ],
+        "32": [
+          1.6342482922482304e-16,
+          8.526512829121202e-17,
+          4.9737991503207014e-17
+        ],
+        "64": [
+          2.1316282072803005e-16,
+          8.526512829121202e-17,
+          4.9737991503207014e-17
+        ]
+      },
+      "budget": 1e-10,
+      "commit": "abfc77cf50b2557f88aadbbc13414d752611fbd0",
+      "substep_counts": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "candidate_passed_counts": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "limited_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "legacy_checks_pass": true,
+      "candidate_checks_pass": true,
+      "minimum_population": 0.02282953783651827,
+      "seconds": 193.97812141100076
+    },
+    "fp32-native": {
+      "prefixes": {
+        "8": {
+          "relative_mass": 1.3462335575776864e-07,
+          "momentum_over_initial_mass": 1.8182506635410287e-09
+        },
+        "16": {
+          "relative_mass": 3.084905759818084e-07,
+          "momentum_over_initial_mass": 6.448175638928992e-09
+        },
+        "32": {
+          "relative_mass": 6.204879582821416e-07,
+          "momentum_over_initial_mass": 1.1072904322989088e-08
+        },
+        "64": {
+          "relative_mass": 1.3029136328160874e-06,
+          "momentum_over_initial_mass": 2.478288735462486e-08
+        }
+      },
+      "momentum_by_axis": {
+        "8": [
+          1.8182506635410287e-09,
+          1.563220131585731e-09,
+          5.404227961892273e-10
+        ],
+        "16": [
+          6.448175638928992e-09,
+          2.659952805624582e-09,
+          6.839787027685634e-10
+        ],
+        "32": [
+          1.1072904322989088e-08,
+          2.659952805624582e-09,
+          1.1209748428765094e-09
+        ],
+        "64": [
+          2.478288735462486e-08,
+          4.455789704398362e-09,
+          1.2534583834684477e-09
+        ]
+      },
+      "budget": 1e-06,
+      "commit": "abfc77cf50b2557f88aadbbc13414d752611fbd0",
+      "substep_counts": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "candidate_passed_counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "limited_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "legacy_checks_pass": false,
+      "candidate_checks_pass": false,
+      "minimum_population": 0.022829532623291016,
+      "seconds": 415.9077682469979
+    },
+    "fp32-nearest": {
+      "prefixes": {
+        "8": {
+          "relative_mass": 2.6034460568764493e-09,
+          "momentum_over_initial_mass": 6.224298433587397e-10
+        },
+        "16": {
+          "relative_mass": 2.6034460568764493e-09,
+          "momentum_over_initial_mass": 6.224298433587397e-10
+        },
+        "32": {
+          "relative_mass": 2.6034460568764493e-09,
+          "momentum_over_initial_mass": 6.224298433587397e-10
+        },
+        "64": {
+          "relative_mass": 2.6034460568764493e-09,
+          "momentum_over_initial_mass": 6.224298433587397e-10
+        }
+      },
+      "momentum_by_axis": {
+        "8": [
+          6.224298433587397e-10,
+          1.4249674316982862e-10,
+          9.66482490027886e-11
+        ],
+        "16": [
+          6.224298433587397e-10,
+          1.991055826968736e-10,
+          1.0082810185527994e-10
+        ],
+        "32": [
+          6.224298433587397e-10,
+          3.19800317070502e-10,
+          2.5989735883184197e-10
+        ],
+        "64": [
+          6.224298433587397e-10,
+          4.722436352267773e-10,
+          2.7067990154661605e-10
+        ]
+      },
+      "budget": 1e-06,
+      "commit": "abfc77cf50b2557f88aadbbc13414d752611fbd0",
+      "substep_counts": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "candidate_passed_counts": [
+        8,
+        8,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "limited_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "legacy_checks_pass": false,
+      "candidate_checks_pass": false,
+      "minimum_population": 0.022829540073871613,
+      "seconds": 444.49259895499927
+    },
+    "fp32-four-moment": {
+      "prefixes": {
+        "8": {
+          "relative_mass": 5.75692630771373e-10,
+          "momentum_over_initial_mass": 2.2102267809844996e-10
+        },
+        "16": {
+          "relative_mass": 7.418826627336604e-10,
+          "momentum_over_initial_mass": 2.2102267809844996e-10
+        },
+        "32": {
+          "relative_mass": 1.3058836255828337e-09,
+          "momentum_over_initial_mass": 2.2102267809844996e-10
+        },
+        "64": {
+          "relative_mass": 1.6660012311784744e-09,
+          "momentum_over_initial_mass": 2.861998599911963e-10
+        }
+      },
+      "momentum_by_axis": {
+        "8": [
+          2.2102267809844996e-10,
+          7.655464071595602e-11,
+          5.016101955738306e-11
+        ],
+        "16": [
+          2.2102267809844996e-10,
+          1.5197457311974594e-10,
+          7.665803889348483e-11
+        ],
+        "32": [
+          2.2102267809844996e-10,
+          1.7886534681304512e-10,
+          1.0688662967606551e-10
+        ],
+        "64": [
+          2.3792604191482294e-10,
+          2.861998599911963e-10,
+          1.9313096997206214e-10
+        ]
+      },
+      "budget": 1e-06,
+      "commit": "abfc77cf50b2557f88aadbbc13414d752611fbd0",
+      "substep_counts": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "candidate_passed_counts": [
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "limited_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "legacy_checks_pass": false,
+      "candidate_checks_pass": false,
+      "minimum_population": 0.022829540073871613,
+      "seconds": 884.9979478470013
+    },
+    "fp32-consensus": {
+      "prefixes": {
+        "8": {
+          "relative_mass": 9.882828503649613e-10,
+          "momentum_over_initial_mass": 4.3015995880037906e-10
+        },
+        "16": {
+          "relative_mass": 9.882828503649613e-10,
+          "momentum_over_initial_mass": 4.3015995880037906e-10
+        },
+        "32": {
+          "relative_mass": 1.996892907043448e-09,
+          "momentum_over_initial_mass": 6.383684109450828e-10
+        },
+        "64": {
+          "relative_mass": 3.442879983152878e-09,
+          "momentum_over_initial_mass": 9.608038467702808e-10
+        }
+      },
+      "momentum_by_axis": {
+        "8": [
+          4.3015995880037906e-10,
+          1.7335011417163062e-10,
+          1.3477436586861341e-10
+        ],
+        "16": [
+          4.3015995880037906e-10,
+          3.898725628077352e-10,
+          1.3477436586861341e-10
+        ],
+        "32": [
+          4.3015995880037906e-10,
+          6.383684109450828e-10,
+          1.8044123820938806e-10
+        ],
+        "64": [
+          4.3015995880037906e-10,
+          9.608038467702808e-10,
+          2.337035849204636e-10
+        ]
+      },
+      "budget": 1e-06,
+      "commit": "abfc77cf50b2557f88aadbbc13414d752611fbd0",
+      "substep_counts": [
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "candidate_passed_counts": [
+        5,
+        8,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "limited_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "legacy_checks_pass": false,
+      "candidate_checks_pass": false,
+      "minimum_population": 0.022829540073871613,
+      "seconds": 937.1034752349988
+    }
+  },
+  "checks": {
+    "fp64-native_complete_finite_positive": true,
+    "fp64-native_drift_budget": true,
+    "fp64-native_legacy_gate": true,
+    "fp64-native_substep_gate": true,
+    "fp32-native_complete_finite_positive": true,
+    "fp32-nearest_complete_finite_positive": true,
+    "fp32-four-moment_complete_finite_positive": true,
+    "fp32-four-moment_drift_budget": true,
+    "fp32-four-moment_legacy_gate": false,
+    "fp32-four-moment_substep_gate": false,
+    "fp32-consensus_complete_finite_positive": true,
+    "fp32-consensus_drift_budget": true,
+    "fp32-consensus_legacy_gate": false,
+    "fp32-consensus_substep_gate": false,
+    "fp32-four-moment_vs_fp32-native_no_regression_relative_mass": true,
+    "fp32-four-moment_vs_fp32-native_no_regression_momentum_over_initial_mass": true,
+    "fp32-four-moment_vs_fp32-nearest_no_regression_relative_mass": true,
+    "fp32-four-moment_vs_fp32-nearest_no_regression_momentum_over_initial_mass": true,
+    "fp32-consensus_vs_fp32-native_no_regression_relative_mass": true,
+    "fp32-consensus_vs_fp32-native_no_regression_momentum_over_initial_mass": true,
+    "fp32-consensus_vs_fp32-nearest_no_regression_relative_mass": false,
+    "fp32-consensus_vs_fp32-nearest_no_regression_momentum_over_initial_mass": false,
+    "consensus_no_transverse_regression": false,
+    "all_cases_same_execution_commit": true,
+    "identical_fp32_initial_inventory": true
+  },
+  "errors": {},
+  "passed": false
+}
