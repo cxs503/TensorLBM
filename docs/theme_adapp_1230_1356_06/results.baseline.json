@@ -1,0 +1,180 @@
+{
+  "invalid_inputs": {
+    "accepted": [
+      "speed_nan",
+      "speed_inf",
+      "distance_nan",
+      "distance_inf",
+      "nu_nan",
+      "nu_inf"
+    ],
+    "all_rejected": false,
+    "rejected": [],
+    "total": 6
+  },
+  "low_speed_rows": [
+    {
+      "distance": 2.0,
+      "forward_relative_error": 1.0,
+      "forward_within_rtol": false,
+      "gradients": {
+        "distance": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        },
+        "nu": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        },
+        "speed": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        }
+      },
+      "independent_root": 7.071067811798304e-12,
+      "nu": 0.0001,
+      "production_root": 0.0,
+      "speed": 1e-18
+    },
+    {
+      "distance": 2.0,
+      "forward_relative_error": 1.0,
+      "forward_within_rtol": false,
+      "gradients": {
+        "distance": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        },
+        "nu": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        },
+        "speed": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        }
+      },
+      "independent_root": 7.071067811891491e-11,
+      "nu": 0.0001,
+      "production_root": 0.0,
+      "speed": 1e-16
+    },
+    {
+      "distance": 2.0,
+      "forward_relative_error": 1.0,
+      "forward_within_rtol": false,
+      "gradients": {
+        "distance": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        },
+        "nu": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        },
+        "speed": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        }
+      },
+      "independent_root": 2.2360679775000523e-10,
+      "nu": 0.0001,
+      "production_root": 0.0,
+      "speed": 1e-15
+    },
+    {
+      "distance": 2.0,
+      "forward_relative_error": 1.0,
+      "forward_within_rtol": false,
+      "gradients": {
+        "distance": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        },
+        "nu": {
+          "ad": 0.0,
+          "fd": 0.0,
+          "finite": true,
+          "relative_error": 0.0,
+          "within_rtol": true
+        },
+        "speed": {
+          "ad": 0.0,
+          "fd": 3535551583.557226,
+          "finite": true,
+          "relative_error": 1.0,
+          "within_rtol": false
+        }
+      },
+      "independent_root": 7.071067811866526e-10,
+      "nu": 0.0001,
+      "production_root": 0.0,
+      "speed": 1e-14
+    }
+  ],
+  "normal_forward_control": {
+    "bitwise_equal": true,
+    "max_abs_diff": 0.0,
+    "speeds": [
+      0.0,
+      0.002,
+      0.02,
+      0.06,
+      0.12
+    ]
+  },
+  "schema": "tensorlbm.spalding_low_speed_ad_probe.v1",
+  "source_sha256": "8aecef5c3e2ad8cc4ecb8fe69dc161a112f0cc82f607ac60ddb76b227f45995b",
+  "summary": {
+    "all_pass": false,
+    "gradient_checks": 12,
+    "invalid_rejected": 0,
+    "invalid_total": 6,
+    "low_speed_cases": 4,
+    "max_forward_relative_error": 1.0,
+    "max_gradient_relative_error": 1.0,
+    "normal_forward_bitwise_equal": true,
+    "zero_velocity_exact": true
+  },
+  "task_key": "theme-adapp-1230-1356-06",
+  "thresholds": {
+    "fd_relative_step": 1e-05,
+    "forward_relative_error": 1e-12,
+    "gradient_relative_error": 1e-05
+  },
+  "zero_velocity_control": {
+    "nu_gradient_zero": true,
+    "root_all_zero": true,
+    "speed_gradient_all_zero": true
+  }
+}
