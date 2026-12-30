@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "task_key": "theme-adapp-1230-2146-03",
+  "source_sha256": "c300542b578285c51691e2773e7185994c8d332f03222b112d841a37e72b14a4",
+  "invalid": [
+    {
+      "name": "meta",
+      "entry": "step_bgk",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "meta",
+      "entry": "step_mrt",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "meta",
+      "entry": "step_cumulant",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "meta",
+      "entry": "kernels",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "meta",
+      "entry": "moment_matrices",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "sparse_coo",
+      "entry": "step_bgk",
+      "accepted": false,
+      "error_type": "NotImplementedError",
+      "error_class": "backend"
+    },
+    {
+      "name": "sparse_coo",
+      "entry": "step_mrt",
+      "accepted": false,
+      "error_type": "NotImplementedError",
+      "error_class": "backend"
+    },
+    {
+      "name": "sparse_coo",
+      "entry": "step_cumulant",
+      "accepted": false,
+      "error_type": "NotImplementedError",
+      "error_class": "backend"
+    },
+    {
+      "name": "sparse_coo",
+      "entry": "kernels",
+      "accepted": false,
+      "error_type": "NotImplementedError",
+      "error_class": "backend"
+    },
+    {
+      "name": "sparse_coo",
+      "entry": "moment_matrices",
+      "accepted": false,
+      "error_type": "NotImplementedError",
+      "error_class": "backend"
+    },
+    {
+      "name": "quantized",
+      "entry": "step_bgk",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "quantized",
+      "entry": "step_mrt",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "quantized",
+      "entry": "step_cumulant",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "quantized",
+      "entry": "kernels",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "quantized",
+      "entry": "moment_matrices",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "float8",
+      "entry": "step_bgk",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "float8",
+      "entry": "step_mrt",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "float8",
+      "entry": "step_cumulant",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "float8",
+      "entry": "kernels",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    },
+    {
+      "name": "float8",
+      "entry": "moment_matrices",
+      "accepted": false,
+      "error_type": "RuntimeError",
+      "error_class": "backend"
+    }
+  ],
+  "valid": [
+    {
+      "dtype": "float64",
+      "entry": "step_bgk",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):fda7a400d136e48e9a1671832a217ab3d7574327d06d0e3246dd3366b0cbdaa2"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float64",
+      "entry": "step_mrt",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):88f99379e1ab756f98b7ef8745f45c6bff1e5f98ffcb0d0ab40234e5584186e2"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float64",
+      "entry": "step_cumulant",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):975485feeb9bb3d9be7e3255f064aa9b337f1e72a3a7c581d6479ce144d9bdd3"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float64",
+      "entry": "kernels",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):edcd1a16a3fc25b4d8f28fea8dd7bb8b7323abd6280058f6e3d1b7329c352dd3"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float64",
+      "entry": "moment_matrices",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):edcd1a16a3fc25b4d8f28fea8dd7bb8b7323abd6280058f6e3d1b7329c352dd3"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "step_bgk",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):ebc312136048303d68fe778e0ece6a7ef2c730a3fd4f8db034ba5c70114c729c"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "step_mrt",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):88f99379e1ab756f98b7ef8745f45c6bff1e5f98ffcb0d0ab40234e5584186e2"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "step_cumulant",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):975485feeb9bb3d9be7e3255f064aa9b337f1e72a3a7c581d6479ce144d9bdd3"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "kernels",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):a33a532e410900f51dd229f45b87ab7af8c500118c7ca2215cb7711bab49a070"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "moment_matrices",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):a33a532e410900f51dd229f45b87ab7af8c500118c7ca2215cb7711bab49a070"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "step_bgk",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):5210b4bbab2c3f36c4c2733ea0dbb1990f3743240ac09d0be195f454eefb8d11"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "step_mrt",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):88f99379e1ab756f98b7ef8745f45c6bff1e5f98ffcb0d0ab40234e5584186e2"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "step_cumulant",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):975485feeb9bb3d9be7e3255f064aa9b337f1e72a3a7c581d6479ce144d9bdd3"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "kernels",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):47c4e0d41a11a67d57fdcf1d2e5a7d8f08a8714fc60a55ac6a3d498768c5e318"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "moment_matrices",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):47c4e0d41a11a67d57fdcf1d2e5a7d8f08a8714fc60a55ac6a3d498768c5e318"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "step_bgk",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):7f004985ab7c65b7ebffb3e066cf1a6ef63ea15a01970dfccdf7f53789a27543"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "step_mrt",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):88f99379e1ab756f98b7ef8745f45c6bff1e5f98ffcb0d0ab40234e5584186e2"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "step_cumulant",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):975485feeb9bb3d9be7e3255f064aa9b337f1e72a3a7c581d6479ce144d9bdd3"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "kernels",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):f7cf0798217af3a1d3d9aebba9ae7edefedb8d6f0ee354e1a6473e301e686b6c"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "moment_matrices",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):f7cf0798217af3a1d3d9aebba9ae7edefedb8d6f0ee354e1a6473e301e686b6c"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "int64",
+      "entry": "step_bgk",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):e4afca9e03551c71d6c434e18968f3d7b556e2a8487830dac348f5abd5aef5b3"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "int64",
+      "entry": "step_mrt",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):bf896779d4e55cdde5d30671ab46bd1ee9254e8e5691dc93cd051f9b361fa0c2"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "int64",
+      "entry": "step_cumulant",
+      "output_sha256": [
+        "torch.float64:(19, 3, 3, 3):67653de1ba4ed5afb77937ee21b61d44d981cfe5fe32e8476e3eda12fff7fdfe"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "int64",
+      "entry": "kernels",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):372575754ba022b5c754fff843d3d34c173d1326a08bec28785876c8863bf9b6"
+      ],
+      "finite": true
+    },
+    {
+      "dtype": "int64",
+      "entry": "moment_matrices",
+      "output_sha256": [
+        "torch.float64:(4, 19):199fc1f78a773c3976d43d77d4023a6ed216434588442050a85e5869282496ea",
+        "torch.float64:(19, 29):372575754ba022b5c754fff843d3d34c173d1326a08bec28785876c8863bf9b6"
+      ],
+      "finite": true
+    }
+  ],
+  "gradients": [
+    {
+      "dtype": "float64",
+      "entry": "step_bgk",
+      "gradient_sha256": "torch.float64:():618ebd5d0fb6a0dc0fc26baa03f751edeead54f177289a93ca6060b0a47739c9",
+      "finite": true
+    },
+    {
+      "dtype": "float64",
+      "entry": "step_mrt",
+      "gradient_sha256": "torch.float64:():152b50a25fec98b2990f6db4e0bf5ae1756fd7c86c883a4fe819620dd41c0be6",
+      "finite": true
+    },
+    {
+      "dtype": "float64",
+      "entry": "step_cumulant",
+      "gradient_sha256": "torch.float64:():5141d8b3c131ab5850177f5d723cbce0b2e49d39cfd322b96fa809f50f012a0e",
+      "finite": true
+    },
+    {
+      "dtype": "float64",
+      "entry": "kernels",
+      "gradient_sha256": "torch.float64:():8b42c064197ee3d14e9ccac89d728cc24393e2f242305edb96762aca1ada28bb",
+      "finite": true
+    },
+    {
+      "dtype": "float64",
+      "entry": "moment_matrices",
+      "gradient_sha256": "torch.float64:():8b42c064197ee3d14e9ccac89d728cc24393e2f242305edb96762aca1ada28bb",
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "step_bgk",
+      "gradient_sha256": "torch.float32:():4955f0111c82fda58a7b9a2676f732868a289ace62289465a192edb80c3c5721",
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "step_mrt",
+      "gradient_sha256": "torch.float32:():0bf8797e7f5b3bc2dd406cd43ee2ca3554841146058e882a0525c7d72f6d9702",
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "step_cumulant",
+      "gradient_sha256": "torch.float32:():72e87fe1a033b33d6f041168582b883aa5b2785997686521a026f79174449e82",
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "kernels",
+      "gradient_sha256": "torch.float32:():76a0cb1fbfe194f80d52c232fbb364da2513f83a41ab21d49841d160ac50bd09",
+      "finite": true
+    },
+    {
+      "dtype": "float32",
+      "entry": "moment_matrices",
+      "gradient_sha256": "torch.float32:():76a0cb1fbfe194f80d52c232fbb364da2513f83a41ab21d49841d160ac50bd09",
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "step_bgk",
+      "gradient_sha256": "torch.float16:():265599165d33da72bfaa7dbcda142740deb9d410717ba2d2e971c8d43bf236e8",
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "step_mrt",
+      "gradient_sha256": "torch.float16:():85041a0b25ed7b917ea9cc7ee7e912da1fece2d849ea5ee107f18f800123e64f",
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "step_cumulant",
+      "gradient_sha256": "torch.float16:():4f2e968b543c835e6648ddcc49faeb6987b4c293d8cd50a2db5d109741007579",
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "kernels",
+      "gradient_sha256": "torch.float16:():0fb0edbbd4a5886f03cef9c765aeb9c6e20fe8f0fda40b87bfaf9a27a85e99f9",
+      "finite": true
+    },
+    {
+      "dtype": "float16",
+      "entry": "moment_matrices",
+      "gradient_sha256": "torch.float16:():0fb0edbbd4a5886f03cef9c765aeb9c6e20fe8f0fda40b87bfaf9a27a85e99f9",
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "step_bgk",
+      "gradient_sha256": "torch.bfloat16:():7d7d8ba92e9e997f0f95037415bb6b162d06025f919f7b8c8acb5da9a14ac8e4",
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "step_mrt",
+      "gradient_sha256": "torch.bfloat16:():c775ed7753ba72c708c0d373be3e3edf2a84bee5297acc4cbab655addd90e54f",
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "step_cumulant",
+      "gradient_sha256": "torch.bfloat16:():8dabee57c86017c66e7d87461b3f0d50b7f26a8f14e495b417b9b66687d49087",
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "kernels",
+      "gradient_sha256": "torch.bfloat16:():11953199e9bdb8abe19cb488759f9f384d3d18e6c2e50f532f45059b7445438b",
+      "finite": true
+    },
+    {
+      "dtype": "bfloat16",
+      "entry": "moment_matrices",
+      "gradient_sha256": "torch.bfloat16:():11953199e9bdb8abe19cb488759f9f384d3d18e6c2e50f532f45059b7445438b",
+      "finite": true
+    }
+  ],
+  "ad_fd": [
+    {
+      "entry": "step_bgk",
+      "ad": -8.00599669652513e-05,
+      "fd": -8.005996532389759e-05,
+      "relative_error": 2.0501554215835937e-08,
+      "pass": true
+    },
+    {
+      "entry": "step_mrt",
+      "ad": 2.3525178711328982e-05,
+      "fd": 2.3525184023043266e-05,
+      "relative_error": 2.2578842653728228e-07,
+      "pass": true
+    },
+    {
+      "entry": "step_cumulant",
+      "ad": 2.299169074658365e-05,
+      "fd": 2.2991694104135263e-05,
+      "relative_error": 1.4603324128379378e-07,
+      "pass": true
+    },
+    {
+      "entry": "kernels",
+      "ad": 28.125,
+      "fd": 28.12500043944066,
+      "relative_error": 1.5624556614078955e-08,
+      "pass": true
+    },
+    {
+      "entry": "moment_matrices",
+      "ad": 28.125,
+      "fd": 28.12500043944066,
+      "relative_error": 1.5624556614078955e-08,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "invalid_total": 20,
+    "invalid_contract_rejected": 0,
+    "invalid_backend_errors": 20,
+    "invalid_accepted": 0,
+    "valid_total": 25,
+    "valid_finite": true,
+    "gradient_total": 20,
+    "gradients_finite": true,
+    "ad_fd_total": 5,
+    "ad_fd_pass": true,
+    "max_ad_fd_relative_error": 2.2578842653728228e-07,
+    "pass": false
+  }
+}
