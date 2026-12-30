@@ -561,12 +561,45 @@ class BandPlan:
         return self.bb is not None and self.dst[0] is None
 
 
+def _validate_solid_weight(s: torch.Tensor) -> None:
+    """Validate the public solid-weight input before geometry selection.
+
+    ``band_plan`` uses ``s > 0`` to choose the bounding box.  Without this guard,
+    non-finite or negative values can silently become an empty (identity) plan,
+    while unsupported layouts leak backend-specific exceptions.  Validation is
+    detached and keeps valid graph-connected weights unchanged.
+    """
+    if not isinstance(s, torch.Tensor):
+        raise TypeError(f"s must be a torch.Tensor, got {type(s).__name__}")
+    if s.layout != torch.strided or s.is_nested:
+        raise ValueError("solid weight must be a dense strided tensor")
+    if s.ndim != 3 or any(size <= 0 for size in s.shape):
+        raise ValueError(
+            f"solid weight must have shape (nz, ny, nx) with positive sizes; got {tuple(s.shape)}"
+        )
+    if s.dtype not in (torch.float16, torch.bfloat16, torch.float32, torch.float64):
+        raise ValueError("solid weight must contain real floating-point values")
+    if s.device.type == "meta":
+        raise ValueError("solid weight must be on a concrete device")
+    value = s.detach()
+    finite = torch.isfinite(value)
+    tolerance = 1.0e-3
+    in_range = (value >= -tolerance) & (value <= 1.0 + tolerance)
+    if not bool((finite & in_range).all()):
+        if not bool(finite.all()):
+            raise ValueError("solid weight must contain only finite values")
+        raise ValueError("solid weight must lie in [0, 1] within numerical tolerance")
+
+
 def band_plan(s: torch.Tensor) -> BandPlan:
     """Plan of the soft operators for the solid-weight field *s* (nz, ny, nx); autograd-clean.
 
     Boxes are read off ``s.detach()`` (geometry constants of one step); the in-box weights ``w_bb`` /
     ``s_bb`` and the shifted ones stay graph-connected.  The shifted weights are rolls of the box grown
-    by one cell on every side, not of the full field."""
+    by one cell on every side, not of the full field.  ``s`` must have positive spatial sizes and be a
+    dense, real floating tensor with finite values in ``[0, 1]`` within numerical tolerance.
+    """
+    _validate_solid_weight(s)
     solid = s.detach() > 0.0
     nz, ny, nx = s.shape
     if not bool(solid.any()):
