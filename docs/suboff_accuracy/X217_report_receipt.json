@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "lane": "X217",
+  "report_id": 40441,
+  "title": "DONE — X217 finds 7 false accepts in fractional-FTT SUBOFF stationarity gate",
+  "status": "published",
+  "scenario_key": "suboff",
+  "markdown_chars": 7163,
+  "figures": 1,
+  "readback": {
+    "id": 40441,
+    "title_matched": true,
+    "status": "published",
+    "markdown_chars": 7163,
+    "figures": 1
+  },
+  "note": "Paper-level progress report published once and read back; no solver or remote job."
+}
