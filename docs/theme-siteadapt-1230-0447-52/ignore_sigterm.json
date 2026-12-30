@@ -1,0 +1,21 @@
+{
+  "internal_elapsed_s": 0.5623434595763683,
+  "record": {
+    "cleanup": {
+      "surviving_pids": [],
+      "terminated_pids": [
+        1219353
+      ]
+    },
+    "enabled": false,
+    "error": "wall timeout after 0.300 s",
+    "kind": "app",
+    "max_wall_s": 0.3,
+    "reported": 0,
+    "subreaper_enabled": true,
+    "tag": "off",
+    "timed_out": true,
+    "wall_s": 0.5536837689578533,
+    "workers": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "observation_window_s": 1.0,
+  "parent_pid": 1210307,
+  "returncode": null,
+  "stderr_tail": "",
+  "stdout_tail": "",
+  "still_running_after_1s": true,
+  "worker_pid": 1210382
+}

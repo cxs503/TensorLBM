@@ -1,0 +1,371 @@
+{
+  "before": {
+    "observation_window_s": 1.0,
+    "parent_pid": 1210307,
+    "returncode": null,
+    "stderr_tail": "",
+    "stdout_tail": "",
+    "still_running_after_1s": true,
+    "worker_pid": 1210382
+  },
+  "checks": {
+    "all_cleanup_survivors_empty": true,
+    "all_internal_elapsed_below_3s": true,
+    "all_probe_returncodes_are_one": true,
+    "all_timeouts_recorded": true,
+    "escaped_descendant_dead": true,
+    "legacy_hang_reproduced": true,
+    "legal_runs_finite": true,
+    "legal_summary_unchanged": true,
+    "partial_report_count_preserved": true
+  },
+  "design": {
+    "legal": {
+      "L": 4.0,
+      "P": 1,
+      "steps": 40,
+      "threads": 1
+    },
+    "max_internal_elapsed_s": 3.0,
+    "max_wall_s": 0.3,
+    "probes": {
+      "escape_descendant": {
+        "expected_reported": 0,
+        "workers": 1
+      },
+      "hang_all": {
+        "expected_reported": 0,
+        "workers": 1
+      },
+      "ignore_sigterm": {
+        "expected_reported": 0,
+        "workers": 1
+      },
+      "report_then_hang": {
+        "expected_reported": 1,
+        "workers": 2
+      }
+    }
+  },
+  "legal": {
+    "bounded": {
+      "L": 4.0,
+      "P": 1,
+      "cells": 1536,
+      "dtype": "float64",
+      "enabled": false,
+      "fallback_calls": 80,
+      "finite": true,
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "kind": "app",
+      "memory": {
+        "affinity_cpus": 128,
+        "mem_total_kb": 1062022400,
+        "memory_batch": "slow"
+      },
+      "ms_min": 3.146570175886154,
+      "ms_per_step_max": 3.5438752733170986,
+      "ms_per_step_mean": 3.5438752733170986,
+      "native_calls": 0,
+      "peak_rss_gb": 0.4526214599609375,
+      "requested_cpus": null,
+      "setup_s_max": 0.22476958110928535,
+      "sme_available": false,
+      "steps": 40,
+      "tag": "off",
+      "threads_per_worker": 1,
+      "wall_s": 4.215623307973146,
+      "warmup": 0,
+      "workers": [
+        {
+          "cpus": 128,
+          "fallback_calls": 80,
+          "finite": true,
+          "ms_max": 3.8379020988941193,
+          "ms_min": 3.146570175886154,
+          "ms_per_step": 3.5438752733170986,
+          "native_calls": 0,
+          "nzl": 8,
+          "rank": 0,
+          "samples_s": [
+            0.0038379020988941193,
+            0.0034560784697532654,
+            0.003547877073287964,
+            0.003575120121240616,
+            0.0035656504333019257,
+            0.003495480865240097,
+            0.0035920217633247375,
+            0.0035228803753852844,
+            0.0035813897848129272,
+            0.0036154985427856445,
+            0.003602001816034317,
+            0.0035726726055145264,
+            0.003589879721403122,
+            0.0034353621304035187,
+            0.0034911707043647766,
+            0.003478631377220154,
+            0.0035923905670642853,
+            0.0034776218235492706,
+            0.003467381000518799,
+            0.0035458803176879883,
+            0.0035956501960754395,
+            0.0035369880497455597,
+            0.0034554675221443176,
+            0.0035463497042655945,
+            0.0036854371428489685,
+            0.003484271466732025,
+            0.0036039091646671295,
+            0.003558579832315445,
+            0.003569371998310089,
+            0.003597799688577652,
+            0.003678716719150543,
+            0.0035311803221702576,
+            0.0036091692745685577,
+            0.0035745613276958466,
+            0.003548040986061096,
+            0.0035522431135177612,
+            0.003462221473455429,
+            0.003590848296880722,
+            0.003384742885828018,
+            0.003146570175886154
+          ],
+          "setup_s": 0.22476958110928535,
+          "threads": 1,
+          "z0": 0
+        }
+      ]
+    },
+    "default": {
+      "L": 4.0,
+      "P": 1,
+      "cells": 1536,
+      "dtype": "float64",
+      "enabled": false,
+      "fallback_calls": 80,
+      "finite": true,
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "kind": "app",
+      "memory": {
+        "affinity_cpus": 128,
+        "mem_total_kb": 1062022400,
+        "memory_batch": "slow"
+      },
+      "ms_min": 3.3105313777923584,
+      "ms_per_step_max": 3.5711715929210186,
+      "ms_per_step_mean": 3.5711715929210186,
+      "native_calls": 0,
+      "peak_rss_gb": 0.448333740234375,
+      "requested_cpus": null,
+      "setup_s_max": 0.22493727132678032,
+      "sme_available": false,
+      "steps": 40,
+      "tag": "off",
+      "threads_per_worker": 1,
+      "wall_s": 4.262696821242571,
+      "warmup": 0,
+      "workers": [
+        {
+          "cpus": 128,
+          "fallback_calls": 80,
+          "finite": true,
+          "ms_max": 3.831777721643448,
+          "ms_min": 3.3105313777923584,
+          "ms_per_step": 3.5711715929210186,
+          "native_calls": 0,
+          "nzl": 8,
+          "rank": 0,
+          "samples_s": [
+            0.003831777721643448,
+            0.0036096014082431793,
+            0.0037388913333415985,
+            0.0037924423813819885,
+            0.00353366881608963,
+            0.0035438090562820435,
+            0.0034682825207710266,
+            0.0035803616046905518,
+            0.0036071911454200745,
+            0.003593072295188904,
+            0.0034959763288497925,
+            0.0035810694098472595,
+            0.003582838922739029,
+            0.0037176311016082764,
+            0.003564789891242981,
+            0.003598380833864212,
+            0.003551129251718521,
+            0.0033105313777923584,
+            0.003331940621137619,
+            0.003382362425327301,
+            0.0035602524876594543,
+            0.003565847873687744,
+            0.0036149993538856506,
+            0.00351787731051445,
+            0.0033965706825256348,
+            0.0033712200820446014,
+            0.0036751404404640198,
+            0.0036125369369983673,
+            0.003620930016040802,
+            0.003552481532096863,
+            0.0036718808114528656,
+            0.0036181770265102386,
+            0.00362338125705719,
+            0.003531862050294876,
+            0.0036422908306121826,
+            0.0035468675196170807,
+            0.0035648606717586517,
+            0.0035571902990341187,
+            0.0035605989396572113,
+            0.003626149147748947
+          ],
+          "setup_s": 0.22493727132678032,
+          "threads": 1,
+          "z0": 0
+        }
+      ]
+    },
+    "deterministic_summary_equal": true,
+    "timing_fields_excluded": [
+      "ms_max",
+      "ms_min",
+      "ms_per_step",
+      "ms_per_step_max",
+      "ms_per_step_mean",
+      "peak_rss_gb",
+      "samples_s",
+      "setup_s",
+      "setup_s_max",
+      "wall_s"
+    ]
+  },
+  "probes": {
+    "escape_descendant": {
+      "descendant_alive": false,
+      "descendant_pid": 1219387,
+      "external_elapsed_s": 5.351217437535524,
+      "internal_elapsed_s": 0.5726705379784107,
+      "record": {
+        "cleanup": {
+          "surviving_pids": [],
+          "terminated_pids": [
+            1219386,
+            1219387
+          ]
+        },
+        "enabled": false,
+        "error": "wall timeout after 0.300 s",
+        "kind": "app",
+        "max_wall_s": 0.3,
+        "reported": 0,
+        "subreaper_enabled": true,
+        "tag": "off",
+        "timed_out": true,
+        "wall_s": 0.5638806708157063,
+        "workers": []
+      },
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "hang_all": {
+      "descendant_alive": false,
+      "descendant_pid": null,
+      "external_elapsed_s": 5.139672320336103,
+      "internal_elapsed_s": 0.31144169718027115,
+      "record": {
+        "cleanup": {
+          "surviving_pids": [],
+          "terminated_pids": [
+            1219222
+          ]
+        },
+        "enabled": false,
+        "error": "wall timeout after 0.300 s",
+        "kind": "app",
+        "max_wall_s": 0.3,
+        "reported": 0,
+        "subreaper_enabled": true,
+        "tag": "off",
+        "timed_out": true,
+        "wall_s": 0.3029644191265106,
+        "workers": []
+      },
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "ignore_sigterm": {
+      "descendant_alive": false,
+      "descendant_pid": null,
+      "external_elapsed_s": 5.485363770276308,
+      "internal_elapsed_s": 0.5623434595763683,
+      "record": {
+        "cleanup": {
+          "surviving_pids": [],
+          "terminated_pids": [
+            1219353
+          ]
+        },
+        "enabled": false,
+        "error": "wall timeout after 0.300 s",
+        "kind": "app",
+        "max_wall_s": 0.3,
+        "reported": 0,
+        "subreaper_enabled": true,
+        "tag": "off",
+        "timed_out": true,
+        "wall_s": 0.5536837689578533,
+        "workers": []
+      },
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    "report_then_hang": {
+      "descendant_alive": false,
+      "descendant_pid": null,
+      "external_elapsed_s": 5.264626022428274,
+      "internal_elapsed_s": 0.31156082823872566,
+      "record": {
+        "cleanup": {
+          "surviving_pids": [],
+          "terminated_pids": [
+            1219240,
+            1219241
+          ]
+        },
+        "enabled": false,
+        "error": "wall timeout after 0.300 s",
+        "kind": "app",
+        "max_wall_s": 0.3,
+        "reported": 1,
+        "subreaper_enabled": true,
+        "tag": "off",
+        "timed_out": true,
+        "wall_s": 0.3030857816338539,
+        "workers": [
+          {
+            "error": "probe-report",
+            "rank": 0
+          }
+        ]
+      },
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    }
+  },
+  "schema": "tensorlbm-sme-benchmark-deadline/1",
+  "source_sha256": "0a533785f5786968727906a9868361d141d8e8e109564ccd8322a82299aa7648",
+  "summary": {
+    "checks_passed": 9,
+    "checks_total": 9,
+    "passed": true
+  }
+}
