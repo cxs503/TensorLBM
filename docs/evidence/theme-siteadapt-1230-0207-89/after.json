@@ -1,0 +1,166 @@
+{
+  "legal": {
+    "arrays": {
+      "final": {
+        "bitwise_equal": true,
+        "dtype": "float32",
+        "shape": [
+          19,
+          8,
+          8,
+          24
+        ]
+      }
+    },
+    "bounded": {
+      "L": 4.0,
+      "P": 2,
+      "bbox_cells": 608,
+      "cpus": [
+        128
+      ],
+      "eps": 0.5,
+      "finite": true,
+      "fx_last": 1.4226027727127075,
+      "fx_max_tail": 1.4226027727127075,
+      "fx_mean_tail": 1.4226027727127075,
+      "fx_min_tail": 1.4226027727127075,
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "init": "uniform",
+      "mlups": 0.003,
+      "ms_min": 5.984,
+      "ms_per_step": 559.108,
+      "n_cells": 1536,
+      "nzl": [
+        4
+      ],
+      "pin": "none",
+      "r_over_l": 0.058343056589365005,
+      "re": 1000.0,
+      "setup_s_max": 4.9,
+      "steps": 1,
+      "stream": "slice",
+      "tag": "legal_bounded",
+      "tau": 0.50072,
+      "threads": [
+        1
+      ],
+      "torch": "2.7.1",
+      "u_in": 0.06,
+      "wall_s": 5.1,
+      "warm": 0
+    },
+    "default": {
+      "L": 4.0,
+      "P": 2,
+      "bbox_cells": 608,
+      "cpus": [
+        128
+      ],
+      "eps": 0.5,
+      "finite": true,
+      "fx_last": 1.4226027727127075,
+      "fx_max_tail": 1.4226027727127075,
+      "fx_mean_tail": 1.4226027727127075,
+      "fx_min_tail": 1.4226027727127075,
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "init": "uniform",
+      "mlups": 0.018,
+      "ms_min": 5.972,
+      "ms_per_step": 83.355,
+      "n_cells": 1536,
+      "nzl": [
+        4
+      ],
+      "pin": "none",
+      "r_over_l": 0.058343056589365005,
+      "re": 1000.0,
+      "setup_s_max": 4.0,
+      "steps": 1,
+      "stream": "slice",
+      "tag": "legal_default",
+      "tau": 0.50072,
+      "threads": [
+        1
+      ],
+      "torch": "2.7.1",
+      "u_in": 0.06,
+      "wall_s": 4.2,
+      "warm": 0
+    },
+    "deterministic_summary_equal": true,
+    "timing_fields_excluded": [
+      "mlups",
+      "ms_min",
+      "ms_per_step",
+      "setup_s_max",
+      "wall_s"
+    ]
+  },
+  "probes": {
+    "hang-after-report": {
+      "child": {
+        "active_children": 0,
+        "elapsed_s": 0.5061195902526379,
+        "max_wall_s": 0.5,
+        "mode": "hang-after-report",
+        "numpy_version": "2.4.6",
+        "record": {
+          "dead": "wall timeout after 0.500 s",
+          "error": "wall timeout after 0.500 s",
+          "max_wall_s": 0.5,
+          "nerr": 1,
+          "reported": 1,
+          "tag": "probe_hang-after-report",
+          "wall_s": 0.505
+        },
+        "returncode": 1,
+        "shared_memory_created": 5,
+        "shared_memory_leaks": []
+      },
+      "elapsed_s": 0.7493359372019768,
+      "max_wall_s": 0.5,
+      "mode": "hang-after-report",
+      "returncode": 1,
+      "stderr_tail": "",
+      "timed_out": false,
+      "wrapper_timeout_s": 5.0
+    },
+    "hang-all": {
+      "child": {
+        "active_children": 0,
+        "elapsed_s": 0.5058566182851791,
+        "max_wall_s": 0.5,
+        "mode": "hang-all",
+        "numpy_version": "2.4.6",
+        "record": {
+          "dead": "wall timeout after 0.500 s",
+          "error": "wall timeout after 0.500 s",
+          "max_wall_s": 0.5,
+          "nerr": 2,
+          "reported": 0,
+          "tag": "probe_hang-all",
+          "wall_s": 0.505
+        },
+        "returncode": 1,
+        "shared_memory_created": 5,
+        "shared_memory_leaks": []
+      },
+      "elapsed_s": 0.7172690518200397,
+      "max_wall_s": 0.5,
+      "mode": "hang-all",
+      "returncode": 1,
+      "stderr_tail": "",
+      "timed_out": false,
+      "wrapper_timeout_s": 5.0
+    }
+  }
+}
