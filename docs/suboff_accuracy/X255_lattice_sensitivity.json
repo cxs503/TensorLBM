@@ -1,0 +1,55 @@
+{
+  "comparisons": [
+    {
+      "D_lat": 3.500583430571762,
+      "L_lat": 30.0,
+      "abs_diff": 0.0032606734519684405,
+      "cells_total": 760500,
+      "ct_d3q19": 0.1021993076066153,
+      "ct_d3q27": 0.10545998105858374,
+      "d3q19_ct_range": [
+        0.015392259457121997,
+        0.17904421976061352
+      ],
+      "d3q19_s_per_step": 0.4241413146071136,
+      "d3q19_stationary": 0,
+      "d3q27_ct_range": [
+        0.08906837467300151,
+        0.1442013643172781
+      ],
+      "d3q27_s_per_step": 0.528311599548906,
+      "d3q27_stationary": 0,
+      "rel_diff_d3q27_vs_d3q19": 0.03190504445019723,
+      "steps": 200,
+      "tau": 0.503117691453624
+    },
+    {
+      "D_lat": 4.667444574095683,
+      "L_lat": 40.0,
+      "abs_diff": -0.012877270843455885,
+      "cells_total": 1734000,
+      "ct_d3q19": 0.13304599349586296,
+      "ct_d3q27": 0.12016872265240708,
+      "d3q19_ct_range": [
+        -0.46589637306120096,
+        0.5908069220228039
+      ],
+      "d3q19_s_per_step": 0.84178028376773,
+      "d3q19_stationary": 0,
+      "d3q27_ct_range": [
+        -0.34134538735605424,
+        0.45754528151345947
+      ],
+      "d3q27_s_per_step": 1.0963316112291068,
+      "d3q27_stationary": 0,
+      "rel_diff_d3q27_vs_d3q19": -0.096788114433948,
+      "steps": 80,
+      "tau": 0.5041569219381653
+    }
+  ],
+  "created_utc": "2026-12-30T21:42:38.585453+00:00",
+  "n_comparisons": 2,
+  "note": "Coarse-grid early transients; absolute C_T not protocol-stationary. Discriminating quantity = relative D3Q27-vs-D3Q19 difference at matched resolution and step count.",
+  "schema": "suboff-x255-compare/v1",
+  "sign_flip_across_resolutions": true
+}
