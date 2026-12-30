@@ -1,0 +1,27 @@
+{
+  "scope": "Historical single-node SUBOFF SRES parsing and evidence contract.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/suboff_fast_cpu_node.py",
+    "tools/theme-siteadapt-1230-0222-98_sres_contract.py",
+    "tests/test_theme_siteadapt_1230_0222_98_sres_contract.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme-siteadapt-1230-0222-98/REPORT.md",
+    "docs/architecture/migrations/suboff-cpu-and-t12-receipts-2026-12-30.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/theme-siteadapt-1230-0222-98/results.json",
+    "docs/evidence/siteadapt/theme-siteadapt-1230-0222-98_sres_contract_after.json"
+  ],
+  "evidence": [
+    "docs/theme-siteadapt-1230-0222-98/pytest_summary.json",
+    "docs/theme-siteadapt-1230-0222-98/pytest_summary.txt",
+    "docs/theme-siteadapt-1230-0222-98/site_gate.txt",
+    "docs/evidence/siteadapt/theme-siteadapt-1230-0222-98_sres_contract_before.json"
+  ]
+}

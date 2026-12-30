@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).parents[1]
 FLAT_PLATE_LAUNCHERS = Path("benchmarks/flat_plate_wall_model_history/tools")
 CYLINDER_LAUNCHERS = Path("benchmarks/cylinder_drag_geometry_history/tools")
+SUBOFF_NESTED_LAUNCHERS = Path("benchmarks/suboff_nested_amr_history/tools")
 SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
 
 
@@ -18,11 +19,11 @@ SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
     (
         ("scripts/run_suboff_v8_equivalent_level.sh", "L90"),
         ("scripts/run_suboff_v9_equivalent_level.sh", "L90"),
-        ("scripts/run_suboff_nested_v3_equivalent_level.sh", "L90"),
-        ("scripts/run_suboff_nested_v4_continuation_level.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v3_equivalent_level.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v4_continuation_level.sh", "L90"),
         ("scripts/run_suboff_nested_v10_scaled_level.sh", "L90"),
         ("scripts/run_suboff_nested_v11_scaled_wall_level.sh", "L90"),
-        ("scripts/run_suboff_nested_v12_four_level_l90.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v12_four_level_l90.sh", "L90"),
         ("scripts/run_suboff_nested_v13_mass_conservative_l90.sh", "L90"),
         ("scripts/run_suboff_nested_v16_aff8_allocation_probe.sh", "L90"),
         (SPHERE_LAUNCHERS / "run_sphere_v3_equivalent_level.sh", "R9"),
@@ -73,7 +74,7 @@ def test_nested_v4_launcher_expands_audited_l150_continuation(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v4_continuation_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v4_continuation_level.sh"),
             "L150",
             "0",
             str(tmp_path),
@@ -130,7 +131,7 @@ def test_four_level_l90_launcher_preserves_physical_cv_and_fails_closed_memory(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v12_four_level_l90.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v12_four_level_l90.sh"),
             "L90",
             "0",
             str(tmp_path),
@@ -328,7 +329,7 @@ def test_nested_launcher_routes_optional_inlet_sponge(tmp_path: Path) -> None:
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v3_equivalent_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v3_equivalent_level.sh"),
             "L90",
             "0",
             str(tmp_path),
@@ -370,7 +371,7 @@ def test_nested_launcher_can_extend_an_identical_checkpoint(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v3_equivalent_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v3_equivalent_level.sh"),
             "L90",
             "0",
             str(result_dir),

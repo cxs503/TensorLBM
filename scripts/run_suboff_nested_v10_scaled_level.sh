@@ -39,4 +39,4 @@ export TENSORLBM_INTERFACE_FILTER_WIDTH=${TENSORLBM_INTERFACE_FILTER_WIDTH:-2}
 export TENSORLBM_INTERFACE_FILTER_STRENGTH=${TENSORLBM_INTERFACE_FILTER_STRENGTH:-1.0}
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-exec "$root/scripts/run_suboff_nested_v4_continuation_level.sh" "$@"
+exec "$root/benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v4_continuation_level.sh" "$@"

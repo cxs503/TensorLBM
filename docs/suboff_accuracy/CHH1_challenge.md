@@ -87,7 +87,7 @@ budget.
   1e7 cells the finest box must satisfy (128·L)³ < 1e7, i.e. L < ~1.7 cells
   — below any resolvable hull.
 - The deepest existing SUBOFF frontend script
-  (`scripts/run_suboff_nested_v12_four_level_l90.sh`) builds **four** total
+  ([run_suboff_nested_v12_four_level_l90.sh](../../benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh)) builds **four** total
   levels; no script builds five or more.
 - The production planner rejects any ratio other than 2 (`ratio != 2` raises
   `ValueError`), so a non-2:1 refinement is not a legal repository

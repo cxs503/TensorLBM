@@ -1,0 +1,23 @@
+{
+  "scope": "Historical Guo-force cast validation and baseline evidence for the GEMM differentiable step.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/gemm_step.py",
+    "tools/theme-adapp-1230-0121-64_force_cast_audit.py",
+    "tests/test_theme-adapp-1230-0121-64_force_cast_contract.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/theme-adapp-1230-0121-64_force_cast_contract.md",
+    "docs/architecture/migrations/ad-contract-concurrent-evidence-2026-12-30.json"
+  ],
+  "results": [
+    "docs/evidence/theme-adapp-1230-0121-64/force_cast_audit.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-adapp-1230-0121-64/force_cast_baseline.json"
+  ]
+}

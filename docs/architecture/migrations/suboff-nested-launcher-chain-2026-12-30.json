@@ -1,0 +1,195 @@
+{
+  "base_main": "8908160fc00b69cb2c5717ac7af60100c1e29d57",
+  "base_tree": "01204e4844c70aa653d57bf5f9962251b2d1c11a",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_files_before": 95,
+  "scripts_tracked_files_after": 92,
+  "entries": [
+    {
+      "old_path": "scripts/run_suboff_nested_v3_equivalent_level.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v3_equivalent_level.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "3c2a88eef6c45eb2089900f4c39c38f29ff80e7c",
+        "bytes": 11196,
+        "sha256": "d416ad85a30bdd3a385626335bf6176661bc38837e62812faa1c0a8fd4d01239"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8908160fc00b69cb2c5717ac7af60100c1e29d57/scripts/run_suboff_nested_v3_equivalent_level.sh",
+      "new_sha256": "7526740ac06091f4a79540d4f8a5c1fc852d1ea1401d3cd260052ecc11cd2d07",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v3_equivalent_level.sh L90|L120|L150 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]"
+    },
+    {
+      "old_path": "scripts/run_suboff_nested_v4_continuation_level.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v4_continuation_level.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "54d8d09d24d06b79565c0601c81b89f734fbfd53",
+        "bytes": 2114,
+        "sha256": "398110354949eac77e55bbbe07c451041c03fddae1b3a6cd4bf41185017aac39"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8908160fc00b69cb2c5717ac7af60100c1e29d57/scripts/run_suboff_nested_v4_continuation_level.sh",
+      "new_sha256": "bda5233215a349b59706965241454759c5f8ceff39f19228c28812dc766d6b29",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v4_continuation_level.sh L90|L120|L150 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]"
+    },
+    {
+      "old_path": "scripts/run_suboff_nested_v12_four_level_l90.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "2afb8164a7ff99250d50d51c13fd835dfb4a4d3c",
+        "bytes": 2284,
+        "sha256": "f984e9abf66e46522ff2e238160580f79a67b97929e78f96a60d689cf68c6692"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8908160fc00b69cb2c5717ac7af60100c1e29d57/scripts/run_suboff_nested_v12_four_level_l90.sh",
+      "new_sha256": "faeea6db496d39d9da8c0550b6f3d46b41c1cb6bdfc3ece153c94c7e7a015239",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh L90 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]"
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "scripts/run_suboff_nested_compiled_reynolds_pilot.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "513d3ecfd4196d111a67923ad68148168f1efc18",
+        "bytes": 1509,
+        "sha256": "e8c857148019d14b4ff7943550526ce017fd2638f0897e39d7a58102a957c00f"
+      }
+    },
+    {
+      "path": "scripts/run_suboff_nested_v10_scaled_level.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "ecce10302149d392b90a288e3bbbdb64b0eebd7f",
+        "bytes": 1541,
+        "sha256": "debec242b2be9a5d64815a6949f22cda119eb34d9ba537e2b2e787a1ff3b2d39"
+      }
+    },
+    {
+      "path": "scripts/run_suboff_nested_v11_scaled_wall_level.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "2e5f7855edada0ee0a7d8a3e6f9b72d49800ed5f",
+        "bytes": 1536,
+        "sha256": "88ee60b9d853c91158f3d5f58a778a2d1fbd515564093e7a48f1336358440dbf"
+      }
+    },
+    {
+      "path": "scripts/run_suboff_nested_v13_mass_conservative_l90.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "572bc32e866ed59639b31ee8ce66e26fc0bad74b",
+        "bytes": 1749,
+        "sha256": "55f2b01970ac08b0c98b04b7d864b0254c39977a7c458654778dc46035eb882e"
+      }
+    },
+    {
+      "path": "scripts/run_suboff_nested_v24_compiled_long_l90.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "1af7c343111986071fc1846bf0c1adb1615d79c4",
+        "bytes": 827,
+        "sha256": "2089dc6cabdb859452e2b470c8fdecd4c8385d562d0add258c22d0096cbc4555"
+      }
+    },
+    {
+      "path": "scripts/run_suboff_nested_v30_re200k_long_l90.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "f0a152ecc806ff6e9e38fee750eec9762faa660e",
+        "bytes": 2023,
+        "sha256": "1ab5a665ac9faf37dce85c1acd58420caa5d573f74ac3e1270ed7e487782bd0b"
+      }
+    },
+    {
+      "path": "tests/test_validation_campaign_launchers.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "1845582a0d1a716cae0ed82493fa80e7a3a88fed",
+        "bytes": 47744,
+        "sha256": "2b70a9b3d10467d580cd6c903ff693924b4488e6ea647c129e5fb31d326ee091"
+      }
+    },
+    {
+      "path": "tools/suboff_accuracy/h1_claim.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "e53c2e30f3f71a9ef877ac70b5e397e5eedc0665",
+        "bytes": 30610,
+        "sha256": "7737b3c59e60f46bf4dc7e06b79f2631d8509cb96c15e36518a14b8a46529f08"
+      }
+    },
+    {
+      "path": "docs/suboff_accuracy/CHH1_challenge.md",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "f8848f18189192d7eb2ca134b102b395196bba63",
+        "bytes": 8422,
+        "sha256": "7de05741d592afae236afaebc85ebd5de2bd0f1ab6c69dc5dbd57dc58eb3ef7b"
+      }
+    },
+    {
+      "path": "benchmarks/suboff_nested_amr_history/benchmark_case.json",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "7840f119741d0979fda2fc4617d53773b44c8ffc",
+        "bytes": 21388,
+        "sha256": "5de23d2d6ae99a282954af08a74da853c3d7d152b97f850d53f2f124f98991a7"
+      }
+    },
+    {
+      "path": "benchmarks/suboff_nested_amr_history/README.md",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "c0eba7fe769267d9c1c6677b61b540f953748461",
+        "bytes": 17522,
+        "sha256": "6a710da027c7a10402989f27d5475ccde36e2e442ce99be5b35d2a8b6e39a801"
+      }
+    }
+  ],
+  "dependencies": [
+    "Bash",
+    "tensorlbm from src/",
+    "examples/suboff_nested_static_amr_smoke.py",
+    "CUDA-enabled PyTorch for production runs",
+    "Original matching V23 continuation checkpoint for V30"
+  ],
+  "historical_references": [
+    "docs/suboff_accuracy/H1_cell_budget.json",
+    "docs/suboff_accuracy/SP0_inventory.json",
+    "docs/evidence/suboff-nested-wall-exchange-scaling-r1.json"
+  ],
+  "retained_roots": {
+    "scripts": "Additional active entry points, including the V30 continuation wrapper.",
+    "models": "Original SUBOFF inference snapshots remain unavailable. See the SUBOFF checkpoint retrieval ledger."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "compatibility_checks": {
+    "passed": "Bash syntax for all nine affected launchers, 14 existing real interpreter preflight tests, 12 direct invocations from outside the checkout, V30 original missing-checkpoint refusal, original fingerprints, registry and links.",
+    "pending": "Production CUDA replays and actual V30 continuation require the completed original V23 checkpoint and matching run environment."
+  }
+}

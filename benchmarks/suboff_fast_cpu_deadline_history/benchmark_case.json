@@ -1,0 +1,36 @@
+{
+  "scope": "Historical SUBOFF CPU worker and single-node benchmark deadlines, including timeout and legal controls.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/suboff_fast_cpu.py",
+    "tools/theme-siteadapt-1230-0207-89_timeout_probe.py",
+    "tests/test_theme-siteadapt-1230-0207-89_cpu_deadline.py",
+    "benchmarks/suboff_fast_cpu_node.py",
+    "tests/test_theme_siteadapt_1230_0345_30_benchmark_deadline.py",
+    "tools/theme-siteadapt-1230-0345-30_benchmark_deadline.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme-siteadapt-1230-0207-89/README.md",
+    "docs/architecture/migrations/suboff-cpu-and-t12-receipts-2026-12-30.json",
+    "docs/architecture/migrations/benchmark-wheel-deadline-and-gemm-discovery-2026-12-30.json",
+    "docs/theme-siteadapt-1230-0345-30/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme-siteadapt-1230-0207-89/after.json",
+    "docs/theme-siteadapt-1230-0345-30/results.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1230-0207-89/before.json",
+    "docs/evidence/theme-siteadapt-1230-0207-89/check.txt",
+    "docs/evidence/theme-siteadapt-1230-0207-89/pytest_existing.txt",
+    "docs/evidence/theme-siteadapt-1230-0207-89/pytest_new.txt",
+    "docs/theme-siteadapt-1230-0345-30/pytest.txt",
+    "docs/theme-siteadapt-1230-0345-30/pytest_exit_code.txt",
+    "docs/theme-siteadapt-1230-0345-30/site_gate.json",
+    "docs/theme-siteadapt-1230-0345-30/verification.json"
+  ]
+}

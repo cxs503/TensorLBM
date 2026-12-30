@@ -54,5 +54,5 @@ export TENSORLBM_COMPILE_NATURAL_KBC=1
 export TENSORLBM_STRESS_EXCHANGE_DISTANCE=1.0
 export TENSORLBM_WALL_EXCHANGE_DISTANCE_OVER_LENGTH_TARGET=0.0013888888888888889
 
-exec "$root/scripts/run_suboff_nested_v12_four_level_l90.sh" \
+exec "$root/benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh" \
   "$level" "$gpu" "$result_dir"
