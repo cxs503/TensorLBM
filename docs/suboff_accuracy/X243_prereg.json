@@ -1,0 +1,21 @@
+{
+  "lane": "X243",
+  "kind": "audit",
+  "target": "src/tensorlbm/suboff_segmented_run.py evaluate_suboff_segmented_run (Ct reporting evaluator of suboff-d3q27-segmented-run-v1 manifests)",
+  "hypothesis": "evaluate_suboff_segmented_run 只做结构/有限性检查，不把 manifest 块和与 checkpoint 累积量（friction_sum/pressure_sum/drag_samples/target_mass/mass_cadence）绑定，也不检查 rank 间累积量一致性、块区间是否对齐相邻 checkpoint 边界、状态张量有限性与数值类型；因此 15 类预声明语义/来源/类型变异全部被假接受并产出 accepted=True 的 Ct，而同 schema 的 suboff_campaign_artifact.build_suboff_campaign_audit_artifact 拒绝其中的 provenance/连续性变异。",
+  "predicted_sign": "legacy_evaluator false-accept rate 15/15; strict gate false-accept 0/15; legacy Ct 偏高或 provenance 断裂",
+  "predicted_magnitude": "基准合法 manifest (denominator=2.0, 块和 friction=120, pressure=60, 120 样本) ct_total=0.75; 块和篡改 +50% 变异使 legacy ct_total=1.0 (+33.33333333333333%); denominator=True 强制为 1.0 使 ct_total=1.5 (2.0x); 旧评估器接受 15/15 变异、严格门拒绝 15/15、3/3 合法控件接受（旧与严格一致，ct_total=0.75）。",
+  "distinguishing_experiment": "同一批合成 checkpoint 链接与 manifest 分别送 legacy evaluate_suboff_segmented_run、仓内 build_suboff_campaign_audit_artifact 与 X243 strict gate，逐变异记录 accepted/error/Ct 偏差；对照 3 个合法控件（1 rank 2 段、2 rank 2 段、1 rank 3 段双块）确认严格门不误拒。",
+  "falsification_condition": "若任一预声明变异被 legacy evaluator 拒绝（accepted 或抛错），或任一合法控件被 strict gate 拒绝，或 strict gate 对任一变异返回 accepted=True，或合法控件 ct_total 偏离 0.75 超过 1e-12，则该条预测证伪。",
+  "planned_runs": {
+    "lane": "X243",
+    "runs": [
+      "x243_segmented_run_contract_audit --check",
+      "pytest tools/suboff_accuracy/x243_test_segmented_run_contract_audit.py"
+    ],
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "note": "容器内合成 checkpoint 夹具 (q=27, tx=2x2x6 torch.ones)，无求解器、无远端作业"
+  },
+  "created_at": "2026-12-30T19:51:10.935400+00:00"
+}

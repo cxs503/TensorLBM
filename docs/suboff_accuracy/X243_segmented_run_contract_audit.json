@@ -1,0 +1,585 @@
+{
+  "generated_at": "2026-12-30T19:53:46.373255+00:00",
+  "controls": 3,
+  "mutations": 15,
+  "legacy_false_accept_count": 15,
+  "legacy_false_accept_names": [
+    "mut_block_friction_sum_tampered",
+    "mut_block_pressure_sum_tampered",
+    "mut_checkpoint_sample_counter_mismatch",
+    "mut_block_range_interior_to_boundary",
+    "mut_rank_accumulator_divergence",
+    "mut_target_mass_boundary_drift",
+    "mut_mass_cadence_boundary_drift",
+    "mut_populations_nan",
+    "mut_populations_inf",
+    "mut_denominator_bool_coercion",
+    "mut_denominator_string_coercion",
+    "mut_block_friction_sum_string_coercion",
+    "mut_block_drag_samples_float_coercion",
+    "mut_segment_end_step_float_coercion",
+    "mut_checkpoint_step_float_coercion"
+  ],
+  "strict_reject_count": 15,
+  "strict_accept_control_count": 3,
+  "artifact_reject_count": 9,
+  "artifact_rejects": [
+    "mut_block_friction_sum_tampered",
+    "mut_block_pressure_sum_tampered",
+    "mut_checkpoint_sample_counter_mismatch",
+    "mut_block_range_interior_to_boundary",
+    "mut_rank_accumulator_divergence",
+    "mut_target_mass_boundary_drift",
+    "mut_mass_cadence_boundary_drift",
+    "mut_populations_nan",
+    "mut_populations_inf"
+  ],
+  "controls_ok": true,
+  "expected_valid_ct_total": 0.75,
+  "prereg_predicted_legacy_false_accepts": 15,
+  "prediction_matched": true,
+  "strict_contract_holds": true,
+  "records": [
+    {
+      "name": "control_valid_1rank_2seg",
+      "kind": "control",
+      "severity": "control",
+      "defect_class": "valid",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "strict": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      }
+    },
+    {
+      "name": "control_valid_2rank_2seg",
+      "kind": "control",
+      "severity": "control",
+      "defect_class": "valid",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "strict": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      }
+    },
+    {
+      "name": "control_valid_1rank_3seg_2blocks",
+      "kind": "control",
+      "severity": "control",
+      "defect_class": "valid",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "strict": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      }
+    },
+    {
+      "name": "mut_block_friction_sum_tampered",
+      "kind": "mutation",
+      "severity": "high",
+      "defect_class": "provenance_block_vs_checkpoint",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 1.0,
+        "ct_friction": 0.75,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "friction_sum delta mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "friction_sum delta mismatch against checkpoint accumulator",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_block_pressure_sum_tampered",
+      "kind": "mutation",
+      "severity": "high",
+      "defect_class": "provenance_block_vs_checkpoint",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 1.0,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.5
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "pressure_sum delta mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "pressure_sum delta mismatch against checkpoint accumulator",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_checkpoint_sample_counter_mismatch",
+      "kind": "mutation",
+      "severity": "high",
+      "defect_class": "provenance_sample_counter",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "drag_samples delta mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "drag_samples delta mismatch against checkpoint accumulator",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_block_range_interior_to_boundary",
+      "kind": "mutation",
+      "severity": "high",
+      "defect_class": "provenance_block_alignment",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "block must be exactly between adjacent checkpoint boundaries",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "block 0 must span exactly between adjacent checkpoint boundaries",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_rank_accumulator_divergence",
+      "kind": "mutation",
+      "severity": "high",
+      "defect_class": "rank_invariance",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "rank friction_sum accumulator mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "rank friction_sum accumulator mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_target_mass_boundary_drift",
+      "kind": "mutation",
+      "severity": "medium",
+      "defect_class": "continuation_state",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "target_mass checkpoint-boundary continuation mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "target_mass checkpoint-boundary continuation mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_mass_cadence_boundary_drift",
+      "kind": "mutation",
+      "severity": "medium",
+      "defect_class": "continuation_state",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "mass_cadence checkpoint-boundary continuation mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "mass_cadence checkpoint-boundary continuation mismatch",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_populations_nan",
+      "kind": "mutation",
+      "severity": "high",
+      "defect_class": "state_finiteness",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "checkpoint populations must be floating and finite: rank0000.pt",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "checkpoint populations contain non-finite values: rank0000.pt",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_populations_inf",
+      "kind": "mutation",
+      "severity": "high",
+      "defect_class": "state_finiteness",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "checkpoint populations must be floating and finite: rank0000.pt",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "checkpoint populations contain non-finite values: rank0000.pt",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_denominator_bool_coercion",
+      "kind": "mutation",
+      "severity": "medium",
+      "defect_class": "type_coercion",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 1.5,
+        "ct_friction": 1.0,
+        "ct_pressure": 0.5
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 1.5,
+        "ct_friction": 1.0,
+        "ct_pressure": 0.5
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "dynamic_pressure_wetted_area must be a real number (got bool)",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_denominator_string_coercion",
+      "kind": "mutation",
+      "severity": "low",
+      "defect_class": "type_coercion",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "dynamic_pressure_wetted_area must be a real number (got str)",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_block_friction_sum_string_coercion",
+      "kind": "mutation",
+      "severity": "low",
+      "defect_class": "type_coercion",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "block 0 friction_sum must be a real number (got str)",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_block_drag_samples_float_coercion",
+      "kind": "mutation",
+      "severity": "low",
+      "defect_class": "type_coercion",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "block 0 drag_samples must be an integer (got float)",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_segment_end_step_float_coercion",
+      "kind": "mutation",
+      "severity": "low",
+      "defect_class": "type_coercion",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "segment 1 end_step must be an integer (got float)",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    },
+    {
+      "name": "mut_checkpoint_step_float_coercion",
+      "kind": "mutation",
+      "severity": "low",
+      "defect_class": "type_coercion",
+      "legacy": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "artifact": {
+        "accepted": true,
+        "error_type": null,
+        "error": null,
+        "ct_total": 0.75,
+        "ct_friction": 0.5,
+        "ct_pressure": 0.25
+      },
+      "strict": {
+        "accepted": false,
+        "error_type": "ValueError",
+        "error": "checkpoint rank0000.pt step must be an integer (got float)",
+        "ct_total": null,
+        "ct_friction": null,
+        "ct_pressure": null
+      }
+    }
+  ],
+  "pass": true
+}
