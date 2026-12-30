@@ -1,0 +1,283 @@
+{
+  "cases": [
+    {
+      "classname": "tests.test_suboff_ad",
+      "name": "test_fluid_weight_is_the_fast_runner_weight",
+      "status": "passed",
+      "time_s": 2.411
+    },
+    {
+      "classname": "tests.test_suboff_ad",
+      "name": "test_rest_initial_field_matches_full_field_formula",
+      "status": "passed",
+      "time_s": 0.694
+    },
+    {
+      "classname": "tests.test_suboff_ad",
+      "name": "test_gemm_rollout_matches_eager_rollout",
+      "status": "passed",
+      "time_s": 4.82
+    },
+    {
+      "classname": "tests.test_suboff_ad",
+      "name": "test_field_weight_mode_keeps_values",
+      "status": "passed",
+      "time_s": 6.103
+    },
+    {
+      "classname": "tests.test_suboff_ad",
+      "name": "test_checkpointed_rollout_matches_plain",
+      "status": "passed",
+      "time_s": 4.97
+    },
+    {
+      "classname": "tests.test_suboff_ad",
+      "name": "test_shape_gradient_matches_eager_and_finite_difference[l_over_d_mult]",
+      "status": "passed",
+      "time_s": 14.974
+    },
+    {
+      "classname": "tests.test_suboff_ad",
+      "name": "test_shape_gradient_matches_eager_and_finite_difference[nose_len_mult]",
+      "status": "passed",
+      "time_s": 12.784
+    },
+    {
+      "classname": "tests.test_suboff_ad",
+      "name": "test_config_validation",
+      "status": "passed",
+      "time_s": 0.005
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_lattice_tables_match_d3q19_and_selectors",
+      "status": "passed",
+      "time_s": 0.018
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_matches_collide_bgk3d[False-dtype0]",
+      "status": "passed",
+      "time_s": 0.025
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_matches_collide_bgk3d[False-dtype1]",
+      "status": "passed",
+      "time_s": 0.011
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_matches_collide_bgk3d[True-dtype0]",
+      "status": "passed",
+      "time_s": 0.005
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_matches_collide_bgk3d[True-dtype1]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_tensor_tau_keeps_gradient",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_matrices_are_the_common_bgk_backend",
+      "status": "passed",
+      "time_s": 0.003
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_matches_common_bgk_backend[False-dtype0]",
+      "status": "passed",
+      "time_s": 0.009
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_matches_common_bgk_backend[False-dtype1]",
+      "status": "passed",
+      "time_s": 0.009
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_matches_common_bgk_backend[True-dtype0]",
+      "status": "passed",
+      "time_s": 0.006
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_collide_gemm_matches_common_bgk_backend[True-dtype1]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_stream_equals_stream3d_bitwise",
+      "status": "passed",
+      "time_s": 0.011
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_periodic_step_matches_production[split]",
+      "status": "passed",
+      "time_s": 0.023
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_periodic_step_matches_production[packed]",
+      "status": "passed",
+      "time_s": 0.034
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_hard_mask_zouhe_convective_matches_production",
+      "status": "passed",
+      "time_s": 0.076
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_hard_mask_suboff_closures_match_production",
+      "status": "passed",
+      "time_s": 0.068
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_soft_sphere_matches_production_and_fixed_weight_equals_sdf_path[0.25]",
+      "status": "passed",
+      "time_s": 0.116
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_soft_sphere_matches_production_and_fixed_weight_equals_sdf_path[0.02]",
+      "status": "passed",
+      "time_s": 0.133
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_in_place_closures_match_production_apply_boundaries",
+      "status": "passed",
+      "time_s": 0.016
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_spec_fallback_equals_production",
+      "status": "passed",
+      "time_s": 0.016
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_gradients_f0_and_tau_match_production[dtype0-1e-08]",
+      "status": "passed",
+      "time_s": 0.163
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_gradients_f0_and_tau_match_production[dtype1-0.001]",
+      "status": "passed",
+      "time_s": 0.155
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_radius_gradient_matches_production",
+      "status": "passed",
+      "time_s": 0.173
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_fixed_weight_gradient_chains_to_radius",
+      "status": "passed",
+      "time_s": 0.143
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_rollout_step_fn_with_checkpoint",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_band_plan_shifted_weights_equal_full_rolls",
+      "status": "passed",
+      "time_s": 0.005
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_band_plan_empty_and_full_flags",
+      "status": "passed",
+      "time_s": 0.004
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_band_plan_boxes_stay_graph_connected",
+      "status": "passed",
+      "time_s": 0.004
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_executor_kernels_match_full_field_formulas",
+      "status": "passed",
+      "time_s": 0.021
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_stream_into_single_process_matches_torch_roll",
+      "status": "passed",
+      "time_s": 0.008
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_stream_into_halos_match_global_roll[slice]",
+      "status": "passed",
+      "time_s": 0.008
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_stream_into_halos_match_global_roll[roll]",
+      "status": "passed",
+      "time_s": 0.007
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_roll_into_matches_torch_roll[shift0]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_roll_into_matches_torch_roll[shift1]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_roll_into_matches_torch_roll[shift2]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_roll_into_matches_torch_roll[shift3]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_gemm_step",
+      "name": "test_argument_validation",
+      "status": "passed",
+      "time_s": 0.003
+    }
+  ],
+  "command": "PYTHONPATH=src python3 -m pytest tests/test_suboff_ad.py tests/test_gemm_step.py -q --disable-warnings",
+  "duration_s": 53.145,
+  "exit_code": 0,
+  "summary": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 45
+  }
+}
