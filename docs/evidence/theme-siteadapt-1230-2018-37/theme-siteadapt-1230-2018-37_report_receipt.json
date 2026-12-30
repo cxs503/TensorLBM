@@ -1,0 +1,74 @@
+{
+ "http_status": 200,
+ "response": {
+  "created_at": "2026-12-30T20:24:06.253894+00:00",
+  "created_by": 1,
+  "figures": [],
+  "id": 40588,
+  "markdown": "# theme-siteadapt-1230-2018-37 — SME GEMM output-contract hardening\n\n## 1. Case introduction\nThe preallocated-output variants `try_sme_f64_mm_out` and `try_sme_bf16_mm_out` hand raw pointers to a native GEMM.  The FP64 variant consumes FP64 inputs and writes FP64; the BF16 variant consumes BF16 inputs and writes FP32.  An output that shares storage with either input can be overwritten while the kernel is still reading that input.  The FP64 variant also accessed `out.shape` before checking that `out` was a tensor.\n\nThe contract probe uses `(M, K, N) = (2, 4, 2)`.  This is a backend correctness task serving `infra-for:suboff`; it does not compute a ship observable.\n\n## 2. Method\nThe pre-registered matrix contains:\n\n- 8 storage-alias cases: full or shifted overlap, against A or X, for each of the two modules.\n- 6 non-tensor outputs: `None`, a Python list, and a plain object, for each module.\n- 8 valid controls: contiguous and non-contiguous input layouts, for each module.\n\nAn ABI dispatch probe records whether `library()` and the native entry point are called.  It returns success without reading or writing tensor memory.  Therefore the evidence is about dispatch and pointer aliasing only, not native numerical results.  The before bundle is bound to pre-fix source hashes; the after bundle is bound to the current source hashes and is reproduced byte-for-byte by the audit command.\n\n## 3. Results\n| metric | before | after |\n|---|---:|---:|\n| alias cases reaching the native entry point | 8/8 | 0/8 |\n| alias cases rejected before `library()` | 0/8 | 8/8 |\n| FP64 non-tensor outputs raising | 3/3 | 0/3 |\n| all non-tensor outputs returning `False` | 3/6 | 6/6 |\n| valid controls calling the native entry point once | 8/8 | 8/8 |\n\nFocused and related pytest evidence: **186 passed, 29 skipped, 0 failed**.  The skipped tests require unavailable native SME runtime features.\n\n## 4. Figure\nNo field cloud or physical comparison curve is produced because this task does not evaluate a flow field, resistance, or another physical observable.  The quantitative comparison is the contract table above; all entries are injected from the before/after JSON evidence.\n\n## 5. Notes and limitations\n- The ABI probe is a dispatch test double, not a replacement native kernel.  No SME numerical equivalence or performance result is claimed.\n- The guard conservatively rejects any shared storage, including disjoint views of one allocation, matching the existing small-K output contract.\n- Native SME runtime features were unavailable in the execution environment; hardware-gated tests were skipped rather than counted as passed.\n- No remote compute or GPU job was used.\n\n## 6. Error judgment and disposition\nThe reference qualification is the pre-fix source identity plus raw ABI call records, not experiment or literature.  The contract deviation changed from 8/8 aliased outputs reaching the native entry point to 0/8; FP64 non-tensor exceptions changed from 3/3 to 0/3; valid-control dispatch remained 8/8.  A physical error percentage and the `<3%` engineering criterion are not applicable because no physical observable is evaluated.\n\nDisposition: implementation complete; independent verification pending（待独立复核）.\n",
+  "mission_id": 37026,
+  "ownership": {
+   "bypass": null,
+   "figures_checked": 0,
+   "mission_id": 37026,
+   "owner": "1"
+  },
+  "readback": {
+   "ledger_error": null,
+   "ledger_ok": true,
+   "ok": true,
+   "readback": {
+    "checked_fields": [
+     "markdown",
+     "figures",
+     "mission_id"
+    ],
+    "checks": [
+     {
+      "code": "",
+      "detail": "",
+      "expected_digest": "6e24c1e53362209c84ba8fc972c68f731ded9b432579f4b7b39a8bf90c1d140b",
+      "field": "markdown",
+      "observed_digest": "6e24c1e53362209c84ba8fc972c68f731ded9b432579f4b7b39a8bf90c1d140b",
+      "ok": true
+     },
+     {
+      "code": "",
+      "detail": "",
+      "expected_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "field": "figures",
+      "observed_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ok": true
+     },
+     {
+      "code": "",
+      "detail": "",
+      "expected_digest": "6403d5eb6714a81c5c29be29eb9f115a8d4f66efda4a5a7e832b63df9e472370",
+      "field": "mission_id",
+      "observed_digest": "6403d5eb6714a81c5c29be29eb9f115a8d4f66efda4a5a7e832b63df9e472370",
+      "ok": true
+     }
+    ],
+    "codes": [],
+    "ok": true,
+    "record_missing": false
+   },
+   "report_id": 40588,
+   "submission_id": "af41fa9845e24931917e37e37c118a28"
+  },
+  "scenario_key": "suboff",
+  "stage": null,
+  "status": "published",
+  "summary": "Hardened SME FP64/BF16 preallocated-output contracts: 8/8 storage aliases now fail closed before library discovery, FP64 non-tensor outputs return False, and 8/8 valid controls still dispatch once.",
+  "tags": [
+   "SITE_ADAPT",
+   "T03",
+   "T16",
+   "SME",
+   "GEMM",
+   "output-contract"
+  ],
+  "title": "DONE — SME GEMM output guard rejects 8/8 aliases and 6/6 non-tensors; 186 tests pass"
+ },
+ "task_key": "theme-siteadapt-1230-2018-37"
+}
