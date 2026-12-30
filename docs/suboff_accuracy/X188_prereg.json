@@ -1,0 +1,14 @@
+{
+  "lane": "X188",
+  "hypothesis": "X181 of12 参照带工件含真实单位缺陷：H2 三行的 rel_err_pct 实际是 h2_analyze.py:341 的 |C_T-C_T_ref|/C_T_ref 比值（与 X02 行百分数字段混用，差 100× 且负 C_T 丢符号）；且 x181 --check 的 Python 字典相等接受 8 类 bool/int/float 类型混淆变异，验证器缺少 8 类语义一致性检查（Re 恒等式、Cd=压差+摩擦、H2 rel_err 与 C_T 一致、comparable_to_main_anchor 严格布尔、定常状态与三件一致、带内工况一致、roundtrip F_N 门、C_T_ref 不混用 AFF-8），这些变异在重算生成路径下被接受。",
+  "predicted_sign": "旧门假接受（16/16）；严格门拒绝（16/16）并拒绝原工件 D1；修正件接受",
+  "predicted_magnitude": "3/3 H2 行 rel_err_pct 恰差 100×（wm120 符号翻转）；8/8 类型混淆假接受；8/8 语义变异假接受；独立复算最大相对差 <=1e-12；严格门 16/16 拒绝 + 原工件 D1 拒绝 + 修正件与 3/3 控件接受",
+  "distinguishing_experiment": "对冻结 X181_of12_band.json 施加 8 类纯保存件类型混淆变异调用 --check（不重算）；对冻结输入副本施加 8 类一致性变异后调用生成路径；同时用不导入 x181 实现的独立复算器核对全部派生量；H2 单位缺陷以 h2_analyze.py:341 与 X02 rel_err_pct 定义作为 source-of-truth 对照。",
+  "falsification_condition": "任一预声明变异被 x181 拒绝；或任一 H2 行不是恰 100× 偏差；或严格门接受任一变异/拒绝修正件/拒绝任一合法控件；或独立复算最大相对差 >1e-12。",
+  "planned_runs": [
+    "no solver steps",
+    "no remote jobs",
+    "one container audit + pytest cycle"
+  ],
+  "created_at": "2026-12-30T12:35:44.697695+00:00"
+}

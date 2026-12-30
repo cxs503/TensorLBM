@@ -1,0 +1,93 @@
+{
+  "schema": "suboff-x188-verification/v1",
+  "lane": "X188",
+  "target": {
+    "artifact": "docs/suboff_accuracy/X181_of12_band.json",
+    "artifact_sha256": "16120d40c2d2c4e1495435eec73ae9ca25ebafc4760b589f07c8269f99dd2cc7",
+    "tool": "tools/suboff_accuracy/x181_of12_band.py",
+    "tool_sha256": "0b630ccb293e3b2f73f5fac6c2eadd54f544981a2b1253c9ffd9d088975dd207",
+    "commit": "67126b518cfec3f5dbdea63289b47dfdd0ed6466"
+  },
+  "verified_at": "2026-12-30T12:46:50.842096+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x188_of12_band_gate.py --check",
+      "exit_code": 0,
+      "result": "CHECK-OK; recompute max_rel_diff=0.000e+00; D1 3/3 at 100x sign_lost=1; D2 8/26; old gate 16/16 accepted; strict gate 16/16 rejected; canonical original 11 violations; corrected accepted; controls 3/3"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest tools/suboff_accuracy/x188_test_of12_band_gate.py -q",
+      "exit_code": 0,
+      "result": "41 passed, 1 warning in 6.20s"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest tests/test_suboff_of12_band.py -q",
+      "exit_code": 0,
+      "result": "15 passed, 1 warning (unchanged existing X181 suite)"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    }
+  ],
+  "key_numbers": {
+    "independent_recompute_max_rel_diff": 0.0,
+    "d1_h2_rows": 3,
+    "d1_factor_100_rows": 3,
+    "d1_sign_lost_rows": 1,
+    "d2_stale_row_digest_rows": 8,
+    "d2_x02_rows_total": 26,
+    "old_gate_accepted": 16,
+    "strict_rejected": 16,
+    "mutations": 16,
+    "canonical_original_violations": 11,
+    "corrected_violations": 0,
+    "controls_accepted": 3,
+    "pytest_passed": 41,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "solver_steps": 0,
+    "remote_jobs": 0
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x188_of12_band_gate.py": {
+      "rc": 0,
+      "scan": "[]"
+    },
+    "tools/suboff_accuracy/x188_test_of12_band_gate.py": {
+      "rc": 0,
+      "scan": "[]"
+    },
+    "docs/suboff_accuracy/X188_prereg.json": {
+      "rc": 0,
+      "scan": "[]"
+    },
+    "docs/suboff_accuracy/X188_of12_band_audit.json": {
+      "rc": 0,
+      "scan": "[]"
+    },
+    "docs/suboff_accuracy/X188_of12_band_audit.md": {
+      "rc": 0,
+      "scan": "[]"
+    },
+    "docs/suboff_accuracy/X188_of12_band_corrected.json": {
+      "rc": 0,
+      "scan": "[]"
+    }
+  },
+  "reference_qualification": "No physical C_T accuracy, experimental comparison, or engineering acceptance is claimed; this audit checks data-unit consistency and evidence integrity only.",
+  "independence_limitations": [
+    "Same repository and same executor; no second model has reviewed this audit.",
+    "The independent recompute shares the repository inputs and the frozen protocol thresholds.",
+    "The corrected companion artifact is derived from the X181 artifact; the X181 artifact is left unchanged.",
+    "D2 and the X02 row-level digest check were discovered during the audit and were not part of the predeclared blind prediction (exploratory)."
+  ],
+  "checks_not_run": [
+    "full solver execution",
+    "remote or accelerated computation",
+    "external source-tree verification",
+    "independent human review"
+  ],
+  "status": "pending independent review"
+}
