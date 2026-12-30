@@ -1,0 +1,10 @@
+{
+  "commit_before_receipt": "983e7c4fcc5ad6a6a5cecd3c0475c5a0620d9283",
+  "independent_review": "not_run",
+  "posted_at": "2026-12-30T21:21:08.113441+00:00",
+  "prediction_match": false,
+  "report_id": 40627,
+  "status": 200,
+  "tests_passed": 89,
+  "title": "HONEST-FAIL — X257 prediction falsified: X252 rejects 3/8, accepts 5/8 audit_note claims; strict gate rejects 8/8"
+}

@@ -1,0 +1,744 @@
+{
+  "findings": [
+    {
+      "evidence": {
+        "mutations": [
+          "coherent_accuracy_claim",
+          "audit_note_object_verdict",
+          "audit_note_list_claims",
+          "audit_note_unicode_claim"
+        ]
+      },
+      "id": "X257-F1",
+      "impact": "A resume artifact can carry accuracy, object, list, or multilingual claims that no gate computed or bound; the claims persist in merged.",
+      "remediation": "Apply the X257 strict audit_note gate after X252 and register benign note values explicitly.",
+      "severity": "high",
+      "title": "X252 accepts coherent unregistered audit_note values"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "previous_only_claim"
+        ]
+      },
+      "id": "X257-F2",
+      "impact": "A clean merged artifact does not erase a claim stored in previous, so downstream audits of only merged can miss tainted lineage.",
+      "remediation": "Validate audit_note in previous, current, effective current_meta, and merged, not only in the merged artifact.",
+      "severity": "medium",
+      "title": "Previous-only claims remain outside merged persistence checks"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "merged_only_engineering_claim",
+          "current_benign_merged_stationarity_claim",
+          "current_claim_merged_benign"
+        ]
+      },
+      "id": "X257-N1",
+      "impact": "The preregistered 8/8 false-accept prediction is falsified; only 5/8 mutations are false accepts.",
+      "remediation": "Retain the negative result and do not broaden the defect claim to current/merged value mismatches already covered by X235.",
+      "severity": "info",
+      "title": "X235 full output binding correctly rejects three mismatch mutations"
+    }
+  ],
+  "inputs": {
+    "previous": {
+      "benchmark_meta": {
+        "L_max_m": 4.356,
+        "anchor": "A1",
+        "anchor_RT_N": 87.4,
+        "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+        "anchor_speed_kn": 5.92,
+        "anchor_speed_mps": 3.04550848,
+        "chunks": [],
+        "ct_reference": 0.0031420662705313055,
+        "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+        "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+        "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "device": "cpu",
+        "grid": "G1",
+        "grid_shape": [
+          80,
+          40,
+          40
+        ],
+        "hull_configuration": "S0",
+        "hull_length_lu": 40.0,
+        "hull_type": "BARE_HULL",
+        "mesh_source": "suboff",
+        "n_series_samples": 2,
+        "nu_m2_s": 1.139e-06,
+        "re_anchor": 11647265.09120281,
+        "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+        "resolved_reynolds": 100000.0,
+        "rho_kg_m3": 1000.0,
+        "run_id": "S0-A1",
+        "steps": 2,
+        "window_start_steps": 0,
+        "wsa_m2": 5.998
+      },
+      "configuration": {
+        "collision_kernel": "bgk_smag",
+        "collision_nu": 2.4e-05,
+        "cv_margin": 8,
+        "device": "cpu",
+        "guo_direction_chunk_size": 19,
+        "guo_forcing": true,
+        "hull_length": 40.0,
+        "hull_type": "BARE_HULL",
+        "lattice_speed": 0.06,
+        "low_memory_macroscopic": false,
+        "mesh_source": "suboff",
+        "positivity_limiter": true,
+        "ramp_steps": 300,
+        "reference_area_convention": "analytic bare hull (refs_lock)",
+        "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "resolved_reynolds": 100000.0,
+        "resumed_from_step": 0,
+        "reynolds": 11647265.09120281,
+        "shape_zyx": [
+          40,
+          40,
+          80
+        ],
+        "smagorinsky_cs": 0.05,
+        "solid_handling": "marine_bounce",
+        "sponge_strength": 0.2,
+        "sponge_width": 8,
+        "steps": 2,
+        "stress_exchange_distance": null,
+        "tau": 0.500072,
+        "wall_law": "reichardt",
+        "wall_mode": "wall_model_slip",
+        "wall_nu": 2.0605695682265547e-07,
+        "warmup_steps": 0,
+        "y_plus_bounds": [
+          30.0,
+          5000.0
+        ]
+      },
+      "ct_time_series": [
+        {
+          "ct_cv": 0.18773693602626038,
+          "ct_cv_change": -0.00036379434013185657,
+          "ct_cv_import": 0.18737314168612854,
+          "ct_fric": 8.026730087463487e-08,
+          "ct_wall_total": -7.8952372630059084,
+          "step": 1
+        },
+        {
+          "ct_cv": 0.19364531897035947,
+          "ct_cv_change": -0.0003806449393811629,
+          "ct_cv_import": 0.1932646740309783,
+          "ct_fric": 3.210597337913467e-07,
+          "ct_wall_total": -5.734959442575623,
+          "step": 2
+        }
+      ],
+      "result": {
+        "Ct_cv": 0.1906911274983099,
+        "Ct_fric": 2.0066351733299078e-07,
+        "Ct_wall_total": -6.815098352790766,
+        "ct_reference": 0.0031420662705313055,
+        "diverged_at_step": null,
+        "drag_stationarity": {
+          "autocorrelation_standard_error_pct": 1.0954515032841359,
+          "autocorrelation_zero_crossing_lag": 1,
+          "block_count": 2,
+          "block_means": [
+            0.18773693602626038,
+            0.19364531897035947
+          ],
+          "block_size": 1,
+          "confidence95_half_width_pct": 19.684165349640733,
+          "dominant_period_power_fraction": 0.0,
+          "dominant_period_steps": null,
+          "effective_sample_count": 2.0,
+          "finite": true,
+          "half_mean_drift_pct": 3.09840474573284,
+          "integrated_autocorrelation_time_steps": 1.0,
+          "linear_trend_pct": 3.09840474573284,
+          "mean": 0.1906911274983099,
+          "relative_range_pct": 3.09840474573284,
+          "sample_count": 2,
+          "standard_error_pct": 1.5492023728664202,
+          "sufficiently_sampled": false
+        },
+        "finite": true,
+        "observer_difference_pct": 3673.8937842565156,
+        "reference_area": 505.2237614158821,
+        "reference_error_pct": 5968.972169261889,
+        "steps_completed": 2
+      },
+      "schema": "tensorlbm.suboff-wallmodel-les/v1",
+      "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+    },
+    "production": {
+      "benchmark_meta": {
+        "L_max_m": 4.356,
+        "anchor": "A1",
+        "anchor_RT_N": 87.4,
+        "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+        "anchor_speed_kn": 5.92,
+        "anchor_speed_mps": 3.04550848,
+        "chunks": [
+          {
+            "n_series": 2,
+            "resumed_from_step": null,
+            "steps": 2
+          }
+        ],
+        "ct_reference": 0.0031420662705313055,
+        "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+        "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+        "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "device": "cpu",
+        "grid": "G1",
+        "grid_shape": [
+          80,
+          40,
+          40
+        ],
+        "hull_configuration": "S0",
+        "hull_length_lu": 40.0,
+        "hull_type": "BARE_HULL",
+        "mesh_source": "suboff",
+        "n_series_samples": 4,
+        "nu_m2_s": 1.139e-06,
+        "re_anchor": 11647265.09120281,
+        "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+        "resolved_reynolds": 100000.0,
+        "rho_kg_m3": 1000.0,
+        "run_id": "S0-A1",
+        "steps": 4,
+        "window_start_steps": 0,
+        "wsa_m2": 5.998
+      },
+      "configuration": {
+        "collision_kernel": "bgk_smag",
+        "collision_nu": 2.4e-05,
+        "cv_margin": 8,
+        "device": "cpu",
+        "guo_direction_chunk_size": 19,
+        "guo_forcing": true,
+        "hull_length": 40.0,
+        "hull_type": "BARE_HULL",
+        "lattice_speed": 0.06,
+        "low_memory_macroscopic": false,
+        "mesh_source": "suboff",
+        "positivity_limiter": true,
+        "ramp_steps": 300,
+        "reference_area_convention": "analytic bare hull (refs_lock)",
+        "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "resolved_reynolds": 100000.0,
+        "resumed_from_step": 2,
+        "reynolds": 11647265.09120281,
+        "shape_zyx": [
+          40,
+          40,
+          80
+        ],
+        "smagorinsky_cs": 0.05,
+        "solid_handling": "marine_bounce",
+        "sponge_strength": 0.2,
+        "sponge_width": 8,
+        "steps": 4,
+        "stress_exchange_distance": null,
+        "tau": 0.500072,
+        "wall_law": "reichardt",
+        "wall_mode": "wall_model_slip",
+        "wall_nu": 2.0605695682265547e-07,
+        "warmup_steps": 0,
+        "y_plus_bounds": [
+          30.0,
+          5000.0
+        ]
+      },
+      "ct_time_series": [
+        {
+          "ct_cv": 0.18773693602626038,
+          "ct_cv_change": -0.00036379434013185657,
+          "ct_cv_import": 0.18737314168612854,
+          "ct_fric": 8.026730087463487e-08,
+          "ct_wall_total": -7.8952372630059084,
+          "step": 1
+        },
+        {
+          "ct_cv": 0.19364531897035947,
+          "ct_cv_change": -0.0003806449393811629,
+          "ct_cv_import": 0.1932646740309783,
+          "ct_fric": 3.210597337913467e-07,
+          "ct_wall_total": -5.734959442575623,
+          "step": 2
+        },
+        {
+          "ct_cv": 0.20860949291683345,
+          "ct_cv_change": 0.000293534694325493,
+          "ct_cv_import": 0.20890302761115892,
+          "ct_fric": 7.209713753901753e-07,
+          "ct_wall_total": -1.4232400779219623,
+          "step": 3
+        },
+        {
+          "ct_cv": 0.26637798018776093,
+          "ct_cv_change": -0.0003963751693841618,
+          "ct_cv_import": 0.26598160501837675,
+          "ct_fric": 1.2791886746878348e-06,
+          "ct_wall_total": -1.3124609479315432,
+          "step": 4
+        }
+      ],
+      "result": {
+        "Ct_cv": 0.2374937365522972,
+        "Ct_fric": 1.000080025039005e-06,
+        "Ct_wall_total": -1.3678505129267529,
+        "ct_reference": 0.0031420662705313055,
+        "diverged_at_step": null,
+        "drag_stationarity": {
+          "autocorrelation_standard_error_pct": 8.599908713627602,
+          "autocorrelation_zero_crossing_lag": 1,
+          "block_count": 2,
+          "block_means": [
+            0.20860949291683345,
+            0.26637798018776093
+          ],
+          "block_size": 1,
+          "confidence95_half_width_pct": 154.53173837760832,
+          "dominant_period_power_fraction": 0.0,
+          "dominant_period_steps": null,
+          "effective_sample_count": 2.0,
+          "finite": true,
+          "half_mean_drift_pct": 24.324215075965423,
+          "integrated_autocorrelation_time_steps": 1.0,
+          "linear_trend_pct": 24.324215075965423,
+          "mean": 0.2374937365522972,
+          "relative_range_pct": 24.324215075965423,
+          "sample_count": 2,
+          "standard_error_pct": 12.162107537982711,
+          "sufficiently_sampled": false
+        },
+        "finite": true,
+        "observer_difference_pct": 2011.0784973357624,
+        "reference_area": 505.2237614158821,
+        "reference_error_pct": 7458.520925535359,
+        "steps_completed": 4
+      },
+      "schema": "tensorlbm.suboff-wallmodel-les/v1",
+      "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+    },
+    "raw_current": {
+      "benchmark_meta": {
+        "L_max_m": 4.356,
+        "anchor": "A1",
+        "anchor_RT_N": 87.4,
+        "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+        "anchor_speed_kn": 5.92,
+        "anchor_speed_mps": 3.04550848,
+        "chunks": [
+          {
+            "n_series": 2,
+            "resumed_from_step": null,
+            "steps": 2
+          }
+        ],
+        "ct_reference": 0.0031420662705313055,
+        "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+        "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+        "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "device": "cpu",
+        "grid": "G1",
+        "grid_shape": [
+          80,
+          40,
+          40
+        ],
+        "hull_configuration": "S0",
+        "hull_length_lu": 40.0,
+        "hull_type": "BARE_HULL",
+        "mesh_source": "suboff",
+        "n_series_samples": 2,
+        "nu_m2_s": 1.139e-06,
+        "re_anchor": 11647265.09120281,
+        "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+        "resolved_reynolds": 100000.0,
+        "rho_kg_m3": 1000.0,
+        "run_id": "S0-A1",
+        "steps": 4,
+        "window_start_steps": 0,
+        "wsa_m2": 5.998
+      },
+      "configuration": {
+        "collision_kernel": "bgk_smag",
+        "collision_nu": 2.4e-05,
+        "cv_margin": 8,
+        "device": "cpu",
+        "guo_direction_chunk_size": 19,
+        "guo_forcing": true,
+        "hull_length": 40.0,
+        "hull_type": "BARE_HULL",
+        "lattice_speed": 0.06,
+        "low_memory_macroscopic": false,
+        "mesh_source": "suboff",
+        "positivity_limiter": true,
+        "ramp_steps": 300,
+        "reference_area_convention": "analytic bare hull (refs_lock)",
+        "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "resolved_reynolds": 100000.0,
+        "resumed_from_step": 2,
+        "reynolds": 11647265.09120281,
+        "shape_zyx": [
+          40,
+          40,
+          80
+        ],
+        "smagorinsky_cs": 0.05,
+        "solid_handling": "marine_bounce",
+        "sponge_strength": 0.2,
+        "sponge_width": 8,
+        "steps": 4,
+        "stress_exchange_distance": null,
+        "tau": 0.500072,
+        "wall_law": "reichardt",
+        "wall_mode": "wall_model_slip",
+        "wall_nu": 2.0605695682265547e-07,
+        "warmup_steps": 0,
+        "y_plus_bounds": [
+          30.0,
+          5000.0
+        ]
+      },
+      "ct_time_series": [
+        {
+          "ct_cv": 0.20860949291683345,
+          "ct_cv_change": 0.000293534694325493,
+          "ct_cv_import": 0.20890302761115892,
+          "ct_fric": 7.209713753901753e-07,
+          "ct_wall_total": -1.4232400779219623,
+          "step": 3
+        },
+        {
+          "ct_cv": 0.26637798018776093,
+          "ct_cv_change": -0.0003963751693841618,
+          "ct_cv_import": 0.26598160501837675,
+          "ct_fric": 1.2791886746878348e-06,
+          "ct_wall_total": -1.3124609479315432,
+          "step": 4
+        }
+      ],
+      "result": {
+        "Ct_cv": 0.2374937365522972,
+        "Ct_fric": 1.000080025039005e-06,
+        "Ct_wall_total": -1.3678505129267529,
+        "ct_reference": 0.0031420662705313055,
+        "diverged_at_step": null,
+        "drag_stationarity": {
+          "autocorrelation_standard_error_pct": 8.599908713627602,
+          "autocorrelation_zero_crossing_lag": 1,
+          "block_count": 2,
+          "block_means": [
+            0.20860949291683345,
+            0.26637798018776093
+          ],
+          "block_size": 1,
+          "confidence95_half_width_pct": 154.53173837760832,
+          "dominant_period_power_fraction": 0.0,
+          "dominant_period_steps": null,
+          "effective_sample_count": 2.0,
+          "finite": true,
+          "half_mean_drift_pct": 24.324215075965423,
+          "integrated_autocorrelation_time_steps": 1.0,
+          "linear_trend_pct": 24.324215075965423,
+          "mean": 0.2374937365522972,
+          "relative_range_pct": 24.324215075965423,
+          "sample_count": 2,
+          "standard_error_pct": 12.162107537982711,
+          "sufficiently_sampled": false
+        },
+        "finite": true,
+        "observer_difference_pct": 2011.0784973357624,
+        "reference_area": 505.2237614158821,
+        "reference_error_pct": 7458.520925535359,
+        "steps_completed": 4
+      },
+      "schema": "tensorlbm.suboff-wallmodel-les/v1",
+      "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+    }
+  },
+  "inputs_sha256": "3c4dc2012929055a6a61092c9d2d3a3b948b4c869a88336a9003ce725b9c5e08",
+  "legal_controls": [
+    {
+      "n_samples": 4,
+      "name": "canonical_safe_merge",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "json_roundtrip",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "reordered_keys",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "runner_carried_prefix",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "one_then_three_chunks",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "benign_audit_note",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "registered_extra_metadata_note",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "registered_non_physics_note",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "empty_audit_note",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "previous_benign_note_only",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "previous_current_same_benign_note",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    }
+  ],
+  "limits": [
+    "Static evidence-gate audit only; no flow-solver step or physical C_T accuracy claim.",
+    "The allowlist is intentionally fail-closed; unregistered benign notes require review before admission.",
+    "The production driver and X252 are not modified; integration remains a reviewable proposal.",
+    "The same executor performed implementation and tests; independent review is pending."
+  ],
+  "mutation_campaign": [
+    {
+      "claim_persisted_in_merged": true,
+      "name": "merged_only_engineering_claim",
+      "path": "benchmark_meta.audit_note",
+      "strict_errors": [
+        "merged.benchmark_meta.audit_note: unbound extra key"
+      ],
+      "strict_rejected": true,
+      "tainted_artifacts": [
+        "merged"
+      ],
+      "x252_accepted": false,
+      "x252_errors": [
+        "merged.benchmark_meta.audit_note: unbound extra key"
+      ]
+    },
+    {
+      "claim_persisted_in_merged": true,
+      "name": "current_benign_merged_stationarity_claim",
+      "path": "benchmark_meta.audit_note",
+      "strict_errors": [
+        "merged.benchmark_meta.audit_note: values differ"
+      ],
+      "strict_rejected": true,
+      "tainted_artifacts": [
+        "merged"
+      ],
+      "x252_accepted": false,
+      "x252_errors": [
+        "merged.benchmark_meta.audit_note: values differ"
+      ]
+    },
+    {
+      "claim_persisted_in_merged": false,
+      "name": "current_claim_merged_benign",
+      "path": "benchmark_meta.audit_note",
+      "strict_errors": [
+        "merged.benchmark_meta.audit_note: values differ"
+      ],
+      "strict_rejected": true,
+      "tainted_artifacts": [
+        "current"
+      ],
+      "x252_accepted": false,
+      "x252_errors": [
+        "merged.benchmark_meta.audit_note: values differ"
+      ]
+    },
+    {
+      "claim_persisted_in_merged": true,
+      "name": "coherent_accuracy_claim",
+      "path": "benchmark_meta.audit_note",
+      "strict_errors": [
+        "current.benchmark_meta.audit_note: unregistered value",
+        "merged.benchmark_meta.audit_note: unregistered value"
+      ],
+      "strict_rejected": true,
+      "tainted_artifacts": [
+        "current",
+        "merged"
+      ],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "claim_persisted_in_merged": false,
+      "name": "previous_only_claim",
+      "path": "benchmark_meta.audit_note",
+      "strict_errors": [
+        "previous.benchmark_meta.audit_note: unregistered value"
+      ],
+      "strict_rejected": true,
+      "tainted_artifacts": [
+        "previous"
+      ],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "claim_persisted_in_merged": true,
+      "name": "audit_note_object_verdict",
+      "path": "benchmark_meta.audit_note",
+      "strict_errors": [
+        "current.benchmark_meta.audit_note: must be a string",
+        "merged.benchmark_meta.audit_note: must be a string"
+      ],
+      "strict_rejected": true,
+      "tainted_artifacts": [
+        "current",
+        "merged"
+      ],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "claim_persisted_in_merged": true,
+      "name": "audit_note_list_claims",
+      "path": "benchmark_meta.audit_note",
+      "strict_errors": [
+        "current.benchmark_meta.audit_note: must be a string",
+        "merged.benchmark_meta.audit_note: must be a string"
+      ],
+      "strict_rejected": true,
+      "tainted_artifacts": [
+        "current",
+        "merged"
+      ],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "claim_persisted_in_merged": true,
+      "name": "audit_note_unicode_claim",
+      "path": "benchmark_meta.audit_note",
+      "strict_errors": [
+        "current.benchmark_meta.audit_note: unregistered value",
+        "merged.benchmark_meta.audit_note: unregistered value"
+      ],
+      "strict_rejected": true,
+      "tainted_artifacts": [
+        "current",
+        "merged"
+      ],
+      "x252_accepted": true,
+      "x252_errors": []
+    }
+  ],
+  "prediction": {
+    "persisted_output_mutations": {
+      "match": true,
+      "observed": 6,
+      "predicted_min": 6
+    },
+    "x252_false_accepts": {
+      "match": false,
+      "observed": 5,
+      "predicted": 8
+    },
+    "x257_legal_accepts": {
+      "match": true,
+      "observed": 11,
+      "predicted": 11
+    },
+    "x257_strict_rejections": {
+      "match": true,
+      "observed": 8,
+      "predicted": 8
+    }
+  },
+  "prediction_match": false,
+  "prereg_sha256": "57a836ace05c9c4325c61b99353bdfd8bd0ac2f1b5830ecf905e5377ba943c1d",
+  "schema": "x257_audit_note_value_binding/v1",
+  "summary": {
+    "gpu_jobs": 0,
+    "legal_control_total": 11,
+    "mutation_total": 8,
+    "node_hours": 0.0,
+    "persisted_output_mutations": 6,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "x252_correct_rejections": 3,
+    "x252_false_accepts": 5,
+    "x252_legal_accepts": 11,
+    "x257_additional_rejections": 5,
+    "x257_strict_legal_accepts": 11,
+    "x257_strict_rejections": 8
+  },
+  "target": {
+    "all_hashes_ok": true,
+    "commit": "4ccc3796e24141c7776b4cc7174cce2856cb9724",
+    "module": "tools.suboff_accuracy.x252_x235_coherent_schema_audit",
+    "source_sha256": {
+      "docs/suboff_accuracy/X252_x235_coherent_schema_audit.json": "a53c9ef05b7a1a36720eee33cb267eb447c001021298c954131459621b23c6c6",
+      "tools/suboff_accuracy/x231_resume_merge_guard.py": "efc8a595c80a2f586f6cd3045076a0d20f9f58648303325333fa9057d465041f",
+      "tools/suboff_accuracy/x235_x231_output_binding_audit.py": "15fc1b2567e79cc5fd9dd1f3236cba4126ed7afd2b8bf3528bcbdd029ac64f54",
+      "tools/suboff_accuracy/x252_x235_coherent_schema_audit.py": "9a701687453a66761d63bef862df22c06b2ee94ab02208a08eae096ae25f2d10"
+    }
+  }
+}

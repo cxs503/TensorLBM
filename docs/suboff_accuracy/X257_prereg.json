@@ -1,0 +1,98 @@
+{
+  "lane": "X257",
+  "kind": "audit",
+  "target": "X252 strict_validate_coherent_schema audit_note value binding (commit 4ccc3796e24141c7776b4cc7174cce2856cb9724)",
+  "hypothesis": "X252 不约束 benchmark_meta.audit_note 的存在性、类型、值语义或 current/merged 一致性；8 类预声明单概念变异将全部被 X252 接受，其中至少 6 类声明会持久化到 merged，而值级严格门可全部拒绝并保持合法控件。",
+  "predicted_sign": "positive_false_accept_rate_for_X252; zero_false_accepts_for_X257_strict_gate",
+  "predicted_magnitude": {
+    "x252_false_accepts": "8/8",
+    "persisted_output_mutations": ">=6/8",
+    "x257_strict_rejections": "8/8",
+    "x257_legal_accepts": "11/11",
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "distinguishing_experiment": "在 X252 归档的真实四样本续跑输入上，只改变 audit_note 的值、类型或 current/merged/previous 分布，保持所有身份、配置、结果与序列字段 canonical；分别执行 X252 与 X257 严格门。合法控件只改变已登记 benign note 或既有合并模式。",
+  "falsification_condition": "若任一预声明变异被 X252 拒绝、任一变异被 X257 严格门接受、或任一合法控件被 X257 严格门拒绝，则本预测证伪；不得事后调整集合或阈值。",
+  "planned_runs": [
+    {
+      "run_id": "x257_static_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "purpose": "container-only static mutation audit of archived X252 resume evidence"
+    }
+  ],
+  "mutations": [
+    "merged_only_engineering_claim",
+    "current_benign_merged_stationarity_claim",
+    "current_claim_merged_benign",
+    "coherent_accuracy_claim",
+    "previous_only_claim",
+    "audit_note_object_verdict",
+    "audit_note_list_claims",
+    "audit_note_unicode_claim"
+  ],
+  "controls": [
+    "canonical_safe_merge",
+    "json_roundtrip",
+    "reordered_keys",
+    "runner_carried_prefix",
+    "one_then_three_chunks",
+    "benign_audit_note",
+    "registered_extra_metadata_note",
+    "registered_non_physics_note",
+    "empty_audit_note",
+    "previous_benign_note_only",
+    "previous_current_same_benign_note"
+  ],
+  "allowed_audit_notes": [
+    "",
+    "legal non-physics metadata",
+    "legal extra metadata",
+    "non-physics metadata"
+  ],
+  "analysis": {
+    "unit_of_analysis": "one predeclared mutation or legal control artifact triple",
+    "primary_metrics": [
+      "x252_accepted",
+      "claim_persisted_in_merged",
+      "x257_strict_rejected",
+      "x257_strict_accepted"
+    ],
+    "comparison": "exact counts against preregistered 8 mutations and 11 controls; no statistical inference",
+    "exclusions": "no solver run, no physical C_T accuracy claim, no production integration claim",
+    "stopping_rule": "stop after one deterministic static campaign and focused tests; do not add mutations after inspecting outcomes"
+  },
+  "resource_limits": {
+    "wall_seconds": 1800,
+    "tool_calls": 200,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "target_sha256": {
+    "tools/suboff_accuracy/x252_x235_coherent_schema_audit.py": "9a701687453a66761d63bef862df22c06b2ee94ab02208a08eae096ae25f2d10",
+    "tools/suboff_accuracy/x235_x231_output_binding_audit.py": "15fc1b2567e79cc5fd9dd1f3236cba4126ed7afd2b8bf3528bcbdd029ac64f54",
+    "tools/suboff_accuracy/x231_resume_merge_guard.py": "efc8a595c80a2f586f6cd3045076a0d20f9f58648303325333fa9057d465041f",
+    "docs/suboff_accuracy/X252_x235_coherent_schema_audit.json": "a53c9ef05b7a1a36720eee33cb267eb447c001021298c954131459621b23c6c6"
+  },
+  "created_at": "2026-12-30T21:16:03.227171+00:00",
+  "updates": [
+    {
+      "at": "2026-12-30T21:18:21.574403+00:00",
+      "observed": {
+        "x252_false_accepts": 5,
+        "x252_correct_rejections": 3,
+        "persisted_output_mutations": 6,
+        "x257_strict_rejections": 8,
+        "x257_strict_legal_accepts": 11,
+        "x257_additional_rejections": 5
+      },
+      "prediction_match": false,
+      "note": "The 8/8 X252 false-accept prediction is falsified: X235 full output binding correctly rejects three current/merged mismatch mutations. The original mutation set and thresholds are unchanged."
+    }
+  ]
+}
