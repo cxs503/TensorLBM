@@ -1,0 +1,512 @@
+{
+  "affinity_cpu_ids": [
+    0,
+    1
+  ],
+  "case_contract": {
+    "L": 4,
+    "fx_rel_tolerance": 1e-12,
+    "invalid": [
+      {
+        "P": 1,
+        "id": "p1_none_t3",
+        "pin": "none",
+        "threads": 3
+      },
+      {
+        "P": 1,
+        "id": "p1_numa_t3",
+        "pin": "numa",
+        "threads": 3
+      },
+      {
+        "P": 2,
+        "id": "p2_none_t2",
+        "pin": "none",
+        "threads": 2
+      },
+      {
+        "P": 2,
+        "id": "p2_numa_t2",
+        "pin": "numa",
+        "threads": 2
+      },
+      {
+        "P": 3,
+        "id": "p3_none_t1",
+        "pin": "none",
+        "threads": 1
+      },
+      {
+        "P": 3,
+        "id": "p3_numa_t1",
+        "pin": "numa",
+        "threads": 1
+      },
+      {
+        "P": 1,
+        "id": "p1_none_t4",
+        "pin": "none",
+        "threads": 4
+      },
+      {
+        "P": 2,
+        "id": "p2_none_t3",
+        "pin": "none",
+        "threads": 3
+      }
+    ],
+    "steps": 1,
+    "valid": [
+      {
+        "P": 1,
+        "id": "p1_none_t1",
+        "pin": "none",
+        "threads": 1
+      },
+      {
+        "P": 1,
+        "id": "p1_none_t2",
+        "pin": "none",
+        "threads": 2
+      },
+      {
+        "P": 2,
+        "id": "p2_none_t1",
+        "pin": "none",
+        "threads": 1
+      },
+      {
+        "P": 2,
+        "id": "p2_none_auto",
+        "pin": "none",
+        "threads": 0
+      }
+    ],
+    "warm": 0
+  },
+  "generated_at": "2026-12-30T08:51:24.405927+00:00",
+  "results": [
+    {
+      "P": 1,
+      "accepted": false,
+      "id": "p1_none_t3",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": true,
+      "requested_threads": 3,
+      "returncode": 2,
+      "stderr_tail": [],
+      "worker": {
+        "error": "threads=3 exceeds per-rank CPU budget=2 (P=1, affinity=2, placement=affinity)",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "P": 1,
+      "accepted": false,
+      "id": "p1_numa_t3",
+      "oversubscribed": false,
+      "pin": "numa",
+      "rejected_value_error": true,
+      "requested_threads": 3,
+      "returncode": 2,
+      "stderr_tail": [],
+      "worker": {
+        "error": "threads=3 exceeds per-rank CPU budget=2 (P=1, affinity=2, placement=numa)",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "P": 2,
+      "accepted": false,
+      "id": "p2_none_t2",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": true,
+      "requested_threads": 2,
+      "returncode": 2,
+      "stderr_tail": [],
+      "worker": {
+        "error": "threads=2 exceeds per-rank CPU budget=1 (P=2, affinity=2, placement=affinity)",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "P": 2,
+      "accepted": false,
+      "id": "p2_numa_t2",
+      "oversubscribed": false,
+      "pin": "numa",
+      "rejected_value_error": true,
+      "requested_threads": 2,
+      "returncode": 2,
+      "stderr_tail": [],
+      "worker": {
+        "error": "threads=2 exceeds per-rank CPU budget=1 (P=2, affinity=2, placement=affinity)",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "P": 3,
+      "accepted": false,
+      "id": "p3_none_t1",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": true,
+      "requested_threads": 1,
+      "returncode": 2,
+      "stderr_tail": [],
+      "worker": {
+        "error": "P=3 requires at least one CPU per rank but affinity exposes only 2 CPUs",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "P": 3,
+      "accepted": false,
+      "id": "p3_numa_t1",
+      "oversubscribed": false,
+      "pin": "numa",
+      "rejected_value_error": true,
+      "requested_threads": 1,
+      "returncode": 2,
+      "stderr_tail": [],
+      "worker": {
+        "error": "P=3 requires at least one CPU per rank but affinity exposes only 2 CPUs",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "P": 1,
+      "accepted": false,
+      "id": "p1_none_t4",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": true,
+      "requested_threads": 4,
+      "returncode": 2,
+      "stderr_tail": [],
+      "worker": {
+        "error": "threads=4 exceeds per-rank CPU budget=2 (P=1, affinity=2, placement=affinity)",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "P": 2,
+      "accepted": false,
+      "id": "p2_none_t3",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": true,
+      "requested_threads": 3,
+      "returncode": 2,
+      "stderr_tail": [],
+      "worker": {
+        "error": "threads=3 exceeds per-rank CPU budget=1 (P=2, affinity=2, placement=affinity)",
+        "error_type": "ValueError",
+        "ok": false
+      }
+    },
+    {
+      "P": 1,
+      "accepted": true,
+      "baseline_fx_last": 1.422602891921997,
+      "current_fx_last": 1.422602891921997,
+      "fx_abs_delta": 0.0,
+      "fx_rel_delta": 0.0,
+      "id": "p1_none_t1",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": false,
+      "requested_threads": 1,
+      "returncode": 0,
+      "stderr_tail": [],
+      "worker": {
+        "ok": true,
+        "record": {
+          "L": 4,
+          "P": 1,
+          "bbox_cells": 1216,
+          "cpus": [
+            2
+          ],
+          "eps": 0.5,
+          "finite": true,
+          "fx_last": 1.422602891921997,
+          "fx_max_tail": 1.422602891921997,
+          "fx_mean_tail": 1.422602891921997,
+          "fx_min_tail": 1.422602891921997,
+          "gemm_backend": "torch",
+          "grid": [
+            8,
+            8,
+            24
+          ],
+          "init": "uniform",
+          "mlups": 0.293,
+          "ms_min": 5.173,
+          "ms_per_step": 5.234,
+          "n_cells": 1536,
+          "nzl": [
+            8
+          ],
+          "pin": "none",
+          "r_over_l": 0.058343056589365005,
+          "re": 1000.0,
+          "setup_s_max": 4.0,
+          "steps": 1,
+          "stream": "slice",
+          "tag": "p1_none_t1",
+          "tau": 0.50072,
+          "thread_budget": {
+            "affinity_cpus": 2,
+            "allowed_per_rank": 2,
+            "effective": 1,
+            "placement": "affinity",
+            "ranks": 1,
+            "requested": 1,
+            "total_allowed_cpus": 2
+          },
+          "threads": [
+            1
+          ],
+          "torch": "2.7.1",
+          "u_in": 0.06,
+          "wall_s": 4.3,
+          "warm": 0
+        }
+      }
+    },
+    {
+      "P": 1,
+      "accepted": true,
+      "baseline_fx_last": 1.422602891921997,
+      "current_fx_last": 1.422602891921997,
+      "fx_abs_delta": 0.0,
+      "fx_rel_delta": 0.0,
+      "id": "p1_none_t2",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": false,
+      "requested_threads": 2,
+      "returncode": 0,
+      "stderr_tail": [],
+      "worker": {
+        "ok": true,
+        "record": {
+          "L": 4,
+          "P": 1,
+          "bbox_cells": 1216,
+          "cpus": [
+            2
+          ],
+          "eps": 0.5,
+          "finite": true,
+          "fx_last": 1.422602891921997,
+          "fx_max_tail": 1.422602891921997,
+          "fx_mean_tail": 1.422602891921997,
+          "fx_min_tail": 1.422602891921997,
+          "gemm_backend": "torch",
+          "grid": [
+            8,
+            8,
+            24
+          ],
+          "init": "uniform",
+          "mlups": 0.264,
+          "ms_min": 5.757,
+          "ms_per_step": 5.815,
+          "n_cells": 1536,
+          "nzl": [
+            8
+          ],
+          "pin": "none",
+          "r_over_l": 0.058343056589365005,
+          "re": 1000.0,
+          "setup_s_max": 4.0,
+          "steps": 1,
+          "stream": "slice",
+          "tag": "p1_none_t2",
+          "tau": 0.50072,
+          "thread_budget": {
+            "affinity_cpus": 2,
+            "allowed_per_rank": 2,
+            "effective": 2,
+            "placement": "affinity",
+            "ranks": 1,
+            "requested": 2,
+            "total_allowed_cpus": 2
+          },
+          "threads": [
+            2
+          ],
+          "torch": "2.7.1",
+          "u_in": 0.06,
+          "wall_s": 4.2,
+          "warm": 0
+        }
+      }
+    },
+    {
+      "P": 2,
+      "accepted": true,
+      "baseline_fx_last": 1.4226027727127075,
+      "current_fx_last": 1.4226027727127075,
+      "fx_abs_delta": 0.0,
+      "fx_rel_delta": 0.0,
+      "id": "p2_none_t1",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": false,
+      "requested_threads": 1,
+      "returncode": 0,
+      "stderr_tail": [],
+      "worker": {
+        "ok": true,
+        "record": {
+          "L": 4,
+          "P": 2,
+          "bbox_cells": 608,
+          "cpus": [
+            2
+          ],
+          "eps": 0.5,
+          "finite": true,
+          "fx_last": 1.4226027727127075,
+          "fx_max_tail": 1.4226027727127075,
+          "fx_mean_tail": 1.4226027727127075,
+          "fx_min_tail": 1.4226027727127075,
+          "gemm_backend": "torch",
+          "grid": [
+            8,
+            8,
+            24
+          ],
+          "init": "uniform",
+          "mlups": 0.234,
+          "ms_min": 6.489,
+          "ms_per_step": 6.563,
+          "n_cells": 1536,
+          "nzl": [
+            4
+          ],
+          "pin": "none",
+          "r_over_l": 0.058343056589365005,
+          "re": 1000.0,
+          "setup_s_max": 5.9,
+          "steps": 1,
+          "stream": "slice",
+          "tag": "p2_none_t1",
+          "tau": 0.50072,
+          "thread_budget": {
+            "affinity_cpus": 2,
+            "allowed_per_rank": 1,
+            "effective": 1,
+            "placement": "affinity",
+            "ranks": 2,
+            "requested": 1,
+            "total_allowed_cpus": 2
+          },
+          "threads": [
+            1
+          ],
+          "torch": "2.7.1",
+          "u_in": 0.06,
+          "wall_s": 6.3,
+          "warm": 0
+        }
+      }
+    },
+    {
+      "P": 2,
+      "accepted": true,
+      "baseline_fx_last": 1.4226027727127075,
+      "current_fx_last": 1.4226027727127075,
+      "fx_abs_delta": 0.0,
+      "fx_rel_delta": 0.0,
+      "id": "p2_none_auto",
+      "oversubscribed": false,
+      "pin": "none",
+      "rejected_value_error": false,
+      "requested_threads": 0,
+      "returncode": 0,
+      "stderr_tail": [],
+      "worker": {
+        "ok": true,
+        "record": {
+          "L": 4,
+          "P": 2,
+          "bbox_cells": 608,
+          "cpus": [
+            2
+          ],
+          "eps": 0.5,
+          "finite": true,
+          "fx_last": 1.4226027727127075,
+          "fx_max_tail": 1.4226027727127075,
+          "fx_mean_tail": 1.4226027727127075,
+          "fx_min_tail": 1.4226027727127075,
+          "gemm_backend": "torch",
+          "grid": [
+            8,
+            8,
+            24
+          ],
+          "init": "uniform",
+          "mlups": 0.232,
+          "ms_min": 6.559,
+          "ms_per_step": 6.631,
+          "n_cells": 1536,
+          "nzl": [
+            4
+          ],
+          "pin": "none",
+          "r_over_l": 0.058343056589365005,
+          "re": 1000.0,
+          "setup_s_max": 5.9,
+          "steps": 1,
+          "stream": "slice",
+          "tag": "p2_none_auto",
+          "tau": 0.50072,
+          "thread_budget": {
+            "affinity_cpus": 2,
+            "allowed_per_rank": 1,
+            "effective": 1,
+            "placement": "affinity",
+            "ranks": 2,
+            "requested": 0,
+            "total_allowed_cpus": 2
+          },
+          "threads": [
+            1
+          ],
+          "torch": "2.7.1",
+          "u_in": 0.06,
+          "wall_s": 6.2,
+          "warm": 0
+        }
+      }
+    }
+  ],
+  "schema": "suboff-fast-cpu-thread-budget-audit-v1",
+  "source_commit": "e44a23dfef19e102d57de4bae9eca8c701dd7549",
+  "summary": {
+    "affinity_cpus": 2,
+    "invalid_accepted": 0,
+    "invalid_oversubscribed": 0,
+    "invalid_rejected_value_error": 8,
+    "invalid_total": 8,
+    "valid_accepted": 4,
+    "valid_finite": 4,
+    "valid_max_fx_rel_delta": 0.0,
+    "valid_total": 4
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "evidence_path": "theme-siteadapt-1230-0727-15_post_fix.json",
+  "generated_at": "2026-12-30T08:51:38.072654+00:00",
+  "genuine": {
+    "merged_outcome": "accepted",
+    "strict_errors": [],
+    "strict_outcome": "accepted"
+  },
+  "legal_controls": [
+    {
+      "control": "genuine",
+      "errors": [],
+      "outcome": "accepted"
+    },
+    {
+      "control": "reversed_results",
+      "errors": [],
+      "outcome": "accepted"
+    },
+    {
+      "control": "source_commit_head",
+      "errors": [],
+      "outcome": "accepted"
+    }
+  ],
+  "merged_crashes": 0,
+  "merged_false_accepts": 18,
+  "mutation_count": 18,
+  "pre_fix": {
+    "merged": "rejected",
+    "path_found": true,
+    "strict": "rejected"
+  },
+  "rows": [
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "bool_invalid_accepted",
+      "strict_error_count": 1,
+      "strict_first_error": "summary.invalid_accepted must be integer 0, got False",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "float_invalid_rejected",
+      "strict_error_count": 1,
+      "strict_first_error": "summary.invalid_rejected_value_error must be integer 8, got 8.0",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "nan_summary_delta",
+      "strict_error_count": 1,
+      "strict_first_error": "evidence JSON rejected: non-finite JSON constant: NaN",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "string_accepted_valid",
+      "strict_error_count": 3,
+      "strict_first_error": "p1_none_t2: accepted must be a JSON boolean",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "string_rejected_invalid",
+      "strict_error_count": 3,
+      "strict_first_error": "p1_none_t3: rejected_value_error must be a JSON boolean",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "forged_summary_drift",
+      "strict_error_count": 1,
+      "strict_first_error": "p1_none_t2: fx_rel_delta is not the recomputed relative drift",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "nan_result_delta",
+      "strict_error_count": 1,
+      "strict_first_error": "evidence JSON rejected: non-finite JSON constant: NaN",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "missing_invalid_result",
+      "strict_error_count": 3,
+      "strict_first_error": "result id p2_none_t2 must appear exactly once (got 0)",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "duplicate_valid_result",
+      "strict_error_count": 4,
+      "strict_first_error": "result id p1_none_t2 must appear exactly once (got 2)",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "unknown_result_id",
+      "strict_error_count": 1,
+      "strict_first_error": "results[12]: unknown or non-string id 'p9_none_t1'",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "budget_allowed_inflated",
+      "strict_error_count": 1,
+      "strict_first_error": "p1_none_t2: thread_budget.allowed_per_rank must be 2, got 99",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "budget_affinity_inflated",
+      "strict_error_count": 2,
+      "strict_first_error": "p1_none_t2: thread_budget.affinity_cpus must be 2, got 8",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "budget_placement_mismatch",
+      "strict_error_count": 1,
+      "strict_first_error": "p1_none_t2: thread_budget.placement must be 'affinity', got 'numa'",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "budget_requested_unbound",
+      "strict_error_count": 1,
+      "strict_first_error": "p1_none_t2: thread_budget.requested must be 2, got 7",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "budget_effective_float",
+      "strict_error_count": 2,
+      "strict_first_error": "p1_none_t2: thread_budget.effective must be an integer",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "contract_drifted",
+      "strict_error_count": 1,
+      "strict_first_error": "case_contract.steps must be integer 1",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "source_commit_foreign",
+      "strict_error_count": 1,
+      "strict_first_error": "source_commit is not a commit in this repository",
+      "strict_outcome": "rejected"
+    },
+    {
+      "merged_crash": false,
+      "merged_error_count": 0,
+      "merged_exception": null,
+      "merged_false_accept": true,
+      "merged_outcome": "accepted",
+      "mutation": "duplicate_json_key",
+      "strict_error_count": 1,
+      "strict_first_error": "evidence JSON rejected: duplicate JSON key: 'valid_max_fx_rel_delta'",
+      "strict_outcome": "rejected"
+    }
+  ],
+  "schema": "suboff-thread-budget-gate-mutation-matrix-v1",
+  "source_commit": "e44a23dfef19e102d57de4bae9eca8c701dd7549",
+  "strict_rejections": 18
+}
