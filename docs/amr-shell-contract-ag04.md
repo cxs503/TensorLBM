@@ -128,6 +128,35 @@ temporary arrays and pair search have not been GPU/AD/performance validated.
 The joint checkpoint identity is separate. Existing certification remains
 unchanged and a candidate diagnostic pass does not certify stationary drag.
 
+## Independent composite inventory and depth stress test
+
+`tensorlbm.amr_composite_inventory.measure_composite_inventory` measures
+actual *owned* population inventory, independently of the reflux reports.
+At each synchronized level it discards ghost cells and parent cells covered
+by a child, and multiplies the remaining population totals by the physical
+cell volume in root-cell units. The owned volume must tile the root domain.
+The resulting mass, Cartesian momentum, minimum population and finite-state
+flag complement the per-substep interface diagnostic, not replace it.
+
+Run the periodic, fluid-only depth diagnostic:
+
+```bash
+PYTHONPATH=src python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py \
+    --depth 8 --steps 2 --dtype float64 --rounding nearest --out depth8.json
+```
+
+Depth counts **refinement interfaces**, not total levels. This stresses real
+subcycling on nested 4^3 interior boxes, not eight-layer body-fitted ship
+geometry, and the uniform-finest-equivalent count is a theoretical volume
+comparison, never an actually allocated reference grid. Use depth 0 for a
+uniform root-only control; its collision and streaming stages are measured
+separately. The example periodic test has no boundary flux,
+solid or forcing; its time drift is not applicable to open-boundary or
+moving-body simulations without an independently accounted budget. The
+FP32 uniform control is a baseline for numerical drift, not a proof of its
+source. Neither this diagnostic nor the short sphere run changes the
+industrial certification gate.
+
 ## Checkpoint/resume twin
 
 The twin reuses `amr_checkpoint.save_amr_checkpoint` /
