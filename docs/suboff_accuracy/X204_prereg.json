@@ -1,0 +1,30 @@
+{
+  "lane": "X204",
+  "kind": "audit",
+  "target": "X184 stair-step scientific inference (tools/suboff_accuracy/x184_stair_step_estimation.py; docs/suboff_accuracy/X184_stair_step_results.json)",
+  "hypothesis": "X184 的 fit_stair_step 实际拟合 C_T=exp(a)L^-p，其 L→∞ 极限为 0；ct_smooth=exp(a) 是 L=1 尺度而非光滑极限。对 p>0，l_for_2pct=(1.02)^(-1/p) 恒小于 1.02，因此在 L=12/20/30/40 上必然外推超域。改用 C_INF+A L^-p 的模型依赖估计与留一法不能支持“很粗网格即 <2%”的工程结论。",
+  "predicted_sign": "negative（拒绝 X184 的阶梯误差外推声明）",
+  "predicted_magnitude": "旧 L_for_2pct/min(L) < 1/12；修正三参数拟合的 L_for_2pct 高于最大观测 L=40，留一法范围跨至少 2 倍；合成非零渐近值控制中旧模型不得作为几何误差门。",
+  "distinguishing_experiment": "对同一归档四点分别复算旧纯幂律与 C_INF+A L^-p 三参数模型，做留一法与预生成合成控制；若修正模型也在观测域内稳定给出 <2%，则本假设证伪。",
+  "falsification_condition": "旧 l_for_2pct 落在观测 L 范围内且模型语义检查通过；或修正模型全留一法 L_for_2pct 均 ≤40 且合成控制恢复误差≤1e-8。",
+  "planned_runs": [
+    "x204_static_replay",
+    "x204_synthetic_controls"
+  ],
+  "created_at": "2026-12-30T15:22:46.668583+00:00",
+  "blind_status": "archived values inspected during task selection; not blind for archived numerical outcomes; synthetic controls predeclared before implementation",
+  "thresholds": {
+    "identity_rel_tol": 1e-12,
+    "synthetic_parameter_rel_tol": 1e-08,
+    "min_synthetic_controls": 8,
+    "loo_spread_ratio": 2.0
+  },
+  "confounders": [
+    "four transient non-stationary points",
+    "soft wall and resolved-Re effects",
+    "piDL versus wetted-area normalization",
+    "no smooth-geometry reference",
+    "three-parameter model with only four points"
+  ],
+  "analysis": "deterministic profiled least squares for C_INF and A at fixed p; bounded p search; leave-one-out refits; exact old-formula algebra; synthetic known-parameter recovery; no physical accuracy claim."
+}
