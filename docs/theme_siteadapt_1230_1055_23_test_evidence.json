@@ -1,0 +1,18 @@
+{
+  "capture": "JUnit XML enabled; temporary capture path omitted from repository evidence",
+  "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme_siteadapt_1230_1055_23_no_lapack_conservative.py tests/test_conservative_mixed_gemm.py tests/test_theme_siteadapt_1229_1533_39_linalg_safe.py tests/test_theme_siteadapt_1230_1003_05_inverse_scale.py tests/test_theme_siteadapt_1230_0619_84_no_lapack_remaining.py",
+  "errors": 0,
+  "exit_code": 0,
+  "failures": 0,
+  "note": "One third-party deprecation warning; no test failures, errors, or skips.",
+  "skipped": 0,
+  "test_files": [
+    "tests/test_theme_siteadapt_1230_1055_23_no_lapack_conservative.py",
+    "tests/test_conservative_mixed_gemm.py",
+    "tests/test_theme_siteadapt_1229_1533_39_linalg_safe.py",
+    "tests/test_theme_siteadapt_1230_1003_05_inverse_scale.py",
+    "tests/test_theme_siteadapt_1230_0619_84_no_lapack_remaining.py"
+  ],
+  "tests": 53,
+  "time_seconds": 25.817
+}

@@ -1,0 +1,76 @@
+{
+  "environment": {
+    "device": "cpu",
+    "numpy": "2.4.6",
+    "python": "3.11.6",
+    "seed": 1729,
+    "threads": 1,
+    "torch": "2.7.1"
+  },
+  "probe": "runtime no-LAPACK conservative mixed-precision GEMM",
+  "reference": {
+    "description": "same implementation with LAPACK available; not a physical benchmark",
+    "kind": "numerical compatibility control",
+    "lapack_entry_points_blocked": [
+      "torch.linalg.inv",
+      "numpy.linalg.inv"
+    ]
+  },
+  "rows": [
+    {
+      "collision_output_max_abs_error": 0.0,
+      "collision_output_relative_error": 0.0,
+      "conservation_steps": 100,
+      "dimension": 2,
+      "final_scaled_moment_drift": 1.174193755559827e-07,
+      "finite": true,
+      "input_unchanged": true,
+      "lattice": "D2Q9",
+      "matrix_max_abs_error": 0.0,
+      "matrix_relative_frobenius_error": 0.0,
+      "max_step_scaled_moment_drift": 1.174193755559827e-07,
+      "q": 9
+    },
+    {
+      "collision_output_max_abs_error": 0.0,
+      "collision_output_relative_error": 0.0,
+      "conservation_steps": 100,
+      "dimension": 3,
+      "final_scaled_moment_drift": 3.522931137922569e-07,
+      "finite": true,
+      "input_unchanged": true,
+      "lattice": "D3Q19",
+      "matrix_max_abs_error": 0.0,
+      "matrix_relative_frobenius_error": 0.0,
+      "max_step_scaled_moment_drift": 3.522931137922569e-07,
+      "q": 19
+    },
+    {
+      "collision_output_max_abs_error": 0.0,
+      "collision_output_relative_error": 0.0,
+      "conservation_steps": 100,
+      "dimension": 3,
+      "final_scaled_moment_drift": 3.5264810094304266e-07,
+      "finite": true,
+      "input_unchanged": true,
+      "lattice": "D3Q27",
+      "matrix_max_abs_error": 0.0,
+      "matrix_relative_frobenius_error": 0.0,
+      "max_step_scaled_moment_drift": 4.7019747739796003e-07,
+      "q": 27
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": "c0e0edd7d10d1fa6bb3a67fc76b4b515ca95a6e0dd9dc906635eaf173cb14be1",
+  "summary": {
+    "cases": 3,
+    "failed": 0,
+    "passed": 3
+  },
+  "thresholds": {
+    "collision_output_max_abs_error": 1e-06,
+    "final_scaled_moment_drift": 5e-07,
+    "matrix_relative_frobenius_error": 1e-12,
+    "max_step_scaled_moment_drift": 5e-07
+  }
+}
