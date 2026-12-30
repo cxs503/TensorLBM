@@ -1,0 +1,31 @@
+{
+  "lane": "X202",
+  "kind": "audit",
+  "target": "X195 H4 domain/boundary sensitivity micro audit (tools/suboff_accuracy/x195_h4_sensitivity.py; docs/suboff_accuracy/X195_h4_sensitivity.json)",
+  "hypothesis": "X195 的 run_variant 只把 variant 写入 tag，SuboffFastConfig 与边界调用完全不依赖 variant；因此其三臂 C_T=0.42334695536159705 的 0% 差是未切换边界条件的 harness 假零差，不能确认 H4。真实 X120 边界算子会改变生产 C_T 序列。",
+  "predicted_sign": "X195 三臂除 tag 外配置逐字段相同且 C_T 逐位相同；X120 equilibrium_inlet/full_zero_gradient_outlet 相对 baseline 的生产 C_T 序列最大绝对差为正。",
+  "predicted_magnitude": "X195 reduced L=20/40步三臂 max_abs_C_T_delta=0.0；X120 L=20/80步至少一个非基线臂 max_abs_C_T_delta>1e-6；X195 归档三臂 C_T 全等于 0.42334695536159705。",
+  "distinguishing_experiment": "先对 X195 做 AST 数据流检查并用真实求解器以 L=20/40步跑三个 variant，记录配置与 C_T；再调用 X120 run_arm 以 L=20/80步实际切换 equilibrium_inlet/full_zero_gradient_outlet，比较生产 C_T 序列与合成种群算子差。若 X195 同配置而 X120 序列不同，则零差来自 harness 而非物理边界不敏感。",
+  "falsification_condition": "若 X195 三臂配置存在除 tag 外的实质差异、或其 C_T 不全相同；或 X120 两个真实变体均未改变生产 C_T 序列（max_abs_delta<=1e-6）；则本审计预测被证伪。",
+  "planned_runs": [
+    {
+      "run_id": "x202_x195_reduced_L20_40",
+      "solver_steps": 120,
+      "remote_jobs": 0,
+      "scope": "three real X195 arms, variant only in tag"
+    },
+    {
+      "run_id": "x202_x120_real_L20_80",
+      "solver_steps": 240,
+      "remote_jobs": 0,
+      "scope": "baseline plus two real boundary variants"
+    },
+    {
+      "run_id": "x202_static_and_gate",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "scope": "AST/provenance checks, 12 mutations, 4 legal controls, pytest"
+    }
+  ],
+  "created_at": "2026-12-30T15:06:01.075310+00:00"
+}
