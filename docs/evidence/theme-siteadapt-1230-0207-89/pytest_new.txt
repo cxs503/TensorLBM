@@ -1,0 +1,5 @@
+.......................                                                  [100%]
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+23 passed, 1 warning in 10.80s
+exit_code=0
