@@ -1,0 +1,23 @@
+{
+  "lane": "X166",
+  "kind": "audit",
+  "target": "X146 inlet-profile sensitivity evidence gate and stationarity metric implementation",
+  "hypothesis": "X146 validate_payload 未绑定运行身份、物理配置、参考面积/绝对力归一化、来源、场图与预注册语义等字段，至少 14/18 类预声明证据变异会被假接受；X146 的 trend_pct 使用后半段均值归一化而 X59 使用全采样均值，归档 10 条力史的最大相对差为 10.362%，但所有运行仍因热身/分块不足保持未定常。",
+  "predicted_sign": "旧门对证据变异呈 fail-open；X146 trend_pct 相对 X59 的偏差方向随力史而变，最大绝对相对差约 10.36%；未定常分类不变。",
+  "predicted_magnitude": "18 类变异中 X146 假接受 >=14；X166 严格门拒绝 18/18、合法控件接受 3/3；10 条归档力史 trend 最大相对差 0.1036205993978671（10.362%）；4/4 剖面比较与 2/2 重复关系独立复算一致。",
+  "distinguishing_experiment": "从 X146 归档 JSON 独立复算均值、力、定常三件、剖面比较与裁决；对 18 类单缺陷变异分别调用 X146 validate_payload 和 X166 strict_validate；用 X59 assess_stationarity 对同一 post-warmup 序列复算 trend，比较数值与分类；不运行远端算例。",
+  "falsification_condition": "若 X146 假接受 <14/18，或 X166 严格门不能拒绝全部 18/18，或合法控件不能 3/3 接受，或趋势最大相对差与 10.362% 相差 >1e-10，或任一归档运行分类改变，则相应假设证伪。",
+  "planned_runs": [
+    "PYTHONPATH=src:tools/suboff_accuracy python3 tools/suboff_accuracy/x166_x146_adversarial_audit.py --check",
+    "PYTHONPATH=src:tools/suboff_accuracy python3 -m pytest -q tools/suboff_accuracy/x166_test_x146_adversarial_audit.py",
+    "PYTHONPATH=src:tools/suboff_accuracy python3 -m pytest -q tools/suboff_accuracy/x146_test_inlet_profile_sensitivity.py tools/suboff_accuracy/x166_test_x146_adversarial_audit.py"
+  ],
+  "resource_budget": {
+    "local_static_runs": 1,
+    "local_micro_solver_runs": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  },
+  "created_at": "2026-12-30T08:43:14.135117+00:00"
+}

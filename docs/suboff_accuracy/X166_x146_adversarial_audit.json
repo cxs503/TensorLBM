@@ -1,0 +1,473 @@
+{
+  "disposition": "request_changes_to_X146_evidence_gate_and_stationarity_metric",
+  "findings": [
+    {
+      "evidence": {
+        "predeclared_mutations": 18,
+        "x146_false_accepts": 18,
+        "x166_rejections": 18
+      },
+      "id": "X166-F1",
+      "severity": "high",
+      "title": "X146 evidence gate is fail-open for all 18 predeclared mutations"
+    },
+    {
+      "evidence": {
+        "mutation": "denominator_force",
+        "x146_accepted": true,
+        "x166_accepted": false
+      },
+      "id": "X166-F2",
+      "severity": "medium",
+      "title": "Absolute force normalization and reference area are not bound to C_T"
+    },
+    {
+      "evidence": {
+        "mutation_ids": [
+          "run_id",
+          "Re",
+          "resolved_Re",
+          "Ma",
+          "collision",
+          "wall_treatment",
+          "source_commit",
+          "field_midplane",
+          "prereg_metadata"
+        ]
+      },
+      "id": "X166-F3",
+      "severity": "medium",
+      "title": "Run provenance, physical configuration, field data and prereg semantics are not bound"
+    },
+    {
+      "evidence": {
+        "all_runs_nonstationary": true,
+        "classification_changes": 0,
+        "max_relative_difference": 0.10362059939786697
+      },
+      "id": "X166-F4",
+      "severity": "medium",
+      "title": "X146 trend normalization differs from the X59 protocol implementation"
+    }
+  ],
+  "independent_recomputation": {
+    "all_runs_nonstationary": true,
+    "baseline_repeats": [
+      {
+        "L": 20,
+        "ct_bitwise_identical": true,
+        "force_bitwise_identical": true
+      },
+      {
+        "L": 30,
+        "ct_bitwise_identical": true,
+        "force_bitwise_identical": true
+      }
+    ],
+    "classification_changes": 0,
+    "comparisons": [
+      {
+        "L": 20,
+        "classification_match": true,
+        "max_abs_delta": 0.0,
+        "profile": "parabolic"
+      },
+      {
+        "L": 20,
+        "classification_match": true,
+        "max_abs_delta": 0.0,
+        "profile": "power7"
+      },
+      {
+        "L": 30,
+        "classification_match": true,
+        "max_abs_delta": 0.0,
+        "profile": "parabolic"
+      },
+      {
+        "L": 30,
+        "classification_match": true,
+        "max_abs_delta": 0.0,
+        "profile": "power7"
+      }
+    ],
+    "max_comparison_abs_delta": 0.0,
+    "max_force_abs_delta": 0.0,
+    "max_run_mean_abs_delta": 0.0,
+    "max_stationarity_abs_delta": 0.0,
+    "max_trend_relative_difference": 0.10362059939786697,
+    "runs": [
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L20_production",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L20_uniform",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L20_parabolic",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L20_power7",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L20_production_repeat",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L30_production",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L30_uniform",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L30_parabolic",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L30_power7",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      },
+      {
+        "force_max_abs_delta": 0.0,
+        "force_mean_abs_delta": 0.0,
+        "mean_abs_delta": 0.0,
+        "run_id": "x146_L30_production_repeat",
+        "stationarity_max_abs_delta": 0.0,
+        "stationarity_reasons_match": true
+      }
+    ],
+    "trend_comparison": [
+      {
+        "classification_changed": false,
+        "relative_difference": 0.05106263443597101,
+        "run_id": "x146_L20_production",
+        "x146_stationary": false,
+        "x146_trend_pct": 7.804329391749458,
+        "x59_stationary": false,
+        "x59_trend_pct": 7.4251801329969975
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.03866086991403314,
+        "run_id": "x146_L20_uniform",
+        "x146_stationary": false,
+        "x146_trend_pct": 4.453797606504146,
+        "x59_stationary": false,
+        "x59_trend_pct": 4.288019059457563
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.10362059939786697,
+        "run_id": "x146_L20_parabolic",
+        "x146_stationary": false,
+        "x146_trend_pct": 20.92540710381566,
+        "x59_stationary": false,
+        "x59_trend_pct": 23.344364104930623
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.0070341572160269785,
+        "run_id": "x146_L20_power7",
+        "x146_stationary": false,
+        "x146_trend_pct": 0.8500947437677286,
+        "x59_stationary": false,
+        "x59_trend_pct": 0.8441568120368811
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.05106263443597101,
+        "run_id": "x146_L20_production_repeat",
+        "x146_stationary": false,
+        "x146_trend_pct": 7.804329391749458,
+        "x59_stationary": false,
+        "x59_trend_pct": 7.4251801329969975
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.08177155535486609,
+        "run_id": "x146_L30_production",
+        "x146_stationary": false,
+        "x146_trend_pct": 19.39977760344993,
+        "x59_stationary": false,
+        "x59_trend_pct": 21.127397780567915
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.08155106837431828,
+        "run_id": "x146_L30_uniform",
+        "x146_stationary": false,
+        "x146_trend_pct": 19.201502137597586,
+        "x59_stationary": false,
+        "x59_trend_pct": 20.906445068873193
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.029031021852607825,
+        "run_id": "x146_L30_parabolic",
+        "x146_stationary": false,
+        "x146_trend_pct": 52.624964468759586,
+        "x59_stationary": false,
+        "x59_trend_pct": 51.140309039485174
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.05789492045507297,
+        "run_id": "x146_L30_power7",
+        "x146_stationary": false,
+        "x146_trend_pct": 27.80183024824155,
+        "x59_stationary": false,
+        "x59_trend_pct": 29.510328361323456
+      },
+      {
+        "classification_changed": false,
+        "relative_difference": 0.08177155535486609,
+        "run_id": "x146_L30_production_repeat",
+        "x146_stationary": false,
+        "x146_trend_pct": 19.39977760344993,
+        "x59_stationary": false,
+        "x59_trend_pct": 21.127397780567915
+      }
+    ]
+  },
+  "lane": "X166",
+  "limitations": [
+    "No solver rerun or remote compute was performed; the audit binds and challenges the archived X146 artifacts.",
+    "The strict validator is artifact-specific and intentionally rejects any change to the reviewed evidence.",
+    "The trend discrepancy does not change the current non-stationary classification because every run lacks two warm-up flow-throughs and eight complete sampled blocks.",
+    "Engineering acceptance remains pending independent verification."
+  ],
+  "mutation_audit": {
+    "controls": [
+      {
+        "id": "original",
+        "x166_accepted": true,
+        "x166_error": null
+      },
+      {
+        "id": "json_roundtrip",
+        "x166_accepted": true,
+        "x166_error": null
+      },
+      {
+        "id": "reversed_mapping_order",
+        "x166_accepted": true,
+        "x166_error": null
+      }
+    ],
+    "legal_controls": 3,
+    "predeclared_mutations": 18,
+    "rows": [
+      {
+        "description": "forge run identity",
+        "id": "run_id",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: run_id mismatch"
+      },
+      {
+        "description": "change physical Reynolds number",
+        "id": "Re",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: Reynolds mismatch"
+      },
+      {
+        "description": "change resolved Reynolds number",
+        "id": "resolved_Re",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: Reynolds mismatch"
+      },
+      {
+        "description": "change Mach number",
+        "id": "Ma",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: Mach mismatch"
+      },
+      {
+        "description": "change collision model",
+        "id": "collision",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: collision mismatch"
+      },
+      {
+        "description": "change wall treatment",
+        "id": "wall_treatment",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: wall treatment mismatch"
+      },
+      {
+        "description": "change reference area without changing C_T",
+        "id": "reference_area",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: reference area mismatch"
+      },
+      {
+        "description": "coherently double denominator and absolute force",
+        "id": "denominator_force",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: denominator mismatch"
+      },
+      {
+        "description": "forge normalization statement",
+        "id": "ct_normalization",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: normalization text mismatch"
+      },
+      {
+        "description": "rebind source commit",
+        "id": "source_commit",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: source commit mismatch"
+      },
+      {
+        "description": "backdate run",
+        "id": "date",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: date mismatch"
+      },
+      {
+        "description": "coherently double wall and per-step timing",
+        "id": "timing",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: wall time mismatch"
+      },
+      {
+        "description": "alter archived midplane field used by the figure",
+        "id": "field_midplane",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: field hash mismatch"
+      },
+      {
+        "description": "change prereg lane/kind/target while keeping its hash",
+        "id": "prereg_metadata",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: prereg metadata mismatch"
+      },
+      {
+        "description": "forge adjudication interpretation",
+        "id": "adjudication_interpretation",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: adjudication hash mismatch"
+      },
+      {
+        "description": "add unvalidated top-level field",
+        "id": "top_level_extra",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: top-level key set mismatch"
+      },
+      {
+        "description": "add unvalidated baseline-repeat field",
+        "id": "baseline_extra",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: baseline repeat hash mismatch"
+      },
+      {
+        "description": "add unvalidated stationarity field",
+        "id": "stationarity_extra",
+        "x146_accepted": true,
+        "x146_error": null,
+        "x166_accepted": false,
+        "x166_error": "ValueError: x146_L20_production: stationarity key set mismatch"
+      }
+    ],
+    "x146_false_accepts": 18,
+    "x166_legal_control_accepts": 3,
+    "x166_rejections": 18
+  },
+  "reviewed_commits": {
+    "evidence": "231b2fdd07234c53eb0f68cfb57a1f9930924e47",
+    "run_code": "37471c7e4ac3e3d47ca923177dac6c0a02f28b3f"
+  },
+  "schema": "suboff-accuracy/x166-x146-adversarial-audit/v1",
+  "scope": {
+    "baseline_repeats": 2,
+    "gpu_jobs": 0,
+    "post_warmup_samples_per_run": 60,
+    "profile_comparisons": 4,
+    "remote_jobs": 0,
+    "runs": 10,
+    "solver_steps": 0
+  },
+  "target": "X146 inlet-profile sensitivity evidence and stationarity metrics",
+  "target_files_sha256": {
+    "docs/suboff_accuracy/X146_inlet_profile_sensitivity.json": "7fc4034c5c2dab80449e0cc9369c04c5b4b43ed883f329b21e73880c351996b9",
+    "docs/suboff_accuracy/X146_inlet_profile_sensitivity.md": "d81ca43a41f35f804c7add19204f5a5188e76daaaed78a72c67f374f87552573",
+    "docs/suboff_accuracy/X146_prereg.json": "96b017aabacf9401f707b9a33d33c6c1b7c003bed5d8fbe516f795f57d9eba40",
+    "tools/suboff_accuracy/x146_inlet_profile_sensitivity.py": "b7daa0f5b23742bd494ba71ccb19dccf649ea9751ae90f1257ed5dcd5eca75f2",
+    "tools/suboff_accuracy/x146_test_inlet_profile_sensitivity.py": "0697cdecbe874f81731963aee9cc4bdc9d7bccd010a1ceba14f5c318361a4b9b"
+  }
+}
