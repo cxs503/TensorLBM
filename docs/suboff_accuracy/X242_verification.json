@@ -1,0 +1,50 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x242-verification/v1",
+  "commit": "76beec508a591645d6da4ce12a83a64f03b8056e",
+  "targeted_pytest": {
+    "command": "PYTHONPATH=$PWD:$PWD/tools/suboff_accuracy python3 -m pytest -q tools/suboff_accuracy/x242_test_x239_markdown_binding_audit.py",
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "combined_pytest": {
+    "command": "PYTHONPATH=$PWD:$PWD/tools/suboff_accuracy python3 -m pytest -q tools/suboff_accuracy/x82_test_uncertainty_sensitivity.py tools/suboff_accuracy/x88_test_x82_contract_audit.py tools/suboff_accuracy/x239_test_x88_type_contract_audit.py tools/suboff_accuracy/x242_test_x239_markdown_binding_audit.py",
+    "passed": 166,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "check_normal": {
+    "command": "PYTHONPATH=$PWD:$PWD/tools/suboff_accuracy python3 tools/suboff_accuracy/x242_x239_markdown_binding_audit.py --check",
+    "rc": 0,
+    "pass": true,
+    "target_gate_pass": false
+  },
+  "check_optimized": {
+    "command": "PYTHONPATH=$PWD:$PWD/tools/suboff_accuracy python3 -O tools/suboff_accuracy/x242_x239_markdown_binding_audit.py --check",
+    "rc": 0,
+    "pass": true,
+    "target_gate_pass": false
+  },
+  "diff_check": {
+    "command": "git diff --check origin/main...HEAD",
+    "rc": 0
+  },
+  "site_gate": {
+    "docs/suboff_accuracy/X242_prereg_snapshot.json": [],
+    "docs/suboff_accuracy/X242_x239_markdown_binding_audit.json": [],
+    "docs/suboff_accuracy/X242_x239_markdown_binding_audit.md": [],
+    "docs/suboff_accuracy/X242_report_receipt.json": [],
+    "tools/suboff_accuracy/x242_x239_markdown_binding_audit.py": [],
+    "tools/suboff_accuracy/x242_test_x239_markdown_binding_audit.py": [],
+    "docs/suboff_accuracy/X242_verification.json": []
+  },
+  "report_id": 40560,
+  "report_readback_ok": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "status": "implementation-complete-pending-independent-verification"
+}
