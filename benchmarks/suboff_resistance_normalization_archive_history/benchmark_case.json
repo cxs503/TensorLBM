@@ -1,0 +1,60 @@
+{
+  "scope": "Historical SUBOFF wetted-area normalization proposal and subsequent X152, X153 and X157 evidence-gate audits. Two separate X153 audits share a preregistration pathname. The copy in main targets X150. The X153 audit of X152 records a different source hash, which blocks exact replay. These archival calculations do not establish stationarity or physical resistance accuracy.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/suboff_accuracy/x150_test_x55_normalization_repair.py",
+    "tools/suboff_accuracy/x150_x55_normalization_repair.py",
+    "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py",
+    "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py",
+    "tools/suboff_accuracy/x153_audit_x152.py",
+    "tools/suboff_accuracy/x153_test_audit_x152.py",
+    "tools/suboff_accuracy/x153_test_x150_adversarial_audit.py",
+    "tools/suboff_accuracy/x153_x150_adversarial_audit.py",
+    "tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py",
+    "tools/suboff_accuracy/x157_x153_strict_gate_audit.py"
+  ],
+  "config": [
+    "docs/suboff_accuracy/X152_prereg.json",
+    "docs/suboff_accuracy/X153_prereg.json",
+    "docs/suboff_accuracy/X157_prereg.json"
+  ],
+  "documentation": [
+    "docs/architecture/migrations/suboff-x150-x152-evidence-discovery-2026-12-30.json",
+    "docs/suboff_accuracy/X150_x55_normalization_repair.md",
+    "docs/suboff_accuracy/X152_claim.md",
+    "docs/suboff_accuracy/X152_x150_mixed_basis_audit.md",
+    "docs/suboff_accuracy/X153_claim.md",
+    "docs/suboff_accuracy/X153_x150_adversarial_audit.md",
+    "docs/suboff_accuracy/X153_x152_strict_gate_audit.md",
+    "docs/suboff_accuracy/X157_claim.md",
+    "docs/suboff_accuracy/X157_findings.md",
+    "docs/suboff_accuracy/X157_x153_strict_gate_audit.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-SUBOFF-BENCH/case.json",
+    "docs/suboff_accuracy/X01_geometry_fidelity.json",
+    "docs/suboff_accuracy/X152_target_X150_evidence.json",
+    "docs/suboff_accuracy/X48_fast_force_ct.json"
+  ],
+  "results": [
+    "docs/suboff_accuracy/X150_x55_normalization_repair.json",
+    "docs/suboff_accuracy/X152_x150_mixed_basis_audit.json",
+    "docs/suboff_accuracy/X153_x150_adversarial_audit.json",
+    "docs/suboff_accuracy/X153_x152_strict_gate_audit.json",
+    "docs/suboff_accuracy/X157_x153_strict_gate_audit.json"
+  ],
+  "evidence": [
+    "docs/suboff_accuracy/X150_report_receipt.json",
+    "docs/suboff_accuracy/X150_verification.json",
+    "docs/suboff_accuracy/X152_final_verification.json",
+    "docs/suboff_accuracy/X152_report_receipt.json",
+    "docs/suboff_accuracy/X152_target_code_reproduction.json",
+    "docs/suboff_accuracy/X152_verification.json",
+    "docs/suboff_accuracy/X153_report_receipt.json",
+    "docs/suboff_accuracy/X153_verification.json",
+    "docs/suboff_accuracy/X157_report_receipt.json",
+    "docs/suboff_accuracy/X157_verification.json"
+  ]
+}
