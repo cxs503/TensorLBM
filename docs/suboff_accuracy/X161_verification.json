@@ -1,0 +1,97 @@
+{
+  "commands": {
+    "audit_evidence_check": {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x161_x157_strict_gate_audit.py --check-evidence",
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "CHECK PASS\n",
+      "wall_s": 8.492583889514208
+    },
+    "combined_regression": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py tools/suboff_accuracy/x161_test_x157_strict_gate_audit.py --disable-warnings",
+      "failed": 0,
+      "passed": 122,
+      "rc": 0,
+      "skipped": 0,
+      "stderr_tail": "",
+      "stdout_tail": "........................................................................ [ 59%]\n..................................................                       [100%]\n122 passed, 1 warning in 25.00s\n",
+      "wall_s": 26.600248526781797
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "wall_s": 0.03611793741583824
+    },
+    "py_compile": {
+      "command": "PYTHONPATH=$PWD/src python3 -m py_compile tools/suboff_accuracy/x161_x157_strict_gate_audit.py tools/suboff_accuracy/x161_test_x157_strict_gate_audit.py",
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "wall_s": 0.06529217958450317
+    },
+    "target_defect_check": {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x161_x157_strict_gate_audit.py --check-target",
+      "rc": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"x157_false_accept_reproduced\": true}\n",
+      "wall_s": 5.891206797212362
+    },
+    "x161_pytest": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x161_test_x157_strict_gate_audit.py --disable-warnings",
+      "failed": 0,
+      "passed": 57,
+      "rc": 0,
+      "skipped": 0,
+      "stderr_tail": "",
+      "stdout_tail": ".........................................................                [100%]\n57 passed, 1 warning in 23.91s\n",
+      "wall_s": 25.420198559761047
+    }
+  },
+  "commit": "8fb89cebd9550f6d85c82e27ca0fe31541e96312",
+  "expected": {
+    "audit_evidence_check_rc": 0,
+    "combined_regression_rc": 0,
+    "git_diff_check_rc": 0,
+    "py_compile_rc": 0,
+    "target_defect_check_rc": 1,
+    "x161_pytest_rc": 0
+  },
+  "final_code_commit": "8fb89cebd9550f6d85c82e27ca0fe31541e96312",
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "notes": [
+    "Preregistered magnitudes were partially falsified: 9/11 predeclared evidence false accepts and 6/14 canonical-injection false accepts; supplementary probes are labeled exploratory.",
+    "No physical C_T accuracy or engineering-acceptance claim."
+  ],
+  "remote_jobs": 0,
+  "report": {
+    "figure_count": 1,
+    "markdown_sha256": "88127251b37746687d50689537082b8dd699adfae7810a4489cc9ebddacdbb97",
+    "mission_id": 36608,
+    "payload_markdown_sha256": "88127251b37746687d50689537082b8dd699adfae7810a4489cc9ebddacdbb97",
+    "post_status": 200,
+    "readback_status": 200,
+    "report_id": 40147,
+    "scenario_key": "suboff",
+    "schema": "suboff-accuracy/x161-report-receipt/v1",
+    "six_sections_ok": true,
+    "status": "published",
+    "title": "DONE — X161 finds 9/11 type and 6/14 canonical false accepts in X157; strict gate rejects all"
+  },
+  "schema": "suboff-accuracy/x161-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X161_claim.md": [],
+    "docs/suboff_accuracy/X161_findings.md": [],
+    "docs/suboff_accuracy/X161_prereg.json": [],
+    "docs/suboff_accuracy/X161_report_receipt.json": [],
+    "docs/suboff_accuracy/X161_verification.json": [],
+    "docs/suboff_accuracy/X161_x157_strict_gate_audit.json": [],
+    "docs/suboff_accuracy/X161_x157_strict_gate_audit.md": [],
+    "tools/suboff_accuracy/x161_test_x157_strict_gate_audit.py": [],
+    "tools/suboff_accuracy/x161_x157_strict_gate_audit.py": []
+  },
+  "solver_steps": 0,
+  "status": "pending_independent_review"
+}

@@ -1,0 +1,60 @@
+{
+  "lane": "X161",
+  "kind": "audit",
+  "target": "X157",
+  "hypothesis": "X157 check_evidence 使用 Python 字典相等，接受 bool/int、int/float 与 signed-zero 类型 coercion；X157 strict_validate_case 信任调用方 canonical_case，注入变异本体可绕过 4 个 summary 与 3 个 check 语义变异。预声明 11/11 证据类型变异被 X157 假接受，X161 严格门 11/11 拒绝并接受 4/4 合法格式控件；14 类语义变异注入时 X157 假接受 7/14，X161 全部拒绝。",
+  "predicted_sign": "X157 对 11 个证据类型变异均返回 check_evidence=True；X161 均返回 False。canonical_case 注入下 X157 对 7 个 summary/check 变异返回空错误，X161 对 14 个注入均返回非空错误。",
+  "predicted_magnitude": "n_evidence_type_mutations=11；n_x157_false_accept=11；n_x161_strict_rejected=11；n_legal_controls=4；n_x161_legal_controls_accepted=4；n_semantic_injections=14；n_x157_injection_false_accept=7；n_x161_injection_rejected=14；pytest_passed>=35。",
+  "distinguishing_experiment": "保持 X157 真实证据 JSON 与 Markdown 不变，仅改变 JSON 数值/布尔类型或 signed zero，比较 X157 check_evidence 与 X161 严格类型检查；另对 X157 预冻结 14 类语义变异调用 strict_validate_case(..., canonical_case=变异本体)，比较 X157 与独立派生 canonical 的 X161。合法控件只改变 JSON 键序/空白，不改变类型、值或 Markdown。",
+  "falsification_condition": "若 X157 拒绝任一预声明证据类型变异，或 X161 拒绝任一合法格式控件，或 X157 注入假接受数不是 7，则相应预测证伪；不得修改变异或阈值迎合结果。",
+  "planned_runs": [
+    "x161_evidence_type_audit_v1 (11 predeclared type mutations + 4 legal controls, static)",
+    "x161_canonical_injection_audit_v1 (14 predeclared semantic mutations, static)",
+    "x161_regression_v1 (X157+X161 pytest, deterministic)"
+  ],
+  "evidence_type_mutations": [
+    "summary_n_mutations_int_to_float",
+    "summary_n_cases_int_to_float",
+    "scope_solver_steps_int_to_false",
+    "scope_remote_jobs_int_to_false",
+    "scope_gpu_jobs_int_to_false",
+    "summary_node_hours_float_to_false",
+    "mutation_bool_to_int",
+    "control_bool_to_float",
+    "reference_samples_float_to_int",
+    "recompute_n_cases_int_to_float",
+    "summary_node_hours_signed_zero"
+  ],
+  "legal_controls": [
+    "unchanged",
+    "reversed_key_order",
+    "compact_separators",
+    "indent4"
+  ],
+  "semantic_injection_mutations": "all 14 names frozen by X157.MUTATION_NAMES",
+  "created_at": "2026-12-30T08:03:27.899482+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T08:07:37.176474+00:00",
+      "note": "Observed predeclared outcomes were 9/11 evidence false accepts, not 11/11, because both summary.node_hours mutations added an unknown key rather than coercing an existing value. Canonical injection gave 6/14 false accepts, not 7/14, because X157 explicitly rejects missing ct_over_cd_scaled_error. Post-observation supplementary probes targeted scope.node_hours and two other missing summary fields; X157 false-accepted 2/2 in each supplementary suite. X161 rejected all predeclared and supplementary mutations. Original predictions and mutation list are unchanged.",
+      "observed": {
+        "n_predeclared_evidence_mutations": 11,
+        "n_x157_predeclared_evidence_false_accept": 9,
+        "n_x161_predeclared_evidence_strict_rejected": 11,
+        "n_legal_controls": 4,
+        "n_x161_legal_controls_accepted": 4,
+        "n_predeclared_semantic_injections": 14,
+        "n_x157_predeclared_injection_false_accept": 6,
+        "n_x161_predeclared_injection_strict_rejected": 14,
+        "n_injection_prediction_mismatch": 1,
+        "n_supplementary_evidence_mutations": 2,
+        "n_x157_supplementary_evidence_false_accept": 2,
+        "n_x161_supplementary_evidence_strict_rejected": 2,
+        "n_supplementary_injections": 2,
+        "n_x157_supplementary_injection_false_accept": 2,
+        "n_x161_supplementary_injection_strict_rejected": 2,
+        "pytest_passed": 57
+      }
+    }
+  ]
+}

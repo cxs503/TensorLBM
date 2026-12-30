@@ -1,0 +1,14 @@
+{
+  "figure_count": 1,
+  "markdown_sha256": "88127251b37746687d50689537082b8dd699adfae7810a4489cc9ebddacdbb97",
+  "mission_id": 36608,
+  "payload_markdown_sha256": "88127251b37746687d50689537082b8dd699adfae7810a4489cc9ebddacdbb97",
+  "post_status": 200,
+  "readback_status": 200,
+  "report_id": 40147,
+  "scenario_key": "suboff",
+  "schema": "suboff-accuracy/x161-report-receipt/v1",
+  "six_sections_ok": true,
+  "status": "published",
+  "title": "DONE — X161 finds 9/11 type and 6/14 canonical false accepts in X157; strict gate rejects all"
+}
