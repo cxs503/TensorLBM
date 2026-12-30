@@ -1,0 +1,89 @@
+{
+  "schema": "suboff-acc/x121-verification/v1",
+  "lane": "X121",
+  "generated_at": "2026-12-29T23:53:24.510905+00:00",
+  "acceptance_supported": false,
+  "hypothesis_supported": false,
+  "commands": [
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x121_three_axis_phase_audit.py --out docs/suboff_accuracy/X121_three_axis_phase_audit.json --md docs/suboff_accuracy/X121_three_axis_phase_audit.md",
+      "exit_code": 1,
+      "note": "Expected fail-closed generation: L=60 improvement 0.0008111565 is below the predeclared 0.001 gate."
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x121_three_axis_phase_audit.py --check",
+      "exit_code": 0,
+      "note": "Stored scientific payload reproduced exactly."
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x121_test_three_axis_phase_audit.py",
+      "exit_code": 0,
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 22.07
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x04_test_longitudinal_phase_audit.py",
+      "exit_code": 0,
+      "passed": 57,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 12.79
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x94_test_phase_minimax.py",
+      "exit_code": 0,
+      "passed": 28,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 3.93
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x121_three_axis_phase_audit.py tools/suboff_accuracy/x121_test_three_axis_phase_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "site_gate.scan_strict on all six X121 repository files",
+      "exit_code": 0,
+      "results": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "geometry_generation_wall_s": 26.908,
+    "hardware": "generic CPU"
+  },
+  "key_numbers": {
+    "x94_reproduction_max_relative_difference": 1.9984014443252818e-15,
+    "x04_reproduction_max_relative_difference": 1.5543122344752192e-15,
+    "two_axis_rows": 128,
+    "three_axis_rows": 1024,
+    "L40_improvement": 0.0034326705207030628,
+    "L60_improvement": 0.0008111565115060948,
+    "robust_improvement": 0.0031846349961540676,
+    "robust_phase": [
+      0.125,
+      0.125,
+      0.625
+    ],
+    "x94_reference_rank": 35
+  }
+}
