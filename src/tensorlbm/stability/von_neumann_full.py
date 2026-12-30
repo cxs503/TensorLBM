@@ -48,6 +48,7 @@ from dataclasses import dataclass
 from typing import Any, Sequence
 
 import numpy as np
+from ..linalg_safe import inverse_f64, rank_f64
 
 # ===========================================================================
 # Lattice definitions
@@ -100,7 +101,7 @@ M_D2Q9 = np.array(
     ],
     dtype=float,
 )
-M_INV_D2Q9 = np.linalg.inv(M_D2Q9)
+M_INV_D2Q9 = inverse_f64(M_D2Q9)
 
 # ===========================================================================
 # D3Q19 MRT matrices
@@ -134,8 +135,8 @@ def _build_d3q19_mrt_matrices() -> tuple[np.ndarray, np.ndarray]:
             cy**2 * cx,
         ]
     )
-    assert np.linalg.matrix_rank(matrix) == 19
-    return matrix, np.linalg.inv(matrix)
+    assert rank_f64(matrix) == 19
+    return matrix, inverse_f64(matrix)
 
 M_D3Q19, M_INV_D3Q19 = _build_d3q19_mrt_matrices()
 
