@@ -1,0 +1,60 @@
+{
+  "task_key": "theme-siteadapt-1230-0141-76",
+  "source_commit": "710c8d3a1f9f19df9a463f91fd7e3c8abd018d55",
+  "final_individual_runs": [
+    {
+      "name": "new_regression",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_0141_76_dist_failure.py",
+      "returncode": 0,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "duration_s": 46.6
+    },
+    {
+      "name": "existing_dist",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -q tests/test_suboff_fast_dist.py",
+      "returncode": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "duration_s": 84.75
+    },
+    {
+      "name": "existing_cpu",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -q tests/test_suboff_fast_cpu.py",
+      "returncode": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "duration_s": 39.56
+    },
+    {
+      "name": "existing_dist_gemm",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1229_2219_63_fast_dist_gemm.py",
+      "returncode": 0,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "duration_s": 69.7
+    }
+  ],
+  "totals": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "orchestration_attempt": {
+    "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -q tests/test_suboff_fast_dist.py tests/test_theme_siteadapt_1229_2219_63_fast_dist_gemm.py tests/test_suboff_fast_cpu.py",
+    "returncode": -9,
+    "timed_out": true,
+    "limit_s": 120,
+    "observed": "11 passing dots before the command-time limit; no failure reported",
+    "disposition": "Re-ran each file individually; all final individual runs passed."
+  },
+  "note": "Durations and counts are the pytest summaries observed for the final individual runs."
+}

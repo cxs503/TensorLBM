@@ -1,0 +1,567 @@
+{
+  "task_key": "theme-siteadapt-1230-0141-76",
+  "source_commit": "710c8d3a1f9f19df9a463f91fd7e3c8abd018d55",
+  "subject_sha256": {
+    "suboff_fast_cpu.py": "46f2550e71a6c11ceb587b82becfa5c84664aee18fc9fdc5a307445769fc06ac",
+    "suboff_fast_dist.py": "79999cc7474648426c1f1c0c8ab2b1158d3c0ae4b55e9ada5aae443db1a5e355"
+  },
+  "config": {
+    "L": 4,
+    "p_local": 1,
+    "n_nodes": 1,
+    "threads": 1,
+    "pin": "none",
+    "init": "uniform"
+  },
+  "probes": {
+    "failure_one_step": {
+      "command": [
+        "<python>",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "1",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "tsa76_fail_one_885834",
+        "--out-dir",
+        "<tmp>",
+        "--wfile",
+        "<tmp><path>",
+        "--dump-final",
+        "<tmp><path>"
+      ],
+      "returncode": 1,
+      "elapsed_s": 9.812,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 4.4388,
+        "halo_mb": 0.01,
+        "error": "worker barrier aborted: FileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'",
+        "worker_errors": [
+          {
+            "rank": 0,
+            "error": "Traceback (most recent call last):\n  File \"<repo><path>\", line 295, in _worker\n    wmap = np.load(cfg.wfile, mmap_mode=\"r\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 454, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\n"
+          }
+        ],
+        "workers": [],
+        "dead": "barrier aborted"
+      },
+      "stdout_tail": "DRIVER: starting 1 steps, p_local=1, n_nodes=1\nWORKER[0]: starting (node=0)\nWORKER[0]: shm attached (lo=tsa76_fail_one_885834_n0_lo0)\nSRES {\"node\": 0, \"n_nodes\": 1, \"p_local\": 1, \"nstrip\": 16, \"t_exch\": 0.0, \"t_red\": 0.0, \"t_total\": 4.4388, \"halo_mb\": 0.01, \"error\": \"worker barrier aborted: FileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\", \"worker_errors\": [{\"rank\": 0, \"error\": \"Traceback (most recent call last):\\n  File \\\"<repo><path>\", line 295, in _worker\\n    wmap = np.load(cfg.wfile, mmap_mode=\\\"r\\\")\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"<path>\", line 454, in load\\n    fid = stack.enter_context(open(os.fspath(file), \\\"rb\\\"))\\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\\n\"}], \"workers\": [], \"dead\": \"barrier aborted\"}\nSDONE",
+      "stderr_tail": ""
+    },
+    "failure_zero_steps": {
+      "command": [
+        "<python>",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "tsa76_fail_zero_885834",
+        "--out-dir",
+        "<tmp>",
+        "--wfile",
+        "<tmp><path>"
+      ],
+      "returncode": 1,
+      "elapsed_s": 8.973,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 4.5703,
+        "halo_mb": 0.01,
+        "error": "Traceback (most recent call last):\n  File \"<repo><path>\", line 295, in _worker\n    wmap = np.load(cfg.wfile, mmap_mode=\"r\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 454, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\n",
+        "worker_errors": [
+          {
+            "rank": 0,
+            "error": "Traceback (most recent call last):\n  File \"<repo><path>\", line 295, in _worker\n    wmap = np.load(cfg.wfile, mmap_mode=\"r\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 454, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\n"
+          }
+        ],
+        "workers": [
+          [
+            0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "Traceback (most recent call last):\n  File \"<repo><path>\", line 295, in _worker\n    wmap = np.load(cfg.wfile, mmap_mode=\"r\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 454, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\n",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "dead": ""
+      },
+      "stdout_tail": "DRIVER: starting 0 steps, p_local=1, n_nodes=1\nWORKER[0]: starting (node=0)\nWORKER[0]: shm attached (lo=tsa76_fail_zero_885834_n0_lo0)\nSRES {\"node\": 0, \"n_nodes\": 1, \"p_local\": 1, \"nstrip\": 16, \"t_exch\": 0.0, \"t_red\": 0.0, \"t_total\": 4.5703, \"halo_mb\": 0.01, \"error\": \"Traceback (most recent call last):\\n  File \\\"<repo><path>\", line 295, in _worker\\n    wmap = np.load(cfg.wfile, mmap_mode=\\\"r\\\")\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"<path>\", line 454, in load\\n    fid = stack.enter_context(open(os.fspath(file), \\\"rb\\\"))\\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\\n\", \"worker_errors\": [{\"rank\": 0, \"error\": \"Traceback (most recent call last):\\n  File \\\"<repo><path>\", line 295, in _worker\\n    wmap = np.load(cfg.wfile, mmap_mode=\\\"r\\\")\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"<path>\", line 454, in load\\n    fid = stack.enter_context(open(os.fspath(file), \\\"rb\\\"))\\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\\n\"}], \"workers\": [[0, null, null, null, null, null, null, null, null, null, \"Traceback (most recent call last):\\n  File \\\"<repo><path>\", line 295, in _worker\\n    wmap = np.load(cfg.wfile, mmap_mode=\\\"r\\\")\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"<path>\", line 454, in load\\n    fid = stack.enter_context(open(os.fspath(file), \\\"rb\\\"))\\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\\n\", null, null, null, null, null, null]], \"dead\": \"\"}\nSDONE",
+      "stderr_tail": ""
+    },
+    "legal_zero_steps": {
+      "command": [
+        "<python>",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "tsa76_legal_zero_885834",
+        "--out-dir",
+        "<tmp>"
+      ],
+      "returncode": 0,
+      "elapsed_s": 9.551,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.193,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.008121132850646973,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            4.099314898252487,
+            1216,
+            true,
+            "2.7.1",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "stdout_tail": "DRIVER: starting 0 steps, p_local=1, n_nodes=1\nWORKER[0]: starting (node=0)\nWORKER[0]: shm attached (lo=tsa76_legal_zero_885834_n0_lo0)\nWORKER[0]: geometry done (nzl=8)\nWORKER[0]: band_plan done (nbb=1216)\nWORKER[0]: kernels done\nSRES {\"node\": 0, \"n_nodes\": 1, \"p_local\": 1, \"nstrip\": 16, \"t_exch\": 0.0, \"t_red\": 0.0, \"t_total\": 5.193, \"halo_mb\": 0.01, \"workers\": [[0, 0.008121132850646973, 0.0, 1, 128, 8, 0, 4.099314898252487, 1216, true, \"2.7.1\", 0.058343056589365005, [], 0.0, 0.0, 0.0, 0.0]], \"dead\": \"\"}\nSDONE",
+      "stderr_tail": ""
+    },
+    "legal_dump_dist": {
+      "command": [
+        "<python>",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "1",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "tsa76_legal_dump_885834",
+        "--out-dir",
+        "<tmp>",
+        "--dump-final",
+        "<tmp><path>",
+        "--dump-w",
+        "<tmp><path>"
+      ],
+      "returncode": 0,
+      "elapsed_s": 9.935,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0005,
+        "t_total": 5.436,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            6.295070052146912,
+            6.2448568642139435,
+            1,
+            128,
+            8,
+            0,
+            4.2605128809809685,
+            1216,
+            true,
+            "2.7.1",
+            0.058343056589365005,
+            [
+              [
+                1,
+                1.422602891921997,
+                0.0,
+                0.0
+              ]
+            ],
+            0.0053,
+            0.0001,
+            0.0007,
+            0.017
+          ]
+        ],
+        "dead": ""
+      },
+      "stdout_tail": "DRIVER: starting 1 steps, p_local=1, n_nodes=1\nWORKER[0]: starting (node=0)\nWORKER[0]: shm attached (lo=tsa76_legal_dump_885834_n0_lo0)\nWORKER[0]: geometry done (nzl=8)\nWORKER[0]: band_plan done (nbb=1216)\nWORKER[0]: kernels done\nFX step=1 fx=1.422603e+00 fy=0.000000e+00 fz=0.000000e+00\nSRES {\"node\": 0, \"n_nodes\": 1, \"p_local\": 1, \"nstrip\": 16, \"t_exch\": 0.0, \"t_red\": 0.0005, \"t_total\": 5.436, \"halo_mb\": 0.01, \"workers\": [[0, 6.295070052146912, 6.2448568642139435, 1, 128, 8, 0, 4.2605128809809685, 1216, true, \"2.7.1\", 0.058343056589365005, [[1, 1.422602891921997, 0.0, 0.0]], 0.0053, 0.0001, 0.0007, 0.017]], \"dead\": \"\"}\nSDONE",
+      "stderr_tail": ""
+    },
+    "legal_dump_cpu": {
+      "command": [
+        "<python>",
+        "-m",
+        "tensorlbm.suboff_fast_cpu",
+        "--L",
+        "4",
+        "--P",
+        "1",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "1",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--dump-final",
+        "<tmp><path>",
+        "--dump-w",
+        "<tmp><path>",
+        "--tag",
+        "cpu_reference"
+      ],
+      "returncode": 0,
+      "elapsed_s": 4.401,
+      "sres": {
+        "tag": "cpu_reference",
+        "L": 4.0,
+        "grid": [
+          8,
+          8,
+          24
+        ],
+        "n_cells": 1536,
+        "P": 1,
+        "pin": "none",
+        "stream": "slice",
+        "init": "uniform",
+        "gemm_backend": "torch",
+        "threads": [
+          1
+        ],
+        "cpus": [
+          128
+        ],
+        "nzl": [
+          8
+        ],
+        "tau": 0.50072,
+        "u_in": 0.06,
+        "re": 1000.0,
+        "eps": 0.5,
+        "warm": 0,
+        "steps": 1,
+        "ms_per_step": 5.128,
+        "ms_min": 5.05,
+        "mlups": 0.3,
+        "setup_s_max": 4.0,
+        "bbox_cells": 1216,
+        "finite": true,
+        "torch": "2.7.1",
+        "r_over_l": 0.058343056589365005,
+        "fx_last": 1.422602891921997,
+        "fx_mean_tail": 1.422602891921997,
+        "fx_min_tail": 1.422602891921997,
+        "fx_max_tail": 1.422602891921997,
+        "wall_s": 4.2
+      },
+      "stdout_tail": "FX step=1 fx=1.422603e+00 fy=0.000000e+00 fz=0.000000e+00\nSRES {\"tag\": \"cpu_reference\", \"L\": 4.0, \"grid\": [8, 8, 24], \"n_cells\": 1536, \"P\": 1, \"pin\": \"none\", \"stream\": \"slice\", \"init\": \"uniform\", \"gemm_backend\": \"torch\", \"threads\": [1], \"cpus\": [128], \"nzl\": [8], \"tau\": 0.50072, \"u_in\": 0.06, \"re\": 1000.0, \"eps\": 0.5, \"warm\": 0, \"steps\": 1, \"ms_per_step\": 5.128, \"ms_min\": 5.05, \"mlups\": 0.3, \"setup_s_max\": 4.0, \"bbox_cells\": 1216, \"finite\": true, \"torch\": \"2.7.1\", \"r_over_l\": 0.058343056589365005, \"fx_last\": 1.422602891921997, \"fx_mean_tail\": 1.422602891921997, \"fx_min_tail\": 1.422602891921997, \"fx_max_tail\": 1.422602891921997, \"wall_s\": 4.2}\nSDONE",
+      "stderr_tail": ""
+    },
+    "cpu_zero_steps": {
+      "command": [
+        "<python>",
+        "-m",
+        "tensorlbm.suboff_fast_cpu",
+        "--L",
+        "4",
+        "--P",
+        "1",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--dump-final",
+        "<tmp><path>",
+        "--dump-w",
+        "<tmp><path>",
+        "--tag",
+        "cpu_reference"
+      ],
+      "returncode": 0,
+      "elapsed_s": 4.54,
+      "sres": {
+        "tag": "cpu_reference",
+        "L": 4.0,
+        "grid": [
+          8,
+          8,
+          24
+        ],
+        "n_cells": 1536,
+        "P": 1,
+        "pin": "none",
+        "stream": "slice",
+        "init": "uniform",
+        "gemm_backend": "torch",
+        "threads": [
+          1
+        ],
+        "cpus": [
+          128
+        ],
+        "nzl": [
+          8
+        ],
+        "tau": 0.50072,
+        "u_in": 0.06,
+        "re": 1000.0,
+        "eps": 0.5,
+        "warm": 0,
+        "steps": 0,
+        "ms_per_step": 0.007,
+        "ms_min": 0.0,
+        "mlups": 208.768,
+        "setup_s_max": 4.1,
+        "bbox_cells": 1216,
+        "finite": true,
+        "torch": "2.7.1",
+        "r_over_l": 0.058343056589365005,
+        "fx_last": null,
+        "fx_mean_tail": null,
+        "fx_min_tail": null,
+        "fx_max_tail": null,
+        "wall_s": 4.3
+      },
+      "stdout_tail": "SRES {\"tag\": \"cpu_reference\", \"L\": 4.0, \"grid\": [8, 8, 24], \"n_cells\": 1536, \"P\": 1, \"pin\": \"none\", \"stream\": \"slice\", \"init\": \"uniform\", \"gemm_backend\": \"torch\", \"threads\": [1], \"cpus\": [128], \"nzl\": [8], \"tau\": 0.50072, \"u_in\": 0.06, \"re\": 1000.0, \"eps\": 0.5, \"warm\": 0, \"steps\": 0, \"ms_per_step\": 0.007, \"ms_min\": 0.0, \"mlups\": 208.768, \"setup_s_max\": 4.1, \"bbox_cells\": 1216, \"finite\": true, \"torch\": \"2.7.1\", \"r_over_l\": 0.058343056589365005, \"fx_last\": null, \"fx_mean_tail\": null, \"fx_min_tail\": null, \"fx_max_tail\": null, \"wall_s\": 4.3}\nSDONE",
+      "stderr_tail": ""
+    },
+    "dump_comparison": {
+      "final_shape": [
+        19,
+        8,
+        8,
+        24
+      ],
+      "weight_shape": [
+        8,
+        8,
+        24
+      ],
+      "final_dtype": "float32",
+      "weight_dtype": "float32",
+      "final_equal": true,
+      "weight_equal": true,
+      "force_equal": true,
+      "final_max_abs": 0.0,
+      "weight_max_abs": 0.0
+    }
+  },
+  "checks": [
+    {
+      "name": "failure_one_step_returns_nonzero",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "failure_one_step_under_20s",
+      "passed": true,
+      "observed": 9.812
+    },
+    {
+      "name": "failure_one_step_reports_exception",
+      "passed": true,
+      "observed": "worker barrier aborted: FileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'"
+    },
+    {
+      "name": "failure_one_step_reports_rank",
+      "passed": true,
+      "observed": [
+        {
+          "rank": 0,
+          "error": "Traceback (most recent call last):\n  File \"<repo><path>\", line 295, in _worker\n    wmap = np.load(cfg.wfile, mmap_mode=\"r\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 454, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\n"
+        }
+      ]
+    },
+    {
+      "name": "failure_one_step_cleans_shared_memory",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "failure_zero_step_returns_nonzero",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "failure_zero_step_reports_exception",
+      "passed": true,
+      "observed": "Traceback (most recent call last):\n  File \"<repo><path>\", line 295, in _worker\n    wmap = np.load(cfg.wfile, mmap_mode=\"r\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 454, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<tmp><path>'\n"
+    },
+    {
+      "name": "failure_zero_step_cleans_shared_memory",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "legal_zero_step_returns_zero",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "legal_zero_step_finite",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "legal_zero_step_strict_json",
+      "passed": true,
+      "observed": 0.0
+    },
+    {
+      "name": "cpu_zero_step_returns_zero",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "cpu_zero_step_strict_json",
+      "passed": true,
+      "observed": 0.0
+    },
+    {
+      "name": "legal_dump_returns_zero",
+      "passed": true,
+      "observed": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "legal_dump_final_matches_cpu",
+      "passed": true,
+      "observed": {
+        "dist": "cb4d91f5d0d308f75609069ef8cc47efd17c6d03d39e7c0bf764dd42edc29722",
+        "cpu": "cb4d91f5d0d308f75609069ef8cc47efd17c6d03d39e7c0bf764dd42edc29722"
+      }
+    },
+    {
+      "name": "legal_dump_weight_matches_cpu",
+      "passed": true,
+      "observed": {
+        "dist": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+        "cpu": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a"
+      }
+    },
+    {
+      "name": "legal_dump_force_matches_cpu",
+      "passed": true,
+      "observed": {
+        "dist": 1.422602891921997,
+        "cpu": 1.422602891921997
+      }
+    },
+    {
+      "name": "legal_dump_cleans_shared_memory",
+      "passed": true,
+      "observed": []
+    }
+  ],
+  "verdict": "PASS"
+}
