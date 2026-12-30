@@ -1,0 +1,510 @@
+{
+  "api_replay": {
+    "max_decimal_rel_error": 2.3862287454544833e-16,
+    "n_cases": 24,
+    "n_passed": 24,
+    "rows": [
+      {
+        "decimal_analytic_rel_error": 1.799358230235777e-16,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 0,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 1.781717463272681e-16,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 1,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 2,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 3,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 2.0093471460439787e-16,
+        "index": 4,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 1.714482842017108e-16,
+        "decimal_pidl_rel_error": 2.1322064025562195e-16,
+        "index": 5,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 6,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 1.4532785408369297e-16,
+        "index": 7,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 1.3441733584009797e-16,
+        "index": 8,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 1.4268552946398947e-16,
+        "index": 9,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 1.3199540186099712e-16,
+        "index": 10,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 1.1268302409090615e-16,
+        "decimal_pidl_rel_error": 1.4013757358070393e-16,
+        "index": 11,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 1.2965920005814762e-16,
+        "index": 12,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 1.3767901965823546e-16,
+        "index": 13,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 14,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 1.353052434572314e-16,
+        "index": 15,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 16,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 0.0,
+        "decimal_pidl_rel_error": 1.3301193424609188e-16,
+        "index": 17,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 2.3862287454544833e-16,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 18,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 1.1831717529545147e-16,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 19,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 1.1733934740044774e-16,
+        "decimal_pidl_rel_error": 1.362225273338183e-16,
+        "index": 20,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 1.163775494709359e-16,
+        "decimal_pidl_rel_error": 1.4473224812433359e-16,
+        "index": 21,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 1.154313905321478e-16,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 22,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      },
+      {
+        "decimal_analytic_rel_error": 1.1450049222140465e-16,
+        "decimal_pidl_rel_error": 0.0,
+        "index": 23,
+        "passed": true,
+        "stored_vs_fresh_errors": []
+      }
+    ]
+  },
+  "disposition": "request_changes_to_X118_before_integration",
+  "invalid_replay": {
+    "n_cases": 18,
+    "n_rejected": 18,
+    "passed": true,
+    "stored_vs_fresh_errors": []
+  },
+  "mutations": [
+    {
+      "name": "api_correct_ct_analytical",
+      "strict_error_count": 2,
+      "strict_errors": [
+        "api_matrix[0].correct_C_T_analytical: numeric mismatch",
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "api_passed_flag",
+      "strict_error_count": 2,
+      "strict_errors": [
+        "api_matrix[0].passed: boolean mismatch",
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "api_summary_max_error",
+      "strict_error_count": 3,
+      "strict_errors": [
+        "summary.max_api_rel_error: numeric mismatch",
+        "Markdown does not match rendered evidence",
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "micro_ct_pidl_series",
+      "strict_error_count": 2,
+      "strict_errors": [
+        "micro_runs[0].ct_series_pidl[0]: numeric mismatch",
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "micro_force_step",
+      "strict_error_count": 2,
+      "strict_errors": [
+        "micro_runs[0] force steps are not 1..N",
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "micro_force_fy",
+      "strict_error_count": 1,
+      "strict_errors": [
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "micro_file_tail_mean",
+      "strict_error_count": 2,
+      "strict_errors": [
+        "micro_runs[0].solver.file_tail_mean: numeric mismatch",
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "micro_normalization_fx",
+      "strict_error_count": 2,
+      "strict_errors": [
+        "micro_runs[0].normalization.fx: numeric mismatch",
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "micro_summary_tail_error",
+      "strict_error_count": 1,
+      "strict_errors": [
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "micro_config_re",
+      "strict_error_count": 1,
+      "strict_errors": [
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "invalid_error_type",
+      "strict_error_count": 2,
+      "strict_errors": [
+        "invalid_inputs[0].error_type: value mismatch",
+        "evidence differs from the reviewed snapshot"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_error_count": 0
+    },
+    {
+      "name": "markdown_append",
+      "strict_error_count": 1,
+      "strict_errors": [
+        "Markdown does not match rendered evidence"
+      ],
+      "strict_rejected": true,
+      "target_accepted": true,
+      "target_check_rc": 0
+    }
+  ],
+  "numeric_edges": [
+    {
+      "inputs": {
+        "L": 1e+100,
+        "fx": 1e+200,
+        "r_over_l": 0.058343057176196034,
+        "rho0": 2.0,
+        "u_in": 1e+100
+      },
+      "name": "denominator_overflow_returns_zero",
+      "reference": {
+        "status": "accepted",
+        "value": {
+          "C_T_analytical": 3.16691359369695e-200,
+          "C_T_pidl": 2.7279157245950855e-200,
+          "area_analytic_lu2": 3.15764851302e+199,
+          "area_pidl_lu2": 3.6658023962541348e+199,
+          "dynamic_pressure": 1e+200
+        }
+      },
+      "reference_handled": true,
+      "target": {
+        "status": "accepted",
+        "value": {
+          "C_T_analytical": 0.0,
+          "C_T_pidl": 0.0,
+          "area_analytic_lu2": 3.15764851302e+199,
+          "area_pidl_lu2": 3.6658023962541343e+199,
+          "ct_normalization": "C_T = fx / (0.5 * rho0 * u_in^2 * S_lu2); S_lu2 is the selected wetted area in lattice units squared",
+          "dynamic_pressure": 1e+200
+        }
+      },
+      "target_defect": true
+    },
+    {
+      "inputs": {
+        "L": 1e-100,
+        "fx": 1e-200,
+        "r_over_l": 0.058343057176196034,
+        "rho0": 2.0,
+        "u_in": 1e-100
+      },
+      "name": "denominator_underflow_untyped",
+      "reference": {
+        "status": "accepted",
+        "value": {
+          "C_T_analytical": 3.1669135936969504e+200,
+          "C_T_pidl": 2.727915724595086e+200,
+          "area_analytic_lu2": 3.15764851302e-201,
+          "area_pidl_lu2": 3.665802396254134e-201,
+          "dynamic_pressure": 1e-200
+        }
+      },
+      "reference_handled": true,
+      "target": {
+        "error_type": "ZeroDivisionError",
+        "message": "float division by zero",
+        "status": "raised"
+      },
+      "target_defect": true
+    },
+    {
+      "inputs": {
+        "L": 40.0,
+        "fx": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r_over_l": 0.058343057176196034,
+        "rho0": 1.0,
+        "u_in": 0.06
+      },
+      "name": "huge_integer_untyped_overflow",
+      "reference": {
+        "error_type": "ValueError",
+        "message": "fx is outside the finite float range",
+        "status": "raised"
+      },
+      "reference_handled": true,
+      "target": {
+        "error_type": "OverflowError",
+        "message": "int too large to convert to float",
+        "status": "raised"
+      },
+      "target_defect": true
+    },
+    {
+      "inputs": {
+        "L": 40.0,
+        "fx": 1.0,
+        "r_over_l": 0.058343057176196034,
+        "rho0": 5e-324,
+        "u_in": 1e+162
+      },
+      "name": "dynamic_pressure_intermediate_underflow",
+      "reference": {
+        "status": "accepted",
+        "value": {
+          "C_T_analytical": 0.0008012380592422695,
+          "C_T_pidl": 0.0006901703618631131,
+          "area_analytic_lu2": 505.2237620832,
+          "area_pidl_lu2": 586.5283834006615,
+          "dynamic_pressure": 2.4703282292062325
+        }
+      },
+      "reference_handled": true,
+      "target": {
+        "error_type": "ValueError",
+        "message": "dynamic_pressure must be finite and positive",
+        "status": "raised"
+      },
+      "target_defect": true
+    }
+  ],
+  "prereg": {
+    "canonical_sha256": "4de8264f4dd5eff1f9ab01a55a74caf6f8bf5f2eeb320e76efebd7bc580306ea",
+    "object": {
+      "created_at": "2026-12-30T00:11:43.778324+00:00",
+      "distinguishing_experiment": "保持 X118 已校验字段不变，仅篡改未复算的 API 字段、piDL 序列、力史步号/尾均值或 Markdown；并用独立高精度代数构造 q 与面积各自有限但乘积上溢/下溢的输入。比较 X118.validate_evidence/API 与 X123 严格复算门。",
+      "falsification_condition": "若 X118 拒绝 >=11/12 证据变异，或 4 类边界均以 ValueError/TypeError 正确拒绝且无错误数值，则本假设证伪；若 24/24 常规 API 复算失败，则核心公式主张也证伪。",
+      "hypothesis": "X118 的动压公式在 24 个常规合法参数上正确，但其证据校验器只复算字段的子集，且有限正数的动态压力/面积乘积边界未 fail-closed；因此预声明的证据篡改与极端有限数输入会出现假通过或未类型化异常。",
+      "kind": "audit",
+      "lane": "X123",
+      "planned_runs": [
+        {
+          "kind": "exact commit snapshot and source-hash binding",
+          "remote": false,
+          "run_id": "x123_static_snapshot_v1"
+        },
+        {
+          "kind": "24-case deterministic API replay",
+          "remote": false,
+          "run_id": "x123_api_replay_v1"
+        },
+        {
+          "kind": "12 predeclared evidence mutations",
+          "remote": false,
+          "run_id": "x123_mutation_v1"
+        },
+        {
+          "kind": "4 finite-number boundary probes",
+          "remote": false,
+          "run_id": "x123_numeric_edges_v1"
+        },
+        {
+          "kind": "targeted pytest minimum 30",
+          "remote": false,
+          "run_id": "x123_pytest_v1"
+        }
+      ],
+      "predicted_magnitude": "24/24 API 行复算最大相对差 <=1e-12；18/18 原非法输入被拒绝；12 类预声明证据变异中 X118 假接受 >=8 类；4/4 有限数边界缺陷复现。",
+      "predicted_sign": "X118 对仅修改未校验字段的证据变异返回 accepted；对分母上溢返回 0，对分母下溢抛 ZeroDivisionError，对巨整数抛 OverflowError，对可表示的动压中间下溢误拒。X123 严格参考门全部拒绝或返回 typed error。",
+      "target": "X118",
+      "updates": []
+    }
+  },
+  "schema": "suboff-accuracy-x123-x118-adversarial-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "independence_limitation": "Implemented and executed by one agent; no second model or external reviewer has repeated it.",
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "summary": {
+    "max_api_decimal_rel_error": 2.3862287454544833e-16,
+    "n_api_cases": 24,
+    "n_api_passed": 24,
+    "n_invalid_cases": 18,
+    "n_invalid_rejected": 18,
+    "n_mutations": 12,
+    "n_numeric_defects": 4,
+    "n_numeric_edges": 4,
+    "n_reference_handled": 4,
+    "n_strict_rejections": 12,
+    "n_target_false_accepts": 12,
+    "strict_reference_pass": true,
+    "target_gate_pass": false
+  },
+  "target": {
+    "commit": "d0a9a6f404e0ceb54382b791ee5d40091c55be14",
+    "parent": "433f7fef32bbf6a6c86d2321fbbb3edf9f443295",
+    "snapshot_sha256": "f9194e500ca194397de95927510c4167d3896bfa8d0457b341cc3e6058ef6257",
+    "source_hashes": {
+      "docs/suboff_accuracy/X118_normalization_fix.json": "11ba904f8c087738b13be1283051bfe8b05c3ad35dfefb02898800d52bbc964c",
+      "docs/suboff_accuracy/X118_normalization_fix.md": "a73bcbf315fc9bde5b25b3823d89ac4ee66e991fc4504ebe222dffabef36035c",
+      "docs/suboff_accuracy/X118_prereg.json": "c5a070527ef31721b6f4100184cc40a19a2f533f26a8ccf627c2e0f8067112f4",
+      "docs/suboff_accuracy/X118_review.md": "541fc6d44a0cf73f9c80ab344c5b9869d5dbe46b7a089be2f2eb1f72eb358776",
+      "docs/suboff_accuracy/X118_verification.json": "dfdd4d57cf53fe79bb142da5b872095051123e1af95c4e9bb0bcc984f55e4b47",
+      "src/tensorlbm/suboff_fast_cpu.py": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+      "tools/suboff_accuracy/x10_reynolds_staircase.py": "bd77b2bac155c31caf6db1aefb387702e60477e8a2636e3490f32a53589bb8d1",
+      "tools/suboff_accuracy/x118_test_x10_normalization_fix.py": "638c9153768532088b273441ec76106a8167bf971b51821d828bf452ed7feb7f",
+      "tools/suboff_accuracy/x118_x10_normalization_fix.py": "13b85d6e83d8df50863cf7dd4b2e8d4036a32f960978644f7b55d9000f00c698",
+      "tools/suboff_accuracy/x59_stationarity_gate.py": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b",
+      "tools/suboff_accuracy/x86_stationarity_contract.py": "a5f40b8aef6cb0a65503d48e45d95763fba864bbf87b38b1a93030b73ab6cb15"
+    }
+  }
+}

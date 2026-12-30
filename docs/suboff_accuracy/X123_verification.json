@@ -1,0 +1,131 @@
+{
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "cmd": [
+        "/usr/bin/python3",
+        "-m",
+        "py_compile",
+        "tools/suboff_accuracy/x123_x118_adversarial_audit.py",
+        "tools/suboff_accuracy/x123_test_x118_adversarial_audit.py"
+      ],
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "wall_s": 0.07145744934678078
+    },
+    {
+      "cmd": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x123_test_x118_adversarial_audit.py"
+      ],
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "...................................................                      [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n51 passed, 1 warning in 1.35s\n",
+      "wall_s": 2.003268890082836
+    },
+    {
+      "cmd": [
+        "/usr/bin/python3",
+        "tools/suboff_accuracy/x123_x118_adversarial_audit.py",
+        "--selftest"
+      ],
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\"ok\": true, \"summary\": {\"max_api_decimal_rel_error\": 2.3862287454544833e-16, \"n_api_cases\": 24, \"n_api_passed\": 24, \"n_invalid_cases\": 18, \"n_invalid_rejected\": 18, \"n_mutations\": 12, \"n_numeric_defects\": 4, \"n_numeric_edges\": 4, \"n_reference_handled\": 4, \"n_strict_rejections\": 12, \"n_target_false_accepts\": 12, \"strict_reference_pass\": true, \"target_gate_pass\": false}}\n",
+      "wall_s": 0.4762790910899639
+    },
+    {
+      "cmd": [
+        "/usr/bin/python3",
+        "tools/suboff_accuracy/x123_x118_adversarial_audit.py",
+        "--check"
+      ],
+      "rc": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"errors\": [], \"gate_pass\": false, \"ok\": true, \"summary\": {\"max_api_decimal_rel_error\": 2.3862287454544833e-16, \"n_api_cases\": 24, \"n_api_passed\": 24, \"n_invalid_cases\": 18, \"n_invalid_rejected\": 18, \"n_mutations\": 12, \"n_numeric_defects\": 4, \"n_numeric_edges\": 4, \"n_reference_handled\": 4, \"n_strict_rejections\": 12, \"n_target_false_accepts\": 12, \"strict_reference_pass\": true, \"target_gate_pass\": false}}\n",
+      "wall_s": 0.48540348932147026
+    },
+    {
+      "cmd": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "wall_s": 0.03756678104400635
+    }
+  ],
+  "expected_check_rc": 1,
+  "file_sizes": {
+    "docs/suboff_accuracy/X123_prereg.json": 2096,
+    "docs/suboff_accuracy/X123_target_snapshot.json": 231650,
+    "docs/suboff_accuracy/X123_x118_adversarial_audit.json": 17610,
+    "docs/suboff_accuracy/X123_x118_adversarial_audit.md": 4228,
+    "tools/suboff_accuracy/x123_test_x118_adversarial_audit.py": 8218,
+    "tools/suboff_accuracy/x123_x118_adversarial_audit.py": 36895
+  },
+  "generated_utc": "2026-12-30T00:14:58.767197+00:00",
+  "post_commit": {
+    "check_expected": true,
+    "check_rc": 1,
+    "commit": "d013cb88c",
+    "git_diff_check_rc": 0,
+    "pytest": "51 passed, 0 failed, 0 skipped",
+    "pytest_rc": 0
+  },
+  "report": {
+    "payload_bytes": 142779,
+    "post_rc": 200,
+    "report_id": 39908
+  },
+  "schema": "suboff-accuracy-x123-verification/v1",
+  "self_site_scan": {
+    "rc": 0,
+    "result": "[]",
+    "stderr_tail": ""
+  },
+  "site_scans": [
+    {
+      "path": "docs/suboff_accuracy/X123_target_snapshot.json",
+      "rc": 0,
+      "result": "[]",
+      "stderr_tail": ""
+    },
+    {
+      "path": "docs/suboff_accuracy/X123_prereg.json",
+      "rc": 0,
+      "result": "[]",
+      "stderr_tail": ""
+    },
+    {
+      "path": "docs/suboff_accuracy/X123_x118_adversarial_audit.json",
+      "rc": 0,
+      "result": "[]",
+      "stderr_tail": ""
+    },
+    {
+      "path": "docs/suboff_accuracy/X123_x118_adversarial_audit.md",
+      "rc": 0,
+      "result": "[]",
+      "stderr_tail": ""
+    },
+    {
+      "path": "tools/suboff_accuracy/x123_x118_adversarial_audit.py",
+      "rc": 0,
+      "result": "[]",
+      "stderr_tail": ""
+    },
+    {
+      "path": "tools/suboff_accuracy/x123_test_x118_adversarial_audit.py",
+      "rc": 0,
+      "result": "[]",
+      "stderr_tail": ""
+    }
+  ]
+}
