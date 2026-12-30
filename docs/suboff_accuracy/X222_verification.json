@@ -1,0 +1,97 @@
+{
+  "audit_summary": {
+    "canonical_numeric_x222_accepted": true,
+    "cumulative_mutation_rejections": 80,
+    "cumulative_mutation_total": 80,
+    "identity_normalized_full_x222_accepted": true,
+    "independent_canonical_checks": {
+      "active_runs": 6,
+      "all_frozen_hashes_ok": true,
+      "bound_field_comparisons": 90,
+      "independent_snapshot_mismatches": 0,
+      "method": "raw snapshot rebuild plus separate type-tagged SHA-256 comparison",
+      "mismatches": [],
+      "top_level_key_set_mismatches": 0,
+      "x218_reported_independent_mismatches": 0,
+      "x218_self_comparison_aliased": true
+    },
+    "legal_control_total": 7,
+    "malformed_probe_total": 4,
+    "mutation_total": 12,
+    "prior_mutation_total": 68,
+    "x218_false_accepts": 12,
+    "x218_malformed_false_accepts": 4,
+    "x222_legal_control_accepts": 7,
+    "x222_malformed_rejections": 4,
+    "x222_mutation_rejections": 12,
+    "x222_prior_mutation_rejections": 68
+  },
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "field/grid-convergence replay",
+    "high-Re stair/BFL pair",
+    "experimental C_T accuracy and engineering acceptance",
+    "filesystem, concurrency, retry, permission, and rollback tests",
+    "full-repository test suite"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x222_x218_metadata_audit.py --check",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 -O tools/suboff_accuracy/x222_x218_metadata_audit.py --check",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 -m pytest -q tools/suboff_accuracy/x222_test_x218_metadata_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 83,
+      "skipped": 0,
+      "wall_s": 13.13,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 -m pytest -q tools/suboff_accuracy/x218_test_x212_snapshot_binding_audit.py tools/suboff_accuracy/x222_test_x218_metadata_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 155,
+      "skipped": 0,
+      "wall_s": 22.06,
+      "warnings": 1
+    },
+    {
+      "command": "git diff --check HEAD^ HEAD",
+      "exit_code": 0
+    }
+  ],
+  "disposition": "REQUEST_CHANGES to X218 before its strict gate is reused; X222 companion gate is pending independent review",
+  "generated_utc": "2026-12-30T17:53:37.277868+00:00",
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The audit is pilot-informed: exploratory probes preceded the frozen final matrix.",
+    "The identity-normalized control isolates gate behavior and is not a physical evidence repair.",
+    "No solver steps, field replay, remote jobs, high-Re pair, or experimental reference were used."
+  ],
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "wall_s": 5.867712549865246
+  },
+  "schema": "suboff-x222-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X222_prereg.json": [],
+    "docs/suboff_accuracy/X222_x218_metadata_audit.json": [],
+    "docs/suboff_accuracy/X222_x218_metadata_audit.md": [],
+    "tools/suboff_accuracy/x222_test_x218_metadata_audit.py": [],
+    "tools/suboff_accuracy/x222_x218_metadata_audit.py": []
+  },
+  "source_commit": "db27c9f070d99033e964d1163be483cd63ae7c93",
+  "status": "pending independent review"
+}
