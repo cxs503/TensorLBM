@@ -1,0 +1,66 @@
+{
+  "checks_not_run": [
+    "solver steps",
+    "remote compute",
+    "GPU",
+    "physical C_T",
+    "stationarity",
+    "grid convergence",
+    "filesystem TOCTOU stress",
+    "independent human review"
+  ],
+  "independence_limitations": [
+    "Same executor and shared context; no second-model review.",
+    "Static/module-boundary audit only; no solver field or physical C_T computation.",
+    "The injected subclasses demonstrate a contract bypass; production emission of such objects is not established."
+  ],
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x261_test_x254_container_contract_audit.py",
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 32,
+    "skipped": 0
+  },
+  "related_pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x254_test_x251_consistency_audit.py tools/suboff_accuracy/x251_test_x244_result_contract_audit.py",
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 88,
+    "skipped": 0
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x261-verification/v1",
+  "site_gate": {
+    "invocation": "site_gate.scan_strict(file_text)",
+    "results": {
+      "docs/suboff_accuracy/X261_prereg.json": [],
+      "docs/suboff_accuracy/X261_verification.json": [],
+      "docs/suboff_accuracy/X261_x254_container_contract_audit.json": [],
+      "docs/suboff_accuracy/X261_x254_container_contract_audit.md": [],
+      "tools/suboff_accuracy/x261_test_x254_container_contract_audit.py": [],
+      "tools/suboff_accuracy/x261_x254_container_contract_audit.py": []
+    }
+  },
+  "summary": {
+    "prediction_mismatch": 3,
+    "x254_contract_accept": 6,
+    "x254_final_crash": 0,
+    "x254_final_false_accept": 3,
+    "x261_contract_reject": 6,
+    "x261_final_crash": 0,
+    "x261_final_reject": 6,
+    "x261_legal_contract_accept": 6
+  },
+  "tool_check": {
+    "command": "python3 tools/suboff_accuracy/x261_x254_container_contract_audit.py --check",
+    "evidence_match": true,
+    "exit_code": 0,
+    "strict_gate_pass": true,
+    "target_gate_pass": false
+  }
+}

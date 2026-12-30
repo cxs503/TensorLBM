@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-30T21:35:03.464366+00:00",
+  "distinguishing_experiment": "固定真实 X244 归档快照，在外层 X240 或内层 X154 的 validate_strict 返回值注入三类容器子类（掩蔽 dict、假布尔 list、状态ful get dict）各两例；分别观察 X254._consistency_error、X254.strict_validate 与 X261.strict_validate 的最终 ok。合法控件覆盖真实模块、普通 dict 的成功/失败、零检查成功与允许额外键。",
+  "falsification_condition": "若 X254 最终假接受少于 6/6 或出现崩溃，或 X261 未拒绝 6/6、出现崩溃，或合法控件少于 6/6，则按实际结果证伪并报告，不修改预声明集合。",
+  "hypothesis": "X254 继承 X251 的 isinstance(dict/list) 类型检查，并在一致性校验与 X244 最终消费之间多次读取结果；dict 子类可掩蔽 errors 的 __getitem__，list 子类可伪造 False 布尔值，使非法 ok=True+errors 非空结果通过 X254 一致性检查并被最终门假接受。精确 dict/list 类型门将拒绝全部 6/6 预声明子类变异并接受 6/6 合法控件。",
+  "kind": "audit",
+  "lane": "X261",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x261_x254_container_contract_audit.py --write",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x261_test_x254_container_contract_audit.py",
+    "python3 tools/suboff_accuracy/x261_x254_container_contract_audit.py --check"
+  ],
+  "predicted_magnitude": {
+    "legal_controls": 6,
+    "n_mutations": 6,
+    "x254_contract_accept": 6,
+    "x254_final_crash": 0,
+    "x254_final_false_accept": 6,
+    "x261_crash": 0,
+    "x261_reject": 6
+  },
+  "predicted_sign": "X254 对 6 类动态容器子类均正向假接受；X261 对 6 类均负向拒绝；合法普通容器结果保持原行为。",
+  "target": "X254 ConsistentModuleProxy/_consistency_error exact result-container contract",
+  "updates": [
+    {
+      "created_at": "2026-12-30T21:37:06.769692+00:00",
+      "observed": {
+        "focused_pytest_passed": 32,
+        "node_hours": 0.0,
+        "prediction_mismatch": 3,
+        "remote_jobs": 0,
+        "solver_steps": 0,
+        "x254_contract_accept": 6,
+        "x254_final_correct_reject": 3,
+        "x254_final_crash": 0,
+        "x254_final_false_accept": 3,
+        "x261_contract_reject": 6,
+        "x261_final_crash": 0,
+        "x261_final_reject": 6,
+        "x261_legal_contract_accept": 6
+      },
+      "update": "Preregistered 6/6 final-false-accept prediction falsified without changing the mutation set: X254 accepted all 6/6 at the consistency-contract level, but only the 3/6 outer-boundary cases false-accepted finally; X240 correctly rejected the 3/6 inner-boundary cases by propagating their non-empty errors. X261 rejected 6/6 at contract and final levels with 0 crashes and accepted 6/6 legal controls."
+    }
+  ]
+}
