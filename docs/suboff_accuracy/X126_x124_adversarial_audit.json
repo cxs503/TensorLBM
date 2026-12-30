@@ -1,0 +1,4817 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "future stationarity after extension",
+    "independent human review"
+  ],
+  "disposition": "request_changes_to_X124_evidence_and_numeric_contract",
+  "evidence_mutations": {
+    "cases": [
+      {
+        "class": "bool_int_type_confusion",
+        "description": "dense_history true -> 1",
+        "expected_target_accept": true,
+        "id": "M01",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON is not canonically equal to fresh X124 recomputation"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "bool_int_type_confusion",
+        "description": "physical_valid false -> 0",
+        "expected_target_accept": true,
+        "id": "M02",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON is not canonically equal to fresh X124 recomputation"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "bool_int_type_confusion",
+        "description": "ct_evidence_eligible false -> 0",
+        "expected_target_accept": true,
+        "id": "M03",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON is not canonically equal to fresh X124 recomputation"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "bool_int_type_confusion",
+        "description": "summary n_stationary 0 -> false",
+        "expected_target_accept": true,
+        "id": "M04",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON is not canonically equal to fresh X124 recomputation"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "bool_int_type_confusion",
+        "description": "physical_C_T_claim false -> 0",
+        "expected_target_accept": true,
+        "id": "M05",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON is not canonically equal to fresh X124 recomputation"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "ignored_verification",
+        "description": "verification pytest passed 39 -> 0",
+        "expected_target_accept": true,
+        "id": "M06",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification pytest passed count is invalid"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "ignored_verification",
+        "description": "verification site-gate result [] -> [forbidden]",
+        "expected_target_accept": true,
+        "id": "M07",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification site-gate coverage or result mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "ignored_verification",
+        "description": "verification independent recomputation true -> false",
+        "expected_target_accept": true,
+        "id": "M08",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification independent-recomputation mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "ignored_verification",
+        "description": "verification summary run count 28 -> 27",
+        "expected_target_accept": true,
+        "id": "M09",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification summary mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "ignored_verification",
+        "description": "verification tool-check exit_code 0 -> 1",
+        "expected_target_accept": true,
+        "id": "M10",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification tool-check mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "markdown_tamper",
+        "description": "append Markdown tamper marker",
+        "expected_target_accept": false,
+        "id": "M11",
+        "strict_accepted": false,
+        "strict_errors": [
+          "Markdown is not equal to fresh rendering"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": "{\"json_match\": true, \"markdown_match\": false, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "numeric_tamper",
+        "description": "summary min_additional_steps 3000 -> 3001",
+        "expected_target_accept": false,
+        "id": "M12",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON is not canonically equal to fresh X124 recomputation"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": "{\"json_match\": false, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "provenance_tamper",
+        "description": "replace one source SHA-256 with zeros",
+        "expected_target_accept": false,
+        "id": "M13",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON is not canonically equal to fresh X124 recomputation"
+        ],
+        "target_accepted": false,
+        "target_false_accept": false,
+        "target_output": "{\"json_match\": false, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      },
+      {
+        "class": "duplicate_json_key",
+        "description": "duplicate the schema key with the same value",
+        "expected_target_accept": true,
+        "id": "M14",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON parse failed: ValueError"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": "{\"json_match\": true, \"markdown_match\": true, \"summary\": {\"max_additional_steps\": 249360, \"max_x49_relative_difference\": 0.0, \"min_additional_steps\": 3000, \"n_amr_ftt_corrections\": 14, \"n_benchmark_histories_with_nonpositive_ct\": 4, \"n_ct_evidence_eligible\": 0, \"n_dense_histories\": 8, \"n_real_archive_pointers\": 28, \"n_sail_ftt_corrections\": 3, \"n_sparse_histories\": 14, \"n_stationary\": 0, \"n_structural_preconditions_failed\": 28, \"n_summary_only_records\": 6, \"n_synthetic_X54_cases_excluded\": 13, \"n_unique_run_units\": 28, \"n_withheld_non_dense\": 14, \"n_x116_status_corrections\": 4}}"
+      }
+    ],
+    "n_predeclared": 14,
+    "n_strict_rejections": 14,
+    "n_target_false_accepts": 11
+  },
+  "findings": [
+    {
+      "evidence": {
+        "mechanism": "Python equality treats True == 1 and False == 0",
+        "mutations": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05"
+        ]
+      },
+      "id": "X126-F1",
+      "remediation": "Compare canonical typed JSON, not Python object equality.",
+      "severity": "high_blocking",
+      "title": "X124 evidence equality accepts boolean/integer type confusion"
+    },
+    {
+      "evidence": {
+        "mechanism": "check_evidence reads only the main JSON and Markdown",
+        "mutations": [
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ]
+      },
+      "id": "X126-F2",
+      "remediation": "Validate verification schema, summary, test counts, site-gate coverage, and recomputation flags.",
+      "severity": "high_blocking",
+      "title": "X124 --check ignores the verification artifact"
+    },
+    {
+      "evidence": {
+        "mechanism": "json.loads keeps the last duplicate value",
+        "mutations": [
+          "M14"
+        ]
+      },
+      "id": "X126-F3",
+      "remediation": "Reject duplicate keys with object_pairs_hook before canonical comparison.",
+      "severity": "medium",
+      "title": "X124 --check accepts duplicate JSON keys"
+    },
+    {
+      "evidence": {
+        "mechanism": "fixed 1e-12 subtraction before ceil can violate warmup, block, or window constraints",
+        "mutations": [
+          "N01",
+          "N02",
+          "N03"
+        ]
+      },
+      "id": "X126-F4",
+      "remediation": "Use exact Decimal ceiling without a downward tolerance and assert all three constraints.",
+      "severity": "high_blocking",
+      "title": "X124 extension planner undercounts protocol steps at finite boundaries"
+    },
+    {
+      "evidence": {
+        "mechanism": "unbounded int/float intermediates escape the ValueError contract",
+        "mutations": [
+          "N04",
+          "N05",
+          "N06",
+          "N07",
+          "N08"
+        ]
+      },
+      "id": "X126-F5",
+      "remediation": "Bound step counts and required work before arithmetic; raise typed ValueError.",
+      "severity": "medium",
+      "title": "X124 extension planner leaks OverflowError for unbounded numeric inputs"
+    }
+  ],
+  "independence_limitations": [
+    "The same executor performed the review; no second model or human repeated it.",
+    "The X124 payload is the comparison target, but all 28 FTT/classification/extension rows are rebuilt from raw metadata.",
+    "The frozen X59 statistical gate is not reimplemented; structural failure is sufficient for every current archived row."
+  ],
+  "independent_reconstruction": {
+    "all_run_ids_match": true,
+    "comparisons": [
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 1.2500000000024998e-16,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 1.1111111111133336e-16,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 8.888888888911111e-17,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A1-G0"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 1.2500000000024998e-16,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 1.1111111111133336e-16,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 8.888888888911111e-17,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A3"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 1.2500000000024998e-16,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 1.1111111111133336e-16,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 8.888888888911111e-17,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "S0-A5"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.56e-17,
+        "run_unit_id": "amr_arm:matched_re120_u0.050"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.666666666657143e-17,
+        "run_unit_id": "amr_arm:matched_re120_u0.060"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 9.374999999968751e-17,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 1.3714285714239998e-16,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 4.571428571400001e-17,
+        "run_unit_id": "amr_arm:matched_re120_u0.070"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.56e-17,
+        "run_unit_id": "amr_arm:matched_u_0.050"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 5.208333333328125e-17,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 4.043956043942858e-17,
+        "run_unit_id": "amr_arm:matched_u_0.065"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 1.2e-16,
+        "run_unit_id": "amr_arm:matched_u_0.080"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.56e-17,
+        "run_unit_id": "amr_arm:replay_tau_0.50036"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.56e-17,
+        "run_unit_id": "amr_arm:replay_tau_1.00000"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.56e-17,
+        "run_unit_id": "amr_arm:replay_tau_1.50000"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.56e-17,
+        "run_unit_id": "amr_arm:replay_tau_4.00000"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 6.4e-17,
+        "run_unit_id": "amr_resladder:L128"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.6666666666857143e-17,
+        "run_unit_id": "amr_resladder:L160"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 2.56e-17,
+        "run_unit_id": "amr_resladder:L64"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 7.999999999992e-17,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 6.4e-17,
+        "run_unit_id": "amr_resladder:L96"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 2.08000000000386e-17,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 2.276000000004852e-17,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 8.000000000003999e-17,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "re1000:L80:mix50"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 1.0352941176480001e-16,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 6.399999999993601e-17,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 4.0000000000200004e-17,
+        "run_unit_id": "sail_e2:L112:mix50"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 1.113043478261426e-16,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 1.2800000000006398e-16,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 4.0000000000200004e-17,
+        "run_unit_id": "sail_e2:L128:mix50"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 1.1636363636352e-16,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 6.399999999993601e-17,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "x116_comparison.reported_over_correct_ratio",
+        "relative_difference": 4.0000000000200004e-17,
+        "run_unit_id": "sail_e2:L96:mix50"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:C"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "tau_ladder_L16:E"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 9.999999999990001e-17,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_rest"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 9.999999999990001e-17,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L12_uniform"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_rest"
+      },
+      {
+        "field": "total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "sample_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "sample_interval",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "n_samples_available",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "dense_history",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "physical_valid",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "nonpositive_samples",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "flow_through_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "total_flow_passes",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "warmup_ftt",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "sample_fraction",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "potential_complete_ftt_blocks",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "failed_structural_checks",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "structural_preconditions_met",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "stationarity_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "evidence_status",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "ct_evidence_eligible",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "extension_plan.target_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "extension_plan.target_post_warmup_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "extension_plan.target_total_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      },
+      {
+        "field": "extension_plan.min_additional_steps",
+        "relative_difference": 0.0,
+        "run_unit_id": "x48:L20_uniform"
+      }
+    ],
+    "max_relative_difference": 1.3714285714239998e-16,
+    "n_fields_compared": 633,
+    "n_runs": 28,
+    "runs": [
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": true,
+        "evidence_status": "DENSE_INVALID_PHYSICAL",
+        "extension_plan": {
+          "min_additional_steps": 8800,
+          "target_complete_ftt_blocks": "8.00",
+          "target_post_warmup_steps": 8000,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 10000,
+          "target_warmup_ftt": "2.00",
+          "target_warmup_steps": 2000
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "BENCHMARK_DENSE",
+        "flow_through_steps": "1.0E+3",
+        "n_samples_available": 1200,
+        "nonpositive_samples": 300,
+        "physical_valid": false,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "S0-A1-G0",
+        "sample_fraction": "0.5",
+        "sample_interval": 1,
+        "sample_steps": 600,
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "1.20",
+        "total_steps": 1200,
+        "warmup_ftt": "0.60",
+        "warmup_steps": 600
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": true,
+        "evidence_status": "DENSE_INVALID_PHYSICAL",
+        "extension_plan": {
+          "min_additional_steps": 12134,
+          "target_complete_ftt_blocks": "8.000250000000000000000000002",
+          "target_post_warmup_steps": 10667,
+          "target_sample_fraction": "0.7999850007499625018749062547",
+          "target_total_steps": 13334,
+          "target_warmup_ftt": "2.000250000000000000000000001",
+          "target_warmup_steps": 2667
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "BENCHMARK_DENSE",
+        "flow_through_steps": "1333.333333333333333333333333",
+        "n_samples_available": 1200,
+        "nonpositive_samples": 260,
+        "physical_valid": false,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "S0-A1",
+        "sample_fraction": "0.5",
+        "sample_interval": 1,
+        "sample_steps": 600,
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.9000000000000000000000000002",
+        "total_steps": 1200,
+        "warmup_ftt": "0.4500000000000000000000000001",
+        "warmup_steps": 600
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": true,
+        "evidence_status": "DENSE_INVALID_PHYSICAL",
+        "extension_plan": {
+          "min_additional_steps": 12134,
+          "target_complete_ftt_blocks": "8.000250000000000000000000002",
+          "target_post_warmup_steps": 10667,
+          "target_sample_fraction": "0.7999850007499625018749062547",
+          "target_total_steps": 13334,
+          "target_warmup_ftt": "2.000250000000000000000000001",
+          "target_warmup_steps": 2667
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "BENCHMARK_DENSE",
+        "flow_through_steps": "1333.333333333333333333333333",
+        "n_samples_available": 1200,
+        "nonpositive_samples": 231,
+        "physical_valid": false,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "S0-A3",
+        "sample_fraction": "0.5",
+        "sample_interval": 1,
+        "sample_steps": 600,
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.9000000000000000000000000002",
+        "total_steps": 1200,
+        "warmup_ftt": "0.4500000000000000000000000001",
+        "warmup_steps": 600
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": true,
+        "evidence_status": "DENSE_INVALID_PHYSICAL",
+        "extension_plan": {
+          "min_additional_steps": 12134,
+          "target_complete_ftt_blocks": "8.000250000000000000000000002",
+          "target_post_warmup_steps": 10667,
+          "target_sample_fraction": "0.7999850007499625018749062547",
+          "target_total_steps": 13334,
+          "target_warmup_ftt": "2.000250000000000000000000001",
+          "target_warmup_steps": 2667
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "BENCHMARK_DENSE",
+        "flow_through_steps": "1333.333333333333333333333333",
+        "n_samples_available": 1200,
+        "nonpositive_samples": 134,
+        "physical_valid": false,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "S0-A5",
+        "sample_fraction": "0.5",
+        "sample_interval": 1,
+        "sample_steps": 600,
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.9000000000000000000000000002",
+        "total_steps": 1200,
+        "warmup_ftt": "0.4500000000000000000000000001",
+        "warmup_steps": 600
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": true,
+        "evidence_status": "DENSE_DIAGNOSTIC_NON_ANCHOR",
+        "extension_plan": {
+          "min_additional_steps": 11960,
+          "target_complete_ftt_blocks": "8.00",
+          "target_post_warmup_steps": 9600,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 12000,
+          "target_warmup_ftt": "2.00",
+          "target_warmup_steps": 2400
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "X48_MICRO_DENSE",
+        "flow_through_steps": "1.2E+3",
+        "n_samples_available": 40,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "x48:L12_uniform",
+        "sample_fraction": "1",
+        "sample_interval": 1,
+        "sample_steps": 40,
+        "source_path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.03333333333333333333333333333",
+        "total_steps": 40,
+        "warmup_ftt": "0.00",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": true,
+        "evidence_status": "DENSE_DIAGNOSTIC_NON_ANCHOR",
+        "extension_plan": {
+          "min_additional_steps": 11960,
+          "target_complete_ftt_blocks": "8.00",
+          "target_post_warmup_steps": 9600,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 12000,
+          "target_warmup_ftt": "2.00",
+          "target_warmup_steps": 2400
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "X48_MICRO_DENSE",
+        "flow_through_steps": "1.2E+3",
+        "n_samples_available": 40,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "x48:L12_rest",
+        "sample_fraction": "1",
+        "sample_interval": 1,
+        "sample_steps": 40,
+        "source_path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.03333333333333333333333333333",
+        "total_steps": 40,
+        "warmup_ftt": "0.00",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": true,
+        "evidence_status": "DENSE_DIAGNOSTIC_NON_ANCHOR",
+        "extension_plan": {
+          "min_additional_steps": 19960,
+          "target_complete_ftt_blocks": "8.00",
+          "target_post_warmup_steps": 16000,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 20000,
+          "target_warmup_ftt": "2.00",
+          "target_warmup_steps": 4000
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "X48_MICRO_DENSE",
+        "flow_through_steps": "2.0E+3",
+        "n_samples_available": 40,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "x48:L20_uniform",
+        "sample_fraction": "1",
+        "sample_interval": 1,
+        "sample_steps": 40,
+        "source_path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.02",
+        "total_steps": 40,
+        "warmup_ftt": "0.00",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": true,
+        "evidence_status": "DENSE_DIAGNOSTIC_NON_ANCHOR",
+        "extension_plan": {
+          "min_additional_steps": 19960,
+          "target_complete_ftt_blocks": "8.00",
+          "target_post_warmup_steps": 16000,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 20000,
+          "target_warmup_ftt": "2.00",
+          "target_warmup_steps": 4000
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "X48_MICRO_DENSE",
+        "flow_through_steps": "2.0E+3",
+        "n_samples_available": 40,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "x48:L20_rest",
+        "sample_fraction": "1",
+        "sample_interval": 1,
+        "sample_steps": 40,
+        "source_path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.02",
+        "total_steps": 40,
+        "warmup_ftt": "0.00",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 18900,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 15360,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 19200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 3840
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1.92E+3",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.4999999999999999104000000",
+        "run_unit_id": "amr_arm:matched_re120_u0.050",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.15625",
+        "total_steps": 300,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 15700,
+          "target_complete_ftt_blocks": "8.00",
+          "target_post_warmup_steps": 12800,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 16000,
+          "target_warmup_ftt": "2.00",
+          "target_warmup_steps": 3200
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1.6E+3",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.500000000000000093333333333",
+        "run_unit_id": "amr_arm:matched_re120_u0.060",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.1875",
+        "total_steps": 300,
+        "warmup_ftt": "0.00",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 13415,
+          "target_complete_ftt_blocks": "8.000416666666666666666666669",
+          "target_post_warmup_steps": 10972,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 13715,
+          "target_warmup_ftt": "2.000104166666666666666666667",
+          "target_warmup_steps": 2743
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1371.428571428571428571428571",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.499999999999999440000000001",
+        "run_unit_id": "amr_arm:matched_re120_u0.070",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.2187500000000000000000000001",
+        "total_steps": 300,
+        "warmup_ftt": "0E+24",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 18900,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 15360,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 19200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 3840
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1.92E+3",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.4999999999999999104000000",
+        "run_unit_id": "amr_arm:matched_u_0.050",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.15625",
+        "total_steps": 300,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 14470,
+          "target_complete_ftt_blocks": "8.000416666666666666666666666",
+          "target_post_warmup_steps": 11816,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 14770,
+          "target_warmup_ftt": "2.000104166666666666666666667",
+          "target_warmup_steps": 2954
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1476.923076923076923076923077",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.499999999999999741538461538",
+        "run_unit_id": "amr_arm:matched_u_0.065",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.2031250000000000000000000000",
+        "total_steps": 300,
+        "warmup_ftt": "0E+24",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 11700,
+          "target_complete_ftt_blocks": "8.00",
+          "target_post_warmup_steps": 9600,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 12000,
+          "target_warmup_ftt": "2.00",
+          "target_warmup_steps": 2400
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1.2E+3",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.50000000000000042000000000",
+        "run_unit_id": "amr_arm:matched_u_0.080",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.25",
+        "total_steps": 300,
+        "warmup_ftt": "0.00",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 18900,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 15360,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 19200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 3840
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1.92E+3",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.4999999999999999104000000",
+        "run_unit_id": "amr_arm:replay_tau_0.50036",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.15625",
+        "total_steps": 300,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 18900,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 15360,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 19200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 3840
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1.92E+3",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.4999999999999999104000000",
+        "run_unit_id": "amr_arm:replay_tau_1.00000",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.15625",
+        "total_steps": 300,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 18900,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 15360,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 19200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 3840
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1.92E+3",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.4999999999999999104000000",
+        "run_unit_id": "amr_arm:replay_tau_1.50000",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.15625",
+        "total_steps": 300,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 18900,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 15360,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 19200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 3840
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_ARM",
+        "flow_through_steps": "1.92E+3",
+        "n_samples_available": 3,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.4999999999999999104000000",
+        "run_unit_id": "amr_arm:replay_tau_4.00000",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 300,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.15625",
+        "total_steps": 300,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 24400,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 20480,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 25600,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 5120
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_RESLADDER",
+        "flow_through_steps": "2.56E+3",
+        "n_samples_available": 12,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.5000000000000002240000000",
+        "run_unit_id": "amr_resladder:L128",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 1200,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.46875",
+        "total_steps": 1200,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 30800,
+          "target_complete_ftt_blocks": "8.00",
+          "target_post_warmup_steps": 25600,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 32000,
+          "target_warmup_ftt": "2.00",
+          "target_warmup_steps": 6400
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_RESLADDER",
+        "flow_through_steps": "3.2E+3",
+        "n_samples_available": 12,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.500000000000000093333333334",
+        "run_unit_id": "amr_resladder:L160",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 1200,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.375",
+        "total_steps": 1200,
+        "warmup_ftt": "0.00",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 12600,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 10240,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 12800,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 2560
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_RESLADDER",
+        "flow_through_steps": "1.28E+3",
+        "n_samples_available": 2,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.4999999999999999104000000",
+        "run_unit_id": "amr_resladder:L64",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 200,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.15625",
+        "total_steps": 200,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SPARSE_CT_HISTORY",
+        "extension_plan": {
+          "min_additional_steps": 18400,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 15360,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 19200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 3840
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "AMR_RESLADDER",
+        "flow_through_steps": "1.92E+3",
+        "n_samples_available": 8,
+        "nonpositive_samples": 0,
+        "physical_valid": true,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "3.5000000000000002240000000",
+        "run_unit_id": "amr_resladder:L96",
+        "sample_fraction": "1",
+        "sample_interval": 100,
+        "sample_steps": 800,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json",
+        "stationarity_status": "WITHHELD_NON_DENSE",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.4166666666666666666666666667",
+        "total_steps": 800,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SUMMARY_ONLY",
+        "extension_plan": {
+          "min_additional_steps": 249360,
+          "target_complete_ftt_blocks": "8",
+          "target_post_warmup_steps": 209088,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 261360,
+          "target_warmup_ftt": "2",
+          "target_warmup_steps": 52272
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "RE1000_BARE",
+        "flow_through_steps": "26136.00000000000000000000000",
+        "n_samples_available": 0,
+        "nonpositive_samples": null,
+        "physical_valid": null,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "re1000:L80:mix50",
+        "sample_fraction": "0.8333333333333333333333333333",
+        "sample_interval": 10,
+        "sample_steps": 10000,
+        "source_path": "benchmarks/verified/suboff_re1000/result.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.4591368227731864095500459137",
+        "total_steps": 12000,
+        "warmup_ftt": "0.07652280379553106825834098561",
+        "warmup_steps": 2000
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SUMMARY_ONLY",
+        "extension_plan": {
+          "min_additional_steps": 117600,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 107520,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 134400,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 26880
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "SAIL_E2_ARCHIVE",
+        "flow_through_steps": "1.344E+4",
+        "n_samples_available": 0,
+        "nonpositive_samples": null,
+        "physical_valid": null,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "0.1666666666666666666666666667",
+        "run_unit_id": "sail_e2:L112:mix50",
+        "sample_fraction": "0.5952380952380952380952380952",
+        "sample_interval": 10,
+        "sample_steps": 10000,
+        "source_path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "1.25",
+        "total_steps": 16800,
+        "warmup_ftt": "0.5059523809523809523809523810",
+        "warmup_steps": 6800
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SUMMARY_ONLY",
+        "extension_plan": {
+          "min_additional_steps": 134400,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 122880,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 153600,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 30720
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "SAIL_E2_ARCHIVE",
+        "flow_through_steps": "1.536E+4",
+        "n_samples_available": 0,
+        "nonpositive_samples": null,
+        "physical_valid": null,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "0.1666666666666666666666666667",
+        "run_unit_id": "sail_e2:L128:mix50",
+        "sample_fraction": "0.5208333333333333333333333333",
+        "sample_interval": 10,
+        "sample_steps": 10000,
+        "source_path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "1.25",
+        "total_steps": 19200,
+        "warmup_ftt": "0.5989583333333333333333333333",
+        "warmup_steps": 9200
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SUMMARY_ONLY",
+        "extension_plan": {
+          "min_additional_steps": 100800,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 92160,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 115200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 23040
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "SAIL_E2_ARCHIVE",
+        "flow_through_steps": "1.152E+4",
+        "n_samples_available": 0,
+        "nonpositive_samples": null,
+        "physical_valid": null,
+        "potential_complete_ftt_blocks": 0,
+        "reported_over_correct_ratio": "0.1666666666666666666666666667",
+        "run_unit_id": "sail_e2:L96:mix50",
+        "sample_fraction": "0.6944444444444444444444444444",
+        "sample_interval": 10,
+        "sample_steps": 10000,
+        "source_path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "1.25",
+        "total_steps": 14400,
+        "warmup_ftt": "0.3819444444444444444444444444",
+        "warmup_steps": 4400
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SUMMARY_ONLY",
+        "extension_plan": {
+          "min_additional_steps": 3000,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 2560,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 3200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 640
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "TAU_LADDER_L16",
+        "flow_through_steps": "3.2E+2",
+        "n_samples_available": 0,
+        "nonpositive_samples": null,
+        "physical_valid": null,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "tau_ladder_L16:C",
+        "sample_fraction": "1",
+        "sample_interval": null,
+        "sample_steps": 200,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_C/result_L16.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.625",
+        "total_steps": 200,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      },
+      {
+        "ct_evidence_eligible": false,
+        "dense_history": false,
+        "evidence_status": "SUMMARY_ONLY",
+        "extension_plan": {
+          "min_additional_steps": 3000,
+          "target_complete_ftt_blocks": "8.0",
+          "target_post_warmup_steps": 2560,
+          "target_sample_fraction": "0.8",
+          "target_total_steps": 3200,
+          "target_warmup_ftt": "2.0",
+          "target_warmup_steps": 640
+        },
+        "failed_structural_checks": [
+          "warmup_lt_2_ftt",
+          "fewer_than_8_complete_ftt_blocks",
+          "total_flow_passes_lt_10"
+        ],
+        "family": "TAU_LADDER_L16",
+        "flow_through_steps": "3.2E+2",
+        "n_samples_available": 0,
+        "nonpositive_samples": null,
+        "physical_valid": null,
+        "potential_complete_ftt_blocks": 0,
+        "run_unit_id": "tau_ladder_L16:E",
+        "sample_fraction": "1",
+        "sample_interval": null,
+        "sample_steps": 200,
+        "source_path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_E/result_L16.json",
+        "stationarity_status": "未定常",
+        "structural_preconditions_met": false,
+        "total_flow_passes": "0.625",
+        "total_steps": 200,
+        "warmup_ftt": "0.0",
+        "warmup_steps": 0
+      }
+    ]
+  },
+  "numeric_contract": {
+    "cases": [
+      {
+        "defect": true,
+        "description": "FTT just above one step",
+        "expected_defect": true,
+        "id": "N01",
+        "kwargs": {
+          "flow_through_steps": 1.00000000000005,
+          "total_steps": 7,
+          "warmup_steps": 0
+        },
+        "strict_error": null,
+        "strict_plan": {
+          "min_additional_steps": 5,
+          "target_complete_ftt_blocks": "8.999999999999550000000000022",
+          "target_post_warmup_steps": 9,
+          "target_sample_fraction": "0.75",
+          "target_total_steps": 12,
+          "target_warmup_ftt": "2.999999999999850000000000007",
+          "target_warmup_steps": 3
+        },
+        "target_error": null,
+        "target_plan": {
+          "additional_post_warmup_steps": 3,
+          "additional_warmup_steps": 0,
+          "existing_total_steps": 7,
+          "existing_warmup_steps": 0,
+          "flow_through_steps": 1.00000000000005,
+          "min_additional_steps": 3,
+          "reusable_post_warmup_steps_if_dense": 5,
+          "statistical_success_guaranteed": false,
+          "target_complete_ftt_blocks": 7.9999999999996,
+          "target_post_warmup_steps": 8,
+          "target_sample_fraction": 0.8,
+          "target_total_steps": 10,
+          "target_warmup_ftt": 1.9999999999999,
+          "target_warmup_steps": 2
+        },
+        "target_violations": [
+          "target_warmup_ftt_below_minimum",
+          "target_complete_ftt_blocks_below_minimum"
+        ]
+      },
+      {
+        "defect": true,
+        "description": "FTT just above two steps",
+        "expected_defect": true,
+        "id": "N02",
+        "kwargs": {
+          "flow_through_steps": 2.00000000000005,
+          "total_steps": 7,
+          "warmup_steps": 0
+        },
+        "strict_error": null,
+        "strict_plan": {
+          "min_additional_steps": 15,
+          "target_complete_ftt_blocks": "8.499999999999787500000000005",
+          "target_post_warmup_steps": 17,
+          "target_sample_fraction": "0.7727272727272727272727272727",
+          "target_total_steps": 22,
+          "target_warmup_ftt": "2.499999999999937500000000002",
+          "target_warmup_steps": 5
+        },
+        "target_error": null,
+        "target_plan": {
+          "additional_post_warmup_steps": 13,
+          "additional_warmup_steps": 0,
+          "existing_total_steps": 7,
+          "existing_warmup_steps": 0,
+          "flow_through_steps": 2.00000000000005,
+          "min_additional_steps": 13,
+          "reusable_post_warmup_steps_if_dense": 3,
+          "statistical_success_guaranteed": false,
+          "target_complete_ftt_blocks": 7.999999999999799,
+          "target_post_warmup_steps": 16,
+          "target_sample_fraction": 0.8,
+          "target_total_steps": 20,
+          "target_warmup_ftt": 1.9999999999999498,
+          "target_warmup_steps": 4
+        },
+        "target_violations": [
+          "target_warmup_ftt_below_minimum",
+          "target_complete_ftt_blocks_below_minimum"
+        ]
+      },
+      {
+        "defect": true,
+        "description": "window fraction just above 0.2",
+        "expected_defect": true,
+        "id": "N03",
+        "kwargs": {
+          "flow_through_steps": 10.0,
+          "min_window_fraction": 0.2000000000000005,
+          "total_steps": 440,
+          "warmup_steps": 400
+        },
+        "strict_error": null,
+        "strict_plan": {
+          "min_additional_steps": 61,
+          "target_complete_ftt_blocks": "10.1",
+          "target_post_warmup_steps": 101,
+          "target_sample_fraction": "0.2015968063872255489021956088",
+          "target_total_steps": 501,
+          "target_warmup_ftt": "4E+1",
+          "target_warmup_steps": 400
+        },
+        "target_error": null,
+        "target_plan": {
+          "additional_post_warmup_steps": 60,
+          "additional_warmup_steps": 0,
+          "existing_total_steps": 440,
+          "existing_warmup_steps": 400,
+          "flow_through_steps": 10.0,
+          "min_additional_steps": 60,
+          "reusable_post_warmup_steps_if_dense": 40,
+          "statistical_success_guaranteed": false,
+          "target_complete_ftt_blocks": 10.0,
+          "target_post_warmup_steps": 100,
+          "target_sample_fraction": 0.2,
+          "target_total_steps": 500,
+          "target_warmup_ftt": 40.0,
+          "target_warmup_steps": 400
+        },
+        "target_violations": [
+          "target_sample_fraction_below_minimum"
+        ]
+      },
+      {
+        "defect": true,
+        "description": "huge total step count",
+        "expected_defect": true,
+        "id": "N04",
+        "kwargs": {
+          "flow_through_steps": 10.0,
+          "total_steps": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "warmup_steps": 0
+        },
+        "strict_error": "ValueError",
+        "strict_plan": null,
+        "target_error": "OverflowError",
+        "target_plan": null,
+        "target_violations": []
+      },
+      {
+        "defect": true,
+        "description": "finite FTT times finite warmup overflows",
+        "expected_defect": true,
+        "id": "N05",
+        "kwargs": {
+          "flow_through_steps": 1e+308,
+          "min_warmup_ftt": 1e+308,
+          "total_steps": 100,
+          "warmup_steps": 0
+        },
+        "strict_error": "ValueError",
+        "strict_plan": null,
+        "target_error": "OverflowError",
+        "target_plan": null,
+        "target_violations": []
+      },
+      {
+        "defect": true,
+        "description": "huge block count",
+        "expected_defect": true,
+        "id": "N06",
+        "kwargs": {
+          "flow_through_steps": 10.0,
+          "min_blocks": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "total_steps": 100,
+          "warmup_steps": 0
+        },
+        "strict_error": "ValueError",
+        "strict_plan": null,
+        "target_error": "OverflowError",
+        "target_plan": null,
+        "target_violations": []
+      },
+      {
+        "defect": true,
+        "description": "huge integer FTT",
+        "expected_defect": true,
+        "id": "N07",
+        "kwargs": {
+          "flow_through_steps": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "total_steps": 100,
+          "warmup_steps": 0
+        },
+        "strict_error": "ValueError",
+        "strict_plan": null,
+        "target_error": "OverflowError",
+        "target_plan": null,
+        "target_violations": []
+      },
+      {
+        "defect": true,
+        "description": "huge warmup step count",
+        "expected_defect": true,
+        "id": "N08",
+        "kwargs": {
+          "flow_through_steps": 10.0,
+          "total_steps": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "warmup_steps": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        },
+        "strict_error": "ValueError",
+        "strict_plan": null,
+        "target_error": "OverflowError",
+        "target_plan": null,
+        "target_violations": []
+      },
+      {
+        "defect": false,
+        "description": "boolean total step count control",
+        "expected_defect": false,
+        "id": "N09",
+        "kwargs": {
+          "flow_through_steps": 10.0,
+          "total_steps": true,
+          "warmup_steps": 0
+        },
+        "strict_error": "ValueError",
+        "strict_plan": null,
+        "target_error": "ValueError",
+        "target_plan": null,
+        "target_violations": []
+      },
+      {
+        "defect": false,
+        "description": "string FTT control",
+        "expected_defect": false,
+        "id": "N10",
+        "kwargs": {
+          "flow_through_steps": "10",
+          "total_steps": 100,
+          "warmup_steps": 0
+        },
+        "strict_error": "ValueError",
+        "strict_plan": null,
+        "target_error": "ValueError",
+        "target_plan": null,
+        "target_violations": []
+      }
+    ],
+    "n_controls": 2,
+    "n_defects": 8,
+    "n_predeclared": 10
+  },
+  "overstated_claims_avoided": [
+    "No archived C_T is claimed accurate or stationary.",
+    "No extension plan is claimed to guarantee future statistical passage.",
+    "No solver or remote computation is claimed."
+  ],
+  "reviewed_head": "3dfda019c4a8f5cbd252b8e26a67d38acd348d60",
+  "reviewed_target_commit": "059bfc0e9d2746794823bed607aacc885d2b8a24",
+  "schema": "suboff-accuracy-x126-x124-adversarial-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "independent_reconstruction": "raw metadata plus exact Decimal extension arithmetic",
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "source_files": {
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "benchmarks/anchors/evidence/suboff_w30/inputs/result.json": "8a8cf4b96934d57d72d37a442fc4771d62e3bb550ffb1cea07e44939a6f155ef",
+    "benchmarks/verified/suboff_re1000/result.json": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6",
+    "benchmarks/verified/suboff_re1000/run.py": "7a64b6485fd35906a996b5cfa933f180962fd77da138882312c4cb48864c7503",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/anchor_samples.jsonl": "a6f01bc5e8d4b218b38a5377ca07f3b734f2d179c27925c741ef1d90f5c6a961",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/anchor_samples.jsonl": "d886ab7599d6720e7cf64554c20fc02a9fef95421a2c071823f6a3f89cf979cc",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/anchor_samples.jsonl": "0f7191286d7ec87754b10270bfef8929fd25277593a9e0c6a394d75091c8b877",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/anchor_samples.jsonl": "a9416fa01265c39f30f93a492dbc217a0230ae7089cd576d4f1cbca12274906b",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/anchor_samples.jsonl": "bbd51f9985384a02b03c9e6493c31185425692f12cccee59f10619ea98c318cd",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/anchor_samples.jsonl": "9f6144e304fe63fd617edaffbdef3b62df8707bf7100edb5a09eb08ca3e8c160",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/anchor_samples.jsonl": "d2ff1b8da981503cb211ead22fd7b7f5c262245a6b99d3a977908fe0c8036720",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/anchor_samples.jsonl": "4430fa25e14d04a1b1b090924e3e93a5dcb39776dfe2c54b7599325ba5181eb6",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/anchor_samples.jsonl": "ef5abbe65f312fedcae299de844e839ed3ea7481fb4f0b5f5b38db6bac15aa09",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/anchor_samples.jsonl": "72281590ae0042bffb795a0d21dc3349b3976a029cbb6c5f9c8e53f81d30ef1f",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/anchor_samples.jsonl": "edcfd3147624569a98d18e3bb033e2b7d11f038e7c0697bb9e15e6e6f4165771",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/anchor_samples.jsonl": "6c123a22472f515184f2551afeed5d51472440f5c002949890468572dc668ea8",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/anchor_samples.jsonl": "4305b3268da9da3e322051e89ea6060a25d767962db04f90016d50596ab9543d",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json": "7397d8413c3ac55cad28b87da126eb270f36632a29d4bf27a779739573b68162",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/anchor_samples.jsonl": "985b748cb0510f6bd0241dad9a41efa4b16ea92a83cd10639df232b39c3b1d6c",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e",
+    "benchmarks/verified/suboff_sail_resistance/run_amr_negative_drag_repro.py": "c05099b2d23093ea6107d8403752b12e0e531ec60f2ebcbb6047827b4989910b",
+    "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_C/result_L16.json": "41b4d32ee13f7ca32618a9a11af09ba3f65b47114b83b5002673ab4bd9577236",
+    "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_E/result_L16.json": "243e04830c684c43da838f76ebc510c266d92fe10629d2ae83bacd475624492c",
+    "docs/suboff_accuracy/X116_omitted_result_closure.json": "9504d0f87137c84b3941b89231684c6484bb761f70e6a0565483e1d9e8e8f6eb",
+    "docs/suboff_accuracy/X124_archive_stationarity_extension.json": "135f976d1131ddcd96fbdb7a0b426347584cad0df5d9ea72e7e3a7df5b8ed105",
+    "docs/suboff_accuracy/X124_archive_stationarity_extension.md": "566157806f3485fba6d8c1a9122534eab8c6e9317e69ed96f584bc8b4f9cd75c",
+    "docs/suboff_accuracy/X124_verification.json": "2e3ac4fed09b6bda520f9914e2439d34695b17c7265460a7963983428b451221",
+    "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+    "docs/suboff_accuracy/X49_stationarity_aware_results.json": "d086493e3136a0c1e103c08486503cef03cff68f9484f07bd886ac76d29ecbc0",
+    "docs/suboff_accuracy/X54_stationarity_adversarial.json": "fc8d610c9d0b490da4005929d8603072644d9688139b29fa9d1100f185cb9f6d",
+    "tools/suboff_accuracy/x116_omitted_results.py": "3b1ef46767f355682b91a386427e97dcf0896695866170f16500cd0897551090",
+    "tools/suboff_accuracy/x124_archive_stationarity_extension.py": "de8d74145aec6d806ca651fefcabe53aafda6b321c686cb23ae22fb3fc8e45b8",
+    "tools/suboff_accuracy/x124_test_archive_stationarity_extension.py": "73029e08c8f4749589d3c42ae867216fd0544a646292051817e686a33455ee1f",
+    "tools/suboff_accuracy/x126_test_x124_adversarial_audit.py": "462e5b2a94e14e2d8ee1910785a7af244822255fea24b1cbc8322ba6c344858d",
+    "tools/suboff_accuracy/x126_x124_adversarial_audit.py": "6955668521b902251f5b740e1a39af2d0cb6604cf28dd2621c5740c7b4256761",
+    "tools/suboff_accuracy/x59_stationarity_gate.py": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+  },
+  "strict_gate_pass": true,
+  "summary": {
+    "max_relative_difference": 1.3714285714239998e-16,
+    "n_current_ct_evidence_eligible": 0,
+    "n_evidence_mutations": 14,
+    "n_fields_compared": 633,
+    "n_numeric_controls": 2,
+    "n_numeric_defects": 8,
+    "n_numeric_probes": 10,
+    "n_runs_reconstructed": 28,
+    "n_strict_rejections": 14,
+    "n_target_false_accepts": 11
+  },
+  "target": "X124",
+  "target_gate_pass": false,
+  "target_snapshot_hashes": {
+    "docs/suboff_accuracy/X124_archive_stationarity_extension.json": "135f976d1131ddcd96fbdb7a0b426347584cad0df5d9ea72e7e3a7df5b8ed105",
+    "docs/suboff_accuracy/X124_archive_stationarity_extension.md": "566157806f3485fba6d8c1a9122534eab8c6e9317e69ed96f584bc8b4f9cd75c",
+    "docs/suboff_accuracy/X124_verification.json": "2e3ac4fed09b6bda520f9914e2439d34695b17c7265460a7963983428b451221",
+    "tools/suboff_accuracy/x124_archive_stationarity_extension.py": "de8d74145aec6d806ca651fefcabe53aafda6b321c686cb23ae22fb3fc8e45b8",
+    "tools/suboff_accuracy/x124_test_archive_stationarity_extension.py": "73029e08c8f4749589d3c42ae867216fd0544a646292051817e686a33455ee1f"
+  }
+}

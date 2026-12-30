@@ -1,0 +1,16 @@
+{
+  "lane": "X126",
+  "kind": "audit",
+  "target": "X124",
+  "hypothesis": "X124 当前 28/28 归档分类与 0/28 合格结论可独立复现，但其证据门使用 Python 宽松相等且不校验 verification 工件，预计会假接受布尔/整数类型混淆、被忽略的 verification 字段和重复 JSON 键；其 extension_plan 的固定 1e-12 向下取整容差与无界整数/浮点中间运算预计会在边界少算协议步数或泄露 OverflowError。",
+  "predicted_sign": "证据变异：X124 假接受，X126 严格门拒绝；数值边界：X124 返回低于协议约束的计划或非 ValueError 异常，Decimal 参考返回正确步数或 typed rejection。",
+  "predicted_magnitude": "14 类证据变异中 X124 预计假接受 11 类、严格门拒绝 14/14；10 类数值边界中预计复现 8 类缺陷、2 类合法拒绝对照；28/28 当前归档行最大相对差 <=1e-12。",
+  "distinguishing_experiment": "不使用 X124 的汇总字段，直接从 benchmark/X48/X116 原始 JSON 与 run.py 常量重算 FTT、warmup、sample fraction、完整 FTT 块和 Decimal 延长步数；在临时副本上执行预声明证据变异并分别调用 X124 check_evidence 与 X126 严格门；对公开 extension_plan 注入预声明有限数与巨整数边界。",
+  "falsification_condition": "若 28/28 独立复算最大相对差 >1e-12，或 X124 证据假接受 <10/14，或数值缺陷 <8/10，或 X126 严格门未拒绝全部 14 类变异，则本审计预测证伪并按实际结果报告。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x126_x124_adversarial_audit.py --write",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x126_test_x124_adversarial_audit.py",
+    "python3 tools/suboff_accuracy/x126_x124_adversarial_audit.py --check"
+  ],
+  "created_at": "2026-12-30T00:55:38.824613+00:00"
+}

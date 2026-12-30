@@ -1,0 +1,78 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "future stationarity after extension",
+    "independent human review"
+  ],
+  "disposition": "tool checks passed; independent review pending",
+  "generated_utc": "2026-12-30T01:06:53.187508+00:00",
+  "independence_limitations": [
+    "Same executor; no second model or human repeated the audit.",
+    "No solver step or remote computation was executed."
+  ],
+  "progress_report": {
+    "figures": 1,
+    "id": 39933,
+    "mission_id": 36407,
+    "readback_ok": true,
+    "status": "published",
+    "title": "DONE — X126 audits X124: 11/14 false accepts, 8/10 numeric defects, 100 tests pass"
+  },
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x126_test_x124_adversarial_audit.py",
+    "duration_s": 2.61,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 61,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "regression": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x124_test_archive_stationarity_extension.py tools/suboff_accuracy/x126_test_x124_adversarial_audit.py",
+    "duration_s": 2.98,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 100,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x126-verification/v1",
+  "site_gate": {
+    "invocation": "site_gate.scan_strict(file_text)",
+    "results": {
+      "docs/suboff_accuracy/X126_prereg.json": [],
+      "docs/suboff_accuracy/X126_verification.json": [],
+      "docs/suboff_accuracy/X126_x124_adversarial_audit.json": [],
+      "docs/suboff_accuracy/X126_x124_adversarial_audit.md": [],
+      "tools/suboff_accuracy/x126_test_x124_adversarial_audit.py": [],
+      "tools/suboff_accuracy/x126_x124_adversarial_audit.py": []
+    }
+  },
+  "summary": {
+    "max_relative_difference": 1.3714285714239998e-16,
+    "n_current_ct_evidence_eligible": 0,
+    "n_evidence_mutations": 14,
+    "n_fields_compared": 633,
+    "n_numeric_controls": 2,
+    "n_numeric_defects": 8,
+    "n_numeric_probes": 10,
+    "n_runs_reconstructed": 28,
+    "n_strict_rejections": 14,
+    "n_target_false_accepts": 11
+  },
+  "tool_check": {
+    "command": "python3 tools/suboff_accuracy/x126_x124_adversarial_audit.py --check",
+    "evidence_match": true,
+    "exit_code": 1,
+    "strict_gate_pass": true,
+    "target_gate_pass": false
+  }
+}
