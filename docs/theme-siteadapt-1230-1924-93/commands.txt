@@ -1,0 +1,14 @@
+PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/theme_siteadapt_t12_thread_scale.py --threads 1 2 --repeats 3 --warmup 1 --seed 20261230 --out docs/theme-siteadapt-1230-1924-93/report.json
+# exit 0
+
+PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme-siteadapt-1230-1924-93_t12_witness_report_audit.py --report docs/theme-siteadapt-1230-1924-93/report.json --out docs/theme-siteadapt-1230-1924-93/audit.json --markdown docs/theme-siteadapt-1230-1924-93/audit.md
+# exit 0; overall=PASS
+
+PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme-siteadapt-1230-1924-93_t12_witness_report_audit.py
+# exit 0; 30 passed, 0 failed, 0 skipped
+
+PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_t12_thread_scale.py tests/test_theme-siteadapt-1229-1933-33_t12_report_audit.py tests/test_theme-siteadapt-1230-1755-35_t12_output_witness.py tests/test_theme_siteadapt_1230_0314_16_t12_contract.py tests/test_theme_siteadapt_1230_0217_94_t12_budget.py
+# exit 0; 207 passed, 0 failed, 0 skipped
+
+PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme-siteadapt-1230-1924-93_t12_witness_report_audit.py --report docs/theme-siteadapt-1230-1924-93/report.json --check docs/theme-siteadapt-1230-1924-93/audit.json
+# exit 0; PASS

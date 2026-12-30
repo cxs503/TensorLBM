@@ -1,0 +1,228 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.witness_report_audit.v1",
+  "probe": {
+    "path": "tools/theme-siteadapt-1230-1924-93_t12_witness_report_audit.py",
+    "sha256": "471d81baaffd18f996774e55359c101e161b947845d208b16a1b2d247bbbabef"
+  },
+  "benchmark": {
+    "path": "benchmarks/theme_siteadapt_t12_thread_scale.py",
+    "sha256": "a6bf3900fe908e5d5cbf13056deef3b33aed1ac7accbfdc093671cadcb18ac16"
+  },
+  "report_sha256": "68719221a26ad5bb6cfcdb02cb6aac5c36e30867a00fcd51dd81bf61cfa58e08",
+  "contract": {
+    "witness_kind": "scalar_output",
+    "rtol": 1e-12,
+    "atol": 1e-15,
+    "minimum_step_separation": 1e-12,
+    "mutation_count": 16,
+    "serialization_control_count": 6
+  },
+  "baseline": {
+    "status": "PASS",
+    "metrics": {
+      "workload_count": 4,
+      "row_count": 8,
+      "sample_count": 24,
+      "witness_count": 8,
+      "witness_field_count": 52,
+      "minimum_duration_s": 0.4815364480018616,
+      "max_recompute_relative_error": 0.0
+    }
+  },
+  "legacy_probe": {
+    "source_sha256": "a6bf3900fe908e5d5cbf13056deef3b33aed1ac7accbfdc093671cadcb18ac16",
+    "false_pass_count": 16,
+    "expected_false_pass_count": 16,
+    "mismatch_count": 0,
+    "status": "PASS"
+  },
+  "stale_auditor": {
+    "path": "tools/theme-siteadapt-1229-1933-33_t12_report_audit.py",
+    "sha256": "5fe71310b04dfc574120b7124dc672dad6ccd14bc2cfd67fc1ebaeeafc038010",
+    "baseline_status": "REJECTED",
+    "error_type": "ContractError",
+    "error": "gemm[0].rows[0]: unexpected keys ['witness']"
+  },
+  "serialization_controls": [
+    {
+      "name": "canonical",
+      "status": "ACCEPTED"
+    },
+    {
+      "name": "compact",
+      "status": "ACCEPTED"
+    },
+    {
+      "name": "sorted_keys",
+      "status": "ACCEPTED"
+    },
+    {
+      "name": "indent_two",
+      "status": "ACCEPTED"
+    },
+    {
+      "name": "ensure_ascii",
+      "status": "ACCEPTED"
+    },
+    {
+      "name": "trailing_newline",
+      "status": "ACCEPTED"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "gemm_witness_missing",
+      "description": "GEMM row has no witness object",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0]: unexpected key set (missing=['witness'], extra=[])",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_kind",
+      "description": "GEMM witness kind is not scalar_output",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.kind: must be 'scalar_output'",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_calls",
+      "description": "GEMM witness call count is wrong",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.calls: expected 4, got 999",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_calls_bool",
+      "description": "GEMM witness call count uses bool coercion",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.calls: must be a positive integer",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_input_type",
+      "description": "GEMM witness input index has the wrong type",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.input_index: must be a two-element integer array",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_input_negative",
+      "description": "GEMM witness input index is negative",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.input_index[0]: must be a non-negative integer",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_input_oob",
+      "description": "GEMM witness input index is outside the matrix",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.input_index: index is outside the input matrix",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_output_type",
+      "description": "GEMM witness output index has the wrong type",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.output_index: must be a two-element integer array",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_output_negative",
+      "description": "GEMM witness output index is negative",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.output_index[1]: must be a non-negative integer",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_output_oob",
+      "description": "GEMM witness output index is outside the matrix",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.output_index: index is outside the output matrix",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_row_mismatch",
+      "description": "GEMM witness output row differs from the input row",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.output_index: output row must match the witnessed input row",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_rtol_loose",
+      "description": "GEMM witness relative tolerance is loosened",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.rtol: must equal 1e-12",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "gemm_witness_atol_negative",
+      "description": "GEMM witness absolute tolerance is negative",
+      "strict_status": "REJECTED",
+      "strict_error": "gemm[0].rows[0].witness.atol: must be a finite non-negative number",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "step_witness_missing_separation",
+      "description": "step witness omits separation",
+      "strict_status": "REJECTED",
+      "strict_error": "step[0].rows[0].witness: unexpected key set (missing=['separation'], extra=[])",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "step_witness_separation_zero",
+      "description": "step witness separation is zero",
+      "strict_status": "REJECTED",
+      "strict_error": "step[0].rows[0].witness.separation: must be a finite positive number",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    },
+    {
+      "name": "step_witness_input_oob",
+      "description": "step witness input index is outside the field",
+      "strict_status": "REJECTED",
+      "strict_error": "step[0].rows[0].witness.input_index: index is outside the distribution field",
+      "legacy_status": "ACCEPTED",
+      "legacy_expected_accept": true,
+      "legacy_error": null
+    }
+  ],
+  "mutation_summary": {
+    "total": 16,
+    "caught": 16,
+    "survived": 0,
+    "crashes": 0,
+    "legacy_false_passes": 16,
+    "legacy_mismatches": 0,
+    "serialization_controls_accepted": 6
+  },
+  "overall": "PASS"
+}
