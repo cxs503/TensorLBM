@@ -1,0 +1,4 @@
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme-siteadapt-1230-1718-08_rank_evidence_audit.py tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py
+exit_code: 0
+78 passed, 1 warning in 71.09s (0:01:11)
+warning: 1 upstream pytest deprecation; third-party path omitted
