@@ -226,7 +226,8 @@ def bouzidi_bounce_back_d3q19(
         wall_velocity: Optional per-component (nz, ny, nx) wall velocity;
             requires ``wall_density``.
         wall_density: (nz, ny, nx) wall density for the moving-wall
-            momentum correction ``2*rho*w*(c.u_w)/cs^2``.
+            momentum correction ``2*rho*w*(c.u_w)/cs^2``, scaled by
+            ``1/(2q)`` for the far-wall branch.
         boundary_fraction: Optional scalar or (nz, ny, nx) field in [0, 1]
             blending the BFL result against the streamed field (smooth body
             insertion ramp).  ``0.0`` is exactly transparent.
@@ -311,7 +312,12 @@ def bouzidi_bounce_back_d3q19(
         # f_bc[d], which lands in f_out[opp_d]; the correction for the
         # unknown opp_d population is corr[opp_d] = 2*rho*w*(c_opp.u_w)/cs^2
         # = -2*rho*w_d*(c_d.u_w)/cs^2, hence the negation.
-        wall_correction = -(6.0 * wall_density.unsqueeze(0) * w19 * cu)
+        # In the far-wall branch the stationary interpolation contains only
+        # 1/(2q) of the outgoing direction. The moving-wall correction must
+        # carry the same factor; otherwise even a uniform co-moving fluid
+        # is changed by the boundary at q > 1/2. For q <= 1/2 the factor is 1.
+        moving_scale = 0.5 / q_field.to(dtype=f.dtype).clamp_min(0.5)
+        wall_correction = -(6.0 * wall_density.unsqueeze(0) * w19 * cu) * moving_scale
 
     f_out = bfl_bounce_back_common(
         f,

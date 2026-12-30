@@ -1,0 +1,2 @@
+/workspace/scratch/956341db97d9/pinned/src/tensorlbm/bfl_d3q19.py
+near/far 96 80 population delta 0.010759229936183584 density delta 0.024919321067605527 force (tensor(-0.2677, dtype=torch.float64), tensor(-0.0035, dtype=torch.float64), tensor(0., dtype=torch.float64))

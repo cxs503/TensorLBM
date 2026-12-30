@@ -1,0 +1,129 @@
+{
+  "schema": "tensorlbm-cylinder-bfl-control-volume-v4",
+  "configuration": {
+    "schema_version": 4,
+    "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+    "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+    "shape_zyx": [
+      1,
+      200,
+      200
+    ],
+    "radius": 5.0,
+    "center_x_fraction": 0.3,
+    "reynolds": 100.0,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "collision_chunk_cells": 0,
+    "compile_natural_kbc": false,
+    "warmup_steps": 100,
+    "ramp_steps": 2000,
+    "sponge_width": 20,
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "cv_margin": 8,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "periodic_axes": [
+      "z"
+    ],
+    "link_force_frame": "laboratory_after_wall_activation",
+    "tau": 0.524,
+    "steps": 200,
+    "device": "cpu",
+    "resumed_from_step": 0,
+    "checkpoint_path": null,
+    "report_interval": 50,
+    "checkpoint_interval": 5000,
+    "statistics_window_steps_resolved": 100,
+    "statistics_window_steps_requested": 0,
+    "minimum_shedding_cycles": 8.0,
+    "domain_clearance_diameters": {
+      "upstream_center_distance": 6.0,
+      "downstream_center_distance": 14.0,
+      "lateral_center_distance": 10.0
+    }
+  },
+  "result": {
+    "cd_control_volume": 1.2969064904609695,
+    "cd_bfl_link": 1.29690420627594,
+    "observer_difference_pct": 0.00017464454867877066,
+    "cd_reference": 1.3499999277745802,
+    "cd_reference_components": {
+      "viscous": 0.3452411832993384,
+      "pressure": 1.0047587444752417,
+      "source": "Henderson (1995), DOI 10.1063/1.868459, Table I"
+    },
+    "reference_error_pct": 3.932847418824168,
+    "mean_lift_coefficient": 2.791057340800762e-06,
+    "strouhal": 1.5980143637238797,
+    "strouhal_reference": 0.164,
+    "strouhal_reference_error_pct": 874.3990022706583,
+    "shedding_cycles_observed": 1.2784114909791038,
+    "drag_stationarity": {
+      "sample_count": 100,
+      "block_size": 12,
+      "block_count": 8,
+      "mean": 1.3064480123527271,
+      "block_means": [
+        1.0862149162373196,
+        1.240950213590016,
+        1.3585327930438023,
+        1.4287086717862014,
+        1.444780815897199,
+        1.4047273240673046,
+        1.3120067305862904,
+        1.1756626336136833
+      ],
+      "relative_range_pct": 27.445860552396056,
+      "half_mean_drift_pct": 4.262911868685075,
+      "linear_trend_pct": 7.246571958570311,
+      "standard_error_pct": 3.4894718444300086,
+      "confidence95_half_width_pct": 8.252600912076971,
+      "autocorrelation_zero_crossing_lag": 23,
+      "integrated_autocorrelation_time_steps": 21.63426420583776,
+      "effective_sample_count": 4.622297252569197,
+      "autocorrelation_standard_error_pct": 4.698962812965169,
+      "dominant_period_steps": 50.0,
+      "dominant_period_power_fraction": 0.7509871700380769,
+      "finite": true,
+      "sufficiently_sampled": true
+    },
+    "density_mean": 1.0002487897872925,
+    "density_min_max": [
+      0.9593383073806763,
+      1.0261573791503906
+    ],
+    "relative_mass_drift": 0.00024878978729248047,
+    "maximum_speed": 0.10455473512411118,
+    "maximum_final_d2q9_marginal_plane_spread": 0.0,
+    "finite": true,
+    "collision_execution": {
+      "mode": "d2q9_cumulant_embedded_in_d3q19_storage",
+      "collision_calls": 200,
+      "maximum_final_d2q9_marginal_plane_spread": 0.0
+    }
+  },
+  "runtime": {
+    "invocation_elapsed_seconds": 20.795379741000943,
+    "steps_advanced": 200,
+    "seconds_per_step": 0.10397689870500472
+  },
+  "acceptance": {
+    "drag_error_target_pct": 5.0,
+    "strouhal_error_target_pct": 5.0,
+    "stationarity_target_pct": 1.0,
+    "force_observer_target_pct": 1.0,
+    "minimum_shedding_cycles": 8.0,
+    "drag_target_met": true,
+    "strouhal_target_met": false,
+    "stationarity_target_met": false,
+    "force_observer_target_met": true,
+    "cycle_target_met": false,
+    "domain_reference_target_met": true,
+    "planar_extrusion_target": 1e-06,
+    "planar_extrusion_target_met": true,
+    "numerical_quality_admitted": false,
+    "admitted": false
+  },
+  "cuda_memory_preflight": null
+}
