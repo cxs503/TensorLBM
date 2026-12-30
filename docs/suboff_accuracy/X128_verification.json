@@ -1,0 +1,114 @@
+{
+  "schema": "suboff-x128-verification/v1",
+  "generated_utc": "2026-12-30T01:19:16.709810+00:00",
+  "base_commit": "5bd2a96ac07470679183dea517158e1c195661af",
+  "commands": [
+    {
+      "name": "targeted_pytest",
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x128_test_x117_evidence_audit.py"
+      ],
+      "exit_code": 0,
+      "wall_s": 1.4994061216711998,
+      "passed": 66,
+      "output_summary": "66 passed, 1 warning in 0.53s"
+    },
+    {
+      "name": "combined_pytest",
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x117_test_initial_field_metrics.py",
+        "tools/suboff_accuracy/x128_test_x117_evidence_audit.py"
+      ],
+      "exit_code": 0,
+      "wall_s": 1.5836778096854687,
+      "passed": 106,
+      "output_summary": "106 passed, 1 warning in 0.69s"
+    },
+    {
+      "name": "evidence_check",
+      "argv": [
+        "python3",
+        "tools/suboff_accuracy/x128_x117_evidence_audit.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.2221735119819641,
+      "check_summary": {
+        "n_mutations": 19,
+        "n_old_false_accepts": 14,
+        "n_old_rejections": 5,
+        "preregistered_predicted_old_false_accepts": 15,
+        "old_false_accept_magnitude_delta": -1,
+        "n_old_reference_expectations_matched": 19,
+        "n_strict_rejections": 19,
+        "n_strict_false_accepts": 0,
+        "n_legal_controls": 8,
+        "n_legal_controls_passed": 8,
+        "real_payload_strict_mismatches": 0,
+        "core_acceptance_pass": true
+      }
+    },
+    {
+      "name": "py_compile",
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/suboff_accuracy/x128_x117_evidence_audit.py",
+        "tools/suboff_accuracy/x128_test_x117_evidence_audit.py"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.0711059421300888,
+      "output_summary": ""
+    },
+    {
+      "name": "diff_check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.04006719961762428,
+      "output_summary": ""
+    }
+  ],
+  "site_scans": [
+    {
+      "path": "docs/suboff_accuracy/X128_prereg.json",
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X128_x117_evidence_audit.json",
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X128_x117_evidence_audit.md",
+      "result": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x128_x117_evidence_audit.py",
+      "result": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x128_test_x117_evidence_audit.py",
+      "result": []
+    }
+  ],
+  "all_site_scans_empty": true,
+  "resource_usage": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  },
+  "independent_review": "pending"
+}
