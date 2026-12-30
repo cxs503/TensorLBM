@@ -1,0 +1,81 @@
+{
+  "config": {
+    "L": 12.0,
+    "checkpoint": true,
+    "dtype": "float64",
+    "fd_h": 0.0025,
+    "fd_order": 4,
+    "grid": {
+      "nx": 72,
+      "ny": 25,
+      "nz": 25
+    },
+    "n_steps": 48,
+    "re": 1000.0,
+    "solver": "gemm",
+    "tau": 0.50216,
+    "u_in": 0.06,
+    "window_length": 8,
+    "window_step": 8
+  },
+  "fd": {
+    "0": {
+      "l_over_d_mult": {
+        "plain_h": -9.028392909702632,
+        "plain_half": -9.028330687493735,
+        "richardson": -9.028309946757437
+      }
+    },
+    "16": {
+      "l_over_d_mult": {
+        "plain_h": -2.140766626006929,
+        "plain_half": -2.140727783012508,
+        "richardson": -2.1407148353477012
+      }
+    },
+    "24": {
+      "l_over_d_mult": {
+        "plain_h": -1.765053158133334,
+        "plain_half": -1.7650192252801844,
+        "richardson": -1.7650079143291346
+      }
+    },
+    "32": {
+      "l_over_d_mult": {
+        "plain_h": -1.6694117173343237,
+        "plain_half": -1.6693832652334706,
+        "richardson": -1.6693737811998528
+      }
+    },
+    "40": {
+      "l_over_d_mult": {
+        "plain_h": -1.7000913250746486,
+        "plain_half": -1.700066465012462,
+        "richardson": -1.7000581783250663
+      }
+    },
+    "8": {
+      "l_over_d_mult": {
+        "plain_h": -3.2729758012294496,
+        "plain_half": -3.272935041577796,
+        "richardson": -3.2729214550272445
+      }
+    }
+  },
+  "params": [
+    "l_over_d_mult"
+  ],
+  "schema": "theme-adapp-1230-1842-72-grad-window-stationarity/1",
+  "stage": "fd",
+  "starts": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40
+  ],
+  "timing": {
+    "fd_s": 21.621259339153767
+  }
+}

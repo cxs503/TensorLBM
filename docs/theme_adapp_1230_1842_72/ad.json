@@ -1,0 +1,109 @@
+{
+  "ad": {
+    "0": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -10.398004021049056,
+      "nose_len_mult": -0.38616360771763086,
+      "r_over_l": -234.29486146938874,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.9772490755879089
+    },
+    "12": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -2.7012707400631335,
+      "nose_len_mult": -0.059804975269254525,
+      "r_over_l": -97.81666388882539,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.15626796312997837
+    },
+    "15": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -2.3165436995985536,
+      "nose_len_mult": -0.05388778976054017,
+      "r_over_l": -87.26244357335065,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.14520403937235452
+    },
+    "18": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -2.0526447994982058,
+      "nose_len_mult": -0.04877630263285009,
+      "r_over_l": -78.78857332479852,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.13529241858224494
+    },
+    "3": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -5.459667215210762,
+      "nose_len_mult": -0.1841283098886,
+      "r_over_l": -153.42712046045875,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.42992956916767616
+    },
+    "6": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -4.104008483844437,
+      "nose_len_mult": -0.12187149428220562,
+      "r_over_l": -125.83358011908852,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.31770576992640803
+    },
+    "9": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -3.2372797219889957,
+      "nose_len_mult": -0.07651884229946641,
+      "r_over_l": -110.77505353107608,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.20835783777129904
+    }
+  },
+  "config": {
+    "L": 12.0,
+    "checkpoint": true,
+    "dtype": "float64",
+    "fd_h": 0.005,
+    "fd_order": 4,
+    "grid": {
+      "nx": 72,
+      "ny": 25,
+      "nz": 25
+    },
+    "n_steps": 24,
+    "re": 1000.0,
+    "solver": "gemm",
+    "tau": 0.50216,
+    "u_in": 0.06,
+    "window_length": 6,
+    "window_step": 3
+  },
+  "losses": {
+    "0": 21.851358704742918,
+    "12": 7.124742501370214,
+    "15": 6.218627922168488,
+    "18": 5.521741256319057,
+    "3": 12.760427957871126,
+    "6": 10.081451821451024,
+    "9": 8.349276623434166
+  },
+  "schema": "theme-adapp-1230-1842-72-grad-window-stationarity/1",
+  "stage": "ad",
+  "starts": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18
+  ],
+  "timing": {
+    "ad_s": 43.86182611063123
+  }
+}
