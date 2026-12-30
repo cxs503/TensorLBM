@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "L": 12,
+      "fx_mean_tail": 0.121490478515625,
+      "C_T": 1.2786102883154125
+    },
+    {
+      "L": 20,
+      "fx_mean_tail": 0.15850257873535156,
+      "C_T": 0.6005301068347726
+    },
+    {
+      "L": 30,
+      "fx_mean_tail": 0.2163524627685547,
+      "C_T": 0.36431560817358843
+    },
+    {
+      "L": 40,
+      "fx_mean_tail": 0.3094291687011719,
+      "C_T": 0.2930891301903863
+    }
+  ],
+  "fit": {
+    "p": 1.2424622917132355,
+    "R2": 0.9865164619554193,
+    "ct_smooth": 26.558891384301912,
+    "l_for_2pct": 0.9841881292808011,
+    "a": 3.2793645836882193,
+    "b": -1.2424622917132355
+  },
+  "prereg": {
+    "hypothesis": "Stair-step geometry error scales as L^(-p), with p > 0.",
+    "predicted_sign": "positive",
+    "predicted_magnitude": "p ~ 1.0-2.0",
+    "distinguishing_experiment": "L=12/20/30/40 C_T fit",
+    "falsification_condition": "R2 < 0.95 or p <= 0",
+    "planned_runs": [
+      "L=12",
+      "L=20",
+      "L=30",
+      "L=40"
+    ],
+    "created_at": "2026-12-30T12:00:00Z"
+  }
+}
