@@ -1,0 +1,144 @@
+{
+  "tool": "theme-siteadapt-1230-1136-47_multinode_diag",
+  "tool_version": "1.0.0",
+  "schema_version": "tensorlbm.siteadapt.t04.multinode_diag.v1",
+  "n_jobs": 5,
+  "table": [
+    {
+      "job_id": "mnsc3_1n",
+      "campaign": "C3-LS-MN-SCALE3",
+      "nodes": 1,
+      "cpus_per_node": 592,
+      "total_cores": 592,
+      "waited_s": 5983.4,
+      "wall_s": 5983.4,
+      "rc": null,
+      "outcome": "not_available_queue_timeout",
+      "node_hours": null,
+      "dequeued": false,
+      "source_file": "docs/evidence/suboff_multinode_ladder_2026-12/submission_ledger.json"
+    },
+    {
+      "job_id": "mnsc3_2n",
+      "campaign": "C3-LS-MN-SCALE3",
+      "nodes": 2,
+      "cpus_per_node": 592,
+      "total_cores": 1184,
+      "waited_s": 5975.2,
+      "wall_s": 5975.2,
+      "rc": null,
+      "outcome": "not_available_queue_timeout",
+      "node_hours": null,
+      "dequeued": false,
+      "source_file": "docs/evidence/suboff_multinode_ladder_2026-12/submission_ledger.json"
+    },
+    {
+      "job_id": "mnsc3_4n",
+      "campaign": "C3-LS-MN-SCALE3",
+      "nodes": 4,
+      "cpus_per_node": 592,
+      "total_cores": 2368,
+      "waited_s": 5983.2,
+      "wall_s": 5983.2,
+      "rc": null,
+      "outcome": "not_available_queue_timeout",
+      "node_hours": null,
+      "dequeued": false,
+      "source_file": "docs/evidence/suboff_multinode_ladder_2026-12/submission_ledger.json"
+    },
+    {
+      "job_id": "mnr3a_17",
+      "campaign": "MN-R3",
+      "nodes": 2,
+      "cpus_per_node": 296,
+      "total_cores": 592,
+      "waited_s": 935.4,
+      "wall_s": 968.7,
+      "rc": 0,
+      "outcome": "p2_equal_exposed",
+      "node_hours": 0.5382,
+      "dequeued": true,
+      "source_file": "docs/evidence/mn_r3/summary_mnr3a_17.json"
+    },
+    {
+      "job_id": "mnr3a_4",
+      "campaign": "MN-R3",
+      "nodes": 2,
+      "cpus_per_node": 256,
+      "total_cores": 512,
+      "waited_s": 61.1,
+      "wall_s": 88.9,
+      "rc": 255,
+      "outcome": "probe",
+      "node_hours": 0.0494,
+      "dequeued": true,
+      "source_file": "docs/evidence/mn_r3/summary_mnr3a_4.json"
+    }
+  ],
+  "root_cause": {
+    "supported": true,
+    "cause": "total-core-count placed in the per-node field",
+    "max_dequeued_per_node": 296,
+    "matches": [
+      {
+        "job_id": "mnsc3_1n",
+        "cpus_per_node": 592,
+        "equals_total_of": "mnr3a_17",
+        "exceeds_max_dequeued_per_node": 296
+      },
+      {
+        "job_id": "mnsc3_2n",
+        "cpus_per_node": 592,
+        "equals_total_of": "mnr3a_17",
+        "exceeds_max_dequeued_per_node": 296
+      },
+      {
+        "job_id": "mnsc3_4n",
+        "cpus_per_node": 592,
+        "equals_total_of": "mnr3a_17",
+        "exceeds_max_dequeued_per_node": 296
+      }
+    ],
+    "never_dequeued": [
+      "mnsc3_1n",
+      "mnsc3_2n",
+      "mnsc3_4n"
+    ],
+    "dequeued": [
+      "mnr3a_4",
+      "mnr3a_17"
+    ]
+  },
+  "corrected_request_forms": [
+    {
+      "target_nodes": 1,
+      "intended_total_cores": 592,
+      "cpus_per_node": 592,
+      "total_cores": 592,
+      "capacity_per_node": 296,
+      "integer_split": true,
+      "feasible": false,
+      "note": "cpus_per_node = intended_total(592) // 1 = 592; feasible iff <= capacity 296 and integer split"
+    },
+    {
+      "target_nodes": 2,
+      "intended_total_cores": 592,
+      "cpus_per_node": 296,
+      "total_cores": 592,
+      "capacity_per_node": 296,
+      "integer_split": true,
+      "feasible": true,
+      "note": "cpus_per_node = intended_total(592) // 2 = 296; feasible iff <= capacity 296 and integer split"
+    },
+    {
+      "target_nodes": 4,
+      "intended_total_cores": 592,
+      "cpus_per_node": 148,
+      "total_cores": 592,
+      "capacity_per_node": 296,
+      "integer_split": true,
+      "feasible": true,
+      "note": "cpus_per_node = intended_total(592) // 4 = 148; feasible iff <= capacity 296 and integer split"
+    }
+  ]
+}
