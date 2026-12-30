@@ -1,0 +1,402 @@
+{
+  "checks_not_run": [
+    "production solver rerun",
+    "remote or GPU computation",
+    "main-anchor experimental C_T comparison",
+    "full repository test suite",
+    "independent second-model review"
+  ],
+  "corrected_baseline_strict_check": {
+    "accepted": true,
+    "max_difference": 0.0
+  },
+  "disposition": "REQUEST_CHANGES",
+  "domain_flow_through": [
+    {
+      "L": 20,
+      "classification_unchanged": true,
+      "domain_flow_through_steps": 666.6666666666667,
+      "domain_warmup_ftt": 0.029999999999999995,
+      "ratio_correct_over_x120": 2.0,
+      "x120_flow_through_steps": 333.33333333333337,
+      "x120_warmup_ftt": 0.05999999999999999
+    },
+    {
+      "L": 30,
+      "classification_unchanged": true,
+      "domain_flow_through_steps": 1000.0,
+      "domain_warmup_ftt": 0.02,
+      "ratio_correct_over_x120": 2.0,
+      "x120_flow_through_steps": 500.0,
+      "x120_warmup_ftt": 0.04
+    }
+  ],
+  "findings": [
+    {
+      "evidence": "X120 stores L/u_in although the production streamwise domain has nx=2L; domain FTT is 2L/u_in. Warmup FTT is therefore 2x too large at both scales.",
+      "id": "X133-F1",
+      "remediation": "Bind flow_through_steps to nx/u_in and recompute all stationarity metadata before H4/SP1 reuse.",
+      "severity": "high_blocking",
+      "title": "Domain flow-through is understated by 2x"
+    },
+    {
+      "evidence": "M01-M08 are accepted by X120 validate_payload; the strict reference rejects all eight.",
+      "id": "X133-F2",
+      "remediation": "Recompute force_mean, denominator, stationarity triple, geometry and field hash from raw evidence.",
+      "severity": "high_blocking",
+      "title": "Evidence validator leaves force, area, stationarity, geometry and field values unbound"
+    },
+    {
+      "evidence": "M09-M14 are accepted by X120 validate_payload, including a fabricated job_id and false per-run preregistration flag.",
+      "id": "X133-F3",
+      "remediation": "Validate repeat force deltas, synthetic hashes/counts/mass, job_id and per-run preregistration fields.",
+      "severity": "high_blocking",
+      "title": "Repeat, synthetic and provenance summaries are not validated"
+    },
+    {
+      "evidence": "M15 changes scope.u_in to 0.12 and M16 changes repeat=true to 1; X120 accepts both.",
+      "id": "X133-F4",
+      "remediation": "Use exact typed schemas for scope and run metadata; do not coerce repeat with bool().",
+      "severity": "medium_blocking",
+      "title": "Scope speed and boolean/integer type confusion are accepted"
+    },
+    {
+      "evidence": "M17 duplicate schema key and M18 Markdown tamper both yield target rc=0; strict file validation rejects both.",
+      "id": "X133-F5",
+      "remediation": "Parse with duplicate-key rejection and compare checked-in Markdown to the validated renderer output.",
+      "severity": "high_blocking",
+      "title": "File-level --check accepts duplicate JSON keys and ignores Markdown drift"
+    },
+    {
+      "evidence": "A masked reverse population permutation conserves mass and receives contract_pass=true from X120, but differs from the exact D3Q19 mirror map. On X120's direction-independent synthetic perturbation, the exact free-slip operator changes zero populations relative to the x-only reference, so reported activity comes from omitting the original lateral boundary.",
+      "id": "X133-F6",
+      "remediation": "Use a direction-dependent synthetic state and check the exact mirror map or an equivalent tangential-momentum/normal-reversal invariant, not mass alone.",
+      "severity": "high_blocking",
+      "title": "Free-slip contract checks mass only, not specular reflection"
+    }
+  ],
+  "free_slip_counterexample": {
+    "interpretation": "The wrong operator conserves total mass but is not the specular mirror map; X120's mass-only contract accepts it. On X120's direction-independent synthetic perturbation, the exact free-slip operator is itself a no-op relative to the x-only reference, so reported activity comes from omitting the original lateral boundary rather than demonstrating specular reflection.",
+    "strict_specular_contract_pass": false,
+    "target_contract_pass": true,
+    "target_mass_delta": 0.0,
+    "target_reported_active": true,
+    "wrong_operator": "masked reverse D3Q19 population permutation on each lateral face",
+    "wrong_operator_mass_delta_vs_exact": 0.0,
+    "wrong_operator_max_abs_difference_vs_exact": 0.3039055555555556,
+    "x120_state_exact_operator_changed_populations": 0,
+    "x120_state_exact_operator_max_delta_vs_x_only": 0.0
+  },
+  "hypothesis_supported": true,
+  "independence_limitations": [
+    "The same executor performed the review; no second model or human repeated it.",
+    "No production solver arm was rerun; reproduction uses the checked-in raw force histories.",
+    "The synthetic operator probe shares production boundary primitives but uses an independent mirror-map implementation."
+  ],
+  "mutations": [
+    {
+      "class": "unbound_force_mean",
+      "id": "M01",
+      "path": "runs.0.force_mean",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline.force_mean mismatch: got 123.0, expected 0.06156348728885253",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_reference_area",
+      "id": "M02",
+      "path": "runs.0.reference_area",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline.denominator mismatch: got 0.22735069263714694, expected 0.0018",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_flow_through",
+      "id": "M03",
+      "path": "runs.0.flow_through_steps",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline.flow_through_steps mismatch: got 1.0, expected 666.6666666666667",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_stationarity_warmup",
+      "id": "M04",
+      "path": "runs.0.stationarity.warmup_ftt",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline.stationarity.warmup_ftt mismatch: got 123.0, expected 0.029999999999999995",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_stationarity_half_diff",
+      "id": "M05",
+      "path": "runs.0.stationarity.half_mean_diff_pct",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline.stationarity.half_mean_diff_pct mismatch: got 123.0, expected 9.716382785003624",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_stationarity_trend",
+      "id": "M06",
+      "path": "runs.0.stationarity.trend_pct",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline.stationarity.trend_pct mismatch: got 123.0, expected 14.850360265993992",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_field_value",
+      "id": "M07",
+      "path": "runs.0.field_midplane.speed.0.0",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: baseline field hash mismatch",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_geometry_value",
+      "id": "M08",
+      "path": "runs.0.geometry.gates.Cb.value",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline.geometry.gates.Cb.value mismatch: got 123.0, expected 0.7919",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_repeat_force_delta",
+      "id": "M09",
+      "path": "baseline_repeat.20.max_abs_force_delta",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: baseline_repeat.20.max_abs_force_delta mismatch: got 123.0, expected 0.0",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_synthetic_hash",
+      "id": "M10",
+      "path": "synthetic_probe.baseline_sha256",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: synthetic_probe.baseline_sha256 value/type mismatch",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_synthetic_count",
+      "id": "M11",
+      "path": "synthetic_probe.rows.1.changed_populations",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: synthetic_probe.rows[1].changed_populations integer mismatch",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_synthetic_mass",
+      "id": "M12",
+      "path": "synthetic_probe.rows.4.mass_delta",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: synthetic_probe.rows[4].mass_delta mismatch: got 123.0, expected 0.0",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_job_provenance",
+      "id": "M13",
+      "path": "runs.0.job_id",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: reference/job/prereg metadata mismatch: x120_L20_baseline",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_run_prereg",
+      "id": "M14",
+      "path": "runs.0.prereg_before_run",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: reference/job/prereg metadata mismatch: x120_L20_baseline",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "unbound_scope_speed",
+      "id": "M15",
+      "path": "scope.u_in",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: scope.u_in mismatch: got 0.12, expected 0.06",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "bool_int_type_confusion",
+      "id": "M16",
+      "path": "runs.5.repeat",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline_repeat.repeat must be a boolean, not int",
+      "target_accepted": true,
+      "target_error": null,
+      "target_route": "validate_payload"
+    },
+    {
+      "class": "duplicate_json_key",
+      "id": "M17",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: duplicate JSON key: schema",
+      "target_accepted": true,
+      "target_output": "X120 check PASS: FALSIFIED, runs=12, max dC_T=0.0215198804337",
+      "target_rc": 0,
+      "target_route": "--check"
+    },
+    {
+      "class": "markdown_drift",
+      "id": "M18",
+      "strict_accepted": false,
+      "strict_error": "StrictValidationError: x120_L20_baseline.flow_through_steps mismatch: got 333.33333333333337, expected 666.6666666666667",
+      "target_accepted": true,
+      "target_output": "X120 check PASS: FALSIFIED, runs=12, max dC_T=0.0215198804337",
+      "target_rc": 0,
+      "target_route": "--check"
+    }
+  ],
+  "overstated_claims_avoided": [
+    "No physical boundary-sensitivity bound is claimed.",
+    "No archived C_T is claimed stationary or experimentally accurate.",
+    "The X120 qualitative non-stationary classification is not reversed."
+  ],
+  "real_x120_strict_check": {
+    "accepted": false,
+    "error": "StrictValidationError: x120_L20_baseline.flow_through_steps mismatch: got 333.33333333333337, expected 666.6666666666667"
+  },
+  "reproduction": {
+    "baseline_repeats_reproduced": 2,
+    "ct_samples_reproduced": 720,
+    "force_samples_reproduced": 720,
+    "max_relative_or_absolute_difference": 0.0,
+    "pairwise_rows_reproduced": 20,
+    "run_rows": [
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L20_baseline"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L20_equilibrium_inlet"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L20_full_zero_gradient_outlet"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L20_dirichlet_sides"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L20_free_slip_sides"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L20_baseline_repeat"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L30_baseline"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L30_equilibrium_inlet"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L30_full_zero_gradient_outlet"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L30_dirichlet_sides"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L30_free_slip_sides"
+      },
+      {
+        "max_abs_difference": 0.0,
+        "reproduced": true,
+        "run_id": "x120_L30_baseline_repeat"
+      }
+    ],
+    "runs_reproduced": 12,
+    "scalar_and_tree_comparisons": 848,
+    "synthetic_rows_reproduced": 5,
+    "tolerance": {
+      "absolute": 1e-15,
+      "relative": 1e-12
+    }
+  },
+  "resource": {
+    "gpu_hours": 0.0,
+    "remote_node_hours": 0.0,
+    "wall_s": 13.63830390945077
+  },
+  "reviewed_commit": "50192d539fecfb1d746cd9ea0b5c93076cf7ed10",
+  "reviewed_files": [
+    {
+      "match": true,
+      "path": "docs/suboff_accuracy/X120_boundary_variants.json",
+      "sha256": "cfb1392d029b10b1780a0d10cdf016c78a21ae44c5d24d0d194a6694d5cffc5d"
+    },
+    {
+      "match": true,
+      "path": "docs/suboff_accuracy/X120_boundary_variants.md",
+      "sha256": "b9407f1b90e460f18946b1d59d3df281070b5b9ae82eb9d59d11e04fd6ce0dc9"
+    },
+    {
+      "match": true,
+      "path": "tools/suboff_accuracy/x120_boundary_variants.py",
+      "sha256": "5b41ab1a828d7116a7b99095b2be3a54632f5596ff75dee47fd1873abdd8b175"
+    },
+    {
+      "match": true,
+      "path": "tools/suboff_accuracy/x120_test_boundary_variants.py",
+      "sha256": "90845a7cc6c568296e745456859e529e4c7fe6705351198d8b4ad93ea0ef5c17"
+    }
+  ],
+  "schema": "suboff-accuracy/x133-x120-adversarial-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "mutation_classes": 18,
+    "production_runs": 12,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "status": "pending independent review",
+  "strict_rejections": 18,
+  "target_false_accepts": 18
+}

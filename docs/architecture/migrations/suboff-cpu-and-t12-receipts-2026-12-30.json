@@ -1,0 +1,178 @@
+{
+  "base_main": "f6bda8ce57c6374bd2cb61d322b696c0b418636d",
+  "base_tree": "2be3bdb746cac74a4e68d703ebd7a244aa73b262",
+  "top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "verification_scope": "Git object, SHA-256, explicit asset roles and tracked destinations. Working-copy and GitHub Actions verification pending.",
+  "newly_indexed": [
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-0222-98_sres_contract_after.json",
+      "git_blob": "fcec9b4235eceea4d1f2d2729b09f00f1f37cb92",
+      "git_mode": "100644",
+      "size_bytes": 6529,
+      "sha256": "5bdcaf11c51a641a785e2e9af6868dfbd0e9d7e750bc2d5cfd2b285fed26bd9b",
+      "owner_manifest": "benchmarks/suboff_sres_contract_history/benchmark_case.json",
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-0222-98_sres_contract_before.json",
+      "git_blob": "9fec119d87da21a1de68554d0d2dbce574a0be6a",
+      "git_mode": "100644",
+      "size_bytes": 5840,
+      "sha256": "6c3e736895aeac4f6add4d395bf94a9f5aba6b17fbad9cdf5d588c548a80580d",
+      "owner_manifest": "benchmarks/suboff_sres_contract_history/benchmark_case.json",
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0207-89/after.json",
+      "git_blob": "0754d2ce77cabae7b7587a7d51c65434a0099257",
+      "git_mode": "100644",
+      "size_bytes": 3665,
+      "sha256": "9cc95f3b012a8859bd5208ede428b86a33ee78c8d8b32ee9f2f7d3be7f8a5ada",
+      "owner_manifest": "benchmarks/suboff_fast_cpu_deadline_history/benchmark_case.json",
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0207-89/before.json",
+      "git_blob": "06bcc057435d3698adfb8d5997cccdcf86a657b7",
+      "git_mode": "100644",
+      "size_bytes": 3501,
+      "sha256": "10e995b7fe171d6fa0e832812ab47c079ce9022437ab7db9e08ea60fb67686ad",
+      "owner_manifest": "benchmarks/suboff_fast_cpu_deadline_history/benchmark_case.json",
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0207-89/check.txt",
+      "git_blob": "ea151b4a21ad0f233919ea51cc341f6873e22dcd",
+      "git_mode": "100644",
+      "size_bytes": 43,
+      "sha256": "6191dd2eeb38be7ce24c1db3cf0d6d6fbf77ecdf55d0b639a6b05dcebd874062",
+      "owner_manifest": "benchmarks/suboff_fast_cpu_deadline_history/benchmark_case.json",
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0207-89/pytest_existing.txt",
+      "git_blob": "52627f8d47e2d194b601636e8ca5dc415cdaea03",
+      "git_mode": "100644",
+      "size_bytes": 260,
+      "sha256": "2160ae1e88c1a95897ddb671032a7c13f654fffdb5ca01794b0c83f16e0651a1",
+      "owner_manifest": "benchmarks/suboff_fast_cpu_deadline_history/benchmark_case.json",
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0207-89/pytest_new.txt",
+      "git_blob": "3fb7359e9b0db9e1cecc07a0cb16eae3feb9320f",
+      "git_mode": "100644",
+      "size_bytes": 260,
+      "sha256": "06bb2788461eef3abadee77d0f196e26f6c2d73c010af23369701ce43e39e351",
+      "owner_manifest": "benchmarks/suboff_fast_cpu_deadline_history/benchmark_case.json",
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe.json",
+      "git_blob": "f3a2a9fc9034af7a6cf03853dc93fe67f495b7a4",
+      "git_mode": "100644",
+      "size_bytes": 4576,
+      "sha256": "07ee37381259b683233b5402fce9831a75a9c473a3b1dfda3e8e427e32219b51",
+      "owner_manifest": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after.json",
+      "git_blob": "eadca9efcd67cc14905abb437e8e42569e0c0eb7",
+      "git_mode": "100644",
+      "size_bytes": 1498,
+      "sha256": "c8bf630b4421296b9843a9d62aa954c8bb487eb24e3154ac6ed50d036f052f60",
+      "owner_manifest": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after_rep2.json",
+      "git_blob": "238e417a610358d2fb7db2cf526eedcc8c9d1b33",
+      "git_mode": "100644",
+      "size_bytes": 1501,
+      "sha256": "d94b773ddf00351dc8b6468f1ce31bcc1e97c9cd9e52aafd1d0333e4480990be",
+      "owner_manifest": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after_rep3.json",
+      "git_blob": "dca159f44f1e2e9f692599a5919c942c8d515bdf",
+      "git_mode": "100644",
+      "size_bytes": 1500,
+      "sha256": "021b4fc1681ee6bd48231856263f015500f47fffeb707d3f0556e3e764866ca3",
+      "owner_manifest": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "role": "results"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_before.json",
+      "git_blob": "18095eea8fb1c134cd3d3ccf28e4a21a83706201",
+      "git_mode": "100644",
+      "size_bytes": 1310,
+      "sha256": "37907b8b97c173b13f171fe0ff5b646aec940861373ecc48e41cdd27c0f61879",
+      "owner_manifest": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/pytest.txt",
+      "git_blob": "386e407606f95003de6504424a6eb1c25481c3b3",
+      "git_mode": "100644",
+      "size_bytes": 909,
+      "sha256": "0730bb5fcf04f9959432ebb63dab8fa3153d74272fa252745fa22dcd2dc8c741",
+      "owner_manifest": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/report.md",
+      "git_blob": "04bceb3e6dec06de98cd76c77550b16b4feb5bdc",
+      "git_mode": "100644",
+      "size_bytes": 3821,
+      "sha256": "8485ba9890982c880619564f96f1cc90ec080ad4d9aa457be4ec95791e52e341",
+      "owner_manifest": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/site_gate.json",
+      "git_blob": "535b9232ee64357a79c6cd2d0bd5fa4eb5182ce5",
+      "git_mode": "100644",
+      "size_bytes": 1370,
+      "sha256": "93bbd8ca64f62f9d56c1f7550cffb392d966aeb88e6883cf3588d4516b54599b",
+      "owner_manifest": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "role": "evidence"
+    }
+  ],
+  "preserved_pre_budget_versions": [
+    {
+      "original_path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit.json",
+      "archived_path": "development/evidence/t12-pre-budget-audits/audit.json",
+      "original_revision": "6ab5d8671c6e0644704640ec003359685f1c3eed",
+      "original_sha256": "0d6210ec4dd4b6307a7b4e6f7b485e682471d405d570a7df343fec8f7ba03870",
+      "git_blob": "ebbbb36257815fd7971a7cb1ee4d5657c20547e9",
+      "git_mode": "100644",
+      "size_bytes": 222558,
+      "current_published_git_blob": "3b31f0b56f4cef655cee481b909360ab33f65fd6"
+    },
+    {
+      "original_path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.json",
+      "archived_path": "development/evidence/t12-pre-budget-audits/audit_replication.json",
+      "original_revision": "6ab5d8671c6e0644704640ec003359685f1c3eed",
+      "original_sha256": "fdcc52d535d496626e206806e1ac40e35533266eb02481d708335c87c5c5139c",
+      "git_blob": "b67a1a8a99c595b217a579f968d75d2637fab7cd",
+      "git_mode": "100644",
+      "size_bytes": 222591,
+      "current_published_git_blob": "07ad88697ba7f4839a068c0831d72d01bb87e685"
+    }
+  ]
+}

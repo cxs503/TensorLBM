@@ -1,0 +1,23 @@
+{
+  "lane": "X133",
+  "kind": "audit",
+  "target": "X120 production boundary-variant evidence gate and free-slip contract",
+  "hypothesis": "X120 的 12 个生产微运行数值可由原始 C_T 序列复现，但其 validate_payload/--check 未绑定定常、几何、场量、来源与合成探针等关键字段；预声明 18 类变异中至少 16 类被假接受。按流线域长 nx/u_in 复算的 FTT 是 X120 的 2 倍。X120 自由滑移合同只检查总质量，质量守恒的非镜面置换也会被接受。",
+  "predicted_sign": "X120 对元数据/类型变异假接受；严格参考门拒绝；域长 FTT 修正值大于 X120；自由滑移弱合同接受错误算子而镜面参考拒绝。",
+  "predicted_magnitude": "12/12 运行、720/720 C_T、720/720 力、20/20 pairwise、2/2 重复、5/5 合成行复算最大相对差<=1e-12；18 类变异中 X120 假接受>=16、严格门拒绝 18/18；L=20/30 的 FTT 分别为 666.6667/1000 步，为 X120 的 2 倍；错误自由滑移算子 contract_pass=True 但镜面参考=False。",
+  "distinguishing_experiment": "不调用 X120 的数值汇总函数，从原始 JSON 独立复算均值、力、hash、pairwise、重复与合成行；对 18 个预声明变异分别调用 X120 validate_payload 与 X133 严格门；用临时 JSON 重复键探针调用 X120 --check；在独立进程内以质量守恒的逆向 population 置换替换自由滑移算子，比较 X120 合同与精确 D3Q19 镜面表。",
+  "falsification_condition": "若独立复算最大相对差>1e-12，或 X120 假接受<16/18，或严格门未拒绝 18/18，或域长 FTT 不为 X120 的 2 倍，或错误自由滑移算子被 X120 合同拒绝/被镜面参考接受，则本假设证伪。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x133_x120_adversarial_audit.py --check",
+    "python3 -m pytest -q tools/suboff_accuracy/x133_test_x120_adversarial_audit.py"
+  ],
+  "created_at": "2026-12-30T02:05:06.583116+00:00",
+  "updates": [
+    {
+      "at": "2026-12-30T02:19:08.426509+00:00",
+      "kind": "post_run_update",
+      "observation": "All original predictions reproduced: 12/12 runs, 720/720 C_T, 720/720 forces, 20/20 pairwise, 2/2 repeats, 5/5 synthetic rows at max difference 0; X120 false accepts 18/18 and X133 strict rejects 18/18; domain FTT ratio is exactly 2. Additional exploratory finding: on X120's direction-independent synthetic perturbation, the exact free-slip operator changes zero populations relative to the x-only reference, so reported activity comes from omitting the original lateral boundary. A masked mass-conserving reverse permutation is accepted by the X120 mass-only contract but rejected by the exact mirror-map reference.",
+      "effect": "Supplements finding X133-F6; original prereg predictions are unchanged."
+    }
+  ]
+}

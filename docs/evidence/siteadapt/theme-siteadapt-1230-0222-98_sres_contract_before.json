@@ -1,0 +1,294 @@
+{
+  "accepted_count": 12,
+  "baseline": {
+    "expected": {
+      "L": 20.0,
+      "P": 1,
+      "eps": 0.5,
+      "init": "rest",
+      "pin": "numa",
+      "re": 1000.0,
+      "steps": 2,
+      "stream": "slice",
+      "tag": "contract_probe_r",
+      "u_in": 0.06,
+      "warm": 0
+    },
+    "harness_source_sha256": "8d83fee015bfc6d7a7d7bed972ea0f13e0c665620622ce541d3138100d6ff667",
+    "solver_source_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+    "sres": {
+      "L": 20.0,
+      "P": 1,
+      "bbox_cells": 13357,
+      "cpus": [
+        32
+      ],
+      "eps": 0.5,
+      "finite": true,
+      "fx_last": 4.276826858520508,
+      "fx_max_tail": 4.276826858520508,
+      "fx_mean_tail": 4.276826858520508,
+      "fx_min_tail": 4.276826858520508,
+      "gemm_backend": "torch",
+      "grid": [
+        42,
+        42,
+        120
+      ],
+      "init": "rest",
+      "mlups": 9.607,
+      "ms_min": 16.72,
+      "ms_per_step": 22.035,
+      "n_cells": 211680,
+      "nzl": [
+        42
+      ],
+      "pin": "numa",
+      "r_over_l": 0.058343056589365005,
+      "re": 1000.0,
+      "setup_s_max": 4.2,
+      "steps": 2,
+      "stream": "slice",
+      "tag": "contract_probe_r",
+      "tau": 0.5036,
+      "threads": [
+        30
+      ],
+      "torch": "2.7.1",
+      "u_in": 0.06,
+      "wall_s": 4.5,
+      "warm": 0
+    }
+  },
+  "harness_smoke": {
+    "checks": {
+      "all_finite": true,
+      "complete": true,
+      "config_L": true,
+      "config_P": true,
+      "config_steps": true,
+      "config_tag": true,
+      "one_success": true,
+      "returncode_zero": true,
+      "sres_fields_present": true
+    },
+    "sres": {
+      "L": 20.0,
+      "P": 1,
+      "bbox_cells": 13357,
+      "cpus": [
+        32
+      ],
+      "eps": 0.5,
+      "finite": true,
+      "fx_last": 4.276826858520508,
+      "fx_max_tail": 4.276826858520508,
+      "fx_mean_tail": 4.276826858520508,
+      "fx_min_tail": 4.276826858520508,
+      "gemm_backend": "torch",
+      "grid": [
+        42,
+        42,
+        120
+      ],
+      "init": "rest",
+      "mlups": 8.657,
+      "ms_min": 21.094,
+      "ms_per_step": 24.453,
+      "n_cells": 211680,
+      "nzl": [
+        42
+      ],
+      "pin": "numa",
+      "r_over_l": 0.058343056589365005,
+      "re": 1000.0,
+      "setup_s_max": 4.3,
+      "steps": 2,
+      "stream": "slice",
+      "tag": "contract_probe_r",
+      "tau": 0.5036,
+      "threads": [
+        30
+      ],
+      "torch": "2.7.1",
+      "u_in": 0.06,
+      "wall_s": 4.6,
+      "warm": 0
+    },
+    "summary": {
+      "all_finite": true,
+      "cpu_total_s": {
+        "max": 8.141,
+        "mean": 8.141,
+        "min": 8.141,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          8.141
+        ]
+      },
+      "cpu_util": {
+        "max": 0.0133,
+        "mean": 0.0133,
+        "min": 0.0133,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          0.0133
+        ]
+      },
+      "fx_last": [
+        4.276826858520508
+      ],
+      "fx_mean_tail": [
+        4.276826858520508
+      ],
+      "grid": [
+        42,
+        42,
+        120
+      ],
+      "mean_cores": {
+        "max": 1.7,
+        "mean": 1.7,
+        "min": 1.7,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          1.7
+        ]
+      },
+      "mlups": {
+        "max": 8.657,
+        "mean": 8.657,
+        "min": 8.657,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          8.657
+        ]
+      },
+      "ms_min": {
+        "max": 21.094,
+        "mean": 21.094,
+        "min": 21.094,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          21.094
+        ]
+      },
+      "ms_per_step": {
+        "max": 24.453,
+        "mean": 24.453,
+        "min": 24.453,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          24.453
+        ]
+      },
+      "n_cells": 211680,
+      "n_ok": 1,
+      "n_repeats": 1,
+      "setup_s": {
+        "max": 4.3,
+        "mean": 4.3,
+        "min": 4.3,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          4.3
+        ]
+      },
+      "threads": [
+        30
+      ],
+      "wall_external_s": {
+        "max": 4.785,
+        "mean": 4.785,
+        "min": 4.785,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          4.785
+        ]
+      },
+      "wall_s": {
+        "max": 4.6,
+        "mean": 4.6,
+        "min": 4.6,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          4.6
+        ]
+      }
+    }
+  },
+  "mutations": [
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "duplicate_sres"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "missing_sdone"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "non_object_payload"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "duplicate_json_key"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "missing_required_field"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "nonfinite_metric"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "finite_false"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "config_mismatch_steps"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "config_mismatch_rank_count"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "trailing_after_sdone"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "solver_error_record"
+    },
+    {
+      "accepted": true,
+      "error": "",
+      "mutation": "config_mismatch_tag"
+    }
+  ],
+  "phase": "before",
+  "rejected_count": 0,
+  "schema": "tensorlbm.siteadapt.sres_contract.v1"
+}

@@ -48,6 +48,8 @@ GEMM_SHAPES = ((19, 19, 4096), (19, 19, 65536))
 GRID_SIZES = (8, 32)  # 8^3 = 512 cells, 32^3 = 32768 cells
 DEFAULT_REPEATS = 7
 DEFAULT_WARMUP = 3
+WORKER_TIMEOUT_S = 120.0
+MIN_WORKER_BUDGET_S = 0.25
 TAU = 0.8  # BGK relaxation time for the collision step
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,8 +64,22 @@ def _is_finite_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def _git_sha() -> str | None:
-    proc = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+def _validate_max_duration(value: object) -> None:
+    if value is None:
+        return
+    if not _is_finite_number(value) or value < 0:
+        raise ValueError("max_duration_s must be None or a finite non-negative number")
+
+
+def _git_sha(timeout: float | None = None) -> str | None:
+    kwargs = {} if timeout is None else {"timeout": timeout}
+    proc = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+        **kwargs,
+    )
     value = proc.stdout.strip()
     if proc.returncode == 0 and len(value) == 40 and all(c in "0123456789abcdef" for c in value):
         return value
@@ -275,40 +291,74 @@ def run_benchmark(
     """Run the thread-scaling micro benchmark and return the report dict.
 
     Spawns one worker subprocess per thread count (each worker sets the thread
-    count once).  ``max_duration_s`` (optional) aborts with ``RuntimeError``
-    if the total wall time exceeds the budget.
+    count once).  ``max_duration_s`` (optional) is a monotonic wall-clock
+    deadline: budgets below the worker startup reserve fail before spawning,
+    and each worker plus git metadata is bounded by the remaining budget.
     """
+    _validate_max_duration(max_duration_s)
     thread_list = _thread_list(list(threads) if threads is not None else list(DEFAULT_THREADS))
     if not thread_list:
         raise ValueError("no usable thread counts (allowed core count < 1)")
     start = time.perf_counter()
+    deadline = None if max_duration_s is None else time.monotonic() + max_duration_s
+    if max_duration_s is not None and max_duration_s < MIN_WORKER_BUDGET_S:
+        raise RuntimeError(
+            f"benchmark wall-clock budget {max_duration_s:.3f}s is below "
+            f"minimum worker budget {MIN_WORKER_BUDGET_S:.3f}s"
+        )
 
     gemm: list[dict[str, object]] = []
     step: list[dict[str, object]] = []
     with tempfile.TemporaryDirectory(prefix="t12_") as tmp:
         tmp_dir = Path(tmp)
         for t in thread_list:
+            if deadline is None:
+                worker_timeout = WORKER_TIMEOUT_S
+            else:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise RuntimeError(
+                        f"benchmark wall-clock budget exhausted before worker threads={t} "
+                        f"(budget={max_duration_s:.3f}s)"
+                    )
+                worker_timeout = min(WORKER_TIMEOUT_S, remaining)
             out_path = tmp_dir / f"t{t}.json"
-            proc = subprocess.run(
-                [
-                    sys.executable,
-                    str(Path(__file__).resolve()),
-                    "--worker",
-                    str(t),
-                    "--repeats",
-                    str(repeats),
-                    "--warmup",
-                    str(warmup),
-                    "--seed",
-                    str(seed),
-                    "--out",
-                    str(out_path),
-                ],
-                capture_output=True,
-                text=True,
-                check=False,
-                timeout=120,
-            )
+            try:
+                proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(Path(__file__).resolve()),
+                        "--worker",
+                        str(t),
+                        "--repeats",
+                        str(repeats),
+                        "--warmup",
+                        str(warmup),
+                        "--seed",
+                        str(seed),
+                        "--out",
+                        str(out_path),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=worker_timeout,
+                )
+            except subprocess.TimeoutExpired as exc:
+                if deadline is None:
+                    raise
+                elapsed = time.perf_counter() - start
+                raise RuntimeError(
+                    f"benchmark wall-clock budget timeout after {elapsed:.3f}s "
+                    f"(budget={max_duration_s:.3f}s, threads={t}, "
+                    f"worker_timeout={worker_timeout:.3f}s)"
+                ) from exc
+            if deadline is not None and time.monotonic() > deadline:
+                elapsed = time.perf_counter() - start
+                raise RuntimeError(
+                    f"benchmark wall-clock budget exhausted after worker threads={t} "
+                    f"({elapsed:.3f}s > {max_duration_s:.3f}s)"
+                )
             if proc.returncode != 0:
                 raise RuntimeError(
                     f"worker for threads={t} failed (rc={proc.returncode}): "
@@ -344,16 +394,36 @@ def run_benchmark(
             {"grid": grid, "cells": grid**3, "rows": rows, "recommended": _recommend(rows)}
         )
 
+    if deadline is None:
+        resolved_git_sha = git_sha if git_sha is not None else _git_sha()
+    else:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError(
+                f"benchmark wall-clock budget exhausted before git metadata "
+                f"(budget={max_duration_s:.3f}s)"
+            )
+        try:
+            resolved_git_sha = (
+                git_sha if git_sha is not None else _git_sha(timeout=remaining)
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(
+                f"benchmark wall-clock budget timeout while resolving git metadata "
+                f"(budget={max_duration_s:.3f}s)"
+            ) from exc
+
     duration_s = time.perf_counter() - start
-    if max_duration_s is not None and duration_s > max_duration_s:
+    if deadline is not None and time.monotonic() > deadline:
         raise RuntimeError(
-            f"benchmark exceeded {max_duration_s:.1f}s budget (took {duration_s:.1f}s)"
+            f"benchmark wall-clock budget exhausted after {duration_s:.3f}s "
+            f"(budget={max_duration_s:.3f}s)"
         )
 
     report: dict[str, object] = {
         "schema": SCHEMA_VERSION,
         "machine_class": _machine_class(),
-        "git_sha": git_sha if git_sha is not None else _git_sha(),
+        "git_sha": resolved_git_sha,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "threads": thread_list,
         "repeats": repeats,

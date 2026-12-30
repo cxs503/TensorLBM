@@ -1072,7 +1072,9 @@ def differentiable_step_gemm(
     The streaming, band / soft-solid and boundary phases are shared, so ``tau`` and any 0-dim tensor
     rate in ``collision_rates`` (MRT: ``s_e``, ``s_eps``, ``s_q``, ``s_pi``; cumulant: ``omega_b``,
     ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients.  ``form`` applies to
-    the BGK collision only (``"packed"`` with a non-BGK collision raises).
+    the BGK collision only (``"packed"`` with a non-BGK collision raises).  ``backward_precision``
+    selects the BGK mixed-precision VJP; MRT and cumulant currently implement only the float64
+    backward, so any other value raises instead of being silently ignored.
 
     ``force`` is an optional volumetric body force entering the BGK collision through the Guo
     second-order forcing of :mod:`tensorlbm.theme_adapp_1229_2056_93_forced_step`: a finite real
@@ -1095,6 +1097,18 @@ def differentiable_step_gemm(
         raise ValueError(f"form must be 'split' or 'packed', got {form!r}")
     if collision not in ("bgk", "mrt", "cumulant"):
         raise ValueError(f"collision must be 'bgk', 'mrt' or 'cumulant', got {collision!r}")
+    if backward_precision not in ("float64", "float32", "bfloat16"):
+        raise ValueError(
+            "backward_precision must be 'float64', 'float32' or 'bfloat16', "
+            f"got {backward_precision!r}"
+        )
+    if collision != "bgk" and backward_precision != "float64":
+        raise ValueError(
+            "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; "
+            "mixed precision is only implemented for the BGK GEMM collision"
+        )
+    if backward_precision != "float64" and f.dtype != torch.float64:
+        raise ValueError("mixed backward_precision requires float64 populations")
     if collision == "bgk":
         if collision_rates is not None:
             raise ValueError(

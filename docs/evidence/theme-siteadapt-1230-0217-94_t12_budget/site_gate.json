@@ -1,0 +1,50 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.site_gate.v1",
+  "results": [
+    {
+      "path": "benchmarks/theme_siteadapt_1230_0217_94_budget_probe.py",
+      "hits": []
+    },
+    {
+      "path": "benchmarks/theme_siteadapt_t12_thread_scale.py",
+      "hits": []
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit.json",
+      "hits": []
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.json",
+      "hits": []
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe.json",
+      "hits": []
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after.json",
+      "hits": []
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after_rep2.json",
+      "hits": []
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after_rep3.json",
+      "hits": []
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/pytest.txt",
+      "hits": []
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/report.md",
+      "hits": []
+    },
+    {
+      "path": "tests/test_theme_siteadapt_1230_0217_94_t12_budget.py",
+      "hits": []
+    }
+  ],
+  "all_clear": true
+}

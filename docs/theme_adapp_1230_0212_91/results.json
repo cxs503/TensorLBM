@@ -1,0 +1,382 @@
+{
+  "config": {
+    "dtype": "float64",
+    "fd_epsilon": 1e-06,
+    "gradient_rtol": 1e-06,
+    "invalid_cases": [
+      [
+        "mrt-float32",
+        "mrt",
+        "float32",
+        "float64",
+        false
+      ],
+      [
+        "mrt-bfloat16",
+        "mrt",
+        "bfloat16",
+        "float64",
+        false
+      ],
+      [
+        "mrt-magic",
+        "mrt",
+        "magic",
+        "float64",
+        false
+      ],
+      [
+        "cumulant-float32",
+        "cumulant",
+        "float32",
+        "float64",
+        false
+      ],
+      [
+        "cumulant-bfloat16",
+        "cumulant",
+        "bfloat16",
+        "float64",
+        false
+      ],
+      [
+        "cumulant-magic",
+        "cumulant",
+        "magic",
+        "float64",
+        false
+      ],
+      [
+        "bgk-magic",
+        "bgk",
+        "magic",
+        "float64",
+        false
+      ],
+      [
+        "bgk-none",
+        "bgk",
+        null,
+        "float64",
+        false
+      ],
+      [
+        "bgk-integer",
+        "bgk",
+        7,
+        "float64",
+        false
+      ],
+      [
+        "bgk-float32-on-fp32-state",
+        "bgk",
+        "float32",
+        "float32",
+        false
+      ],
+      [
+        "bgk-bfloat16-on-fp32-state",
+        "bgk",
+        "bfloat16",
+        "float32",
+        false
+      ],
+      [
+        "mrt-float32-before-force",
+        "mrt",
+        "float32",
+        "float64",
+        true
+      ],
+      [
+        "cumulant-float32-before-force",
+        "cumulant",
+        "float32",
+        "float64",
+        true
+      ],
+      [
+        "bgk-magic-before-force",
+        "bgk",
+        "magic",
+        "float64",
+        true
+      ]
+    ],
+    "legal_cases": [
+      [
+        "bgk-float64",
+        "bgk",
+        "float64"
+      ],
+      [
+        "bgk-float32",
+        "bgk",
+        "float32"
+      ],
+      [
+        "mrt-float64",
+        "mrt",
+        "float64"
+      ],
+      [
+        "cumulant-float64",
+        "cumulant",
+        "float64"
+      ]
+    ],
+    "shape_nzyx": [
+      6,
+      6,
+      6
+    ],
+    "steps": 2,
+    "target_ux": 0.04,
+    "tau": 0.85
+  },
+  "invalid_cases": [
+    {
+      "accepted": false,
+      "backward_precision": "float32",
+      "collision": "mrt",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; mixed precision is only implemented for the BGK GEMM collision",
+      "name": "mrt-float32",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "bfloat16",
+      "collision": "mrt",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; mixed precision is only implemented for the BGK GEMM collision",
+      "name": "mrt-bfloat16",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "magic",
+      "collision": "mrt",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64', 'float32' or 'bfloat16', got 'magic'",
+      "name": "mrt-magic",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "float32",
+      "collision": "cumulant",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; mixed precision is only implemented for the BGK GEMM collision",
+      "name": "cumulant-float32",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "bfloat16",
+      "collision": "cumulant",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; mixed precision is only implemented for the BGK GEMM collision",
+      "name": "cumulant-bfloat16",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "magic",
+      "collision": "cumulant",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64', 'float32' or 'bfloat16', got 'magic'",
+      "name": "cumulant-magic",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "magic",
+      "collision": "bgk",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64', 'float32' or 'bfloat16', got 'magic'",
+      "name": "bgk-magic",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": null,
+      "collision": "bgk",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64', 'float32' or 'bfloat16', got None",
+      "name": "bgk-none",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": 7,
+      "collision": "bgk",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64', 'float32' or 'bfloat16', got 7",
+      "name": "bgk-integer",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "float32",
+      "collision": "bgk",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "mixed backward_precision requires float64 populations",
+      "name": "bgk-float32-on-fp32-state",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float32",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "bfloat16",
+      "collision": "bgk",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "mixed backward_precision requires float64 populations",
+      "name": "bgk-bfloat16-on-fp32-state",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float32",
+      "with_force": false
+    },
+    {
+      "accepted": false,
+      "backward_precision": "float32",
+      "collision": "mrt",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; mixed precision is only implemented for the BGK GEMM collision",
+      "name": "mrt-float32-before-force",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": true
+    },
+    {
+      "accepted": false,
+      "backward_precision": "float32",
+      "collision": "cumulant",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64' for collision='mrt' or 'cumulant'; mixed precision is only implemented for the BGK GEMM collision",
+      "name": "cumulant-float32-before-force",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": true
+    },
+    {
+      "accepted": false,
+      "backward_precision": "magic",
+      "collision": "bgk",
+      "collision_calls": 0,
+      "exception_type": "ValueError",
+      "force_calls": 0,
+      "message": "backward_precision must be 'float64', 'float32' or 'bfloat16', got 'magic'",
+      "name": "bgk-magic-before-force",
+      "rejected_as_contract_error": true,
+      "state_dtype": "float64",
+      "with_force": true
+    }
+  ],
+  "legal_cases": [
+    {
+      "backward_precision": "float64",
+      "collision": "bgk",
+      "directional_gradient_ad": 5.154264070039375e-06,
+      "directional_gradient_fd": 5.154264032724773e-06,
+      "finite_forward": true,
+      "finite_gradient": true,
+      "gradient_relative_error": 7.239559591934485e-09,
+      "name": "bgk-float64",
+      "pass": true
+    },
+    {
+      "backward_precision": "float32",
+      "collision": "bgk",
+      "directional_gradient_ad": 5.154261820076028e-06,
+      "directional_gradient_fd": 5.154264032724773e-06,
+      "finite_forward": true,
+      "finite_gradient": true,
+      "gradient_relative_error": 4.292850989014817e-07,
+      "name": "bgk-float32",
+      "pass": true
+    },
+    {
+      "backward_precision": "float64",
+      "collision": "mrt",
+      "directional_gradient_ad": 5.340806220277719e-06,
+      "directional_gradient_fd": 5.3408062274475955e-06,
+      "finite_forward": true,
+      "finite_gradient": true,
+      "gradient_relative_error": 1.3424707984431436e-09,
+      "name": "mrt-float64",
+      "pass": true
+    },
+    {
+      "backward_precision": "float64",
+      "collision": "cumulant",
+      "directional_gradient_ad": 5.4891686194071625e-06,
+      "directional_gradient_fd": 5.4891685882557835e-06,
+      "finite_forward": true,
+      "finite_gradient": true,
+      "gradient_relative_error": 5.675063259798318e-09,
+      "name": "cumulant-float64",
+      "pass": true
+    }
+  ],
+  "provenance": {
+    "python_version": "3.11.6",
+    "source_sha256": "fd8763830f4988ac32977605051014fd5ecd482b39ff3e084ae8e8c5ae683af6",
+    "torch_version": "2.7.1"
+  },
+  "schema": "tensorlbm.adapp.precision-regression/v1",
+  "summary": {
+    "all_passed": true,
+    "exit_code": 0,
+    "invalid_rejected": 14,
+    "invalid_total": 14,
+    "legal_passed": 4,
+    "legal_total": 4,
+    "max_gradient_relative_error": 4.292850989014817e-07
+  }
+}

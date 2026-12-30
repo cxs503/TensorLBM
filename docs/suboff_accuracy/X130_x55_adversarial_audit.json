@@ -1,0 +1,426 @@
+{
+  "schema": "suboff-accuracy-x130-x55-adversarial-audit/v1",
+  "target": {
+    "name": "X55 C_T area-convention provenance gate",
+    "commit": "b6b3c7c8999f899e1cbfee12a040fb0ec626ca7f",
+    "tool": "tools/suboff_accuracy/x55_normalization_provenance.py",
+    "evidence": "docs/suboff_accuracy/X55_normalization_provenance.json",
+    "source_hashes": {
+      "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+      "docs/suboff_accuracy/X01_geometry_fidelity.json": "3f12845372adc1555c990e5a8bf780155892558397d324806f9d94df17917112",
+      "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "tools/suboff_accuracy/x48_fast_force_ct.py": "954257f7883074ea2979c2dd6cd42a16f6907ac68f6a6ed7abd8f188fa8617f9"
+    },
+    "tool_sha256": "f712bc4e11d629834eca7de2162cae339a047b39b5abe214ca0ebe958d3db404",
+    "evidence_json_sha256": "2ab531c9c9798d5afef1cf20e64bc6e6e7f2d1d39f2043a9f615a73d962abdfd",
+    "evidence_markdown_sha256": "b2a370b30cd0d96e1ef156ad79b6676153a64c9c7cb02e199973f7f0ad42f5a4"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "independence_limitation": "Implemented and executed by one agent; no second model or external reviewer has repeated it."
+  },
+  "summary": {
+    "n_inputs": 8,
+    "n_baseline_rows": 8,
+    "max_baseline_relative_error": 2.081729195402269e-16,
+    "committed_evidence_matches": true,
+    "committed_markdown_matches": true,
+    "clean_control_pass": true,
+    "n_mutations": 12,
+    "n_target_false_accepts": 12,
+    "n_strict_rejections": 12,
+    "n_numeric_edges": 8,
+    "n_numeric_defects": 8,
+    "n_reference_handled": 8,
+    "baseline_pass": true,
+    "target_gate_pass": false,
+    "strict_reference_pass": true
+  },
+  "baseline": {
+    "n_inputs": 8,
+    "n_rows": 8,
+    "independent_area_m2": 5.991554691192238,
+    "target_area_m2": 5.991554691192238,
+    "area_relative_error": 0.0,
+    "max_row_relative_error": 2.081729195402269e-16,
+    "committed_evidence_matches": true,
+    "committed_markdown_matches": true,
+    "evidence_errors": [],
+    "row_errors": [],
+    "input_hashes": {
+      "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+      "docs/suboff_accuracy/X01_geometry_fidelity.json": "3f12845372adc1555c990e5a8bf780155892558397d324806f9d94df17917112",
+      "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "tools/suboff_accuracy/x48_fast_force_ct.py": "954257f7883074ea2979c2dd6cd42a16f6907ac68f6a6ed7abd8f188fa8617f9"
+    },
+    "hash_errors": [],
+    "target_summary": {
+      "analytic_area_m2": 5.991554691192238,
+      "analytic_vs_x01_relative_error": 5.5770098761467637e-11,
+      "wsa_area_excess_pct": 0.10757322831813632,
+      "ct_correction_increase_pct": 0.10757322831813632,
+      "ct_recorded_relative_bias_pct": -0.10745763267359099,
+      "x48_cases": 4,
+      "x48_cases_using_experimental_wsa": 4,
+      "x48_cases_using_analytic_area": 0,
+      "benchmark_runs": 4,
+      "benchmark_runs_using_analytic_area": 4,
+      "hypothesis_checks_passed": 14,
+      "hypothesis_checks_total": 14,
+      "blocking_findings": 1,
+      "gate_pass": false
+    }
+  },
+  "clean_control": {
+    "gate_pass": true,
+    "strict_errors": [],
+    "hypothesis_checks_passed": 10,
+    "hypothesis_checks_total": 14
+  },
+  "mutations": [
+    {
+      "name": "duplicate_x48_case_name",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "X48 case identity/order mismatch: ['L12_uniform', 'L12_uniform', 'L20_uniform', 'L20_rest']"
+      ]
+    },
+    {
+      "name": "benchmark_hull_type_full",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "S0-A1: /configuration/hull_type is 'FULL', expected 'BARE_HULL'",
+        "S0-A1: /benchmark_meta/hull_type is 'FULL', expected 'BARE_HULL'"
+      ]
+    },
+    {
+      "name": "benchmark_reference_convention_wsa",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "S0-A1: /configuration/reference_area_convention is 'experimental WSA', expected 'analytic bare hull (refs_lock)'"
+      ]
+    },
+    {
+      "name": "benchmark_meta_wsa_changed",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "S0-A1: benchmark WSA metadata mismatch"
+      ]
+    },
+    {
+      "name": "x01_area_changed",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "X01 area fails independent integration cross-check",
+        "invariant hypothesis check failed: independent_area_matches_x01"
+      ]
+    },
+    {
+      "name": "x48_identity_broken",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "L12_uniform: C_T/C_D identity fails",
+        "invariant hypothesis check failed: L12_uniform:ct_cd_identity"
+      ]
+    },
+    {
+      "name": "x48_pidl_coherent_scale",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "L12_uniform: piDL area is not geometry-bound"
+      ]
+    },
+    {
+      "name": "benchmark_resolution_and_area_scaled",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_errors": [
+        "S0-A1: configuration resolution mismatch",
+        "S0-A1: metadata resolution mismatch"
+      ]
+    },
+    {
+      "name": "bool_wsa",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "S0-A1.wsa_m2: TypeError: S0-A1.wsa_m2 must be a real JSON number"
+      ]
+    },
+    {
+      "name": "string_x48_area",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "L12_uniform.area_wsa_lu2: TypeError: L12_uniform.area_wsa_lu2 must be a real JSON number"
+      ]
+    },
+    {
+      "name": "duplicate_json_key",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json: ValueError: duplicate JSON key: reference_area"
+      ]
+    },
+    {
+      "name": "saved_evidence_bool_int_alias",
+      "target_accepted": true,
+      "target_check_rc": 0,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_errors": [
+        "$.scope.solver_steps: type bool != int"
+      ]
+    }
+  ],
+  "numeric_edges": [
+    {
+      "name": "bool_positive_float",
+      "target": {
+        "status": "accepted",
+        "value": 1.0
+      },
+      "reference": {
+        "status": "raised",
+        "error_type": "TypeError",
+        "message": "value must be a real JSON number"
+      },
+      "target_defect": true,
+      "reference_handled": true
+    },
+    {
+      "name": "numeric_string_positive_float",
+      "target": {
+        "status": "accepted",
+        "value": 1.0
+      },
+      "reference": {
+        "status": "raised",
+        "error_type": "TypeError",
+        "message": "value must be a real JSON number"
+      },
+      "target_defect": true,
+      "reference_handled": true
+    },
+    {
+      "name": "huge_integer_untyped_overflow",
+      "target": {
+        "status": "raised",
+        "error_type": "OverflowError",
+        "message": "int too large to convert to float"
+      },
+      "reference": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "value is outside the finite float range"
+      },
+      "target_defect": true,
+      "reference_handled": true
+    },
+    {
+      "name": "convert_ct_overflow",
+      "target": {
+        "status": "accepted",
+        "value": "Infinity"
+      },
+      "reference": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "converted C_T overflows the finite float range"
+      },
+      "target_defect": true,
+      "reference_handled": true
+    },
+    {
+      "name": "convert_ct_underflow",
+      "target": {
+        "status": "accepted",
+        "value": 0.0
+      },
+      "reference": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "converted C_T underflows the finite float range"
+      },
+      "target_defect": true,
+      "reference_handled": true
+    },
+    {
+      "name": "area_conventions_overflow",
+      "target": {
+        "status": "raised",
+        "error_type": "OverflowError",
+        "message": "(34, 'Numerical result out of range')"
+      },
+      "reference": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "pi_dl_solver_radius_m2 overflows the finite float range"
+      },
+      "target_defect": true,
+      "reference_handled": true
+    },
+    {
+      "name": "integrate_nonfinite_intermediate",
+      "target": {
+        "status": "accepted",
+        "value": {
+          "length_m": 1e+308,
+          "samples_coarse": 16,
+          "samples_fine": 31,
+          "frustum_coarse_m2": "Infinity",
+          "frustum_fine_m2": "Infinity",
+          "analytic_richardson_m2": "NaN",
+          "production_helper_m2": "NaN",
+          "production_relative_difference": "NaN"
+        }
+      },
+      "reference": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "non-finite integration intermediate: frustum_coarse_m2"
+      },
+      "target_defect": true,
+      "reference_handled": true
+    },
+    {
+      "name": "zero_case_length",
+      "target": {
+        "status": "accepted",
+        "value": 0.0
+      },
+      "reference": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "case length must be positive"
+      },
+      "target_defect": true,
+      "reference_handled": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "X130-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X55 gate_pass ignores invariant hypothesis checks; a 1% X01 area corruption or a broken C_T/C_D identity still passes while diagnostic WSA observations are mixed into the same list.",
+      "evidence": [
+        "x01_area_changed",
+        "x48_identity_broken"
+      ],
+      "remediation": "Separate diagnostic observations from invariants and fail the gate on every failed invariant or compliance check."
+    },
+    {
+      "id": "X130-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "The gate does not bind hull configuration, run identity, resolution, reference-area convention, or frozen WSA metadata.",
+      "evidence": [
+        "duplicate_x48_case_name",
+        "benchmark_hull_type_full",
+        "benchmark_reference_convention_wsa",
+        "benchmark_meta_wsa_changed",
+        "benchmark_resolution_and_area_scaled"
+      ],
+      "remediation": "Validate exact case/run identities and all provenance metadata against the frozen case before accepting area evidence."
+    },
+    {
+      "id": "X130-F3",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Standard json parsing and Python equality admit duplicate keys, numeric strings, booleans, and bool/int aliases in saved evidence.",
+      "evidence": [
+        "bool_wsa",
+        "string_x48_area",
+        "duplicate_json_key",
+        "saved_evidence_bool_int_alias"
+      ],
+      "remediation": "Use duplicate-key-rejecting JSON parsing and type-sensitive recursive evidence comparison."
+    },
+    {
+      "id": "X130-F4",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "Coefficient conversion and area integration silently return inf, zero, or NaN at finite float boundaries.",
+      "evidence": [
+        "convert_ct_overflow",
+        "convert_ct_underflow",
+        "area_conventions_overflow",
+        "integrate_nonfinite_intermediate"
+      ],
+      "remediation": "Use overflow/underflow-safe arithmetic and reject non-finite or unrepresentable results with typed errors."
+    },
+    {
+      "id": "X130-F5",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "Numeric validation coerces booleans and strings, leaks OverflowError for huge integers, and accepts a zero hull length.",
+      "evidence": [
+        "bool_positive_float",
+        "numeric_string_positive_float",
+        "huge_integer_untyped_overflow",
+        "zero_case_length"
+      ],
+      "remediation": "Require real JSON numbers, reject booleans, convert huge integers to typed ValueError, and enforce positive finite lengths."
+    },
+    {
+      "id": "X130-F6",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "The piDL area is not geometry-bound; coherently scaling it with C_T preserves the identity and passes the gate.",
+      "evidence": [
+        "x48_pidl_coherent_scale"
+      ],
+      "remediation": "Recompute piDL area from the frozen radius ratio and case length instead of trusting the recorded value."
+    }
+  ],
+  "checks_not_run": [
+    "flow-solver run or physical C_T accuracy assessment",
+    "remote execution",
+    "concurrency, permissions, and rollback testing",
+    "large-allocation resource-exhaustion testing",
+    "independent second-model reproduction"
+  ],
+  "disposition": "request_changes_to_X55_before_use_as_a_strict_evidence_gate"
+}

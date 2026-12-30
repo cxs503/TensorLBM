@@ -35,6 +35,7 @@ import argparse
 import datetime as _dt
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -45,6 +46,24 @@ from pathlib import Path
 
 SCHEMA = "tensorlbm-suboff-fast-cpu-node-bench/1"
 SRES_FIELDS = ("mlups", "ms_per_step", "ms_min", "setup_s_max", "wall_s", "finite")
+REQUIRED_SRES_FIELDS = SRES_FIELDS + (
+    "tag",
+    "L",
+    "grid",
+    "n_cells",
+    "P",
+    "pin",
+    "stream",
+    "init",
+    "threads",
+    "warm",
+    "steps",
+    "u_in",
+    "re",
+    "eps",
+    "fx_last",
+    "fx_mean_tail",
+)
 
 
 # --------------------------------------------------------------------------- #
@@ -191,15 +210,146 @@ def solver_command(args, fx_file: str) -> list[str]:
     return cmd
 
 
-def parse_sres(stdout: str) -> dict:
-    """The last ``SRES {...}`` JSON record printed by the solver (raises ValueError if absent)."""
-    rec = None
-    for line in stdout.splitlines():
-        if line.startswith("SRES "):
-            rec = json.loads(line[5:])
-    if rec is None:
-        raise ValueError("no SRES line in solver output")
-    return rec
+def _json_object_without_duplicate_keys(pairs: list[tuple[str, object]]) -> dict:
+    obj: dict = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate SRES key: {key}")
+        obj[key] = value
+    return obj
+
+
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"non-finite JSON constant: {value}")
+
+
+def _finite_sres_number(record: dict, key: str, *, positive: bool) -> float:
+    value = record[key]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        qualifier = "positive" if positive else "non-negative"
+        raise ValueError(f"SRES {key} must be a finite {qualifier} number")
+    try:
+        number = float(value)
+    except (OverflowError, TypeError, ValueError) as exc:
+        qualifier = "positive" if positive else "non-negative"
+        raise ValueError(f"SRES {key} must be a finite {qualifier} number") from exc
+    if not math.isfinite(number) or (number <= 0 if positive else number < 0):
+        qualifier = "positive" if positive else "non-negative"
+        raise ValueError(f"SRES {key} must be a finite {qualifier} number")
+    return number
+
+
+def _finite_sres_value(record: dict, key: str) -> float:
+    value = record[key]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"SRES {key} must be a finite number")
+    try:
+        number = float(value)
+    except (OverflowError, TypeError, ValueError) as exc:
+        raise ValueError(f"SRES {key} must be a finite number") from exc
+    if not math.isfinite(number):
+        raise ValueError(f"SRES {key} must be a finite number")
+    return number
+
+
+def parse_sres(stdout: str, expected: dict | None = None) -> dict:
+    """Parse exactly one final ``SRES`` object and enforce the evidence contract.
+
+    Solver stdout may contain progress lines before the summary, but it must
+    contain exactly one JSON object prefixed by ``SRES `` followed by a final
+    ``SDONE`` line.  Duplicate keys, non-finite numbers, missing fields,
+    solver error records and configuration mismatches fail closed.
+    """
+    if not isinstance(stdout, str):
+        raise ValueError("solver stdout must be text")
+    records: list[dict] = []
+    done = False
+    last_nonempty = ""
+    for line_number, line in enumerate(stdout.splitlines(), start=1):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if done:
+            raise ValueError("non-empty output follows SDONE")
+        last_nonempty = stripped
+        if stripped.startswith("SRES "):
+            try:
+                record = json.loads(
+                    stripped[5:],
+                    object_pairs_hook=_json_object_without_duplicate_keys,
+                    parse_constant=_reject_json_constant,
+                )
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"invalid SRES JSON on line {line_number}: {exc}") from exc
+            if not isinstance(record, dict):
+                raise ValueError("SRES payload must be a JSON object")
+            records.append(record)
+        elif stripped == "SDONE":
+            done = True
+    if len(records) != 1:
+        raise ValueError(f"expected exactly one SRES record, found {len(records)}")
+    if not done or last_nonempty != "SDONE":
+        raise ValueError("missing final SDONE line")
+
+    record = records[0]
+    if "error" in record:
+        raise ValueError("SRES record reports a solver error")
+    missing = [key for key in REQUIRED_SRES_FIELDS if key not in record]
+    if missing:
+        raise ValueError("SRES missing required fields: " + ", ".join(missing))
+
+    for key in ("L", "u_in", "re", "eps", "ms_per_step", "ms_min", "mlups", "wall_s"):
+        _finite_sres_number(record, key, positive=True)
+    _finite_sres_number(record, "setup_s_max", positive=False)
+
+    for key in ("P", "steps", "n_cells"):
+        value = record[key]
+        if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+            raise ValueError(f"SRES {key} must be a positive integer")
+    warm = record["warm"]
+    if not isinstance(warm, int) or isinstance(warm, bool) or warm < 0:
+        raise ValueError("SRES warm must be a non-negative integer")
+
+    grid = record["grid"]
+    if (
+        not isinstance(grid, list)
+        or len(grid) != 3
+        or any(not isinstance(v, int) or isinstance(v, bool) or v < 1 for v in grid)
+    ):
+        raise ValueError("SRES grid must contain three positive integers")
+    if math.prod(grid) != record["n_cells"]:
+        raise ValueError("SRES grid product does not match n_cells")
+
+    threads = record["threads"]
+    if (
+        not isinstance(threads, list)
+        or not threads
+        or any(not isinstance(v, int) or isinstance(v, bool) or v < 1 for v in threads)
+        or len(set(threads)) != len(threads)
+    ):
+        raise ValueError("SRES threads must be a non-empty list of unique positive integers")
+    if record["finite"] is not True:
+        raise ValueError("SRES finite must be true")
+    for key in ("pin", "stream", "init", "tag"):
+        if not isinstance(record[key], str):
+            raise ValueError(f"SRES {key} must be a string")
+    for key in ("fx_last", "fx_mean_tail"):
+        value = record[key]
+        if value is not None:
+            _finite_sres_value(record, key)
+
+    if expected is not None:
+        if not isinstance(expected, dict):
+            raise ValueError("expected SRES configuration must be a dict")
+        for key, expected_value in expected.items():
+            if key not in record:
+                raise ValueError(f"SRES missing expected configuration field: {key}")
+            if record[key] != expected_value:
+                raise ValueError(
+                    f"SRES configuration mismatch for {key}: "
+                    f"expected {expected_value!r}, got {record[key]!r}"
+                )
+    return record
 
 
 def _sanitize(text: str, needles: list[str]) -> str:
@@ -274,8 +424,21 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
     if os.path.exists(fx_file):
         with open(fx_file) as fh:
             rec["fx_file_rows"] = sum(1 for _ in fh)
+    expected_sres = {
+        "L": args.L,
+        "P": args.P,
+        "steps": args.steps,
+        "warm": args.warm,
+        "init": args.init,
+        "pin": args.pin,
+        "stream": args.stream,
+        "re": args.re,
+        "u_in": args.u_in,
+        "eps": args.eps,
+        "tag": "%s_r" % args.tag if args.tag else "",
+    }
     try:
-        sres = parse_sres(proc.stdout)
+        sres = parse_sres(proc.stdout, expected=expected_sres)
     except ValueError as exc:
         rec["error"] = str(exc)
         rec["stdout_tail"] = _sanitize("\n".join(proc.stdout.splitlines()[-12:]), [str(repo_root)])
@@ -451,7 +614,7 @@ def main(argv: list[str] | None = None) -> int:
         print("BENCH node=%s FAILED %s" % (args.node_label, s.get("error", "unknown")), flush=True)
     if tmp_env is not None:
         shutil.rmtree(tmp_env.name, ignore_errors=True)
-    return 0 if "ms_per_step" in s else 1
+    return 0 if s.get("n_ok") == s.get("n_repeats") and s.get("all_finite") is True else 1
 
 
 if __name__ == "__main__":

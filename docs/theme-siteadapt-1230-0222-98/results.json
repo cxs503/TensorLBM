@@ -1,0 +1,128 @@
+{
+  "after": {
+    "accepted": 0,
+    "rejected": 12
+  },
+  "before": {
+    "accepted": 12,
+    "rejected": 0
+  },
+  "harness_smoke": {
+    "all_finite": true,
+    "complete": true,
+    "config_L": true,
+    "config_P": true,
+    "config_steps": true,
+    "config_tag": true,
+    "one_success": true,
+    "returncode_zero": true,
+    "sres_fields_present": true
+  },
+  "independent_verification": "pending",
+  "mutations": [
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: expected exactly one SRES record, found 2",
+      "before_accepted": true,
+      "name": "duplicate_sres"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: missing final SDONE line",
+      "before_accepted": true,
+      "name": "missing_sdone"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: SRES payload must be a JSON object",
+      "before_accepted": true,
+      "name": "non_object_payload"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: invalid SRES JSON on line 3: duplicate SRES key: steps",
+      "before_accepted": true,
+      "name": "duplicate_json_key"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: SRES missing required fields: ms_per_step",
+      "before_accepted": true,
+      "name": "missing_required_field"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: invalid SRES JSON on line 3: non-finite JSON constant: NaN",
+      "before_accepted": true,
+      "name": "nonfinite_metric"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: SRES finite must be true",
+      "before_accepted": true,
+      "name": "finite_false"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: SRES configuration mismatch for steps: expected 2, got 3",
+      "before_accepted": true,
+      "name": "config_mismatch_steps"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: SRES configuration mismatch for P: expected 1, got 2",
+      "before_accepted": true,
+      "name": "config_mismatch_rank_count"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: non-empty output follows SDONE",
+      "before_accepted": true,
+      "name": "trailing_after_sdone"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: SRES record reports a solver error",
+      "before_accepted": true,
+      "name": "solver_error_record"
+    },
+    {
+      "after_accepted": false,
+      "after_error": "ValueError: SRES configuration mismatch for tag: expected 'contract_probe_r', got 'wrong_tag'",
+      "before_accepted": true,
+      "name": "config_mismatch_tag"
+    }
+  ],
+  "physics_reference": "not applicable; contract gate only, no C_T claim",
+  "pytest": {
+    "new": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 31,
+      "time_s": 0.408
+    },
+    "node_smoke": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 5,
+      "time_s": 23.079
+    },
+    "solver": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6,
+      "time_s": 51.901
+    }
+  },
+  "scenario": "infra-for:suboff",
+  "schema": "tensorlbm.siteadapt.sres_contract.results.v1",
+  "serves": "pending-card: SUBOFF production wall-time and result trustworthiness",
+  "source_sha256": {
+    "harness": "0504f2823557f2d8737adfefc0e72073c4da96a6f1150384c66fccc14870611c",
+    "solver": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5"
+  },
+  "task_key": "theme-siteadapt-1230-0222-98"
+}

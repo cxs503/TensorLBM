@@ -1,0 +1,65 @@
+{
+  "schema": "suboff-acc/x131-verification/v1",
+  "lane": "X131",
+  "created_at": "2026-12-30T01:47:15.701799+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x131_x08_topology_sufficiency.py --check",
+      "exit_code": 1,
+      "interpretation": "intentional fail-closed result: real X08 target has two blocking sufficiency findings"
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x131_test_x08_topology_sufficiency.py",
+      "exit_code": 0,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 33.01
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x08_test_voxel_topology.py tools/suboff_accuracy/x131_test_x08_topology_sufficiency.py",
+      "exit_code": 0,
+      "passed": 67,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 56.96
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x131_x08_topology_sufficiency.py": [],
+    "tools/suboff_accuracy/x131_test_x08_topology_sufficiency.py": [],
+    "docs/suboff_accuracy/X131_prereg.json": [],
+    "docs/suboff_accuracy/X131_x08_topology_sufficiency.json": [],
+    "docs/suboff_accuracy/X131_x08_topology_sufficiency.md": []
+  },
+  "git_diff_check": "clean before staging; final staged check recorded after git add",
+  "summary": {
+    "all_archived_facts_reproduced": true,
+    "blocking_finding_count": 2,
+    "counterexample_count": 12,
+    "domain_boundary_false_accepts": 6,
+    "independent_euler_all_match": true,
+    "legal_control_count": 7,
+    "legal_control_pass_count": 7,
+    "length_rows_reproduced": 8,
+    "nonzero_genus_false_accepts": 6,
+    "phase_rows_reproduced": 512,
+    "strict_reference_pass": true,
+    "strict_rejection_count": 12,
+    "target_gate_pass": false,
+    "x01_rows_reproduced": 7,
+    "x08_false_accept_count": 12
+  },
+  "file_sha256": {
+    "tools/suboff_accuracy/x131_x08_topology_sufficiency.py": "03758f38c2f2aecdf86d45029851364e441ed20e9f0f728d8756436e5bb1bbcd",
+    "tools/suboff_accuracy/x131_test_x08_topology_sufficiency.py": "038034ca9339e7fbc17ee567518b1de6c3c5d55f13f5ab2ef1ec6b53008c3413",
+    "docs/suboff_accuracy/X131_prereg.json": "083a2a47cb688739e0be534e866256eed2e6c9518a6c61bbecf518c4a52046e6",
+    "docs/suboff_accuracy/X131_x08_topology_sufficiency.json": "eaf25a3acabfcbde1e6d6b08efc68eb1221931f1868621dfd26c29b5a6b5ba88",
+    "docs/suboff_accuracy/X131_x08_topology_sufficiency.md": "05a3240cb3acee64eaae58785dba44b9e21f0bd081529613afafd8a383288b82"
+  },
+  "remote_jobs": 0,
+  "solver_steps": 0,
+  "status": "pending_independent_review"
+}

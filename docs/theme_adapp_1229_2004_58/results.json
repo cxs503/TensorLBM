@@ -1,0 +1,1187 @@
+{
+  "schema": "theme-adapp-1229_2004_58_mixed_ad_error_bounds/v1",
+  "task_key": "theme-adapp-1229_2004_58_mixed_ad_error_bounds",
+  "config": {
+    "grid_sizes": [
+      [
+        8,
+        8,
+        8
+      ],
+      [
+        12,
+        12,
+        12
+      ],
+      [
+        16,
+        16,
+        16
+      ]
+    ],
+    "step_counts": [
+      10,
+      20,
+      40
+    ],
+    "tau_values": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "seed": 42,
+    "state_grad_limit": 0.001
+  },
+  "summary": {
+    "total_scenarios": 27,
+    "state_grad_passed": 27,
+    "state_grad_failed": 0,
+    "state_single_bf16_passed": 0,
+    "all_finite": true,
+    "all_bitwise_equal": true,
+    "max_state_grad_error": 0.08078744839348104,
+    "mean_state_grad_error": 0.038677497811926705,
+    "max_state_grad_split_error": 0.0001532786888392037,
+    "mean_state_grad_split_error": 7.552578264224213e-05
+  },
+  "results": [
+    {
+      "scenario": "grid8x8x8_s10_tau0.8",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 10,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.01989091950801083,
+      "state_grad_split_relative_l2": 3.6624352619350135e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.665956271473325,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-13,
+          "momentum_abs_drift": 1.6758116906701664e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.665956271473325,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-13,
+          "momentum_abs_drift": 1.6758116906701664e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.665956271473325,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-13,
+          "momentum_abs_drift": 1.6758116906701664e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid8x8x8_s10_tau1.0",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 10,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.018831627140226025,
+      "state_grad_split_relative_l2": 3.8671232034512904e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.663630333213431,
+          "grad_finite": true,
+          "mass_abs_drift": 2.8421709430404007e-13,
+          "momentum_abs_drift": 1.5587468005037626e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.663630333213431,
+          "grad_finite": true,
+          "mass_abs_drift": 2.8421709430404007e-13,
+          "momentum_abs_drift": 1.5587468005037626e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.663630333213431,
+          "grad_finite": true,
+          "mass_abs_drift": 2.8421709430404007e-13,
+          "momentum_abs_drift": 1.5587468005037626e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid8x8x8_s10_tau1.2",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 10,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.01149198161279298,
+      "state_grad_split_relative_l2": 2.1390022531214467e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.66294962115203,
+          "grad_finite": true,
+          "mass_abs_drift": 2.8421709430404007e-13,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.66294962115203,
+          "grad_finite": true,
+          "mass_abs_drift": 2.8421709430404007e-13,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.66294962115203,
+          "grad_finite": true,
+          "mass_abs_drift": 2.8421709430404007e-13,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid8x8x8_s20_tau0.8",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 20,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.03907289708096899,
+      "state_grad_split_relative_l2": 7.569122263913483e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.662769285149446,
+          "grad_finite": true,
+          "mass_abs_drift": 1.7621459846850485e-12,
+          "momentum_abs_drift": 2.897150329470593e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.662769285149446,
+          "grad_finite": true,
+          "mass_abs_drift": 1.7621459846850485e-12,
+          "momentum_abs_drift": 2.897150329470593e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.662769285149446,
+          "grad_finite": true,
+          "mass_abs_drift": 1.7621459846850485e-12,
+          "momentum_abs_drift": 2.897150329470593e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid8x8x8_s20_tau1.0",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 20,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.03870030046326271,
+      "state_grad_split_relative_l2": 7.603923362980731e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.662145355570683,
+          "grad_finite": true,
+          "mass_abs_drift": 6.252776074688882e-13,
+          "momentum_abs_drift": 2.416106516409301e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.662145355570683,
+          "grad_finite": true,
+          "mass_abs_drift": 6.252776074688882e-13,
+          "momentum_abs_drift": 2.416106516409301e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.662145355570683,
+          "grad_finite": true,
+          "mass_abs_drift": 6.252776074688882e-13,
+          "momentum_abs_drift": 2.416106516409301e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid8x8x8_s20_tau1.2",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 20,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.02200583701316952,
+      "state_grad_split_relative_l2": 4.132759990386308e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.662011207456207,
+          "grad_finite": true,
+          "mass_abs_drift": 6.252776074688882e-13,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.662011207456207,
+          "grad_finite": true,
+          "mass_abs_drift": 6.252776074688882e-13,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.662011207456207,
+          "grad_finite": true,
+          "mass_abs_drift": 6.252776074688882e-13,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid8x8x8_s40_tau0.8",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 40,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.07480114176401577,
+      "state_grad_split_relative_l2": 0.00015029282621202905,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.662139299941765,
+          "grad_finite": true,
+          "mass_abs_drift": 3.353761712787673e-12,
+          "momentum_abs_drift": 5.0305723172905546e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.662139299941765,
+          "grad_finite": true,
+          "mass_abs_drift": 3.353761712787673e-12,
+          "momentum_abs_drift": 5.0305723172905546e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.662139299941765,
+          "grad_finite": true,
+          "mass_abs_drift": 3.353761712787673e-12,
+          "momentum_abs_drift": 5.0305723172905546e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid8x8x8_s40_tau1.0",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 40,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.07988805875496335,
+      "state_grad_split_relative_l2": 0.00015109350274803936,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.661942164835502,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1937117960769683e-12,
+          "momentum_abs_drift": 3.9958159018745195e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.661942164835502,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1937117960769683e-12,
+          "momentum_abs_drift": 3.9958159018745195e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.661942164835502,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1937117960769683e-12,
+          "momentum_abs_drift": 3.9958159018745195e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid8x8x8_s40_tau1.2",
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "steps": 40,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.04332332127152199,
+      "state_grad_split_relative_l2": 8.395688636348805e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 9.661910949071919,
+          "grad_finite": true,
+          "mass_abs_drift": 1.0800249583553523e-12,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 9.661910949071919,
+          "grad_finite": true,
+          "mass_abs_drift": 1.0800249583553523e-12,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 9.661910949071919,
+          "grad_finite": true,
+          "mass_abs_drift": 1.0800249583553523e-12,
+          "momentum_abs_drift": 2.4741787777998282e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s10_tau0.8",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 10,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.019536339953766562,
+      "state_grad_split_relative_l2": 3.746854722837096e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.5435660842588,
+          "grad_finite": true,
+          "mass_abs_drift": 2.7284841053187847e-12,
+          "momentum_abs_drift": 6.703246762680666e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.5435660842588,
+          "grad_finite": true,
+          "mass_abs_drift": 2.7284841053187847e-12,
+          "momentum_abs_drift": 6.703246762680666e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.5435660842588,
+          "grad_finite": true,
+          "mass_abs_drift": 2.7284841053187847e-12,
+          "momentum_abs_drift": 6.703246762680666e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s10_tau1.0",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 10,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.019824480779764193,
+      "state_grad_split_relative_l2": 3.8044055368621035e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.53642877185955,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1368683772161603e-12,
+          "momentum_abs_drift": 4.973799150320701e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.53642877185955,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1368683772161603e-12,
+          "momentum_abs_drift": 4.973799150320701e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.53642877185955,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1368683772161603e-12,
+          "momentum_abs_drift": 4.973799150320701e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s10_tau1.2",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 10,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.010614970040004657,
+      "state_grad_split_relative_l2": 2.1033274687679154e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.534294540562055,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-13,
+          "momentum_abs_drift": 6.888967415955462e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.534294540562055,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-13,
+          "momentum_abs_drift": 6.888967415955462e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.534294540562055,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-13,
+          "momentum_abs_drift": 6.888967415955462e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s20_tau0.8",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 20,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.03839163223504876,
+      "state_grad_split_relative_l2": 7.495602509914073e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.536719650509692,
+          "grad_finite": true,
+          "mass_abs_drift": 5.9117155615240335e-12,
+          "momentum_abs_drift": 8.903074960742904e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.536719650509692,
+          "grad_finite": true,
+          "mass_abs_drift": 5.9117155615240335e-12,
+          "momentum_abs_drift": 8.903074960742904e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.536719650509692,
+          "grad_finite": true,
+          "mass_abs_drift": 5.9117155615240335e-12,
+          "momentum_abs_drift": 8.903074960742904e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s20_tau1.0",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 20,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.039711059180261875,
+      "state_grad_split_relative_l2": 7.495871150597066e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.53436975601314,
+          "grad_finite": true,
+          "mass_abs_drift": 1.8189894035458565e-12,
+          "momentum_abs_drift": 8.132533325706673e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.53436975601314,
+          "grad_finite": true,
+          "mass_abs_drift": 1.8189894035458565e-12,
+          "momentum_abs_drift": 8.132533325706673e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.53436975601314,
+          "grad_finite": true,
+          "mass_abs_drift": 1.8189894035458565e-12,
+          "momentum_abs_drift": 8.132533325706673e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s20_tau1.2",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 20,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.021850408520113853,
+      "state_grad_split_relative_l2": 4.513742839720666e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.533463285202053,
+          "grad_finite": true,
+          "mass_abs_drift": 2.0463630789890885e-12,
+          "momentum_abs_drift": 6.888967415955462e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.533463285202053,
+          "grad_finite": true,
+          "mass_abs_drift": 2.0463630789890885e-12,
+          "momentum_abs_drift": 6.888967415955462e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.533463285202053,
+          "grad_finite": true,
+          "mass_abs_drift": 2.0463630789890885e-12,
+          "momentum_abs_drift": 6.888967415955462e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s40_tau0.8",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 40,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.0749670841008902,
+      "state_grad_split_relative_l2": 0.0001532786888392037,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.533712254113645,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1368683772161603e-11,
+          "momentum_abs_drift": 1.7346558842822478e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.533712254113645,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1368683772161603e-11,
+          "momentum_abs_drift": 1.7346558842822478e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.533712254113645,
+          "grad_finite": true,
+          "mass_abs_drift": 1.1368683772161603e-11,
+          "momentum_abs_drift": 1.7346558842822478e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s40_tau1.0",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 40,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.0806731167347812,
+      "state_grad_split_relative_l2": 0.0001499165255929137,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.53272952197936,
+          "grad_finite": true,
+          "mass_abs_drift": 4.092726157978177e-12,
+          "momentum_abs_drift": 1.4938305555481178e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.53272952197936,
+          "grad_finite": true,
+          "mass_abs_drift": 4.092726157978177e-12,
+          "momentum_abs_drift": 1.4938305555481178e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.53272952197936,
+          "grad_finite": true,
+          "mass_abs_drift": 4.092726157978177e-12,
+          "momentum_abs_drift": 1.4938305555481178e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid12x12x12_s40_tau1.2",
+      "grid": [
+        12,
+        12,
+        12
+      ],
+      "steps": 40,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.04559903751637757,
+      "state_grad_split_relative_l2": 9.390367505141228e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": 18.53233694907052,
+          "grad_finite": true,
+          "mass_abs_drift": 3.865352482534945e-12,
+          "momentum_abs_drift": 9.664426065637204e-14,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": 18.53233694907052,
+          "grad_finite": true,
+          "mass_abs_drift": 3.865352482534945e-12,
+          "momentum_abs_drift": 9.664426065637204e-14,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": 18.53233694907052,
+          "grad_finite": true,
+          "mass_abs_drift": 3.865352482534945e-12,
+          "momentum_abs_drift": 9.664426065637204e-14,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s10_tau0.8",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 10,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.019506131572211323,
+      "state_grad_split_relative_l2": 3.691874461576897e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.061327256292507,
+          "grad_finite": true,
+          "mass_abs_drift": 5.9117155615240335e-12,
+          "momentum_abs_drift": 1.757785650632539e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.061327256292507,
+          "grad_finite": true,
+          "mass_abs_drift": 5.9117155615240335e-12,
+          "momentum_abs_drift": 1.757785650632539e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.061327256292507,
+          "grad_finite": true,
+          "mass_abs_drift": 5.9117155615240335e-12,
+          "momentum_abs_drift": 1.757785650632539e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s10_tau1.0",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 10,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.01961557464051278,
+      "state_grad_split_relative_l2": 3.837143547439194e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.077996196428615,
+          "grad_finite": true,
+          "mass_abs_drift": 2.2737367544323206e-12,
+          "momentum_abs_drift": 1.7171041084785901e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.077996196428615,
+          "grad_finite": true,
+          "mass_abs_drift": 2.2737367544323206e-12,
+          "momentum_abs_drift": 1.7171041084785901e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.077996196428615,
+          "grad_finite": true,
+          "mass_abs_drift": 2.2737367544323206e-12,
+          "momentum_abs_drift": 1.7171041084785901e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s10_tau1.2",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 10,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.010095539412276462,
+      "state_grad_split_relative_l2": 1.9293945525297062e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.083146376090554,
+          "grad_finite": true,
+          "mass_abs_drift": 1.8189894035458565e-12,
+          "momentum_abs_drift": 1.2710574864626038e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.083146376090554,
+          "grad_finite": true,
+          "mass_abs_drift": 1.8189894035458565e-12,
+          "momentum_abs_drift": 1.2710574864626038e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.083146376090554,
+          "grad_finite": true,
+          "mass_abs_drift": 1.8189894035458565e-12,
+          "momentum_abs_drift": 1.2710574864626038e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s20_tau0.8",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 20,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.03841885441716734,
+      "state_grad_split_relative_l2": 7.479020079768895e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.080730832508476,
+          "grad_finite": true,
+          "mass_abs_drift": 1.318767317570746e-11,
+          "momentum_abs_drift": 1.9012827806732918e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.080730832508476,
+          "grad_finite": true,
+          "mass_abs_drift": 1.318767317570746e-11,
+          "momentum_abs_drift": 1.9012827806732918e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.080730832508476,
+          "grad_finite": true,
+          "mass_abs_drift": 1.318767317570746e-11,
+          "momentum_abs_drift": 1.9012827806732918e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s20_tau1.0",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 20,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.03904187355190173,
+      "state_grad_split_relative_l2": 7.647303638699736e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.08581547440469,
+          "grad_finite": true,
+          "mass_abs_drift": 4.547473508864641e-12,
+          "momentum_abs_drift": 1.7171041084785901e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.08581547440469,
+          "grad_finite": true,
+          "mass_abs_drift": 4.547473508864641e-12,
+          "momentum_abs_drift": 1.7171041084785901e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.08581547440469,
+          "grad_finite": true,
+          "mass_abs_drift": 4.547473508864641e-12,
+          "momentum_abs_drift": 1.7171041084785901e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s20_tau1.2",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 20,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.018683406537437997,
+      "state_grad_split_relative_l2": 3.663469085580598e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.087642438650291,
+          "grad_finite": true,
+          "mass_abs_drift": 4.092726157978177e-12,
+          "momentum_abs_drift": 1.490447016536438e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.087642438650291,
+          "grad_finite": true,
+          "mass_abs_drift": 4.092726157978177e-12,
+          "momentum_abs_drift": 1.490447016536438e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.087642438650291,
+          "grad_finite": true,
+          "mass_abs_drift": 4.092726157978177e-12,
+          "momentum_abs_drift": 1.490447016536438e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s40_tau0.8",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 40,
+      "tau": 0.8,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.07471209482520265,
+      "state_grad_split_relative_l2": 0.0001509143149352814,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.08715726610018,
+          "grad_finite": true,
+          "mass_abs_drift": 2.637534635141492e-11,
+          "momentum_abs_drift": 3.697554072703522e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.08715726610018,
+          "grad_finite": true,
+          "mass_abs_drift": 2.637534635141492e-11,
+          "momentum_abs_drift": 3.697554072703522e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.08715726610018,
+          "grad_finite": true,
+          "mass_abs_drift": 2.637534635141492e-11,
+          "momentum_abs_drift": 3.697554072703522e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s40_tau1.0",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 40,
+      "tau": 1.0,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.08078744839348104,
+      "state_grad_split_relative_l2": 0.0001527563395234724,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.089107963571788,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-12,
+          "momentum_abs_drift": 3.6342020884332047e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.089107963571788,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-12,
+          "momentum_abs_drift": 3.6342020884332047e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.089107963571788,
+          "grad_finite": true,
+          "mass_abs_drift": 9.094947017729282e-12,
+          "momentum_abs_drift": 3.6342020884332047e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    },
+    {
+      "scenario": "grid16x16x16_s40_tau1.2",
+      "grid": [
+        16,
+        16,
+        16
+      ],
+      "steps": 40,
+      "tau": 1.2,
+      "forward_bitwise_equal": true,
+      "state_grad_relative_l2": 0.0442573039018887,
+      "state_grad_split_relative_l2": 8.925961277387508e-05,
+      "state_grad_finite": true,
+      "state_pass": true,
+      "final_finite": true,
+      "diagnostics": {
+        "reference": {
+          "loss": -6.089774808533926,
+          "grad_finite": true,
+          "mass_abs_drift": 8.185452315956354e-12,
+          "momentum_abs_drift": 1.7053025658242404e-13,
+          "final_finite": true
+        },
+        "bf16_fp64": {
+          "loss": -6.089774808533926,
+          "grad_finite": true,
+          "mass_abs_drift": 8.185452315956354e-12,
+          "momentum_abs_drift": 1.7053025658242404e-13,
+          "final_finite": true
+        },
+        "split_bf16_fp64": {
+          "loss": -6.089774808533926,
+          "grad_finite": true,
+          "mass_abs_drift": 8.185452315956354e-12,
+          "momentum_abs_drift": 1.7053025658242404e-13,
+          "final_finite": true
+        }
+      },
+      "thresholds": {
+        "state_grad_limit": 0.001
+      }
+    }
+  ],
+  "verdict": {
+    "pass": true,
+    "state_grad_pass_rate": 1.0
+  }
+}

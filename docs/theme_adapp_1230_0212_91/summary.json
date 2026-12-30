@@ -1,0 +1,99 @@
+{
+  "after": {
+    "all_passed": true,
+    "exit_code": 0,
+    "invalid_rejected": 14,
+    "invalid_total": 14,
+    "legal_passed": 4,
+    "legal_total": 4,
+    "max_gradient_relative_error": 4.292850989014817e-07
+  },
+  "base_commit": "bf298cff778b5afa46da0f1a498d8db201041f33",
+  "before": {
+    "all_passed": false,
+    "exit_code": 1,
+    "invalid_rejected": 0,
+    "invalid_total": 6,
+    "legal_passed": 4,
+    "legal_total": 4,
+    "max_gradient_relative_error": 4.292850989014817e-07
+  },
+  "commands": [
+    {
+      "cmd": "PYTHONPATH=src python3 examples/theme-adapp-1229-1846-94_precision_contract.py --output docs/theme_adapp_1230_0212_91/pre_fix_precision_contract.json --markdown docs/theme_adapp_1230_0212_91/pre_fix_precision_contract.md",
+      "phase": "before",
+      "rc": 1
+    },
+    {
+      "cmd": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_1846_94_precision_contract.py --disable-warnings --maxfail=1",
+      "phase": "before",
+      "rc": 1
+    },
+    {
+      "cmd": "PYTHONPATH=src python3 tools/theme_adapp_1230_0212_91_precision_regression.py --output docs/theme_adapp_1230_0212_91/results.json --markdown docs/theme_adapp_1230_0212_91/results.md",
+      "phase": "after",
+      "rc": 0
+    },
+    {
+      "cmd": "PYTHONPATH=src python3 tools/theme_adapp_1230_0212_91_precision_regression.py --check docs/theme_adapp_1230_0212_91/results.json",
+      "phase": "after",
+      "rc": 0
+    },
+    {
+      "cmd": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1230_0212_91_precision_regression.py --disable-warnings",
+      "phase": "after",
+      "rc": 0
+    },
+    {
+      "cmd": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_1846_94_precision_contract.py tests/test_gemm_step.py tests/test_ad_mrt_cumulant_gemm_m35967.py tests/test_mixed_ad.py tests/test_shared_vjp_collision.py --disable-warnings",
+      "phase": "after",
+      "rc": 0
+    },
+    {
+      "cmd": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_2056_93_forced_step.py --disable-warnings",
+      "phase": "after",
+      "rc": 0
+    },
+    {
+      "cmd": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1230_0212_91_precision_regression.py tests/test_theme_adapp_1229_1846_94_precision_contract.py tests/test_gemm_step.py tests/test_ad_mrt_cumulant_gemm_m35967.py tests/test_mixed_ad.py tests/test_shared_vjp_collision.py tests/test_theme_adapp_1229_2056_93_forced_step.py --disable-warnings",
+      "phase": "after",
+      "rc": 0
+    },
+    {
+      "cmd": "python3 -m ruff check tools/theme_adapp_1230_0212_91_precision_regression.py tests/test_theme_adapp_1230_0212_91_precision_regression.py",
+      "phase": "after",
+      "rc": 0
+    },
+    {
+      "cmd": "git diff --check",
+      "phase": "after",
+      "rc": 0
+    }
+  ],
+  "disposition": "implementation complete, pending independent verification",
+  "not_run": [
+    "full_repository_suite",
+    "accelerator_execution",
+    "bf16_backward",
+    "performance_memory_distributed_boundary_soft_solid_long_rollout"
+  ],
+  "resource": {
+    "gpu_jobs": [],
+    "local_test_wall_seconds": {
+      "combined": 22.94,
+      "forced": 10.8,
+      "new": 6.47,
+      "related": 12.64
+    },
+    "remote_jobs": [],
+    "wall_seconds_since_claim": 526
+  },
+  "source_sha256": "fd8763830f4988ac32977605051014fd5ecd482b39ff3e084ae8e8c5ae683af6",
+  "task_key": "theme-adapp-1230-0212-91",
+  "tests": {
+    "combined_passed": 143,
+    "forced_passed": 54,
+    "new_passed": 27,
+    "related_passed": 62
+  }
+}

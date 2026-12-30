@@ -1,0 +1,3 @@
+new: tests=31 failures=0 errors=0 skipped=0 time_s=0.408
+node_smoke: tests=5 failures=0 errors=0 skipped=0 time_s=23.079
+solver: tests=6 failures=0 errors=0 skipped=0 time_s=51.901

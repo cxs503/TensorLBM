@@ -58,6 +58,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 from multiprocessing import shared_memory
+from numbers import Real
 
 import numpy as np
 
@@ -119,6 +120,7 @@ class SuboffFastConfig:
     dump_w: str = ""
     fx_file: str = ""
     tag: str = ""
+    max_wall: float = 0.0  # wall-clock deadline in seconds; 0 disables it
 
     def __post_init__(self) -> None:
         self.grid = SuboffGrid.big(float(self.L))
@@ -218,7 +220,7 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             w = torch.from_numpy(w_np)
         s = 1.0 - w
         if shm_w is not None:
-            np.ndarray((nz, ny, nx), dtype=torch.float32, buffer=shm_w.buf)[z0 : z0 + nzl] = (
+            np.ndarray((nz, ny, nx), dtype=np.float32, buffer=shm_w.buf)[z0 : z0 + nzl] = (
                 w.numpy()
             )
 
@@ -319,7 +321,7 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             (
                 rank,
                 ms,
-                tmin * 1000.0,
+                (0.0 if tmin == float("inf") else tmin * 1000.0),
                 torch.get_num_threads(),
                 ncpu,
                 nzl,
@@ -362,13 +364,49 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
 # --------------------------------------------------------------------------- #
 # driver (never imports torch; workers are spawned, so the parent may have used torch/OpenMP itself)
 # --------------------------------------------------------------------------- #
+def _coerce_max_wall(value: object) -> float:
+    """Validate a wall-clock deadline without silently accepting booleans."""
+    if isinstance(value, (bool, np.bool_)) or not isinstance(value, Real):
+        raise ValueError("max_wall must be a finite non-negative real scalar")
+    result = float(value)
+    if not math.isfinite(result) or result < 0.0:
+        raise ValueError("max_wall must be a finite non-negative real scalar")
+    return result
+
+
+def _stop_processes(procs: list) -> None:
+    """Terminate and reap every started worker, escalating to kill if necessary."""
+    started = [proc for proc in procs if proc.pid is not None]
+    for proc in started:
+        if proc.is_alive():
+            proc.terminate()
+    deadline = time.perf_counter() + 5.0
+    for proc in started:
+        proc.join(timeout=max(0.0, deadline - time.perf_counter()))
+    for proc in started:
+        if proc.is_alive():
+            proc.kill()
+            proc.join(timeout=5.0)
+
+
+def _release_shared_memory(shms: list) -> None:
+    """Close and unlink every shared-memory segment owned by the driver."""
+    for shm in shms:
+        shm.close()
+        shm.unlink()
+
+
 def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
     """Run the case; returns the summary record (``error`` key set if a worker failed).
 
     Workers are started with the ``spawn`` method: a forked child of a parent that has already
     run OpenMP code inherits a dead thread pool and hangs in its first parallel region.  The
     price is a fresh interpreter per rank (``_worker`` pins its NUMA node before importing
-    torch).  Caller scripts need the usual ``if __name__ == "__main__":`` guard."""
+    torch).  Caller scripts need the usual ``if __name__ == "__main__":`` guard.  A positive
+    ``max_wall`` bounds the complete driver wait; expiry terminates and reaps all workers,
+    releases shared memory, and returns a structured error instead of hanging indefinitely.
+    """
+    cfg.max_wall = _coerce_max_wall(cfg.max_wall)
     assert 1 <= cfg.P <= cfg.shape[0], "P must be in 1..nz"
     if cfg.wfile:
         meta = os.path.splitext(cfg.wfile)[0] + ".json"
@@ -388,6 +426,7 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
     P = cfg.P
     ncell = nz * ny * nx
     t_all = time.perf_counter()
+    deadline = t_all + cfg.max_wall if cfg.max_wall > 0.0 else None
     shm_ref = (
         shared_memory.SharedMemory(create=True, size=19 * ncell * 4) if cfg.dump_final else None
     )
@@ -395,6 +434,7 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
     shm_lo = [shared_memory.SharedMemory(create=True, size=19 * ny * nx * 4) for _ in range(P)]
     shm_hi = [shared_memory.SharedMemory(create=True, size=19 * ny * nx * 4) for _ in range(P)]
     shm_fp = shared_memory.SharedMemory(create=True, size=P * 19 * 4)
+    shms = shm_lo + shm_hi + [shm_fp] + ([shm_ref] if shm_ref else []) + ([shm_w] if shm_w else [])
     names = {
         "lo": [s.name for s in shm_lo],
         "hi": [s.name for s in shm_hi],
@@ -416,35 +456,47 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
                     break
             if dead:
                 break
+            timeout = 2.0
+            if deadline is not None:
+                remaining = deadline - time.perf_counter()
+                if remaining <= 0.0:
+                    dead = "wall timeout after %.3f s" % cfg.max_wall
+                    break
+                timeout = min(timeout, remaining)
             try:
-                res.append(q.get(timeout=2.0))
+                res.append(q.get(timeout=timeout))
             except queue.Empty:
                 continue
     finally:
-        for p in procs:
-            if p.is_alive():
-                p.terminate()
-        for p in procs:
-            p.join()
+        _stop_processes(procs)
+    errs = [r for r in res if r[1] is None]
+    if errs:
+        _release_shared_memory(shms)
+        return {
+            "tag": cfg.tag,
+            "error": errs[0][10][:600],
+            "nerr": len(errs),
+            "reported": len(res),
+            "dead": dead,
+            "wall_s": round(time.perf_counter() - t_all, 3),
+        }
+    if dead or len(res) < P:
+        _release_shared_memory(shms)
+        return {
+            "tag": cfg.tag,
+            "error": dead or "only %d of %d ranks reported" % (len(res), P),
+            "nerr": P - len(res),
+            "reported": len(res),
+            "dead": dead,
+            "max_wall_s": cfg.max_wall,
+            "wall_s": round(time.perf_counter() - t_all, 3),
+        }
     dumps = {}
     if shm_ref is not None:
         dumps["final"] = np.ndarray((19,) + cfg.shape, dtype=np.float32, buffer=shm_ref.buf).copy()
     if shm_w is not None:
         dumps["w"] = np.ndarray(cfg.shape, dtype=np.float32, buffer=shm_w.buf).copy()
-    for s_ in (
-        shm_lo + shm_hi + [shm_fp] + ([shm_ref] if shm_ref else []) + ([shm_w] if shm_w else [])
-    ):
-        s_.close()
-        s_.unlink()
-    errs = [r for r in res if r[1] is None]
-    if errs:
-        return {"tag": cfg.tag, "error": errs[0][10][:600], "nerr": len(errs)}
-    if dead or len(res) < P:
-        return {
-            "tag": cfg.tag,
-            "error": dead or "only %d of %d ranks reported" % (len(res), P),
-            "nerr": P - len(res),
-        }
+    _release_shared_memory(shms)
     ms = max(r[1] for r in res)
     hist = next(r[12] for r in res if r[0] == 0) or []
     tail = [h[1] for h in hist[-max(1, len(hist) // 10) :]]
@@ -533,6 +585,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dump-w", default="", help="save the assembled fluid weight here (.npy)")
     ap.add_argument("--fx-file", default="", help="write the drag history (step fx fy fz) here")
     ap.add_argument("--tag", default="")
+    ap.add_argument(
+        "--max-wall",
+        type=float,
+        default=0.0,
+        help="wall-clock deadline in seconds for the driver wait (0 disables it)",
+    )
     a = ap.parse_args(argv)
     cfg = SuboffFastConfig(
         L=a.L,
@@ -553,6 +611,7 @@ def main(argv: list[str] | None = None) -> int:
         dump_w=a.dump_w,
         fx_file=a.fx_file,
         tag=a.tag,
+        max_wall=a.max_wall,
     )
     rec = run_suboff_fast(cfg)
     if "error" in rec:

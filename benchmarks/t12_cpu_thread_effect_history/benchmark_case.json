@@ -6,21 +6,34 @@
   "source": [
     "benchmarks/theme_siteadapt_t12_thread_scale.py",
     "tools/theme-siteadapt-1229-2102-00_t12_thread_effect_audit.py",
-    "tests/test_theme-siteadapt-1229-2102-00_t12_thread_effect_audit.py"
+    "tests/test_theme-siteadapt-1229-2102-00_t12_thread_effect_audit.py",
+    "benchmarks/theme_siteadapt_1230_0217_94_budget_probe.py",
+    "tests/test_theme_siteadapt_1230_0217_94_t12_budget.py"
   ],
   "config": [],
   "reference_files": [],
   "documentation": [
     "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit.md",
     "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.md",
-    "docs/architecture/migrations/x11-compatibility-and-t12-evidence-2026-12-30.json"
+    "docs/architecture/migrations/x11-compatibility-and-t12-evidence-2026-12-30.json",
+    "docs/architecture/migrations/suboff-cpu-and-t12-receipts-2026-12-30.json",
+    "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/report.md"
   ],
   "results": [
     "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit.json",
-    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.json"
+    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/audit_replication.json",
+    "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe.json",
+    "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after.json",
+    "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after_rep2.json",
+    "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_after_rep3.json",
+    "development/evidence/t12-pre-budget-audits/audit.json",
+    "development/evidence/t12-pre-budget-audits/audit_replication.json"
   ],
   "evidence": [
     "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/mutation_self_test.json",
-    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/pytest.txt"
+    "docs/evidence/theme-siteadapt-1229-2102-00_t12_thread_effect/pytest.txt",
+    "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/budget_probe_before.json",
+    "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/pytest.txt",
+    "docs/evidence/theme-siteadapt-1230-0217-94_t12_budget/site_gate.json"
   ]
 }

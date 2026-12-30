@@ -1,0 +1,69 @@
+{
+  "errors": [],
+  "max_relative_difference": 2.0556380629651939e-16,
+  "ok": true,
+  "raw_metric_samples": 63,
+  "recomputed": {
+    "gate": {
+      "legacy_over_optimized_total": 1.1145433273831558,
+      "observed_reduction": 0.10277153392689797,
+      "parity_pass": true,
+      "pass": true,
+      "performance_pass": true
+    },
+    "scopes": {
+      "legacy_mixed_fp32": {
+        "backward_us": {
+          "max": 485.32665024201077,
+          "median": 412.5363677740097,
+          "min": 397.31153349081677
+        },
+        "forward_us": {
+          "max": 263.52816571791965,
+          "median": 215.07073690493903,
+          "min": 208.3499332269033
+        },
+        "total_us": {
+          "max": 748.8548159599304,
+          "median": 627.0717009902,
+          "min": 605.66146671772
+        }
+      },
+      "optimized_mixed_fp32": {
+        "backward_us": {
+          "max": 426.66225880384445,
+          "median": 343.62044682105386,
+          "min": 336.71778440475464
+        },
+        "forward_us": {
+          "max": 281.21268004179,
+          "median": 219.4228818019231,
+          "min": 216.33111933867139
+        },
+        "total_us": {
+          "max": 707.8749388456345,
+          "median": 562.6265803972881,
+          "min": 553.048903743426
+        }
+      },
+      "torch_mm_fp64": {
+        "backward_us": {
+          "max": 402.80673901240027,
+          "median": 343.9892654617628,
+          "min": 332.85956333080924
+        },
+        "forward_us": {
+          "max": 205.57678242524463,
+          "median": 166.8710559606552,
+          "min": 160.84705541531247
+        },
+        "total_us": {
+          "max": 608.383521437645,
+          "median": 510.860321422418,
+          "min": 493.7066187461217
+        }
+      }
+    }
+  },
+  "summary_stats": 27
+}

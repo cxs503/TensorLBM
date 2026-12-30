@@ -1,0 +1,21 @@
+{
+  "lane": "X131",
+  "kind": "audit",
+  "target": "X08",
+  "hypothesis": "X08 的生产裸艇拓扑度量可复现，但其 passed 判据只验证通用闭合流形条件；对 SUBOFF 裸艇而言不充分，因为实体接触计算域边界或具有非零亏格的掩膜仍会被接受。严格裸艇参考门额外要求实体不接触域边界且 Euler 特征数恰为 2。",
+  "predicted_sign": "X08 对预声明的域边界接触与非零亏格反例出现假接受；X131 严格门全部拒绝，同时保持真实生产裸艇与合法实心体对照通过。",
+  "predicted_magnitude": "复现 X08 的 7/7 X01 基线、8/8 分辨率、512/512 相位；>=12 类反例中 X08 假接受 >=8 类，严格门拒绝 12/12；>=6/6 合法对照通过。",
+  "distinguishing_experiment": "不调用 X08 的汇总判据作为真值：直接从布尔掩膜独立计算域边界接触单元数与 Euler 特征数，并对 12 类预声明反例和合法对照分别比较 X08.passed 与 X131 strict_passed。真实工件复算绑定 X08 JSON 与源文件 SHA-256。",
+  "falsification_condition": "若 X08 对全部预声明反例均拒绝，或严格门拒绝任一真实生产裸艇/合法实心体对照，或真实工件 7/7、8/8、512/512 复算出现任一关键指标不一致，则本假设证伪。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x131_x08_topology_sufficiency.py --check",
+    "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x131_test_x08_topology_sufficiency.py"
+  ],
+  "created_at": "2026-12-30T01:38:10.863900+00:00",
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "max_array_cells": 1331,
+    "note": "Static geometry and small in-memory counterexamples only."
+  }
+}

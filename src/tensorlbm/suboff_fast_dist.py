@@ -61,6 +61,7 @@ import time
 from dataclasses import dataclass, field
 import multiprocessing
 from multiprocessing import shared_memory
+from threading import BrokenBarrierError
 
 import numpy as np
 
@@ -305,7 +306,7 @@ def _worker(
         s = 1.0 - w
         print("WORKER[%d]: geometry done (nzl=%d)" % (rank, nzl), flush=True)
         if shm_w is not None:
-            np.ndarray((nz, ny, nx), dtype=torch.float32, buffer=shm_w.buf)[z0 : z0 + nzl] = (
+            np.ndarray((nz, ny, nx), dtype=np.float32, buffer=shm_w.buf)[z0 : z0 + nzl] = (
                 w.numpy()
             )
 
@@ -434,7 +435,7 @@ def _worker(
             (
                 rank,
                 ms,
-                tmin * 1000.0,
+                (0.0 if tmin == float("inf") else tmin * 1000.0),
                 torch.get_num_threads(),
                 ncpu,
                 nzl,
@@ -454,23 +455,36 @@ def _worker(
     except Exception:  # noqa: BLE001
         import traceback
 
-        q.put(
-            (
-                rank,
-                None,
-                None,
-                None,
-                None,
-                None,
-                None,
-                None,
-                None,
-                None,
-                traceback.format_exc()[:600],
-                None,
-                None,
+        try:
+            q.put(
+                (
+                    rank,
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                    traceback.format_exc()[:600],
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                )
             )
-        )
+        finally:
+            # A setup failure must release the driver and the sibling workers from
+            # their lock-step barriers; otherwise the node driver waits forever.
+            for barrier in (b1, b2, b3, b4):
+                try:
+                    barrier.abort()
+                except Exception:  # noqa: BLE001
+                    pass
     finally:
         for s_ in shms:
             try:
@@ -538,6 +552,17 @@ def _driver(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
     created.append(shm_fp)
     shm_fg = shared_memory.SharedMemory(name=names["force_global"], create=True, size=19 * 4)
     created.append(shm_fg)
+    shm_ref = (
+        shared_memory.SharedMemory(name=names["ref"], create=True, size=19 * ncell * 4)
+        if names["ref"]
+        else None
+    )
+    shm_w = (
+        shared_memory.SharedMemory(name=names["w"], create=True, size=ncell * 4)
+        if names["w"]
+        else None
+    )
+    created += [s_ for s_ in (shm_ref, shm_w) if s_ is not None]
 
     # ---- inter-node staging (created by the driver, seen by the workers)
     slo = shared_memory.SharedMemory(name=names["send_lo"], create=True, size=19 * ny * nx * 4)
@@ -616,30 +641,96 @@ def _driver(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
     n_steps = cfg.warm + cfg.steps
     t_exch = 0.0
     t_red = 0.0
+
+    def summary(**extra) -> dict:
+        rec = {
+            "node": cfg.node,
+            "n_nodes": cfg.n_nodes,
+            "p_local": cfg.p_local,
+            "nstrip": nstrip,
+            "t_exch": round(t_exch, 4),
+            "t_red": round(t_red, 4),
+            "t_total": round(time.perf_counter() - t_all, 4),
+            "halo_mb": round(5 * ny * nx * 4 * 2 / 1e6, 2),
+        }
+        rec.update(extra)
+        return rec
+
+    def drain_worker_errors() -> list[dict]:
+        errors: list[dict] = []
+        while True:
+            try:
+                item = q.get_nowait()
+            except queue.Empty:
+                break
+            if item and item[1] is None:
+                errors.append({"rank": item[0], "error": item[10]})
+        return errors
+
+    def cleanup() -> None:
+        for proc in procs:
+            if proc.is_alive():
+                proc.terminate()
+        deadline = time.perf_counter() + 5.0
+        for proc in procs:
+            proc.join(timeout=max(0.0, deadline - time.perf_counter()))
+        for shm in created:
+            try:
+                shm.close()
+                shm.unlink()
+            except Exception:  # noqa: BLE001
+                pass
+        try:
+            dist.destroy_process_group()
+        except Exception:  # noqa: BLE001
+            pass
+
     print(
         "DRIVER: starting %d steps, p_local=%d, n_nodes=%d" % (n_steps, cfg.p_local, cfg.n_nodes),
         flush=True,
     )
-    for _ in range(n_steps):
-        b1.wait()  # (1) workers' boundary planes staged
-        t0 = time.perf_counter()
-        exchange_halo()  # inter-node exchange (nstrip parallel streams)
-        t1 = time.perf_counter()
-        t_exch += t1 - t0
-        b2.wait()  # (2) received planes published
-        b3.wait()  # (3) workers' per-worker force written
-        t2 = time.perf_counter()
-        reduce_force()  # cross-node all_reduce
-        t3 = time.perf_counter()
-        t_red += t3 - t2
-        b4.wait()  # (4) global force published
+    try:
+        for _ in range(n_steps):
+            b1.wait()  # (1) workers' boundary planes staged
+            t0 = time.perf_counter()
+            exchange_halo()  # inter-node exchange (nstrip parallel streams)
+            t1 = time.perf_counter()
+            t_exch += t1 - t0
+            b2.wait()  # (2) received planes published
+            b3.wait()  # (3) workers' per-worker force written
+            t2 = time.perf_counter()
+            reduce_force()  # cross-node all_reduce
+            t3 = time.perf_counter()
+            t_red += t3 - t2
+            b4.wait()  # (4) global force published
+        if cfg.dump_final:
+            # The workers publish their final slabs through these two barriers.
+            b1.wait()
+            b2.wait()
+    except BrokenBarrierError as exc:
+        deadline = time.perf_counter() + 2.0
+        for proc in procs:
+            proc.join(timeout=max(0.0, deadline - time.perf_counter()))
+        worker_errors = drain_worker_errors()
+        detail = (
+            worker_errors[0]["error"].strip().splitlines()[-1]
+            if worker_errors
+            else str(exc)
+        )
+        cleanup()
+        return summary(
+            error="worker barrier aborted: %s" % detail,
+            worker_errors=worker_errors,
+            workers=[],
+            dead="barrier aborted",
+        )
 
     # ---- collect worker results
     res, dead = [], ""
     while len(res) < cfg.p_local and not dead:
-        for r, p in enumerate(procs):
-            if p.exitcode not in (None, 0):
-                dead = "rank %d exited with code %s" % (r, p.exitcode)
+        for r, proc in enumerate(procs):
+            if proc.exitcode not in (None, 0):
+                dead = "rank %d exited with code %s" % (r, proc.exitcode)
                 break
         if dead:
             break
@@ -650,26 +741,25 @@ def _driver(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
             res.append(item)
         except queue.Empty:
             continue
-    for p in procs:
-        p.join(timeout=30)
-    for sh in created:
-        try:
-            sh.close()
-            sh.unlink()
-        except Exception:  # noqa: BLE001
-            pass
-    return {
-        "node": cfg.node,
-        "n_nodes": cfg.n_nodes,
-        "p_local": cfg.p_local,
-        "nstrip": nstrip,
-        "t_exch": round(t_exch, 4),
-        "t_red": round(t_red, 4),
-        "t_total": round(time.perf_counter() - t_all, 4),
-        "halo_mb": round(5 * ny * nx * 4 * 2 / 1e6, 2),
-        "workers": res,
-        "dead": dead,
-    }
+    deadline = time.perf_counter() + 5.0
+    for proc in procs:
+        proc.join(timeout=max(0.0, deadline - time.perf_counter()))
+    errs = [item for item in res if item[1] is None]
+    if errs or dead or len(res) < cfg.p_local:
+        worker_errors = [
+            {"rank": item[0], "error": item[10]} for item in errs
+        ] or drain_worker_errors()
+        error = errs[0][10] if errs else (dead or "only %d of %d ranks reported" % (len(res), cfg.p_local))
+        cleanup()
+        return summary(error=error, worker_errors=worker_errors, workers=res, dead=dead)
+
+    dumps: dict = {}
+    if shm_ref is not None:
+        dumps["final"] = np.ndarray((19,) + cfg.shape, dtype=np.float32, buffer=shm_ref.buf).copy()
+    if shm_w is not None:
+        dumps["w"] = np.ndarray(cfg.shape, dtype=np.float32, buffer=shm_w.buf).copy()
+    cleanup()
+    return summary(workers=res, dead=dead, **dumps)
 
 
 
@@ -1164,7 +1254,7 @@ def _fullnode_rank(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
             "hi_kind": hi_kind,
             "balance": "weighted" if cfg.balance_file else "equal",
             "ms": round(ms, 4),
-            "tmin_ms": round(tmin * 1000.0, 4),
+            "tmin_ms": round((0.0 if tmin == float("inf") else tmin * 1000.0), 4),
             "threads": torch.get_num_threads(),
             "ncpu": ncpu,
             "nzl": nzl,
@@ -1236,10 +1326,7 @@ def _fullnode_rank(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
 def run_suboff_fast_dist(cfg: SuboffFastDistConfig, out_dir: str = ".") -> dict:
     """Run this node's driver.  Returns the per-node SRES record (dict)."""
     os.makedirs(out_dir, exist_ok=True)
-    rec = _driver(cfg, out_dir)
-    if cfg.dump_final and "final" not in rec:
-        pass
-    return rec
+    return _driver(cfg, out_dir)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1334,9 +1421,17 @@ def main(argv: list[str] | None = None) -> int:
         print("SDONE", flush=True)
         return 1 if "error" in rec else 0
     rec = run_suboff_fast_dist(cfg, a.out_dir)
+    if "error" in rec:
+        print("SRES " + json.dumps(rec), flush=True)
+        print("SDONE", flush=True)
+        return 1
+    if "final" in rec:
+        np.save(cfg.dump_final, rec.pop("final"))
+    if "w" in rec:
+        np.save(cfg.dump_w, rec.pop("w"))
     print("SRES " + json.dumps(rec), flush=True)
     print("SDONE", flush=True)
-    return 1 if "error" in rec else 0
+    return 0
 
 
 if __name__ == "__main__":

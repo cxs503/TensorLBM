@@ -144,6 +144,25 @@ def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
     return result
 
 
+def _jacobi_rotation_tangent(tau: float) -> float:
+    """Return the stable Jacobi rotation tangent without squaring overflow.
+
+    The historical expression ``tau * tau`` becomes infinity for large but
+    finite ``tau``.  That makes the tangent zero while the caller still counts
+    a rotation, so the sweep loop can hit its cap without converging.  Keep the
+    original arithmetic on the ordinary path and use ``hypot`` only when the
+    square would overflow.
+    """
+    tau_squared = tau * tau
+    if math.isfinite(tau_squared):
+        denominator = abs(tau) + math.sqrt(1.0 + tau_squared)
+    else:
+        denominator = abs(tau) + math.hypot(1.0, tau)
+    if denominator == 0.0:
+        return 0.0
+    return math.copysign(1.0, tau) / denominator
+
+
 def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
     """Return singular values using one-sided Jacobi rotations.
 
@@ -183,7 +202,11 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
                     continue
 
                 tau = (beta - alpha) / (2.0 * gamma)
-                tangent = math.copysign(1.0, tau) / (abs(tau) + math.sqrt(1.0 + tau * tau))
+                tangent = _jacobi_rotation_tangent(tau)
+                if tangent == 0.0:
+                    # The rotation is below representable precision; do not
+                    # count a no-op as progress toward the sweep cap.
+                    continue
                 cosine = 1.0 / math.sqrt(1.0 + tangent * tangent)
                 sine = cosine * tangent
                 # Compute both replacements before writing either column: the
