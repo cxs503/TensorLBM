@@ -31,7 +31,7 @@
 
 ## 3. 设备证据
 
-运行脚本 `scripts/sdaa_first_case.py` 在 SDAA 设备上执行，输出中包含：
+归档的[验证脚本](../development/verification/sdaa_first_physics/sdaa_first_case.py)曾在 SDAA 设备上执行，输出中包含：
 
 ```
 torch.sdaa.get_device_name(0) = /dev/tcaicard5
@@ -82,14 +82,16 @@ device = sdaa
 
 | 文件 | 说明 |
 |------|------|
-| `scripts/sdaa_first_case.py` | 独立运行脚本（不修改已有业务代码） |
+| [验证脚本](../development/verification/sdaa_first_physics/sdaa_first_case.py) | 从仓库根目录运行的历史验证脚本 |
 | `benchmarks/verified/couette_2d/evidence/sdaa/sdaa_couette_result.json` | 完整结果 JSON（含设备名、误差、剖面数据） |
 
 ## 7. 运行方式
 
+从仓库根目录执行下列命令。原脚本路径、设备依赖和结果文件校验见[迁移台账](architecture/migrations/sdaa-first-physics-driver-placement-2026-12-30.json)。
+
 ```bash
 cd /srv/tensor/agent/work/m10
-PYTHONPATH=src python scripts/sdaa_first_case.py \
+PYTHONPATH=src python development/verification/sdaa_first_physics/sdaa_first_case.py \
     --H 62 --tau 0.8 --u0 0.05 --steps 500 --avg 200 \
     --out outputs/sdaa/couette_2d/sdaa_couette_result.json
 ```
