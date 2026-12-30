@@ -1,0 +1,44 @@
+{
+  "lane": "X144",
+  "kind": "experiment",
+  "target": "examples/suboff_experimental_resistance.py direct checkpoint v4",
+  "hypothesis": "同配置连续与分段续跑的最终 population、历史、pending block 与结果逐位一致；但 checkpoint_signature 使用原始 outlet_sponge_width，把 0（继承 sponge_width=2）与显式 2 的物理等效配置误判为不匹配。严格 canonical guard 应接受 0/2 并拒绝 0/4。",
+  "predicted_sign": "same_config_max_abs_diff=0；equivalent_config_false_rejection=1；true_mismatch_acceptance=0；strict_guard_equivalent_accept=1；strict_guard_mismatch_reject=1",
+  "predicted_magnitude": {
+    "same_config_bitwise_cases": "3/3",
+    "equivalent_false_rejections": "1/1",
+    "true_mismatch_false_accepts": "0/1",
+    "strict_guard_cases": "2/2"
+  },
+  "distinguishing_experiment": "L=12、32×12×12、40 步：连续 40 对 7+33 与 20+20 分段，逐位比较最终 checkpoint 全部张量与数值结果；随后以 0→2 等效配置和 0→4 真实不匹配配置尝试 resume。",
+  "falsification_condition": [
+    "任一同配置最终张量或结果非逐位一致",
+    "0→2 等效配置被现有 guard 接受",
+    "0→4 真实不匹配被现有 guard 接受",
+    "严格 canonical guard 接受 0/4 或拒绝 0/2"
+  ],
+  "planned_runs": [
+    "continuous_40",
+    "split_7_resume",
+    "split_20_resume",
+    "equivalent_0_to_2_resume_attempt",
+    "mismatch_0_to_4_resume_attempt"
+  ],
+  "created_at": "2026-12-30T04:31:19.792412+00:00",
+  "resource_plan": {
+    "location": "container_micro_only",
+    "max_steps_per_process": 40,
+    "max_grid_cells": 4608,
+    "remote_jobs": 0,
+    "gpu_jobs": 0
+  },
+  "updates": [
+    {
+      "created_at": "2026-12-30T04:36:31.751644+00:00",
+      "note": "The prereg predicted 3/3 continuity cases but listed two split points. Before running the third case, add split step 13 so the planned repetitions match the predeclared 3/3 magnitude; thresholds and analysis are unchanged.",
+      "added_split_steps": [
+        13
+      ]
+    }
+  ]
+}
