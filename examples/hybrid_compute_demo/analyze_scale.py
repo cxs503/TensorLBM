@@ -249,6 +249,11 @@ def round_metrics(
     idle = alloc - busy
     interference = (cpu_total - cpu_solo) / cores
     slack = t_serial - cpu_solo / cores
+    # Closing identity of the three-column ledger (independent audit F1/F2):
+    #   waste = idle + interference - baseline_slack
+    # i.e. baseline_slack is a *credit* (the serial baseline ran faster than
+    # the item's solo CPU time), so it is stored with a negative sign and the
+    # three stored components sum exactly to the stored waste_domain_s column.
     waste = alloc - t_serial
     return {
         "_items": items,
@@ -282,7 +287,7 @@ def round_metrics(
         "waste_components_domain_s": {
             "idle": rnd(idle, 1),
             "interference": rnd(interference, 1),
-            "baseline_slack": rnd(slack, 1),
+            "baseline_slack": rnd(-slack, 1),
         },
         "per_class": per_cls,
         "classes_without_baseline": missing,
