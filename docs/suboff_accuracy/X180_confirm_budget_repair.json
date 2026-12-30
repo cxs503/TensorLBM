@@ -1,0 +1,1142 @@
+{
+  "cfd_validation": false,
+  "checks_not_run": [
+    "flow solver execution",
+    "remote or accelerator jobs",
+    "physical C_T accuracy or stationarity",
+    "independent model or human review"
+  ],
+  "current_archive": {
+    "n_rows": 5,
+    "rows": [
+      {
+        "L": 240.0,
+        "Re": 1000.0,
+        "budget_grade": "B",
+        "id": "l240_single_node_six_repeats",
+        "node_hours": 41.01460000000001,
+        "selection_reason": "rc must be integer zero",
+        "selection_status": "WITHHELD",
+        "wall_h": 41.01460000000001
+      },
+      {
+        "L": 240.0,
+        "Re": null,
+        "budget_grade": "B",
+        "id": "l240_two_node_carried_over",
+        "node_hours": 51.31053333333334,
+        "selection_reason": "rc must be integer zero",
+        "selection_status": "WITHHELD",
+        "wall_h": 25.65526666666667
+      },
+      {
+        "L": 240.0,
+        "Re": null,
+        "budget_grade": "C",
+        "id": "l240_fast_reference_failed_probe",
+        "node_hours": 16.323133333333335,
+        "selection_reason": "budget_grade must be A or B",
+        "selection_status": "WITHHELD",
+        "wall_h": 16.323133333333335
+      },
+      {
+        "L": 120.0,
+        "Re": 1000.0,
+        "budget_grade": "C",
+        "id": "l120_ad_timed_loop",
+        "node_hours": null,
+        "selection_reason": "budget_grade must be A or B",
+        "selection_status": "WITHHELD",
+        "wall_h": 14.573066666666668
+      },
+      {
+        "L": 90.0,
+        "Re": 1000000.0,
+        "budget_grade": null,
+        "id": "l90_mixed_precision_pilot",
+        "node_hours": null,
+        "selection_reason": "budget_absent",
+        "selection_status": "NOT_SUPPORTED",
+        "wall_h": null
+      }
+    ],
+    "selected_id": null,
+    "status_counts": {
+      "ELIGIBLE": 0,
+      "NOT_SUPPORTED": 1,
+      "WITHHELD": 4
+    }
+  },
+  "existing_case_replay": {
+    "families": {
+      "X125": {
+        "n_cases": 9,
+        "n_correct": 9,
+        "n_legacy_false_accepts": 9,
+        "rows": [
+          {
+            "correct": true,
+            "description": "total_steps=1",
+            "expected": "WITHHELD",
+            "id": "P1",
+            "legacy": {
+              "accepted": true,
+              "result": "ACCEPT"
+            },
+            "repair": {
+              "reason": "protocol_plan total_steps differs from budget steps",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "warmup_steps=0",
+            "expected": "WITHHELD",
+            "id": "P2",
+            "legacy": {
+              "accepted": true,
+              "result": "ACCEPT"
+            },
+            "repair": {
+              "reason": "protocol_plan warmup_steps is inconsistent",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "sample_steps=0",
+            "expected": "WITHHELD",
+            "id": "P3",
+            "legacy": {
+              "accepted": true,
+              "result": "ACCEPT"
+            },
+            "repair": {
+              "reason": "protocol_plan sample_steps must be a positive integer",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "sample_fraction=1.5",
+            "expected": "WITHHELD",
+            "id": "P4",
+            "legacy": {
+              "accepted": true,
+              "result": "ACCEPT"
+            },
+            "repair": {
+              "reason": "protocol_plan sample fraction is outside the frozen 20-percent to 100-percent range",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "missing steps_per_flow_through",
+            "expected": "WITHHELD",
+            "id": "P5",
+            "legacy": {
+              "accepted": true,
+              "result": "ACCEPT"
+            },
+            "repair": {
+              "reason": "protocol_plan is missing required fields",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "REAL Ma with null value",
+            "expected": "WITHHELD",
+            "id": "P6",
+            "legacy": {
+              "accepted": true,
+              "result": "ELIGIBLE"
+            },
+            "repair": {
+              "reason": "coverage Ma must be REAL with a non-null value",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "source hash mismatch",
+            "expected": "WITHHELD",
+            "id": "P7",
+            "legacy": {
+              "accepted": true,
+              "result": "ELIGIBLE"
+            },
+            "repair": {
+              "reason": "source_hash_match must be true",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "failed probe completed zero runs",
+            "expected": "WITHHELD",
+            "id": "P8",
+            "legacy": {
+              "accepted": true,
+              "result": "ELIGIBLE"
+            },
+            "repair": {
+              "reason": "rc must be integer zero",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "root-step semantics",
+            "expected": "NOT_SUPPORTED",
+            "id": "P9",
+            "legacy": {
+              "accepted": true,
+              "result": "ELIGIBLE"
+            },
+            "repair": {
+              "reason": "step_semantics_not_lattice",
+              "status": "NOT_SUPPORTED"
+            }
+          }
+        ]
+      },
+      "X135": {
+        "n_cases": 23,
+        "n_correct": 23,
+        "n_reference_matches": 23,
+        "rows": [
+          {
+            "correct": true,
+            "description": "wall_s differs from s_per_step times steps",
+            "expected": "WITHHELD",
+            "family": "budget_identity",
+            "id": "B01",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.wall_s is inconsistent with s_per_step and steps",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "wall_h differs from wall_s divided by 3600",
+            "expected": "WITHHELD",
+            "family": "budget_identity",
+            "id": "B02",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.wall_h is inconsistent with wall_s",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "node_hours differs from wall_h times nodes",
+            "expected": "WITHHELD",
+            "family": "budget_identity",
+            "id": "B03",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.node_hours is inconsistent with wall_h and nodes",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "rank_hours differs from wall_h times procs",
+            "expected": "WITHHELD",
+            "family": "budget_identity",
+            "id": "B04",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.rank_hours is inconsistent with wall_h and procs",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "steps differs from the step-time identity",
+            "expected": "WITHHELD",
+            "family": "budget_identity",
+            "id": "B05",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.wall_s is inconsistent with s_per_step and steps",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "nodes differs from the node-hour identity",
+            "expected": "WITHHELD",
+            "family": "budget_identity",
+            "id": "B06",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.node_hours is inconsistent with wall_h and nodes",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "procs differs from the rank-hour identity",
+            "expected": "WITHHELD",
+            "family": "budget_identity",
+            "id": "B07",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.rank_hours is inconsistent with wall_h and procs",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "nodes is positive but node_hours is null",
+            "expected": "WITHHELD",
+            "family": "budget_pairing",
+            "id": "B08",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.nodes and node_hours must be paired",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "procs is positive but rank_hours is null",
+            "expected": "WITHHELD",
+            "family": "budget_pairing",
+            "id": "B09",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.procs and rank_hours must be paired",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "node_hours is present but nodes is absent",
+            "expected": "WITHHELD",
+            "family": "budget_pairing",
+            "id": "B10",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.nodes and node_hours must be paired",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "rank_hours is present but procs is absent",
+            "expected": "WITHHELD",
+            "family": "budget_pairing",
+            "id": "B11",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "budget.procs and rank_hours must be paired",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "lattice REAL value is numeric",
+            "expected": "WITHHELD",
+            "family": "categorical_semantics",
+            "id": "C01",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "coverage lattice must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "GEMM REAL value is numeric",
+            "expected": "WITHHELD",
+            "family": "categorical_semantics",
+            "id": "C02",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "coverage GEMM must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "checkpoint REAL value is numeric",
+            "expected": "WITHHELD",
+            "family": "categorical_semantics",
+            "id": "C03",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "coverage checkpoint must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "collision REAL value is numeric",
+            "expected": "WITHHELD",
+            "family": "categorical_semantics",
+            "id": "C04",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "coverage collision must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "wall_treatment REAL value is numeric",
+            "expected": "WITHHELD",
+            "family": "categorical_semantics",
+            "id": "C05",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "coverage wall_treatment must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "lattice REAL value is negative numeric",
+            "expected": "WITHHELD",
+            "family": "categorical_semantics",
+            "id": "C06",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "coverage lattice must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "GEMM REAL value is zero numeric",
+            "expected": "WITHHELD",
+            "family": "categorical_semantics",
+            "id": "C07",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "coverage GEMM must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "row id is missing",
+            "expected": "WITHHELD",
+            "family": "row_identity",
+            "id": "I01",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "row id must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "row id is null",
+            "expected": "WITHHELD",
+            "family": "row_identity",
+            "id": "I02",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "row id must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "row id is empty",
+            "expected": "WITHHELD",
+            "family": "row_identity",
+            "id": "I03",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "row id must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "row id is a list",
+            "expected": "WITHHELD",
+            "family": "row_identity",
+            "id": "I04",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "row id must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "row id is boolean",
+            "expected": "WITHHELD",
+            "family": "row_identity",
+            "id": "I05",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "row id must be a non-empty string",
+              "status": "WITHHELD"
+            }
+          }
+        ]
+      },
+      "X141": {
+        "n_cases": 18,
+        "n_correct": 18,
+        "n_reference_matches": 18,
+        "rows": [
+          {
+            "correct": true,
+            "description": "cost-only budget has no step-time evidence",
+            "expected": "WITHHELD",
+            "family": "protocol_length",
+            "id": "P01",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "confirmation budget requires s_per_step",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "one-step budget is internally consistent",
+            "expected": "WITHHELD",
+            "family": "protocol_length",
+            "id": "P02",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan total_steps differs from budget steps",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "L=240 budget is one step below ten flow-throughs",
+            "expected": "WITHHELD",
+            "family": "protocol_length",
+            "id": "P03",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan total_steps differs from budget steps",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "L=120 budget is one step below ten flow-throughs",
+            "expected": "WITHHELD",
+            "family": "protocol_length",
+            "id": "P04",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan L differs from row L",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "huge L keeps the L=240 step count",
+            "expected": "WITHHELD",
+            "family": "protocol_length",
+            "id": "P05",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan L differs from row L",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan total_steps differs from budget steps",
+            "expected": "WITHHELD",
+            "family": "protocol_plan",
+            "id": "P06",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan total_steps differs from budget steps",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan has zero warm-up steps",
+            "expected": "WITHHELD",
+            "family": "protocol_plan",
+            "id": "P07",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan warmup_steps is inconsistent",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan sample fraction is 0.1",
+            "expected": "WITHHELD",
+            "family": "protocol_plan",
+            "id": "P08",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan sample fraction is outside the frozen 20-percent to 100-percent range",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan has only seven sample blocks",
+            "expected": "WITHHELD",
+            "family": "protocol_plan",
+            "id": "P09",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan requires at least eight sampled flow-through blocks",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan has only nine total flow-throughs",
+            "expected": "WITHHELD",
+            "family": "protocol_plan",
+            "id": "P10",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan requires at least ten total flow-throughs",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan physical FTT is off by one",
+            "expected": "WITHHELD",
+            "family": "protocol_plan",
+            "id": "P11",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan steps_per_flow_through differs from the rounded production grid",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan L differs from row L",
+            "expected": "WITHHELD",
+            "family": "protocol_plan",
+            "id": "P12",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan L differs from row L",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "Mach equals the excluded 0.25 limit",
+            "expected": "WITHHELD",
+            "family": "mach_range",
+            "id": "M01",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "Mach must be finite and in [0, 0.25)",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "Mach is 1.0",
+            "expected": "WITHHELD",
+            "family": "mach_range",
+            "id": "M02",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "Mach must be finite and in [0, 0.25)",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "Mach is 1e308",
+            "expected": "WITHHELD",
+            "family": "mach_range",
+            "id": "M03",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "Mach must be finite and in [0, 0.25)",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "source_hash_match is true but source_files is empty",
+            "expected": "WITHHELD",
+            "family": "source_provenance",
+            "id": "V01",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "source_files must be a non-empty list",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "source file hash is wrong",
+            "expected": "WITHHELD",
+            "family": "source_provenance",
+            "id": "V02",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "source file sha256 does not match",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "source file path escapes the repository",
+            "expected": "WITHHELD",
+            "family": "source_provenance",
+            "id": "V03",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "source file path must stay inside the repository",
+              "status": "WITHHELD"
+            }
+          }
+        ]
+      },
+      "X143": {
+        "n_cases": 13,
+        "n_correct": 13,
+        "n_reference_matches": 13,
+        "rows": [
+          {
+            "correct": true,
+            "description": "protocol_plan is absent",
+            "expected": "WITHHELD",
+            "family": "plan_presence_binding",
+            "id": "P01",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan must be an object",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan is absent and row warm is zero",
+            "expected": "WITHHELD",
+            "family": "plan_presence_binding",
+            "id": "P02",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan must be an object",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "protocol_plan is absent and row u_in contradicts the default",
+            "expected": "WITHHELD",
+            "family": "plan_presence_binding",
+            "id": "P03",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan must be an object",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "row warm is zero while protocol_plan requires two flow-throughs",
+            "expected": "WITHHELD",
+            "family": "plan_presence_binding",
+            "id": "P04",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "row warm metadata is not bound to protocol_plan",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "row u_in contradicts protocol_plan",
+            "expected": "WITHHELD",
+            "family": "plan_presence_binding",
+            "id": "P05",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan u_in differs from row u_in",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "row nx_over_l contradicts protocol_plan and the production domain",
+            "expected": "WITHHELD",
+            "family": "plan_presence_binding",
+            "id": "P06",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan nx_over_l differs from row nx_over_l",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "20 total flow-throughs, 12 warm-up, 8 sampled blocks (40 percent sample window)",
+            "expected": "ELIGIBLE",
+            "family": "sample_window",
+            "id": "S01",
+            "reference": "ELIGIBLE",
+            "repair": {
+              "reason": "all_bindings_consistent",
+              "status": "ELIGIBLE"
+            }
+          },
+          {
+            "correct": true,
+            "description": "20 total flow-throughs, 11 warm-up, 9 sampled blocks (45 percent sample window)",
+            "expected": "ELIGIBLE",
+            "family": "sample_window",
+            "id": "S02",
+            "reference": "ELIGIBLE",
+            "repair": {
+              "reason": "all_bindings_consistent",
+              "status": "ELIGIBLE"
+            }
+          },
+          {
+            "correct": true,
+            "description": "20 total flow-throughs, 10 warm-up, 10 sampled blocks (50 percent sample window)",
+            "expected": "ELIGIBLE",
+            "family": "sample_window",
+            "id": "S03",
+            "reference": "ELIGIBLE",
+            "repair": {
+              "reason": "all_bindings_consistent",
+              "status": "ELIGIBLE"
+            }
+          },
+          {
+            "correct": true,
+            "description": "L=0.3 uses continuous 6L FTT=30 instead of rounded-grid FTT=34",
+            "expected": "WITHHELD",
+            "family": "grid_flow_through",
+            "id": "G01",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan steps_per_flow_through differs from the rounded production grid",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "L=240.1 uses continuous 6L FTT=24010 instead of rounded-grid FTT=24017",
+            "expected": "WITHHELD",
+            "family": "grid_flow_through",
+            "id": "G02",
+            "reference": "WITHHELD",
+            "repair": {
+              "reason": "protocol_plan steps_per_flow_through differs from the rounded production grid",
+              "status": "WITHHELD"
+            }
+          },
+          {
+            "correct": true,
+            "description": "L=0.3 corrected rounded-grid FTT=34 plan",
+            "expected": "ELIGIBLE",
+            "family": "grid_flow_through",
+            "id": "G03",
+            "reference": "ELIGIBLE",
+            "repair": {
+              "reason": "all_bindings_consistent",
+              "status": "ELIGIBLE"
+            }
+          },
+          {
+            "correct": true,
+            "description": "L=240.1 corrected rounded-grid FTT=24017 plan",
+            "expected": "ELIGIBLE",
+            "family": "grid_flow_through",
+            "id": "G04",
+            "reference": "ELIGIBLE",
+            "repair": {
+              "reason": "all_bindings_consistent",
+              "status": "ELIGIBLE"
+            }
+          }
+        ]
+      }
+    },
+    "n_cases": 63,
+    "n_correct": 63,
+    "n_legacy_false_accepts": 9
+  },
+  "independence_limitations": [
+    "Same executor and working-tree context as the audited modules",
+    "The repair reuses frozen archived evidence but implements its own validation arithmetic",
+    "No second model or human reviewer repeated the repair"
+  ],
+  "invariants": {
+    "all_12_new_mutations_rejected": true,
+    "all_63_existing_cases_correct": true,
+    "all_8_legal_controls_accepted": true,
+    "current_archive_has_no_selected_candidate": true,
+    "current_archive_has_zero_eligible": true
+  },
+  "legal_controls": {
+    "n_accepted": 8,
+    "n_controls": 8,
+    "rows": [
+      {
+        "correct": true,
+        "description": "L=240 exact ten-flow-through minimum with bound run metadata",
+        "expected": "ELIGIBLE",
+        "id": "L01",
+        "repair": {
+          "reason": "all_bindings_consistent",
+          "status": "ELIGIBLE"
+        }
+      },
+      {
+        "correct": true,
+        "description": "L=120 exact ten-flow-through minimum",
+        "expected": "ELIGIBLE",
+        "id": "L02",
+        "repair": {
+          "reason": "all_bindings_consistent",
+          "status": "ELIGIBLE"
+        }
+      },
+      {
+        "correct": true,
+        "description": "zero Mach",
+        "expected": "ELIGIBLE",
+        "id": "L03",
+        "repair": {
+          "reason": "all_bindings_consistent",
+          "status": "ELIGIBLE"
+        }
+      },
+      {
+        "correct": true,
+        "description": "Mach 0.249 below the exclusive limit",
+        "expected": "ELIGIBLE",
+        "id": "L04",
+        "repair": {
+          "reason": "all_bindings_consistent",
+          "status": "ELIGIBLE"
+        }
+      },
+      {
+        "correct": true,
+        "description": "smallk GEMM backend",
+        "expected": "ELIGIBLE",
+        "id": "L05",
+        "repair": {
+          "reason": "all_bindings_consistent",
+          "status": "ELIGIBLE"
+        }
+      },
+      {
+        "correct": true,
+        "description": "BGK collision",
+        "expected": "ELIGIBLE",
+        "id": "L06",
+        "repair": {
+          "reason": "all_bindings_consistent",
+          "status": "ELIGIBLE"
+        }
+      },
+      {
+        "correct": true,
+        "description": "bounce-back wall treatment",
+        "expected": "ELIGIBLE",
+        "id": "L07",
+        "repair": {
+          "reason": "all_bindings_consistent",
+          "status": "ELIGIBLE"
+        }
+      },
+      {
+        "correct": true,
+        "description": "20 total flow-throughs with two warm-up and 18 sampled",
+        "expected": "ELIGIBLE",
+        "id": "L08",
+        "repair": {
+          "reason": "all_bindings_consistent",
+          "status": "ELIGIBLE"
+        }
+      }
+    ]
+  },
+  "new_mutations": {
+    "n_mutations": 12,
+    "n_rejected": 12,
+    "rows": [
+      {
+        "correct": true,
+        "description": "duplicate row id in candidate catalog",
+        "expected": "NO_SELECTION",
+        "id": "N01",
+        "repair": {
+          "detail": [
+            "x143_valid_control"
+          ],
+          "reason": "duplicate_row_id",
+          "status": "REJECTED"
+        }
+      },
+      {
+        "correct": true,
+        "description": "cross-resolution candidates ranked as one cheapest path",
+        "expected": "NO_GLOBAL_SELECTION",
+        "id": "N02",
+        "repair": {
+          "detail": [
+            {
+              "eligible_rows": [
+                "valid_l120"
+              ],
+              "key": "{\"GEMM\":\"torch\",\"L\":120.0,\"Ma\":0.1,\"Re\":11647265.09120281,\"checkpoint\":\"none\",\"collision\":\"MRT\",\"lattice\":\"D3Q19\",\"nx_over_l\":6.0,\"sample_steps\":96000,\"steps_per_flow_through\":12000,\"total_steps\":120000,\"u_in\":0.06,\"wall_treatment\":\"halfway_bounceback\",\"warmup_steps\":24000}",
+              "selected_id": "valid_l120"
+            },
+            {
+              "eligible_rows": [
+                "valid_l240"
+              ],
+              "key": "{\"GEMM\":\"torch\",\"L\":240.0,\"Ma\":0.1,\"Re\":11647265.09120281,\"checkpoint\":\"none\",\"collision\":\"MRT\",\"lattice\":\"D3Q19\",\"nx_over_l\":6.0,\"sample_steps\":192000,\"steps_per_flow_through\":24000,\"total_steps\":240000,\"u_in\":0.06,\"wall_treatment\":\"halfway_bounceback\",\"warmup_steps\":48000}",
+              "selected_id": "valid_l240"
+            }
+          ],
+          "reason": "multiple_comparability_groups",
+          "status": "REJECTED"
+        }
+      },
+      {
+        "correct": true,
+        "description": "source path escapes repository",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N03",
+        "repair": {
+          "reason": "source file path must stay inside the repository",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "duplicate source path",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N04",
+        "repair": {
+          "reason": "source_files contains a duplicate path",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "node count changed without node-hour identity",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N05",
+        "repair": {
+          "reason": "budget.node_hours is inconsistent with wall_h and nodes",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "non-finite step time",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N06",
+        "repair": {
+          "reason": "budget.s_per_step must be positive and finite",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "boolean step count",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N07",
+        "repair": {
+          "reason": "budget.steps must be a positive integer",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "sample fraction above one",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N08",
+        "repair": {
+          "reason": "protocol_plan sample fraction is outside the frozen 20-percent to 100-percent range",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "row warm metadata contradicts plan",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N09",
+        "repair": {
+          "reason": "row warm metadata is not bound to protocol_plan",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "Mach at excluded 0.25 limit",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N10",
+        "repair": {
+          "reason": "Mach must be finite and in [0, 0.25)",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "uppercase source hash",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N11",
+        "repair": {
+          "reason": "source file sha256 must be 64 lowercase hexadecimal characters",
+          "status": "WITHHELD"
+        }
+      },
+      {
+        "correct": true,
+        "description": "absolute source path",
+        "expected": "NOT_ELIGIBLE",
+        "id": "N12",
+        "repair": {
+          "reason": "source file path must stay inside the repository",
+          "status": "WITHHELD"
+        }
+      }
+    ]
+  },
+  "physical_C_T_accuracy_evaluated": false,
+  "schema": "suboff-confirmation-budget-repair/v1",
+  "selection_gate": {
+    "ambiguous_groups": [],
+    "comparability_groups": [],
+    "cross_resolution_blocked": false,
+    "duplicate_ids": [],
+    "eligible_count": 0,
+    "eligible_rows": [],
+    "selected_id": null
+  },
+  "source_sha256": {
+    "tools/suboff_accuracy/x119_confirm_budget.py": "1dfbac0ca7c50071fd6ab02fe86e81118f7dae8960ae9b8ff6c1359711379fbe",
+    "tools/suboff_accuracy/x125_confirm_budget_audit.py": "f76881862f02ae06bec2e29b304fa781887936db311ccba320bbbffa351a1eda",
+    "tools/suboff_accuracy/x135_x134_adversarial_audit.py": "29d7b3cba7aeab9be5b63647c7279ff5de64b42a6564771127093fdfd46f6280",
+    "tools/suboff_accuracy/x141_x135_adversarial_audit.py": "c88a5986f456dd663283987d64c64805b388340a8bb7eff06878c9f0912f766f",
+    "tools/suboff_accuracy/x143_x141_adversarial_audit.py": "db3ebf4ab8b106509f17ef79860738592b3a1c2fb35454417662a4f9f4af9f35"
+  },
+  "target": "X119",
+  "tool": "X180"
+}
