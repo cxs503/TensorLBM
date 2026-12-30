@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "lane": "X217",
+  "target_commit": "cef72cc386bc1776591226d97ddaa81d1729ceb2",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py --write",
+      "exit_code": 0,
+      "result": {
+        "n_cases": 12,
+        "x210_x59_verdict_disagreements": 12,
+        "x210_false_accepts": 7,
+        "x210_false_rejects": 5,
+        "x217_x59_verdict_and_block_matches": 12,
+        "x217_false_accepts": 0,
+        "n_legal_controls": 6,
+        "legal_control_mismatches": 0
+      }
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 -O tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py",
+      "exit_code": 0,
+      "passed": 84,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "warning": "third-party pytest deprecation warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x210_test_stationarity_input_audit.py tools/suboff_accuracy/x59_test_stationarity_gate.py tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py",
+      "exit_code": 0,
+      "passed": 188,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 3.97,
+      "warning": "third-party pytest deprecation warning"
+    }
+  ],
+  "harness_setup_error": {
+    "command": "pytest -q tools/suboff_accuracy/x210_test_stationarity_input_audit.py tools/suboff_accuracy/x59_test_stationarity_gate.py tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py",
+    "exit_code": 2,
+    "cause": "timing wrapper omitted PYTHONPATH; no test was collected",
+    "resolution": "rerun with PYTHONPATH=$PWD; 188 passed"
+  },
+  "site_gate": [
+    {
+      "path": "docs/suboff_accuracy/X217_prereg.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X217_x210_fractional_ftt_audit.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X217_x210_fractional_ftt_audit.md",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X217_verification.json",
+      "findings": []
+    }
+  ],
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "procs": 1
+  },
+  "checks_not_run": [
+    "No solver step or physical C_T computation.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model independent review.",
+    "No filesystem permission, symlink, concurrent-writer, retry, or rollback testing."
+  ],
+  "independent_review": "pending",
+  "report": {
+    "id": 40441,
+    "status": "published",
+    "readback": true,
+    "markdown_chars": 7163,
+    "figures": 1
+  }
+}
