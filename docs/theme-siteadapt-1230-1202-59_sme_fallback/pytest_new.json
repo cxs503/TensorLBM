@@ -1,0 +1,385 @@
+{
+  "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme-siteadapt-1230-1202-59_sme_fallback_contract.py --disable-warnings --junitxml=/tmp/theme-siteadapt-1230-1202-59_new.xml",
+  "returncode": 0,
+  "summary": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 3.874
+  },
+  "cases": [
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[1-shape0]",
+      "time": 0.005,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[1-shape1]",
+      "time": 0.003,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[1-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[2-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[2-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[2-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[3-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[3-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[3-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[4-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[4-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[4-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[5-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[5-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[5-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[31-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[31-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_non_autograd_fallback_is_bitwise_torch[31-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[1-shape0]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[1-shape1]",
+      "time": 0.003,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[1-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[2-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[2-shape1]",
+      "time": 0.003,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[2-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[3-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[3-shape1]",
+      "time": 0.003,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[3-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[4-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[4-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[4-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[5-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[5-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[5-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[31-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[31-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_requires_grad_does_not_change_forward[31-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[1-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[1-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[1-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[2-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[2-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[2-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[3-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[3-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[3-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[4-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[4-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[4-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[5-shape0]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[5-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[5-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[31-shape0]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[31-shape1]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_fallback_never_dispatches_smallk[31-shape2]",
+      "time": 0.001,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_unavailable_sme_common_dispatch_is_bitwise_torch",
+      "time": 0.005,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_unavailable_sme_collision_is_bitwise_torch",
+      "time": 0.005,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_autograd_forward_and_backward_bitwise_torch[1-shape0]",
+      "time": 0.003,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_autograd_forward_and_backward_bitwise_torch[1-shape1]",
+      "time": 0.005,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_autograd_forward_and_backward_bitwise_torch[1-shape2]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_autograd_forward_and_backward_bitwise_torch[2-shape0]",
+      "time": 0.002,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_autograd_forward_and_backward_bitwise_torch[2-shape1]",
+      "time": 0.005,
+      "status": "passed"
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1202-59_sme_fallback_contract",
+      "name": "test_disabled_sme_autograd_forward_and_backward_bitwise_torch[2-shape2]",
+      "time": 0.002,
+      "status": "passed"
+    }
+  ]
+}

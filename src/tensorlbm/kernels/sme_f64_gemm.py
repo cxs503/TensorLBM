@@ -347,11 +347,17 @@ class _SmeF64MM(torch.autograd.Function):
 
 
 def sme_f64_mm(A: torch.Tensor, X: torch.Tensor) -> torch.Tensor:
-    """SME when enabled and available, otherwise the portable FP64 product."""
+    """SME when enabled and available, otherwise ``torch.matmul``.
+
+    The small-K kernel is an independent opt-in backend.  Selecting it as an
+    implicit SME fallback makes the forward result depend on ``requires_grad``
+    and confounds SME A/B measurements, so the unavailable path stays on the
+    same portable product used by the autograd fallback.
+    """
     if (A.requires_grad or X.requires_grad) and _valid_f64_matrix(A) and _valid_f64_matrix(X):
         return _SmeF64MM.apply(A, X)
     out = try_sme_f64_mm(A, X)
-    return portable_f64_mm(A, X) if out is None else out
+    return torch.matmul(A, X) if out is None else out
 
 
 def reset() -> None:

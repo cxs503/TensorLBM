@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "contract": "disabled/unavailable SME FP64 fallback is bitwise torch.matmul and never implicitly dispatches small-K",
+  "reference_qualification": "same-process torch.matmul on the same CPU runtime; exact backend contract, not physical validation",
+  "before": {
+    "cases": 18,
+    "plain_vs_torch_mismatches": 17,
+    "grad_vs_torch_mismatches": 0,
+    "requires_grad_parity_mismatches": 17,
+    "smallk_calls_plain": 18,
+    "smallk_calls_grad": 0,
+    "max_abs_plain_vs_torch": 7.105427357601002e-15,
+    "max_rel_plain_vs_torch": 1.5988021628699518e-13,
+    "all_pass": false,
+    "seeds_with_requires_grad_mismatch": 6,
+    "seeds_total": 6
+  },
+  "after": {
+    "cases": 18,
+    "plain_vs_torch_mismatches": 0,
+    "grad_vs_torch_mismatches": 0,
+    "requires_grad_parity_mismatches": 0,
+    "smallk_calls_plain": 0,
+    "smallk_calls_grad": 0,
+    "max_abs_plain_vs_torch": 0.0,
+    "max_rel_plain_vs_torch": 0.0,
+    "all_pass": true
+  },
+  "tests": {
+    "new": {
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": 3.874
+    },
+    "existing": {
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 8,
+      "time": 5.354
+    }
+  },
+  "source_sha256_after": "15b0b6ffa50e2ebc4299569d03d49794f589d419248d1892d4ea6f956e0c9ce9",
+  "physical_validation": false,
+  "status": "implementation_complete_pending_independent_verification",
+  "remote_verification": {
+    "schema_version": 1,
+    "execution": "queued CPU verification of the staged worktree",
+    "cores": 4,
+    "returncode": 0,
+    "new_suite": {
+      "passed": 62,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "existing_suite": {
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 8
+    },
+    "waited_s": null,
+    "wall_s_observed_submit_to_completion": 285.0,
+    "timing_note": "scheduler did not expose waited_s; wall_s is observed from submission to completion-log timestamp and includes queue wait"
+  }
+}

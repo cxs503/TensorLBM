@@ -1,0 +1,4 @@
+..............................................................           [100%]
+============================== collection-ignore ===============================
+(fastapi absent): 6 files: test_apps_api.py, test_data_catalog_api.py, test_demo_mount.py, test_drag_echo_api.py, test_drag_surrogate_api.py, test_general_sim_d3q27.py
+62 passed, 1 warning in 2.33s
