@@ -1,0 +1,9 @@
+[
+  {"label": "FP64_64x64x64", "throughput_gflops": 10.0},
+  {"label": "FP64_128x128x128", "throughput_gflops": 20.0},
+  {"label": "FP64_256x256x256", "throughput_gflops": 30.0},
+  {"label": "BF16_64x64x64", "throughput_gflops": 15.0},
+  {"label": "BF16_128x128x128", "throughput_gflops": 25.0},
+  {"label": "FP16_64x64x64", "throughput_gflops": 12.0},
+  {"label": "FP16_128x128x128", "throughput_gflops": 22.0}
+]
