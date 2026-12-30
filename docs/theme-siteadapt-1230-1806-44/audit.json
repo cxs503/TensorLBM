@@ -1,0 +1,376 @@
+{
+  "schema": "siteadapt-t14-residual-audit/1",
+  "task_key": "theme-siteadapt-1230-1806-44",
+  "generated_utc": "2026-12-30T18:16:06.669Z",
+  "baseline_ref": "54f53b9c2367e33ffbb484c454bcc42dc54a628e",
+  "current_commit": "e27dd35bc203c30ba3be10c60a174cb045d7364d",
+  "baseline_tool_sha256": "4a6a39e02a464da345076ed97dce6b92c90c74acc424518f9b01735512292c68",
+  "current_tool_sha256": "4b89e09f9badc4a37819e358efce7119c42406b745c23fbca3e44ec08b55e31b",
+  "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+  "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4",
+  "baseline_history": {
+    "outcome": "accepted",
+    "passed": true,
+    "error_codes": []
+  },
+  "current_history": {
+    "outcome": "accepted",
+    "passed": true,
+    "error_codes": []
+  },
+  "n_mutations": 16,
+  "baseline_false_passes": 16,
+  "current_rejected": 16,
+  "current_crashed": 0,
+  "canonical_passed": 6,
+  "n_canonical": 6,
+  "provenance_ok": true,
+  "ok": true,
+  "mutations": [
+    {
+      "name": "cherry_pick_counted_round",
+      "severity": "HIGH",
+      "expected_code": "counted_round_set_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "counted_round_set_mismatch",
+          "excluded_count_mismatch",
+          "excluded_rounds_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "hide_ineligible_round",
+      "severity": "HIGH",
+      "expected_code": "excluded_rounds_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "excluded_count_mismatch",
+          "excluded_rounds_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "forge_excluded_count",
+      "severity": "MEDIUM",
+      "expected_code": "excluded_count_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "excluded_count_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "forge_excluded_list",
+      "severity": "MEDIUM",
+      "expected_code": "excluded_rounds_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "excluded_rounds_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "steady_aggregate_tamper",
+      "severity": "HIGH",
+      "expected_code": "aggregate_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "aggregate_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "speedup_identity_tamper",
+      "severity": "MEDIUM",
+      "expected_code": "speedup_identity_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "speedup_identity_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "waste_component_coherent_tamper",
+      "severity": "HIGH",
+      "expected_code": "idle_component_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "idle_component_mismatch",
+          "slack_component_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "plan_count_tamper",
+      "severity": "MEDIUM",
+      "expected_code": "plan_class_sum_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "plan_class_sum_mismatch",
+          "round_plan_count_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "checks_ok_coherent_tamper",
+      "severity": "HIGH",
+      "expected_code": "ok_count_check_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "ok_count_check_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "naive_generated_timestamp",
+      "severity": "MEDIUM",
+      "expected_code": "non_utc_timestamp",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "non_utc_timestamp"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "future_batch_timestamp",
+      "severity": "MEDIUM",
+      "expected_code": "timestamp_order",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "timestamp_order"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "node_affinity_tamper",
+      "severity": "MEDIUM",
+      "expected_code": "node_affinity_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "node_affinity_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "per_class_count_coherent_tamper",
+      "severity": "HIGH",
+      "expected_code": "per_class_count_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "per_class_count_mismatch",
+          "per_class_total_mismatch"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "float_rc",
+      "severity": "MEDIUM",
+      "expected_code": "rc_type",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "rc_type"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "steady_round_out_of_range",
+      "severity": "MEDIUM",
+      "expected_code": "ratio_range",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "ratio_range"
+        ]
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "idle_slot_out_of_range",
+      "severity": "MEDIUM",
+      "expected_code": "ratio_range",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "ratio_range"
+        ]
+      },
+      "expected_code_present": true
+    }
+  ],
+  "canonical_controls": [
+    {
+      "name": "historical_full_metrics",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "historical_medium_metrics",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "historical_over_metrics",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "historical_small_metrics",
+      "passed": true,
+      "findings": [
+        {
+          "severity": "WARNING",
+          "code": "items_not_ok",
+          "path": "$.counted_rounds[0].n_ok",
+          "message": "1 item(s) executed but failed their internal check; execution/ledger gate passes, correctness acceptance remains separate"
+        }
+      ]
+    },
+    {
+      "name": "explicit_utc_offset",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "declared_excluded_round",
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "provenance": {
+    "correct_hash_passed": true,
+    "wrong_hash_rejected": true,
+    "wrong_hash_codes": [
+      "source_hash_mismatch"
+    ]
+  },
+  "limitations": [
+    "Executor-side adversarial audit; independent engineering acceptance remains pending.",
+    "No remote workload was rerun; raw item histories are not present in the archived metrics.",
+    "Semantic checks close internal contracts; exact-source acceptance additionally requires the SHA-256 pin."
+  ]
+}

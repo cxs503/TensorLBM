@@ -1,0 +1,10 @@
+{
+  "generated_utc": "2026-12-30T18:16:22.741Z",
+  "command": "PYTHONPATH=$PWD/src pytest -q --disable-warnings tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py tests/test_theme_siteadapt_1229_1943_37_repro_semantics.py tests/test_theme_siteadapt_1229_2112_09_node_selection.py tests/test_theme-siteadapt-1230-1627-76_strict_json_evidence.py",
+  "rc": 0,
+  "passed": 155,
+  "failed": 0,
+  "skipped": 0,
+  "stdout": "........................................................................ [ 46%]\n........................................................................ [ 92%]\n...........                                                              [100%]\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n155 passed, 1 warning in 7.25s\n",
+  "stderr": ""
+}

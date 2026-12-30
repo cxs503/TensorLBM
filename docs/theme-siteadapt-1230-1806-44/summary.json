@@ -1,0 +1,28 @@
+{
+  "task_key": "theme-siteadapt-1230-1806-44",
+  "scenario": "suboff",
+  "serves": "pending-card",
+  "baseline_ref": "54f53b9c2367e33ffbb484c454bcc42dc54a628e",
+  "current_commit": "e27dd35bc203c30ba3be10c60a174cb045d7364d",
+  "baseline_false_passes": 16,
+  "n_mutations": 16,
+  "current_rejected": 16,
+  "current_crashed": 0,
+  "historical_passed": 4,
+  "canonical_passed": 6,
+  "n_canonical": 6,
+  "provenance_ok": true,
+  "severity_counts": {
+    "HIGH": 6,
+    "MEDIUM": 10
+  },
+  "pytest_new_passed": 30,
+  "pytest_regression_passed": 155,
+  "pytest_total_passed": 185,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "remote_jobs": 0,
+  "remote_node_hours": 0,
+  "wall_minutes": 5.35,
+  "independent_review": "pending"
+}
