@@ -1,0 +1,1642 @@
+{
+  "baseline_commit": "d523e8a68",
+  "current_commit": "31f627e21d25",
+  "generated_at": "2026-12-29T23:39:46.941508+00:00",
+  "invalid": [
+    {
+      "meminfo": "MemTotal: 525000000 kB\nMemTotal: 592000000 kB\n",
+      "name": "duplicate",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal must appear exactly once"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal must appear exactly once\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal must appear exactly once"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal must appear exactly once\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 525000000 kB\n  MemTotal: 592000000 kB\n",
+      "name": "duplicate_indented",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal must appear exactly once"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal must appear exactly once\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal must appear exactly once"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal must appear exactly once\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 0 kB\n",
+      "name": "zero",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 0,
+            "node_class": "other"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 0,
+            "node_class": "other"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be positive"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be positive\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 0.0,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 0.0,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be positive"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be positive\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: -1 kB\n",
+      "name": "negative",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": -1,
+            "node_class": "other"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": -1,
+            "node_class": "other"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 525000000.0 kB\n",
+      "name": "non_integer_float",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "invalid literal for int() with base 10: '525000000.0'"
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "invalid literal for int() with base 10: '525000000.0'"
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 525,000,000 kB\n",
+      "name": "comma_value",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "invalid literal for int() with base 10: '525,000,000'"
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "invalid literal for int() with base 10: '525,000,000'"
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 525000000\n",
+      "name": "unit_missing",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal line must contain exactly key, value, and unit"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal line must contain exactly key, value, and unit\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal line must contain exactly key, value, and unit"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal line must contain exactly key, value, and unit\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 525000000 KB\n",
+      "name": "wrong_unit_case",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal unit must be kB"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal unit must be kB\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal unit must be kB"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal unit must be kB\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 525000000 kB extra\n",
+      "name": "extra_token",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal line must contain exactly key, value, and unit"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal line must contain exactly key, value, and unit\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal line must contain exactly key, value, and unit"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal line must contain exactly key, value, and unit\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: +525000000 kB\n",
+      "name": "plus_sign",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "  MemTotal: 525000000 kB\n",
+      "name": "leading_whitespace",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal line must start at column zero"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal line must start at column zero\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal line must start at column zero"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal line must start at column zero\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: kB\n",
+      "name": "missing_value",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "invalid literal for int() with base 10: 'kB'"
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "invalid literal for int() with base 10: 'kB'"
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal line must contain exactly key, value, and unit"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal line must contain exactly key, value, and unit\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal line must contain exactly key, value, and unit"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal line must contain exactly key, value, and unit\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemFree: 1000 kB\n",
+      "name": "missing_key",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal is unavailable"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal is unavailable\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal is unavailable"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal is unavailable\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: not-a-number kB\n",
+      "name": "non_numeric",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "invalid literal for int() with base 10: 'not-a-number'"
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "invalid literal for int() with base 10: 'not-a-number'"
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 525000000 kB\u0000\n",
+      "name": "nul_suffix",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal unit must be kB"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal unit must be kB\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal unit must be kB"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal unit must be kB\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "",
+      "name": "empty",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal is unavailable"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal is unavailable\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal is unavailable"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal is unavailable\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "Memtotal: 525000000 kB\n",
+      "name": "wrong_case_key",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": null,
+            "node_class": "unknown"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal is unavailable"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal is unavailable\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": null,
+            "node_class": "unknown",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal is unavailable"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal is unavailable\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: \u0665\u0662\u0665\u0660\u0660\u0660\u0660\u0660\u0660 kB\n",
+      "name": "unicode_digit",
+      "t05": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      },
+      "theme": {
+        "baseline_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "cli_fail_closed": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": false,
+          "exception_type": "ValueError",
+          "message": "MemTotal value must be an unsigned decimal integer"
+        },
+        "current_strict_cli": {
+          "record": null,
+          "returncode": 2,
+          "stderr": "error: MemTotal value must be an unsigned decimal integer\n",
+          "stdout": ""
+        },
+        "strict_valueerror": true
+      }
+    }
+  ],
+  "predeclared": {
+    "invalid_cases": [
+      "duplicate",
+      "duplicate_indented",
+      "zero",
+      "negative",
+      "non_integer_float",
+      "comma_value",
+      "unit_missing",
+      "wrong_unit_case",
+      "extra_token",
+      "plus_sign",
+      "leading_whitespace",
+      "missing_value",
+      "missing_key",
+      "non_numeric",
+      "nul_suffix",
+      "empty",
+      "wrong_case_key",
+      "unicode_digit"
+    ],
+    "required_invalid_cases": 18,
+    "required_tools": [
+      "t05",
+      "theme"
+    ],
+    "required_valid_cases": 6,
+    "valid_cases": [
+      "fast",
+      "slow",
+      "t05_slow_boundary",
+      "t05_fast_boundary",
+      "tab_separated",
+      "crlf"
+    ]
+  },
+  "source": {
+    "baseline_t05_sha256": "d1c5e885f12c06c022a2a1486ca96c3035244ed2f0d2d0a36aa2838703080acd",
+    "baseline_theme_sha256": "805a38986a861e20389418b49c4d8641111d2bf08367cf5ed7df6ce18098b11f",
+    "current_t05_sha256": "986d9f68f59c503e2fcf5bd43bb850adc43757c88c9983632141a8869e9c6788",
+    "current_theme_sha256": "c631dce5de5a1f1541c0aad43764e9b419f82ac84029f382de7746723aa6b90f",
+    "evidence_script_sha256": "25832cffece89c9492a8ce74ff5c34693255e19e137c339ecadc17f4cd4b6a70",
+    "test_sha256": "07263c0fdb3f518188ecd72b817e6f25605eea5cd63791153c2eec565cfb8a80"
+  },
+  "summary": {
+    "accepted": true,
+    "pytest_failed": 0,
+    "pytest_passed": 207,
+    "pytest_skipped": 0,
+    "t05_baseline_invalid_legacy_accepted": 14,
+    "t05_current_invalid_legacy_accepted": 14,
+    "t05_strict_cli_fail_closed": 18,
+    "t05_strict_invalid_valueerror": 18,
+    "t05_valid_cli_equals_legacy": 6,
+    "t05_valid_strict_equals_legacy": 6,
+    "theme_baseline_invalid_legacy_accepted": 18,
+    "theme_current_invalid_legacy_accepted": 18,
+    "theme_strict_cli_fail_closed": 18,
+    "theme_strict_invalid_valueerror": 18,
+    "theme_valid_cli_equals_legacy": 6,
+    "theme_valid_strict_equals_legacy": 6
+  },
+  "task_key": "theme-siteadapt-1229-2327-13",
+  "test_evidence": {
+    "command": "python -m pytest -q tests/test_theme_siteadapt_1229_2327_13_legacy_node_strict.py tests/test_t05_node_batch_detect.py tests/test_theme_siteadapt_1229_1640_96_node_batch.py tests/test_siteadapt_node_class.py tests/test_theme-siteadapt-1229-1931-28-node-class-contract.py --disable-warnings",
+    "failed": 0,
+    "passed": 207,
+    "returncode": 0,
+    "skipped": 0,
+    "stderr": "",
+    "stdout": "........................................................................ [ 34%]\n........................................................................ [ 69%]\n...............................................................          [100%]\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n207 passed, 1 warning in 5.25s\n"
+  },
+  "valid": [
+    {
+      "meminfo": "MemTotal: 525000000 kB\n",
+      "name": "fast",
+      "t05": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"node_class\": \"fast\",\n  \"mem_total_kb\": 525000000,\n  \"affinity_cpus\": 128\n}\n"
+        },
+        "expected_node_class": "fast",
+        "strict_equals_legacy": true
+      },
+      "theme": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"mem_total_gb\": 500.68,\n  \"node_class\": \"fast_batch\",\n  \"threshold_gb\": 550.0\n}\n"
+        },
+        "expected_node_class": "fast_batch",
+        "strict_equals_legacy": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 592000000 kB\n",
+      "name": "slow",
+      "t05": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"node_class\": \"slow\",\n  \"mem_total_kb\": 592000000,\n  \"affinity_cpus\": 128\n}\n"
+        },
+        "expected_node_class": "slow",
+        "strict_equals_legacy": true
+      },
+      "theme": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"mem_total_gb\": 564.58,\n  \"node_class\": \"slow_batch\",\n  \"threshold_gb\": 550.0\n}\n"
+        },
+        "expected_node_class": "slow_batch",
+        "strict_equals_legacy": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 580000000 kB\n",
+      "name": "t05_slow_boundary",
+      "t05": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 580000000,
+            "node_class": "slow"
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 580000000,
+            "node_class": "slow"
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 580000000,
+            "node_class": "slow"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"node_class\": \"slow\",\n  \"mem_total_kb\": 580000000,\n  \"affinity_cpus\": 128\n}\n"
+        },
+        "expected_node_class": "slow",
+        "strict_equals_legacy": true
+      },
+      "theme": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 553.13,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 553.13,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "mem_total_gb": 553.13,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"mem_total_gb\": 553.13,\n  \"node_class\": \"slow_batch\",\n  \"threshold_gb\": 550.0\n}\n"
+        },
+        "expected_node_class": "slow_batch",
+        "strict_equals_legacy": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 500000000 kB\n",
+      "name": "t05_fast_boundary",
+      "t05": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 500000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 500000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 500000000,
+            "node_class": "fast"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"node_class\": \"fast\",\n  \"mem_total_kb\": 500000000,\n  \"affinity_cpus\": 128\n}\n"
+        },
+        "expected_node_class": "fast",
+        "strict_equals_legacy": true
+      },
+      "theme": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 476.84,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 476.84,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "mem_total_gb": 476.84,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"mem_total_gb\": 476.84,\n  \"node_class\": \"fast_batch\",\n  \"threshold_gb\": 550.0\n}\n"
+        },
+        "expected_node_class": "fast_batch",
+        "strict_equals_legacy": true
+      }
+    },
+    {
+      "meminfo": "MemTotal:\t525000000\tkB\n",
+      "name": "tab_separated",
+      "t05": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"node_class\": \"fast\",\n  \"mem_total_kb\": 525000000,\n  \"affinity_cpus\": 128\n}\n"
+        },
+        "expected_node_class": "fast",
+        "strict_equals_legacy": true
+      },
+      "theme": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"mem_total_gb\": 500.68,\n  \"node_class\": \"fast_batch\",\n  \"threshold_gb\": 550.0\n}\n"
+        },
+        "expected_node_class": "fast_batch",
+        "strict_equals_legacy": true
+      }
+    },
+    {
+      "meminfo": "MemTotal: 592000000 kB\r\n",
+      "name": "crlf",
+      "t05": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"node_class\": \"slow\",\n  \"mem_total_kb\": 592000000,\n  \"affinity_cpus\": 128\n}\n"
+        },
+        "expected_node_class": "slow",
+        "strict_equals_legacy": true
+      },
+      "theme": {
+        "cli_equals_legacy": true,
+        "current_legacy": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict": {
+          "accepted": true,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        },
+        "current_strict_cli": {
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          },
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\n  \"mem_total_gb\": 564.58,\n  \"node_class\": \"slow_batch\",\n  \"threshold_gb\": 550.0\n}\n"
+        },
+        "expected_node_class": "slow_batch",
+        "strict_equals_legacy": true
+      }
+    }
+  ],
+  "verdict": "PASS"
+}

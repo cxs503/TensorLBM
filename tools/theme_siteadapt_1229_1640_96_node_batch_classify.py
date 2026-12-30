@@ -10,12 +10,24 @@ Generic naming only — no site-specific identifiers.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
-__all__ = ["node_batch_classify", "classify_from_meminfo_text"]
+try:  # Support both ``python tools/...`` and package imports.
+    from .siteadapt_node_class import parse_mem_total_strict
+except ImportError:  # pragma: no cover - depends on the invocation style
+    from siteadapt_node_class import parse_mem_total_strict
+
+__all__ = [
+    "node_batch_classify",
+    "classify_from_meminfo_text",
+    "node_batch_classify_strict",
+    "classify_from_meminfo_text_strict",
+]
 
 #: Threshold in GB: nodes with ``MemTotal >= threshold_gb`` are classified
 #: as the larger-memory batch (slower per-step wall time due to full-core
@@ -50,7 +62,10 @@ def classify_from_meminfo_text(text: str) -> dict:
         ``"slow_batch"`` otherwise.  When ``mem_total_gb`` is ``None``,
         ``node_class`` is ``"unknown"``.
     """
-    mem_kb = _parse_meminfo_text(text)
+    return _record_from_total(_parse_meminfo_text(text))
+
+
+def _record_from_total(mem_kb: int | None) -> dict:
     if mem_kb is None:
         return {
             "mem_total_gb": None,
@@ -64,6 +79,21 @@ def classify_from_meminfo_text(text: str) -> dict:
         "node_class": node_class,
         "threshold_gb": _THRESHOLD_GB,
     }
+
+
+def classify_from_meminfo_text_strict(text: str) -> dict:
+    """Classify only from an unambiguous ``MemTotal`` record.
+
+    The schema, binary-GB conversion, and class thresholds are identical to
+    :func:`classify_from_meminfo_text`; malformed input raises ``ValueError``.
+    """
+    return _record_from_total(parse_mem_total_strict(text))
+
+
+def node_batch_classify_strict(meminfo_path: str = "/proc/meminfo") -> dict:
+    """Read ``meminfo_path`` and apply the strict parser."""
+    text = Path(meminfo_path).read_text(encoding="utf-8", errors="replace")
+    return classify_from_meminfo_text_strict(text)
 
 
 def node_batch_classify(meminfo_path: str = "/proc/meminfo") -> dict:
@@ -91,11 +121,32 @@ def node_batch_classify(meminfo_path: str = "/proc/meminfo") -> dict:
     return classify_from_meminfo_text(text)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
     """CLI entry-point: classify current node and print JSON to stdout."""
-    result = node_batch_classify()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="reject malformed or ambiguous MemTotal records",
+    )
+    parser.add_argument(
+        "--meminfo-file",
+        default=None,
+        help="read a meminfo snapshot instead of /proc/meminfo",
+    )
+    args = parser.parse_args(argv)
+    path = args.meminfo_file or "/proc/meminfo"
+    try:
+        if args.strict:
+            result = node_batch_classify_strict(path)
+        else:
+            result = node_batch_classify(path)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     print(json.dumps(result, indent=2))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
