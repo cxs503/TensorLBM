@@ -1,0 +1,458 @@
+{
+  "baseline": {
+    "committed_artifact_reproduced": true,
+    "n_target_control_accepts": 8,
+    "n_target_controls": 8,
+    "n_target_false_accepts": 18,
+    "n_target_probes": 18,
+    "target_baseline_pass": true,
+    "target_hypothesis_supported": true,
+    "target_strict_reference_pass": true
+  },
+  "baseline_pass": true,
+  "checks_not_run": [
+    "Remote solver execution",
+    "Independent run-length wall-clock validation",
+    "Main-anchor C_T accuracy or stationarity",
+    "Full repository test suite",
+    "Independent second-model review",
+    "Categorical vocabulary audit beyond non-empty string semantics",
+    "Concurrency, permissions, rollback, and large-allocation exhaustion"
+  ],
+  "controls": {
+    "controls": [
+      {
+        "description": "L=240 exact ten-flow-through minimum with bound run metadata",
+        "id": "L01",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "L=120 exact ten-flow-through minimum",
+        "id": "L02",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "zero Mach",
+        "id": "L03",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "Mach 0.249 below the exclusive limit",
+        "id": "L04",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "smallk GEMM backend",
+        "id": "L05",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "BGK collision",
+        "id": "L06",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "bounce-back wall treatment",
+        "id": "L07",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "20 total flow-throughs with two warm-up and 18 sampled",
+        "id": "L08",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      }
+    ],
+    "n_controls": 8,
+    "n_reference_control_accepts": 8,
+    "n_target_control_accepts": 8
+  },
+  "disposition": "REQUEST_CHANGES",
+  "disposition_reason": "X141 still promotes rows without a run-bound protocol plan, rejects protocol-valid longer sampling windows, and miscomputes flow-through steps for non-integer L; do not use it as a strict confirmation-candidate gate until repaired.",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": "6/6 missing or contradictory plan/run rows were ELIGIBLE; X143 rejected 6/6. X141's own no-plan legal control is therefore not protocol-complete.",
+      "id": "F1",
+      "remediation": "Require protocol_plan plus top-level u_in, nx_over_l, warm, and sample_steps; recompute and bind every plan field before selection.",
+      "severity": "HIGH",
+      "title": "Protocol plans are optional and are not bound to run metadata"
+    },
+    {
+      "blocking": true,
+      "evidence": "3/3 protocol-valid 40–50 percent sample windows were WITHHELD; X143 accepted 3/3.",
+      "id": "F2",
+      "remediation": "Use the frozen sample-window minimum of 20 percent while retaining the separate eight-complete-block and two-flow-through warm-up checks.",
+      "severity": "MEDIUM",
+      "title": "The 20-percent sampling-window rule is implemented as an 80-percent minimum"
+    },
+    {
+      "blocking": true,
+      "evidence": "X141 false-accepted 2/4 continuous-L plans and false-rejected 2/4 corrected rounded-grid plans; X143 classified 4/4 correctly.",
+      "id": "F3",
+      "remediation": "Compute streamwise cells with the production rounding rule, then derive FTT from that integer cell count and the recorded inlet speed.",
+      "severity": "MEDIUM",
+      "title": "Flow-through steps use continuous 6L instead of the rounded production grid"
+    },
+    {
+      "blocking": false,
+      "evidence": "X141 control L01 has no protocol_plan; X143's replacement controls bind all run metadata and both gates accept 8/8.",
+      "id": "F4",
+      "remediation": "Replace no-plan positive controls with fully bound plans and add false-rejection tests for legal longer sampling windows and non-integer L grids.",
+      "severity": "MEDIUM",
+      "title": "The existing positive-control catalogue encodes the missing-plan defect"
+    }
+  ],
+  "hypothesis_supported": true,
+  "independence_limitations": [
+    "Same executor and working-tree context; no second model or human reviewer repeated this audit",
+    "The strict reference shares the frozen protocol thresholds and checked-in production grid rule",
+    "No solver run, remote job, accelerator job, or physical C_T accuracy evaluation"
+  ],
+  "overstated_claims_avoided": [
+    "No archived or new C_T is claimed accurate or stationary",
+    "No engineering acceptance or independent verification is claimed",
+    "No remote compute or physical solver validation is claimed"
+  ],
+  "probes": {
+    "n_probes": 13,
+    "n_reference_correct": 13,
+    "n_target_false_accepts": 8,
+    "n_target_false_rejections": 5,
+    "n_target_untyped_exceptions": 0,
+    "probes": [
+      {
+        "description": "protocol_plan is absent",
+        "expected_reference": "WITHHELD",
+        "family": "plan_presence_binding",
+        "id": "P01",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true,
+        "target_false_reject": false
+      },
+      {
+        "description": "protocol_plan is absent and row warm is zero",
+        "expected_reference": "WITHHELD",
+        "family": "plan_presence_binding",
+        "id": "P02",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true,
+        "target_false_reject": false
+      },
+      {
+        "description": "protocol_plan is absent and row u_in contradicts the default",
+        "expected_reference": "WITHHELD",
+        "family": "plan_presence_binding",
+        "id": "P03",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true,
+        "target_false_reject": false
+      },
+      {
+        "description": "row warm is zero while protocol_plan requires two flow-throughs",
+        "expected_reference": "WITHHELD",
+        "family": "plan_presence_binding",
+        "id": "P04",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true,
+        "target_false_reject": false
+      },
+      {
+        "description": "row u_in contradicts protocol_plan",
+        "expected_reference": "WITHHELD",
+        "family": "plan_presence_binding",
+        "id": "P05",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true,
+        "target_false_reject": false
+      },
+      {
+        "description": "row nx_over_l contradicts protocol_plan and the production domain",
+        "expected_reference": "WITHHELD",
+        "family": "plan_presence_binding",
+        "id": "P06",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true,
+        "target_false_reject": false
+      },
+      {
+        "description": "20 total flow-throughs, 12 warm-up, 8 sampled blocks (40 percent sample window)",
+        "expected_reference": "ELIGIBLE",
+        "family": "sample_window",
+        "id": "S01",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": false,
+          "exception": null,
+          "result": "WITHHELD"
+        },
+        "target_false_accept": false,
+        "target_false_reject": true
+      },
+      {
+        "description": "20 total flow-throughs, 11 warm-up, 9 sampled blocks (45 percent sample window)",
+        "expected_reference": "ELIGIBLE",
+        "family": "sample_window",
+        "id": "S02",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": false,
+          "exception": null,
+          "result": "WITHHELD"
+        },
+        "target_false_accept": false,
+        "target_false_reject": true
+      },
+      {
+        "description": "20 total flow-throughs, 10 warm-up, 10 sampled blocks (50 percent sample window)",
+        "expected_reference": "ELIGIBLE",
+        "family": "sample_window",
+        "id": "S03",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": false,
+          "exception": null,
+          "result": "WITHHELD"
+        },
+        "target_false_accept": false,
+        "target_false_reject": true
+      },
+      {
+        "description": "L=0.3 uses continuous 6L FTT=30 instead of rounded-grid FTT=34",
+        "expected_reference": "WITHHELD",
+        "family": "grid_flow_through",
+        "id": "G01",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true,
+        "target_false_reject": false
+      },
+      {
+        "description": "L=240.1 uses continuous 6L FTT=24010 instead of rounded-grid FTT=24017",
+        "expected_reference": "WITHHELD",
+        "family": "grid_flow_through",
+        "id": "G02",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true,
+        "target_false_reject": false
+      },
+      {
+        "description": "L=0.3 corrected rounded-grid FTT=34 plan",
+        "expected_reference": "ELIGIBLE",
+        "family": "grid_flow_through",
+        "id": "G03",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": false,
+          "exception": null,
+          "result": "WITHHELD"
+        },
+        "target_false_accept": false,
+        "target_false_reject": true
+      },
+      {
+        "description": "L=240.1 corrected rounded-grid FTT=24017 plan",
+        "expected_reference": "ELIGIBLE",
+        "family": "grid_flow_through",
+        "id": "G04",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_correct": true,
+        "target": {
+          "accepted": false,
+          "exception": null,
+          "result": "WITHHELD"
+        },
+        "target_false_accept": false,
+        "target_false_reject": true
+      }
+    ]
+  },
+  "reference_pass": true,
+  "reviewed_commit": "36477a6bd19a2869db0b2f9fe5f4980847977a70",
+  "schema": "suboff-x141-strict-reference-adversarial-audit/v1",
+  "scope": [
+    "Read-only reproduction of X141 committed evidence and its 18 X135 counterexamples",
+    "Thirteen predeclared protocol-plan, sampling-window, and rounded-grid flow-through counterexamples",
+    "Eight legal controls covering L=120/240, Mach boundaries, alternate recorded categories, and a longer valid plan",
+    "Independent strict reference with mandatory run-bound plans, the frozen 20-percent sample minimum, and production grid rounding"
+  ],
+  "source_sha256": {
+    "docs/suboff_accuracy/X141_x135_adversarial_audit.json": "7cb39df6f400566dfe4a82130bee2ad7886df9590833758fd211dc25e89defc4",
+    "docs/suboff_accuracy/X141_x135_adversarial_audit.md": "e1f056efe4ff8c531537be4f1ea5ad0eecad78835b6d060dc64431dab56cff1b",
+    "tools/suboff_accuracy/x141_test_x135_adversarial_audit.py": "f0e76e0369285a267b0b9616d8928f7054515c189a802fdb2c6893704d6a8cd7",
+    "tools/suboff_accuracy/x141_x135_adversarial_audit.py": "c88a5986f456dd663283987d64c64805b388340a8bb7eff06878c9f0912f766f"
+  },
+  "target": "X141",
+  "target_false_accepts": 8,
+  "target_false_rejections": 5,
+  "tool": "X143"
+}
