@@ -1,0 +1,35 @@
+{
+  "lane": "X232",
+  "kind": "audit",
+  "target": "X204 tools/suboff_accuracy/x204_x184_scientific_audit.py extrapolation_gate",
+  "hypothesis": "X204 extrapolation_gate 仍把只含单个/重复 L、留一法数量不匹配或域外、以及 l_for_2pct 与 C_INF/A/p 不一致的载荷判为 engineering_eligible；预声明 12 类单概念变异将全部被旧门接受，而绑定样本、拟合恒等式与留一法记录的 X232 严格门将全部拒绝。",
+  "predicted_sign": "negative（拒绝 X204 严格门作为工程外推证据权威）",
+  "predicted_magnitude": "旧门 12/12 false accept；X232 12/12 reject；canonical 与 6/6 合法控件接受。",
+  "distinguishing_experiment": "保持 stationary=True 与 independent_smooth_reference=True 不变，对同一 canonical 拟合分别注入样本结构、留一法结构、拟合恒等式三类单概念变异；旧门只接收投影字段，X232 接收完整记录并独立复算 L_for_2pct。",
+  "falsification_condition": "任一预声明非法载荷被 X232 接受，或任一合法控件被 X232 拒绝，或旧门并非 12/12 假接受。",
+  "planned_runs": [
+    "x232_static_mutation_campaign",
+    "x232_pytest"
+  ],
+  "created_at": "2026-12-30T18:45:29.689584+00:00",
+  "thresholds": {
+    "old_false_accepts": 12,
+    "strict_rejects": 12,
+    "legal_controls": 6,
+    "l2_identity_rel_tol": 1e-12,
+    "loo_spread_ratio": 2.0
+  },
+  "confounders": [
+    "X204 门为纯函数而非完整证据加载器",
+    "canonical 使用合成已知参数控制",
+    "同一执行者与同一仓库",
+    "不评估物理 C_T 或工程验收"
+  ],
+  "analysis": "确定性单概念变异；旧门与严格门逐载荷判定；严格门由基本浮点运算独立复算拟合恒等式，不调用 X204 的拟合函数。",
+  "resource_limits": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  }
+}

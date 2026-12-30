@@ -1,0 +1,21 @@
+{
+  "schema": "suboff-acc/x232-report-receipt/v1",
+  "lane": "X232",
+  "report_id": 40509,
+  "title": "DONE — implementation complete, pending independent verification — X232 rejects 12/12 X204 gate false accepts",
+  "mission_id": 36961,
+  "payload_bytes": 53417,
+  "post_http_status": 200,
+  "readback_http_status": 200,
+  "readback_status": "published",
+  "id_matches": true,
+  "title_matches": true,
+  "mission_matches": true,
+  "markdown_sha256": "4c9a053bbd2cf3f515254a3c57d3af382894489a99f166099c90d6152b27ea6f",
+  "readback_markdown_sha256": "4c9a053bbd2cf3f515254a3c57d3af382894489a99f166099c90d6152b27ea6f",
+  "markdown_sha256_matches": true,
+  "figure_count": 1,
+  "readback_figure_count": 1,
+  "figure_count_matches": true,
+  "posted_at": "2026-12-30T18:48:38.120000+00:00"
+}
