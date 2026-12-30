@@ -1,0 +1,190 @@
+{
+  "schema": "suboff-accuracy/x255/archive-stationarity-mutations/v1",
+  "mutations": [
+    {
+      "mutation": "schema_alias",
+      "rejected": true,
+      "errors": [
+        "schema mismatch"
+      ]
+    },
+    {
+      "mutation": "source_sha256_flip",
+      "rejected": true,
+      "errors": [
+        "source hash mismatch: benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json"
+      ]
+    },
+    {
+      "mutation": "source_path_alias",
+      "rejected": true,
+      "errors": [
+        "unexpected source path: ./benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "source set does not match the frozen artifact set"
+      ]
+    },
+    {
+      "mutation": "source_drop",
+      "rejected": true,
+      "errors": [
+        "source set does not match the frozen artifact set"
+      ]
+    },
+    {
+      "mutation": "source_duplicate",
+      "rejected": true,
+      "errors": [
+        "duplicate source path: benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json"
+      ]
+    },
+    {
+      "mutation": "run_id_alias",
+      "rejected": true,
+      "errors": [
+        "unexpected run_id: alias",
+        "run set does not match the frozen artifact set"
+      ]
+    },
+    {
+      "mutation": "run_drop",
+      "rejected": true,
+      "errors": [
+        "run set does not match the frozen artifact set"
+      ]
+    },
+    {
+      "mutation": "run_duplicate",
+      "rejected": true,
+      "errors": [
+        "duplicate run_id: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "total_steps_bool",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "warmup_steps_string",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "flow_through_zero",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "n_blocks_inflated",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "stationary_true",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "can_save_true",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "extension_understated",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "statistical_guarantee_true",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "extra_run_key",
+      "rejected": true,
+      "errors": [
+        "run keys do not match the frozen schema",
+        "run set does not match the frozen artifact set"
+      ]
+    },
+    {
+      "mutation": "ci95_string",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "window_fraction_inflated",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "correction_zero",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    },
+    {
+      "mutation": "summary_count_alias",
+      "rejected": true,
+      "errors": [
+        "summary content mismatch"
+      ]
+    },
+    {
+      "mutation": "reasons_drop",
+      "rejected": true,
+      "errors": [
+        "run content mismatch: S0-A1-G0"
+      ]
+    }
+  ],
+  "legal_controls": [
+    {
+      "control": "canonical",
+      "accepted": true,
+      "errors": []
+    },
+    {
+      "control": "runs_reversed",
+      "accepted": true,
+      "errors": []
+    },
+    {
+      "control": "sources_reversed",
+      "accepted": true,
+      "errors": []
+    },
+    {
+      "control": "both_reversed",
+      "accepted": true,
+      "errors": []
+    }
+  ],
+  "summary": {
+    "n_mutations": 22,
+    "n_rejected": 22,
+    "n_legal_controls": 4,
+    "n_accepted_controls": 4
+  }
+}

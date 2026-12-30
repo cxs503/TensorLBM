@@ -1,0 +1,108 @@
+{
+  "schema": "suboff-accuracy/x255/verification/v1",
+  "created_at": "2026-12-30T21:03:10.947944+00:00",
+  "commit": "48bf53d30742b999323aabed2f20621dcbb75c11",
+  "status": "implementation-complete-pending-independent-verification",
+  "commands": [
+    {
+      "name": "focused_pytest",
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x255_test_archive_stationarity_review.py",
+      "exit_code": 0,
+      "summary": "66 passed, 1 warning in 0.78s",
+      "output_lines": 11
+    },
+    {
+      "name": "combined_pytest",
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x255_test_archive_stationarity_review.py tools/suboff_accuracy/x208_test_archive_stationarity_audit.py tools/suboff_accuracy/x124_test_archive_stationarity_extension.py tools/suboff_accuracy/x59_test_stationarity_gate.py",
+      "exit_code": 0,
+      "summary": "197 passed, 1 warning in 4.95s",
+      "output_lines": 13
+    },
+    {
+      "name": "one_click_check",
+      "command": "python3 tools/suboff_accuracy/x255_archive_stationarity_review.py --check",
+      "exit_code": 0,
+      "summary": "CHECK OK: 0/4 stationary; 22/22 mutations rejected; 4/4 controls accepted",
+      "output_lines": 1
+    },
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/suboff_accuracy/x255_archive_stationarity_review.py tools/suboff_accuracy/x255_test_archive_stationarity_review.py",
+      "exit_code": 0,
+      "summary": "",
+      "output_lines": 0
+    }
+  ],
+  "tests": {
+    "focused_passed": 66,
+    "combined_passed": 197,
+    "failed": 0,
+    "skipped": 0
+  },
+  "key_numbers": {
+    "n_archives": 4,
+    "n_stationary": 0,
+    "n_can_save": 0,
+    "legacy_total_additional_steps": 40001,
+    "protocol_minimum_total_additional_steps": 45202,
+    "total_correction_steps": 5201,
+    "mutations_rejected": 22,
+    "mutations_total": 22,
+    "legal_controls_accepted": 4,
+    "legal_controls_total": 4
+  },
+  "runs": [
+    {
+      "run_id": "S0-A1-G0",
+      "stationary": false,
+      "can_save": false,
+      "legacy_x200_estimate_steps": 8000,
+      "protocol_minimum_steps": 8800,
+      "correction_steps": 800
+    },
+    {
+      "run_id": "S0-A1",
+      "stationary": false,
+      "can_save": false,
+      "legacy_x200_estimate_steps": 10667,
+      "protocol_minimum_steps": 12134,
+      "correction_steps": 1467
+    },
+    {
+      "run_id": "S0-A3",
+      "stationary": false,
+      "can_save": false,
+      "legacy_x200_estimate_steps": 10667,
+      "protocol_minimum_steps": 12134,
+      "correction_steps": 1467
+    },
+    {
+      "run_id": "S0-A5",
+      "stationary": false,
+      "can_save": false,
+      "legacy_x200_estimate_steps": 10667,
+      "protocol_minimum_steps": 12134,
+      "correction_steps": 1467
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x255_archive_stationarity_review.py": [],
+    "tools/suboff_accuracy/x255_test_archive_stationarity_review.py": [],
+    "docs/suboff_accuracy/X255_prereg.json": [],
+    "docs/suboff_accuracy/X255_archive_stationarity_review.json": [],
+    "docs/suboff_accuracy/X255_archive_stationarity_review.md": [],
+    "docs/suboff_accuracy/X255_mutation_audit.json": []
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "gpu_jobs": 0
+  },
+  "limitations": [
+    "No solver step or physical C_T computation was performed.",
+    "Structural extension minima do not guarantee future stationarity.",
+    "Independent different-model review has not been run.",
+    "No engineering-acceptance claim is made."
+  ]
+}
