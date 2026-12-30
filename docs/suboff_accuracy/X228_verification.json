@@ -1,0 +1,68 @@
+{
+  "schema": "tensorlbm.suboff-accuracy/x228-verification/v1",
+  "task_key": "theme-suboff-1230-1821-52",
+  "lane": "X228",
+  "target_commit": "25119dcadbe1662994796cb81a1d455a8c7f6a40",
+  "checks": [
+    {
+      "command": "PYTHONPATH=$PWD:$PWD/src pytest -q tools/suboff_accuracy/x228_test_x224_reference_contract_audit.py",
+      "exit_code": 0,
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD:$PWD/src pytest -q tests/test_theme_suboff_1230_1750_34_reference_binding.py tools/suboff_accuracy/x228_test_x224_reference_contract_audit.py",
+      "exit_code": 0,
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD:$PWD/src python3 tools/suboff_accuracy/x228_x224_reference_contract_audit.py --check",
+      "exit_code": 0,
+      "summary": {
+        "n_mutations": 12,
+        "x224_false_accepts": 10,
+        "x228_rejections": 12,
+        "n_legal_controls": 11,
+        "x228_legal_control_accepts": 11,
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "gpu_jobs": 0,
+        "node_hours": 0.0
+      }
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x228_x224_reference_contract_audit.py tools/suboff_accuracy/x228_test_x224_reference_contract_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x228_x224_reference_contract_audit.py": [],
+    "tools/suboff_accuracy/x228_test_x224_reference_contract_audit.py": [],
+    "docs/suboff_accuracy/X228_prereg.json": [],
+    "docs/suboff_accuracy/X228_x224_reference_contract_audit.json": [],
+    "docs/suboff_accuracy/X228_x224_reference_contract_audit.md": [],
+    "docs/suboff_accuracy/X228_verification.json": []
+  },
+  "resource_use": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "independence_limitations": [
+    "Same executor performed implementation and verification.",
+    "Different-model independent review has not been run.",
+    "No physical C_T accuracy or engineering-acceptance claim is made."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X224_REFERENCE_VALUE_SOURCE_CONTRACT_BEFORE_REUSE",
+  "engineering_status": "implementation complete, pending independent verification"
+}
