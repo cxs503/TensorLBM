@@ -1,0 +1,16 @@
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme-siteadapt-1230-0507-57_wheel_inventory_gate.py --disable-warnings --maxfail=1
+exit_code: 0
+result: 28 passed, 2 warnings in 15.18s
+
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme-siteadapt-1230-0334-25_wheel_isolation_gate.py --disable-warnings --maxfail=1
+exit_code: 0
+result: 56 passed, 1 warning in 24.37s
+
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/theme-siteadapt-1230-0507-57_wheel_inventory_audit.py --workers 2 --output docs/theme-siteadapt-1230-0507-57/results.json --markdown docs/theme-siteadapt-1230-0507-57/README.md
+exit_code: 0
+result: mutation_count=10, predeclaration_match_count=10, strict_rejected_count=10, declared_false_accept_reproduced_count=4
+note: the duplicate-member mutation intentionally emits the standard duplicate-name warning
+
+command: python3 benchmarks/theme-siteadapt-1230-0507-57_wheel_inventory_audit.py --check docs/theme-siteadapt-1230-0507-57/results.json
+exit_code: 0
+result: {"mutation_count": 10, "ok": true, "strict_rejected_count": 10}

@@ -1,0 +1,9 @@
+{
+  "benchmarks/theme-siteadapt-1230-0507-57_wheel_inventory_audit.py": [],
+  "docs/theme-siteadapt-1230-0507-57/README.md": [],
+  "docs/theme-siteadapt-1230-0507-57/pytest.txt": [],
+  "docs/theme-siteadapt-1230-0507-57/results.json": [],
+  "docs/theme-siteadapt-1230-0507-57/site-gate.json": [],
+  "tests/test_theme-siteadapt-1230-0507-57_wheel_inventory_gate.py": [],
+  "tools/theme-siteadapt-1230-0507-57_wheel_inventory_gate.py": []
+}
