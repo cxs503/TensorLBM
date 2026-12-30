@@ -181,12 +181,15 @@ def _real_scalar_value(name: str, value: float | torch.Tensor, *, positive: bool
             raise ValueError(f"{name} must be a real scalar or 0-dim real tensor")
         try:
             numeric = float(value.detach().item())
-        except (RuntimeError, TypeError, ValueError) as error:
+        except (RuntimeError, TypeError, ValueError, OverflowError) as error:
             raise ValueError(f"{name} must be a finite real scalar") from error
     else:
         if isinstance(value, bool) or not isinstance(value, numbers.Real):
             raise ValueError(f"{name} must be a real scalar or 0-dim real tensor")
-        numeric = float(value)
+        try:
+            numeric = float(value)
+        except (TypeError, ValueError, OverflowError) as error:
+            raise ValueError(f"{name} must be a finite real scalar") from error
     if not math.isfinite(numeric):
         raise ValueError(f"{name} must be finite")
     if positive and numeric <= 0.0:
@@ -195,7 +198,7 @@ def _real_scalar_value(name: str, value: float | torch.Tensor, *, positive: bool
 
 
 def _tensor_version(value: float | torch.Tensor) -> tuple[int, int | None] | None:
-    """Return a cheap mutation signature for a tensor field, if versioned."""
+    """Return a cheap mutation signature; snapshots guard unversioned aliases."""
     if not isinstance(value, torch.Tensor):
         return None
     try:
@@ -204,6 +207,44 @@ def _tensor_version(value: float | torch.Tensor) -> tuple[int, int | None] | Non
         # Inference tensors do not expose a version counter.  They remain valid
         # inputs, but must be revalidated on every use rather than cached.
         return (id(value), None)
+
+
+def _tensor_snapshot(value: float | torch.Tensor | None) -> torch.Tensor | None:
+    """Capture a scalar tensor's validated value for alias-aware cache checks."""
+    return value.detach().clone() if isinstance(value, torch.Tensor) else None
+
+
+def _snapshots_match(
+    values: tuple[float | torch.Tensor | None, ...],
+    snapshots: tuple[torch.Tensor | None, ...],
+) -> bool:
+    """Check cached scalar values, including writes through unversioned aliases.
+
+    PyTorch's version counter does not observe every shared-storage write:
+    ``.data`` and NumPy views can mutate a tensor without incrementing the
+    version observed by the original tensor.  A detached 0-dim snapshot keeps
+    the cache safe while retaining the no-``item`` fast path for unchanged
+    values.
+    """
+    for value, snapshot in zip(values, snapshots, strict=True):
+        if snapshot is None:
+            if isinstance(value, torch.Tensor):
+                return False
+            continue
+        if not isinstance(value, torch.Tensor):
+            return False
+        if (
+            value.shape != snapshot.shape
+            or value.dtype != snapshot.dtype
+            or value.device != snapshot.device
+        ):
+            return False
+        try:
+            if not torch.equal(value.detach(), snapshot):
+                return False
+        except RuntimeError:
+            return False
+    return True
 
 
 @dataclass(frozen=True)
@@ -264,8 +305,11 @@ class InletSpec:
 
     def _validate(self) -> None:
         signature, cacheable = self._version_signature()
+        values = (self.ux, self.uy, self.uz, self.rho0)
         if cacheable and getattr(self, "_validated_signature", None) == signature:
-            return
+            snapshots = getattr(self, "_validated_snapshots", None)
+            if snapshots is not None and _snapshots_match(values, snapshots):
+                return
         if self.method not in ("equilibrium", "zouhe"):
             raise ValueError(f"inlet method must be 'equilibrium' or 'zouhe', got {self.method!r}")
         ux = _real_scalar_value("inlet.ux", self.ux)
@@ -275,6 +319,9 @@ class InletSpec:
         if self.method == "zouhe" and ux >= 1.0:
             raise ValueError("Zou/He inlet.ux must be less than 1 in lattice units")
         object.__setattr__(self, "_validated_signature", signature if cacheable else None)
+        object.__setattr__(
+            self, "_validated_snapshots", tuple(_tensor_snapshot(value) for value in values)
+        )
 
 
 @dataclass(frozen=True)
@@ -332,8 +379,11 @@ class OutletSpec:
 
     def _validate(self) -> None:
         signature, cacheable = self._version_signature()
+        values = (self.u_conv,)
         if cacheable and getattr(self, "_validated_signature", None) == signature:
-            return
+            snapshots = getattr(self, "_validated_snapshots", None)
+            if snapshots is not None and _snapshots_match(values, snapshots):
+                return
         if self.method not in ("copy", "convective"):
             raise ValueError(f"outlet method must be 'copy' or 'convective', got {self.method!r}")
         if self.u_conv is not None:
@@ -344,6 +394,9 @@ class OutletSpec:
                     "(upwind CFL bound)"
                 )
         object.__setattr__(self, "_validated_signature", signature if cacheable else None)
+        object.__setattr__(
+            self, "_validated_snapshots", tuple(_tensor_snapshot(value) for value in values)
+        )
 
 
 @dataclass(frozen=True)
@@ -443,11 +496,14 @@ class WallSpec:
 
     def _validate(self) -> None:
         signature, cacheable = self._version_signature()
+        values = (self.rho0, self.ux, self.uy, self.uz)
         if cacheable and getattr(self, "_validated_signature", None) == signature:
-            if self.overrides is not None:
-                for spec in self.overrides.values():
-                    spec._validate()
-            return
+            snapshots = getattr(self, "_validated_snapshots", None)
+            if snapshots is not None and _snapshots_match(values, snapshots):
+                if self.overrides is not None:
+                    for spec in self.overrides.values():
+                        spec._validate()
+                return
         if self.method not in ("periodic", "free-slip", "freestream"):
             raise ValueError(
                 f"wall method must be 'periodic', 'free-slip' or 'freestream', got {self.method!r}"
@@ -472,6 +528,9 @@ class WallSpec:
                     raise ValueError(f"wall override for face {key!r} cannot carry nested overrides")
                 spec._validate()
         object.__setattr__(self, "_validated_signature", signature if cacheable else None)
+        object.__setattr__(
+            self, "_validated_snapshots", tuple(_tensor_snapshot(value) for value in values)
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Plain-Python payload of this spec (JSON-compatible types).
@@ -516,7 +575,12 @@ def _validate_boundary_specs(
     outlet: OutletSpec | None = None,
     walls: WallSpec | None = None,
 ) -> None:
-    """Revalidate boundary specs at use time, including mutable tensor fields."""
+    """Revalidate boundary specs, including unversioned shared-storage writes.
+
+    Version counters catch ordinary in-place updates.  Detached scalar
+    snapshots catch aliases such as ``.data`` and NumPy views that can write
+    shared storage without advancing the original tensor's version counter.
+    """
     if inlet is not None:
         inlet._validate()
     if outlet is not None:

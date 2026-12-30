@@ -1,0 +1,276 @@
+{
+  "adversarial": [
+    {
+      "accepted": true,
+      "case": "inlet.data.nan",
+      "exception": null,
+      "finite_output": false,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": true,
+      "case": "inlet.data.posinf",
+      "exception": null,
+      "finite_output": false,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": true,
+      "case": "inlet.data.zouhe_one",
+      "exception": null,
+      "finite_output": false,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": true,
+      "case": "inlet.numpy.nan",
+      "exception": null,
+      "finite_output": false,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": true,
+      "case": "inlet.numpy.posinf",
+      "exception": null,
+      "finite_output": false,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": true,
+      "case": "inlet.data_assign.nan",
+      "exception": null,
+      "finite_output": false,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": false,
+      "case": "outlet.data.one",
+      "exception": "ValueError",
+      "finite_output": null,
+      "fixed": true,
+      "message": "convective outlet Courant number must satisfy 0 < U_c < 1 (upwind CFL bound), got 1.0",
+      "stage": "use",
+      "vulnerable": false
+    },
+    {
+      "accepted": false,
+      "case": "outlet.data.nan",
+      "exception": "ValueError",
+      "finite_output": null,
+      "fixed": true,
+      "message": "convective outlet Courant number must satisfy 0 < U_c < 1 (upwind CFL bound), got nan",
+      "stage": "use",
+      "vulnerable": false
+    },
+    {
+      "accepted": false,
+      "case": "outlet.numpy.negative",
+      "exception": "ValueError",
+      "finite_output": null,
+      "fixed": true,
+      "message": "convective outlet Courant number must satisfy 0 < U_c < 1 (upwind CFL bound), got -0.1",
+      "stage": "use",
+      "vulnerable": false
+    },
+    {
+      "accepted": true,
+      "case": "wall_rho.data.zero",
+      "exception": null,
+      "finite_output": true,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": true,
+      "case": "wall_ux.data.nan",
+      "exception": null,
+      "finite_output": false,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": true,
+      "case": "wall_override.data.inf",
+      "exception": null,
+      "finite_output": false,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": true,
+      "case": "wall_override.numpy.negative_rho",
+      "exception": null,
+      "finite_output": true,
+      "fixed": false,
+      "stage": "use",
+      "vulnerable": true
+    },
+    {
+      "accepted": false,
+      "case": "inlet.huge_int",
+      "exception": "OverflowError",
+      "finite_output": null,
+      "fixed": false,
+      "message": "int too large to convert to float",
+      "stage": "construct",
+      "vulnerable": true
+    },
+    {
+      "accepted": false,
+      "case": "outlet.huge_negative_int",
+      "exception": "OverflowError",
+      "finite_output": null,
+      "fixed": false,
+      "message": "int too large to convert to float",
+      "stage": "construct",
+      "vulnerable": true
+    },
+    {
+      "accepted": false,
+      "case": "wall.huge_int",
+      "exception": "OverflowError",
+      "finite_output": null,
+      "fixed": false,
+      "message": "int too large to convert to float",
+      "stage": "construct",
+      "vulnerable": true
+    }
+  ],
+  "bitwise_pairs": [
+    {
+      "case": "inlet.equilibrium",
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "case": "inlet.zouhe",
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "case": "outlet.convective",
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "case": "wall.freestream",
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "case": "wall.per_face",
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "case": "combined",
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "case": "wall.free_slip_explicit",
+      "equal": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "case": "inlet.equilibrium_rho",
+      "equal": true,
+      "max_abs_difference": 0.0
+    }
+  ],
+  "gradients": [
+    {
+      "ad": 0.3309495432175195,
+      "case": "inlet.equilibrium.ux",
+      "fd": 0.3309495432368692,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "relative_error": 5.846718605163374e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "ad": -2.8549983536875043,
+      "case": "inlet.zouhe.ux",
+      "fd": -2.8549983536407804,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "relative_error": 1.6365668994381788e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "ad": -1.3810571956715307,
+      "case": "inlet.equilibrium.rho0",
+      "fd": -1.3810571957151294,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "relative_error": 3.156906198881854e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "ad": 9.39118050129427,
+      "case": "outlet.convective.u_conv",
+      "fd": 9.391180501339136,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "relative_error": 4.777402019515495e-12,
+      "tolerance": 1e-06
+    },
+    {
+      "ad": -0.6528772581695691,
+      "case": "wall.freestream.ux",
+      "fd": -0.6528772582004017,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "relative_error": 4.722565894447718e-11,
+      "tolerance": 1e-06
+    },
+    {
+      "ad": -0.7588352049927382,
+      "case": "wall.override.ux",
+      "fd": -0.7588352048060186,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "relative_error": 2.46060709227763e-10,
+      "tolerance": 1e-06
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "adversarial_fixed": 3,
+    "adversarial_total": 16,
+    "adversarial_vulnerable": 13,
+    "bitwise_pairs": 8,
+    "bitwise_pairs_equal": 8,
+    "controls_pass": true,
+    "false_accepts": 10,
+    "fd_step": 1e-05,
+    "fixed_pass": false,
+    "gradient_cases": 6,
+    "gradient_cases_pass": 6,
+    "gradient_tolerance": 1e-06,
+    "unexpected_exceptions": 3,
+    "vulnerable_pass": true
+  },
+  "task_key": "theme-adapp-1230-0029-41"
+}

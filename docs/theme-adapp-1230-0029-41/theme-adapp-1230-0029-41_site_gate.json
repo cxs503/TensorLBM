@@ -1,0 +1,15 @@
+{
+  "all_clear": true,
+  "files": {
+    "docs/theme-adapp-1230-0029-41/theme-adapp-1230-0029-41_audit.txt": [],
+    "docs/theme-adapp-1230-0029-41/theme-adapp-1230-0029-41_before.json": [],
+    "docs/theme-adapp-1230-0029-41/theme-adapp-1230-0029-41_pytest.txt": [],
+    "docs/theme-adapp-1230-0029-41/theme-adapp-1230-0029-41_report.md": [],
+    "docs/theme-adapp-1230-0029-41/theme-adapp-1230-0029-41_results.json": [],
+    "docs/theme-adapp-1230-0029-41/theme-adapp-1230-0029-41_site_gate.json": [],
+    "src/tensorlbm/autograd_path.py": [],
+    "tests/test_theme-adapp-1230-0029-41_boundary_alias_contract.py": [],
+    "tools/theme-adapp-1230-0029-41_boundary_alias_audit.py": []
+  },
+  "task_key": "theme-adapp-1230-0029-41"
+}
