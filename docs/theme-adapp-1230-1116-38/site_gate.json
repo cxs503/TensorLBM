@@ -1,0 +1,23 @@
+{
+  "docs/theme-adapp-1230-1116-38/canonical_audit.json": [],
+  "docs/theme-adapp-1230-1116-38/canonical_check.rc": [],
+  "docs/theme-adapp-1230-1116-38/canonical_check.txt": [],
+  "docs/theme-adapp-1230-1116-38/commands.txt": [],
+  "docs/theme-adapp-1230-1116-38/legal_controls.json": [],
+  "docs/theme-adapp-1230-1116-38/mutation_audit.json": [],
+  "docs/theme-adapp-1230-1116-38/mutation_check.rc": [],
+  "docs/theme-adapp-1230-1116-38/mutation_check.txt": [],
+  "docs/theme-adapp-1230-1116-38/pytest_new.rc": [],
+  "docs/theme-adapp-1230-1116-38/pytest_new.txt": [],
+  "docs/theme-adapp-1230-1116-38/pytest_related.rc": [],
+  "docs/theme-adapp-1230-1116-38/pytest_related.txt": [],
+  "docs/theme-adapp-1230-1116-38/report.md": [],
+  "docs/theme-adapp-1230-1116-38/representative_mutation.json": [],
+  "docs/theme-adapp-1230-1116-38/representative_mutation_audit.json": [],
+  "docs/theme-adapp-1230-1116-38/representative_mutation_check.rc": [],
+  "docs/theme-adapp-1230-1116-38/representative_mutation_check.txt": [],
+  "docs/theme-adapp-1230-1116-38/ruff.rc": [],
+  "docs/theme-adapp-1230-1116-38/ruff.txt": [],
+  "tests/test_theme_adapp_1230_1116_38_roll_bench_audit.py": [],
+  "tools/theme_adapp_1230_1116_38_roll_bench_audit.py": []
+}

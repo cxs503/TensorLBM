@@ -1,0 +1,224 @@
+{
+  "errors": [
+    "$.rows[0].total_reduction: derived value mismatch: stored=0.99, recomputed=0.3371680936425041, relative_difference=1.936e+00"
+  ],
+  "gate_pass": true,
+  "max_relative_difference": 1.9362208900160254,
+  "recomputed": {
+    "gate": {
+      "fd_pass": true,
+      "parity_pass": true,
+      "pass": true,
+      "performance_scopes": 3,
+      "suboff_pass": true
+    },
+    "rows": [
+      {
+        "fd_pass": true,
+        "finite_difference_relative_error": 2.1015644905657034e-08,
+        "parity_pass": true,
+        "reference": {
+          "backward_us": {
+            "count": 7,
+            "max_us": 4195.450494686763,
+            "median_us": 4068.952767799298,
+            "min_us": 3939.5714178681374
+          },
+          "forward_us": {
+            "count": 7,
+            "max_us": 3450.6618976593018,
+            "median_us": 3340.2886552115283,
+            "min_us": 3263.678060223659
+          },
+          "total_us": {
+            "count": 7,
+            "max_us": 7646.112392346065,
+            "median_us": 7409.241423010826,
+            "min_us": 7203.249478091796
+          }
+        },
+        "roll": {
+          "backward_us": {
+            "count": 7,
+            "max_us": 3376.496614267429,
+            "median_us": 3300.9125540653863,
+            "min_us": 3227.995801717043
+          },
+          "forward_us": {
+            "count": 7,
+            "max_us": 1648.8042970498402,
+            "median_us": 1610.1690630118053,
+            "min_us": 1574.698214729627
+          },
+          "total_us": {
+            "count": 7,
+            "max_us": 5025.300911317269,
+            "median_us": 4911.081617077191,
+            "min_us": 4802.69401644667
+          }
+        },
+        "scope": "periodic",
+        "shape": [
+          8,
+          8,
+          8
+        ],
+        "total_reduction": 0.3371680936425041
+      },
+      {
+        "fd_pass": true,
+        "finite_difference_relative_error": 3.8151420284127015e-09,
+        "parity_pass": true,
+        "reference": {
+          "backward_us": {
+            "count": 7,
+            "max_us": 4895.940950761239,
+            "median_us": 4845.902354766925,
+            "min_us": 4820.248453567426
+          },
+          "forward_us": {
+            "count": 7,
+            "max_us": 4170.442620913188,
+            "median_us": 4134.498505542676,
+            "min_us": 4113.399609923363
+          },
+          "total_us": {
+            "count": 7,
+            "max_us": 9066.383571674427,
+            "median_us": 8982.226128379503,
+            "min_us": 8933.648063490788
+          }
+        },
+        "roll": {
+          "backward_us": {
+            "count": 7,
+            "max_us": 3031.712956726551,
+            "median_us": 3009.6842596928277,
+            "min_us": 2999.190023789803
+          },
+          "forward_us": {
+            "count": 7,
+            "max_us": 2346.889457354943,
+            "median_us": 2332.388268162807,
+            "min_us": 2322.300150990486
+          },
+          "total_us": {
+            "count": 7,
+            "max_us": 5378.602414081494,
+            "median_us": 5339.34064830343,
+            "min_us": 5321.49017478029
+          }
+        },
+        "scope": "band",
+        "shape": [
+          8,
+          8,
+          8
+        ],
+        "total_reduction": 0.4055659953345321
+      },
+      {
+        "fd_pass": true,
+        "finite_difference_relative_error": 1.6607272976429626e-09,
+        "parity_pass": true,
+        "reference": {
+          "backward_us": {
+            "count": 7,
+            "max_us": 4854.8745301862555,
+            "median_us": 4808.478398869435,
+            "min_us": 4801.234665016334
+          },
+          "forward_us": {
+            "count": 7,
+            "max_us": 4127.026225129764,
+            "median_us": 4101.718030869961,
+            "min_us": 4098.7287027140455
+          },
+          "total_us": {
+            "count": 7,
+            "max_us": 8981.900755316019,
+            "median_us": 8910.196429739395,
+            "min_us": 8899.96336773038
+          }
+        },
+        "roll": {
+          "backward_us": {
+            "count": 7,
+            "max_us": 3002.220826844374,
+            "median_us": 2996.7404591540494,
+            "min_us": 2993.1338193515935
+          },
+          "forward_us": {
+            "count": 7,
+            "max_us": 2326.056888947884,
+            "median_us": 2323.0270482599735,
+            "min_us": 2317.0756176114082
+          },
+          "total_us": {
+            "count": 7,
+            "max_us": 5328.277715792258,
+            "median_us": 5317.523454626401,
+            "min_us": 5312.746856361628
+          }
+        },
+        "scope": "full",
+        "shape": [
+          8,
+          8,
+          8
+        ],
+        "total_reduction": 0.4032091776475092
+      }
+    ],
+    "suboff": {
+      "drag_coefficient_reference": 34.20466692916385,
+      "drag_coefficient_roll": 34.20466692916385,
+      "geometry_gradients": [
+        {
+          "bitwise": true,
+          "parameter": "r_over_l",
+          "reference": -318.53151536638046,
+          "roll": -318.53151536638046
+        },
+        {
+          "bitwise": true,
+          "parameter": "sail_scale",
+          "reference": null,
+          "roll": null
+        },
+        {
+          "bitwise": true,
+          "parameter": "fin_scale",
+          "reference": null,
+          "roll": null
+        },
+        {
+          "bitwise": true,
+          "parameter": "l_over_d_mult",
+          "reference": -17.950710327291908,
+          "roll": -17.950710327291908
+        },
+        {
+          "bitwise": true,
+          "parameter": "nose_len_mult",
+          "reference": -0.710960765080526,
+          "roll": -0.710960765080526
+        },
+        {
+          "bitwise": true,
+          "parameter": "stern_len_mult",
+          "reference": -1.9190364329891711,
+          "roll": -1.9190364329891711
+        },
+        {
+          "bitwise": true,
+          "parameter": "sail_x_mult",
+          "reference": null,
+          "roll": null
+        }
+      ]
+    }
+  },
+  "schema": "theme-adapp-1230-1116-38-roll-benchmark-audit/v1",
+  "valid": false
+}
