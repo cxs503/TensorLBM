@@ -1,0 +1,145 @@
+{
+  "schema": "suboff-acc/x198-production-three-arm/v1",
+  "case": {
+    "L": 12.0,
+    "steps": 50,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "eps": 0.5,
+    "rho0": 1.0,
+    "P": 1,
+    "init": "uniform",
+    "warm": 0,
+    "grid": [
+      25,
+      25,
+      72
+    ],
+    "n_cells": 45000
+  },
+  "arms": {
+    "A": {
+      "backend": "torch",
+      "ms_per_step": 70.72,
+      "ms_min": 62.753,
+      "finite": true,
+      "wall_s": 8.0,
+      "hist_len": 50,
+      "final_shape": [
+        19,
+        25,
+        25,
+        72
+      ]
+    },
+    "B": {
+      "backend": "smallk",
+      "ms_per_step": 71.703,
+      "ms_min": 60.667,
+      "finite": true,
+      "wall_s": 8.1,
+      "hist_len": 50,
+      "final_shape": [
+        19,
+        25,
+        25,
+        72
+      ]
+    },
+    "C": {
+      "backend": "smallk",
+      "ms_per_step": 76.809,
+      "ms_min": 65.396,
+      "finite": true,
+      "wall_s": 8.4,
+      "hist_len": 50,
+      "final_shape": [
+        19,
+        25,
+        25,
+        72
+      ]
+    }
+  },
+  "force_history": {
+    "ab_per_comp": {
+      "fx": 5.615e-06,
+      "fy": 2.0,
+      "fz": 2.0
+    },
+    "ac_per_comp": {
+      "fx": 0.0,
+      "fy": 0.0,
+      "fz": 0.0
+    },
+    "bc_per_comp": {
+      "fx": 5.615e-06,
+      "fy": 2.0,
+      "fz": 2.0
+    }
+  },
+  "field_ab": {
+    "maxabs": 1.4603137969970703e-06,
+    "maxrel": 4.595628792435904e-06,
+    "n_gt_1e6": 101399,
+    "n_gt_1e5": 0,
+    "n_total": 855000
+  },
+  "micro_benchmark": {
+    "shape1": {
+      "A": [
+        4,
+        19
+      ],
+      "X": [
+        19,
+        45000
+      ],
+      "kernel_rc": true,
+      "smallk_ms": 1.452,
+      "torch_ms": 1.3909,
+      "speedup": 0.958,
+      "maxrel": 9.316712748841383e-06
+    },
+    "shape2": {
+      "A": [
+        19,
+        29
+      ],
+      "X": [
+        29,
+        45000
+      ],
+      "kernel_rc": true,
+      "smallk_ms": 2.5372,
+      "torch_ms": 1.9829,
+      "speedup": 0.782,
+      "maxrel": 5.2474799304036424e-05
+    },
+    "reps": 30,
+    "dtype": "float32"
+  },
+  "verdict": {
+    "ab_hist_maxrel": 2.0,
+    "ab_field_maxrel": 4.595628792435904e-06,
+    "ac_hist_maxrel": 0.0,
+    "ac_field_maxrel": 0.0,
+    "bc_hist_maxrel": 2.0,
+    "bc_field_maxrel": 4.595628792435904e-06,
+    "ms_per_step": {
+      "A": 70.72,
+      "B": 71.703,
+      "C": 76.809
+    },
+    "equiv_ab_le_1e6": false,
+    "fallback_ac_bitwise": true,
+    "b_faster_than_a": false,
+    "micro_speedup_ge_2x": {
+      "shape1": false,
+      "shape2": false
+    },
+    "falsified": true,
+    "note": "all runs are micro-smoke (50 steps << one flow-through); reported as not_stationary; no physical C_T claim"
+  },
+  "created_at": "2026-12-30T19:34:09Z"
+}

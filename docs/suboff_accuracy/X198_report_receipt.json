@@ -1,0 +1,13 @@
+{
+  "schema": "suboff-x198-report-receipt/v1",
+  "http_status": 200,
+  "report_id": 40625,
+  "published_utc": "2026-12-30T21:16:06.921880+00:00",
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "title_matches": true
+  },
+  "title": "DONE — X198 falsifies X190 small-K GEMM claim: field maxrel 4.6e-6 > 1e-6, micro speedup 0.78-0.96x < 2x",
+  "status": "published"
+}
