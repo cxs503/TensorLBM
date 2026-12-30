@@ -1,0 +1,232 @@
+{
+  "closure": {
+    "K": 2,
+    "early_segment_drift_count": 0,
+    "expected_probe_counts": [
+      0,
+      0,
+      2
+    ],
+    "observed_probe_counts": [
+      0,
+      0,
+      2
+    ],
+    "probe_start": 4,
+    "steps": 6
+  },
+  "dtype": "float64",
+  "gradient_rows": [
+    {
+      "K": 1,
+      "expected_probe_count": 7,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "eaacc5bb56456adce654c1b8c47cf0e9eacfee31332a80472c12f5e392cbfbbf",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 7,
+      "probe_start": 0,
+      "reference_grad_f0_sha256": "eaacc5bb56456adce654c1b8c47cf0e9eacfee31332a80472c12f5e392cbfbbf",
+      "steps": 7
+    },
+    {
+      "K": 2,
+      "expected_probe_count": 7,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "eaacc5bb56456adce654c1b8c47cf0e9eacfee31332a80472c12f5e392cbfbbf",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 7,
+      "probe_start": 0,
+      "reference_grad_f0_sha256": "eaacc5bb56456adce654c1b8c47cf0e9eacfee31332a80472c12f5e392cbfbbf",
+      "steps": 7
+    },
+    {
+      "K": 3,
+      "expected_probe_count": 7,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "eaacc5bb56456adce654c1b8c47cf0e9eacfee31332a80472c12f5e392cbfbbf",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 7,
+      "probe_start": 0,
+      "reference_grad_f0_sha256": "eaacc5bb56456adce654c1b8c47cf0e9eacfee31332a80472c12f5e392cbfbbf",
+      "steps": 7
+    },
+    {
+      "K": 4,
+      "expected_probe_count": 7,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "eaacc5bb56456adce654c1b8c47cf0e9eacfee31332a80472c12f5e392cbfbbf",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 7,
+      "probe_start": 0,
+      "reference_grad_f0_sha256": "eaacc5bb56456adce654c1b8c47cf0e9eacfee31332a80472c12f5e392cbfbbf",
+      "steps": 7
+    },
+    {
+      "K": 1,
+      "expected_probe_count": 6,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "d638c94642444815f3eb7207383d1e7c1bb99773c1649427e0d8c22897557c99",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 6,
+      "probe_start": 1,
+      "reference_grad_f0_sha256": "d638c94642444815f3eb7207383d1e7c1bb99773c1649427e0d8c22897557c99",
+      "steps": 7
+    },
+    {
+      "K": 2,
+      "expected_probe_count": 6,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "d638c94642444815f3eb7207383d1e7c1bb99773c1649427e0d8c22897557c99",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 6,
+      "probe_start": 1,
+      "reference_grad_f0_sha256": "d638c94642444815f3eb7207383d1e7c1bb99773c1649427e0d8c22897557c99",
+      "steps": 7
+    },
+    {
+      "K": 3,
+      "expected_probe_count": 6,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "d638c94642444815f3eb7207383d1e7c1bb99773c1649427e0d8c22897557c99",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 6,
+      "probe_start": 1,
+      "reference_grad_f0_sha256": "d638c94642444815f3eb7207383d1e7c1bb99773c1649427e0d8c22897557c99",
+      "steps": 7
+    },
+    {
+      "K": 4,
+      "expected_probe_count": 6,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "d638c94642444815f3eb7207383d1e7c1bb99773c1649427e0d8c22897557c99",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 6,
+      "probe_start": 1,
+      "reference_grad_f0_sha256": "d638c94642444815f3eb7207383d1e7c1bb99773c1649427e0d8c22897557c99",
+      "steps": 7
+    },
+    {
+      "K": 1,
+      "expected_probe_count": 3,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "7363a5ab7fcd1a5f7c84ff145edefa15ca704016d24da67605cc235a48a66a89",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 3,
+      "probe_start": 4,
+      "reference_grad_f0_sha256": "7363a5ab7fcd1a5f7c84ff145edefa15ca704016d24da67605cc235a48a66a89",
+      "steps": 7
+    },
+    {
+      "K": 2,
+      "expected_probe_count": 3,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "7363a5ab7fcd1a5f7c84ff145edefa15ca704016d24da67605cc235a48a66a89",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 3,
+      "probe_start": 4,
+      "reference_grad_f0_sha256": "7363a5ab7fcd1a5f7c84ff145edefa15ca704016d24da67605cc235a48a66a89",
+      "steps": 7
+    },
+    {
+      "K": 3,
+      "expected_probe_count": 3,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "7363a5ab7fcd1a5f7c84ff145edefa15ca704016d24da67605cc235a48a66a89",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 3,
+      "probe_start": 4,
+      "reference_grad_f0_sha256": "7363a5ab7fcd1a5f7c84ff145edefa15ca704016d24da67605cc235a48a66a89",
+      "steps": 7
+    },
+    {
+      "K": 4,
+      "expected_probe_count": 3,
+      "grad_f0_relative_l2": 0.0,
+      "grad_f0_sha256": "7363a5ab7fcd1a5f7c84ff145edefa15ca704016d24da67605cc235a48a66a89",
+      "grad_tau_relative_error": 0.0,
+      "loss_relative_error": 0.0,
+      "probe_count": 3,
+      "probe_start": 4,
+      "reference_grad_f0_sha256": "7363a5ab7fcd1a5f7c84ff145edefa15ca704016d24da67605cc235a48a66a89",
+      "steps": 7
+    }
+  ],
+  "gradient_rtol": 1e-12,
+  "implementation_path": "examples/theme-adapp-1229-1538-45_ckpt_segment.py",
+  "implementation_sha256": "8cef6162014bab3dd8b86405c742b081d8946f31ea29f79dabb8647fcd543784",
+  "mutation_audit": {
+    "old_false_accepts": 6,
+    "old_rtol": 1e-06,
+    "reference": "plain-autograd K=0 initial-state gradient",
+    "rows": [
+      {
+        "mutation": "global-sign",
+        "norm_relative_error": 0.0,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "cyclic-shift",
+        "norm_relative_error": 1.4027076355060764e-16,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "adjacent-swap",
+        "norm_relative_error": 0.0,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "quarter-turn",
+        "norm_relative_error": 0.0,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "reverse",
+        "norm_relative_error": 1.4027076355060764e-16,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "householder",
+        "norm_relative_error": 0.0,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      }
+    ],
+    "strict_false_accepts": 0,
+    "strict_rtol": 1e-12
+  },
+  "phase": "post-fix",
+  "reference_qualification": "internal plain-autograd K=0 control; not an experimental or engineering reference",
+  "schema": "segment-checkpoint-strict-evidence/1",
+  "shape": [
+    19,
+    3,
+    4,
+    5
+  ],
+  "steps": 7,
+  "summary": {
+    "early_segment_drift_count": 0,
+    "gradient_cases": 12,
+    "max_grad_f0_relative_l2": 0.0,
+    "max_grad_tau_relative_error": 0.0,
+    "max_loss_relative_error": 0.0,
+    "old_false_accepts": 6,
+    "strict_false_accepts": 0
+  }
+}
