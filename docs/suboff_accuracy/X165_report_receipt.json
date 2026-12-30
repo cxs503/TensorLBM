@@ -1,0 +1,20 @@
+{
+  "schema": "suboff-accuracy-x165-report-receipt/v1",
+  "lane": "X165",
+  "report_id": 40168,
+  "status": "published",
+  "title": "DONE — X165 finds 12/18 X137 self-gate false accepts; strict gate rejects 18/18",
+  "scenario_key": "suboff",
+  "markdown_sha256": "fc9ca034af2eba44b17fc579c6ad93eb1d5f0eab4815c41a8b9eddd72c70f2d1",
+  "png_sha256": "e97e3d89332213ab43041e18a52948dd60599dccfe5e1f1bec4e4100f73418dd",
+  "payload_bytes": 183450,
+  "figures_count": 1,
+  "readback_checks": {
+    "id": true,
+    "status": true,
+    "title": true,
+    "scenario_key": true,
+    "figures_count": true
+  },
+  "note": "Readback confirmed the published report and figure count. No flow field was produced; the figure reports mutation-gate behavior."
+}

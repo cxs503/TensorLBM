@@ -1,0 +1,21 @@
+python3 -m py_compile tools/theme-siteadapt-1230-0908-79_replay_audit_gate.py
+rc=0
+
+python3 -m py_compile benchmarks/theme-siteadapt-1230-0908-79_replay_audit_adversarial.py
+rc=0
+
+PYTHONPATH=src python3 benchmarks/theme-siteadapt-1230-0908-79_replay_audit_adversarial.py --output docs/theme-siteadapt-1230-0908-79/results.json --evidence docs/theme-siteadapt-1230-0908-79/real_evidence.json --markdown docs/theme-siteadapt-1230-0908-79/README.md
+rc=0
+summary: all_old_accepted=true, all_strict_rejected=true, all_controls_accepted=true
+
+PYTHONPATH=src python3 tools/theme-siteadapt-1230-0908-79_replay_audit_gate.py --check docs/theme-siteadapt-1230-0908-79/real_evidence.json
+rc=0
+ok=true, checked_mutations=18, mismatches=[]
+
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src pytest -q tests/test_theme-siteadapt-1230-0908-79_replay_audit_gate.py --disable-warnings
+rc=0
+55 passed, 1 warning
+
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src pytest -q tests/test_theme-siteadapt-1230-0737-20_replay_evidence_gate.py --disable-warnings
+rc=0
+55 passed, 1 warning

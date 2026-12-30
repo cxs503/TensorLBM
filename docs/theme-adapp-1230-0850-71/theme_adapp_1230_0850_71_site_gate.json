@@ -1,0 +1,14 @@
+{
+  "files": {
+    "docs/theme-adapp-1230-0850-71/theme_adapp_1230_0850_71_plan.md": [],
+    "docs/theme-adapp-1230-0850-71/theme_adapp_1230_0850_71_pytest_new.txt": [],
+    "docs/theme-adapp-1230-0850-71/theme_adapp_1230_0850_71_pytest_related.txt": [],
+    "docs/theme-adapp-1230-0850-71/theme_adapp_1230_0850_71_report.md": [],
+    "docs/theme-adapp-1230-0850-71/theme_adapp_1230_0850_71_results.json": [],
+    "src/tensorlbm/theme_adapp_1230_0850_71_roll_step.py": [],
+    "tests/test_theme_adapp_1230_0850_71_roll_step.py": [],
+    "tools/theme_adapp_1230_0850_71_report.py": [],
+    "tools/theme_adapp_1230_0850_71_roll_step_bench.py": []
+  },
+  "schema": "theme-adapp-1230-0850-71-site-gate/v1"
+}

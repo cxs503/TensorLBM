@@ -1,0 +1,166 @@
+{
+  "schema": "suboff-accuracy-x164-x160-strict-gate-audit/v1",
+  "lane": "X164",
+  "prereg": {
+    "path": "docs/suboff_accuracy/X164_prereg.json",
+    "sha256": "ccd437aa3b6293fe26ad6e55a48ee25704e8483276ea0e9b442fac1a72f8c93d"
+  },
+  "target": {
+    "path": "tools/suboff_accuracy/x160_x158_strict_gate_audit.py",
+    "commit": "36cef0380f6886be3e9cc5ceec9d889445ac4bd5",
+    "sha256": "0aafb3d97b93827e7b4c9908dbcca64529e44e3b9373e824bfcae67f7f720f39",
+    "prereg_path": "docs/suboff_accuracy/X160_prereg.json",
+    "prereg_sha256": "0fada597035a334d47535a94c261d44a63f0e92924ec1f720a9f5e3f1f2915bd"
+  },
+  "scope": {
+    "static_audit_only": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "physical_accuracy_claim": false,
+    "engineering_acceptance_claim": false
+  },
+  "target_reproduction": {
+    "command": "python3 tools/suboff_accuracy/x160_x158_strict_gate_audit.py --check-evidence",
+    "return_code": 1,
+    "stdout": "{\"evidence_reproduces\": false}",
+    "stderr": "",
+    "recorded_prereg_sha256": "0bd504723657f5327b271455c07960f9d000f0053e0e65e9a7bee2d52db897ee",
+    "current_prereg_sha256": "0fada597035a334d47535a94c261d44a63f0e92924ec1f720a9f5e3f1f2915bd",
+    "prereg_hash_matches": false
+  },
+  "mutations": [
+    {
+      "mutation": "prereg_wrong_lane",
+      "x160_accepted": true,
+      "x164_rejected": true,
+      "x164_errors": [
+        "preregistration lane must be X160"
+      ]
+    },
+    {
+      "mutation": "prereg_wrong_kind_target",
+      "x160_accepted": true,
+      "x164_rejected": true,
+      "x164_errors": [
+        "preregistration kind must be audit",
+        "preregistration target must be X158"
+      ]
+    },
+    {
+      "mutation": "prereg_empty_hypothesis",
+      "x160_accepted": true,
+      "x164_rejected": true,
+      "x164_errors": [
+        "preregistration hypothesis must explicitly concern X158"
+      ]
+    },
+    {
+      "mutation": "prereg_missing_prediction_fields",
+      "x160_accepted": true,
+      "x164_rejected": true,
+      "x164_errors": [
+        "preregistration predicted_sign must be non-empty text",
+        "preregistration predicted_magnitude must be non-empty text",
+        "preregistration distinguishing_experiment must be non-empty text",
+        "preregistration falsification_condition is required",
+        "preregistration planned_runs must be a non-empty list"
+      ]
+    },
+    {
+      "mutation": "prereg_non_utc_created_at",
+      "x160_accepted": true,
+      "x164_rejected": true,
+      "x164_errors": [
+        "preregistration created_at must be UTC"
+      ]
+    },
+    {
+      "mutation": "warmup_600_full_series_stationarity",
+      "x160_accepted": true,
+      "x160_errors": [],
+      "x164_rejected": true,
+      "x164_errors": [
+        "result.drag_stationarity.sample_count must be the recomputed integer",
+        "result.drag_stationarity.block_size must be the recomputed integer",
+        "result.drag_stationarity.mean must be the recomputed float",
+        "result.drag_stationarity.block_means must contain recomputed values",
+        "result.drag_stationarity.relative_range_pct must be the recomputed float",
+        "result.drag_stationarity.half_mean_drift_pct must be the recomputed float",
+        "result.drag_stationarity.linear_trend_pct must be the recomputed float",
+        "result.drag_stationarity.standard_error_pct must be the recomputed float",
+        "result.drag_stationarity.confidence95_half_width_pct must be the recomputed float",
+        "result.drag_stationarity.effective_sample_count must be the recomputed float",
+        "result.drag_stationarity.autocorrelation_standard_error_pct must be the recomputed float",
+        "result.drag_stationarity.dominant_period_power_fraction must be the recomputed float"
+      ],
+      "declared_warmup_steps": 600,
+      "series_samples": 1200,
+      "stationarity_sample_count": 1200
+    }
+  ],
+  "controls": [
+    {
+      "control": "repaired_prereg_regenerated_evidence",
+      "x160_accepted": true,
+      "x164_accepted": true,
+      "x164_errors": []
+    },
+    {
+      "control": "prereg_key_reorder",
+      "x160_accepted": true,
+      "x164_accepted": true,
+      "x164_errors": []
+    },
+    {
+      "control": "prereg_extra_metadata",
+      "x160_accepted": true,
+      "x164_accepted": true,
+      "x164_errors": []
+    },
+    {
+      "control": "window_repaired_artifact_metadata",
+      "x164_accepted": true,
+      "x164_errors": [],
+      "stationarity_sample_count": 600
+    }
+  ],
+  "summary": {
+    "n_mutations": 6,
+    "n_x160_false_accept": 6,
+    "n_x164_strict_rejection": 6,
+    "n_controls": 4,
+    "n_x164_control_accept": 4,
+    "defect_reproduced": true
+  },
+  "findings": [
+    {
+      "id": "X164-F1",
+      "severity": "high",
+      "finding": "X160 committed evidence is stale: --check-evidence returns rc=1 because the recorded preregistration hash differs from the current file.",
+      "remediation": "Regenerate evidence only after freezing and semantically validating the preregistration."
+    },
+    {
+      "id": "X164-F2",
+      "severity": "high",
+      "finding": "X160 binds only the preregistration file hash. After evidence regeneration, wrong lane, wrong audit target, empty hypothesis, missing prediction fields, and non-UTC timestamps are all accepted.",
+      "remediation": "Validate lane, kind, target, target commit, prediction fields, manifests, thresholds, and UTC time before reproduction."
+    },
+    {
+      "id": "X164-F3",
+      "severity": "high",
+      "finding": "X160 validates stationarity against the full 1200-sample series while accepting warmup_steps=600. The declared post-warmup window has 600 samples, so the accepted summary is not the summary of the declared sampling window.",
+      "remediation": "Recompute and compare stationarity on rows[max(window_start,warmup):] and require at least 20% of the series."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step, new force history, remote job, GPU job, grid study, or experimental-anchor comparison was performed.",
+    "No concurrency, permission, rollback, resource-exhaustion, full-repository, different-model, or human review was performed.",
+    "The audit proves evidence-gate defects only; it does not establish physical C_T accuracy or engineering acceptance."
+  ],
+  "overstated_claims": [
+    "The six mutations are a predeclared adversarial sample, not a proof that every possible attack is covered.",
+    "A strict evidence gate does not establish physical accuracy or engineering acceptance."
+  ],
+  "disposition": "REQUEST_CHANGES to X160 preregistration semantics and stationarity-window binding before reuse in SP1; pending independent review. Status: 待独立复核."
+}

@@ -1,0 +1,16 @@
+{
+  "lane": "X165",
+  "kind": "audit",
+  "target": "X137",
+  "hypothesis": "X137 的 28/28 基线、32/32 严格拒绝与 8/8 合法控件可复现，但 check_evidence 只绑定 prereg 的 lane/kind/target，不绑定假设正文；其 source_files 哈希可由调用方随篡改工件一起刷新，且 reviewed_target_commit/reviewed_head 不与 Git 对象或目标源文件字节校验。因此预声明的 prereg 语义漂移、工具/测试源哈希重绑定和审查提交常量漂移会被 X137 假接受，而全工件严格自证门会拒绝。",
+  "predicted_sign": "X137 对 M01-M12 假接受，对 M13-M18 拒绝；X165 严格门拒绝 18/18，合法控件接受 6/6。",
+  "predicted_magnitude": "18 类预声明变异中 X137 假接受 12/18；X165 严格拒绝 18/18；合法控件 6/6；X137 基线 28/28 运行单元、32/32 严格拒绝、8/8 合法控件。",
+  "distinguishing_experiment": "在临时 X137 工件副本上分别调用 X137.check_evidence 与 X165.strict_check_self_bundle：一组只改 prereg 语义字段并刷新 source_files 哈希，一组改工具/测试字节并刷新哈希，一组改审查提交常量；对照组改 verification、主 JSON、Markdown、重复键与 prereg lane。严格门同时校验完整 canonical prereg、工具/测试字节、verification、主 JSON/Markdown、source_files 与实际字节以及 Git 提交绑定。",
+  "falsification_condition": "若 X137 假接受少于 12/18，或 X165 严格门未拒绝 18/18，或合法控件少于 6/6，或 X137 基线复算失败，则本预测证伪并按实际结果报告。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x165_x137_self_gate_audit.py --write",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x165_test_x137_self_gate_audit.py",
+    "python3 tools/suboff_accuracy/x165_x137_self_gate_audit.py --check"
+  ],
+  "created_at": "2026-12-30T08:40:08.247402+00:00"
+}

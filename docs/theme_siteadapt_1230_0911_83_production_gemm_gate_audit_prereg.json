@@ -1,0 +1,85 @@
+{
+  "schema": "theme-siteadapt-1230-0911-83-prereg/v1",
+  "task_key": "theme-siteadapt-1230-0911-83",
+  "decision": "Determine whether the production GEMM provenance evidence gate rejects forged or drifted backend evidence before it can be reused for SUBOFF fast-path selection.",
+  "alternatives": [
+    "reuse_the_existing_gate",
+    "require_a_strict_gate_bound_to_raw_force_history_source_commit_and_event_semantics"
+  ],
+  "hypothesis": "The existing gate accepts material evidence forgeries because it trusts force-history hashes, comparison summaries, source-commit length, and event counts without recomputing or binding them.",
+  "metrics": [
+    "old_gate_false_accept_count",
+    "strict_gate_rejection_count",
+    "strict_gate_legal_control_accept_count",
+    "force_history_hash_recompute_mismatch_count",
+    "source_commit_subject_binding_mismatch_count"
+  ],
+  "predeclared_mutations": [
+    "force_value_finite_drift",
+    "force_step_drift",
+    "force_hash_rebound",
+    "source_commit_forged",
+    "source_commit_nonhex",
+    "extra_root_claim",
+    "extra_arm_claim",
+    "versions_extra_key",
+    "config_extra_key",
+    "config_type_coercion",
+    "zero_error_with_distinct_state_hash",
+    "dispatch_ok_flags_forged",
+    "native_pid_not_worker",
+    "native_return_unpaired",
+    "worker_rank_drift",
+    "disabled_force_drift",
+    "mutation_row_extra_claim",
+    "duplicate_json_key",
+    "nonfinite_json_constant",
+    "comparison_extra_claim"
+  ],
+  "thresholds": {
+    "old_gate_min_false_accepts": 12,
+    "strict_gate_required_rejections": 20,
+    "strict_gate_required_legal_controls": 4,
+    "force_hash_recompute_tolerance": "exact",
+    "source_subject_binding_tolerance": "exact"
+  },
+  "stopping_rule": "Stop after the 20 predeclared mutations and four legal controls; do not add mutations after inspecting outcomes.",
+  "controls": [
+    "canonical_json",
+    "sorted_keys",
+    "pretty_whitespace",
+    "ascii_escaped"
+  ],
+  "scope": {
+    "solver_rerun": false,
+    "remote_compute": false,
+    "physical_accuracy_claim": false,
+    "engineering_acceptance_claim": false
+  },
+  "prereg_correction": "Before computing any mutation outcome, worker_exit_removed was replaced by worker_rank_drift because the canonical worker log contains worker_start and profile_capture but no wrapper_exit event.",
+  "canonical_anchors": {
+    "evidence_sha256": "3ac42d6a23d4cff59e66695aca44c8f8b03a1227438a241a3ecc6a5e81e30584",
+    "source_commit": "b37c1698d2c8e98265024b2548253af83cf4b57a",
+    "subject_sha256": {
+      "suboff_fast_cpu.py": "6703134a13051280712cb0fb6dc0e69fd7adb96dc5e8502fdddfd4ea816014bc",
+      "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8",
+      "gemm_step.py": "fd8763830f4988ac32977605051014fd5ecd482b39ff3e084ae8e8c5ae683af6",
+      "kernels/small_k_gemm.py": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53"
+    },
+    "force_history_sha256": {
+      "cpu_torch": "4cc0eab0707d8da546e666f5c6d0785341d1fec1a6bc9c79b48d0651a3d1f40b",
+      "cpu_smallk": "4cc0eab0707d8da546e666f5c6d0785341d1fec1a6bc9c79b48d0651a3d1f40b",
+      "dist_torch": "7646bc1cd43a543f1d76a4674195721e206545a5f3e9b85e29e153af0eaac7d5",
+      "dist_smallk": "7646bc1cd43a543f1d76a4674195721e206545a5f3e9b85e29e153af0eaac7d5"
+    },
+    "final_state_sha256": {
+      "cpu_torch": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8",
+      "cpu_smallk": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8",
+      "dist_torch": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8",
+      "dist_smallk": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8"
+    },
+    "disabled_force_history_sha256": "4cc0eab0707d8da546e666f5c6d0785341d1fec1a6bc9c79b48d0651a3d1f40b",
+    "disabled_final_state_sha256": "d5914cae76a639a1dfe301f593e4f0f824db02a62c727279acc4480e08c955b8"
+  },
+  "anchor_note": "The canonical bundle was regenerated with the reviewed production tool before any mutation outcome was computed because the previously archived bundle had stale subject-file hashes on current main. Anchors bind this audit to the fresh bundle; legal controls vary only JSON serialization."
+}

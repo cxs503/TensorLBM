@@ -1,0 +1,132 @@
+{
+  "schema": "suboff-x168-verification/v1",
+  "lane": "X168",
+  "generated_utc": "2026-12-30T09:27:30.744578+00:00",
+  "code_commit": "95b07bb72ddf3e478a4066d83b34b070fd1c5347",
+  "commands": [
+    {
+      "name": "targeted_pytest",
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x168_test_x128_stairstep_audit.py"
+      ],
+      "exit_code": 0,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "name": "evidence_check",
+      "argv": [
+        "python3",
+        "tools/suboff_accuracy/x168_x128_stairstep_audit.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "PASS",
+        "cases": 6,
+        "force_rows": 3000,
+        "not_stationary": 6,
+        "mutations_rejected": 14
+      }
+    },
+    {
+      "name": "py_compile",
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/suboff_accuracy/x168_x128_stairstep_audit.py",
+        "tools/suboff_accuracy/x168_test_x128_stairstep_audit.py",
+        "tools/suboff_accuracy/x168_make_report.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "diff_check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "key_results": {
+    "n_not_stationary": 6,
+    "n_period2_hard_cases": 3,
+    "max_dense_tail_relative_change": 0.998700013846614,
+    "p_range": 2.791304905979461,
+    "p_signs": [
+      -1,
+      -1,
+      -1
+    ],
+    "n_x128_false_accepts": 14,
+    "n_x168_strict_rejections": 14,
+    "default_match_prediction_falsified": 3
+  },
+  "resource_usage": {
+    "solver_steps": 4470,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "report_receipt": {
+    "schema": "suboff-x168-report-receipt/v1",
+    "lane": "X168",
+    "report_id": 40184,
+    "mission_id": 36651,
+    "status": "published",
+    "title": "DONE — implementation complete, pending independent verification — X168: 6/6 non-stationary, 3 period-2 hard cases",
+    "payload_bytes": 47282,
+    "figure_name": "X168_comparison",
+    "readback": {
+      "found": true,
+      "mission_id": 36651,
+      "status": "published"
+    },
+    "created_at": "2026-12-30T09:27:30.744578+00:00"
+  },
+  "independent_review": "pending",
+  "site_scans": [
+    {
+      "path": "docs/suboff_accuracy/X168_prereg.json",
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X168_x128_stairstep_audit.json",
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X168_x128_stairstep_audit.md",
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X168_report_receipt.json",
+      "result": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x168_x128_stairstep_audit.py",
+      "result": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x168_test_x128_stairstep_audit.py",
+      "result": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x168_make_report.py",
+      "result": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X168_verification.json",
+      "result": []
+    }
+  ],
+  "all_site_scans_empty": true
+}
