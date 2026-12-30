@@ -1,0 +1,535 @@
+{
+  "checks_not_run": [
+    "flow-solver run",
+    "remote or accelerator computation",
+    "physical C_T comparison with the experimental anchor",
+    "different-model independent review",
+    "engineering acceptance"
+  ],
+  "disposition": "request_changes_to_X238_before_reuse_as_SP1_normalization_authority",
+  "error_judgment": {
+    "ordinary_formula_relative_error": 2.0228995465486987e-16,
+    "physical_C_T_error_vs_0.003142": "not_evaluated_no_solver_run",
+    "within_3_percent": "not_evaluated"
+  },
+  "expected_findings_reproduced": true,
+  "method": {
+    "decimal_precision": 120,
+    "input_conversion": "numbers.Real to finite binary64, then exact Decimal.from_float",
+    "pi_definition": "exact Decimal conversion of the production math.pi binary64 value",
+    "sidecar_strictness": "object_pairs_hook rejects duplicate keys; parse_constant rejects NaN/Infinity"
+  },
+  "numeric_cases": [
+    {
+      "expected": "target_zero_reference_finite_nonzero",
+      "inputs": {
+        "L": 1e+100,
+        "fx": 1e+200,
+        "r_over_l": 0.058343057176196034,
+        "rho0": 2.0,
+        "u_in": 1e+100
+      },
+      "name": "denominator_overflow_returns_zero",
+      "reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 2.727915724595086e-200
+      },
+      "reference_handled": true,
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0
+      },
+      "target_defect": true
+    },
+    {
+      "expected": "target_zero_division_reference_finite_nonzero",
+      "inputs": {
+        "L": 1e-100,
+        "fx": 1e-200,
+        "r_over_l": 0.058343057176196034,
+        "rho0": 2.0,
+        "u_in": 1e-100
+      },
+      "name": "denominator_underflow_untyped",
+      "reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 2.727915724595086e+200
+      },
+      "reference_handled": true,
+      "target": {
+        "error_type": "ZeroDivisionError",
+        "message": "float division by zero",
+        "status": "raised"
+      },
+      "target_defect": true
+    },
+    {
+      "expected": "target_overflow_reference_value_error",
+      "inputs": {
+        "L": 40.0,
+        "fx": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r_over_l": 0.058343057176196034,
+        "rho0": 1.0,
+        "u_in": 0.06
+      },
+      "name": "huge_integer_untyped_overflow",
+      "reference": {
+        "error_type": "ValueError",
+        "message": "fx is outside the finite float range",
+        "status": "raised"
+      },
+      "reference_handled": true,
+      "target": {
+        "error_type": "OverflowError",
+        "message": "int too large to convert to float",
+        "status": "raised"
+      },
+      "target_defect": true
+    },
+    {
+      "expected": "target_zero_division_reference_finite_nonzero",
+      "inputs": {
+        "L": 40.0,
+        "fx": 1.0,
+        "r_over_l": 0.058343057176196034,
+        "rho0": 5e-324,
+        "u_in": 1e+162
+      },
+      "name": "dynamic_pressure_intermediate_underflow",
+      "reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0006901703618631131
+      },
+      "reference_handled": true,
+      "target": {
+        "error_type": "ZeroDivisionError",
+        "message": "float division by zero",
+        "status": "raised"
+      },
+      "target_defect": true
+    },
+    {
+      "expected": "target_infinite_reference_value_error",
+      "inputs": {
+        "L": 1.0,
+        "fx": 1e+308,
+        "r_over_l": 5e-324,
+        "rho0": 1.0,
+        "u_in": 1.0
+      },
+      "name": "coefficient_overflow_returns_inf",
+      "reference": {
+        "error_type": "ValueError",
+        "message": "C_T overflows the finite float range",
+        "status": "raised"
+      },
+      "reference_handled": true,
+      "target": {
+        "finite": false,
+        "status": "accepted",
+        "value": "inf"
+      },
+      "target_defect": true
+    }
+  ],
+  "ordinary_controls": [
+    {
+      "args": [
+        "1.0",
+        "0.0583",
+        "4.356",
+        "0.06"
+      ],
+      "name": "canonical",
+      "relative_error": 1.777939054583817e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 79.92880677526094
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 79.92880677526095
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "1.0",
+        "0.0583",
+        "4.356",
+        "0.06",
+        "2.0"
+      ],
+      "name": "canonical_rho2",
+      "relative_error": 1.777939054583817e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 39.96440338763047
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 39.964403387630476
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "-1.0",
+        "0.0583",
+        "4.356",
+        "0.06"
+      ],
+      "name": "negative_fx",
+      "relative_error": 1.777939054583817e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": -79.92880677526094
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": -79.92880677526095
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "0.0",
+        "0.0583",
+        "4.356",
+        "0.06"
+      ],
+      "name": "zero_fx",
+      "relative_error": 0.0,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "1000000.0",
+        "0.0583",
+        "4.356",
+        "0.06"
+      ],
+      "name": "large_fx",
+      "relative_error": 1.8643042220992803e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 79928806.77526094
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 79928806.77526096
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "1e-09",
+        "0.0583",
+        "4.356",
+        "0.06"
+      ],
+      "name": "small_fx",
+      "relative_error": 1.65583477782441e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 7.992880677526095e-08
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 7.992880677526096e-08
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "name": "integer_inputs",
+      "relative_error": 0.0,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.3183098861837907
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.3183098861837907
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "0.001",
+        "0.0583",
+        "20.0",
+        "0.06"
+      ],
+      "name": "lattice_units",
+      "relative_error": 1.1438028755657054e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.003791570018388969
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0037915700183889694
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "3.0",
+        "0.0583",
+        "4.356",
+        "0.06",
+        "0.5"
+      ],
+      "name": "rho_0p5",
+      "relative_error": 1.185292703055878e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 479.5728406515656
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 479.5728406515657
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "2.5",
+        "0.06",
+        "12.0",
+        "0.06"
+      ],
+      "name": "float_inputs",
+      "relative_error": 0.0,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 25.584320841675567
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 25.584320841675567
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "1.0",
+        "0.0583",
+        "4.356",
+        "0.001"
+      ],
+      "name": "tiny_u",
+      "relative_error": 2.0228995465486987e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 287743.7043909393
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 287743.7043909394
+      },
+      "within_tolerance": true
+    },
+    {
+      "args": [
+        "7.5",
+        "0.0583",
+        "240.0",
+        "0.06"
+      ],
+      "name": "big_L",
+      "relative_error": 1.4055049734951388e-16,
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.19747760512442547
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.1974776051244255
+      },
+      "within_tolerance": true
+    }
+  ],
+  "overstated_claims_avoided": [
+    "No archived or newly computed C_T is claimed accurate or stationary.",
+    "The Decimal reference checks numerical contract behavior, not physical model accuracy.",
+    "A reproducible audit is not an engineering-acceptance verdict."
+  ],
+  "reference_gate_pass": true,
+  "schema": "x248-x238-residual-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "independence_limitation": "Designed and executed by one agent; no different-model reviewer has repeated this audit.",
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "sidecar_mutations": [
+    {
+      "name": "duplicate_invalid_then_valid",
+      "raw": "{\"r_over_l\": -1, \"r_over_l\": 0.0583}",
+      "strict_reference": {
+        "error_type": "ValueError",
+        "message": "weight sidecar is not strict JSON: duplicate JSON key: r_over_l",
+        "status": "raised"
+      },
+      "strict_rejected": true,
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0583
+      },
+      "target_false_accept": true
+    },
+    {
+      "name": "duplicate_valid_different",
+      "raw": "{\"r_over_l\": 0.0583, \"r_over_l\": 0.1166}",
+      "strict_reference": {
+        "error_type": "ValueError",
+        "message": "weight sidecar is not strict JSON: duplicate JSON key: r_over_l",
+        "status": "raised"
+      },
+      "strict_rejected": true,
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.1166
+      },
+      "target_false_accept": true
+    },
+    {
+      "name": "unused_nan_constant",
+      "raw": "{\"r_over_l\": 0.0583, \"unused\": NaN}",
+      "strict_reference": {
+        "error_type": "ValueError",
+        "message": "weight sidecar is not strict JSON: non-finite JSON constant: NaN",
+        "status": "raised"
+      },
+      "strict_rejected": true,
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0583
+      },
+      "target_false_accept": true
+    },
+    {
+      "name": "unused_infinity_constant",
+      "raw": "{\"r_over_l\": 0.0583, \"unused\": Infinity}",
+      "strict_reference": {
+        "error_type": "ValueError",
+        "message": "weight sidecar is not strict JSON: non-finite JSON constant: Infinity",
+        "status": "raised"
+      },
+      "strict_rejected": true,
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0583
+      },
+      "target_false_accept": true
+    }
+  ],
+  "summary": {
+    "max_ordinary_relative_error": 2.0228995465486987e-16,
+    "n_numeric_cases": 5,
+    "n_ordinary_controls": 12,
+    "n_ordinary_within_tolerance": 12,
+    "n_reference_numeric_handled": 5,
+    "n_sidecar_mutations": 4,
+    "n_strict_sidecar_rejections": 4,
+    "n_target_numeric_defects": 5,
+    "n_target_sidecar_false_accepts": 4,
+    "n_valid_sidecar_controls": 2,
+    "n_valid_sidecar_equal": 2,
+    "ordinary_relative_tolerance": 2e-15,
+    "target_commit": "b882168521306ee1f43cb5d4ad58c2ada277c220"
+  },
+  "target": {
+    "commit": "b882168521306ee1f43cb5d4ad58c2ada277c220",
+    "prereg_created_at": "2026-12-30T20:19:25.895665+00:00",
+    "prereg_sha256": "562e29a4d3f8ee0aa815adf23f012229a95e7b741a928b3f9adeba1eba230064",
+    "source_hashes": {
+      "production": "ef5e70c3f60728373cae7214116f3cc79bb099f015f9c81c38901349b27c5010",
+      "x238_json": "03cb3debb96b5332127d82dcce42c899b69e1c48bed54d79826e8ee2e834b5cf",
+      "x238_markdown": "4ccf5c5ed3b3b9c30aa795ee535d82494f69f1a478689ab5888428b58481dd2a",
+      "x238_tests": "9372a50b50a5107b83cc430061d0bb667309304688f0e39c9da94343c66927f2",
+      "x238_tool": "e0b7dcb33309291184ab8c47d283cb1be551748a9cd15b5fc338d1b24526d9a3",
+      "x248_prereg": "44e3ce9c853d2efc35d643baab22774868d9c7716e76afd5151a282c40dfaad6"
+    }
+  },
+  "target_gate_pass": false,
+  "valid_sidecar_controls": [
+    {
+      "equal": true,
+      "name": "bare_r_over_l",
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0583
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0583
+      }
+    },
+    {
+      "equal": true,
+      "name": "full_sidecar",
+      "strict_reference": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0583
+      },
+      "target": {
+        "finite": true,
+        "status": "accepted",
+        "value": 0.0583
+      }
+    }
+  ]
+}
