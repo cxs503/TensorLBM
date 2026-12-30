@@ -1,0 +1,143 @@
+{
+  "schema": "suboff-m36124-adversarial-mutations/v1",
+  "predeclared_mutations": [
+    "ad_r_over_l_plus_one",
+    "fd_r_over_l_plus_one",
+    "stored_relative_error_zero",
+    "baseline_cd_nonfinite",
+    "ad_appendage_nan",
+    "fd_appendage_nan",
+    "ad_hull_late_nan",
+    "fd_hull_late_nan",
+    "ad_ranking_swapped",
+    "fd_ranking_swapped",
+    "fd_eps_zero",
+    "source_commit_changed",
+    "script_hash_changed",
+    "raw_hash_changed",
+    "missing_parameter",
+    "boolean_gradient"
+  ],
+  "rows": [
+    {
+      "mutation": "ad_r_over_l_plus_one",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "checks is not exact: actual={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': True, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': True, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}, expected={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': True, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': False, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}"
+    },
+    {
+      "mutation": "fd_r_over_l_plus_one",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "checks is not exact: actual={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': True, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': True, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}, expected={'ad_repeat_exact': True, 'fd_recompute_exact': False, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': True, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': False, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}"
+    },
+    {
+      "mutation": "stored_relative_error_zero",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "checks is not exact: actual={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': True, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': True, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}, expected={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': False, 'baseline_normalization_exact': True, 'rankings_recompute_exact': True, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': True, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}"
+    },
+    {
+      "mutation": "baseline_cd_nonfinite",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "baseline.cd must be finite"
+    },
+    {
+      "mutation": "ad_appendage_nan",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "ad.pass1.sail_scale must be finite"
+    },
+    {
+      "mutation": "fd_appendage_nan",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "fd.fin_scale.loss_plus must be finite"
+    },
+    {
+      "mutation": "ad_hull_late_nan",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "ad.pass1.l_over_d_mult must be finite"
+    },
+    {
+      "mutation": "fd_hull_late_nan",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "fd.nose_len_mult.loss_plus must be finite"
+    },
+    {
+      "mutation": "ad_ranking_swapped",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "checks is not exact: actual={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': True, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': True, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}, expected={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': False, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': True, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}"
+    },
+    {
+      "mutation": "fd_ranking_swapped",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "checks is not exact: actual={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': True, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': True, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}, expected={'ad_repeat_exact': True, 'fd_recompute_exact': True, 'relative_errors_recompute_exact': True, 'baseline_normalization_exact': True, 'rankings_recompute_exact': False, 'ad_fd_rankings_exact': True, 'ad_fd_within_limit': True, 'all_gradients_finite': True, 'archived_within_tolerance': True, 'archived_rankings_exact': True}"
+    },
+    {
+      "mutation": "fd_eps_zero",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "config is not exact: actual={'L': 12.0, 'n_steps': 50, 'device': 'cpu', 'dtype': 'float64', 'solver': 'gemm', 'form': 'split', 'init': 'rest', 'weight_mode': 'sdf', 'checkpoint': False, 're': 1000.0, 'u_in': 0.06, 'rho0': 1.0, 'epsilon': 0.5, 'probe_start': 0, 'wall_method': 'free-slip', 'backward_precision': 'float64', 'fd_eps': 0.0001, 'torch_num_threads': 1, 'torch_version': '2.7.1'}, expected={'L': 12.0, 'n_steps': 50, 'device': 'cpu', 'dtype': 'float64', 'solver': 'gemm', 'form': 'split', 'init': 'rest', 'weight_mode': 'sdf', 'checkpoint': False, 're': 1000.0, 'u_in': 0.06, 'rho0': 1.0, 'epsilon': 0.5, 'probe_start': 0, 'wall_method': 'free-slip', 'backward_precision': 'float64', 'fd_eps': 0.0, 'torch_num_threads': 1, 'torch_version': '2.7.1'}"
+    },
+    {
+      "mutation": "source_commit_changed",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "source_commit is not exact: actual='a2837f873cddee04ff3dccf857b68d2cc9497357', expected='0000000000000000000000000000000000000000'"
+    },
+    {
+      "mutation": "script_hash_changed",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "results.script_sha256 is not exact: actual='0000000000000000000000000000000000000000000000000000000000000000', expected='a37cd19a64f1d3ccaec2abf88cb8ad5eccc8c9337b7a21dffdbb5d956303c82c'"
+    },
+    {
+      "mutation": "raw_hash_changed",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "results.raw_audit_sha256 is not exact: actual='0000000000000000000000000000000000000000000000000000000000000000', expected='ff561957b15ab69a7a1c83712b6d4c89b578e30f958f9b61a076d88a614a9245'"
+    },
+    {
+      "mutation": "missing_parameter",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "fd_grads keys differ: missing=['nose_len_mult'], extra=[]"
+    },
+    {
+      "mutation": "boolean_gradient",
+      "legacy_raw_rule_accept": true,
+      "legacy_summary_rule_accept": true,
+      "strict_gate": "reject",
+      "strict_error": "ad_grads is not exact: actual={'r_over_l': -92.1882239668796, 'sail_scale': 0.0, 'fin_scale': 0.0, 'l_over_d_mult': -3.191990111071964, 'nose_len_mult': -0.09176279836589636, 'stern_len_mult': -0.231895107225695, 'sail_x_mult': 0.0}, expected={'r_over_l': True, 'sail_scale': 0.0, 'fin_scale': 0.0, 'l_over_d_mult': -3.191990111071964, 'nose_len_mult': -0.09176279836589636, 'stern_len_mult': -0.231895107225695, 'sail_x_mult': 0.0}"
+    }
+  ],
+  "summary": {
+    "mutation_count": 16,
+    "legacy_raw_rule_false_accepts": 16,
+    "legacy_summary_rule_false_accepts": 16,
+    "strict_gate_rejects": 16,
+    "legacy_threshold": 0.05,
+    "strict_ad_fd_threshold": 0.001
+  }
+}
