@@ -1,0 +1,16 @@
+{
+  "figure_count": 0,
+  "http_status": 200,
+  "payload_bytes": 5774,
+  "published_utc": "2026-12-30T16:59:57.755254+00:00",
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "mission_id_matches": true,
+    "status": "published",
+    "title_matches": true
+  },
+  "report_id": 40425,
+  "schema": "suboff-x212-report-receipt/v1",
+  "title": "DONE — X212 finds 12/12 residual X211 false accepts; strict gate rejects 12/12"
+}
