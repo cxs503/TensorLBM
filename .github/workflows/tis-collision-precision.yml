@@ -5,8 +5,12 @@ on:
       - 'src/tensorlbm/collision_precision.py'
       - 'tests/test_tis_collision_precision.py'
       - 'benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py'
+      - 'benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py'
       - '.github/workflows/tis-collision-precision.yml'
   workflow_dispatch:
+concurrency:
+  group: tis-collision-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -80,4 +84,173 @@ jobs:
         with:
           name: tis-collision-cpu-evidence
           path: reports/tis-collision
+          if-no-files-found: warn
+  consensus-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+      - name: Record environment
+        run: |
+          mkdir -p reports/tis-consensus
+          git rev-parse HEAD > reports/tis-consensus/commit.txt
+          python -m pip freeze > reports/tis-consensus/dependencies.txt
+          python -c 'import torch, platform; print(platform.platform(), torch.__version__)' > reports/tis-consensus/environment.txt
+      - name: Actual BGK reflection and local moment regression
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p test_tis_collision_precision.py -v 2>&1 | tee reports/tis-consensus/unit.log
+      - name: Compare actual root and four-interface trajectories
+        run: |
+          set -eu
+          for policy in fp64_nearest four_moment four_moment_consensus; do
+            python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py --depth 0 --steps 64 --collision-policy "$policy" --out "reports/tis-consensus/root-$policy.json"
+            python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py --depth 4 --steps 4 --collision-policy "$policy" --out "reports/tis-consensus/amr-$policy.json"
+          done
+      - name: Per-axis drift and experimental consensus gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          directory = Path("reports/tis-consensus")
+          measurements = {}
+          checks = {}
+          for scope, steps in (("root", 64), ("amr", 4)):
+              measurements[scope] = {}
+              for policy in ("fp64_nearest", "four_moment", "four_moment_consensus"):
+                  r = json.loads((directory / f"{scope}-{policy}.json").read_text())
+                  h = r["history"]
+                  checks[f"{scope}_{policy}_complete_finite_positive"] = (
+                      len(h) == steps and [row["step"] for row in h] == list(range(1, steps + 1))
+                      and all(row["finite"] and row["minimum_population"] >= 0 for row in h)
+                  )
+                  measurements[scope][policy] = {
+                      "mass": max(abs(row["mass_drift"]) for row in h),
+                      "momentum_by_axis": [max(abs(row["momentum_drift"][i]) for row in h) for i in range(3)],
+                      "seconds": r["seconds"],
+                      "legacy_gate": r.get("legacy_gate"),
+                  }
+              baseline = measurements[scope]["fp64_nearest"]
+              candidate = measurements[scope]["four_moment_consensus"]
+              checks[f"{scope}_mass_no_regression"] = candidate["mass"] <= baseline["mass"]
+              checks[f"{scope}_max_momentum_no_regression"] = max(candidate["momentum_by_axis"]) <= max(baseline["momentum_by_axis"])
+              if scope == "root":
+                  checks["root_mass_strict_improvement"] = candidate["mass"] < baseline["mass"]
+                  checks["root_no_transverse_regression"] = all(
+                      candidate["momentum_by_axis"][i] <= baseline["momentum_by_axis"][i] for i in (1, 2)
+                  )
+              else:
+                  checks["amr_legacy_gate"] = candidate["legacy_gate"] is True
+          result = {"scope": "experimental periodic CPU; reflection-aware opt-in", "measurements": measurements, "checks": checks}
+          (directory / "comparison.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+          print(json.dumps(result, indent=2, allow_nan=False))
+          if not all(checks.values()):
+              raise SystemExit("Consensus experimental gate withheld")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-consensus-cpu-evidence
+          path: reports/tis-consensus
+          if-no-files-found: warn
+  depth8-long-cpu:
+    needs: [collision-cpu, consensus-cpu]
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: fp64-native
+            dtype: float64
+            policy: native
+            rounding: nearest
+          - case: fp32-native
+            dtype: float32
+            policy: native
+            rounding: joint
+          - case: fp32-nearest
+            dtype: float32
+            policy: fp64_nearest
+            rounding: joint
+          - case: fp32-four-moment
+            dtype: float32
+            policy: four_moment
+            rounding: joint
+          - case: fp32-consensus
+            dtype: float32
+            policy: four_moment_consensus
+            rounding: joint
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONPATH: src
+      CASE: ${{ matrix.case }}
+      DTYPE: ${{ matrix.dtype }}
+      POLICY: ${{ matrix.policy }}
+      ROUNDING: ${{ matrix.rounding }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+      - name: Record execution identity
+        run: |
+          mkdir -p "reports/depth8/$CASE"
+          git rev-parse HEAD > "reports/depth8/$CASE/commit.txt"
+          python -c 'import torch, platform; print(platform.platform(), torch.__version__)' > "reports/depth8/$CASE/environment.txt"
+          python -m pip freeze > "reports/depth8/$CASE/dependencies.txt"
+      - name: Eight-interface 64-step continuous physical calculation
+        run: |
+          set -o pipefail
+          timeout 100m python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py \
+            --depth 8 --steps 64 --dtype "$DTYPE" --rounding "$ROUNDING" \
+            --collision-policy "$POLICY" \
+            --progress-jsonl "reports/depth8/$CASE/$CASE.jsonl" \
+            --out "reports/depth8/$CASE/$CASE.json" 2>&1 | tee "reports/depth8/$CASE/run.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-depth8-${{ matrix.case }}
+          path: reports/depth8/${{ matrix.case }}
+          if-no-files-found: warn
+  depth8-gate:
+    needs: [collision-cpu, consensus-cpu, depth8-long-cpu]
+    if: ${{ always() && needs.collision-cpu.result == 'success' && needs.consensus-cpu.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tis-depth8-*
+          path: reports/depth8-input
+      - name: Fail closed on incomplete or failed evidence
+        run: |
+          mkdir -p reports/depth8-gate
+          python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py \
+            --input reports/depth8-input --out reports/depth8-gate/comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-depth8-gate
+          path: reports/depth8-gate
           if-no-files-found: warn
