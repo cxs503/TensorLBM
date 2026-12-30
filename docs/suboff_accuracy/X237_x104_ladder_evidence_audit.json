@@ -1,0 +1,536 @@
+{
+  "schema": "x237-x104-ladder-evidence-audit/v1",
+  "lane": "X237",
+  "target": "X104 C_T(Re) ladder evidence contract",
+  "target_commit": "e3036cf9ffd6b8646b7fb5551965aba459e900ac",
+  "prereg_created_at": "2026-12-30T19:16:08.260930+00:00",
+  "scope": "deterministic local evidence-contract audit",
+  "target_source_sha256": {
+    "tools/suboff_accuracy/x104_ct_re_ladder.py": "08dfeef3a752b7144662d92ef7ab32e95edadbeb6cf86c36f8c3f9f5657e50a2",
+    "tools/suboff_accuracy/x104_test_ct_re_ladder.py": "a4018abeebb96c4a8c3d6706515f119b27a85f838061971d6388edfe8697e6ed",
+    "docs/suboff_accuracy/X104_ct_re_ladder.json": "2704e9a6af93785a9055f342e1e3a9ae3306110cf958bea6d4c293f9c3deb756",
+    "docs/suboff_accuracy/X104_ct_re_ladder.md": "7d54e2479795ccd29bf954a2f419aaa4cd95c2b2dbf5078ed3016a2ea7c17b62",
+    "src/tensorlbm/suboff_reference_data.py": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+    "src/tensorlbm/suboff_cad.py": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b"
+  },
+  "source_sha256": {
+    "tools/suboff_accuracy/x237_x104_ladder_evidence_audit.py": "2ed35cedd5fe386cbfcd544037b9f955e41228f75b28ffb2f012346119b86551",
+    "tools/suboff_accuracy/x237_test_x104_ladder_evidence_audit.py": "33ec8efd76b64abc93a6d9f23c7eaaee55e79aad4e39dd16fd3ae0ff6ea2ef80",
+    "docs/suboff_accuracy/X237_prereg.json": "60663b5b2b058678b8115b72b87c875eee87b4a195a4af83c7df13cf772c452a",
+    "tools/suboff_accuracy/x104_ct_re_ladder.py": "08dfeef3a752b7144662d92ef7ab32e95edadbeb6cf86c36f8c3f9f5657e50a2",
+    "tools/suboff_accuracy/x104_test_ct_re_ladder.py": "a4018abeebb96c4a8c3d6706515f119b27a85f838061971d6388edfe8697e6ed",
+    "docs/suboff_accuracy/X104_ct_re_ladder.json": "2704e9a6af93785a9055f342e1e3a9ae3306110cf958bea6d4c293f9c3deb756",
+    "docs/suboff_accuracy/X104_ct_re_ladder.md": "7d54e2479795ccd29bf954a2f419aaa4cd95c2b2dbf5078ed3016a2ea7c17b62",
+    "src/tensorlbm/suboff_reference_data.py": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+    "src/tensorlbm/suboff_cad.py": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b"
+  },
+  "target_hashes_ok": {
+    "tools/suboff_accuracy/x104_ct_re_ladder.py": true,
+    "tools/suboff_accuracy/x104_test_ct_re_ladder.py": true,
+    "docs/suboff_accuracy/X104_ct_re_ladder.json": true,
+    "docs/suboff_accuracy/X104_ct_re_ladder.md": true,
+    "src/tensorlbm/suboff_reference_data.py": true,
+    "src/tensorlbm/suboff_cad.py": true
+  },
+  "independent_recomputation": {
+    "method": "60-digit Decimal from repository Table 14 source and canonical physical inputs",
+    "n_points": 6,
+    "max_relative_error": "3.16818745541234436202093886959354362640118114417101018890161E-16",
+    "max_relative_error_float": 3.1681874554123443e-16,
+    "threshold": "1e-12",
+    "points": [
+      {
+        "speed_knots": "5.92",
+        "computed": {
+          "speed_knots": "5.92",
+          "resistance_n": "87.4",
+          "speed_mps": "3.04550848",
+          "re": "11647000.0000000000817365066272182946152582804298739867456323",
+          "c_t": "0.00315111830958649757106836551608398201964276757890879246007622",
+          "c_f": "0.00292209404385863974664676375486499160662920193173650069963112",
+          "form_factor": "1.07837676073745735446167409938813992866448194703600370866861"
+        },
+        "relative_errors": {
+          "speed_knots": "0",
+          "resistance_n": "0",
+          "speed_mps": "0",
+          "re": "7.01781631555063913811681039282806698431404216777625069325961E-18",
+          "c_t": "1.81227205522163295636954301543014399999999999348611403304820E-16",
+          "c_f": "8.44075379001719982114033582730794869970971699944967518819807E-17",
+          "form_factor": "5.05033825674656128801361232261469787864544963071692407067715E-17"
+        }
+      },
+      {
+        "speed_knots": "10.0",
+        "computed": {
+          "speed_knots": "10.0",
+          "resistance_n": "242.2",
+          "speed_mps": "5.1444400",
+          "re": "19673986.4864864866245549098432741463095579061315438965297844",
+          "c_t": "0.00306034810412097685773112202024976071592300317618798821583934",
+          "c_f": "0.00267615367551209441096482214807705188571311085076522971005525",
+          "form_factor": "1.14356216988748415650716954643061634435340343830019172864559"
+        },
+        "relative_errors": {
+          "speed_knots": "0",
+          "resistance_n": "0",
+          "speed_mps": "0",
+          "re": "1.71568944223644002005777931914604799223038436420497182175872E-16",
+          "c_t": "2.80272404588632798845828455657803468208092484198370657929745E-16",
+          "c_f": "4.14642937599027898861837002064983105157622538913499113316879E-17",
+          "form_factor": "3.11751454301349959998402518727762751873309368240234408806407E-16"
+        }
+      },
+      {
+        "speed_knots": "11.84",
+        "computed": {
+          "speed_knots": "11.84",
+          "resistance_n": "332.9",
+          "speed_mps": "6.09101696",
+          "re": "23294000.0000000001634730132544365892305165608597479734912647",
+          "c_t": "0.00300059292122810366535657574457768196321246375005359556624535",
+          "c_f": "0.00260350594394392462774922818913281129658784784239507941457527",
+          "form_factor": "1.15252009629855166513997112036984839903546385045614060666996"
+        },
+        "relative_errors": {
+          "speed_knots": "0",
+          "resistance_n": "0",
+          "speed_mps": "0",
+          "re": "7.01781631555063913811681039282806698431404646072722519313076E-18",
+          "c_t": "2.88395193370781694676976385651652091847401622145622534260632E-16",
+          "c_f": "1.06584078494926937199067515904235844466641199762572242493610E-17",
+          "form_factor": "3.16818745541234436202093886959354362640118114417101018890161E-16"
+        }
+      },
+      {
+        "speed_knots": "13.92",
+        "computed": {
+          "speed_knots": "13.92",
+          "resistance_n": "451.5",
+          "speed_mps": "7.16106048",
+          "re": "27386189.1891891893813804345018376116629046053351091039694598",
+          "c_t": "0.00294425874792412883307114661781452827772179153951465102347000",
+          "c_f": "0.00253663321603339326063594827878083759664052921077110054532533",
+          "form_factor": "1.16069549563344100981231019047037711016244179011497402853134"
+        },
+        "relative_errors": {
+          "speed_knots": "0",
+          "resistance_n": "0",
+          "speed_mps": "0",
+          "re": "2.25887421292760586642530076289612012861356377509418943478676E-17",
+          "c_t": "5.66963937866805629270500023205754641860465115947865689391625E-17",
+          "c_f": "5.49405609137085895248652326827628589369733211031074339761424E-17",
+          "form_factor": "8.45381947925573809731354972590509283563305626673697555028896E-18"
+        }
+      },
+      {
+        "speed_knots": "16.0",
+        "computed": {
+          "speed_knots": "16.0",
+          "resistance_n": "576.9",
+          "speed_mps": "8.2311040",
+          "re": "31478378.3783783785992878557492386340952926498104702344476550",
+          "c_t": "0.00284745758487850876926527065293740799993545580283412856387689",
+          "c_f": "0.00248113183464307475807234047461982470297725182408077518685617",
+          "form_factor": "1.14764461328518325206570893246201599979543042463610491598220"
+        },
+        "relative_errors": {
+          "speed_knots": "0",
+          "resistance_n": "0",
+          "speed_mps": "0",
+          "re": "4.44975953784478150380066729650852598062684008907933216783016E-17",
+          "c_t": "1.64801496304978093154968696483105148205928236126768678949557E-16",
+          "c_f": "9.75069749005025667662753808878307880408022125234234390955951E-17",
+          "form_factor": "2.19637426093878332482532560345487853726494554183076380100086E-16"
+        }
+      },
+      {
+        "speed_knots": "17.99",
+        "computed": {
+          "speed_knots": "17.99",
+          "resistance_n": "697.0",
+          "speed_mps": "9.25484756",
+          "re": "35393501.6891891894375742828080501892108946731306474698570821",
+          "c_t": "0.00272124185027377057983827542842274624572560883760774977702926",
+          "c_f": "0.00243581209946698160686886821846399803159563552078460370619445",
+          "form_factor": "1.11718052918336695607226072929304875312919919742315096053603"
+        },
+        "relative_errors": {
+          "speed_knots": "0",
+          "resistance_n": "0",
+          "speed_mps": "0",
+          "re": "1.58906491403686289780025818730589043511311772217068378016775E-17",
+          "c_t": "8.09048723653238979604396432282181299053084634784958873333156E-17",
+          "c_f": "8.49280895943214305729319753609822508001728604908391872149048E-17",
+          "form_factor": "2.18342275844184707182121636007169489417343455885555454388849E-16"
+        }
+      }
+    ],
+    "main_anchor": {
+      "re": "11647000.0000000000817365066272182946152582804298739867456323",
+      "c_t": "0.00315111830958649757106836551608398201964276757890879246007622",
+      "c_t_ref": "0.003142",
+      "rel_err_pct": "0.290207179710298251698456909101910236879935675009308086448759"
+    }
+  },
+  "summary": {
+    "n_mutations": 12,
+    "x104_false_accepts": 12,
+    "x237_rejections": 12,
+    "n_legal_controls": 6,
+    "x237_legal_control_accepts": 6,
+    "independent_points_reproduced": 6,
+    "independent_max_relative_error": "3.16818745541234436202093886959354362640118114417101018890161E-16",
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "mutations": [
+    {
+      "name": "M01_rho_water",
+      "path": [
+        "inputs",
+        "rho_water_kg_m3"
+      ],
+      "operation": "mul",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.inputs.rho_water_kg_m3"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M02_nu_water",
+      "path": [
+        "inputs",
+        "nu_water_m2_s"
+      ],
+      "operation": "mul",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.inputs.nu_water_m2_s"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M03_model_length",
+      "path": [
+        "inputs",
+        "length_m"
+      ],
+      "operation": "add",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.inputs.length_m"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M04_wetted_area",
+      "path": [
+        "inputs",
+        "wetted_area_m2"
+      ],
+      "operation": "add",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.inputs.wetted_area_m2"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M05_source_identity",
+      "path": [
+        "inputs",
+        "source"
+      ],
+      "operation": "set",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.inputs.source"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M06_raw_resistance",
+      "path": [
+        "points",
+        0,
+        "resistance_n"
+      ],
+      "operation": "add",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.points[0].resistance_n"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M07_raw_speed",
+      "path": [
+        "points",
+        1,
+        "speed_knots"
+      ],
+      "operation": "add",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.points[1].speed_knots"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M08_derived_speed_mps",
+      "path": [
+        "points",
+        2,
+        "speed_mps"
+      ],
+      "operation": "mul",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.points[2].speed_mps"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M09_derived_re",
+      "path": [
+        "points",
+        3,
+        "re"
+      ],
+      "operation": "mul",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.points[3].re"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M10_derived_cf",
+      "path": [
+        "points",
+        4,
+        "c_f"
+      ],
+      "operation": "mul",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.points[4].c_f"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M11_summary_spread",
+      "path": [
+        "form_factor_stats",
+        "spread_max_minus_min"
+      ],
+      "operation": "add",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0923"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.form_factor_stats.spread_max_minus_min"
+      },
+      "x237_rejected": true
+    },
+    {
+      "name": "M12_anchor_re",
+      "path": [
+        "main_anchor",
+        "re_computed"
+      ],
+      "operation": "add",
+      "x104": {
+        "exit_code": 0,
+        "output": "PASS: 6 points finite; primary-anchor C_T rel err 0.290% (<=5%); form-factor median 1.1456, spread 0.0823"
+      },
+      "x104_false_accept": true,
+      "x237": {
+        "accepted": false,
+        "error_type": "ContractError",
+        "message": "non-canonical X104 report at $.main_anchor.re_computed"
+      },
+      "x237_rejected": true
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "L01_compact",
+      "x237": {
+        "accepted": true,
+        "error_type": null,
+        "message": null
+      },
+      "x237_accepted": true
+    },
+    {
+      "name": "L02_sorted_ascii",
+      "x237": {
+        "accepted": true,
+        "error_type": null,
+        "message": null
+      },
+      "x237_accepted": true
+    },
+    {
+      "name": "L03_reversed_keys",
+      "x237": {
+        "accepted": true,
+        "error_type": null,
+        "message": null
+      },
+      "x237_accepted": true
+    },
+    {
+      "name": "L04_exponent_number",
+      "x237": {
+        "accepted": true,
+        "error_type": null,
+        "message": null
+      },
+      "x237_accepted": true
+    },
+    {
+      "name": "L05_unicode_escapes",
+      "x237": {
+        "accepted": true,
+        "error_type": null,
+        "message": null
+      },
+      "x237_accepted": true
+    },
+    {
+      "name": "L06_trailing_whitespace",
+      "x237": {
+        "accepted": true,
+        "error_type": null,
+        "message": null
+      },
+      "x237_accepted": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "X237-F1",
+      "severity": "HIGH",
+      "claim": "X104 --check rebuilds from source and does not validate the archived JSON; _check accepts source, raw-field, derived-field, summary, and anchor mutations.",
+      "evidence": {
+        "x104_false_accepts": 12,
+        "n_mutations": 12
+      }
+    },
+    {
+      "id": "X237-F2",
+      "severity": "HIGH",
+      "claim": "The archived report is not bound to Table 14 source identity or physical-input semantics; coherent single-field changes remain accepted by the legacy checker.",
+      "evidence": {
+        "mutations": [
+          "M01_rho_water",
+          "M02_nu_water",
+          "M03_model_length",
+          "M04_wetted_area",
+          "M05_source_identity",
+          "M06_raw_resistance",
+          "M07_raw_speed"
+        ]
+      }
+    },
+    {
+      "id": "X237-F3",
+      "severity": "MEDIUM",
+      "claim": "Derived and summary fields are not independently recomputed by the legacy checker, so stored values can diverge from their defining inputs.",
+      "evidence": {
+        "mutations": [
+          "M08_derived_speed_mps",
+          "M09_derived_re",
+          "M10_derived_cf",
+          "M11_summary_spread",
+          "M12_anchor_re"
+        ]
+      }
+    },
+    {
+      "id": "X237-F4",
+      "severity": "INFO",
+      "claim": "The canonical six-point arithmetic is independently reproduced from the repository Table 14 source.",
+      "evidence": {
+        "n_points": 6,
+        "max_relative_error": "3.16818745541234436202093886959354362640118114417101018890161E-16"
+      }
+    }
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X104_ARCHIVED_EVIDENCE_CHECK_BEFORE_REUSE",
+  "limitations": [
+    "Same-executor audit; independent external review is pending.",
+    "No solver run, stationarity analysis, grid convergence, or physical C_T accuracy claim is made.",
+    "The wetted-area value is bound to the frozen analytic-area source hash and canonical report; it is not re-derived by an independent geometry method.",
+    "The strict gate is a new-file proposal and does not modify X104."
+  ]
+}

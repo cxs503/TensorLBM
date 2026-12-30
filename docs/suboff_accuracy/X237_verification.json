@@ -1,0 +1,96 @@
+{
+  "schema": "suboff-x237-verification/v1",
+  "created_utc": "2026-12-30T19:20:33.381252+00:00",
+  "target_commit": "e3036cf9ffd6b8646b7fb5551965aba459e900ac",
+  "delivery_commit": "86115be6f",
+  "evidence_sha256": "a67118b31a7e4f0ab09714a53289ca423e1d603940a50a07b731b220e723e9e3",
+  "checks": {
+    "x237_pytest": {
+      "command": "PYTHONPATH=src:. python3 -m pytest tools/suboff_accuracy/x237_test_x104_ladder_evidence_audit.py -q",
+      "exit_code": 0,
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    "x104_x237_regression_pytest": {
+      "command": "PYTHONPATH=src:. python3 -m pytest tools/suboff_accuracy/x104_test_ct_re_ladder.py tools/suboff_accuracy/x237_test_x104_ladder_evidence_audit.py -q",
+      "exit_code": 0,
+      "passed": 81,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    "cli_check": {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x237_x104_ladder_evidence_audit.py --check",
+      "exit_code": 0
+    },
+    "optimized_cli_check": {
+      "command": "PYTHONPATH=src:. python3 -O tools/suboff_accuracy/x237_x104_ladder_evidence_audit.py --check",
+      "exit_code": 0
+    },
+    "py_compile": {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x237_x104_ladder_evidence_audit.py tools/suboff_accuracy/x237_test_x104_ladder_evidence_audit.py",
+      "exit_code": 0
+    },
+    "git_diff_check": {
+      "command": "git diff --check origin/main...HEAD",
+      "exit_code": 0
+    },
+    "site_gate": {
+      "files": [
+        "docs/suboff_accuracy/X237_prereg.json",
+        "docs/suboff_accuracy/X237_x104_ladder_evidence_audit.json",
+        "docs/suboff_accuracy/X237_x104_ladder_evidence_audit.md",
+        "docs/suboff_accuracy/X237_verification.json",
+        "tools/suboff_accuracy/x237_x104_ladder_evidence_audit.py",
+        "tools/suboff_accuracy/x237_test_x104_ladder_evidence_audit.py"
+      ],
+      "results": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  },
+  "evidence_summary": {
+    "n_mutations": 12,
+    "x104_false_accepts": 12,
+    "x237_rejections": 12,
+    "n_legal_controls": 6,
+    "x237_legal_control_accepts": 6,
+    "independent_points_reproduced": 6,
+    "independent_max_relative_error": "3.16818745541234436202093886959354362640118114417101018890161E-16",
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "additional_probes": {
+    "coherent_multifield_rebinding": {
+      "x104_exit_code": 0,
+      "x237_accepted": false,
+      "test": "test_coherent_multifield_rebinding_cannot_bypass_source_binding"
+    },
+    "duplicate_json_key": "rejected",
+    "nonfinite_json": "rejected",
+    "overflow_to_infinity": "rejected",
+    "bool_as_number": "rejected",
+    "markdown_tampering": "rejected"
+  },
+  "resource_usage": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "checks_not_run": [
+    "No physical solver run, stationarity assessment, grid study, or engineering acceptance was performed.",
+    "No primary-source re-transcription or independent geometry re-derivation was performed.",
+    "No second-model or external independent review has been completed."
+  ],
+  "independence": "Same executor implemented and tested the audit; independent review is pending.",
+  "disposition": "REQUEST_CHANGES_TO_X104_ARCHIVED_EVIDENCE_CHECK_BEFORE_REUSE"
+}
