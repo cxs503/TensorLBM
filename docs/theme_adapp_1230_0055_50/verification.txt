@@ -1,0 +1,23 @@
+Verification record
+
+Command: PYTHONPATH=src:. python3 tools/theme_adapp_1230_0055_50_cancellation_audit.py --check docs/theme_adapp_1230_0055_50/results.json
+Exit code: 0
+Output: {"archived_cases": 18, "cancellation_cases": 3, "heldout_cases": 96, "pass": true, "review_status": "pending_independent_review"}
+
+Command: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src:. pytest -q tests/test_theme_adapp_1230_0055_50_cancellation_audit.py
+Exit code: 0
+Result: 35 passed, 1 warning in 6.78s
+Raw output: pytest.txt
+
+Command: PYTHONPATH=src:. pytest -q tests/test_theme_adapp_1229_2240_74_bf16_error_contract.py
+Exit code: 0
+Result: 31 passed, 1 warning in 4.06s
+
+Command: PYTHONPATH=src:. pytest -q tests/test_theme_adapp_1229_2112_06_bf16_long_horizon.py
+Exit code: 0
+Result: 23 passed, 1 warning in 58.38s
+
+Command: git diff --check
+Exit code: 0
+
+Site gate: every added or modified file listed in site_gate.txt returned [].
