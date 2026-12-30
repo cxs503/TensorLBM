@@ -1,0 +1,38 @@
+{
+  "lane": "X191",
+  "kind": "audit",
+  "target": "X133-F6 / X120 free-slip evidence contract",
+  "hypothesis": "X120 的质量-only 自由滑移合同会接受质量守恒但非镜面的 D3Q19 population 置换；使用方向相关非平衡探针、独立镜面表与逐 population 严格比较后，可拒绝该反例及 no-op/bounce-back 负控，同时生产 free_slip_cells_3d 与 X120 free_slip_sides 包装在 3 轴、2 dtype、4 类掩码上与独立镜面算子逐位一致。",
+  "predicted_sign": "legacy_mass_only_accepts_wrong=True；strict_specular_accepts_wrong=False；production_minus_independent_max_abs=0；direction_dependent_changed_populations>0。",
+  "predicted_magnitude": {
+    "production_equivalence_cases": "24/24 max_abs=0",
+    "mirror_directions": "19/19 per axis exact",
+    "lateral_faces_nontrivial": "4/4",
+    "legacy_false_accept": "1/1 reverse permutation",
+    "strict_false_accept": "0/3 wrong operators",
+    "invariant_tolerance": {
+      "float64": "<=1e-12",
+      "float32": "<=1e-6"
+    },
+    "evidence_mutations": ">=12/12 rejected",
+    "legal_controls": "4/4 accepted"
+  },
+  "distinguishing_experiment": "在同一方向相关非平衡状态上分别计算独立镜面算子、生产算子、X120 包装和三类错误算子；旧合同仅看总质量，严格合同逐 population 比较并检查镜面表、不变量、未掩码不变性及输入/输出哈希。",
+  "falsification_condition": [
+    "生产算子或 X120 包装与独立镜面算子任一用例 max_abs>0",
+    "方向相关探针在任一侧面不改变 population",
+    "旧 X120 质量-only 合同拒绝反向置换",
+    "X191 严格门接受反向置换、no-op 或 bounce-back 任一错误算子",
+    "任一镜面方向不是精确只翻法向或映射非对合双射",
+    "不变量超出预声明 dtype 容差"
+  ],
+  "planned_runs": [
+    "x191_operator_matrix_3axes_2dtypes_4masks",
+    "x191_direction_dependent_x120_wrapper_probe",
+    "x191_legacy_vs_strict_wrong_operator_controls",
+    "x191_evidence_mutation_campaign",
+    "x191_pytest_and_check"
+  ],
+  "created_at": "2026-12-30T12:49:45.130261+00:00",
+  "scope": "container-local algebraic and synthetic boundary probes only; no SUBOFF solver steps, no C_T, no remote or GPU jobs"
+}

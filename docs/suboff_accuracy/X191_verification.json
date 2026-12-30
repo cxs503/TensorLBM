@@ -1,0 +1,125 @@
+{
+  "schema": "suboff-accuracy/x191-verification/v1",
+  "created_at": "2026-12-30T12:59:51.286713+00:00",
+  "commit": "8948f985bc0c3a2bbfd31bbcd3647c5eb6980374",
+  "independent_review": "pending",
+  "commands": [
+    {
+      "name": "x191_pytest",
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x191_test_free_slip_contract.py --junitxml=/tmp/x191_pytest.xml",
+      "exit_code": 0,
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_s": 39.904
+    },
+    {
+      "name": "x133_regression",
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x133_test_x120_adversarial_audit.py --junitxml=/tmp/x133_pytest.xml",
+      "exit_code": 0,
+      "tests": 66,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_s": 13.491
+    },
+    {
+      "name": "production_free_slip_analytic",
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_free_slip_d3q19_analytic.py --junitxml=/tmp/free_slip_analytic_pytest.xml",
+      "exit_code": 0,
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_s": 69.774
+    },
+    {
+      "name": "strict_check",
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x191_free_slip_contract.py --check",
+      "exit_code": 0,
+      "stdout": "{\"mode\": \"check\", \"strict_accepted\": true, \"max_recomputation_difference\": 0.0, \"mutations_rejected\": 16, \"mutations_total\": 16, \"legal_controls_accepted\": 4, \"legal_controls_total\": 4}",
+      "stderr": ""
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/suboff_accuracy/x191_free_slip_contract.py tools/suboff_accuracy/x191_test_free_slip_contract.py",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "site_gate": [
+    {
+      "path": "docs/suboff_accuracy/X191_prereg.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X191_free_slip_contract.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X191_free_slip_contract.md",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x191_free_slip_contract.py",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x191_test_free_slip_contract.py",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X191_verification.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X191_report_receipt.json",
+      "findings": []
+    }
+  ],
+  "key_numbers": {
+    "mirror_axes_exact": 3,
+    "mirror_directions_per_axis": 19,
+    "operator_cases": 24,
+    "operator_exact": 24,
+    "operator_max_abs_difference": 0.0,
+    "operator_max_unmasked_difference": 0.0,
+    "operator_max_invariant_rel_error": 1.1859751905102367e-13,
+    "wrapper_faces_nontrivial": 4,
+    "wrapper_max_abs_difference": 0.0,
+    "legacy_direction_independent_changed_populations": 0,
+    "legacy_mass_only_accepts": 3,
+    "strict_accepts_wrong": 0,
+    "mutations_rejected": 16,
+    "mutations_total": 16,
+    "legal_controls_accepted": 4,
+    "legal_controls_total": 4
+  },
+  "resource": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "pytest_wall_s_sum": 123.16900000000001
+  },
+  "notes": [
+    "All checks are container-local algebraic/synthetic probes.",
+    "No C_T or stationarity claim is made.",
+    "The production free-slip analytic suite is an existing independent regression, not an X191 self-certification."
+  ],
+  "report": {
+    "report_id": 40303,
+    "status": "published",
+    "readback_ok": true,
+    "receipt_path": "docs/suboff_accuracy/X191_report_receipt.json"
+  }
+}
