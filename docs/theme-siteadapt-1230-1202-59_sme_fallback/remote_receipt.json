@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "execution": "queued CPU verification of the staged worktree",
+  "cores": 4,
+  "returncode": 0,
+  "new_suite": {
+    "passed": 62,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "existing_suite": {
+    "passed": 24,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 8
+  },
+  "waited_s": null,
+  "wall_s_observed_submit_to_completion": 285.0,
+  "timing_note": "scheduler did not expose waited_s; wall_s is observed from submission to completion-log timestamp and includes queue wait"
+}

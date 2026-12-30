@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "contract": "disabled/unavailable SME falls back to torch.matmul without implicit small-K dispatch",
+  "reference_qualification": "same-process torch.matmul on the same CPU runtime; exact bitwise fallback contract, not physical validation",
+  "environment": {
+    "sme_requested": false,
+    "sme_available": false,
+    "smallk_available": true,
+    "torch_version": "2.7.1",
+    "python_version": "3.11.6"
+  },
+  "source_sha256": "15b0b6ffa50e2ebc4299569d03d49794f589d419248d1892d4ea6f956e0c9ce9",
+  "shapes": [
+    [
+      19,
+      19,
+      257
+    ],
+    [
+      19,
+      29,
+      1000
+    ],
+    [
+      3,
+      5,
+      7
+    ]
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    31
+  ],
+  "cases": [
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "seed": 1,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "seed": 2,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "seed": 3,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "seed": 4,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "seed": 5,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "seed": 31,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        29,
+        1000
+      ],
+      "seed": 1,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        29,
+        1000
+      ],
+      "seed": 2,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        29,
+        1000
+      ],
+      "seed": 3,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        29,
+        1000
+      ],
+      "seed": 4,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        29,
+        1000
+      ],
+      "seed": 5,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        19,
+        29,
+        1000
+      ],
+      "seed": 31,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        3,
+        5,
+        7
+      ],
+      "seed": 1,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        3,
+        5,
+        7
+      ],
+      "seed": 2,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        3,
+        5,
+        7
+      ],
+      "seed": 3,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        3,
+        5,
+        7
+      ],
+      "seed": 4,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        3,
+        5,
+        7
+      ],
+      "seed": 5,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    },
+    {
+      "shape": [
+        3,
+        5,
+        7
+      ],
+      "seed": 31,
+      "plain_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "grad_vs_torch": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "plain_vs_grad": {
+        "bitwise_equal": true,
+        "max_abs": 0.0,
+        "max_rel": 0.0
+      },
+      "smallk_calls_plain": 0,
+      "smallk_calls_grad": 0
+    }
+  ],
+  "checks": {
+    "plain_vs_torch_bitwise": true,
+    "grad_vs_torch_bitwise": true,
+    "requires_grad_parity_bitwise": true,
+    "smallk_not_dispatched": true
+  },
+  "all_pass": true
+}

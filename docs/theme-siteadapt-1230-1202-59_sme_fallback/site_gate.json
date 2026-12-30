@@ -1,0 +1,18 @@
+{
+  "all_clear": true,
+  "files": {
+    "src/tensorlbm/kernels/sme_f64_gemm.py": [],
+    "benchmarks/theme-siteadapt-1230-1202-59_sme_fallback_probe.py": [],
+    "tests/test_theme-siteadapt-1230-1202-59_sme_fallback_contract.py": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/REPORT.md": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/before.json": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/after.json": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/summary.json": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/pytest.txt": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/pytest_new.json": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/pytest_existing.json": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/pytest_remote_new.txt": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/pytest_remote_existing.txt": [],
+    "docs/theme-siteadapt-1230-1202-59_sme_fallback/remote_receipt.json": []
+  }
+}
