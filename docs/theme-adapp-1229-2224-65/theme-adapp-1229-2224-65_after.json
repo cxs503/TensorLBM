@@ -1,0 +1,103 @@
+{
+  "rows": [
+    {
+      "first_order_grad_sha256": "9863e67e0b5feef650b921266ea95b78df126faef9bb22f638b4418424fbac6c",
+      "hvp_available": true,
+      "kind": "direct_matrix",
+      "metrics": {
+        "first_order_fp32_vs_fp64_rel_l2": 3.762052317691257e-08,
+        "hvp_fd_rel_l2": 9.095780614334706e-08,
+        "hvp_fp32_fd_rel_l2": 0.014577562574841994,
+        "hvp_fp64_rel_l2": 9.096657189244756e-08
+      },
+      "name": "direct_short_k4",
+      "pass": true,
+      "shape": [
+        5,
+        4,
+        6
+      ]
+    },
+    {
+      "first_order_grad_sha256": "27f4af91893693b0c6f649ce3511fdb8291fcb14f9c7179939b08b13ace3ebff",
+      "hvp_available": true,
+      "kind": "direct_matrix",
+      "metrics": {
+        "first_order_fp32_vs_fp64_rel_l2": 4.2018423326965695e-08,
+        "hvp_fd_rel_l2": 5.4524123694073304e-08,
+        "hvp_fp32_fd_rel_l2": 0.030799811572352915,
+        "hvp_fp64_rel_l2": 5.450050176037282e-08
+      },
+      "name": "direct_tall_k7",
+      "pass": true,
+      "shape": [
+        6,
+        7,
+        5
+      ]
+    },
+    {
+      "first_order_grad_sha256": "3c09d079347925aa296016b996588174dd1af2c0464ae29aac320f6c24c04df0",
+      "form": "split",
+      "grid": [
+        4,
+        4,
+        4
+      ],
+      "hvp_available": true,
+      "kind": "d3q19_two_step",
+      "metrics": {
+        "first_order_fp32_vs_fp64_rel_l2": 1.5870382140235e-07,
+        "hvp_fd_rel_l2": 3.4963730557453384e-07,
+        "hvp_fp32_fd_rel_l2": 0.09385961098387359,
+        "hvp_fp64_rel_l2": 3.4963175161512315e-07
+      },
+      "name": "d3q19_split",
+      "pass": true
+    },
+    {
+      "first_order_grad_sha256": "da6cc3e120b5f9751c64c22047d25acd3a44f6903c6c09031d1b0f321fd6ce09",
+      "form": "packed",
+      "grid": [
+        4,
+        4,
+        4
+      ],
+      "hvp_available": true,
+      "kind": "d3q19_two_step",
+      "metrics": {
+        "first_order_fp32_vs_fp64_rel_l2": 1.6234589420296802e-07,
+        "hvp_fd_rel_l2": 3.525459786360991e-07,
+        "hvp_fp32_fd_rel_l2": 0.10697014416538955,
+        "hvp_fp64_rel_l2": 3.5254568136689017e-07
+      },
+      "name": "d3q19_packed",
+      "pass": true
+    },
+    {
+      "double_backward_error_message": "BF16 mixed VJP does not support double backward",
+      "double_backward_error_type": "RuntimeError",
+      "first_order_finite": true,
+      "kind": "bf16_guard",
+      "name": "bf16_double_backward_guard",
+      "pass": true
+    }
+  ],
+  "schema": "tensorlbm.ad.mixed_vjp_second_order/v1",
+  "summary": {
+    "cases": 5,
+    "failed": 0,
+    "passed": 5
+  },
+  "task_key": "theme-adapp-1229-2224-65",
+  "thresholds": {
+    "fd_reference": "float64_first_order_gradient",
+    "fd_step": 1e-05,
+    "hvp_fd_rel_l2": 1e-06,
+    "hvp_fp64_rel_l2": 1e-06
+  },
+  "verdict": {
+    "pass": true,
+    "review_status": "pending_independent_review"
+  }
+}
