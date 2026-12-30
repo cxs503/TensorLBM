@@ -1,0 +1,35 @@
+{
+  "scope": "Residual adversarial audit of the T07 BF16 mixed-precision stability evidence gate. The audit pins the generator and sources, recomputes all raw trajectories, and tests 17 predeclared semantic mutations.",
+  "criteria": {
+    "protocol": "benchmarks/theme-siteadapt-1230-1724-12_t07_residual_audit.py",
+    "metric": "original-gate false accepts and strict-gate rejections over the predeclared mutation catalogue",
+    "threshold": "17/17 original-gate accepts, 17/17 strict-gate rejections, 0 strict-gate crashes",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme-siteadapt-1230-1724-12_t07_residual_audit.py",
+    "benchmarks/theme-siteadapt-1230-1438-31_t07_stability_evidence.py",
+    "src/tensorlbm/gemm_collision.py",
+    "src/tensorlbm/d2q9.py",
+    "src/tensorlbm/d3q19.py",
+    "src/tensorlbm/solver.py",
+    "src/tensorlbm/solver3d.py"
+  ],
+  "config": [
+    "benchmarks/theme-siteadapt-1230-1724-12_t07_residual_audit.py"
+  ],
+  "documentation": [
+    "docs/evidence/theme-siteadapt-1230-1724-12/README.md"
+  ],
+  "reference_files": [
+    "docs/evidence/theme-siteadapt-1230-1724-12/recomputed_baseline.json"
+  ],
+  "results": [
+    "docs/evidence/theme-siteadapt-1230-1724-12/results.json",
+    "docs/evidence/theme-siteadapt-1230-1724-12/mutation_report.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1230-1724-12/validation.json",
+    "docs/evidence/theme-siteadapt-1230-1724-12/site_gate.json"
+  ]
+}

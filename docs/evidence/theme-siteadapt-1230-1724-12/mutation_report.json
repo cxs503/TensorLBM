@@ -1,0 +1,144 @@
+{
+  "total": 17,
+  "old_gate_accepted": 17,
+  "strict_gate_rejected": 17,
+  "strict_gate_crashes": 0,
+  "rows": [
+    {
+      "name": "schema_version_boolean",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.schema_version integer/type mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "step_boolean",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[0].step integer/type mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "schema_version_float",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.schema_version integer/type mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "case_steps_float",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].steps integer/type mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "shape_floats",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].shape[0] integer/type mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "forge_python_version",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.run_identity.python_version string mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "forge_torch_version",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.run_identity.torch_version string mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "forge_threads",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.run_identity.threads integer/type mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "false_finite_with_summary",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[0].finite boolean mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "alter_mass_with_summary",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[0].mass float/bitwise mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "alter_energy_with_derived",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[499].kinetic_energy float/bitwise mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "alter_amplitude_with_summary",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[499].amplitude float/bitwise mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "alter_operator_error_with_summary",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[499].op_rel_err float/bitwise mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "alter_state_error_with_summary",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[499].state_rel_err float/bitwise mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "alter_momentum_with_summary",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[499].momentum[0] float/bitwise mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "swap_route_histories",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.mixed_bf16.history[0].mass float/bitwise mismatch",
+      "strict_gate_crash": null
+    },
+    {
+      "name": "zero_reference_history",
+      "old_gate_accepted": true,
+      "old_gate_error": null,
+      "strict_gate_rejected": true,
+      "strict_gate_error": "$.cases[0].routes.reference_fp64.history[0].mass float/bitwise mismatch",
+      "strict_gate_crash": null
+    }
+  ]
+}
