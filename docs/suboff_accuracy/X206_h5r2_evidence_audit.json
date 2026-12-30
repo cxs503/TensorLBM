@@ -1,0 +1,742 @@
+{
+  "canonical": {
+    "expected_fit": {
+      "critical_L_at_2pct": null,
+      "critical_L_at_2pct_ci95": null,
+      "critical_L_uncertainty_method": "delta-method multivariate normal draw, 20000 samples, fixed seed",
+      "fixed_slope_minus_one": {
+        "coefficient_c": 0.9171459271066326,
+        "coefficient_standard_error": 0.4743521040906334,
+        "critical_L_at_2pct": 45.85729635533163,
+        "critical_L_at_2pct_ci95": [
+          -255.49859537344773,
+          347.21318808411104
+        ]
+      },
+      "hypothesis_checks": {
+        "critical_L_median_ge_120": false,
+        "measured_delta_at_L120_le_2pct": true,
+        "slope_ci95_includes_minus_one": true
+      },
+      "intercept": -14.747256398214967,
+      "model": "log(delta) = intercept + slope * log(L)",
+      "n": 3,
+      "points": [
+        {
+          "C_T_BFL": 0.0776920045093384,
+          "C_T_stair": 0.07784144524314614,
+          "L": 60.0,
+          "Ma": 0.1,
+          "Re": 1000.0,
+          "bfl_ci95_pct": 0.0005011780878191431,
+          "bfl_run_id": "sah5r2_re1e3_L060_bfl",
+          "bfl_stationary": true,
+          "delta_abs": 0.00014944073380773748,
+          "delta_rel": 0.0019235020997530711,
+          "delta_signed_rel": 0.0019235020997530711,
+          "stair_ci95_pct": 0.0005524265435163438,
+          "stair_run_id": "sah5r2_re1e3_L060_stair",
+          "stair_stationary": true
+        },
+        {
+          "C_T_BFL": 0.07608975224287677,
+          "C_T_stair": 0.07757542016876977,
+          "L": 90.0,
+          "Ma": 0.1,
+          "Re": 1000.0,
+          "bfl_ci95_pct": 0.0002496718950290808,
+          "bfl_run_id": "sah5r2_re1e3_L090_bfl",
+          "bfl_stationary": true,
+          "delta_abs": 0.0014856679258929972,
+          "delta_rel": 0.01952520388226234,
+          "delta_signed_rel": 0.01952520388226234,
+          "stair_ci95_pct": 0.0005801524801323991,
+          "stair_run_id": "sah5r2_re1e3_L090_stair",
+          "stair_stationary": true
+        },
+        {
+          "C_T_BFL": 0.07553427701923685,
+          "C_T_stair": 0.07498113994550824,
+          "L": 120.0,
+          "Ma": 0.1,
+          "Re": 1000.0,
+          "bfl_ci95_pct": 0.00024816677689188825,
+          "bfl_run_id": "sah5r2_re1e3_L120_bfl",
+          "bfl_stationary": true,
+          "delta_abs": 0.0005531370737286018,
+          "delta_rel": 0.0073229942160925226,
+          "delta_signed_rel": -0.0073229942160925226,
+          "stair_ci95_pct": 0.0003550918487686764,
+          "stair_run_id": "sah5r2_re1e3_L120_stair",
+          "stair_stationary": true
+        }
+      ],
+      "r_squared": 0.4247815636300939,
+      "slope": 2.1772640207548917,
+      "slope_ci95": [
+        -30.01514788378391,
+        34.36967592529369
+      ],
+      "slope_standard_error": 2.533638588425846,
+      "status": "ok"
+    },
+    "independent_fit": {
+      "critical_L_at_2pct": null,
+      "fixed_slope_minus_one": {
+        "coefficient_c": 0.9171459271066326,
+        "coefficient_standard_error": 0.4743521040906334,
+        "critical_L_at_2pct": 45.85729635533163,
+        "critical_L_at_2pct_ci95": [
+          -255.49859537344773,
+          347.21318808411104
+        ]
+      },
+      "intercept": -14.747256398214981,
+      "n": 3,
+      "r_squared": 0.4247815636300941,
+      "slope": 2.177264020754895,
+      "slope_ci95": [
+        -30.0151478837839,
+        34.36967592529369
+      ],
+      "slope_standard_error": 2.5336385884258457,
+      "status": "ok"
+    },
+    "legacy_accepted": true,
+    "max_relative_difference": 1.4277664258065631e-15,
+    "max_relative_difference_path": "slope",
+    "points": [
+      {
+        "C_T_BFL": 0.0776920045093384,
+        "C_T_stair": 0.07784144524314614,
+        "L": 60.0,
+        "Ma": 0.1,
+        "Re": 1000.0,
+        "bfl_ci95_pct": 0.0005011780878191431,
+        "bfl_run_id": "sah5r2_re1e3_L060_bfl",
+        "bfl_stationary": true,
+        "delta_abs": 0.00014944073380773748,
+        "delta_rel": 0.0019235020997530711,
+        "delta_signed_rel": 0.0019235020997530711,
+        "stair_ci95_pct": 0.0005524265435163438,
+        "stair_run_id": "sah5r2_re1e3_L060_stair",
+        "stair_stationary": true
+      },
+      {
+        "C_T_BFL": 0.07608975224287677,
+        "C_T_stair": 0.07757542016876977,
+        "L": 90.0,
+        "Ma": 0.1,
+        "Re": 1000.0,
+        "bfl_ci95_pct": 0.0002496718950290808,
+        "bfl_run_id": "sah5r2_re1e3_L090_bfl",
+        "bfl_stationary": true,
+        "delta_abs": 0.0014856679258929972,
+        "delta_rel": 0.01952520388226234,
+        "delta_signed_rel": 0.01952520388226234,
+        "stair_ci95_pct": 0.0005801524801323991,
+        "stair_run_id": "sah5r2_re1e3_L090_stair",
+        "stair_stationary": true
+      },
+      {
+        "C_T_BFL": 0.07553427701923685,
+        "C_T_stair": 0.07498113994550824,
+        "L": 120.0,
+        "Ma": 0.1,
+        "Re": 1000.0,
+        "bfl_ci95_pct": 0.00024816677689188825,
+        "bfl_run_id": "sah5r2_re1e3_L120_bfl",
+        "bfl_stationary": true,
+        "delta_abs": 0.0005531370737286018,
+        "delta_rel": 0.0073229942160925226,
+        "delta_signed_rel": -0.0073229942160925226,
+        "stair_ci95_pct": 0.0003550918487686764,
+        "stair_run_id": "sah5r2_re1e3_L120_stair",
+        "stair_stationary": true
+      }
+    ],
+    "strict_accepted": false,
+    "strict_identity_accepted": false,
+    "strict_identity_reasons": [
+      "pair_parameter_identity:L60:backend",
+      "pair_source_commit:L120"
+    ],
+    "strict_numeric_accepted": true,
+    "strict_numeric_reasons": [],
+    "strict_reasons": [
+      "pair_parameter_identity:L60:backend",
+      "pair_source_commit:L120"
+    ]
+  },
+  "checks_not_run": [
+    "different-model independent review",
+    "physical C_T accuracy versus experiment",
+    "high-Re stair/BFL pair",
+    "field-level or grid-convergence replay"
+  ],
+  "disposition": "REQUEST_CHANGES before H5-r2 analysis output is reused in SP1",
+  "findings": [
+    {
+      "evidence": "M01-M03 and M14-M16 are accepted although stationarity, completion, warmup, or sampling evidence is invalid.",
+      "id": "X206-F1",
+      "likelihood": "confirmed",
+      "remediation": "Require completed status and independently check the frozen stationarity/warmup/sampling contract before pairing.",
+      "scope": "legacy H5-r2 loader/pair/fit",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "Canonical itself has L60 backend and L120 source-commit pair mismatches; M04-M08, M12, and M19-M20 are also accepted despite source, runner, geometry, domain, backend, half-domain, or lattice mismatches.",
+      "id": "X206-F2",
+      "likelihood": "confirmed",
+      "remediation": "Bind each pair to source commit, runner hash, geometry fingerprint, domain, backend, and numerical configuration.",
+      "scope": "legacy H5-r2 pair identity",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M09-M10, M13, and M17-M18 are accepted despite nonfinite/negative C_T, changed normalization, or sample-mean inconsistency.",
+      "id": "X206-F3",
+      "likelihood": "confirmed",
+      "remediation": "Require finite positive total force, exact normalization semantics, denominator identity, and sample-mean consistency.",
+      "scope": "legacy H5-r2 force evidence",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M11 is accepted because the first duplicate configuration silently wins.",
+      "id": "X206-F4",
+      "likelihood": "confirmed",
+      "remediation": "Reject duplicate run IDs and duplicate numerical configurations before pairing.",
+      "scope": "legacy first-match selection",
+      "severity": "MEDIUM"
+    },
+    {
+      "evidence": "Canonical Delta is non-monotonic; free slope is positive and its interval spans -1, so an O(1/L) law is not supported.",
+      "id": "X206-F5",
+      "likelihood": "confirmed",
+      "remediation": "Keep the measured Re=1e3 threshold result separate from decay-law, high-Re, and experimental-accuracy claims.",
+      "scope": "scientific interpretation",
+      "severity": "MEDIUM"
+    }
+  ],
+  "generated_utc": "2026-12-30T16:24:42.234239+00:00",
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "Target commit is frozen and was not on the current mainline at audit start.",
+    "No solver steps, field replay, remote jobs, or experimental reference were used."
+  ],
+  "inference_boundary": {
+    "free_slope": 2.177264020754895,
+    "free_slope_ci95": [
+      -30.0151478837839,
+      34.36967592529369
+    ],
+    "interpretation": "The Re=1e3 paired threshold is met at L=60, but the three Delta values are non-monotonic and the free slope is positive with a 95% interval spanning -1. This does not support an O(1/L) decay law; it also does not establish high-Re or experimental accuracy.",
+    "measured_delta_pct": [
+      0.1923502099753071,
+      1.952520388226234,
+      0.7322994216092522
+    ],
+    "measured_threshold_met_at_min_L": true,
+    "monotonic_decay_observed": false,
+    "r_squared": 0.4247815636300941,
+    "slope_ci_includes_minus_one": true
+  },
+  "legal_controls": [
+    {
+      "description": "canonical",
+      "id": "C01",
+      "legacy_accepted": true,
+      "strict_accepted": true,
+      "strict_reasons": []
+    },
+    {
+      "description": "reversed run/file order",
+      "id": "C02",
+      "legacy_accepted": true,
+      "strict_accepted": true,
+      "strict_reasons": []
+    },
+    {
+      "description": "harmless top-level metadata",
+      "id": "C03",
+      "legacy_accepted": true,
+      "strict_accepted": true,
+      "strict_reasons": []
+    },
+    {
+      "description": "timestamp metadata changed",
+      "id": "C04",
+      "legacy_accepted": true,
+      "strict_accepted": true,
+      "strict_reasons": []
+    },
+    {
+      "description": "wall-time metadata changed",
+      "id": "C05",
+      "legacy_accepted": true,
+      "strict_accepted": true,
+      "strict_reasons": []
+    },
+    {
+      "description": "extra smoke run ignored",
+      "id": "C06",
+      "legacy_accepted": true,
+      "strict_accepted": true,
+      "strict_reasons": []
+    }
+  ],
+  "mutations": [
+    {
+      "description": "stair L60 marked nonstationary",
+      "id": "M01",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L060_stair:insufficient_stationarity_samples",
+        "sah5r2_re1e3_L060_stair:not_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_blocks_lt_8",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L060_stair:insufficient_stationarity_samples",
+        "sah5r2_re1e3_L060_stair:not_stationary",
+        "sah5r2_re1e3_L060_stair:stationarity_blocks_lt_8",
+        "sah5r2_re1e3_L060_stair:stationarity_confidence95_half_width_pct"
+      ]
+    },
+    {
+      "description": "BFL L90 marked nonstationary/nonfinite",
+      "id": "M02",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L090_bfl:not_stationary",
+        "sah5r2_re1e3_L090_bfl:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L090_bfl:stationarity_nonfinite"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L090_bfl:not_stationary",
+        "sah5r2_re1e3_L090_bfl:stationarity_confidence95_half_width_pct",
+        "sah5r2_re1e3_L090_bfl:stationarity_nonfinite"
+      ]
+    },
+    {
+      "description": "stair L120 partial wall-budget completion",
+      "id": "M03",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L120_stair:incomplete_steps",
+        "sah5r2_re1e3_L120_stair:not_completed",
+        "sah5r2_re1e3_L120_stair:status_not_ok"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L120_stair:incomplete_steps",
+        "sah5r2_re1e3_L120_stair:not_completed",
+        "sah5r2_re1e3_L120_stair:status_not_ok"
+      ]
+    },
+    {
+      "description": "BFL L60 source commit mismatch",
+      "id": "M04",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "pair_source_commit:L60",
+        "sah5r2_re1e3_L060_bfl:source_commit"
+      ],
+      "strict_specific_reasons": [
+        "pair_source_commit:L60",
+        "sah5r2_re1e3_L060_bfl:source_commit"
+      ]
+    },
+    {
+      "description": "stair L90 runner hash mismatch",
+      "id": "M05",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_runner_sha256:L90",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L090_stair:runner_sha256"
+      ],
+      "strict_specific_reasons": [
+        "pair_runner_sha256:L90",
+        "sah5r2_re1e3_L090_stair:runner_sha256"
+      ]
+    },
+    {
+      "description": "BFL L120 geometry/Cb mismatch",
+      "id": "M06",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_geometry_geometry_validation:L120",
+        "pair_geometry_voxel_cb_relative_difference_pct:L120",
+        "pair_geometry_voxel_prismatic_coefficient:L120",
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L120_bfl:geometry_voxel_cb_within_3pct",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_gt_3pct"
+      ],
+      "strict_specific_reasons": [
+        "pair_geometry_geometry_validation:L120",
+        "pair_geometry_voxel_cb_relative_difference_pct:L120",
+        "pair_geometry_voxel_prismatic_coefficient:L120",
+        "sah5r2_re1e3_L120_bfl:geometry_voxel_cb_within_3pct",
+        "sah5r2_re1e3_L120_bfl:voxel_cb_gt_3pct"
+      ]
+    },
+    {
+      "description": "BFL L60 domain-length mismatch",
+      "id": "M07",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_parameter_identity:L60:domain_lengths_lat",
+        "pair_source_commit:L120"
+      ],
+      "strict_specific_reasons": [
+        "pair_parameter_identity:L60:domain_lengths_lat"
+      ]
+    },
+    {
+      "description": "stair L90 backend mismatch",
+      "id": "M08",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_parameter_identity:L90:backend",
+        "pair_source_commit:L120"
+      ],
+      "strict_specific_reasons": [
+        "pair_parameter_identity:L90:backend"
+      ]
+    },
+    {
+      "description": "stair L120 nonfinite C_T",
+      "id": "M09",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_C_T:L120",
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "paired_point_count",
+        "sah5r2_re1e3_L120_stair:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_stair:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_stair:force_sample_mean",
+        "sah5r2_re1e3_L120_stair:stationarity_mean"
+      ],
+      "strict_specific_reasons": [
+        "pair_C_T:L120",
+        "paired_point_count",
+        "sah5r2_re1e3_L120_stair:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_stair:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_stair:force_sample_mean",
+        "sah5r2_re1e3_L120_stair:stationarity_mean"
+      ]
+    },
+    {
+      "description": "BFL L120 negative C_T",
+      "id": "M10",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L120_bfl:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_finite_positive",
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ]
+    },
+    {
+      "description": "duplicate L60 stair configuration",
+      "id": "M11",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "active_run_count_7",
+        "duplicate_config:(1000.0, 0.1, 60.0, 'stair')",
+        "pair_cardinality:L60",
+        "pair_source_commit:L120",
+        "paired_point_count",
+        "run_id_set",
+        "sah5r2_re1e3_L060_stair_duplicate:C_T_not_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:force_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:stationarity_mean"
+      ],
+      "strict_specific_reasons": [
+        "active_run_count_7",
+        "duplicate_config:(1000.0, 0.1, 60.0, 'stair')",
+        "pair_cardinality:L60",
+        "paired_point_count",
+        "run_id_set",
+        "sah5r2_re1e3_L060_stair_duplicate:C_T_not_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:force_sample_mean",
+        "sah5r2_re1e3_L060_stair_duplicate:stationarity_mean"
+      ]
+    },
+    {
+      "description": "all source commits rebound",
+      "id": "M12",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_stair:source_commit",
+        "sah5r2_re1e3_L090_bfl:source_commit",
+        "sah5r2_re1e3_L090_stair:source_commit",
+        "sah5r2_re1e3_L120_bfl:source_commit",
+        "sah5r2_re1e3_L120_stair:source_commit"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit",
+        "sah5r2_re1e3_L060_stair:source_commit",
+        "sah5r2_re1e3_L090_bfl:source_commit",
+        "sah5r2_re1e3_L090_stair:source_commit",
+        "sah5r2_re1e3_L120_bfl:source_commit",
+        "sah5r2_re1e3_L120_stair:source_commit"
+      ]
+    },
+    {
+      "description": "stair L60 normalization semantics changed",
+      "id": "M13",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L060_stair:ct_normalization"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L060_stair:ct_normalization"
+      ]
+    },
+    {
+      "description": "BFL L90 only seven stationarity blocks",
+      "id": "M14",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L090_bfl:stationarity_blocks_lt_8"
+      ]
+    },
+    {
+      "description": "stair L120 warmup below two flow-throughs",
+      "id": "M15",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L120_stair:warmup_lt_2_ftt"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L120_stair:warmup_lt_2_ftt"
+      ]
+    },
+    {
+      "description": "BFL L60 sampling below five flow-throughs",
+      "id": "M16",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L060_bfl:sample_count",
+        "sah5r2_re1e3_L060_bfl:sample_lt_5_ftt"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L060_bfl:sample_count",
+        "sah5r2_re1e3_L060_bfl:sample_lt_5_ftt"
+      ]
+    },
+    {
+      "description": "stair L90 force denominator changed",
+      "id": "M17",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_force_normalization_denominator:L90",
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L090_stair:force_sample_mean",
+        "sah5r2_re1e3_L090_stair:normalization_denominator"
+      ],
+      "strict_specific_reasons": [
+        "pair_force_normalization_denominator:L90",
+        "sah5r2_re1e3_L090_stair:force_sample_mean",
+        "sah5r2_re1e3_L090_stair:normalization_denominator"
+      ]
+    },
+    {
+      "description": "BFL L120 C_T differs from sample mean",
+      "id": "M18",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ],
+      "strict_specific_reasons": [
+        "sah5r2_re1e3_L120_bfl:C_T_not_sample_mean",
+        "sah5r2_re1e3_L120_bfl:force_sample_mean",
+        "sah5r2_re1e3_L120_bfl:stationarity_mean"
+      ]
+    },
+    {
+      "description": "stair L120 half-domain flag changed",
+      "id": "M19",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L120:half_domain_symmetry",
+        "pair_parameter_identity:L60:backend",
+        "pair_source_commit:L120"
+      ],
+      "strict_specific_reasons": [
+        "pair_parameter_identity:L120:half_domain_symmetry"
+      ]
+    },
+    {
+      "description": "BFL L90 lattice changed",
+      "id": "M20",
+      "legacy_accepted": true,
+      "legacy_fit_status": "ok",
+      "strict_accepted": false,
+      "strict_reasons": [
+        "pair_parameter_identity:L60:backend",
+        "pair_parameter_identity:L90:lattice",
+        "pair_source_commit:L120",
+        "sah5r2_re1e3_L090_bfl:lattice"
+      ],
+      "strict_specific_reasons": [
+        "pair_parameter_identity:L90:lattice",
+        "sah5r2_re1e3_L090_bfl:lattice"
+      ]
+    }
+  ],
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-x206-h5r2-evidence-audit/v1",
+  "snapshot_sha256": "3e4bf331d304c39f3fff6c04f0ed6c56c70cc2f0ff2a87c1cf87bebe90712e3a",
+  "source_binding": {
+    "checks": [
+      {
+        "actual_sha256": "9d7ffa76f62ada02ee983eb8b09445628722d5e5c32906d904ecfc30aef761bb",
+        "expected_sha256": "9d7ffa76f62ada02ee983eb8b09445628722d5e5c32906d904ecfc30aef761bb",
+        "ok": true,
+        "path": "tools/suboff_accuracy/h5r2_analyze.py"
+      },
+      {
+        "actual_sha256": "beec1542e04dbf169b7012df4e6e79a69b78ed7257383b367389f73dd497d453",
+        "expected_sha256": "beec1542e04dbf169b7012df4e6e79a69b78ed7257383b367389f73dd497d453",
+        "ok": true,
+        "path": "docs/suboff_accuracy/H5R2_fit.json"
+      },
+      {
+        "actual_sha256": "593d321680079409de813ae8f7439064877754a6269c0390bcd404837f889363",
+        "expected_sha256": "593d321680079409de813ae8f7439064877754a6269c0390bcd404837f889363",
+        "ok": true,
+        "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_bfl.json"
+      },
+      {
+        "actual_sha256": "ff1bfb2266513f823a0b4eb4e5311eb8b1f843cc8e8d8d0900553a8c715de158",
+        "expected_sha256": "ff1bfb2266513f823a0b4eb4e5311eb8b1f843cc8e8d8d0900553a8c715de158",
+        "ok": true,
+        "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_stair.json"
+      },
+      {
+        "actual_sha256": "571645686f831ded92a44a2375fa2a0f7e03ba5e9739516e5ded5ac813992a70",
+        "expected_sha256": "571645686f831ded92a44a2375fa2a0f7e03ba5e9739516e5ded5ac813992a70",
+        "ok": true,
+        "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L090_bfl.json"
+      },
+      {
+        "actual_sha256": "3e1be42410cb8476f7b86179fe65695373e11e641e20d31ebe2701357dbfcbb1",
+        "expected_sha256": "3e1be42410cb8476f7b86179fe65695373e11e641e20d31ebe2701357dbfcbb1",
+        "ok": true,
+        "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L090_stair.json"
+      },
+      {
+        "actual_sha256": "cecadef88b46d2092fad5e9498dafc945341a86315d3097701ad0e356975792c",
+        "expected_sha256": "cecadef88b46d2092fad5e9498dafc945341a86315d3097701ad0e356975792c",
+        "ok": true,
+        "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L120_bfl.json"
+      },
+      {
+        "actual_sha256": "1543638bd85bbab9660dd78859944129450a562bad344c3abb8c306cba61d733",
+        "expected_sha256": "1543638bd85bbab9660dd78859944129450a562bad344c3abb8c306cba61d733",
+        "ok": true,
+        "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L120_stair.json"
+      }
+    ],
+    "commit": "0739176febaee985fd10dab7b8564eac796d4ead",
+    "mode": "git_show",
+    "ok": true
+  },
+  "summary": {
+    "canonical_identity_accepted": false,
+    "canonical_numeric_accepted": true,
+    "canonical_pair_identity_defects": 2,
+    "canonical_recompute_max_rel": 1.4277664258065631e-15,
+    "legacy_mutation_false_accepts": 20,
+    "legal_control_total": 6,
+    "mutation_total": 20,
+    "source_hashes_ok": true,
+    "strict_legal_control_accepts": 6,
+    "strict_mutation_false_accepts": 0
+  },
+  "target_analyzer_sha256": "9d7ffa76f62ada02ee983eb8b09445628722d5e5c32906d904ecfc30aef761bb",
+  "target_commit": "0739176febaee985fd10dab7b8564eac796d4ead"
+}

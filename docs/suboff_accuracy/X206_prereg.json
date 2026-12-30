@@ -1,0 +1,68 @@
+{
+  "lane": "X206",
+  "kind": "audit",
+  "target": "H5-r2 stair/BFL analysis and evidence chain at commit 0739176febaee985fd10dab7b8564eac796d4ead (tools/suboff_accuracy/h5r2_analyze.py and six valid Re=1e3 run artifacts)",
+  "hypothesis": "H5-r2 旧分析器只按 Re/Ma/L/壁面类型取首个工件，不校验定常、完成状态、源提交、运行器哈希、几何、域、半域、后端与归一化；因此 20 类预声明单概念证据变异会被旧配对/拟合流程接受。冻结 canonical 工件并绑定源哈希后，严格门将拒绝全部 20 类变异，同时接受 canonical 与至少 6 个合法控件。",
+  "predicted_sign": "defect live: legacy accepts mutations; strict gate rejects mutations",
+  "predicted_magnitude": "legacy false accepts = 20/20; strict false accepts = 0/20; canonical + 6/6 legal controls accepted; independent Delta/log-log fit max relative difference <=1e-12",
+  "distinguishing_experiment": "从目标提交程序化抽取 6 份有效工件与旧分析器三个函数，冻结源文件 SHA256；对同一 canonical 集合分别执行旧流程和严格门。20 个变异每次只改变一个证据概念（定常、完成状态、源身份、几何、域、后端、有限性、符号、唯一性、归一化、样本均值等），另用重排序、无害元数据等合法控件区分“过严”与“漏检”。",
+  "falsification_condition": "若旧流程拒绝任一预声明变异，或严格门接受任一变异，或 canonical/合法控件被拒绝，或 6 份工件哈希/Delta/拟合复算相对差 >1e-12，则本审计假设证伪并如实记录。",
+  "planned_runs": [
+    "x206_static_canonical_replay",
+    "x206_20_mutation_campaign",
+    "x206_legal_controls",
+    "x206_pytest_and_check"
+  ],
+  "created_at": "2026-12-30T15:53:42.937194+00:00",
+  "thresholds": {
+    "canonical_max_rel_tol": 1e-12,
+    "mutation_count": 20,
+    "min_legal_controls": 6,
+    "min_pytest_passed": 30
+  },
+  "confounders": [
+    "目标提交当前不在 main，但 git 对象可读；结论只针对冻结提交",
+    "same executor/repository; different-model review remains required",
+    "no solver steps, no field data, no experimental reference, no engineering acceptance claim"
+  ],
+  "analysis": "deterministic artifact replay; exact legacy-function execution from frozen source; independent pure-Python/numpy recomputation; mutation acceptance matrix; no physical C_T accuracy claim.",
+  "updates": [
+    {
+      "at": "2026-12-30T15:56:48.624837+00:00",
+      "status": "hypothesis_partially_falsified_before_mutation_campaign",
+      "observed": {
+        "legacy_canonical_accepted": true,
+        "canonical_pair_identity_defects": [
+          "L60 stair backend=python while paired BFL backend=c",
+          "L120 stair source_commit=1f222524e while paired BFL source_commit=f41686f3d"
+        ],
+        "runner_sha256_same_for_all_six": true,
+        "stationarity_mean_vs_sample_mean_rel_diff_about_2.3e-7": "expected block-mean versus sample-mean distinction; audit tolerance set to 1e-6"
+      },
+      "interpretation": "The predeclared expectation that a strict provenance-pair gate accepts canonical is falsified. The audit will separately report numeric/stationarity eligibility and provenance-pair eligibility; no artifact metadata will be altered to manufacture a passing canonical control."
+    },
+    {
+      "at": "2026-12-30T16:06:57.397399+00:00",
+      "status": "completed_pending_independent_review",
+      "observed": {
+        "source_hashes_ok": true,
+        "canonical_recompute_max_rel": 1.4277664258065631e-15,
+        "legacy_mutation_false_accepts": 20,
+        "mutation_total": 20,
+        "strict_mutation_false_accepts": 0,
+        "strict_numeric_legal_control_accepts": 6,
+        "legal_control_total": 6,
+        "canonical_numeric_accepted": true,
+        "canonical_identity_accepted": false,
+        "canonical_pair_identity_defects": [
+          "L60 backend mismatch",
+          "L120 source-commit mismatch"
+        ]
+      },
+      "report_id": 40392,
+      "remote_jobs": 0,
+      "node_hours": 0.0
+    }
+  ],
+  "repository_copy_note": "Preregistration and updates copied before completion; shared blackboard paths omitted."
+}

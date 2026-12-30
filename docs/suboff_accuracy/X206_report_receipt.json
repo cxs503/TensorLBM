@@ -1,0 +1,13 @@
+{
+  "figure_count": 1,
+  "generated_utc": "2026-12-30T16:06:39.354777+00:00",
+  "get_http_status": 200,
+  "markdown_readback_matched": true,
+  "mission_id_matched": true,
+  "payload_bytes": 122016,
+  "post_http_status": 200,
+  "readback_ok": true,
+  "report_id": 40392,
+  "schema": "suboff-x206-report-receipt/v1",
+  "title": "DONE — X206 finds 20/20 legacy false accepts and 2 canonical H5-r2 pair defects"
+}

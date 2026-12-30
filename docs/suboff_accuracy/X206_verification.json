@@ -1,0 +1,148 @@
+{
+  "acceptance": {
+    "canonical_identity_gate_accepted": false,
+    "canonical_numeric_gate_accepted": true,
+    "canonical_pair_identity_defects": [
+      "pair_parameter_identity:L60:backend",
+      "pair_source_commit:L120"
+    ],
+    "canonical_recompute_max_rel": 1.4277664258065631e-15,
+    "legacy_mutation_false_accepts": 20,
+    "legal_control_total": 6,
+    "mutation_total": 20,
+    "source_hashes_verified": true,
+    "strict_mutation_false_accepts": 0,
+    "strict_numeric_legal_control_accepts": 6
+  },
+  "checks_not_run": [
+    "different-model independent review",
+    "physical C_T accuracy versus experiment",
+    "high-Re stair/BFL pair",
+    "field-level or grid-convergence replay"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=src:. python3 -m pytest -q tools/suboff_accuracy/x206_test_h5r2_evidence_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 46,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x206_h5r2_evidence_audit.py --check",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x206_legacy_h5r2_analyze.py tools/suboff_accuracy/x206_h5r2_evidence_audit.py tools/suboff_accuracy/x206_test_h5r2_evidence_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "site_gate.scan_strict on every added Python/JSON/Markdown file",
+      "exit_code": 0,
+      "files_scanned": 10,
+      "violations": 0
+    },
+    {
+      "command": "PATH=/nonexistent PYTHONPATH=src:. python3 tools/suboff_accuracy/x206_h5r2_evidence_audit.py --check",
+      "exit_code": 0,
+      "ok": true,
+      "purpose": "prove one-click check is self-contained when the unmerged source commit object is unavailable",
+      "source_binding_mode": "frozen_receipt"
+    }
+  ],
+  "completion_levels": {
+    "different_model_independent_review": "阻塞/待派发",
+    "engineering_acceptance": "未做/待独立复核",
+    "experimental_accuracy": "未做",
+    "frozen_artifact_replay": "已实测",
+    "mutation_and_control_audit": "已实测",
+    "physical_solver_replay": "未做"
+  },
+  "disposition": "REQUEST_CHANGES before H5-r2 analysis output is reused in SP1",
+  "generated_utc": "2026-12-30T16:05:39.883567+00:00",
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "Target commit is frozen and was not on the current mainline at audit start.",
+    "No solver steps, field replay, remote jobs, or experimental reference were used."
+  ],
+  "manifest": [
+    {
+      "bytes": 4244,
+      "path": "docs/suboff_accuracy/X206_prereg.json",
+      "sha256": "ddac8ded8c6704e2c6f533f9ac12fc8bcb5752d5f82372f69f29959fbe878948"
+    },
+    {
+      "bytes": 1257031,
+      "path": "docs/suboff_accuracy/X206_h5r2_canonical_snapshot.json",
+      "sha256": "3e4bf331d304c39f3fff6c04f0ed6c56c70cc2f0ff2a87c1cf87bebe90712e3a"
+    },
+    {
+      "bytes": 26315,
+      "path": "docs/suboff_accuracy/X206_h5r2_evidence_audit.json",
+      "sha256": "1f2791effd8ee8e778e9582387d3b99bd43597284112bbbf0f1455406df4868f"
+    },
+    {
+      "bytes": 8155,
+      "path": "docs/suboff_accuracy/X206_h5r2_evidence_audit.md",
+      "sha256": "751a634c452501e472dc628459ad6f615ebd3d33b63f843ed162fd6dca7799c2"
+    },
+    {
+      "bytes": 412,
+      "path": "docs/suboff_accuracy/X206_report_receipt.json",
+      "sha256": "863358f951bcc74fc902dcd8e80381ab160245782b670469d72dfbfa64975b41"
+    },
+    {
+      "bytes": 2723,
+      "path": "docs/suboff_accuracy/X206_source_binding_receipt.json",
+      "sha256": "f3a4fe63a5880c8b7a5aad6627e68e287aa32fa0c8b8f04b7e1f73e1906a61a0"
+    },
+    {
+      "bytes": 5907,
+      "path": "tools/suboff_accuracy/x206_legacy_h5r2_analyze.py",
+      "sha256": "00b13386ad72516d81b373c6705eae04f3ff3fbc7f70da3dcfe1943871a316ea"
+    },
+    {
+      "bytes": 42144,
+      "path": "tools/suboff_accuracy/x206_h5r2_evidence_audit.py",
+      "sha256": "25dc237b4daa08030482f7c313a428a5c0454029abba654107e293d59e13a8aa"
+    },
+    {
+      "bytes": 7379,
+      "path": "tools/suboff_accuracy/x206_test_h5r2_evidence_audit.py",
+      "sha256": "02a6d9ca6c61fbeb143542e36edd73a63728fece49d109bf65c079238bd07d79"
+    }
+  ],
+  "manifest_scope": "All final evidence/source files except this self-referential verification JSON.",
+  "preregistration_deviation": {
+    "detail": "The predeclared expectation that the strict provenance/configuration gate accepts canonical was falsified: L60 uses different backends and L120 uses different source commits. No metadata was altered to manufacture a passing canonical control.",
+    "resolution": "Report numeric/stationarity eligibility and provenance/configuration eligibility separately; request changes before SP1 reuse.",
+    "status": "hypothesis_partially_falsified"
+  },
+  "report": {
+    "figure_count": 1,
+    "id": 40392,
+    "payload_bytes": 122016,
+    "post_http_status": 200,
+    "readback_ok": true
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-x206-verification/v1",
+  "source_binding_fallback": {
+    "fresh_raw_replay_claimed": false,
+    "mode_when_git_object_unavailable": "frozen_receipt",
+    "receipt": "docs/suboff_accuracy/X206_source_binding_receipt.json",
+    "tested": true
+  },
+  "target_commit": "0739176febaee985fd10dab7b8564eac796d4ead"
+}
