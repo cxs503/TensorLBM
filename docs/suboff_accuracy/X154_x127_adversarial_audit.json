@@ -1,0 +1,446 @@
+{
+  "fixture": {
+    "fixture_head": "e72009400aedfa2dab3e5620a21986af120d0cdc",
+    "fixture_source_commit": "4c1bdecc8da786b76ae8801f0450b9f872aadb48",
+    "pinned_commit": "28eff7742259017015b7e25f64b262992db3b835",
+    "reviewed_artifacts": {
+      "docs/suboff_accuracy/X07_throughput_table.json": {
+        "fixture_sha256": "a7d566fcbc7d27713dfc34e9505876fcfba0ed71f0acbed258196c3dc8d833d6",
+        "pinned_sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b"
+      },
+      "docs/suboff_accuracy/X07_throughput_table.md": {
+        "fixture_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb",
+        "pinned_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+      },
+      "docs/suboff_accuracy/X113_x87_provenance_audit.json": {
+        "fixture_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d",
+        "pinned_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d"
+      },
+      "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+        "fixture_sha256": "af7e46d4bd081e21d0a6f28f19a97c7cbb5c58dd8368189957aed76c145d1755",
+        "pinned_sha256": "953157e914d1823b5c2bef2087888e305ff9ae6731d6cc31352aff2b27607d96"
+      },
+      "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+        "fixture_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+        "pinned_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+      }
+    }
+  },
+  "generated_utc": "2026-12-30T06:52:14.941433+00:00",
+  "limitations": [
+    "The audit and strict reference share one executor and working-tree context; independent review remains pending.",
+    "The pinned X127 artifacts are re-anchored inside a temporary local Git fixture so the own-Git control can run without changing the reviewed source commit.",
+    "The explicit timestamp expectation must still originate from a trusted caller; this audit validates syntax and binding, not the truth of the external anchor.",
+    "A coordinated rewrite of every anchored input and the entire manifest trust anchor remains outside the threat model.",
+    "No solver, resistance, stationarity, grid-convergence, hardware-ranking, or C_T accuracy claim is made."
+  ],
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0,
+    "wall_s": 2.6736231185495853
+  },
+  "results": [
+    {
+      "category": "required_provenance_field",
+      "expected_valid": false,
+      "id": "no_git_missing_source_commit",
+      "metadata": {
+        "source_commit_key_present": false
+      },
+      "mutation": "missing_source_commit",
+      "wall_s": 0.0663033202290535,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "report.source_commit is required"
+        ],
+        "n_independent_checks": 58,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "timestamp_syntax",
+      "expected_valid": false,
+      "id": "timestamp_naive",
+      "metadata": {
+        "generated_utc": "2026-12-29T16:26:29.906949"
+      },
+      "mutation": "timestamp_naive",
+      "wall_s": 0.06563617661595345,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "expected_generated_utc: timestamp must be timezone-aware UTC",
+          "report.generated_utc: timestamp must be timezone-aware UTC"
+        ],
+        "n_independent_checks": 58,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "timestamp_syntax",
+      "expected_valid": false,
+      "id": "timestamp_non_utc_offset",
+      "metadata": {
+        "generated_utc": "2026-12-29T16:26:29.906949+14:00"
+      },
+      "mutation": "timestamp_non_utc_offset",
+      "wall_s": 0.06589119881391525,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "expected_generated_utc: timestamp must be timezone-aware UTC",
+          "report.generated_utc: timestamp must be timezone-aware UTC"
+        ],
+        "n_independent_checks": 58,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "timestamp_syntax",
+      "expected_valid": false,
+      "id": "timestamp_date_only",
+      "metadata": {
+        "generated_utc": "2026-12-29"
+      },
+      "mutation": "timestamp_date_only",
+      "wall_s": 0.06576764956116676,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "expected_generated_utc: timestamp must be timezone-aware UTC",
+          "report.generated_utc: timestamp must be timezone-aware UTC"
+        ],
+        "n_independent_checks": 58,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "timestamp_syntax",
+      "expected_valid": false,
+      "id": "timestamp_surrounding_whitespace",
+      "metadata": {
+        "generated_utc": " 2026-12-29T16:26:29.906949+00:00 "
+      },
+      "mutation": "timestamp_whitespace",
+      "wall_s": 0.06540581956505775,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "expected_generated_utc: timestamp must not contain surrounding whitespace",
+          "report.generated_utc: timestamp must not contain surrounding whitespace"
+        ],
+        "n_independent_checks": 58,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "nonfinite_json",
+      "expected_valid": false,
+      "id": "manifest_generated_utc_positive_overflow",
+      "metadata": {
+        "field": "manifest.generated_utc",
+        "literal": "1e999",
+        "python_json_value_is_infinite": true
+      },
+      "mutation": "manifest_generated_utc_overflow",
+      "wall_s": 0.041549667716026306,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "strict manifest load: NonFiniteJSONError: JSON number overflowed to non-finite: 1e999"
+        ],
+        "n_independent_checks": 4,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "nonfinite_json",
+      "expected_valid": false,
+      "id": "manifest_source_commit_negative_overflow",
+      "metadata": {
+        "field": "manifest.source_commit",
+        "literal": "-1e999",
+        "python_json_value_is_infinite": true
+      },
+      "mutation": "manifest_source_commit_overflow",
+      "wall_s": 0.04224145784974098,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "strict manifest load: NonFiniteJSONError: JSON number overflowed to non-finite: -1e999"
+        ],
+        "n_independent_checks": 4,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "archive_boundary",
+      "expected_valid": false,
+      "id": "manifest_input_symlink_escape",
+      "metadata": {
+        "content_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "is_symlink": true,
+        "path": "docs/suboff_accuracy/SP0_analysis.json",
+        "target_is_outside_archive": true
+      },
+      "mutation": "input_symlink",
+      "wall_s": 0.09350720793008804,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "symbolic link is not allowed: docs/suboff_accuracy/SP0_analysis.json"
+        ],
+        "n_independent_checks": 58,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "archive_boundary",
+      "expected_valid": false,
+      "id": "report_symlink_escape",
+      "metadata": {
+        "content_sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1",
+        "is_symlink": true,
+        "path": "docs/suboff_accuracy/X07_throughput_table.json",
+        "target_is_outside_archive": true
+      },
+      "mutation": "report_symlink",
+      "wall_s": 0.05049826204776764,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "symbolic link is not allowed: docs/suboff_accuracy/X07_throughput_table.json"
+        ],
+        "n_independent_checks": 3,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "archive_boundary",
+      "expected_valid": false,
+      "id": "markdown_symlink_escape",
+      "metadata": {
+        "content_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb",
+        "is_symlink": true,
+        "path": "docs/suboff_accuracy/X07_throughput_table.md",
+        "target_is_outside_archive": true
+      },
+      "mutation": "markdown_symlink",
+      "wall_s": 0.047880399972200394,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": true,
+      "x154": {
+        "errors": [
+          "symbolic link is not allowed: docs/suboff_accuracy/X07_throughput_table.md"
+        ],
+        "n_independent_checks": 3,
+        "ok": false
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "expected_valid": true,
+      "id": "own_git_baseline",
+      "metadata": {},
+      "mutation": "baseline",
+      "wall_s": 0.05829542875289917,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": false,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "expected_valid": true,
+      "id": "no_git_null_source_commit",
+      "metadata": {},
+      "mutation": "no_git_null",
+      "wall_s": 0.12504854053258896,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": false,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "expected_valid": true,
+      "id": "nested_no_git_null_source_commit",
+      "metadata": {},
+      "mutation": "nested_null",
+      "wall_s": 0.12627948820590973,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": false,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "expected_valid": true,
+      "id": "canonical_utc_z_timestamp",
+      "metadata": {
+        "generated_utc": "2026-12-29T16:26:29.906949Z"
+      },
+      "mutation": "canonical_z",
+      "wall_s": 0.0724119022488594,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": false,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_false_accept": false,
+      "x154_false_reject": false
+    }
+  ],
+  "reviewed_commit": "28eff7742259017015b7e25f64b262992db3b835",
+  "schema": "suboff-accuracy-x154-x127-adversarial-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "gpu_jobs": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 10,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "One provenance field, timestamp, JSON number, or file type is changed at a time in a temporary archive; matching X62 hashes are refreshed where applicable."
+  },
+  "summary": {
+    "baseline_x127_reproduced": true,
+    "n_crashes": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 10,
+    "n_x127_false_accept": 10,
+    "n_x154_honest_accept": 4,
+    "n_x154_invalid_reject": 10,
+    "target_gate_pass": false,
+    "thresholds_passed": true
+  },
+  "thresholds": {
+    "baseline_must_reproduce": true,
+    "required_crashes": 0,
+    "required_honest_controls": 4,
+    "required_invalid_cases": 10,
+    "required_x127_false_accept": 10,
+    "required_x154_honest_accept": 4,
+    "required_x154_invalid_reject": 10
+  },
+  "x127_baseline": {
+    "reproduced": true,
+    "summary": {
+      "baseline_x113_reproduced": true,
+      "n_honest_controls": 3,
+      "n_invalid_cases": 9,
+      "n_x113_correct_reject": 3,
+      "n_x113_false_accept": 6,
+      "n_x113_false_reject": 0,
+      "n_x113_honest_accept": 3,
+      "n_x127_honest_accept": 3,
+      "n_x127_invalid_reject": 9,
+      "target_gate_pass": false,
+      "thresholds_passed": true
+    }
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "schema": "tensorlbm.x158-x156-repair-audit/v1",
+  "input": {
+    "artifact": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+    "artifact_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "target": "tools/suboff_accuracy/x156_chunk_merge_audit.py",
+    "target_sha256": "4daaacfc2484fbfaa1b9f36f5778e286e682b263860dc485e84357bc0baff651",
+    "artifact_source_commit": "247954a4cf4217d68f9724ee556dd3d5d3223906",
+    "target_source_commit": "3bc094ebea3af61207af8267fa2102bcdead7521",
+    "series_samples": 1200
+  },
+  "identity": {
+    "run_id": "S0-A5",
+    "anchor": "A5",
+    "hull_type": "BARE_HULL",
+    "hull_configuration": "S0",
+    "mesh_source": "suboff"
+  },
+  "reference": {
+    "x156_repaired_ct_reference": 0.003667,
+    "x156_repaired_reference_error_pct": 2531.0350200063012,
+    "qualified_ct_reference": 0.002839277854784622,
+    "qualified_reference_error_pct": 3298.049050431865,
+    "error_delta_percentage_points": 767.0140304255638,
+    "x156_repaired_ct_cv": 0.09648005418363108,
+    "independent_full_series_ct_cv": 0.09648005418363084,
+    "ct_relative_difference": 2.4452970588492127e-15,
+    "independent_reference_error_pct": 3298.0490504318573,
+    "post_warmup_ct_cv": 0.06571920015332022
+  },
+  "stationarity_schema": {
+    "expected_field_count": 18,
+    "expected_fields": [
+      "autocorrelation_standard_error_pct",
+      "autocorrelation_zero_crossing_lag",
+      "block_count",
+      "block_means",
+      "block_size",
+      "confidence95_half_width_pct",
+      "dominant_period_power_fraction",
+      "dominant_period_steps",
+      "effective_sample_count",
+      "finite",
+      "half_mean_drift_pct",
+      "integrated_autocorrelation_time_steps",
+      "linear_trend_pct",
+      "mean",
+      "relative_range_pct",
+      "sample_count",
+      "standard_error_pct",
+      "sufficiently_sampled"
+    ],
+    "x156_checked_field_count": 2,
+    "x156_checked_fields": [
+      "mean",
+      "sample_count"
+    ],
+    "x156_unchecked_fields": [
+      "autocorrelation_standard_error_pct",
+      "autocorrelation_zero_crossing_lag",
+      "block_count",
+      "block_means",
+      "block_size",
+      "confidence95_half_width_pct",
+      "dominant_period_power_fraction",
+      "dominant_period_steps",
+      "effective_sample_count",
+      "finite",
+      "half_mean_drift_pct",
+      "integrated_autocorrelation_time_steps",
+      "linear_trend_pct",
+      "relative_range_pct",
+      "standard_error_pct",
+      "sufficiently_sampled"
+    ]
+  },
+  "x156_repaired_artifact": {
+    "x156_errors": [],
+    "x158_errors": [
+      "result.ct_reference is inconsistent with the qualified reference/series",
+      "result.reference_error_pct is inconsistent with the qualified reference/series"
+    ]
+  },
+  "mutations": [
+    {
+      "name": "wrong_reference_aff8",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.ct_reference is inconsistent with the qualified reference/series",
+        "result.reference_error_pct is inconsistent with the qualified reference/series"
+      ]
+    },
+    {
+      "name": "wrong_reference_coherent",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.ct_reference is inconsistent with the qualified reference/series",
+        "result.reference_error_pct is inconsistent with the qualified reference/series"
+      ]
+    },
+    {
+      "name": "missing_stationarity_drift",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity missing fields: ['half_mean_drift_pct']"
+      ]
+    },
+    {
+      "name": "forged_stationarity_drift",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity.half_mean_drift_pct is inconsistent"
+      ]
+    },
+    {
+      "name": "forged_stationarity_trend",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity.linear_trend_pct is inconsistent"
+      ]
+    },
+    {
+      "name": "forged_stationarity_ci95",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity.confidence95_half_width_pct is inconsistent"
+      ]
+    },
+    {
+      "name": "forged_stationarity_block_means",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity.block_means is inconsistent"
+      ]
+    },
+    {
+      "name": "forged_stationarity_finite",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity.finite is inconsistent"
+      ]
+    },
+    {
+      "name": "forged_stationarity_sufficiently_sampled",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity.sufficiently_sampled is inconsistent"
+      ]
+    },
+    {
+      "name": "forged_stationarity_block_count",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity.block_count is inconsistent"
+      ]
+    },
+    {
+      "name": "float_stationarity_sample_count",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity.sample_count is inconsistent"
+      ]
+    },
+    {
+      "name": "float_steps_completed",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.steps_completed is inconsistent with the merged series"
+      ]
+    },
+    {
+      "name": "float_config_steps",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "configuration.steps is inconsistent with the merged series"
+      ]
+    },
+    {
+      "name": "float_meta_steps",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "benchmark_meta.steps is inconsistent with the merged series"
+      ]
+    },
+    {
+      "name": "float_meta_n_series",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "benchmark_meta.n_series_samples is inconsistent with the merged series"
+      ]
+    },
+    {
+      "name": "extra_stationarity_key",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "result.drag_stationarity has unexpected fields: ['audit_note']"
+      ]
+    },
+    {
+      "name": "wrong_run_id",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "benchmark_meta.run_id does not match case.json"
+      ]
+    },
+    {
+      "name": "wrong_anchor",
+      "x156_accepted": true,
+      "x156_errors": [],
+      "x158_rejected": true,
+      "x158_errors": [
+        "benchmark_meta.anchor does not match case.json"
+      ]
+    }
+  ],
+  "controls": {
+    "reference_qualified_control": {
+      "x156_errors": [],
+      "x158_errors": []
+    },
+    "harmless_extra_metadata": {
+      "x156_errors": [],
+      "x158_errors": []
+    }
+  },
+  "summary": {
+    "mutation_count": 18,
+    "x156_false_accepts": 18,
+    "x158_strict_rejections": 18,
+    "controls_accepted": true,
+    "defect_reproduced": true
+  },
+  "disposition": "request_changes_to_x156_reference_binding_and_stationarity_gate"
+}

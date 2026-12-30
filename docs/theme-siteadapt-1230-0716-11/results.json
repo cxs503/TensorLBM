@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "audit_schema": "tensorlbm.t10.gemm-evidence-gate-audit/v1",
+  "case": {
+    "lattice": "D3Q19",
+    "grid_nz_ny_nx": [
+      8,
+      10,
+      20
+    ],
+    "steps": 20,
+    "tau": 0.8,
+    "rho0": 1.0,
+    "inlet_ux": 0.08,
+    "sphere_center_xyz": [
+      6.0,
+      5.0,
+      4.0
+    ],
+    "sphere_radius": 2.3,
+    "soft_epsilon": 0.02,
+    "seed": 23,
+    "dtype": "float64"
+  },
+  "threads": 1,
+  "environment": {
+    "python_version": "3.11.6",
+    "torch_version": "2.7.1"
+  },
+  "evidence_file": "docs/theme_siteadapt_1230_0003_31/results.json",
+  "evidence_sha256": "fbce925cf1da0caa06a8099e31352a4ea7285d3acc9d6e81e738dcaac6eedecb",
+  "source_sha256": {
+    "benchmarks/theme_siteadapt_1230_0003_31_gemm_backend_consistency.py": "e984ad5089ec4f634c3d225648136c287da85640fd56f70bc1bc22e959d475a2",
+    "benchmarks/theme_siteadapt_1229_1559_62_gemm_consistency.py": "edee239b7218387bda1557f2629ecf1b1e8477cddb8a3b3dd033aa82706e8494",
+    "src/tensorlbm/gemm_step.py": "fd8763830f4988ac32977605051014fd5ecd482b39ff3e084ae8e8c5ae683af6",
+    "src/tensorlbm/kernels/small_k_gemm.py": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53",
+    "benchmarks/theme-siteadapt-1230-0716-11_gemm_gate_audit.py": "262c2464f3c836cf8ea446d178e7d7e620be6c10417d67d8a7acf295e8ec2d15"
+  },
+  "valid_evidence_accepted": true,
+  "mutation_count": 12,
+  "mutations": [
+    {
+      "name": "duplicate_all_pass_raw",
+      "kind": "raw",
+      "old": {
+        "accepted": true,
+        "crash": false,
+        "error_type": null,
+        "error": null,
+        "summary": {
+          "check": "PASS",
+          "schema_version": 1,
+          "backend_form_pairs": 4,
+          "cross_backend_pairs": 2,
+          "max_rel_vs_eager": 5.698271983627333e-15,
+          "max_rel_cross_backend": 0.0,
+          "smallk_probe_calls": 4,
+          "source_files": 4
+        }
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "StrictJSONError",
+        "error": "duplicate JSON key: all_pass"
+      }
+    },
+    {
+      "name": "extra_root_claim",
+      "kind": "object",
+      "old": {
+        "accepted": true,
+        "crash": false,
+        "error_type": null,
+        "error": null,
+        "summary": {
+          "check": "PASS",
+          "schema_version": 1,
+          "backend_form_pairs": 4,
+          "cross_backend_pairs": 2,
+          "max_rel_vs_eager": 5.698271983627333e-15,
+          "max_rel_cross_backend": 0.0,
+          "smallk_probe_calls": 4,
+          "source_files": 4
+        }
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "evidence root has invalid or extra keys"
+      }
+    },
+    {
+      "name": "case_steps_float",
+      "kind": "object",
+      "old": {
+        "accepted": true,
+        "crash": false,
+        "error_type": null,
+        "error": null,
+        "summary": {
+          "check": "PASS",
+          "schema_version": 1,
+          "backend_form_pairs": 4,
+          "cross_backend_pairs": 2,
+          "max_rel_vs_eager": 5.698271983627333e-15,
+          "max_rel_cross_backend": 0.0,
+          "smallk_probe_calls": 4,
+          "source_files": 4
+        }
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "case does not exactly match the frozen FP64 case types and values"
+      }
+    },
+    {
+      "name": "case_rho0_bool",
+      "kind": "object",
+      "old": {
+        "accepted": true,
+        "crash": false,
+        "error_type": null,
+        "error": null,
+        "summary": {
+          "check": "PASS",
+          "schema_version": 1,
+          "backend_form_pairs": 4,
+          "cross_backend_pairs": 2,
+          "max_rel_vs_eager": 5.698271983627333e-15,
+          "max_rel_cross_backend": 0.0,
+          "smallk_probe_calls": 4,
+          "source_files": 4
+        }
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "case does not exactly match the frozen FP64 case types and values"
+      }
+    },
+    {
+      "name": "probe_summary_drift",
+      "kind": "object",
+      "old": {
+        "accepted": true,
+        "crash": false,
+        "error_type": null,
+        "error": null,
+        "summary": {
+          "check": "PASS",
+          "schema_version": 1,
+          "backend_form_pairs": 4,
+          "cross_backend_pairs": 2,
+          "max_rel_vs_eager": 5.698271983627333e-15,
+          "max_rel_cross_backend": 0.0,
+          "smallk_probe_calls": 4,
+          "source_files": 4
+        }
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "smallk_probe does not match independent recomputation"
+      }
+    },
+    {
+      "name": "probe_shape_float",
+      "kind": "object",
+      "old": {
+        "accepted": true,
+        "crash": false,
+        "error_type": null,
+        "error": null,
+        "summary": {
+          "check": "PASS",
+          "schema_version": 1,
+          "backend_form_pairs": 4,
+          "cross_backend_pairs": 2,
+          "max_rel_vs_eager": 5.698271983627333e-15,
+          "max_rel_cross_backend": 0.0,
+          "smallk_probe_calls": 4,
+          "source_files": 4
+        }
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "smallk_probe.calls[0].shape has invalid types"
+      }
+    },
+    {
+      "name": "schema_version_float",
+      "kind": "object",
+      "old": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "schema_version is unsupported"
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "schema_version is unsupported"
+      }
+    },
+    {
+      "name": "threshold_changed",
+      "kind": "object",
+      "old": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "threshold_max_rel does not match the frozen threshold"
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "threshold_max_rel does not match the frozen threshold"
+      }
+    },
+    {
+      "name": "history_perturbed",
+      "kind": "object",
+      "old": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "backends.torch.comparisons_vs_eager.split.cd.max_abs does not match the archived histories"
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "backends.torch.comparisons_vs_eager.split.cd.max_abs does not match the archived histories"
+      }
+    },
+    {
+      "name": "source_hash_changed",
+      "kind": "object",
+      "old": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "source hash mismatch for src/tensorlbm/gemm_step.py"
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "source hash mismatch for src/tensorlbm/gemm_step.py"
+      }
+    },
+    {
+      "name": "nonfinite_threshold_raw",
+      "kind": "raw",
+      "old": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "$.threshold_max_rel must be finite"
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "StrictJSONError",
+        "error": "non-finite JSON constant: NaN"
+      }
+    },
+    {
+      "name": "missing_root_key",
+      "kind": "object",
+      "old": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "physical_validation must be false"
+      },
+      "strict": {
+        "accepted": false,
+        "crash": false,
+        "error_type": "EvidenceError",
+        "error": "evidence root has invalid or extra keys"
+      }
+    }
+  ],
+  "old_false_accept_count": 6,
+  "old_false_accepts": [
+    "duplicate_all_pass_raw",
+    "extra_root_claim",
+    "case_steps_float",
+    "case_rho0_bool",
+    "probe_summary_drift",
+    "probe_shape_float"
+  ],
+  "old_crash_count": 0,
+  "old_crashes": [],
+  "strict_accepted_mutations": [],
+  "strict_crash_count": 0,
+  "strict_crashes": [],
+  "all_mutations_rejected_by_strict": true,
+  "legal_control_count": 4,
+  "legal_controls": [
+    {
+      "name": "archived",
+      "accepted": true,
+      "summary": {
+        "check": "PASS",
+        "schema_version": 1,
+        "backend_form_pairs": 4,
+        "cross_backend_pairs": 2,
+        "max_rel_vs_eager": 5.698271983627333e-15,
+        "max_rel_cross_backend": 0.0,
+        "smallk_probe_calls": 4,
+        "source_files": 4,
+        "strict_schema": "tensorlbm.t10.gemm-evidence-gate-audit/v1",
+        "runtime_bound": true,
+        "probe_recomputed": true,
+        "probe_exact_match": true
+      }
+    },
+    {
+      "name": "json_roundtrip",
+      "accepted": true,
+      "summary": {
+        "check": "PASS",
+        "schema_version": 1,
+        "backend_form_pairs": 4,
+        "cross_backend_pairs": 2,
+        "max_rel_vs_eager": 5.698271983627333e-15,
+        "max_rel_cross_backend": 0.0,
+        "smallk_probe_calls": 4,
+        "source_files": 4,
+        "strict_schema": "tensorlbm.t10.gemm-evidence-gate-audit/v1",
+        "runtime_bound": true,
+        "probe_recomputed": true,
+        "probe_exact_match": true
+      }
+    },
+    {
+      "name": "reordered_root",
+      "accepted": true,
+      "summary": {
+        "check": "PASS",
+        "schema_version": 1,
+        "backend_form_pairs": 4,
+        "cross_backend_pairs": 2,
+        "max_rel_vs_eager": 5.698271983627333e-15,
+        "max_rel_cross_backend": 0.0,
+        "smallk_probe_calls": 4,
+        "source_files": 4,
+        "strict_schema": "tensorlbm.t10.gemm-evidence-gate-audit/v1",
+        "runtime_bound": true,
+        "probe_recomputed": true,
+        "probe_exact_match": true
+      }
+    },
+    {
+      "name": "explicit_sources",
+      "accepted": true,
+      "summary": {
+        "check": "PASS",
+        "schema_version": 1,
+        "backend_form_pairs": 4,
+        "cross_backend_pairs": 2,
+        "max_rel_vs_eager": 5.698271983627333e-15,
+        "max_rel_cross_backend": 0.0,
+        "smallk_probe_calls": 4,
+        "source_files": 4,
+        "strict_schema": "tensorlbm.t10.gemm-evidence-gate-audit/v1",
+        "runtime_bound": true,
+        "probe_recomputed": true,
+        "probe_exact_match": true
+      }
+    }
+  ],
+  "legal_controls_accepted": 4,
+  "probe_repeat": {
+    "repeats": 3,
+    "unique_results": 1,
+    "bitwise_stable": true,
+    "matches_archive": true
+  },
+  "all_acceptance_met": true
+}

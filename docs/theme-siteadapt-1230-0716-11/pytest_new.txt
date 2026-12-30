@@ -1,0 +1,2 @@
+$ PYTHONPATH=src python3 -m pytest -q tests/test_theme-siteadapt-1230-0716-11_gemm_gate_audit.py
+48 passed, 1 warning in 4.63s

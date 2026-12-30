@@ -1,0 +1,5 @@
+{
+  "checked": "docs/theme_adapp_1230_0711_08/evidence.json",
+  "accepted": true,
+  "failures": []
+}
