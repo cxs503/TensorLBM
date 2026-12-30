@@ -1,0 +1,3084 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "future stationarity after extension",
+    "independent human review"
+  ],
+  "disposition": "request_changes_to_archived_stationarity_labels",
+  "findings": [
+    {
+      "evidence": {
+        "affected_runs": [
+          "sail_e2:L112:mix50",
+          "sail_e2:L128:mix50",
+          "sail_e2:L96:mix50"
+        ],
+        "corrected_status": "未定常",
+        "reported_flow_through_over_correct_ratio": 0.16666666666666666,
+        "warmup_ftt_over_correct_ratio": 6.0
+      },
+      "id": "X124-F1",
+      "severity": "high",
+      "title": "X116 sail warmup FTT is six times too large"
+    },
+    {
+      "evidence": {
+        "affected_runs": [
+          "amr_arm:matched_re120_u0.050",
+          "amr_arm:matched_re120_u0.060",
+          "amr_arm:matched_re120_u0.070",
+          "amr_arm:matched_u_0.050",
+          "amr_arm:matched_u_0.065",
+          "amr_arm:matched_u_0.080",
+          "amr_arm:replay_tau_0.50036",
+          "amr_arm:replay_tau_1.00000",
+          "amr_arm:replay_tau_1.50000",
+          "amr_arm:replay_tau_4.00000",
+          "amr_resladder:L128",
+          "amr_resladder:L160",
+          "amr_resladder:L64",
+          "amr_resladder:L96"
+        ],
+        "all_sparse_histories_withheld": true,
+        "reported_over_correct_ratio": 3.5
+      },
+      "id": "X124-F2",
+      "severity": "high",
+      "title": "X116 AMR flow_passes uses 6*hull_length instead of the streamwise grid length"
+    },
+    {
+      "evidence": {
+        "corrected_status": "未定常",
+        "flow_through_steps": 26136.0,
+        "run_unit_id": "re1000:L80:mix50",
+        "total_flow_passes": 0.4591368227731864
+      },
+      "id": "X124-F3",
+      "severity": "high",
+      "title": "Re1000 is structurally nonstationary despite the archived convergence claim"
+    },
+    {
+      "evidence": {
+        "affected_runs": [
+          "S0-A1-G0",
+          "S0-A1",
+          "S0-A3",
+          "S0-A5"
+        ],
+        "nonpositive_counts": {
+          "S0-A1": 260,
+          "S0-A1-G0": 300,
+          "S0-A3": 231,
+          "S0-A5": 134
+        }
+      },
+      "id": "X124-F4",
+      "severity": "blocking_for_archived_C_T",
+      "title": "All four benchmark dense histories contain non-positive C_T samples"
+    }
+  ],
+  "reference": {
+    "C_T_exp": 0.003142,
+    "Re_L": 11647000.0,
+    "case": "AFF-1 bare hull",
+    "gate_relative_tolerance_pct": 5.0,
+    "source": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+    "strict_relative_tolerance_pct": 3.0
+  },
+  "runs": [
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": true,
+      "evidence_status": "DENSE_INVALID_PHYSICAL",
+      "extension_plan": {
+        "additional_post_warmup_steps": 8000,
+        "additional_warmup_steps": 800,
+        "existing_total_steps": 1200,
+        "existing_warmup_steps": 600,
+        "flow_through_steps": 1000.0,
+        "min_additional_steps": 8800,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 8000,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 10000,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 2000
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "BENCHMARK_DENSE",
+      "flow_through_steps": 1000.0,
+      "n_samples_available": 1200,
+      "nonpositive_samples": 300,
+      "physical_valid": false,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/benchmark_meta/grid_shape/0",
+        "history": "/ct_time_series",
+        "lattice_speed": "/configuration/lattice_speed",
+        "total_steps": "/benchmark_meta/total_steps",
+        "warmup_steps": "/benchmark_meta/window_start_steps"
+      },
+      "run_unit_id": "S0-A1-G0",
+      "sample_fraction": 0.5,
+      "sample_interval": 1,
+      "sample_steps": 600,
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 1.2,
+      "total_steps": 1200,
+      "warmup_ftt": 0.6,
+      "warmup_steps": 600,
+      "x49_comparison": {
+        "fields": {
+          "ci95_pct_ftt_blocks": {
+            "relative_difference": 0.0,
+            "x124": null,
+            "x49": null
+          },
+          "flow_through_steps": {
+            "relative_difference": 0.0,
+            "x124": 1000.0,
+            "x49": 1000.0
+          },
+          "half_mean_drift_pct": {
+            "relative_difference": 0.0,
+            "x124": 18.5359875122834,
+            "x49": 18.5359875122834
+          },
+          "n_complete_ftt_blocks": {
+            "relative_difference": 0.0,
+            "x124": 0,
+            "x49": 0
+          },
+          "n_post_warmup_samples": {
+            "relative_difference": 0.0,
+            "x124": 600,
+            "x49": 600
+          },
+          "post_warmup_mean": {
+            "relative_difference": 0.0,
+            "x124": 0.09302989085006451,
+            "x49": 0.09302989085006451
+          },
+          "stationary": {
+            "relative_difference": 0.0,
+            "x124": false,
+            "x49": false
+          },
+          "trend_pct": {
+            "relative_difference": 0.0,
+            "x124": 80.69394971060922,
+            "x49": 80.69394971060922
+          },
+          "warmup_ftt": {
+            "relative_difference": 0.0,
+            "x124": 0.6,
+            "x49": 0.6
+          },
+          "warmup_steps": {
+            "relative_difference": 0.0,
+            "x124": 600,
+            "x49": 600
+          },
+          "window_fraction": {
+            "relative_difference": 0.0,
+            "x124": 0.5,
+            "x49": 0.5
+          }
+        },
+        "max_relative_difference": 0.0,
+        "run_id": "S0-A1-G0"
+      },
+      "x54_deduplication": "X54 synthetic cases are excluded; X59/X49 benchmark rows are the same four solver files.",
+      "x59": {
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_normal_approx": null,
+        "flow_through_steps": 1000.0,
+        "ftt_block_bounds": [],
+        "ftt_block_means": [],
+        "half_mean_drift_pct": 18.5359875122834,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "n_complete_ftt_blocks": 0,
+        "n_post_warmup_samples": 600,
+        "post_warmup_mean": 0.09302989085006451,
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "standard_error_pct": null,
+        "stationarity_verdict": "not_stationary",
+        "stationary": false,
+        "t_critical_975": null,
+        "trend_pct": 80.69394971060922,
+        "warmup_ftt": 0.6,
+        "warmup_steps": 600,
+        "window_fraction": 0.5
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": true,
+      "evidence_status": "DENSE_INVALID_PHYSICAL",
+      "extension_plan": {
+        "additional_post_warmup_steps": 10667,
+        "additional_warmup_steps": 1467,
+        "existing_total_steps": 1200,
+        "existing_warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "min_additional_steps": 12134,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.00025,
+        "target_post_warmup_steps": 10667,
+        "target_sample_fraction": 0.7999850007499625,
+        "target_total_steps": 13334,
+        "target_warmup_ftt": 2.00025,
+        "target_warmup_steps": 2667
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "BENCHMARK_DENSE",
+      "flow_through_steps": 1333.3333333333335,
+      "n_samples_available": 1200,
+      "nonpositive_samples": 260,
+      "physical_valid": false,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/benchmark_meta/grid_shape/0",
+        "history": "/ct_time_series",
+        "lattice_speed": "/configuration/lattice_speed",
+        "total_steps": "/benchmark_meta/total_steps",
+        "warmup_steps": "/benchmark_meta/window_start_steps"
+      },
+      "run_unit_id": "S0-A1",
+      "sample_fraction": 0.5,
+      "sample_interval": 1,
+      "sample_steps": 600,
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.8999999999999999,
+      "total_steps": 1200,
+      "warmup_ftt": 0.44999999999999996,
+      "warmup_steps": 600,
+      "x49_comparison": {
+        "fields": {
+          "ci95_pct_ftt_blocks": {
+            "relative_difference": 0.0,
+            "x124": null,
+            "x49": null
+          },
+          "flow_through_steps": {
+            "relative_difference": 0.0,
+            "x124": 1333.3333333333335,
+            "x49": 1333.3333333333335
+          },
+          "half_mean_drift_pct": {
+            "relative_difference": 0.0,
+            "x124": 22.365572222092627,
+            "x49": 22.365572222092627
+          },
+          "n_complete_ftt_blocks": {
+            "relative_difference": 0.0,
+            "x124": 0,
+            "x49": 0
+          },
+          "n_post_warmup_samples": {
+            "relative_difference": 0.0,
+            "x124": 600,
+            "x49": 600
+          },
+          "post_warmup_mean": {
+            "relative_difference": 0.0,
+            "x124": 0.08798992992151564,
+            "x49": 0.08798992992151564
+          },
+          "stationary": {
+            "relative_difference": 0.0,
+            "x124": false,
+            "x49": false
+          },
+          "trend_pct": {
+            "relative_difference": 0.0,
+            "x124": 15.392834359669902,
+            "x49": 15.392834359669902
+          },
+          "warmup_ftt": {
+            "relative_difference": 0.0,
+            "x124": 0.44999999999999996,
+            "x49": 0.44999999999999996
+          },
+          "warmup_steps": {
+            "relative_difference": 0.0,
+            "x124": 600,
+            "x49": 600
+          },
+          "window_fraction": {
+            "relative_difference": 0.0,
+            "x124": 0.5,
+            "x49": 0.5
+          }
+        },
+        "max_relative_difference": 0.0,
+        "run_id": "S0-A1"
+      },
+      "x54_deduplication": "X54 synthetic cases are excluded; X59/X49 benchmark rows are the same four solver files.",
+      "x59": {
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_normal_approx": null,
+        "flow_through_steps": 1333.3333333333335,
+        "ftt_block_bounds": [],
+        "ftt_block_means": [],
+        "half_mean_drift_pct": 22.365572222092627,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "n_complete_ftt_blocks": 0,
+        "n_post_warmup_samples": 600,
+        "post_warmup_mean": 0.08798992992151564,
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "standard_error_pct": null,
+        "stationarity_verdict": "not_stationary",
+        "stationary": false,
+        "t_critical_975": null,
+        "trend_pct": 15.392834359669902,
+        "warmup_ftt": 0.44999999999999996,
+        "warmup_steps": 600,
+        "window_fraction": 0.5
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": true,
+      "evidence_status": "DENSE_INVALID_PHYSICAL",
+      "extension_plan": {
+        "additional_post_warmup_steps": 10667,
+        "additional_warmup_steps": 1467,
+        "existing_total_steps": 1200,
+        "existing_warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "min_additional_steps": 12134,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.00025,
+        "target_post_warmup_steps": 10667,
+        "target_sample_fraction": 0.7999850007499625,
+        "target_total_steps": 13334,
+        "target_warmup_ftt": 2.00025,
+        "target_warmup_steps": 2667
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "BENCHMARK_DENSE",
+      "flow_through_steps": 1333.3333333333335,
+      "n_samples_available": 1200,
+      "nonpositive_samples": 231,
+      "physical_valid": false,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/benchmark_meta/grid_shape/0",
+        "history": "/ct_time_series",
+        "lattice_speed": "/configuration/lattice_speed",
+        "total_steps": "/benchmark_meta/total_steps",
+        "warmup_steps": "/benchmark_meta/window_start_steps"
+      },
+      "run_unit_id": "S0-A3",
+      "sample_fraction": 0.5,
+      "sample_interval": 1,
+      "sample_steps": 600,
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.8999999999999999,
+      "total_steps": 1200,
+      "warmup_ftt": 0.44999999999999996,
+      "warmup_steps": 600,
+      "x49_comparison": {
+        "fields": {
+          "ci95_pct_ftt_blocks": {
+            "relative_difference": 0.0,
+            "x124": null,
+            "x49": null
+          },
+          "flow_through_steps": {
+            "relative_difference": 0.0,
+            "x124": 1333.3333333333335,
+            "x49": 1333.3333333333335
+          },
+          "half_mean_drift_pct": {
+            "relative_difference": 0.0,
+            "x124": 25.00690389063893,
+            "x49": 25.00690389063893
+          },
+          "n_complete_ftt_blocks": {
+            "relative_difference": 0.0,
+            "x124": 0,
+            "x49": 0
+          },
+          "n_post_warmup_samples": {
+            "relative_difference": 0.0,
+            "x124": 600,
+            "x49": 600
+          },
+          "post_warmup_mean": {
+            "relative_difference": 0.0,
+            "x124": 0.08563190567904623,
+            "x49": 0.08563190567904623
+          },
+          "stationary": {
+            "relative_difference": 0.0,
+            "x124": false,
+            "x49": false
+          },
+          "trend_pct": {
+            "relative_difference": 0.0,
+            "x124": 183.18300627338363,
+            "x49": 183.18300627338363
+          },
+          "warmup_ftt": {
+            "relative_difference": 0.0,
+            "x124": 0.44999999999999996,
+            "x49": 0.44999999999999996
+          },
+          "warmup_steps": {
+            "relative_difference": 0.0,
+            "x124": 600,
+            "x49": 600
+          },
+          "window_fraction": {
+            "relative_difference": 0.0,
+            "x124": 0.5,
+            "x49": 0.5
+          }
+        },
+        "max_relative_difference": 0.0,
+        "run_id": "S0-A3"
+      },
+      "x54_deduplication": "X54 synthetic cases are excluded; X59/X49 benchmark rows are the same four solver files.",
+      "x59": {
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_normal_approx": null,
+        "flow_through_steps": 1333.3333333333335,
+        "ftt_block_bounds": [],
+        "ftt_block_means": [],
+        "half_mean_drift_pct": 25.00690389063893,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "n_complete_ftt_blocks": 0,
+        "n_post_warmup_samples": 600,
+        "post_warmup_mean": 0.08563190567904623,
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "standard_error_pct": null,
+        "stationarity_verdict": "not_stationary",
+        "stationary": false,
+        "t_critical_975": null,
+        "trend_pct": 183.18300627338363,
+        "warmup_ftt": 0.44999999999999996,
+        "warmup_steps": 600,
+        "window_fraction": 0.5
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": true,
+      "evidence_status": "DENSE_INVALID_PHYSICAL",
+      "extension_plan": {
+        "additional_post_warmup_steps": 10667,
+        "additional_warmup_steps": 1467,
+        "existing_total_steps": 1200,
+        "existing_warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "min_additional_steps": 12134,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.00025,
+        "target_post_warmup_steps": 10667,
+        "target_sample_fraction": 0.7999850007499625,
+        "target_total_steps": 13334,
+        "target_warmup_ftt": 2.00025,
+        "target_warmup_steps": 2667
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "BENCHMARK_DENSE",
+      "flow_through_steps": 1333.3333333333335,
+      "n_samples_available": 1200,
+      "nonpositive_samples": 134,
+      "physical_valid": false,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/benchmark_meta/grid_shape/0",
+        "history": "/ct_time_series",
+        "lattice_speed": "/configuration/lattice_speed",
+        "total_steps": "/benchmark_meta/total_steps",
+        "warmup_steps": "/benchmark_meta/window_start_steps"
+      },
+      "run_unit_id": "S0-A5",
+      "sample_fraction": 0.5,
+      "sample_interval": 1,
+      "sample_steps": 600,
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.8999999999999999,
+      "total_steps": 1200,
+      "warmup_ftt": 0.44999999999999996,
+      "warmup_steps": 600,
+      "x49_comparison": {
+        "fields": {
+          "ci95_pct_ftt_blocks": {
+            "relative_difference": 0.0,
+            "x124": null,
+            "x49": null
+          },
+          "flow_through_steps": {
+            "relative_difference": 0.0,
+            "x124": 1333.3333333333335,
+            "x49": 1333.3333333333335
+          },
+          "half_mean_drift_pct": {
+            "relative_difference": 0.0,
+            "x124": 90.82258133524857,
+            "x49": 90.82258133524857
+          },
+          "n_complete_ftt_blocks": {
+            "relative_difference": 0.0,
+            "x124": 0,
+            "x49": 0
+          },
+          "n_post_warmup_samples": {
+            "relative_difference": 0.0,
+            "x124": 600,
+            "x49": 600
+          },
+          "post_warmup_mean": {
+            "relative_difference": 0.0,
+            "x124": 0.0657192001533202,
+            "x49": 0.0657192001533202
+          },
+          "stationary": {
+            "relative_difference": 0.0,
+            "x124": false,
+            "x49": false
+          },
+          "trend_pct": {
+            "relative_difference": 0.0,
+            "x124": 261.4326310056628,
+            "x49": 261.4326310056628
+          },
+          "warmup_ftt": {
+            "relative_difference": 0.0,
+            "x124": 0.44999999999999996,
+            "x49": 0.44999999999999996
+          },
+          "warmup_steps": {
+            "relative_difference": 0.0,
+            "x124": 600,
+            "x49": 600
+          },
+          "window_fraction": {
+            "relative_difference": 0.0,
+            "x124": 0.5,
+            "x49": 0.5
+          }
+        },
+        "max_relative_difference": 0.0,
+        "run_id": "S0-A5"
+      },
+      "x54_deduplication": "X54 synthetic cases are excluded; X59/X49 benchmark rows are the same four solver files.",
+      "x59": {
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_normal_approx": null,
+        "flow_through_steps": 1333.3333333333335,
+        "ftt_block_bounds": [],
+        "ftt_block_means": [],
+        "half_mean_drift_pct": 90.82258133524857,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "n_complete_ftt_blocks": 0,
+        "n_post_warmup_samples": 600,
+        "post_warmup_mean": 0.0657192001533202,
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "standard_error_pct": null,
+        "stationarity_verdict": "not_stationary",
+        "stationary": false,
+        "t_critical_975": null,
+        "trend_pct": 261.4326310056628,
+        "warmup_ftt": 0.44999999999999996,
+        "warmup_steps": 600,
+        "window_fraction": 0.5
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": true,
+      "evidence_status": "DENSE_DIAGNOSTIC_NON_ANCHOR",
+      "extension_plan": {
+        "additional_post_warmup_steps": 9600,
+        "additional_warmup_steps": 2360,
+        "existing_total_steps": 40,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1200.0,
+        "min_additional_steps": 11960,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 9600,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 12000,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 2400
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "X48_MICRO_DENSE",
+      "flow_through_steps": 1200.0,
+      "n_samples_available": 40,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/cases/<name>/inputs/sres/grid/2",
+        "history": "/cases/<name>/coefficients/ct_series",
+        "lattice_speed": "/cases/<name>/inputs/sres/u_in",
+        "total_steps": "/cases/<name>/inputs/sres/steps",
+        "warmup_steps": "/cases/<name>/inputs/sres/warm"
+      },
+      "run_unit_id": "x48:L12_uniform",
+      "sample_fraction": 1.0,
+      "sample_interval": 1,
+      "sample_steps": 40,
+      "source_path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.03333333333333333,
+      "total_steps": 40,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x59": {
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_normal_approx": null,
+        "flow_through_steps": 1200.0,
+        "ftt_block_bounds": [],
+        "ftt_block_means": [],
+        "half_mean_drift_pct": 102.17190738177038,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "n_complete_ftt_blocks": 0,
+        "n_post_warmup_samples": 40,
+        "post_warmup_mean": 10.389912200901968,
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "standard_error_pct": null,
+        "stationarity_verdict": "not_stationary",
+        "stationary": false,
+        "t_critical_975": null,
+        "trend_pct": 23.90928486548935,
+        "warmup_ftt": 0.0,
+        "warmup_steps": 0,
+        "window_fraction": 1.0
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": true,
+      "evidence_status": "DENSE_DIAGNOSTIC_NON_ANCHOR",
+      "extension_plan": {
+        "additional_post_warmup_steps": 9600,
+        "additional_warmup_steps": 2360,
+        "existing_total_steps": 40,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1200.0,
+        "min_additional_steps": 11960,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 9600,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 12000,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 2400
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "X48_MICRO_DENSE",
+      "flow_through_steps": 1200.0,
+      "n_samples_available": 40,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/cases/<name>/inputs/sres/grid/2",
+        "history": "/cases/<name>/coefficients/ct_series",
+        "lattice_speed": "/cases/<name>/inputs/sres/u_in",
+        "total_steps": "/cases/<name>/inputs/sres/steps",
+        "warmup_steps": "/cases/<name>/inputs/sres/warm"
+      },
+      "run_unit_id": "x48:L12_rest",
+      "sample_fraction": 1.0,
+      "sample_interval": 1,
+      "sample_steps": 40,
+      "source_path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.03333333333333333,
+      "total_steps": 40,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x59": {
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_normal_approx": null,
+        "flow_through_steps": 1200.0,
+        "ftt_block_bounds": [],
+        "ftt_block_means": [],
+        "half_mean_drift_pct": 95.88793330100897,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "n_complete_ftt_blocks": 0,
+        "n_post_warmup_samples": 40,
+        "post_warmup_mean": 9.650183651805182,
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "standard_error_pct": null,
+        "stationarity_verdict": "not_stationary",
+        "stationary": false,
+        "t_critical_975": null,
+        "trend_pct": 24.598999602628368,
+        "warmup_ftt": 0.0,
+        "warmup_steps": 0,
+        "window_fraction": 1.0
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": true,
+      "evidence_status": "DENSE_DIAGNOSTIC_NON_ANCHOR",
+      "extension_plan": {
+        "additional_post_warmup_steps": 16000,
+        "additional_warmup_steps": 3960,
+        "existing_total_steps": 40,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 2000.0,
+        "min_additional_steps": 19960,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 16000,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 20000,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 4000
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "X48_MICRO_DENSE",
+      "flow_through_steps": 2000.0,
+      "n_samples_available": 40,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/cases/<name>/inputs/sres/grid/2",
+        "history": "/cases/<name>/coefficients/ct_series",
+        "lattice_speed": "/cases/<name>/inputs/sres/u_in",
+        "total_steps": "/cases/<name>/inputs/sres/steps",
+        "warmup_steps": "/cases/<name>/inputs/sres/warm"
+      },
+      "run_unit_id": "x48:L20_uniform",
+      "sample_fraction": 1.0,
+      "sample_interval": 1,
+      "sample_steps": 40,
+      "source_path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.02,
+      "total_steps": 40,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x59": {
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_normal_approx": null,
+        "flow_through_steps": 2000.0,
+        "ftt_block_bounds": [],
+        "ftt_block_means": [],
+        "half_mean_drift_pct": 114.92636128371751,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "n_complete_ftt_blocks": 0,
+        "n_post_warmup_samples": 40,
+        "post_warmup_mean": 6.814035688529634,
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "standard_error_pct": null,
+        "stationarity_verdict": "not_stationary",
+        "stationary": false,
+        "t_critical_975": null,
+        "trend_pct": 23.843591871226007,
+        "warmup_ftt": 0.0,
+        "warmup_steps": 0,
+        "window_fraction": 1.0
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": true,
+      "evidence_status": "DENSE_DIAGNOSTIC_NON_ANCHOR",
+      "extension_plan": {
+        "additional_post_warmup_steps": 16000,
+        "additional_warmup_steps": 3960,
+        "existing_total_steps": 40,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 2000.0,
+        "min_additional_steps": 19960,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 16000,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 20000,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 4000
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "X48_MICRO_DENSE",
+      "flow_through_steps": 2000.0,
+      "n_samples_available": 40,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/cases/<name>/inputs/sres/grid/2",
+        "history": "/cases/<name>/coefficients/ct_series",
+        "lattice_speed": "/cases/<name>/inputs/sres/u_in",
+        "total_steps": "/cases/<name>/inputs/sres/steps",
+        "warmup_steps": "/cases/<name>/inputs/sres/warm"
+      },
+      "run_unit_id": "x48:L20_rest",
+      "sample_fraction": 1.0,
+      "sample_interval": 1,
+      "sample_steps": 40,
+      "source_path": "docs/suboff_accuracy/X48_fast_force_ct.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.02,
+      "total_steps": 40,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x59": {
+        "ci95_pct_ftt_blocks": null,
+        "ci95_pct_normal_approx": null,
+        "flow_through_steps": 2000.0,
+        "ftt_block_bounds": [],
+        "ftt_block_means": [],
+        "half_mean_drift_pct": 105.66297006682524,
+        "item2_split_half_le_2pct_and_trend_le_1pct": false,
+        "item3_ci95_ftt_le_1pct": false,
+        "n_complete_ftt_blocks": 0,
+        "n_post_warmup_samples": 40,
+        "post_warmup_mean": 6.057019761718037,
+        "precondition_warmup_ge_2ftt": false,
+        "precondition_window_ge_20pct": true,
+        "reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "standard_error_pct": null,
+        "stationarity_verdict": "not_stationary",
+        "stationary": false,
+        "t_critical_975": null,
+        "trend_pct": 26.14308154197088,
+        "warmup_ftt": 0.0,
+        "warmup_steps": 0,
+        "window_fraction": 1.0
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 15360,
+        "additional_warmup_steps": 3540,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1920.0,
+        "min_additional_steps": 18900,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 15360,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 19200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 3840
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1920.0,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:matched_re120_u0.050",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.15625,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1920.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 6720.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.044642857142857144,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 12800,
+        "additional_warmup_steps": 2900,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1600.0,
+        "min_additional_steps": 15700,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 12800,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 16000,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 3200
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1600.0,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:matched_re120_u0.060",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.1875,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1600.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 5600.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.05357142857142857,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 10972,
+        "additional_warmup_steps": 2443,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1371.4285714285713,
+        "min_additional_steps": 13415,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.000416666666668,
+        "target_post_warmup_steps": 10972,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 13715,
+        "target_warmup_ftt": 2.000104166666667,
+        "target_warmup_steps": 2743
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1371.4285714285713,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:matched_re120_u0.070",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.21875000000000003,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1371.4285714285713,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.4999999999999996,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 4799.999999999999,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.06250000000000001,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 15360,
+        "additional_warmup_steps": 3540,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1920.0,
+        "min_additional_steps": 18900,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 15360,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 19200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 3840
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1920.0,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:matched_u_0.050",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.15625,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1920.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 6720.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.044642857142857144,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 11816,
+        "additional_warmup_steps": 2654,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1476.923076923077,
+        "min_additional_steps": 14470,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.000416666666666,
+        "target_post_warmup_steps": 11816,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 14770,
+        "target_warmup_ftt": 2.0001041666666666,
+        "target_warmup_steps": 2954
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1476.923076923077,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:matched_u_0.065",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.203125,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1476.923076923077,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.4999999999999996,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 5169.230769230769,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.05803571428571429,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 9600,
+        "additional_warmup_steps": 2100,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1200.0,
+        "min_additional_steps": 11700,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 9600,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 12000,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 2400
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1200.0,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:matched_u_0.080",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.25,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1200.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 4200.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.07142857142857142,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 15360,
+        "additional_warmup_steps": 3540,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1920.0,
+        "min_additional_steps": 18900,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 15360,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 19200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 3840
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1920.0,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:replay_tau_0.50036",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.15625,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1920.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 6720.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.044642857142857144,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 15360,
+        "additional_warmup_steps": 3540,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1920.0,
+        "min_additional_steps": 18900,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 15360,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 19200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 3840
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1920.0,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:replay_tau_1.00000",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.15625,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1920.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 6720.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.044642857142857144,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 15360,
+        "additional_warmup_steps": 3540,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1920.0,
+        "min_additional_steps": 18900,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 15360,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 19200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 3840
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1920.0,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:replay_tau_1.50000",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.15625,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1920.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 6720.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.044642857142857144,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 15360,
+        "additional_warmup_steps": 3540,
+        "existing_total_steps": 300,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1920.0,
+        "min_additional_steps": 18900,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 15360,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 19200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 3840
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_ARM",
+      "flow_through_steps": 1920.0,
+      "n_samples_available": 3,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_arm:replay_tau_4.00000",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 300,
+      "sample_steps_available": [
+        100,
+        200,
+        300
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.15625,
+      "total_steps": 300,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1920.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 6720.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.6666666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.6666666666666666,
+            "total_flow_passes": 0.044642857142857144,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 20480,
+        "additional_warmup_steps": 3920,
+        "existing_total_steps": 1200,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 2560.0,
+        "min_additional_steps": 24400,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 20480,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 25600,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 5120
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_RESLADDER",
+      "flow_through_steps": 2560.0,
+      "n_samples_available": 12,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_resladder:L128",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 1200,
+      "sample_steps_available": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1200
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.46875,
+      "total_steps": 1200,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 2560.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 8960.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.9166666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.9166666666666666,
+            "total_flow_passes": 0.13392857142857142,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 25600,
+        "additional_warmup_steps": 5200,
+        "existing_total_steps": 1200,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 3200.0,
+        "min_additional_steps": 30800,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 25600,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 32000,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 6400
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_RESLADDER",
+      "flow_through_steps": 3200.0,
+      "n_samples_available": 12,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_resladder:L160",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 1200,
+      "sample_steps_available": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1200
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.375,
+      "total_steps": 1200,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 3200.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 11200.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.9166666666666666
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.9166666666666666,
+            "total_flow_passes": 0.10714285714285714,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 10240,
+        "additional_warmup_steps": 2360,
+        "existing_total_steps": 200,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1280.0,
+        "min_additional_steps": 12600,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 10240,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 12800,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 2560
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_RESLADDER",
+      "flow_through_steps": 1280.0,
+      "n_samples_available": 2,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_resladder:L64",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 200,
+      "sample_steps_available": [
+        100,
+        200
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.15625,
+      "total_steps": 200,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1280.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 4480.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.5
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.5,
+            "total_flow_passes": 0.044642857142857144,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SPARSE_CT_HISTORY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 15360,
+        "additional_warmup_steps": 3040,
+        "existing_total_steps": 800,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 1920.0,
+        "min_additional_steps": 18400,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 15360,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 19200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 3840
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "AMR_RESLADDER",
+      "flow_through_steps": 1920.0,
+      "n_samples_available": 8,
+      "nonpositive_samples": 0,
+      "physical_valid": true,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/setup/grid_coarse/2",
+        "history": "anchor_samples.jsonl",
+        "lattice_speed": "/arm_definition/u_lb",
+        "reported_flow_passes": "/flow_passes",
+        "total_steps": "/steps_completed"
+      },
+      "run_unit_id": "amr_resladder:L96",
+      "sample_fraction": 1.0,
+      "sample_interval": 100,
+      "sample_steps": 800,
+      "sample_steps_available": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "source_path": "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json",
+      "stationarity_status": "WITHHELD_NON_DENSE",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.4166666666666667,
+      "total_steps": 800,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 1920.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 reused /flow_passes, whose denominator is 6*hull_length rather than the actual streamwise grid length.",
+        "reported_over_correct_ratio": 3.5,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 6720.0,
+        "x116_status": {
+          "checked_metrics": {
+            "sample_fraction": 0.875
+          },
+          "failed_checks": [
+            "total_flow_passes<2.0"
+          ],
+          "metrics": {
+            "ci95_pct": null,
+            "half_mean_drift_pct": null,
+            "linear_trend_pct": null,
+            "sample_fraction": 0.875,
+            "total_flow_passes": 0.11904761904761904,
+            "warmup_flow_through": null
+          },
+          "missing_checks": [
+            "warmup_flow_through",
+            "half_mean_drift_pct",
+            "linear_trend_pct",
+            "ci95_pct"
+          ],
+          "note": "Total flow passes below two already falsify the warm-up requirement; other protocol diagnostics are absent.",
+          "provenance": {
+            "ci95_pct": {
+              "missing": "source does not store the protocol block CI95 diagnostic"
+            },
+            "half_mean_drift_pct": {
+              "missing": "source drift is for ct_bgsub/D_QW, not the protocol ct split-half"
+            },
+            "linear_trend_pct": {
+              "missing": "source does not store the protocol trend diagnostic"
+            },
+            "sample_fraction": {
+              "derived_from": [
+                "/window/steps",
+                "/steps_completed"
+              ]
+            },
+            "total_flow_passes": {
+              "pointer": "/flow_passes"
+            },
+            "warmup_flow_through": {
+              "missing": "source stores total flow passes, not post-warmup flow passes"
+            }
+          },
+          "status": "未定常",
+          "thresholds": {
+            "max_ci95_pct": 1.0,
+            "max_half_mean_drift_pct": 2.0,
+            "max_linear_trend_pct": 1.0,
+            "min_sample_fraction": 0.2,
+            "min_warmup_flow_through": 2.0
+          }
+        },
+        "x116_warmup_ftt": null,
+        "x124_status": "WITHHELD_NON_DENSE"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SUMMARY_ONLY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 209088,
+        "additional_warmup_steps": 40272,
+        "existing_total_steps": 12000,
+        "existing_warmup_steps": 2000,
+        "flow_through_steps": 26136.0,
+        "min_additional_steps": 249360,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 209088,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 261360,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 52272
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "RE1000_BARE",
+      "flow_through_steps": 26136.0,
+      "n_samples_available": 0,
+      "nonpositive_samples": null,
+      "physical_valid": null,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/primary_config/domain_lu/0",
+        "lattice_speed": "U_PHYS * L_cells / SUBOFF_LENGTH_M from run.py",
+        "sample_steps": "/primary_config/window_steps",
+        "total_steps": "/primary_config/n_steps"
+      },
+      "run_unit_id": "re1000:L80:mix50",
+      "sample_fraction": 0.8333333333333334,
+      "sample_interval": 10,
+      "sample_steps": 10000,
+      "source_path": "benchmarks/verified/suboff_re1000/result.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.4591368227731864,
+      "total_steps": 12000,
+      "warmup_ftt": 0.07652280379553107,
+      "warmup_steps": 2000,
+      "x116_comparison": {
+        "correct_flow_through_steps": 26136.0,
+        "correct_warmup_ftt": 0.07652280379553107,
+        "note": "X116 withheld the row although u_lb is exactly derivable from run.py constants and L_cells.",
+        "reported_over_correct_ratio": null,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": null,
+        "x116_status": "WITHHELD",
+        "x116_warmup_ftt": null,
+        "x124_status": "未定常"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SUMMARY_ONLY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 107520,
+        "additional_warmup_steps": 10080,
+        "existing_total_steps": 16800,
+        "existing_warmup_steps": 6800,
+        "flow_through_steps": 13440.0,
+        "min_additional_steps": 117600,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 107520,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 134400,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 26880
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "SAIL_E2_ARCHIVE",
+      "flow_through_steps": 13440.0,
+      "n_samples_available": 0,
+      "nonpositive_samples": null,
+      "physical_valid": null,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/configuration/ladder/L112/domain/0",
+        "lattice_speed": "/configuration/lattice_collision",
+        "sample_steps": "/e2_standard_verdict_PASS/tiers/L112/window_samples * force_sample_interval",
+        "total_steps": "/configuration/ladder/L112/steps"
+      },
+      "run_unit_id": "sail_e2:L112:mix50",
+      "sample_fraction": 0.5952380952380952,
+      "sample_interval": 10,
+      "sample_steps": 10000,
+      "source_path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 1.25,
+      "total_steps": 16800,
+      "warmup_ftt": 0.5059523809523809,
+      "warmup_steps": 6800,
+      "x116_comparison": {
+        "correct_flow_through_steps": 13440.0,
+        "correct_warmup_ftt": 0.5059523809523809,
+        "note": "X116 divided by hull length L; the protocol requires the streamwise domain length 6L.",
+        "reported_over_correct_ratio": 0.16666666666666666,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 2240.0,
+        "x116_status": "WITHHELD",
+        "x116_warmup_ftt": 3.0357142857142856,
+        "x124_status": "未定常"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SUMMARY_ONLY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 122880,
+        "additional_warmup_steps": 11520,
+        "existing_total_steps": 19200,
+        "existing_warmup_steps": 9200,
+        "flow_through_steps": 15360.0,
+        "min_additional_steps": 134400,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 122880,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 153600,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 30720
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "SAIL_E2_ARCHIVE",
+      "flow_through_steps": 15360.0,
+      "n_samples_available": 0,
+      "nonpositive_samples": null,
+      "physical_valid": null,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/configuration/ladder/L128/domain/0",
+        "lattice_speed": "/configuration/lattice_collision",
+        "sample_steps": "/e2_standard_verdict_PASS/tiers/L128/window_samples * force_sample_interval",
+        "total_steps": "/configuration/ladder/L128/steps"
+      },
+      "run_unit_id": "sail_e2:L128:mix50",
+      "sample_fraction": 0.5208333333333334,
+      "sample_interval": 10,
+      "sample_steps": 10000,
+      "source_path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 1.25,
+      "total_steps": 19200,
+      "warmup_ftt": 0.5989583333333334,
+      "warmup_steps": 9200,
+      "x116_comparison": {
+        "correct_flow_through_steps": 15360.0,
+        "correct_warmup_ftt": 0.5989583333333334,
+        "note": "X116 divided by hull length L; the protocol requires the streamwise domain length 6L.",
+        "reported_over_correct_ratio": 0.16666666666666666,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 2560.0,
+        "x116_status": "WITHHELD",
+        "x116_warmup_ftt": 3.59375,
+        "x124_status": "未定常"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SUMMARY_ONLY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 92160,
+        "additional_warmup_steps": 8640,
+        "existing_total_steps": 14400,
+        "existing_warmup_steps": 4400,
+        "flow_through_steps": 11520.0,
+        "min_additional_steps": 100800,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 92160,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 115200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 23040
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "SAIL_E2_ARCHIVE",
+      "flow_through_steps": 11520.0,
+      "n_samples_available": 0,
+      "nonpositive_samples": null,
+      "physical_valid": null,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/configuration/ladder/L96/domain/0",
+        "lattice_speed": "/configuration/lattice_collision",
+        "sample_steps": "/e2_standard_verdict_PASS/tiers/L96/window_samples * force_sample_interval",
+        "total_steps": "/configuration/ladder/L96/steps"
+      },
+      "run_unit_id": "sail_e2:L96:mix50",
+      "sample_fraction": 0.6944444444444444,
+      "sample_interval": 10,
+      "sample_steps": 10000,
+      "source_path": "benchmarks/anchors/evidence/suboff_w30/inputs/result.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 1.25,
+      "total_steps": 14400,
+      "warmup_ftt": 0.3819444444444444,
+      "warmup_steps": 4400,
+      "x116_comparison": {
+        "correct_flow_through_steps": 11520.0,
+        "correct_warmup_ftt": 0.3819444444444444,
+        "note": "X116 divided by hull length L; the protocol requires the streamwise domain length 6L.",
+        "reported_over_correct_ratio": 0.16666666666666666,
+        "status_changed": true,
+        "x116_reported_flow_through_steps": 1920.0,
+        "x116_status": "WITHHELD",
+        "x116_warmup_ftt": 2.2916666666666665,
+        "x124_status": "未定常"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SUMMARY_ONLY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 2560,
+        "additional_warmup_steps": 440,
+        "existing_total_steps": 200,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 320.0,
+        "min_additional_steps": 3000,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 2560,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 3200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 640
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "TAU_LADDER_L16",
+      "flow_through_steps": 320.0,
+      "n_samples_available": 0,
+      "nonpositive_samples": null,
+      "physical_valid": null,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/domain_lu",
+        "lattice_speed": "/u_lb_actual",
+        "total_steps": "/n_steps_done"
+      },
+      "run_unit_id": "tau_ladder_L16:C",
+      "sample_fraction": 1.0,
+      "sample_interval": null,
+      "sample_steps": 200,
+      "source_path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_C/result_L16.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.625,
+      "total_steps": 200,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 320.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 already used domain_lu/u_lb_actual for this family.",
+        "reported_over_correct_ratio": 1.0,
+        "status_changed": false,
+        "x116_reported_flow_through_steps": 320.0,
+        "x116_status": "未定常",
+        "x116_warmup_ftt": null,
+        "x124_status": "未定常"
+      }
+    },
+    {
+      "ct_evidence_eligible": false,
+      "dense_history": false,
+      "evidence_status": "SUMMARY_ONLY",
+      "extension_plan": {
+        "additional_post_warmup_steps": 2560,
+        "additional_warmup_steps": 440,
+        "existing_total_steps": 200,
+        "existing_warmup_steps": 0,
+        "flow_through_steps": 320.0,
+        "min_additional_steps": 3000,
+        "reusable_post_warmup_steps_if_dense": 0,
+        "statistical_success_guaranteed": false,
+        "target_complete_ftt_blocks": 8.0,
+        "target_post_warmup_steps": 2560,
+        "target_sample_fraction": 0.8,
+        "target_total_steps": 3200,
+        "target_warmup_ftt": 2.0,
+        "target_warmup_steps": 640
+      },
+      "failed_structural_checks": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks",
+        "total_flow_passes_lt_10"
+      ],
+      "family": "TAU_LADDER_L16",
+      "flow_through_steps": 320.0,
+      "n_samples_available": 0,
+      "nonpositive_samples": null,
+      "physical_valid": null,
+      "potential_complete_ftt_blocks": 0,
+      "provenance": {
+        "domain_length_lu": "/domain_lu",
+        "lattice_speed": "/u_lb_actual",
+        "total_steps": "/n_steps_done"
+      },
+      "run_unit_id": "tau_ladder_L16:E",
+      "sample_fraction": 1.0,
+      "sample_interval": null,
+      "sample_steps": 200,
+      "source_path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_E/result_L16.json",
+      "stationarity_status": "未定常",
+      "structural_preconditions_met": false,
+      "total_flow_passes": 0.625,
+      "total_steps": 200,
+      "warmup_ftt": 0.0,
+      "warmup_steps": 0,
+      "x116_comparison": {
+        "correct_flow_through_steps": 320.0,
+        "correct_warmup_ftt": 0.0,
+        "note": "X116 already used domain_lu/u_lb_actual for this family.",
+        "reported_over_correct_ratio": 1.0,
+        "status_changed": false,
+        "x116_reported_flow_through_steps": 320.0,
+        "x116_status": "未定常",
+        "x116_warmup_ftt": null,
+        "x124_status": "未定常"
+      }
+    }
+  ],
+  "schema": "suboff-accuracy-x124-archive-stationarity-extension/v1",
+  "scope": {
+    "extension_meaning": "structural lower bound only; future drift/trend/CI are not predicted",
+    "flow_through_definition": "streamwise computational-domain length / lattice speed",
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "stationarity_gate": "X59 exact complete-FTT Student-t gate"
+  },
+  "source_files": {
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "benchmarks/anchors/evidence/suboff_w30/inputs/result.json": "8a8cf4b96934d57d72d37a442fc4771d62e3bb550ffb1cea07e44939a6f155ef",
+    "benchmarks/verified/suboff_re1000/result.json": "e8fbd2bef96eb55c49afe72566a3b2998df1fb8e0d6872e5cbaf76ae9da202c6",
+    "benchmarks/verified/suboff_re1000/run.py": "7a64b6485fd35906a996b5cfa933f180962fd77da138882312c4cb48864c7503",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/anchor_samples.jsonl": "a6f01bc5e8d4b218b38a5377ca07f3b734f2d179c27925c741ef1d90f5c6a961",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/anchor_samples.jsonl": "d886ab7599d6720e7cf64554c20fc02a9fef95421a2c071823f6a3f89cf979cc",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/anchor_samples.jsonl": "0f7191286d7ec87754b10270bfef8929fd25277593a9e0c6a394d75091c8b877",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/anchor_samples.jsonl": "a9416fa01265c39f30f93a492dbc217a0230ae7089cd576d4f1cbca12274906b",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/anchor_samples.jsonl": "bbd51f9985384a02b03c9e6493c31185425692f12cccee59f10619ea98c318cd",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/anchor_samples.jsonl": "9f6144e304fe63fd617edaffbdef3b62df8707bf7100edb5a09eb08ca3e8c160",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/anchor_samples.jsonl": "d2ff1b8da981503cb211ead22fd7b7f5c262245a6b99d3a977908fe0c8036720",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/anchor_samples.jsonl": "4430fa25e14d04a1b1b090924e3e93a5dcb39776dfe2c54b7599325ba5181eb6",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/anchor_samples.jsonl": "ef5abbe65f312fedcae299de844e839ed3ea7481fb4f0b5f5b38db6bac15aa09",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/anchor_samples.jsonl": "72281590ae0042bffb795a0d21dc3349b3976a029cbb6c5f9c8e53f81d30ef1f",
+    "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/anchor_samples.jsonl": "edcfd3147624569a98d18e3bb033e2b7d11f038e7c0697bb9e15e6e6f4165771",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L128/result.json": "a78ca1724cd6711a4835310ec03dea13038b42c809fd190f3b2ef9fd781d0f76",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/anchor_samples.jsonl": "6c123a22472f515184f2551afeed5d51472440f5c002949890468572dc668ea8",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L160/result.json": "2455b6f0b85fbed48896076885afefb8e3ea617e3c2da2580ef485e077833f03",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/anchor_samples.jsonl": "4305b3268da9da3e322051e89ea6060a25d767962db04f90016d50596ab9543d",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L64/result.json": "7397d8413c3ac55cad28b87da126eb270f36632a29d4bf27a779739573b68162",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/anchor_samples.jsonl": "985b748cb0510f6bd0241dad9a41efa4b16ea92a83cd10639df232b39c3b1d6c",
+    "benchmarks/verified/suboff_sail_resistance/amr_resladder_arms/L96/result.json": "6f6556619c7e725e4634f54517f2540921f4560f38192b704829cd8a3ac4415e",
+    "benchmarks/verified/suboff_sail_resistance/run_amr_negative_drag_repro.py": "c05099b2d23093ea6107d8403752b12e0e531ec60f2ebcbb6047827b4989910b",
+    "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_C/result_L16.json": "41b4d32ee13f7ca32618a9a11af09ba3f65b47114b83b5002673ab4bd9577236",
+    "benchmarks/verified/suboff_sail_resistance/tau_ladder_cpu_staging/tau_E/result_L16.json": "243e04830c684c43da838f76ebc510c266d92fe10629d2ae83bacd475624492c",
+    "docs/suboff_accuracy/X116_omitted_result_closure.json": "9504d0f87137c84b3941b89231684c6484bb761f70e6a0565483e1d9e8e8f6eb",
+    "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+    "docs/suboff_accuracy/X49_stationarity_aware_results.json": "d086493e3136a0c1e103c08486503cef03cff68f9484f07bd886ac76d29ecbc0",
+    "docs/suboff_accuracy/X54_stationarity_adversarial.json": "fc8d610c9d0b490da4005929d8603072644d9688139b29fa9d1100f185cb9f6d",
+    "tools/suboff_accuracy/x116_omitted_results.py": "3b1ef46767f355682b91a386427e97dcf0896695866170f16500cd0897551090",
+    "tools/suboff_accuracy/x59_stationarity_gate.py": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+  },
+  "summary": {
+    "max_additional_steps": 249360,
+    "max_x49_relative_difference": 0.0,
+    "min_additional_steps": 3000,
+    "n_amr_ftt_corrections": 14,
+    "n_benchmark_histories_with_nonpositive_ct": 4,
+    "n_ct_evidence_eligible": 0,
+    "n_dense_histories": 8,
+    "n_real_archive_pointers": 28,
+    "n_sail_ftt_corrections": 3,
+    "n_sparse_histories": 14,
+    "n_stationary": 0,
+    "n_structural_preconditions_failed": 28,
+    "n_summary_only_records": 6,
+    "n_synthetic_X54_cases_excluded": 13,
+    "n_unique_run_units": 28,
+    "n_withheld_non_dense": 14,
+    "n_x116_status_corrections": 4
+  }
+}

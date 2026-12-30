@@ -1,0 +1,75 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "future stationarity after extension",
+    "independent human review"
+  ],
+  "disposition": "tool checks passed; independent review pending",
+  "generated_utc": "2026-12-30T00:20:30.989530+00:00",
+  "independence_limitations": [
+    "The audit reuses the frozen X59 gate implementation and independently derives all domain-length FTT inputs.",
+    "No flow-solver step or remote computation was executed.",
+    "Extension counts are structural lower bounds and do not predict future stationarity."
+  ],
+  "independent_recomputation": {
+    "all_28_extension_counts_equal_ceil_10ftt_minus_existing": true,
+    "amr_reported_ftt_over_correct": 3.5,
+    "benchmark_nonpositive_counts": {
+      "S0-A1": 260,
+      "S0-A1-G0": 300,
+      "S0-A3": 231,
+      "S0-A5": 134
+    },
+    "re1000_flow_through_steps": 26136.0,
+    "sail_warmup_ftt_over_correct": 6.0,
+    "x116_ftt_rows_recomputed": 20
+  },
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x124_test_archive_stationarity_extension.py",
+    "duration_s": 0.42,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 39,
+    "skipped": 0,
+    "warning": "third-party pytest plugin deprecation warning; no test failure",
+    "warnings": 1
+  },
+  "schema": "suboff-accuracy-x124-verification/v1",
+  "site_gate": {
+    "invocation": "site_gate.scan_strict(file_text)",
+    "results": {
+      "docs/suboff_accuracy/X124_archive_stationarity_extension.json": [],
+      "docs/suboff_accuracy/X124_archive_stationarity_extension.md": [],
+      "docs/suboff_accuracy/X124_verification.json": [],
+      "tools/suboff_accuracy/x124_archive_stationarity_extension.py": [],
+      "tools/suboff_accuracy/x124_test_archive_stationarity_extension.py": []
+    }
+  },
+  "summary": {
+    "max_additional_steps": 249360,
+    "max_x49_relative_difference": 0.0,
+    "min_additional_steps": 3000,
+    "n_amr_ftt_corrections": 14,
+    "n_benchmark_histories_with_nonpositive_ct": 4,
+    "n_ct_evidence_eligible": 0,
+    "n_dense_histories": 8,
+    "n_real_archive_pointers": 28,
+    "n_sail_ftt_corrections": 3,
+    "n_sparse_histories": 14,
+    "n_stationary": 0,
+    "n_structural_preconditions_failed": 28,
+    "n_summary_only_records": 6,
+    "n_synthetic_X54_cases_excluded": 13,
+    "n_unique_run_units": 28,
+    "n_withheld_non_dense": 14,
+    "n_x116_status_corrections": 4
+  },
+  "tool_check": {
+    "command": "python3 tools/suboff_accuracy/x124_archive_stationarity_extension.py --check",
+    "exit_code": 0,
+    "json_match": true,
+    "markdown_match": true
+  }
+}
