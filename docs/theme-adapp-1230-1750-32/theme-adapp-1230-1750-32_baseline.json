@@ -1,0 +1,1083 @@
+{
+  "schema": "suboff-ad-geometry-multiplier-contract-v1",
+  "task_key": "theme-adapp-1230-1750-32",
+  "invalid_cases": [
+    {
+      "name": "r_over_l_zero",
+      "constructor": "config",
+      "mults": {
+        "r_over_l": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_zero",
+      "constructor": "geometry",
+      "mults": {
+        "r_over_l": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_negative",
+      "constructor": "config",
+      "mults": {
+        "r_over_l": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_negative",
+      "constructor": "geometry",
+      "mults": {
+        "r_over_l": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_nan",
+      "constructor": "config",
+      "mults": {
+        "r_over_l": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_nan",
+      "constructor": "geometry",
+      "mults": {
+        "r_over_l": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_pos_inf",
+      "constructor": "config",
+      "mults": {
+        "r_over_l": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_pos_inf",
+      "constructor": "geometry",
+      "mults": {
+        "r_over_l": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_neg_inf",
+      "constructor": "config",
+      "mults": {
+        "r_over_l": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_neg_inf",
+      "constructor": "geometry",
+      "mults": {
+        "r_over_l": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_bool",
+      "constructor": "config",
+      "mults": {
+        "r_over_l": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "r_over_l_bool",
+      "constructor": "geometry",
+      "mults": {
+        "r_over_l": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_zero",
+      "constructor": "config",
+      "mults": {
+        "sail_scale": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_zero",
+      "constructor": "geometry",
+      "mults": {
+        "sail_scale": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_negative",
+      "constructor": "config",
+      "mults": {
+        "sail_scale": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_negative",
+      "constructor": "geometry",
+      "mults": {
+        "sail_scale": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_nan",
+      "constructor": "config",
+      "mults": {
+        "sail_scale": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_nan",
+      "constructor": "geometry",
+      "mults": {
+        "sail_scale": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_pos_inf",
+      "constructor": "config",
+      "mults": {
+        "sail_scale": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_pos_inf",
+      "constructor": "geometry",
+      "mults": {
+        "sail_scale": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_neg_inf",
+      "constructor": "config",
+      "mults": {
+        "sail_scale": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_neg_inf",
+      "constructor": "geometry",
+      "mults": {
+        "sail_scale": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_bool",
+      "constructor": "config",
+      "mults": {
+        "sail_scale": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_scale_bool",
+      "constructor": "geometry",
+      "mults": {
+        "sail_scale": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_zero",
+      "constructor": "config",
+      "mults": {
+        "fin_scale": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_zero",
+      "constructor": "geometry",
+      "mults": {
+        "fin_scale": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_negative",
+      "constructor": "config",
+      "mults": {
+        "fin_scale": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_negative",
+      "constructor": "geometry",
+      "mults": {
+        "fin_scale": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_nan",
+      "constructor": "config",
+      "mults": {
+        "fin_scale": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_nan",
+      "constructor": "geometry",
+      "mults": {
+        "fin_scale": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_pos_inf",
+      "constructor": "config",
+      "mults": {
+        "fin_scale": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_pos_inf",
+      "constructor": "geometry",
+      "mults": {
+        "fin_scale": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_neg_inf",
+      "constructor": "config",
+      "mults": {
+        "fin_scale": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_neg_inf",
+      "constructor": "geometry",
+      "mults": {
+        "fin_scale": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_bool",
+      "constructor": "config",
+      "mults": {
+        "fin_scale": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "fin_scale_bool",
+      "constructor": "geometry",
+      "mults": {
+        "fin_scale": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_zero",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_zero",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_negative",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_negative",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_nan",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_nan",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_pos_inf",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_pos_inf",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_neg_inf",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_neg_inf",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_bool",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_mult_bool",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_zero",
+      "constructor": "config",
+      "mults": {
+        "nose_len_mult": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_zero",
+      "constructor": "geometry",
+      "mults": {
+        "nose_len_mult": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_negative",
+      "constructor": "config",
+      "mults": {
+        "nose_len_mult": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_negative",
+      "constructor": "geometry",
+      "mults": {
+        "nose_len_mult": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_nan",
+      "constructor": "config",
+      "mults": {
+        "nose_len_mult": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_nan",
+      "constructor": "geometry",
+      "mults": {
+        "nose_len_mult": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_pos_inf",
+      "constructor": "config",
+      "mults": {
+        "nose_len_mult": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_pos_inf",
+      "constructor": "geometry",
+      "mults": {
+        "nose_len_mult": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_neg_inf",
+      "constructor": "config",
+      "mults": {
+        "nose_len_mult": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_neg_inf",
+      "constructor": "geometry",
+      "mults": {
+        "nose_len_mult": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_bool",
+      "constructor": "config",
+      "mults": {
+        "nose_len_mult": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "nose_len_mult_bool",
+      "constructor": "geometry",
+      "mults": {
+        "nose_len_mult": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_zero",
+      "constructor": "config",
+      "mults": {
+        "stern_len_mult": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_zero",
+      "constructor": "geometry",
+      "mults": {
+        "stern_len_mult": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_negative",
+      "constructor": "config",
+      "mults": {
+        "stern_len_mult": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_negative",
+      "constructor": "geometry",
+      "mults": {
+        "stern_len_mult": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_nan",
+      "constructor": "config",
+      "mults": {
+        "stern_len_mult": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_nan",
+      "constructor": "geometry",
+      "mults": {
+        "stern_len_mult": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_pos_inf",
+      "constructor": "config",
+      "mults": {
+        "stern_len_mult": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_pos_inf",
+      "constructor": "geometry",
+      "mults": {
+        "stern_len_mult": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_neg_inf",
+      "constructor": "config",
+      "mults": {
+        "stern_len_mult": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_neg_inf",
+      "constructor": "geometry",
+      "mults": {
+        "stern_len_mult": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_bool",
+      "constructor": "config",
+      "mults": {
+        "stern_len_mult": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "stern_len_mult_bool",
+      "constructor": "geometry",
+      "mults": {
+        "stern_len_mult": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_zero",
+      "constructor": "config",
+      "mults": {
+        "sail_x_mult": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_zero",
+      "constructor": "geometry",
+      "mults": {
+        "sail_x_mult": "0.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_negative",
+      "constructor": "config",
+      "mults": {
+        "sail_x_mult": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_negative",
+      "constructor": "geometry",
+      "mults": {
+        "sail_x_mult": "-1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_nan",
+      "constructor": "config",
+      "mults": {
+        "sail_x_mult": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_nan",
+      "constructor": "geometry",
+      "mults": {
+        "sail_x_mult": "nan"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_pos_inf",
+      "constructor": "config",
+      "mults": {
+        "sail_x_mult": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_pos_inf",
+      "constructor": "geometry",
+      "mults": {
+        "sail_x_mult": "inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_neg_inf",
+      "constructor": "config",
+      "mults": {
+        "sail_x_mult": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_neg_inf",
+      "constructor": "geometry",
+      "mults": {
+        "sail_x_mult": "-inf"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_bool",
+      "constructor": "config",
+      "mults": {
+        "sail_x_mult": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_x_mult_bool",
+      "constructor": "geometry",
+      "mults": {
+        "sail_x_mult": true
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_complex",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": "(1+0j)"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_complex",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": "(1+0j)"
+      },
+      "accepted": false,
+      "error_type": "TypeError",
+      "error": "float() argument must be a string or a real number, not 'complex'"
+    },
+    {
+      "name": "l_over_d_string",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": "1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_string",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": "1.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_none",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": null
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_none",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": null
+      },
+      "accepted": false,
+      "error_type": "TypeError",
+      "error": "float() argument must be a string or a real number, not 'NoneType'"
+    },
+    {
+      "name": "l_over_d_vector",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": {
+          "kind": "tensor",
+          "dtype": "torch.float64",
+          "shape": [
+            1
+          ],
+          "requires_grad": false
+        }
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_vector",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": {
+          "kind": "tensor",
+          "dtype": "torch.float64",
+          "shape": [
+            1
+          ],
+          "requires_grad": false
+        }
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_matrix",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": {
+          "kind": "tensor",
+          "dtype": "torch.float64",
+          "shape": [
+            1,
+            1
+          ],
+          "requires_grad": false
+        }
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "l_over_d_matrix",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": {
+          "kind": "tensor",
+          "dtype": "torch.float64",
+          "shape": [
+            1,
+            1
+          ],
+          "requires_grad": false
+        }
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "unknown_key",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mul": "1.05"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "unknown_key",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mul": "1.05"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "collapsed_segment_layout",
+      "constructor": "config",
+      "mults": {
+        "l_over_d_mult": "0.7",
+        "nose_len_mult": "2.6",
+        "stern_len_mult": "2.6"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "collapsed_segment_layout",
+      "constructor": "geometry",
+      "mults": {
+        "l_over_d_mult": "0.7",
+        "nose_len_mult": "2.6",
+        "stern_len_mult": "2.6"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_off_deck",
+      "constructor": "config",
+      "mults": {
+        "sail_x_mult": "3.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    },
+    {
+      "name": "sail_off_deck",
+      "constructor": "geometry",
+      "mults": {
+        "sail_x_mult": "3.0"
+      },
+      "accepted": true,
+      "error_type": null,
+      "error": null
+    }
+  ],
+  "summary": {
+    "invalid_case_count": 50,
+    "config_accepted": 50,
+    "geometry_accepted": 48,
+    "config_value_error_rejected": 0,
+    "geometry_value_error_rejected": 0,
+    "valid_float_finite": true,
+    "gradient_passed": true,
+    "passed": false
+  },
+  "valid_float": {
+    "L": 4.0,
+    "grid": [
+      24,
+      8,
+      8
+    ],
+    "steps": 2,
+    "dtype": "float64",
+    "mults": {
+      "r_over_l": 0.06,
+      "l_over_d_mult": 1.05,
+      "nose_len_mult": 1.1
+    },
+    "loss": 97.24330800722328,
+    "state_probe_sha256": "d04ed94840a669c33107e82e99d96f8078af6048bb14437c2bdc2b8408c671fa",
+    "all_finite": true
+  },
+  "tensor_l_over_d_gradient": {
+    "parameter": "l_over_d_mult",
+    "value": 1.05,
+    "fd_step": 1e-05,
+    "loss": 99.67337349775578,
+    "loss_plus": 99.6728665738932,
+    "loss_minus": 99.67388043789946,
+    "g_ad": -50.69320031200126,
+    "g_fd": -50.6932003126792,
+    "relative_error": 1.337345109130666e-11,
+    "tolerance": 1e-06,
+    "finite": true,
+    "nonzero_reference": true,
+    "passed": true
+  }
+}
