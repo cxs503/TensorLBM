@@ -1,0 +1,19 @@
+{
+  "files": {
+    "benchmarks/theme_siteadapt_1230_0753_29_rank_boundary.py": [],
+    "docs/theme-siteadapt-1230-0753-29/README.md": [],
+    "docs/theme-siteadapt-1230-0753-29/commands.txt": [],
+    "docs/theme-siteadapt-1230-0753-29/pytest.txt": [],
+    "docs/theme-siteadapt-1230-0753-29/results.json": [],
+    "src/tensorlbm/cascaded_collision.py": [],
+    "src/tensorlbm/cumulant.py": [],
+    "src/tensorlbm/d3q27.py": [],
+    "src/tensorlbm/solver3d.py": [],
+    "src/tensorlbm/stability/von_neumann_full.py": [],
+    "src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py": [],
+    "src/tensorlbm/verification/d3q27_spherical/collision/d3q27.py": [],
+    "tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py": []
+  },
+  "passed": true,
+  "schema": 1
+}

@@ -59,8 +59,10 @@ def _build_d3q19_mrt_matrices() -> tuple[list[list[float]], list[list[float]]]:
     )
     # Use the verified rank/inverse helpers rather than calling LAPACK
     # directly.  They retain the fast torch path and provide a pure-torch
-    # fallback for wheels without LAPACK (see ``tensorlbm.linalg_safe``).
-    from .linalg_safe import inverse_f64, rank_f64
+    # fallback for wheels without LAPACK (see ``tensorlbm.linalg_safe`` and
+    # ``tensorlbm.theme_siteadapt_1230_0753_29_rank``).
+    from .linalg_safe import inverse_f64
+    from .theme_siteadapt_1230_0753_29_rank import rank_f64_robust as rank_f64
 
     assert rank_f64(matrix) == 19, "D3Q19 MRT matrix is rank-deficient"
     matrix_inv = inverse_f64(matrix)

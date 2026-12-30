@@ -911,7 +911,8 @@ def _build_moment_matrix() -> tuple[list[list[float]], list[list[float]]]:
     matrix = np.zeros((Q, Q), dtype=np.float64)
     for i, (a, b, d) in enumerate(_D3Q27_DEGREES):
         matrix[i, :] = c_np[:, 0] ** a * c_np[:, 1] ** b * c_np[:, 2] ** d
-    from .linalg_safe import inverse_f64, rank_f64  # noqa: PLC0415
+    from .linalg_safe import inverse_f64  # noqa: PLC0415
+    from .theme_siteadapt_1230_0753_29_rank import rank_f64_robust as rank_f64  # noqa: PLC0415
 
     assert rank_f64(matrix) == Q, "D3Q27 moment matrix is rank-deficient"
     # Verified inverse (see ``tensorlbm.linalg_safe``): on the loong64 cluster

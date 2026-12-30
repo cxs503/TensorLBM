@@ -48,7 +48,9 @@ from dataclasses import dataclass
 from typing import Any, Sequence
 
 import numpy as np
-from ..linalg_safe import inverse_f64, rank_f64
+
+from ..linalg_safe import inverse_f64
+from ..theme_siteadapt_1230_0753_29_rank import rank_f64_robust as rank_f64
 
 # ===========================================================================
 # Lattice definitions

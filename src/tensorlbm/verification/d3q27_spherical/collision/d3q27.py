@@ -30,7 +30,9 @@ import functools
 
 import numpy as np
 import torch
-from ....linalg_safe import inverse_f64, rank_f64
+
+from ....linalg_safe import inverse_f64
+from ....theme_siteadapt_1230_0753_29_rank import rank_f64_robust as rank_f64
 
 # ── D3Q27 lattice descriptor ──────────────────────────────────────────────
 

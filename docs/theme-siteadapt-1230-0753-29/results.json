@@ -1,0 +1,886 @@
+{
+  "design": {
+    "cases_per_family": 500,
+    "dimension_range": [
+      2,
+      8
+    ],
+    "family_seeds": {
+      "exact_rank_deficient": 202,
+      "near_correlated": 303,
+      "non_square_scaled": 404,
+      "random_full": 101
+    },
+    "rank_mismatch_limit": 0,
+    "reference": "independent np.longdouble one-sided Jacobi; float64 roundoff policy",
+    "singular_relative_error_limit": 1e-12,
+    "sweep_cap": 50,
+    "total_cases": 2002,
+    "well_conditioned_ratio": 1000.0,
+    "well_conditioned_rationale": "values >= sigma_max/1000; eps * condition_number <= 2.3e-13"
+  },
+  "environment": {
+    "device": "cpu",
+    "longdouble_eps": 1.925929944387236e-34,
+    "longdouble_nmant": 112,
+    "numpy": "2.4.6",
+    "python": "3.11.6",
+    "torch": "2.7.1"
+  },
+  "families": {
+    "exact_rank_deficient": {
+      "all_absolute_within_bound": true,
+      "all_relative_within_tolerance": true,
+      "count": 500,
+      "fallback_mismatches": 0,
+      "first_legacy_lapack_mismatch": {
+        "compatibility_helper_rank": 2,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 5.525043982854868e-10,
+          "max_relative_error_well_conditioned": 1.8212326755660116e-17,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 2.6944524438321046e-08,
+          "well_conditioned_count": 1
+        },
+        "fallback_rank": 1,
+        "fallback_singular_values": [
+          30336837.55502447,
+          2.190318835487655e-11,
+          3.8400036143462165e-20
+        ],
+        "family": "exact_rank_deficient",
+        "hit_sweep_cap": false,
+        "index": 0,
+        "intended_rank": 1,
+        "legacy_fallback_matches_reference": false,
+        "legacy_fallback_rank": 2,
+        "legacy_lapack_matches_reference": false,
+        "legacy_lapack_rank": 2,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 5.525043982854868e-10,
+          "max_relative_error_well_conditioned": 1.8212326755660116e-17,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 2.6944524438321046e-08,
+          "well_conditioned_count": 1
+        },
+        "normal_rank": 1,
+        "normal_singular_values": [
+          30336837.55502447,
+          1.168051123728462e-11,
+          3.0884209290887543e-19
+        ],
+        "reference_rank": 1,
+        "reference_singular_values": [
+          30336837.55502447,
+          2.9480614470037464e-11,
+          8.87256428860649e-21
+        ],
+        "shape": [
+          3,
+          4
+        ],
+        "sweeps_used": 12,
+        "tolerance": 1e-14
+      },
+      "first_normal_mismatch": null,
+      "legacy_fallback_mismatches": 216,
+      "legacy_lapack_mismatches": 321,
+      "max_absolute_error": 5.595492303042661,
+      "max_relative_error_well_conditioned": 1.1578469447130406e-15,
+      "max_roundoff_bound": 37.8168266702338,
+      "max_sweeps_used": 16,
+      "normal_fallback_mismatches": 0,
+      "normal_mismatches": 0,
+      "seed": 202,
+      "sweep_cap_hits": 0,
+      "tolerance": 1e-14,
+      "worst_absolute_case": {
+        "compatibility_helper_rank": 2,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 5.595492303042661,
+          "max_relative_error_well_conditioned": 1.6427196398899746e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 37.8168266702338,
+          "well_conditioned_count": 1
+        },
+        "fallback_rank": 1,
+        "fallback_singular_values": [
+          3.406236930007991e+16,
+          5.6279111906416286e-08
+        ],
+        "family": "exact_rank_deficient",
+        "hit_sweep_cap": false,
+        "index": 203,
+        "intended_rank": 1,
+        "legacy_fallback_matches_reference": false,
+        "legacy_fallback_rank": 2,
+        "legacy_lapack_matches_reference": false,
+        "legacy_lapack_rank": 2,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 2.4045076969573387,
+          "max_relative_error_well_conditioned": 7.05913225170657e-17,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 37.8168266702338,
+          "well_conditioned_count": 1
+        },
+        "normal_rank": 1,
+        "normal_singular_values": [
+          3.406236930007992e+16,
+          2.668098380458875e-07
+        ],
+        "reference_rank": 1,
+        "reference_singular_values": [
+          3.4062369300079916e+16,
+          7.993094942502384e-08
+        ],
+        "shape": [
+          2,
+          5
+        ],
+        "sweeps_used": 11,
+        "tolerance": 1e-14
+      },
+      "worst_relative_case": {
+        "compatibility_helper_rank": 2,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 4.736170371010761e-06,
+          "max_relative_error_well_conditioned": 1.0554915436494274e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 5.978111820314216e-05,
+          "well_conditioned_count": 2
+        },
+        "fallback_rank": 2,
+        "fallback_singular_values": [
+          44871703610.57711,
+          253382710.1283779,
+          3.1323434077065276e-17
+        ],
+        "family": "exact_rank_deficient",
+        "hit_sweep_cap": false,
+        "index": 499,
+        "intended_rank": 2,
+        "legacy_fallback_matches_reference": true,
+        "legacy_fallback_rank": 2,
+        "legacy_lapack_matches_reference": true,
+        "legacy_lapack_rank": 2,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 1.2365564902260761e-05,
+          "max_relative_error_well_conditioned": 2.7855226785838207e-14,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 5.978111820314216e-05,
+          "well_conditioned_count": 2
+        },
+        "normal_rank": 2,
+        "normal_singular_values": [
+          44871703610.57712,
+          253382710.12837088,
+          1.9100702093818153e-15
+        ],
+        "reference_rank": 2,
+        "reference_singular_values": [
+          44871703610.5771,
+          253382710.12837794,
+          3.851166995381266e-17
+        ],
+        "shape": [
+          3,
+          6
+        ],
+        "sweeps_used": 12,
+        "tolerance": 1e-14
+      }
+    },
+    "near_correlated": {
+      "all_absolute_within_bound": true,
+      "all_relative_within_tolerance": true,
+      "count": 500,
+      "fallback_mismatches": 0,
+      "first_legacy_lapack_mismatch": {
+        "compatibility_helper_rank": 5,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 4.2187328839845305e-17,
+          "max_relative_error_well_conditioned": 4.218732883984532e-17,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 1.3322676295501875e-15,
+          "well_conditioned_count": 1
+        },
+        "fallback_rank": 4,
+        "fallback_singular_values": [
+          0.9999999999999998,
+          0.00018105728856470418,
+          3.278174174528485e-08,
+          5.935371927326005e-12,
+          1.047444299221554e-15
+        ],
+        "family": "near_correlated",
+        "hit_sweep_cap": false,
+        "index": 10,
+        "intended_rank": null,
+        "legacy_fallback_matches_reference": false,
+        "legacy_fallback_rank": 5,
+        "legacy_lapack_matches_reference": false,
+        "legacy_lapack_rank": 5,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 6.883497362267035e-17,
+          "max_relative_error_well_conditioned": 6.883497362267036e-17,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 1.3322676295501875e-15,
+          "well_conditioned_count": 1
+        },
+        "normal_rank": 4,
+        "normal_singular_values": [
+          0.9999999999999999,
+          0.00018105728856470093,
+          3.278174174378684e-08,
+          5.935391473281368e-12,
+          1.0683486374103147e-15
+        ],
+        "reference_rank": 4,
+        "reference_singular_values": [
+          0.9999999999999998,
+          0.00018105728856470453,
+          3.2781741754679266e-08,
+          5.9353809405887165e-12,
+          1.05968677403991e-15
+        ],
+        "shape": [
+          5,
+          6
+        ],
+        "sweeps_used": 15,
+        "tolerance": 1e-16
+      },
+      "first_normal_mismatch": null,
+      "legacy_fallback_mismatches": 112,
+      "legacy_lapack_mismatches": 115,
+      "max_absolute_error": 1.2655498626507869e-15,
+      "max_relative_error_well_conditioned": 2.7396766483080436e-14,
+      "max_roundoff_bound": 1.776356839400251e-15,
+      "max_sweeps_used": 16,
+      "normal_fallback_mismatches": 0,
+      "normal_mismatches": 0,
+      "seed": 303,
+      "sweep_cap_hits": 0,
+      "tolerance": 1e-16,
+      "worst_absolute_case": {
+        "compatibility_helper_rank": 3,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 1.9566922782417317e-16,
+          "max_relative_error_well_conditioned": 1.9566922782417317e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 1.5543122344752192e-15,
+          "well_conditioned_count": 1
+        },
+        "fallback_rank": 3,
+        "fallback_singular_values": [
+          0.9999999999999998,
+          3.3688661432937437e-07,
+          1.1349453404463089e-13
+        ],
+        "family": "near_correlated",
+        "hit_sweep_cap": false,
+        "index": 301,
+        "intended_rank": null,
+        "legacy_fallback_matches_reference": true,
+        "legacy_fallback_rank": 3,
+        "legacy_lapack_matches_reference": true,
+        "legacy_lapack_rank": 3,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 6.397584376742358e-16,
+          "max_relative_error_well_conditioned": 6.397584376742358e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 1.5543122344752192e-15,
+          "well_conditioned_count": 1
+        },
+        "normal_rank": 3,
+        "normal_singular_values": [
+          0.9999999999999993,
+          3.368866143193225e-07,
+          1.1349321887669682e-13
+        ],
+        "reference_rank": 3,
+        "reference_singular_values": [
+          1.0,
+          3.3688661429729225e-07,
+          1.1349268638218424e-13
+        ],
+        "shape": [
+          3,
+          7
+        ],
+        "sweeps_used": 13,
+        "tolerance": 1e-16
+      },
+      "worst_relative_case": {
+        "compatibility_helper_rank": 5,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 1.3191412492895412e-17,
+          "max_relative_error_well_conditioned": 4.538644136947244e-15,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 1.5543122344752192e-15,
+          "well_conditioned_count": 2
+        },
+        "fallback_rank": 5,
+        "fallback_singular_values": [
+          1.0,
+          0.0013024928271163333,
+          1.6964875646819098e-06,
+          2.2096628743770665e-09,
+          2.8780769907298782e-12
+        ],
+        "family": "near_correlated",
+        "hit_sweep_cap": false,
+        "index": 355,
+        "intended_rank": null,
+        "legacy_fallback_matches_reference": true,
+        "legacy_fallback_rank": 5,
+        "legacy_lapack_matches_reference": true,
+        "legacy_lapack_rank": 5,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 3.171556313836242e-17,
+          "max_relative_error_well_conditioned": 2.4349894662052962e-14,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 1.5543122344752192e-15,
+          "well_conditioned_count": 2
+        },
+        "normal_rank": 5,
+        "normal_singular_values": [
+          1.0,
+          0.0013024928271163074,
+          1.6964875646996428e-06,
+          2.2096628608676706e-09,
+          2.878092875401553e-12
+        ],
+        "reference_rank": 5,
+        "reference_singular_values": [
+          1.0,
+          0.001302492827116339,
+          1.6964875646841567e-06,
+          2.209662861185654e-09,
+          2.8780834706636476e-12
+        ],
+        "shape": [
+          7,
+          5
+        ],
+        "sweeps_used": 5,
+        "tolerance": 1e-16
+      }
+    },
+    "non_square_scaled": {
+      "all_absolute_within_bound": true,
+      "all_relative_within_tolerance": true,
+      "count": 500,
+      "fallback_mismatches": 0,
+      "first_legacy_lapack_mismatch": {
+        "compatibility_helper_rank": 3,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 2.387899169450522e-06,
+          "max_relative_error_well_conditioned": 1.0127163128705336e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 3.1413740705640356e-05,
+          "well_conditioned_count": 1
+        },
+        "fallback_rank": 2,
+        "fallback_singular_values": [
+          23579151822.705883,
+          965009.5588442689,
+          5.4700493407854174e-05
+        ],
+        "family": "non_square_scaled",
+        "hit_sweep_cap": false,
+        "index": 17,
+        "intended_rank": 3,
+        "legacy_fallback_matches_reference": false,
+        "legacy_fallback_rank": 3,
+        "legacy_lapack_matches_reference": false,
+        "legacy_lapack_rank": 3,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 5.241495361799478e-06,
+          "max_relative_error_well_conditioned": 2.222936346994511e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 3.1413740705640356e-05,
+          "well_conditioned_count": 1
+        },
+        "normal_rank": 2,
+        "normal_singular_values": [
+          23579151822.705875,
+          965009.5588442688,
+          5.470049340785427e-05
+        ],
+        "reference_rank": 2,
+        "reference_singular_values": [
+          23579151822.70588,
+          965009.5588442693,
+          5.470049340785418e-05
+        ],
+        "shape": [
+          3,
+          6
+        ],
+        "sweeps_used": 12,
+        "tolerance": null
+      },
+      "first_normal_mismatch": null,
+      "legacy_fallback_mismatches": 8,
+      "legacy_lapack_mismatches": 8,
+      "max_absolute_error": 508168446.72864985,
+      "max_relative_error_well_conditioned": 4.369916365100896e-15,
+      "max_roundoff_bound": 7206969148.522014,
+      "max_sweeps_used": 15,
+      "normal_fallback_mismatches": 0,
+      "normal_mismatches": 0,
+      "seed": 404,
+      "sweep_cap_hits": 0,
+      "tolerance": null,
+      "worst_absolute_case": {
+        "compatibility_helper_rank": 2,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 508168446.72864985,
+          "max_relative_error_well_conditioned": 1.0959564522162413e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 7206969148.522014,
+          "well_conditioned_count": 1
+        },
+        "fallback_rank": 2,
+        "fallback_singular_values": [
+          4.636757653107772e+24,
+          3.7970806396117744e+21,
+          21.021297300348362,
+          0.008024492771572904,
+          3.0165816922675725e-11
+        ],
+        "family": "non_square_scaled",
+        "hit_sweep_cap": false,
+        "index": 344,
+        "intended_rank": 5,
+        "legacy_fallback_matches_reference": true,
+        "legacy_fallback_rank": 2,
+        "legacy_lapack_matches_reference": true,
+        "legacy_lapack_rank": 2,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 508168446.72864985,
+          "max_relative_error_well_conditioned": 1.0959564522162413e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 7206969148.522014,
+          "well_conditioned_count": 1
+        },
+        "normal_rank": 2,
+        "normal_singular_values": [
+          4.636757653107772e+24,
+          3.7970806396118153e+21,
+          20.814137272741736,
+          0.008036656116161327,
+          3.042265148251265e-11
+        ],
+        "reference_rank": 2,
+        "reference_singular_values": [
+          4.6367576531077714e+24,
+          3.797080639611774e+21,
+          21.021297300348365,
+          0.008024492771572899,
+          3.016581692267567e-11
+        ],
+        "shape": [
+          5,
+          7
+        ],
+        "sweeps_used": 13,
+        "tolerance": null
+      },
+      "worst_relative_case": {
+        "compatibility_helper_rank": 4,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 6.85686285074829e-08,
+          "max_relative_error_well_conditioned": 4.817862087274212e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 2.212123474266254e-07,
+          "well_conditioned_count": 2
+        },
+        "fallback_rank": 4,
+        "fallback_singular_values": [
+          142321692.20575762,
+          280892.5258738152,
+          0.0007462567978730533,
+          9.040791472189198e-06,
+          9.697338542615639e-16,
+          8.25231328861839e-34
+        ],
+        "family": "non_square_scaled",
+        "hit_sweep_cap": false,
+        "index": 48,
+        "intended_rank": 5,
+        "legacy_fallback_matches_reference": true,
+        "legacy_fallback_rank": 4,
+        "legacy_lapack_matches_reference": true,
+        "legacy_lapack_rank": 4,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 8.044298343099366e-08,
+          "max_relative_error_well_conditioned": 2.2431697059446983e-14,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 2.212123474266254e-07,
+          "well_conditioned_count": 2
+        },
+        "normal_rank": 4,
+        "normal_singular_values": [
+          142321692.20575747,
+          280892.5258738088,
+          0.0007462567978730733,
+          9.04079147252684e-06,
+          9.7000031452646e-16,
+          1.609927467476408e-24
+        ],
+        "reference_rank": 4,
+        "reference_singular_values": [
+          142321692.20575756,
+          280892.52587381506,
+          0.0007462567978730534,
+          9.040791472189174e-06,
+          9.697338542611554e-16,
+          2.085244329130248e-34
+        ],
+        "shape": [
+          7,
+          6
+        ],
+        "sweeps_used": 7,
+        "tolerance": null
+      }
+    },
+    "random_full": {
+      "all_absolute_within_bound": true,
+      "all_relative_within_tolerance": true,
+      "count": 500,
+      "fallback_mismatches": 0,
+      "first_legacy_lapack_mismatch": null,
+      "first_normal_mismatch": null,
+      "legacy_fallback_mismatches": 0,
+      "legacy_lapack_mismatches": 0,
+      "max_absolute_error": 6.855149837547787e-15,
+      "max_relative_error_well_conditioned": 9.699844983831403e-15,
+      "max_roundoff_bound": 1.0583955501976207e-14,
+      "max_sweeps_used": 18,
+      "normal_fallback_mismatches": 0,
+      "normal_mismatches": 0,
+      "seed": 101,
+      "sweep_cap_hits": 0,
+      "tolerance": null,
+      "worst_absolute_case": {
+        "compatibility_helper_rank": 4,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 3.4751101950947573e-15,
+          "max_relative_error_well_conditioned": 9.223623871192005e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 7.0841484693157184e-15,
+          "well_conditioned_count": 4
+        },
+        "fallback_rank": 4,
+        "fallback_singular_values": [
+          3.988021050830946,
+          3.5197563139239434,
+          2.5986778838809217,
+          2.0702218097891003
+        ],
+        "family": "random_full",
+        "hit_sweep_cap": false,
+        "index": 289,
+        "intended_rank": 4,
+        "legacy_fallback_matches_reference": true,
+        "legacy_fallback_rank": 4,
+        "legacy_lapack_matches_reference": true,
+        "legacy_lapack_rank": 4,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 3.9191994049448195e-15,
+          "max_relative_error_well_conditioned": 9.827429080717156e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 7.0841484693157184e-15,
+          "well_conditioned_count": 4
+        },
+        "normal_rank": 4,
+        "normal_singular_values": [
+          3.9880210508309464,
+          3.519756313923943,
+          2.5986778838809204,
+          2.0702218097891
+        ],
+        "reference_rank": 4,
+        "reference_singular_values": [
+          3.9880210508309424,
+          3.519756313923943,
+          2.5986778838809195,
+          2.0702218097890994
+        ],
+        "shape": [
+          4,
+          8
+        ],
+        "sweeps_used": 17,
+        "tolerance": null
+      },
+      "worst_relative_case": {
+        "compatibility_helper_rank": 7,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 1.0878537555248525e-15,
+          "max_relative_error_well_conditioned": 8.74761706156292e-15,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 6.26200597880865e-15,
+          "well_conditioned_count": 7
+        },
+        "fallback_rank": 7,
+        "fallback_singular_values": [
+          4.028795398964921,
+          3.73090313296926,
+          2.9021268424324402,
+          2.182192092535817,
+          1.6093509519671858,
+          0.3219760796445684,
+          0.009039326407704988
+        ],
+        "family": "random_full",
+        "hit_sweep_cap": false,
+        "index": 147,
+        "intended_rank": 7,
+        "legacy_fallback_matches_reference": true,
+        "legacy_fallback_rank": 7,
+        "legacy_lapack_matches_reference": true,
+        "legacy_lapack_rank": 7,
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 6.885030838753981e-16,
+          "max_relative_error_well_conditioned": 3.599862255448724e-14,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 6.26200597880865e-15,
+          "well_conditioned_count": 7
+        },
+        "normal_rank": 7,
+        "normal_singular_values": [
+          4.028795398964922,
+          3.7309031329692597,
+          2.9021268424324385,
+          2.182192092535818,
+          1.6093509519671856,
+          0.3219760796445682,
+          0.009039326407704742
+        ],
+        "reference_rank": 7,
+        "reference_singular_values": [
+          4.028795398964922,
+          3.7309031329692597,
+          2.9021268424324393,
+          2.182192092535818,
+          1.6093509519671856,
+          0.32197607964456804,
+          0.009039326407705068
+        ],
+        "shape": [
+          7,
+          7
+        ],
+        "sweeps_used": 6,
+        "tolerance": null
+      }
+    }
+  },
+  "runtime_seconds": 113.2942422516644,
+  "schema": "tensorlbm.siteadapt.rank-boundary/v1",
+  "sources": {
+    "compatibility_module_sha256": "e56ed1dafd4b227981f9c48d0b44be29201402470cad8dd0b0e045cc6bcba4a4",
+    "production_module_sha256": "d3a00a290e35defb6abc580ad73e64ea8f9c4aeac64cd5c445b95a16ff497dc8",
+    "script_sha256": "9df61d06665f5a60f55229f39768b12edf645caccba721e35e4942cd461352ac"
+  },
+  "summary": {
+    "absolute_error_passed": true,
+    "extended_precision_reference": true,
+    "fallback_mismatches": 0,
+    "legacy_fallback_mismatches": 337,
+    "legacy_lapack_mismatches": 445,
+    "legacy_reproduced": true,
+    "max_absolute_error": 508168446.72864985,
+    "max_relative_error_well_conditioned": 2.7396766483080436e-14,
+    "normal_fallback_mismatches": 0,
+    "normal_mismatches": 0,
+    "passed": true,
+    "relative_error_passed": true,
+    "sweep_cap_hits": 0,
+    "targeted_legacy_backend_flips": 2,
+    "total_cases": 2002
+  },
+  "targeted_boundary": {
+    "count": 2,
+    "fallback_mismatches": 0,
+    "legacy_backend_flips": 2,
+    "legacy_fallback_mismatches": 1,
+    "legacy_lapack_mismatches": 1,
+    "normal_fallback_mismatches": 0,
+    "normal_mismatches": 0,
+    "rows": [
+      {
+        "compatibility_helper_rank": 1,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 9.830447363330595e-17,
+          "max_relative_error_well_conditioned": 9.830447363330594e-17,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 4.440892098500626e-16,
+          "well_conditioned_count": 1
+        },
+        "fallback_rank": 1,
+        "fallback_singular_values": [
+          1.0,
+          4.413581652882463e-16
+        ],
+        "family": "targeted_boundary",
+        "hit_sweep_cap": false,
+        "index": 0,
+        "intended_rank": 1,
+        "left_angle": 0.1,
+        "legacy_backend_flip": true,
+        "legacy_fallback_matches_reference": true,
+        "legacy_fallback_rank": 1,
+        "legacy_lapack_matches_reference": false,
+        "legacy_lapack_rank": 2,
+        "name": "reference_counts_boundary_singular_value",
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 1.2374013129172536e-16,
+          "max_relative_error_well_conditioned": 1.2374013129172533e-16,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 4.440892098500626e-16,
+          "well_conditioned_count": 1
+        },
+        "normal_rank": 1,
+        "normal_singular_values": [
+          1.0000000000000002,
+          4.532680235217334e-16
+        ],
+        "reference_rank": 1,
+        "reference_singular_values": [
+          1.0,
+          4.545904476468956e-16
+        ],
+        "right_angle": 0.7,
+        "shape": [
+          2,
+          2
+        ],
+        "smallest_singular_value": 4.5e-16,
+        "sweeps_used": 3,
+        "tolerance": null
+      },
+      {
+        "compatibility_helper_rank": 2,
+        "fallback_matches_reference": true,
+        "fallback_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 1.932170750711956e-17,
+          "max_relative_error_well_conditioned": 1.932170750711956e-17,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 4.4408920985006257e-16,
+          "well_conditioned_count": 1
+        },
+        "fallback_rank": 1,
+        "fallback_singular_values": [
+          0.9999999999999999,
+          4.56319795170552e-16
+        ],
+        "family": "targeted_boundary",
+        "hit_sweep_cap": false,
+        "index": 1,
+        "intended_rank": 1,
+        "left_angle": 0.3,
+        "legacy_backend_flip": true,
+        "legacy_fallback_matches_reference": false,
+        "legacy_fallback_rank": 2,
+        "legacy_lapack_matches_reference": true,
+        "legacy_lapack_rank": 1,
+        "name": "candidate_counts_boundary_singular_value",
+        "normal_fallback_agree": true,
+        "normal_matches_reference": true,
+        "normal_metrics": {
+          "absolute_within_bound": true,
+          "max_absolute_error": 1.932170750711956e-17,
+          "max_relative_error_well_conditioned": 1.932170750711956e-17,
+          "relative_within_tolerance": true,
+          "roundoff_bound": 4.4408920985006257e-16,
+          "well_conditioned_count": 1
+        },
+        "normal_rank": 1,
+        "normal_singular_values": [
+          0.9999999999999999,
+          4.4408049541994016e-16
+        ],
+        "reference_rank": 1,
+        "reference_singular_values": [
+          0.9999999999999999,
+          4.52523077958572e-16
+        ],
+        "right_angle": 0.3,
+        "shape": [
+          2,
+          2
+        ],
+        "smallest_singular_value": 4.5e-16,
+        "sweeps_used": 3,
+        "tolerance": null
+      }
+    ]
+  },
+  "task_key": "theme-siteadapt-1230-0753-29"
+}
