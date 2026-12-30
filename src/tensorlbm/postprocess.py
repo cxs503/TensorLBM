@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import torch
 
+from .theme_siteadapt_1230_1325_95_linalg import eigvalsh3, lstsq_two_column
+
 
 def extract_velocity_profile(
     ux: torch.Tensor,
@@ -267,8 +269,8 @@ def compute_lambda2_criterion(
     the presence of strong unsteady irrotational straining.
 
     Uses second-order central differences with first-order boundary stencils.
-    Eigenvalues are computed via :func:`torch.linalg.eigvalsh` on batched
-    3 × 3 symmetric matrices.
+    Eigenvalues are computed on batched 3 × 3 symmetric matrices, with a
+    pure-torch fallback when LAPACK is unavailable.
 
     Args:
         ux: x-velocity, shape ``(nz, ny, nx)``.
@@ -324,7 +326,7 @@ def compute_lambda2_criterion(
     ).reshape(n, 3, 3)
 
     # eigvalsh returns eigenvalues in ascending order → λ₂ is index 1
-    eigs = torch.linalg.eigvalsh(M.float())
+    eigs = eigvalsh3(M.float())
     return eigs[:, 1].reshape(shape)
 
 
@@ -857,7 +859,7 @@ def compute_added_mass_2d(
     x = motion_history.float()
     xdot = torch.gradient(x, spacing=1.0)[0]
     design = torch.stack([-(omega**2) * x, -omega * xdot], dim=1)
-    solution = torch.linalg.lstsq(design, fx_history.float().unsqueeze(1)).solution.squeeze(1)
+    solution = lstsq_two_column(design, fx_history.float().unsqueeze(1)).squeeze(1)
     scale = rho_ref * area if rho_ref * area != 0.0 else 1.0
     return float(solution[0].item() / scale), float(solution[1].item() / scale)
 
@@ -889,7 +891,7 @@ def compute_added_mass_3d(
     x = motion_x_history.float()
     xdot = torch.gradient(x, spacing=1.0)[0]
     design = torch.stack([-(omega**2) * x, -omega * xdot], dim=1)
-    solution = torch.linalg.lstsq(design, fx_history.float().unsqueeze(1)).solution.squeeze(1)
+    solution = lstsq_two_column(design, fx_history.float().unsqueeze(1)).squeeze(1)
     scale = rho_ref * volume if rho_ref * volume != 0.0 else 1.0
     return float(solution[0].item() / scale), float(solution[1].item() / scale)
 

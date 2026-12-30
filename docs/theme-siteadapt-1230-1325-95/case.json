@@ -1,0 +1,50 @@
+{
+  "task_key": "theme-siteadapt-1230-1325-95",
+  "scenario": "infra-for:seakeeping",
+  "decision": "Use pure-torch fallbacks for 3x3 symmetric eigenvalues and two-column least squares when LAPACK-backed torch routines are unavailable.",
+  "alternatives": [
+    "Keep direct torch.linalg calls and document the no-LAPACK limitation.",
+    "Call numpy LAPACK as a fallback.",
+    "Use elementary torch tensor operations only."
+  ],
+  "hypothesis": "The direct post-processing calls fail on a no-LAPACK wheel, while elementary torch fallbacks reproduce the LAPACK references within the predeclared tolerances.",
+  "metrics": [
+    "lambda2_scale_normalized_max_relative_difference",
+    "added_mass_2d_max_relative_difference",
+    "added_mass_3d_max_relative_difference",
+    "symmetric_eigenvalue_scale_normalized_max_relative_difference",
+    "rank_deficient_least_squares_max_relative_difference"
+  ],
+  "baseline_control": "LAPACK-backed torch.linalg.eigvalsh and torch.linalg.lstsq on identical inputs in the same process.",
+  "thresholds": {
+    "lambda2_max_relative": 1.0e-5,
+    "added_mass_max_relative": 1.0e-5,
+    "float64_eigenvalue_max_relative": 1.0e-12,
+    "rank_deficient_lstsq_max_relative": 1.0e-5,
+    "nonfinite_input": "ValueError"
+  },
+  "stopping_rule": "Stop after the fixed 8 lambda2 fields, 100 added-mass cases, 1000 symmetric matrices, and 200 least-squares cases are recorded; do not tune thresholds after observing results.",
+  "variables": {
+    "controlled": [
+      "input tensors",
+      "dtype",
+      "device",
+      "LAPACK reference outputs"
+    ],
+    "changed": [
+      "availability of torch.linalg.eigvalsh",
+      "availability of torch.linalg.lstsq"
+    ]
+  },
+  "confounders": [
+    "float32 roundoff near zero eigenvalues",
+    "rank-deficient design matrices",
+    "extreme input scale",
+    "backend-specific least-squares rank cutoff"
+  ],
+  "repetition_rationale": "The matrix and fit suites are deterministic fixed-seed sweeps over shapes, scales, and rank regimes; repeated timing is not needed for a correctness-only decision.",
+  "environment": "CPU-only Python process with PYTHONPATH pointing at the repository src directory; no downloads or external data.",
+  "analysis": "Compute scale-normalized maximum absolute differences for fields and eigenvalues, and componentwise relative differences for added-mass/damping outputs. Rank-deficient least squares is compared with the LAPACK minimum-norm reference.",
+  "safety_resource_limits": "Container micro-tests only; no remote compute; each command is limited to 120 seconds.",
+  "interpretation_limits": "This is an implementation-complete compatibility check, not independent engineering acceptance and not a physical accuracy claim. On ill-conditioned float32 designs, a float64-internal fallback can differ from a float32 LAPACK backend; the fixed added-mass suite uses well-conditioned designs."
+}
