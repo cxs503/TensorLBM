@@ -1,0 +1,499 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.output-witness-audit.v1",
+  "task_key": "theme-siteadapt-1230-1755-35",
+  "probe": {
+    "path": "tools/theme-siteadapt-1230-1755-35_t12_output_witness_probe.py",
+    "sha256": "5e2c6fa6ae75d7331fbdd412bf36834356262939c796d51ab9b46252b451338f"
+  },
+  "before": {
+    "schema": "tensorlbm.siteadapt.t12.output-witness-audit.v1",
+    "task_key": "theme-siteadapt-1230-1755-35",
+    "mode": "before",
+    "benchmark": {
+      "path": "benchmarks/theme_siteadapt_t12_thread_scale.py",
+      "sha256": "cbd129834d039c7b28024a4502faaf35c3b7a7d9c37abbcb01815f0d376130f7",
+      "base_commit": "f84a02f01"
+    },
+    "probe": {
+      "path": "tools/theme-siteadapt-1230-1755-35_t12_output_witness_probe.py",
+      "sha256": "5e2c6fa6ae75d7331fbdd412bf36834356262939c796d51ab9b46252b451338f"
+    },
+    "config": {
+      "threads": 1,
+      "repeats": 2,
+      "warmup": 1,
+      "seed": 20261230,
+      "gemm_shapes": [
+        [
+          19,
+          19,
+          4096
+        ],
+        [
+          19,
+          19,
+          65536
+        ]
+      ],
+      "step_grids": [
+        8,
+        32
+      ],
+      "gemm_faults": [
+        "none",
+        "zeros",
+        "cached"
+      ],
+      "step_faults": [
+        "collision_identity",
+        "stream_identity",
+        "stream_cached"
+      ]
+    },
+    "fault_cases": [
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          4096
+        ],
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 0.0013336539268493652,
+        "calls": 3
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          4096
+        ],
+        "fault": "zeros",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 3.7333015352487564,
+        "calls": 3
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          4096
+        ],
+        "fault": "cached",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 3.196580335497856,
+        "calls": 3
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          65536
+        ],
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 0.0027418136596679688,
+        "calls": 3
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          65536
+        ],
+        "fault": "zeros",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 3.2492149621248245,
+        "calls": 3
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          65536
+        ],
+        "fault": "cached",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 4.292923957109451,
+        "calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 8,
+        "fault": "collision_identity",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 2.007795497775078,
+        "collide_calls": 3,
+        "stream_calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 8,
+        "fault": "stream_identity",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 1.324644312262535,
+        "collide_calls": 3,
+        "stream_calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 8,
+        "fault": "stream_cached",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 3.499479964375496,
+        "collide_calls": 3,
+        "stream_calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 32,
+        "fault": "collision_identity",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 5.096495151519775,
+        "collide_calls": 3,
+        "stream_calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 32,
+        "fault": "stream_identity",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 60.166144743561745,
+        "collide_calls": 3,
+        "stream_calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 32,
+        "fault": "stream_cached",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 86.88551187515259,
+        "collide_calls": 3,
+        "stream_calls": 3
+      }
+    ],
+    "legal_controls": [
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          4096
+        ],
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 3.4243203699588776,
+        "calls": 3
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          65536
+        ],
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 4.0013715624809265,
+        "calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 8,
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 3.4287460148334503,
+        "collide_calls": 3,
+        "stream_calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 32,
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 102.69236005842686,
+        "collide_calls": 3,
+        "stream_calls": 3
+      }
+    ],
+    "summary": {
+      "fault_count": 12,
+      "false_accepts": 12,
+      "rejected": 0,
+      "crashed": 0,
+      "control_count": 4,
+      "controls_accepted": 4
+    }
+  },
+  "after": {
+    "schema": "tensorlbm.siteadapt.t12.output-witness-audit.v1",
+    "task_key": "theme-siteadapt-1230-1755-35",
+    "mode": "after",
+    "benchmark": {
+      "path": "benchmarks/theme_siteadapt_t12_thread_scale.py",
+      "sha256": "a6bf3900fe908e5d5cbf13056deef3b33aed1ac7accbfdc093671cadcb18ac16",
+      "base_commit": null
+    },
+    "probe": {
+      "path": "tools/theme-siteadapt-1230-1755-35_t12_output_witness_probe.py",
+      "sha256": "5e2c6fa6ae75d7331fbdd412bf36834356262939c796d51ab9b46252b451338f"
+    },
+    "config": {
+      "threads": 1,
+      "repeats": 2,
+      "warmup": 1,
+      "seed": 20261230,
+      "gemm_shapes": [
+        [
+          19,
+          19,
+          4096
+        ],
+        [
+          19,
+          19,
+          65536
+        ]
+      ],
+      "step_grids": [
+        8,
+        32
+      ],
+      "gemm_faults": [
+        "none",
+        "zeros",
+        "cached"
+      ],
+      "step_faults": [
+        "collision_identity",
+        "stream_identity",
+        "stream_cached"
+      ]
+    },
+    "fault_cases": [
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          4096
+        ],
+        "fault": "none",
+        "accepted": false,
+        "rejected": true,
+        "error": "warmup witness: kernel returned no tensor",
+        "calls": 1
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          4096
+        ],
+        "fault": "zeros",
+        "accepted": false,
+        "rejected": true,
+        "error": "warmup witness mismatch: expected 0.11115737024131533, got 0.0",
+        "calls": 1
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          4096
+        ],
+        "fault": "cached",
+        "accepted": false,
+        "rejected": true,
+        "error": "timed witness mismatch: expected 4.596548324192296, got 0.11115737024131497",
+        "calls": 2
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          65536
+        ],
+        "fault": "none",
+        "accepted": false,
+        "rejected": true,
+        "error": "warmup witness: kernel returned no tensor",
+        "calls": 1
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          65536
+        ],
+        "fault": "zeros",
+        "accepted": false,
+        "rejected": true,
+        "error": "warmup witness mismatch: expected -4.147625313298181, got 0.0",
+        "calls": 1
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          65536
+        ],
+        "fault": "cached",
+        "accepted": false,
+        "rejected": true,
+        "error": "timed witness mismatch: expected -9.328422917943746, got -4.147625313298181",
+        "calls": 2
+      },
+      {
+        "kind": "step",
+        "grid": 8,
+        "fault": "collision_identity",
+        "accepted": false,
+        "rejected": true,
+        "error": "warmup witness mismatch: expected 0.4470508653010275, got 0.08219765014919744",
+        "collide_calls": 1,
+        "stream_calls": 1
+      },
+      {
+        "kind": "step",
+        "grid": 8,
+        "fault": "stream_identity",
+        "accepted": false,
+        "rejected": true,
+        "error": "warmup witness mismatch: expected 0.4470508653010275, got 0.10970613563233206",
+        "collide_calls": 1,
+        "stream_calls": 1
+      },
+      {
+        "kind": "step",
+        "grid": 8,
+        "fault": "stream_cached",
+        "accepted": false,
+        "rejected": true,
+        "error": "timed witness mismatch: expected 0.7984974184234549, got 0.4470508653010275",
+        "collide_calls": 2,
+        "stream_calls": 2
+      },
+      {
+        "kind": "step",
+        "grid": 32,
+        "fault": "collision_identity",
+        "accepted": false,
+        "rejected": true,
+        "error": "warmup witness mismatch: expected 0.18327083852037923, got 0.10596328540957038",
+        "collide_calls": 1,
+        "stream_calls": 1
+      },
+      {
+        "kind": "step",
+        "grid": 32,
+        "fault": "stream_identity",
+        "accepted": false,
+        "rejected": true,
+        "error": "warmup witness mismatch: expected 0.18327083852037923, got 0.108222855946849",
+        "collide_calls": 1,
+        "stream_calls": 1
+      },
+      {
+        "kind": "step",
+        "grid": 32,
+        "fault": "stream_cached",
+        "accepted": false,
+        "rejected": true,
+        "error": "timed witness mismatch: expected 0.2527201787880242, got 0.18327083852037923",
+        "collide_calls": 2,
+        "stream_calls": 2
+      }
+    ],
+    "legal_controls": [
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          4096
+        ],
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 8.720001205801964,
+        "calls": 3
+      },
+      {
+        "kind": "gemm",
+        "shape": [
+          19,
+          19,
+          65536
+        ],
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 15.346305444836617,
+        "calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 8,
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 3.291565924882889,
+        "collide_calls": 3,
+        "stream_calls": 3
+      },
+      {
+        "kind": "step",
+        "grid": 32,
+        "fault": "none",
+        "accepted": true,
+        "rejected": false,
+        "median_ms": 95.80190666019917,
+        "collide_calls": 3,
+        "stream_calls": 3
+      }
+    ],
+    "summary": {
+      "fault_count": 12,
+      "false_accepts": 0,
+      "rejected": 12,
+      "crashed": 0,
+      "control_count": 4,
+      "controls_accepted": 4
+    }
+  },
+  "summary": {
+    "before_false_accepts": 12,
+    "after_rejected": 12,
+    "after_crashed": 0,
+    "legal_controls_accepted": 4,
+    "status": "PASS"
+  }
+}
