@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "output": "docs/theme-adapp-1230-1453-37/theme-adapp-1230-1453-37_results.json",
+  "canonical_cases": 10,
+  "canonical_all_gated_pass": true,
+  "legacy_accepts_50pct_count": 5,
+  "strict_rejects_50pct_count": 5,
+  "legacy_min_max_accept_relative_error": 0.5415405405405406,
+  "legacy_max_max_accept_relative_error": 1.2510000762939502,
+  "ad32_fd64_max_relative_error": 0.00013047446789944583,
+  "fd32_fd64_max_relative_error": 1.0490001709485801,
+  "mutations_total": 15,
+  "mutations_rejected": 15,
+  "legal_controls_total": 2,
+  "legal_controls_accepted": 2
+}

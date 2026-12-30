@@ -1,0 +1,5 @@
+Command: PYTHONPATH=src python3 -m pytest tests/test_ad_fd_harness_theme_adapp_1230_1152_55.py tests/test_theme_adapp_1230_1453_37_strict_gate.py -q
+Exit code: 0
+Result: 57 passed, 2 warnings in 434.86s (0:07:14)
+Warnings: PytestRemovedIn10Warning for CallSpec2 alias; PytestConfigWarning for unknown config option timeout_func_only.
+Raw log retained outside the repository; this file is the sanitized summary.
