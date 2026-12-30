@@ -1,0 +1,173 @@
+{
+  "lane": "X149",
+  "kind": "audit",
+  "target": "X148",
+  "hypothesis": "X148 check_committed_evidence 与 strict_check_evidence 仍是摘要/字段存在性驱动：12/12 审计工件变异与 12/12 原始记录/命令/报告变异会被假接受；版本钉死的 X149 严格参考门 24/24 拒绝，并接受 6/6 合法重排控件。",
+  "predicted_sign": "x148_verifier_false_accepts=12；x148_strict_gate_false_accepts=12；x149_strict_rejections=24；legal_controls_accepted_by_both=6",
+  "predicted_magnitude": {
+    "verifier_mutations": 12,
+    "verifier_false_accepts": 12,
+    "strict_gate_mutations": 12,
+    "strict_gate_false_accepts": 12,
+    "total_false_accepts": 24,
+    "strict_rejections": 24,
+    "legal_controls": 6
+  },
+  "distinguishing_experiment": "在独立进程中加载已提交 X148 模块与工件；对 24 个预声明单变量变异分别调用 X148 对应门和 X149 版本钉死参考门。参考门以规范化语义哈希绑定 X148 代码、审计工件、Markdown、X144 校正基线及其 Markdown；合法控件只改变 JSON 键序或语义无关列表顺序。",
+  "falsification_condition": [
+    "任一预声明变异被 X148 对应门拒绝",
+    "任一预声明变异被 X149 参考门接受",
+    "任一合法重排控件被 X149 参考门拒绝"
+  ],
+  "planned_runs": [
+    "x149_static_mutations_v1",
+    "x149_pytest_v1"
+  ],
+  "mutations": [
+    {
+      "id": "V01",
+      "surface": "verifier",
+      "mutation": "empty source_files manifest"
+    },
+    {
+      "id": "V02",
+      "surface": "verifier",
+      "mutation": "remove one source_files entry"
+    },
+    {
+      "id": "V03",
+      "surface": "verifier",
+      "mutation": "add an extra correctly hashed source_files entry"
+    },
+    {
+      "id": "V04",
+      "surface": "verifier",
+      "mutation": "replace 24 mutation records with fabricated false-accept records"
+    },
+    {
+      "id": "V05",
+      "surface": "verifier",
+      "mutation": "rename all mutation record ids"
+    },
+    {
+      "id": "V06",
+      "surface": "verifier",
+      "mutation": "flip strict_check_passed to true while retaining false_accept flags"
+    },
+    {
+      "id": "V07",
+      "surface": "verifier",
+      "mutation": "replace 5 legal-control records with fabricated accepted records"
+    },
+    {
+      "id": "V08",
+      "surface": "verifier",
+      "mutation": "replace 4 comparator records with fabricated records"
+    },
+    {
+      "id": "V09",
+      "surface": "verifier",
+      "mutation": "change disposition to approve"
+    },
+    {
+      "id": "V10",
+      "surface": "verifier",
+      "mutation": "set generated_at to an invalid timestamp"
+    },
+    {
+      "id": "V11",
+      "surface": "verifier",
+      "mutation": "empty reviewed_artifacts"
+    },
+    {
+      "id": "V12",
+      "surface": "verifier",
+      "mutation": "reduce Markdown to the sole token 23/24"
+    },
+    {
+      "id": "S01",
+      "surface": "strict_gate",
+      "mutation": "replace git_commit with current HEAD"
+    },
+    {
+      "id": "S02",
+      "surface": "strict_gate",
+      "mutation": "replace a run script path with forged.py"
+    },
+    {
+      "id": "S03",
+      "surface": "strict_gate",
+      "mutation": "append a contradictory duplicate --steps 1 option"
+    },
+    {
+      "id": "S04",
+      "surface": "strict_gate",
+      "mutation": "replace a resume checkpoint path with forged.pt"
+    },
+    {
+      "id": "S05",
+      "surface": "strict_gate",
+      "mutation": "append an unknown --forged option"
+    },
+    {
+      "id": "S06",
+      "surface": "strict_gate",
+      "mutation": "replace a successful run error_line with forged failure text"
+    },
+    {
+      "id": "S07",
+      "surface": "strict_gate",
+      "mutation": "add an extra top-level key"
+    },
+    {
+      "id": "S08",
+      "surface": "strict_gate",
+      "mutation": "add an extra nested configuration-probe key"
+    },
+    {
+      "id": "S09",
+      "surface": "strict_gate",
+      "mutation": "append a false physical-C_T validation claim to Markdown"
+    },
+    {
+      "id": "S10",
+      "surface": "strict_gate",
+      "mutation": "replace Markdown with required tokens plus false 0/3 continuity text"
+    },
+    {
+      "id": "S11",
+      "surface": "strict_gate",
+      "mutation": "change generated_at to a different valid UTC timestamp"
+    },
+    {
+      "id": "S12",
+      "surface": "strict_gate",
+      "mutation": "add an extra key to a run record"
+    }
+  ],
+  "legal_controls": [
+    "A01 unchanged audit payload",
+    "A02 reorder audit JSON keys",
+    "A03 reorder mutation records",
+    "A04 reorder legal-control records",
+    "B01 reorder continuity records",
+    "B02 reorder run records"
+  ],
+  "target_sha256": {
+    "x148_code": "5153bbcaa5f1a6ae1072af6651252e0beb316e63e021a97c3808b829b15e21ea",
+    "x148_audit_json": "b2e946d51e8c9670f4ea570eece275e0ed316cafd5c44a364840f3ed3c9eaebd",
+    "x148_audit_markdown": "26f1a74a9a963883de25d90edc80112ecc89a22c40f66ba12ee85e6f4eee3dea",
+    "x144_baseline_json": "a9b38c13bf1f46bd45954cb1724b8f8373992cb46507105050f59e5b0eed6df7",
+    "x144_baseline_markdown": "d78c94f2c4b031788a501a8986a95689139b28532ca396afbbc7ecce7d9691b1",
+    "x149_audit_canonical": "9362cb82880dffe0d0c6acd733529e54524de592a0a8deed6a0a960cf4f47023",
+    "x149_baseline_corrected_canonical": "d2f9d0a64f9e5bf744074e7f6d1521d1edfb47a9bfa83e81f418aff88daa889c"
+  },
+  "resource_plan": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0,
+    "solver_steps": 0,
+    "max_grid_cells": 0
+  },
+  "created_at": "2026-12-30T05:39:55.941093+00:00"
+}

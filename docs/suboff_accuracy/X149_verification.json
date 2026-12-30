@@ -1,0 +1,50 @@
+{
+  "schema": "suboff-accuracy/x149/verification/v1",
+  "generated_at": "2026-12-30T05:52:01.563347+00:00",
+  "commands": [
+    {
+      "command": "py_compile",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "command": "x149_pytest",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "x149_verify",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "command": "x149_check_expected_target_defect_rc1",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "command": "git_diff_check",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x149_audit_x148.py": [],
+    "tools/suboff_accuracy/x149_test_audit_x148.py": [],
+    "docs/suboff_accuracy/X149_prereg.json": [],
+    "docs/suboff_accuracy/X149_x148_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X149_x148_adversarial_audit.md": [],
+    "docs/suboff_accuracy/X149_report_receipt.json": []
+  },
+  "completion_level": "已实测（静态对抗审计）",
+  "independent_review": "pending",
+  "notes": [
+    "No solver steps, remote jobs, accelerator jobs, or physical C_T claim.",
+    "The target --check returns rc=1 because the X148 defect is reproduced; --verify returns rc=0.",
+    "A standalone X148 test replay from an incomplete isolated target tree was invalid because git metadata and transitive source files were absent; it was not used as evidence. The X149 suite loads the same X148 code with explicit target and repository roots.",
+    "Final post-report scan: 7/7 added files returned [] from the strict site gate."
+  ]
+}
