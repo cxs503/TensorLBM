@@ -1,0 +1,18 @@
+PYTHONPATH=src python3 benchmarks/theme-siteadapt-1230-1800-39_wheel_inventory_residual_audit.py --output docs/theme-siteadapt-1230-1800-39/results.json --markdown docs/theme-siteadapt-1230-1800-39/README.md
+rc=0
+summary={"artifact_mutation_count": 10, "clean_overall": "PASS", "generated_pycache_overall": "PASS", "mutation_count": 16, "old_false_accept_count": 16, "report_mutation_count": 6, "serialization_accepted_count": 6, "serialization_control_count": 6, "source_shadow_overall": "FAIL", "strict_rejected_count": 16}
+
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q --disable-warnings tests/test_theme-siteadapt-1230-1800-39_wheel_inventory_residual_gate.py
+rc=0
+36 passed, 1 warning in 0.53s
+
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q --disable-warnings tests/test_theme-siteadapt-1230-0507-57_wheel_inventory_gate.py
+rc=0
+28 passed, 2 warnings in 19.53s
+
+python3 benchmarks/theme-siteadapt-1230-1800-39_wheel_inventory_residual_audit.py --check docs/theme-siteadapt-1230-1800-39/results.json
+rc=0
+{"mutation_count": 16, "ok": true, "old_false_accept_count": 16, "strict_rejected_count": 16}
+
+site_gate.scan_strict on every added source, test, and evidence file
+all results []
