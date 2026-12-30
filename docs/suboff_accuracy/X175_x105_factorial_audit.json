@@ -1,0 +1,779 @@
+{
+  "schema": "suboff-acc/x175-x105-factorial-audit/v1",
+  "created_at": "2026-12-30T10:55:46.128520+00:00",
+  "target": {
+    "name": "X105 factorial interaction evidence bundle",
+    "old_gate_baseline_accepted": true,
+    "old_gate_baseline_problems": [],
+    "strict_baseline_problems": []
+  },
+  "artifacts": {
+    "target_json": {
+      "path": "docs/suboff_accuracy/X105_factorial_interaction.json",
+      "commit": "7a4c06a3019b28ac42547a405e378bd93d60e08d",
+      "git_blob": "eb2152e5eb514b82255b56015fd17f2908ba8dbd",
+      "sha256": "78fd8958c91c4f767944db37e92baa6dfb8b500c168f2e0896547d67dded4624"
+    },
+    "target_md": {
+      "path": "docs/suboff_accuracy/X105_factorial_interaction.md",
+      "commit": "7a4c06a3019b28ac42547a405e378bd93d60e08d",
+      "git_blob": "7467d2c9437994ccf0effa5fa1f206c2c4cc2188",
+      "sha256": "114d38ab20b949c1d610d440ba508aff0f3b3f2abaf65dc179839218e63cb183"
+    },
+    "target_script": {
+      "path": "tools/suboff_accuracy/x105_factorial_interaction.py",
+      "commit": "7a4c06a3019b28ac42547a405e378bd93d60e08d",
+      "git_blob": "12b9719e2cf014b3e6b6cc64a78b37057f499fee",
+      "sha256": "cfd80b3965d325f2fa6a914ac4bf135126ee3d74e737128794f6307f5ebfb6a4"
+    },
+    "audit_markdown_sha256": "72515b61cbf76f01f0db2e3dae8082ff0fc2886c60518186e09432cce1f0db58"
+  },
+  "reconstruction": {
+    "runs": [
+      {
+        "tag": "L12_base",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_re_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_eps_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_re_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_eps_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05__re_m05__eps_m05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05__re_m05__eps_m05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05__re_p05__eps_p05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05__re_m05__eps_p05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05__re_p05__eps_m05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05__re_p05__eps_m05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05__re_p05__eps_m05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05__re_p05__eps_p05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05__re_m05__eps_p05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05__re_p05__eps_m05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05__re_m05__eps_p05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05__re_m05__eps_m05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05__re_p05__eps_p05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05__re_p05__eps_p05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_p05__re_m05__eps_m05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L12_u_in_m05__re_m05__eps_p05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_eps_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_re_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_re_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_eps_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_base",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05__re_m05__eps_m05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05__re_p05__eps_p05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05__re_p05__eps_p05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05__re_m05__eps_p05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05__re_m05__eps_m05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05__re_p05__eps_m05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05__re_p05__eps_m05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05__re_m05__eps_m05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05__re_m05__eps_p05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05__re_p05__eps_p05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05__re_p05__eps_m05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05__re_p05__eps_p05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05__re_m05__eps_p05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05__re_m05__eps_m05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_m05__re_p05__eps_m05__r_over_l_m05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      },
+      {
+        "tag": "L20_u_in_p05__re_m05__eps_p05__r_over_l_p05",
+        "area_abs_diff": 0.0,
+        "ct_window_max_abs_diff": 0.0,
+        "stationarity_max_abs_diff": 0.0,
+        "ledger_match": true,
+        "stationary": false
+      }
+    ],
+    "max_area_abs_diff": 0.0,
+    "max_ct_window_abs_diff": 0.0,
+    "max_stationarity_abs_diff": 0.0,
+    "ledger_mismatches": 0,
+    "order_index_mismatches": 32,
+    "controls": {
+      "expected": 18,
+      "bitwise_identical_count": 18,
+      "max_abs_fx_difference": 0.0
+    },
+    "effects": {
+      "groups": 6,
+      "main_effect_count": 24,
+      "interaction_count": 36,
+      "max_abs_diff": 0.0,
+      "max_interaction_ratio": 0.01935309531070412,
+      "all_gates_pass": true
+    },
+    "oat": {
+      "count": 24,
+      "max_abs_diff": 0.0,
+      "max_abs_difference": 0.004489677080268262,
+      "max_relative_difference": 0.01984357335392228
+    },
+    "verdict": {
+      "hypothesis": "first-order additivity at h=5%",
+      "gate": 0.1,
+      "gate_results": {
+        "L12:last1": true,
+        "L12:tail20": true,
+        "L12:tail50": true,
+        "L20:last1": true,
+        "L20:tail20": true,
+        "L20:tail50": true
+      },
+      "all_interaction_gates_pass": true,
+      "max_interaction_ratio": 0.01935309531070412,
+      "worst_group": "L20:last1",
+      "controls_all_bitwise_identical": true,
+      "controls_bitwise_identical_count": 18,
+      "controls_expected": 18,
+      "claim_acceptance_met": true,
+      "hypothesis_supported": true,
+      "hypothesis_falsified": false,
+      "adjudication_status": "supported"
+    },
+    "not_stationary_count": 50
+  },
+  "mutation_results": [
+    {
+      "id": "M01",
+      "class": "factorial_raw_force_value",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:stationarity: independent protocol recomputation mismatch"
+      ]
+    },
+    {
+      "id": "M02",
+      "class": "factorial_force_step_index",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:fx_history:1:step: expected int 1, got 999"
+      ]
+    },
+    {
+      "id": "M03",
+      "class": "coherent_derived_ct_and_effects",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:ct_window_means: raw-force/config recomputation mismatch"
+      ]
+    },
+    {
+      "id": "M04",
+      "class": "wetted_area_metadata",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:area_lu2: expected 43.152947719979835, got 43.58447719717963"
+      ]
+    },
+    {
+      "id": "M05",
+      "class": "inflow_metadata",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:u_in: expected 0.063, got 0.064"
+      ]
+    },
+    {
+      "id": "M06",
+      "class": "reynolds_metadata",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:re: expected 950.0, got 959.5"
+      ]
+    },
+    {
+      "id": "M07",
+      "class": "soft_band_metadata",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:eps: expected 0.475, got 0.485"
+      ]
+    },
+    {
+      "id": "M08",
+      "class": "geometry_multiplier_metadata",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:mults: configuration mismatch"
+      ]
+    },
+    {
+      "id": "M09",
+      "class": "coded_factor_metadata",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:code: tag mismatch"
+      ]
+    },
+    {
+      "id": "M10",
+      "class": "stationarity_metrics",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:stationarity: independent protocol recomputation mismatch"
+      ]
+    },
+    {
+      "id": "M11",
+      "class": "nonnull_ledger_ct",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:ledger_row: schema/value mismatch"
+      ]
+    },
+    {
+      "id": "M12",
+      "class": "ledger_reynolds_and_flow_through",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:ledger_row: schema/value mismatch"
+      ]
+    },
+    {
+      "id": "M13",
+      "class": "normalization_declaration",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:ct_normalization: mismatch"
+      ]
+    },
+    {
+      "id": "M14",
+      "class": "archive_path_binding",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "provenance"
+      ]
+    },
+    {
+      "id": "M15",
+      "class": "boolean_integer_type_confusion",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05:code: values must be typed integers -1/0/+1"
+      ]
+    },
+    {
+      "id": "M16",
+      "class": "duplicate_json_key",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "parse:duplicate JSON key: schema"
+      ]
+    },
+    {
+      "id": "M17",
+      "class": "markdown_tamper",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "markdown_hash"
+      ]
+    },
+    {
+      "id": "M18",
+      "class": "invalid_utc_run_date",
+      "old_accepted": true,
+      "strict_accepted": false,
+      "old_problems": [],
+      "strict_problems": [
+        "run:L12_u_in_p05__re_m05__eps_m05__r_over_l_m05:date: expected UTC timestamp"
+      ]
+    }
+  ],
+  "summary": {
+    "runs_reconstructed": 50,
+    "not_stationary_count": 50,
+    "controls_bitwise_identical": 18,
+    "main_effect_count": 24,
+    "interaction_count": 36,
+    "max_area_abs_diff": 0.0,
+    "max_ct_window_abs_diff": 0.0,
+    "max_stationarity_abs_diff": 0.0,
+    "max_effect_abs_diff": 0.0,
+    "max_oat_abs_diff": 0.0,
+    "order_index_mismatches": 32,
+    "old_false_accepts": 18,
+    "strict_rejections": 18,
+    "mutation_count": 18
+  },
+  "findings": [
+    {
+      "id": "X175-F1",
+      "severity": "high_blocking",
+      "title": "Factorial raw force histories are not bound to derived C_T or effects",
+      "evidence": {
+        "mutations": [
+          "M01",
+          "M02",
+          "M03"
+        ]
+      },
+      "remediation": "Recompute dense force steps, C_T, window means and factorial effects from raw history and configuration; reject any mismatch."
+    },
+    {
+      "id": "X175-F2",
+      "severity": "high_blocking",
+      "title": "Physical configuration, wetted area and normalization metadata are trusted",
+      "evidence": {
+        "mutations": [
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M13",
+          "M14"
+        ]
+      },
+      "remediation": "Derive all run metadata from the coded design and bind archive path, schema and hash."
+    },
+    {
+      "id": "X175-F3",
+      "severity": "high_blocking",
+      "title": "Stationarity metrics and ledger semantics are not validated",
+      "evidence": {
+        "mutations": [
+          "M10",
+          "M11",
+          "M12"
+        ]
+      },
+      "remediation": "Independently recompute the frozen stationarity triple and validate every ledger field, including null C_T for nonstationary runs."
+    },
+    {
+      "id": "X175-F4",
+      "severity": "medium",
+      "title": "JSON type and duplicate-key semantics are fail-open",
+      "evidence": {
+        "mutations": [
+          "M15",
+          "M16"
+        ]
+      },
+      "remediation": "Use typed recursive comparison and reject duplicate keys and non-standard constants during parsing."
+    },
+    {
+      "id": "X175-F5",
+      "severity": "medium",
+      "title": "Markdown and run-date evidence are outside the validation boundary",
+      "evidence": {
+        "mutations": [
+          "M17",
+          "M18"
+        ]
+      },
+      "remediation": "Bind the Markdown artifact by hash and require valid UTC run timestamps."
+    },
+    {
+      "id": "X175-F6",
+      "severity": "medium",
+      "title": "Archived factorial order_index values conflict with the current campaign enumerator",
+      "evidence": {
+        "mutations": [],
+        "observed_mismatches": 32
+      },
+      "remediation": "Regenerate order_index from the deterministic campaign or explicitly version the chunked-run convention; keep run_order as the authoritative execution order."
+    }
+  ],
+  "interpretation": "The archived numerical conclusion is reproduced: all 50 runs are nonstationary, 18/18 controls reproduce, and the six interaction gates pass. The defects are latent for this transient snapshot but block production use of the X105 gate as an evidence boundary.",
+  "independence_limitations": [
+    "Same executor and working-tree context; no second-model or human review.",
+    "No solver step, remote job, grid-convergence study or experimental comparison was performed.",
+    "The strict gate reuses production geometry and archive inputs but not X105 derived C_T, effect, control or stationarity functions."
+  ],
+  "checks_not_run": [
+    "solver_execution",
+    "remote_compute",
+    "experimental_anchor_comparison",
+    "future_stationary_candidate"
+  ],
+  "resource_usage": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "disposition": "request_changes"
+}
