@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "lane": "X210",
+  "target": "X201 X06 stationarity repair input contract",
+  "target_commit": "4f6dbe182a7e351b08e6fb0df8f4636be3942a0c",
+  "prereg_created_at": "2026-12-30T16:28:44.659299+00:00",
+  "source_sha256": {
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": "4832ff36de4d3ce351b32b42d6fbf02d92a57da6bfbb7c1ff45c7096beba6983",
+    "tools/suboff_accuracy/x201_test_x06_stationarity_fix.py": "90a748660c7d6ee93a662d3102bd351fa342492493b58e159f411073a5e39a5c",
+    "docs/suboff_accuracy/X201_x06_stationarity_fix.json": "30d306df366862f6ed0489c1bdf97b110b4ca20a71dcc258e9f78eb45230c9c3"
+  },
+  "base_case": {
+    "description": "independent deterministic low-noise positive control",
+    "total_steps": 3000,
+    "warmup_steps": 600,
+    "flow_through_time": 100.0,
+    "dt": 0.5,
+    "series_sha256_le_f64": "89050b236a31506c2674ee590e3cfb0c6345f45392b5136e69f9f82a3c46de77"
+  },
+  "summary": {
+    "n_mutations": 12,
+    "x201_false_accepts": 12,
+    "x210_strict_rejections": 12,
+    "n_canonical_cases": 6,
+    "canonical_mismatches": 0,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "mutations": [
+    {
+      "name": "length_short_total_steps_unchanged",
+      "category": "series_length_mismatch",
+      "overrides": {},
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 11,
+        "ci95_pct": 0.0015,
+        "flow_through": 15.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "len(ct_series) must equal total_steps"
+      }
+    },
+    {
+      "name": "length_long_total_steps_unchanged",
+      "category": "series_length_mismatch",
+      "overrides": {},
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 15.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "len(ct_series) must equal total_steps"
+      }
+    },
+    {
+      "name": "total_steps_bool",
+      "category": "metadata_type",
+      "overrides": {
+        "total_steps": true
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 0.005,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "total_steps must be a positive integer, not bool"
+      }
+    },
+    {
+      "name": "total_steps_float",
+      "category": "metadata_type",
+      "overrides": {
+        "total_steps": 3000.0
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 15.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "total_steps must be a positive integer, not bool"
+      }
+    },
+    {
+      "name": "total_steps_zero",
+      "category": "metadata_domain",
+      "overrides": {
+        "total_steps": 0
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 0.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "total_steps must be a positive integer, not bool"
+      }
+    },
+    {
+      "name": "total_steps_smaller_than_warmup",
+      "category": "metadata_consistency",
+      "overrides": {
+        "total_steps": 300
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 1.5,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "warmup_steps must satisfy 0 <= warmup_steps < total_steps"
+      }
+    },
+    {
+      "name": "total_steps_larger_than_series",
+      "category": "metadata_consistency",
+      "overrides": {
+        "total_steps": 6000
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 30.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "len(ct_series) must equal total_steps"
+      }
+    },
+    {
+      "name": "warmup_not_less_than_total_steps",
+      "category": "metadata_consistency",
+      "overrides": {
+        "total_steps": 300,
+        "warmup_steps": 600
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 1.5,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "warmup_steps must satisfy 0 <= warmup_steps < total_steps"
+      }
+    },
+    {
+      "name": "negative_dt",
+      "category": "parameter_domain",
+      "overrides": {
+        "dt": -0.5
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 2400,
+        "ci95_pct": 0.0031,
+        "flow_through": -15.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "dt must be positive"
+      }
+    },
+    {
+      "name": "negative_flow_through_time",
+      "category": "parameter_domain",
+      "overrides": {
+        "flow_through_time": -100.0
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 2400,
+        "ci95_pct": 0.0031,
+        "flow_through": -15.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "flow_through_time must be positive"
+      }
+    },
+    {
+      "name": "zero_min_blocks",
+      "category": "protocol_control",
+      "overrides": {
+        "min_blocks": 0
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 15.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "min_blocks must be an integer >= 8"
+      }
+    },
+    {
+      "name": "zero_min_window_fraction",
+      "category": "protocol_control",
+      "overrides": {
+        "min_window_fraction": 0.0
+      },
+      "x201": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "ci95_pct": 0.0014,
+        "flow_through": 15.0,
+        "note": "All criteria met"
+      },
+      "x210": {
+        "status": "raised",
+        "error_type": "ValueError",
+        "message": "min_window_fraction must be positive"
+      }
+    }
+  ],
+  "canonical_regression": [
+    {
+      "name": "zero_ftt_blocks_equal_block_fallback",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "x201_stationary": false,
+      "x210_stationary": false,
+      "x53_stationary": false,
+      "x210_ci95_pct": null,
+      "x210_n_blocks": 0
+    },
+    {
+      "name": "sample_window_below_20pct",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "x201_stationary": false,
+      "x210_stationary": false,
+      "x53_stationary": false,
+      "x210_ci95_pct": null,
+      "x210_n_blocks": 0
+    },
+    {
+      "name": "nonunit_dt_ftt_block_aliasing",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "x201_stationary": false,
+      "x210_stationary": false,
+      "x53_stationary": false,
+      "x210_ci95_pct": 2.7517,
+      "x210_n_blocks": 16
+    },
+    {
+      "name": "stationary_positive_control",
+      "expected_stationary": true,
+      "x06_stationary": true,
+      "x201_stationary": true,
+      "x210_stationary": true,
+      "x53_stationary": true,
+      "x210_ci95_pct": 0.0013,
+      "x210_n_blocks": 18
+    },
+    {
+      "name": "nonstationary_ramp",
+      "expected_stationary": false,
+      "x06_stationary": false,
+      "x201_stationary": false,
+      "x210_stationary": false,
+      "x53_stationary": false,
+      "x210_ci95_pct": 17.7069,
+      "x210_n_blocks": 18
+    },
+    {
+      "name": "nonstationary_oscillation",
+      "expected_stationary": false,
+      "x06_stationary": false,
+      "x201_stationary": false,
+      "x210_stationary": false,
+      "x53_stationary": false,
+      "x210_ci95_pct": 1.8131,
+      "x210_n_blocks": 18
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "title": "X201 trusts inconsistent series length and total-step metadata",
+      "evidence": "Eight predeclared metadata mutations returned stationary=True in X201.",
+      "affected_scope": "Any archived force history whose derived step metadata is not bound to the raw series length.",
+      "remediation": "Require len(ct_series) == total_steps and strict integer/domain checks before assessing stationarity."
+    },
+    {
+      "id": "F2",
+      "severity": "HIGH",
+      "title": "X201 accepts negative dt and flow-through time",
+      "evidence": "negative_dt and negative_flow_through_time returned stationary=True with negative flow_through.",
+      "affected_scope": "Malformed timing metadata can invert the flow-through account and create one-step CI blocks.",
+      "remediation": "Require finite positive dt and flow_through_time."
+    },
+    {
+      "id": "F3",
+      "severity": "HIGH",
+      "title": "X201 exposes protocol controls that can disable the frozen gates",
+      "evidence": "min_blocks=0 and min_window_fraction=0 returned stationary=True.",
+      "affected_scope": "Callers can relax the >=8-block and >=20%-window preconditions without changing source code.",
+      "remediation": "Reject min_blocks<8 and min_window_fraction outside [0.20, 1.0]; reject relaxed statistical thresholds."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step or physical C_T computation.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model independent review.",
+    "No concurrency, persistence, permission, retry, or rollback behavior; this is a pure numerical gate."
+  ],
+  "independence_limitations": [
+    "The audit was executed by the same worker family as the target implementation.",
+    "The six-case regression reuses X201 fixtures; the twelve mutations use an independently constructed base series.",
+    "X53 is a same-repository reference implementation, not an external standard."
+  ],
+  "overstated_claims": [
+    "X201 selfcheck_pass establishes only the six committed fixtures; it does not establish a general malformed-input contract.",
+    "No engineering-acceptance or experimental-accuracy claim is made by this audit."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X201_BEFORE_GENERAL_REUSE"
+}
