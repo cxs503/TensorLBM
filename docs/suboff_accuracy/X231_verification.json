@@ -1,0 +1,91 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x231-verification/v1",
+  "created_utc": "2026-12-30T18:50:44.368967+00:00",
+  "checks": [
+    {
+      "command": "PYTHONPATH=$PWD:$PWD/src pytest -q tools/suboff_accuracy/x231_test_resume_merge_guard.py",
+      "exit_code": 0,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x231_resume_merge_guard.py --check docs/suboff_accuracy/X231_resume_merge_audit.json",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -O tools/suboff_accuracy/x231_resume_merge_guard.py --check docs/suboff_accuracy/X231_resume_merge_audit.json",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x231_resume_merge_guard.py tools/suboff_accuracy/x231_test_resume_merge_guard.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD:$PWD/src pytest -q tools/suboff_accuracy/x156_test_chunk_merge_audit.py tools/suboff_accuracy/x158_test_x156_repair_audit.py",
+      "exit_code": 1,
+      "passed": 97,
+      "failed": 1,
+      "skipped": 0,
+      "note": "Existing X156 --check-evidence CLI test fails after X224 per-anchor reference update; X231 changes no existing file."
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x231_test_resume_merge_guard.py",
+      "exit_code": 2,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "note": "Initial collection failed because tools namespace was absent; corrected PYTHONPATH includes repository root."
+    },
+    {
+      "command": "post-rebase: PYTHONPATH=$PWD:$PWD/src pytest -q tools/suboff_accuracy/x231_test_resume_merge_guard.py && PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x231_resume_merge_guard.py --check docs/suboff_accuracy/X231_resume_merge_audit.json && git diff --check",
+      "exit_code": 0,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "ok": true,
+      "rebased_onto": "origin/main at verification time"
+    },
+    {
+      "command": "final post-rebase: PYTHONPATH=$PWD:$PWD/src pytest -q tools/suboff_accuracy/x231_test_resume_merge_guard.py && PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x231_resume_merge_guard.py --check docs/suboff_accuracy/X231_resume_merge_audit.json && git diff --check origin/main...HEAD",
+      "exit_code": 0,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "ok": true,
+      "rebased_onto": "origin/main at final verification"
+    }
+  ],
+  "site_gate": {
+    "docs/suboff_accuracy/X231_prereg.json": [],
+    "docs/suboff_accuracy/X231_resume_merge_audit.json": [],
+    "docs/suboff_accuracy/X231_resume_merge_audit.md": [],
+    "tools/suboff_accuracy/x231_resume_merge_guard.py": [],
+    "tools/suboff_accuracy/x231_test_resume_merge_guard.py": []
+  },
+  "artifact_sha256": {
+    "docs/suboff_accuracy/X231_prereg.json": "48c59d2c043d06fd0c6b3bc764b4037829a91f69c2dbe0f52202d7708140bcef",
+    "docs/suboff_accuracy/X231_resume_merge_audit.json": "eab5410bf6b6a288afeb596657681ed649ebe0b8b74479a175fe321845cb2b16",
+    "docs/suboff_accuracy/X231_resume_merge_audit.md": "704829c0a752ffd691157b79fa0827a6c22b28a9dd2c9df64a20cb7fb79caedf",
+    "tools/suboff_accuracy/x231_resume_merge_guard.py": "efc8a595c80a2f586f6cd3045076a0d20f9f58648303325333fa9057d465041f",
+    "tools/suboff_accuracy/x231_test_resume_merge_guard.py": "cfee061aea2739169c4b29fb02b11f76bd56198f17d78adab303bacab89abd14"
+  },
+  "resource_use": {
+    "solver_invocations": 6,
+    "solver_wall_s_sum": 12.913603752067566,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "independent_review": "not_run/pending",
+  "physical_accuracy_claim": false,
+  "engineering_acceptance_claim": false,
+  "post_rebase_utc": "2026-12-30T18:51:22.418750+00:00",
+  "final_post_rebase_utc": "2026-12-30T18:52:37.767832+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x231-report-receipt/v1",
+  "report_id": 40514,
+  "submission_id": "0a10715ee0a64bfcb05661587417ada8",
+  "ok": true,
+  "ledger_ok": true,
+  "checked_fields": [
+    "markdown",
+    "figures",
+    "mission_id"
+  ],
+  "checks": [
+    {
+      "field": "markdown",
+      "ok": true,
+      "expected_digest": "4afe48033516f72fec08920fc3899347499a448c7cd187e5452cd8f66b6b560a",
+      "observed_digest": "4afe48033516f72fec08920fc3899347499a448c7cd187e5452cd8f66b6b560a",
+      "code": "",
+      "detail": ""
+    },
+    {
+      "field": "figures",
+      "ok": true,
+      "expected_digest": "12aa4e8deb2baf09f067a5c7292154f4f60d763ee2dd76de9dcd53896f3535e9",
+      "observed_digest": "12aa4e8deb2baf09f067a5c7292154f4f60d763ee2dd76de9dcd53896f3535e9",
+      "code": "",
+      "detail": ""
+    },
+    {
+      "field": "mission_id",
+      "ok": true,
+      "expected_digest": "b19a61d5772ffd48d0cf93f654846b96ba307195d31b4a52e8cbc48493423896",
+      "observed_digest": "b19a61d5772ffd48d0cf93f654846b96ba307195d31b4a52e8cbc48493423896",
+      "code": "",
+      "detail": ""
+    }
+  ],
+  "recorded_utc": "2026-12-30T18:52:09.679026+00:00",
+  "note": "Report readback confirmed markdown, figures, and mission-id digests. Independent technical review remains pending."
+}
