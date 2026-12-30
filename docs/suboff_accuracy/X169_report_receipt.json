@@ -1,0 +1,55 @@
+{
+  "schema": "suboff-accuracy-x169-report-receipt/v1",
+  "report_id": 40178,
+  "post_status": 200,
+  "readback_status": 200,
+  "title": "DONE — X169 finds X155 C_T 28% low and 11/12 evidence false accepts",
+  "scenario_key": "suboff",
+  "mission_id": 36654,
+  "markdown_sha256": "7c575415689e8537804685989d961905afc751bc726364057d6c6ade2b92c0b8",
+  "payload_sha256": "17b8174e190c8b26a0f7699fad677ad9617d75220fbb0873e92ebd26dcbedc73",
+  "figures": [
+    {
+      "name": "force_history.png",
+      "caption": "Figure 1. Independent raw force histories for eps=0.3/0.5/0.7/1.0; all arms are transient.",
+      "png_sha256": "c150165b7c37e2a5092655dacdf0f9bed90c947f536609cadbc617fc905f76ab"
+    },
+    {
+      "name": "ct_comparison.png",
+      "caption": "Figure 2. X155 reported C_T versus canonical analytic-area C_T; the reported values are 0.72 times canonical.",
+      "png_sha256": "c243b075fd7856401308ec538e097ccc70c37f4e8d070b72f09b5b23fb566396"
+    },
+    {
+      "name": "midplane_speed.png",
+      "caption": "Figure 3. Real final midplane speed magnitude for the eps=0.5 arm.",
+      "png_sha256": "4b8091060aedc8a2f62a8f67ee5c0fbaa2ab9db9cf9b898df295a38760c3ed24"
+    }
+  ],
+  "readback_keys": [
+    "created_at",
+    "created_by",
+    "figures",
+    "id",
+    "markdown",
+    "mission_id",
+    "scenario_key",
+    "stage",
+    "status",
+    "summary",
+    "tags",
+    "title"
+  ],
+  "readback_checks": {
+    "title_match": true,
+    "scenario_match": true,
+    "mission_match": true,
+    "markdown_match": true,
+    "markdown_sha256_match": true,
+    "figure_count_match": true
+  },
+  "readback_figure_names": [
+    "force_history.png",
+    "ct_comparison.png",
+    "midplane_speed.png"
+  ]
+}
