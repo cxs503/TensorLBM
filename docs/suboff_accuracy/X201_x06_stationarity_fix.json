@@ -1,0 +1,79 @@
+{
+  "lane": "X201",
+  "target": "X06 (tools/suboff_accuracy/x06_stationarity.py)",
+  "n_cases": 6,
+  "n_counterexamples": 3,
+  "old_x06_false_positives": 3,
+  "fixed_false_positives": 0,
+  "fixed_vs_x53_reference_mismatch": 0,
+  "control_errors": 0,
+  "selfcheck_pass": true,
+  "rows": [
+    {
+      "name": "zero_ftt_blocks_equal_block_fallback",
+      "defect": "X06 replaces zero FTT blocks with eight equal blocks",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "fixed_stationary": false,
+      "x53_reference_stationary": false,
+      "fixed_ci95_pct": null,
+      "fixed_n_blocks": 0,
+      "fixed_note": "Fewer than 8 complete FTT blocks (CI95 unavailable)"
+    },
+    {
+      "name": "sample_window_below_20pct",
+      "defect": "X06 never checks the 20% sampling-window precondition",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "fixed_stationary": false,
+      "x53_reference_stationary": false,
+      "fixed_ci95_pct": null,
+      "fixed_n_blocks": 0,
+      "fixed_note": "Sample window 150/1000 = 15.0% < 20%"
+    },
+    {
+      "name": "nonunit_dt_ftt_block_aliasing",
+      "defect": "X06 divides step count by seconds instead of steps per FTT",
+      "expected_stationary": false,
+      "x06_stationary": true,
+      "fixed_stationary": false,
+      "x53_reference_stationary": false,
+      "fixed_ci95_pct": 2.7517,
+      "fixed_n_blocks": 16,
+      "fixed_note": "CI95 2.75% > 1.0%"
+    },
+    {
+      "name": "stationary_positive_control",
+      "defect": null,
+      "expected_stationary": true,
+      "x06_stationary": true,
+      "fixed_stationary": true,
+      "x53_reference_stationary": true,
+      "fixed_ci95_pct": 0.0013,
+      "fixed_n_blocks": 18,
+      "fixed_note": "All criteria met"
+    },
+    {
+      "name": "nonstationary_ramp",
+      "defect": null,
+      "expected_stationary": false,
+      "x06_stationary": false,
+      "fixed_stationary": false,
+      "x53_reference_stationary": false,
+      "fixed_ci95_pct": 17.7069,
+      "fixed_n_blocks": 18,
+      "fixed_note": "Half-window diff 60.03% > 2.0%; Trend 46.17% > 1.0%; CI95 17.71% > 1.0%"
+    },
+    {
+      "name": "nonstationary_oscillation",
+      "defect": null,
+      "expected_stationary": false,
+      "x06_stationary": false,
+      "fixed_stationary": false,
+      "x53_reference_stationary": false,
+      "fixed_ci95_pct": 1.8131,
+      "fixed_n_blocks": 18,
+      "fixed_note": "CI95 1.81% > 1.0%"
+    }
+  ]
+}
