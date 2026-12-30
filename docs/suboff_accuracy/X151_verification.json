@@ -1,0 +1,98 @@
+{
+  "adjudication": {
+    "both_ti5_early_each_grid": true,
+    "hypothesis_supported": false,
+    "interpretation": "Inlet perturbations are detectable, but the predeclared intensity-dominance condition is not met.",
+    "label": "TRANSIENT_OR_PHASE_SENSITIVE_MICRO",
+    "max_decay_ratio": 1.655567040475557,
+    "max_tail_abs_delta_pct": 35.41224557985552,
+    "n_early_detected": 6,
+    "n_persistent_ge_0p8": 3,
+    "n_tail_detected": 6,
+    "n_tail_gt_2pct": 6,
+    "phase_sensitive": true
+  },
+  "baseline_repeats": {
+    "20": {
+      "bitwise_identical": true,
+      "max_abs_ct_delta": 0.0,
+      "max_abs_force_delta": 0.0
+    },
+    "30": {
+      "bitwise_identical": true,
+      "max_abs_ct_delta": 0.0,
+      "max_abs_force_delta": 0.0
+    }
+  },
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x151_test_inlet_turbulence_sensitivity.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 42,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x151_inlet_turbulence_sensitivity.py --selftest",
+      "exit_code": 0,
+      "result": "3/3 non-production operators active; 4/4 contracts pass"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x151_inlet_turbulence_sensitivity.py --check",
+      "exit_code": 0,
+      "result": "TRANSIENT_OR_PHASE_SENSITIVE_MICRO"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x151_inlet_turbulence_sensitivity.py --figure /tmp/x151_inlet_turbulence.png",
+      "exit_code": 0,
+      "png_size": [
+        2244,
+        612
+      ]
+    }
+  ],
+  "evidence_mutation_tests": {
+    "categories": [
+      "schema",
+      "ct_hash",
+      "stationary_label",
+      "profile_contract",
+      "repeat_claim",
+      "comparison",
+      "prereg_hash"
+    ],
+    "rejected": 7
+  },
+  "independence": "executor self-check only; independent review not_run",
+  "lane": "X151",
+  "mission": "m36543",
+  "post_commit": {
+    "check_exit_code": 0,
+    "pytest_failed": 0,
+    "pytest_passed": 42,
+    "pytest_skipped": 0,
+    "selftest_exit_code": 0
+  },
+  "report": {
+    "figures_count": 1,
+    "payload_bytes": 215962,
+    "readback_all_checks_pass": true,
+    "report_id": 40087,
+    "status": "published"
+  },
+  "resources": {
+    "gpu_hours": 0,
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "remote_node_hours": 0,
+    "solver_runs": 10,
+    "solver_steps": 800,
+    "wall_s_sum": 245.2935443557799
+  },
+  "schema": "suboff-accuracy/x151-verification/v1",
+  "site_gate": {
+    "files_scanned": 8,
+    "nonempty_results": 0
+  },
+  "status": "待独立复核"
+}
