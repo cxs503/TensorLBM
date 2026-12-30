@@ -1,0 +1,888 @@
+{
+  "canonical_numeric_control": {
+    "description": "Synthetic numeric control only; known pair-identity defects are not repaired.",
+    "x211_accepted": true,
+    "x211_additional_reasons": [],
+    "x211_crashed": false,
+    "x211_reasons": [],
+    "x212_accepted": true,
+    "x212_additional_reasons": [],
+    "x212_reasons": []
+  },
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "field/grid-convergence replay",
+    "high-Re stair/BFL pair",
+    "experimental C_T accuracy and engineering acceptance"
+  ],
+  "disposition": "REQUEST_CHANGES to X211 before its strict gate is reused in SP1; X212 companion gate is pending independent review",
+  "findings": [
+    {
+      "evidence": "M03-M05 are accepted after shifting the force-control box, changing its margin, or moving the hull center outside the grid.",
+      "id": "X212-F1",
+      "likelihood": "confirmed",
+      "remediation": "Recompute hull center from grid parity and recompute margin/bounds from L, D, center, half-domain flag, and grid extents.",
+      "scope": "control-volume and hull-placement contract",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M01 permutes run_id labels across lengths and M02 assigns another allowed source commit to a pair; both remain accepted.",
+      "id": "X212-F2",
+      "likelihood": "confirmed",
+      "remediation": "Bind each active run_id to its frozen configuration and source_commit by snapshot identity.",
+      "scope": "run identity and source provenance binding",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M07-M09 are accepted after changing analytic displacement, the bare-hull wetted-area alias, or the hull type.",
+      "id": "X212-F3",
+      "likelihood": "confirmed",
+      "remediation": "Recompute analytic Cb from displacement and L/D, bind all wetted-area aliases, and require bare-hull type/scale/scope fields.",
+      "scope": "analytic geometry and reference qualification",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M10 doubles initial/final mass while preserving mass drift and remains accepted.",
+      "id": "X212-F4",
+      "likelihood": "confirmed",
+      "remediation": "Bind initial mass to cells_total within floating-point tolerance and require positive finite initial/final mass.",
+      "scope": "conservation evidence binding",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M11 removes BFL diagnostics and M12 inverts the q range; both remain accepted.",
+      "id": "X212-F5",
+      "likelihood": "confirmed",
+      "remediation": "Require BFL diagnostics for BFL runs, null diagnostics for stair runs, positive link count, and ordered finite q statistics.",
+      "scope": "BFL wall-model diagnostics",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M06 makes the x domain scaling negative in both scaling fields and remains accepted.",
+      "id": "X212-F6",
+      "likelihood": "confirmed",
+      "remediation": "Require positive finite domain scalings [3.0, 0.8, 0.4/0.8] in hull-length units and physical scaling [3.0, 0.8, 0.8].",
+      "scope": "domain scaling semantics",
+      "severity": "MEDIUM"
+    },
+    {
+      "evidence": "R01-R03 trigger uncaught AttributeError in X211 rather than a structured rejection.",
+      "id": "X212-F7",
+      "likelihood": "confirmed",
+      "remediation": "Catch all ordinary evaluation exceptions at the wrapper boundary and return a fail-closed result.",
+      "scope": "malformed-container fail-closed behavior",
+      "severity": "MEDIUM"
+    }
+  ],
+  "generated_utc": "2026-12-30T16:57:59.845823+00:00",
+  "identity_normalized_control": {
+    "description": "Synthetic in-memory gate control only; archived evidence is not modified.",
+    "x211_accepted": true,
+    "x211_additional_reasons": [],
+    "x211_crashed": false,
+    "x211_reasons": [],
+    "x212_accepted": true,
+    "x212_additional_reasons": [],
+    "x212_reasons": []
+  },
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The identity-normalized control isolates gate behavior and is not a physical evidence repair.",
+    "No solver steps, field replay, remote jobs, high-Re pair, or experimental reference were used."
+  ],
+  "legal_controls": [
+    {
+      "description": "canonical numeric control",
+      "id": "C01",
+      "require_pair_identity": false,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": []
+    },
+    {
+      "description": "identity-normalized canonical full control",
+      "id": "C02",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": []
+    },
+    {
+      "description": "reversed run order",
+      "id": "C03",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": []
+    },
+    {
+      "description": "harmless top-level metadata",
+      "id": "C04",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": []
+    },
+    {
+      "description": "timestamp metadata changed",
+      "id": "C05",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": []
+    },
+    {
+      "description": "wall-time metadata changed",
+      "id": "C06",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": []
+    },
+    {
+      "description": "extra smoke run ignored",
+      "id": "C07",
+      "require_pair_identity": true,
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": true,
+      "x212_additional_reasons": [],
+      "x212_reasons": []
+    }
+  ],
+  "malformed_probes": [
+    {
+      "description": "parameters container set to null",
+      "id": "R01",
+      "probe": {
+        "field": "parameters",
+        "value": null
+      },
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": true,
+      "x211_reasons": [
+        "x211_evaluation_error:AttributeError"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "x211_evaluation_error:AttributeError"
+      ]
+    },
+    {
+      "description": "geometry container set to null",
+      "id": "R02",
+      "probe": {
+        "field": "geometry",
+        "value": null
+      },
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": true,
+      "x211_reasons": [
+        "x211_evaluation_error:AttributeError"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "x211_evaluation_error:AttributeError"
+      ]
+    },
+    {
+      "description": "force container set to null",
+      "id": "R03",
+      "probe": {
+        "field": "force",
+        "value": null
+      },
+      "x211_accepted": false,
+      "x211_additional_reasons": [],
+      "x211_crashed": true,
+      "x211_reasons": [
+        "x211_evaluation_error:AttributeError"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "x211_evaluation_error:AttributeError"
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "description": "run_id labels permuted across lengths",
+      "id": "M01",
+      "probe": {
+        "run_ids": {
+          "sah5r2_re1e3_L060_bfl": [
+            60.0,
+            "bfl"
+          ],
+          "sah5r2_re1e3_L060_stair": [
+            90.0,
+            "stair"
+          ],
+          "sah5r2_re1e3_L090_bfl": [
+            90.0,
+            "bfl"
+          ],
+          "sah5r2_re1e3_L090_stair": [
+            60.0,
+            "stair"
+          ],
+          "sah5r2_re1e3_L120_bfl": [
+            120.0,
+            "bfl"
+          ],
+          "sah5r2_re1e3_L120_stair": [
+            120.0,
+            "stair"
+          ]
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_stair:run_id_length_mismatch",
+        "sah5r2_re1e3_L090_stair:run_id_length_mismatch"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_stair:run_id_length_mismatch",
+        "sah5r2_re1e3_L090_stair:run_id_length_mismatch"
+      ]
+    },
+    {
+      "description": "source_commit pair replaced by another allowed commit",
+      "id": "M02",
+      "probe": {
+        "source_commits": {
+          "sah5r2_re1e3_L060_bfl": "1f222524e",
+          "sah5r2_re1e3_L060_stair": "1f222524e",
+          "sah5r2_re1e3_L090_bfl": "f41686f3d",
+          "sah5r2_re1e3_L090_stair": "f41686f3d",
+          "sah5r2_re1e3_L120_bfl": "f41686f3d",
+          "sah5r2_re1e3_L120_stair": "f41686f3d"
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:source_commit_not_bound_to_snapshot",
+        "sah5r2_re1e3_L060_stair:source_commit_not_bound_to_snapshot"
+      ]
+    },
+    {
+      "description": "control-volume x bounds shifted by one cell",
+      "id": "M03",
+      "probe": {
+        "bounds_L90": {
+          "bfl": {
+            "x0": 57,
+            "x1": 162,
+            "y0": 23,
+            "y1": 50,
+            "z0": 23,
+            "z1": 50
+          },
+          "stair": {
+            "x0": 57,
+            "x1": 162,
+            "y0": 23,
+            "y1": 50,
+            "z0": 23,
+            "z1": 50
+          }
+        }
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L090_stair:control_volume_bounds_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L090_stair:control_volume_bounds_identity"
+      ]
+    },
+    {
+      "description": "control-volume margin changed to 999",
+      "id": "M04",
+      "probe": {
+        "margin_L60": 999
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:control_volume_margin_identity",
+        "sah5r2_re1e3_L060_stair:control_volume_margin_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:control_volume_margin_identity",
+        "sah5r2_re1e3_L060_stair:control_volume_margin_identity"
+      ]
+    },
+    {
+      "description": "hull center x/y moved outside the grid",
+      "id": "M05",
+      "probe": {
+        "center_L120": [
+          -1.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_bfl:hull_center_grid_identity",
+        "sah5r2_re1e3_L120_stair:control_volume_bounds_identity",
+        "sah5r2_re1e3_L120_stair:hull_center_grid_identity"
+      ]
+    },
+    {
+      "description": "domain scaling x component made negative",
+      "id": "M06",
+      "probe": {
+        "domain_scaling": [
+          -3.0,
+          0.8,
+          0.8
+        ],
+        "physical_domain_scaling": [
+          -3.0,
+          0.8,
+          0.8
+        ]
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:domain_scaling_positive",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_positive"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:domain_scaling_positive",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_bfl:physical_domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:domain_scaling_positive",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_identity",
+        "sah5r2_re1e3_L090_stair:physical_domain_scaling_positive"
+      ]
+    },
+    {
+      "description": "analytic displacement increased by 1 percent",
+      "id": "M07",
+      "probe": {
+        "displacement_L60": 1847.5526
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L060_stair:analytic_displacement_cb_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L060_stair:analytic_displacement_cb_identity"
+      ]
+    },
+    {
+      "description": "bare-hull wetted-area alias changed to 999",
+      "id": "M08",
+      "probe": {
+        "bare_hull_area_L120": 999.0
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ]
+    },
+    {
+      "description": "analytic hull type changed to appendage",
+      "id": "M09",
+      "probe": {
+        "hull_type_L90": "appendage"
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_hull_type",
+        "sah5r2_re1e3_L090_stair:analytic_hull_type"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_hull_type",
+        "sah5r2_re1e3_L090_stair:analytic_hull_type"
+      ]
+    },
+    {
+      "description": "initial/final mass scaled by two with drift preserved",
+      "id": "M10",
+      "probe": {
+        "final_mass": 864390.6875,
+        "initial_mass": 864359.9375,
+        "mass_drift_pct": 0.003557545724404887
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity",
+        "sah5r2_re1e3_L060_stair:conservation_initial_mass_grid_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:conservation_initial_mass_grid_identity",
+        "sah5r2_re1e3_L060_stair:conservation_initial_mass_grid_identity"
+      ]
+    },
+    {
+      "description": "BFL diagnostics removed from a BFL pair",
+      "id": "M11",
+      "probe": {
+        "bfl_L90": null
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:bfl_diagnostics_missing"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:bfl_diagnostics_missing"
+      ]
+    },
+    {
+      "description": "BFL q range inverted",
+      "id": "M12",
+      "probe": {
+        "q_max": 1.0,
+        "q_min": 2.0
+      },
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_crashed": false,
+      "x211_reasons": [],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:bfl_q_order"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:bfl_q_order"
+      ]
+    }
+  ],
+  "prior_x211_mutations": [
+    {
+      "description": "both L60 stationarity block sizes set to one sample and summaries recomputed",
+      "id": "M01",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ]
+    },
+    {
+      "description": "both L90 physical flow-through step counts halved with ratios recomputed",
+      "id": "M02",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ]
+    },
+    {
+      "description": "both L60 primitive voxel/analytic Cb fields removed",
+      "id": "M03",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ]
+    },
+    {
+      "description": "both L90 voxel solid-cell counts set to -1",
+      "id": "M04",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ]
+    },
+    {
+      "description": "both L120 voxel solid-cell counts set above cells_total",
+      "id": "M05",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ]
+    },
+    {
+      "description": "both L60 voxel solid-cell counts set to non-integer 1.5",
+      "id": "M06",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ]
+    },
+    {
+      "description": "both L90 nested analytic Cb values incremented by 0.01",
+      "id": "M07",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L090_stair:analytic_displacement_cb_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_bfl:analytic_displacement_cb_identity",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_displacement_cb_identity"
+      ]
+    },
+    {
+      "description": "both L120 nested analytic wetted areas incremented by 1 lu^2",
+      "id": "M08",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_bfl:analytic_bare_hull_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_bare_hull_area_alias"
+      ]
+    },
+    {
+      "description": "both L60 mass-drift summaries set to 999 percent",
+      "id": "M09",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ]
+    },
+    {
+      "description": "both L90 sample intervals set to fractional 20.5",
+      "id": "M10",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ]
+    },
+    {
+      "description": "both L120 warmup/completed/requested steps made fractional with ratios recomputed",
+      "id": "M11",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ]
+    },
+    {
+      "description": "both L60 expected stationarity block counts made float 8.0",
+      "id": "M12",
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ],
+      "x211_crashed": false,
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ],
+      "x212_accepted": false,
+      "x212_additional_reasons": [],
+      "x212_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ]
+    }
+  ],
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "wall_s": 1.9373477399349213
+  },
+  "schema": "suboff-x212-x211-gate-audit/v1",
+  "summary": {
+    "canonical_numeric_accepted": true,
+    "identity_normalized_full_accepted": true,
+    "independent_canonical_checks": {
+      "control_volume_mismatches": 0,
+      "max_analytic_cb_relative_difference": 5.32054752274155e-05,
+      "max_initial_mass_relative_difference": 1.4610655258667041e-07
+    },
+    "legal_control_total": 7,
+    "malformed_probe_total": 3,
+    "mutation_total": 12,
+    "prior_mutation_total": 12,
+    "x211_false_accepts": 12,
+    "x211_malformed_crashes": 3,
+    "x212_legal_control_accepts": 7,
+    "x212_malformed_rejections": 3,
+    "x212_mutation_rejections": 12,
+    "x212_prior_mutation_rejections": 12
+  },
+  "target": {
+    "all_hashes_ok": true,
+    "snapshot_hash_ok": true,
+    "snapshot_sha256": "3e4bf331d304c39f3fff6c04f0ed6c56c70cc2f0ff2a87c1cf87bebe90712e3a",
+    "x206_commit": "5f24d0f4d4ec7c7ca621c110d53a6822436d2e60",
+    "x206_gate_hash_ok": true,
+    "x206_gate_sha256": "50943e3770376e1ded58d9c8dd4c8954c9481d0f55f4f59fa0a0311ebe81f57e",
+    "x209_commit": "9e86e24def1388bfa8e6aae01afcfa5f6a0b97cc",
+    "x209_hash_ok": true,
+    "x209_path": "tools/suboff_accuracy/x209_x206_gate_audit.py",
+    "x209_sha256": "a4d90251c9bf82bb9f134a35fc2c7c430ed86fba4cf0898e7da9edcb238b6ffc",
+    "x211_commit": "d9684e7c8f67cd89a858b2d456b03a10beecb61c",
+    "x211_hash_ok": true,
+    "x211_path": "tools/suboff_accuracy/x211_x209_gate_audit.py",
+    "x211_sha256": "e562cc242bc712909d2a1b17b287b5c79c1312a1076ca27bb646e9e99c73bb99"
+  }
+}

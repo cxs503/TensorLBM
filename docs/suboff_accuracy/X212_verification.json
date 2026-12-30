@@ -1,0 +1,68 @@
+{
+  "audit_summary": {
+    "canonical_numeric_accepted": true,
+    "identity_normalized_full_accepted": true,
+    "independent_canonical_checks": {
+      "control_volume_mismatches": 0,
+      "max_analytic_cb_relative_difference": 5.32054752274155e-05,
+      "max_initial_mass_relative_difference": 1.4610655258667041e-07
+    },
+    "legal_control_total": 7,
+    "malformed_probe_total": 3,
+    "mutation_total": 12,
+    "prior_mutation_total": 12,
+    "x211_false_accepts": 12,
+    "x211_malformed_crashes": 3,
+    "x212_legal_control_accepts": 7,
+    "x212_malformed_rejections": 3,
+    "x212_mutation_rejections": 12,
+    "x212_prior_mutation_rejections": 12
+  },
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "field/grid-convergence replay",
+    "high-Re stair/BFL pair",
+    "experimental C_T accuracy and engineering acceptance"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x212_x211_gate_audit.py --check",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"ok\": true, \"summary\": {\"mutation_total\": 12, \"x211_false_accepts\": 12, \"x212_mutation_rejections\": 12, \"legal_control_total\": 7, \"x212_legal_control_accepts\": 7, \"canonical_numeric_accepted\": true, \"identity_normalized_full_accepted\": true, \"malformed_probe_total\": 3, \"x211_malformed_crashes\": 3, \"x212_malformed_rejections\": 3, \"prior_mutation_total\": 12, \"x212_prior_mutation_rejections\": 12, \"independent_canonical_checks\": {\"control_volume_mismatches\": 0, \"max_analytic_cb_relative_difference\": 5.32054752274155e-05, \"max_initial_mass_relative_difference\": 1.4610655258667041e-07}}, \"out_json\": \"/root/tp-agent/work/m36876/docs/suboff_accuracy/X212_x211_gate_audit.json\", \"out_md\": \"/root/tp-agent/work/m36876/docs/suboff_accuracy/X212_x211_gate_audit.md\"}"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x212_test_x211_gate_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 47,
+      "skipped": 0,
+      "stderr": "",
+      "stdout_tail": "    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n47 passed, 1 warning in 4.11s",
+      "warnings": 1
+    }
+  ],
+  "disposition": "REQUEST_CHANGES to X211 before its strict gate is reused in SP1; X212 companion gate is pending independent review",
+  "generated_utc": "2026-12-30T16:58:17.323261+00:00",
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The identity-normalized control isolates gate behavior and is not a physical evidence repair.",
+    "No solver steps, field replay, remote jobs, high-Re pair, or experimental reference were used."
+  ],
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "wall_s": 1.9373477399349213
+  },
+  "schema": "suboff-x212-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X212_prereg.json": [],
+    "docs/suboff_accuracy/X212_x211_gate_audit.json": [],
+    "docs/suboff_accuracy/X212_x211_gate_audit.md": [],
+    "tools/suboff_accuracy/x212_test_x211_gate_audit.py": [],
+    "tools/suboff_accuracy/x212_x211_gate_audit.py": []
+  }
+}
