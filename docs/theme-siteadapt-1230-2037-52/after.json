@@ -1,0 +1,206 @@
+{
+  "controls": [
+    {
+      "accepted": true,
+      "error_code": null,
+      "name": "plain",
+      "path": "report.txt"
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "name": "nested",
+      "path": "dir/report.txt"
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "name": "unicode",
+      "path": "unicode/\u8239\u8236.txt"
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "name": "internal_spaces",
+      "path": "spaces are allowed/internal file.txt"
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "name": "internal_dots",
+      "path": "dots.allowed/file..name.txt"
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "name": "reserved_prefix_only",
+      "path": "CONSOLE.txt"
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "name": "com10_is_not_reserved",
+      "path": "com10.txt"
+    },
+    {
+      "accepted": true,
+      "error_code": null,
+      "name": "reserved_prefix_directory",
+      "path": "dir/CONSOLE/file.txt"
+    }
+  ],
+  "label": "after",
+  "mutations": [
+    {
+      "accepted": false,
+      "error_code": "alternate_data_stream",
+      "expected_code": "alternate_data_stream",
+      "name": "ads_file",
+      "path": "report.txt:stream"
+    },
+    {
+      "accepted": false,
+      "error_code": "alternate_data_stream",
+      "expected_code": "alternate_data_stream",
+      "name": "ads_nested",
+      "path": "dir/report.txt:stream"
+    },
+    {
+      "accepted": false,
+      "error_code": "alternate_data_stream",
+      "expected_code": "alternate_data_stream",
+      "name": "ads_directory",
+      "path": "dir:stream/file.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_reserved_name",
+      "expected_code": "windows_reserved_name",
+      "name": "reserved_con",
+      "path": "CON"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_reserved_name",
+      "expected_code": "windows_reserved_name",
+      "name": "reserved_con_ext",
+      "path": "con.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_reserved_name",
+      "expected_code": "windows_reserved_name",
+      "name": "reserved_nul",
+      "path": "NUL"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_reserved_name",
+      "expected_code": "windows_reserved_name",
+      "name": "reserved_com1",
+      "path": "COM1"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_reserved_name",
+      "expected_code": "windows_reserved_name",
+      "name": "reserved_lpt9_ext",
+      "path": "LPT9.log"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_reserved_name",
+      "expected_code": "windows_reserved_name",
+      "name": "reserved_com_superscript",
+      "path": "COM\u00b9.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_reserved_name",
+      "expected_code": "windows_reserved_name",
+      "name": "reserved_conin",
+      "path": "CONIN$"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_reserved_name",
+      "expected_code": "windows_reserved_name",
+      "name": "reserved_conout",
+      "path": "CONOUT$"
+    },
+    {
+      "accepted": false,
+      "error_code": "trailing_dot_or_space",
+      "expected_code": "trailing_dot_or_space",
+      "name": "trailing_dot",
+      "path": "report."
+    },
+    {
+      "accepted": false,
+      "error_code": "trailing_dot_or_space",
+      "expected_code": "trailing_dot_or_space",
+      "name": "trailing_space",
+      "path": "report "
+    },
+    {
+      "accepted": false,
+      "error_code": "trailing_dot_or_space",
+      "expected_code": "trailing_dot_or_space",
+      "name": "parent_alias_space",
+      "path": ".. /escape.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "trailing_dot_or_space",
+      "expected_code": "trailing_dot_or_space",
+      "name": "parent_alias_dot",
+      "path": ".../escape.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "trailing_dot_or_space",
+      "expected_code": "trailing_dot_or_space",
+      "name": "nested_trailing_dot",
+      "path": "dir./file.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "trailing_dot_or_space",
+      "expected_code": "trailing_dot_or_space",
+      "name": "nested_trailing_space",
+      "path": "dir /file.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_forbidden_character",
+      "expected_code": "windows_forbidden_character",
+      "name": "forbidden_star",
+      "path": "report*.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "windows_forbidden_character",
+      "expected_code": "windows_forbidden_character",
+      "name": "forbidden_question",
+      "path": "report?.txt"
+    },
+    {
+      "accepted": false,
+      "error_code": "control_character",
+      "expected_code": "control_character",
+      "name": "control_character",
+      "path": "report\u0001.txt"
+    }
+  ],
+  "summary": {
+    "control_accepts": 8,
+    "control_count": 8,
+    "control_rejects": 0,
+    "expected_code_matches": 20,
+    "mutation_accepts": 0,
+    "mutation_count": 20,
+    "mutation_rejects": 20
+  },
+  "tool": "tools/theme-siteadapt-1229-1835-83_artifact_contract_audit.py",
+  "tool_sha256": "e7529478b870fb179f8b4f95f9a2a02e6c5f52f7e9e171446a41634e187a86ad"
+}

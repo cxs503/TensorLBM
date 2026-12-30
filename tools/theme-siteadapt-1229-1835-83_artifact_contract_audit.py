@@ -2,7 +2,8 @@
 
 The auditor checks both the JSON manifest and the tar member set.  It is
 intentionally independent of the pack/unpack implementation so that a shared
-helper bug cannot make the audit agree with itself.
+helper bug cannot make the audit agree with itself.  Member paths must be
+canonical and portable across POSIX and Windows-style filesystems.
 
 Usage:
     python tools/theme-siteadapt-1229-1835-83_artifact_contract_audit.py audit archive.tar
@@ -37,6 +38,12 @@ _TOP_KEYS = {
     "manifest_sha256",
 }
 _FILE_KEYS = {"path", "size", "md5"}
+_WINDOWS_FORBIDDEN_CHARS = frozenset('<>"|?*')
+_WINDOWS_RESERVED_NAMES = frozenset(
+    {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$", "CLOCK$"}
+)
+_WINDOWS_RESERVED_DEVICE_RE = re.compile(r"^(?:COM|LPT)([1-9¹²³])$")
+_SUPERSCRIPT_DIGITS = str.maketrans({"¹": "1", "²": "2", "³": "3"})
 
 
 class ContractError(Exception):
@@ -56,6 +63,13 @@ def _portable_key(path: str) -> str:
     return unicodedata.normalize("NFC", path).casefold()
 
 
+def _is_windows_reserved_name(component: str) -> bool:
+    basename = component.split(".", 1)[0].translate(_SUPERSCRIPT_DIGITS).upper()
+    return basename in _WINDOWS_RESERVED_NAMES or bool(
+        _WINDOWS_RESERVED_DEVICE_RE.fullmatch(basename)
+    )
+
+
 def _validate_path(path: Any, *, field: str) -> str:
     if not isinstance(path, str) or not path:
         raise ContractError("invalid_path", f"{field} must be a non-empty string")
@@ -70,6 +84,29 @@ def _validate_path(path: Any, *, field: str) -> str:
         raise ContractError("noncanonical_path", f"{field} is not canonical: {path!r}")
     if _portable_key(path) == MANIFEST_NAME.casefold():
         raise ContractError("reserved_path", f"{field} uses the reserved manifest name")
+    for component in parts:
+        if any(ord(char) < 32 or ord(char) == 127 for char in component):
+            raise ContractError(
+                "control_character", f"{field} contains a control character"
+            )
+        if ":" in component:
+            raise ContractError(
+                "alternate_data_stream", f"{field} contains an alternate data stream"
+            )
+        if any(char in _WINDOWS_FORBIDDEN_CHARS for char in component):
+            raise ContractError(
+                "windows_forbidden_character",
+                f"{field} contains a character forbidden by portable filesystems",
+            )
+        if component.endswith((" ", ".")):
+            raise ContractError(
+                "trailing_dot_or_space",
+                f"{field} has a component with a trailing dot or space",
+            )
+        if _is_windows_reserved_name(component):
+            raise ContractError(
+                "windows_reserved_name", f"{field} uses a reserved device name"
+            )
     return path
 
 
