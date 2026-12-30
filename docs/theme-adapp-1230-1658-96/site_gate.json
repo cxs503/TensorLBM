@@ -1,0 +1,61 @@
+{
+  "all_clear": true,
+  "files": [
+    {
+      "path": "tools/theme-adapp-1230-1658-96_mrt_cumulant_first_order_audit.py",
+      "findings": []
+    },
+    {
+      "path": "tests/test_theme-adapp-1230-1658-96_mrt_cumulant_first_order_audit.py",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/REPORT.md",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/audit.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/audit_check.rc.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/audit_check.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/commands.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/mutations.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/pytest_new.rc.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/pytest_new.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/pytest_related.rc.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/pytest_related.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/recompute.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-adapp-1230-1658-96/regeneration.json",
+      "findings": []
+    }
+  ]
+}

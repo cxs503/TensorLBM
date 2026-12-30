@@ -1,0 +1,11 @@
+PYTHONPATH=$PWD/src python3 tools/theme-adapp-1230-1658-96_mrt_cumulant_first_order_audit.py --audit
+# exit=0; evidence=audit_check.txt
+
+PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme-adapp-1230-1658-96_mrt_cumulant_first_order_audit.py
+# exit=0; 35 passed; evidence=pytest_new.txt
+
+PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1229_1635_90_mrt_cumulant_ad.py tests/test_ad_mrt_cumulant_gemm_m35967.py
+# exit=0; 21 passed; evidence=pytest_related.txt
+
+site_gate.scan_strict was run on every added file; all findings were [].
+# machine evidence=site_gate.json

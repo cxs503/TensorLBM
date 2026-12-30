@@ -1,0 +1,176 @@
+{
+  "schema": "tensorlbm.adapp.mrt-cumulant-first-order-audit/v1",
+  "task": "theme-adapp-1230-1658-96",
+  "input": {
+    "path": "docs/theme_adapp_1229_1635_90/results.json",
+    "sha256": "7344eb8c4ce70368b3c55db0052653a819b05a575517caa3c9c3b120bf4e920b"
+  },
+  "harness": {
+    "path": "examples/theme_adapp_1229_1635_90_mrt_cumulant_ad.py",
+    "sha256": "72a88eee95257ba03cce939b3f1d5e3f1e3d372bdc382f1347180a5a2117bef3"
+  },
+  "source_sha256": {
+    "autograd_path.py": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+    "gemm_step.py": "84eef93a79191ba08e826ef917f256844a6631581a5dfa3d90d1ec43bcd08895",
+    "gemm_collision.py": "f8f0ffb4f2076f4808b09bc29a522de019324ca566dc1a8dc393d8ad5e7101ab",
+    "cumulant.py": "41e552c664aafdd7aef83cc298c4f91490a5a5912046f56f8f11f43b67f39a70",
+    "solver3d.py": "01e2220e6f4f3279b0a72fce890fc8b441e56946ca26c54701189669843d1c92"
+  },
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1"
+  },
+  "canonical": {
+    "valid": true,
+    "checks": 29,
+    "passed": 29,
+    "recompute_metrics": 17,
+    "recompute_max_abs_diff": 0.0,
+    "regeneration_max_abs_diff": 0.0
+  },
+  "mutations": {
+    "total": 16,
+    "legacy_accepted": 16,
+    "strict_rejected": 16,
+    "rows": [
+      {
+        "mutation": "config_grid",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "config.grid mismatch"
+      },
+      {
+        "mutation": "config_seed",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "config.seed mismatch"
+      },
+      {
+        "mutation": "config_steps",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "config.steps mismatch"
+      },
+      {
+        "mutation": "threshold_forward",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "thresholds.forward_rel mismatch: got=0.001, expected=1e-12"
+      },
+      {
+        "mutation": "threshold_gradient",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "thresholds.grad_rel_vs_eager mismatch: got=0.001, expected=1e-09"
+      },
+      {
+        "mutation": "threshold_ad_fd",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "thresholds.ad_vs_fd_rel mismatch: got=0.001, expected=1e-06"
+      },
+      {
+        "mutation": "parity_forward_abs_without_rel",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "forward_gradient_parity.mrt_periodic.forward_max_rel inconsistent with non-zero absolute error"
+      },
+      {
+        "mutation": "parity_grad_abs_without_rel",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "forward_gradient_parity.mrt_periodic.grad_f_max_rel inconsistent with non-zero absolute error"
+      },
+      {
+        "mutation": "parity_tau_scalar",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "forward_gradient_parity.mrt_periodic.grad_tau_rel mismatch: got=0.0, expected=0.012027495401939467"
+      },
+      {
+        "mutation": "ad_scalar",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "ad_vs_fd[0].rel_h1e-04 mismatch: got=1.5012601880567123e-08, expected=0.012027510233977348"
+      },
+      {
+        "mutation": "fd_scalar",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "ad_vs_fd[0].rel_h1e-04 mismatch: got=1.5012601880567123e-08, expected=0.01217390175394465"
+      },
+      {
+        "mutation": "ad_derived_rel",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "ad_vs_fd[0].rel_h1e-04 mismatch: got=0.0, expected=1.5012601880567123e-08"
+      },
+      {
+        "mutation": "rate_scalar",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "rate_gradient_parity_vs_eager.mrt.s_e.rel mismatch: got=0.0, expected=0.1722270426998089"
+      },
+      {
+        "mutation": "duplicate_ad_case",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "ad_vs_fd[1] case mismatch"
+      },
+      {
+        "mutation": "verdict_count",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "verdict.passed mismatch"
+      },
+      {
+        "mutation": "omega_odd_gradient",
+        "legacy_accepted": true,
+        "strict_accepted": false,
+        "strict_error": "verdict.passed mismatch"
+      }
+    ]
+  },
+  "controls": {
+    "total": 6,
+    "strict_accepted": 6,
+    "rows": [
+      {
+        "control": "canonical",
+        "strict_accepted": true,
+        "strict_error": null
+      },
+      {
+        "control": "reversed_key_order",
+        "strict_accepted": true,
+        "strict_error": null
+      },
+      {
+        "control": "integral_numbers_as_ints",
+        "strict_accepted": true,
+        "strict_error": null
+      },
+      {
+        "control": "negative_zero",
+        "strict_accepted": true,
+        "strict_error": null
+      },
+      {
+        "control": "compact_json_roundtrip",
+        "strict_accepted": true,
+        "strict_error": null
+      },
+      {
+        "control": "pretty_json_roundtrip",
+        "strict_accepted": true,
+        "strict_error": null
+      }
+    ]
+  },
+  "verdict": {
+    "pass": true,
+    "legacy_false_acceptance_rate": 1.0,
+    "strict_false_acceptance_rate": 0.0,
+    "note": "implementation complete, pending independent verification"
+  }
+}
