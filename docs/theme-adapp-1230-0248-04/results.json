@@ -1,0 +1,4988 @@
+{
+  "config": {
+    "band_atol": 1e-12,
+    "coord_atol": 1e-12
+  },
+  "controls": [
+    {
+      "expected": {
+        "a": 0.8,
+        "b": 1.2
+      },
+      "max_coord_diff": 0.0,
+      "name": "zero_gradient",
+      "pass": true,
+      "projected": {
+        "a": 0.8,
+        "b": 1.2
+      }
+    },
+    {
+      "expected": {
+        "a": 1.001,
+        "b": 1.0
+      },
+      "max_coord_diff": 0.0,
+      "name": "inside_band",
+      "pass": true,
+      "projected": {
+        "a": 1.001,
+        "b": 1.0
+      }
+    },
+    {
+      "expected": {
+        "a": 1.15,
+        "b": 1.15
+      },
+      "max_coord_diff": 0.0,
+      "name": "infeasible_upper",
+      "pass": true,
+      "projected": {
+        "a": 1.15,
+        "b": 1.15
+      }
+    },
+    {
+      "expected": {
+        "a": 0.85,
+        "b": 0.85
+      },
+      "max_coord_diff": 0.0,
+      "name": "infeasible_lower",
+      "pass": true,
+      "projected": {
+        "a": 0.85,
+        "b": 0.85
+      }
+    },
+    {
+      "expected": {
+        "a": 0.8,
+        "b": 1.2
+      },
+      "max_coord_diff": 0.0,
+      "name": "zero_tolerance",
+      "pass": true,
+      "projected": {
+        "a": 0.8,
+        "b": 1.2
+      }
+    },
+    {
+      "expected": {
+        "a": 1.005,
+        "b": 1.005
+      },
+      "max_coord_diff": 0.0,
+      "name": "upper_simple",
+      "pass": true,
+      "projected": {
+        "a": 1.005,
+        "b": 1.005
+      }
+    },
+    {
+      "expected": {
+        "a": 0.995,
+        "b": 0.995
+      },
+      "max_coord_diff": 0.0,
+      "name": "lower_simple",
+      "pass": true,
+      "projected": {
+        "a": 0.995,
+        "b": 0.995
+      }
+    },
+    {
+      "expected": {
+        "a": 1.0,
+        "b": 1.005
+      },
+      "max_coord_diff": 0.0,
+      "name": "fixed_width_dimension",
+      "pass": true,
+      "projected": {
+        "a": 1.0,
+        "b": 1.005
+      }
+    }
+  ],
+  "extreme_cases": [
+    {
+      "box_ok": true,
+      "displacement": 1.0000000827404e-310,
+      "feasible": true,
+      "finite": true,
+      "name": "tiny_positive_gradient",
+      "pass": true,
+      "projected": {
+        "a": 1.0000000001,
+        "b": 1.0
+      },
+      "residual": 8.27404e-318,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": 1.0000000827404e-310,
+      "feasible": true,
+      "finite": true,
+      "name": "tiny_negative_gradient",
+      "pass": true,
+      "projected": {
+        "a": 0.9999999999,
+        "b": 1.0
+      },
+      "residual": 8.27404e-318,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": 0.0,
+      "feasible": true,
+      "finite": true,
+      "name": "huge_positive_gradient",
+      "pass": true,
+      "projected": {
+        "a": 1.0,
+        "b": 1.0
+      },
+      "residual": 0.0,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": 0.0,
+      "feasible": true,
+      "finite": true,
+      "name": "huge_negative_gradient",
+      "pass": true,
+      "projected": {
+        "a": 1.0,
+        "b": 1.0
+      },
+      "residual": 0.0,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": 0.0,
+      "feasible": true,
+      "finite": true,
+      "name": "huge_cancellation_inside_band",
+      "pass": true,
+      "projected": {
+        "a": 2.0,
+        "b": 2.0
+      },
+      "residual": 0.0,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": 1.000088900582341e-12,
+      "feasible": true,
+      "finite": true,
+      "name": "small_tolerance_moderate_gradient",
+      "pass": true,
+      "projected": {
+        "a": 1.000000000001,
+        "b": 1.0
+      },
+      "residual": 8.890058234103173e-17,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": 0.10000000000000002,
+      "feasible": true,
+      "finite": true,
+      "name": "large_coordinate_moderate_displacement",
+      "pass": true,
+      "projected": {
+        "a": 1.0000000000000002e+149,
+        "b": 1.0
+      },
+      "residual": 1.3877787807814457e-17,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": 1e-300,
+      "feasible": false,
+      "finite": true,
+      "name": "infeasible_tiny_gradient_box_fallback",
+      "pass": true,
+      "projected": {
+        "a": 2.0,
+        "b": 1.0
+      },
+      "residual": 9.999999999e-301,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": -1e-200,
+      "feasible": true,
+      "finite": true,
+      "name": "mixed_dynamic_range_1e200",
+      "pass": true,
+      "projected": {
+        "a": 1.0,
+        "b": 2.0
+      },
+      "residual": 0.0,
+      "semantic_ok": true
+    },
+    {
+      "box_ok": true,
+      "displacement": -1e-300,
+      "feasible": true,
+      "finite": true,
+      "name": "mixed_dynamic_range_1e300",
+      "pass": true,
+      "projected": {
+        "a": 1.0,
+        "b": 2.0
+      },
+      "residual": 0.0,
+      "semantic_ok": true
+    }
+  ],
+  "implementation_sha256": "560e86f67ca508d315e69259eac3560eb92e213cc57d19c32b3c98ea02efabd5",
+  "invalid_cases": [
+    {
+      "baseline": {
+        "displacement": "nan",
+        "displacement_finite": false,
+        "finite": false,
+        "output": {
+          "a": "nan",
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "nan_candidate",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "x['a'] must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.10000000000000009,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.1,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "infinite_candidate",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "x['a'] must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": "nan",
+        "displacement_finite": false,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "nan_gradient",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "gv['a'] must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": "nan",
+        "displacement_finite": false,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "infinite_gradient",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "gv['a'] must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "nan_lower_bound",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "lo['a'] must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "infinite_upper_bound",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "hi['b'] must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "nan_tolerance",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "tol must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "infinite_tolerance",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "tol must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "negative_tolerance",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "tol must be non-negative",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "boolean_candidate",
+      "repaired": {
+        "error_type": "TypeError",
+        "message": "x['a'] must be a real number, not bool",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "boolean_gradient",
+      "repaired": {
+        "error_type": "TypeError",
+        "message": "gv['a'] must be a real number, not bool",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "boolean_lower_bound",
+      "repaired": {
+        "error_type": "TypeError",
+        "message": "lo['a'] must be a real number, not bool",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "boolean_tolerance",
+      "repaired": {
+        "error_type": "TypeError",
+        "message": "tol must be a real number, not bool",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "string_candidate",
+      "repaired": {
+        "error_type": "TypeError",
+        "message": "x['a'] must be a real number, not str",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "error_type": "TypeError",
+        "message": "can't multiply sequence by non-int of type 'str'",
+        "status": "error"
+      },
+      "baseline_bad_accept": false,
+      "name": "string_gradient",
+      "repaired": {
+        "error_type": "TypeError",
+        "message": "gv['a'] must be a real number, not str",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "error_type": "KeyError",
+        "message": "'b'",
+        "status": "error"
+      },
+      "baseline_bad_accept": false,
+      "name": "missing_gradient_key",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "x, gv, lo, and hi must have identical keys",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "extra_gradient_key",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "x, gv, lo, and hi must have identical keys",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "error_type": "KeyError",
+        "message": "'b'",
+        "status": "error"
+      },
+      "baseline_bad_accept": false,
+      "name": "missing_lower_bound_key",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "x, gv, lo, and hi must have identical keys",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.0,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "extra_upper_bound_key",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "x, gv, lo, and hi must have identical keys",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.10000000000000009,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 1.1,
+          "b": 1.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "reversed_bounds",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "lo['a'] must not exceed hi['a']",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": 0.0,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {},
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "empty_parameter_map",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "x must contain at least one parameter",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": "nan",
+        "displacement_finite": false,
+        "finite": false,
+        "output": {
+          "a": "nan"
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "displacement_overflow",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "linearised volume displacement must be finite",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    },
+    {
+      "baseline": {
+        "displacement": -1e-308,
+        "displacement_finite": true,
+        "finite": true,
+        "output": {
+          "a": 0.0
+        },
+        "status": "returned"
+      },
+      "baseline_bad_accept": true,
+      "name": "breakpoint_overflow",
+      "repaired": {
+        "error_type": "ValueError",
+        "message": "projection multiplier breakpoint overflowed",
+        "status": "error"
+      },
+      "repaired_contract_ok": true
+    }
+  ],
+  "reference_evidence_sha256": "9b6d510d7a26eda6b8927c47efeb00c40612a26006d6f07219c6f9fb50685c87",
+  "regression_cases": [
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.010000000000000009,
+      "name": "lower_active_1",
+      "pass": true,
+      "projected": {
+        "a": 1.2,
+        "b": 1.105
+      },
+      "residual": 8.673617379884035e-18,
+      "stored_projected": {
+        "a": 1.2,
+        "b": 1.105
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.010000000000000231,
+      "name": "lower_active_2",
+      "pass": true,
+      "projected": {
+        "a": 1.2,
+        "b": 1.07
+      },
+      "residual": 2.3071822230491534e-16,
+      "stored_projected": {
+        "a": 1.2,
+        "b": 1.0699999999999998
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.010000000000000231,
+      "name": "lower_active_3",
+      "pass": true,
+      "projected": {
+        "a": 1.2,
+        "b": 1.042
+      },
+      "residual": 2.3071822230491534e-16,
+      "stored_projected": {
+        "a": 1.2,
+        "b": 1.0419999999999998
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.009999999999999787,
+      "name": "lower_active_4",
+      "pass": true,
+      "projected": {
+        "a": 1.1,
+        "b": 1.055
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "a": 1.1,
+        "b": 1.0550000000000002
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.009999999999999787,
+      "name": "lower_active_5",
+      "pass": true,
+      "projected": {
+        "a": 1.1,
+        "b": 1.0366666666666666
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "a": 1.1,
+        "b": 1.0366666666666666
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.010000000000000009,
+      "name": "lower_active_6",
+      "pass": true,
+      "projected": {
+        "a": 1.1,
+        "b": 1.022
+      },
+      "residual": 8.673617379884035e-18,
+      "stored_projected": {
+        "a": 1.1,
+        "b": 1.0220000000000002
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.010000000000000009,
+      "name": "upper_active_1",
+      "pass": true,
+      "projected": {
+        "a": 0.8,
+        "b": 0.895
+      },
+      "residual": 8.673617379884035e-18,
+      "stored_projected": {
+        "a": 0.8,
+        "b": 0.895
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.009999999999999898,
+      "name": "upper_active_2",
+      "pass": true,
+      "projected": {
+        "a": 0.8,
+        "b": 0.93
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "a": 0.8,
+        "b": 0.9299999999999999
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.03035539020904454,
+      "name": "random_000",
+      "pass": true,
+      "projected": {
+        "x0": 1.0777295959355673,
+        "x1": 1.1240179847774407,
+        "x2": 0.958978388525837
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0777295959355673,
+        "x1": 1.1240179847774407,
+        "x2": 0.9589783885258369
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.02613887242119585,
+      "name": "random_001",
+      "pass": true,
+      "projected": {
+        "x0": 0.9958466386884658,
+        "x1": 0.7930474457782719,
+        "x2": 1.2606459195327562,
+        "x3": 0.821482820063554
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9958466386884658,
+        "x1": 0.7930474457782719,
+        "x2": 1.2606459195327562,
+        "x3": 0.821482820063554
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.013424100357273927,
+      "name": "random_002",
+      "pass": true,
+      "projected": {
+        "x0": 0.9753906145501225,
+        "x1": 0.6837046235984093
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9753906145501224,
+        "x1": 0.6837046235984093
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.04821000108191764,
+      "name": "random_003",
+      "pass": true,
+      "projected": {
+        "x0": 1.1287110886800387,
+        "x1": 0.8850582794568626
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1287110886800387,
+        "x1": 0.8850582794568626
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.026858685054624524,
+      "name": "random_004",
+      "pass": true,
+      "projected": {
+        "x0": 0.9996893547408587,
+        "x1": 0.9404376896653353
+      },
+      "residual": 1.6618650899857812e-15,
+      "stored_projected": {
+        "x0": 0.9996893547408585,
+        "x1": 0.9404376896653353
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.0286072972266412,
+      "name": "random_005",
+      "pass": true,
+      "projected": {
+        "x0": 0.666675507873778,
+        "x1": 0.8617401498387578,
+        "x2": 1.1931060614317575,
+        "x3": 1.0008404362354075
+      },
+      "residual": 5.585809592645319e-16,
+      "stored_projected": {
+        "x0": 0.666675507873778,
+        "x1": 0.8617401498387578,
+        "x2": 1.1931060614317575,
+        "x3": 1.0008404362354075
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.0060457418441054785,
+      "name": "random_006",
+      "pass": true,
+      "projected": {
+        "x0": 1.091293356847151,
+        "x1": 1.000992956766106
+      },
+      "residual": 3.478120569333498e-16,
+      "stored_projected": {
+        "x0": 1.091293356847151,
+        "x1": 1.0009929567661062
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.0030916250925170363,
+      "name": "random_007",
+      "pass": true,
+      "projected": {
+        "x0": 0.9193561447902812,
+        "x1": 0.8630955323214257
+      },
+      "residual": 1.1826477297471882e-15,
+      "stored_projected": {
+        "x0": 0.9193561447902812,
+        "x1": 0.8630955323214257
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.031948229888526664,
+      "name": "random_008",
+      "pass": true,
+      "projected": {
+        "x0": 0.775230502238667,
+        "x1": 1.199842786762787,
+        "x2": 1.3803133288144547,
+        "x3": 1.210482286222435
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7752305022386671,
+        "x1": 1.199842786762787,
+        "x2": 1.3803133288144547,
+        "x3": 1.210482286222435
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.02623539805643693,
+      "name": "random_009",
+      "pass": true,
+      "projected": {
+        "x0": 1.0805045747411746,
+        "x1": 0.8057661229987084,
+        "x2": 1.1906975515189488
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0805045747411746,
+        "x1": 0.8057661229987082,
+        "x2": 1.1906975515189488
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.019566831358298065,
+      "name": "random_010",
+      "pass": true,
+      "projected": {
+        "x0": 1.2253174500150306,
+        "x1": 0.7625310725710057,
+        "x2": 1.0719242535088556,
+        "x3": 0.8550362426340601
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.2253174500150306,
+        "x1": 0.7625310725710057,
+        "x2": 1.0719242535088556,
+        "x3": 0.8550362426340602
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.02869607603165658,
+      "name": "random_011",
+      "pass": true,
+      "projected": {
+        "x0": 0.7452379993205234,
+        "x1": 0.9019797754593772,
+        "x2": 1.221777067415467,
+        "x3": 1.2615177508325766
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7452379993205234,
+        "x1": 0.9019797754593772,
+        "x2": 1.2217770674154673,
+        "x3": 1.2615177508325766
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.027029907957756005,
+      "name": "random_012",
+      "pass": true,
+      "projected": {
+        "x0": 0.8912696499541342,
+        "x1": 1.31090356842568,
+        "x2": 0.5896758415905924,
+        "x3": 1.2487098070533065,
+        "x4": 1.060536559771034,
+        "x5": 1.0131376275278876,
+        "x6": 0.6357461016277821
+      },
+      "residual": 9.228728892196614e-16,
+      "stored_projected": {
+        "x0": 0.891269649954134,
+        "x1": 1.31090356842568,
+        "x2": 0.5896758415905925,
+        "x3": 1.2487098070533065,
+        "x4": 1.060536559771034,
+        "x5": 1.0131376275278874,
+        "x6": 0.6357461016277821
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.025561069475800058,
+      "name": "random_013",
+      "pass": true,
+      "projected": {
+        "x0": 0.8538299812767194,
+        "x1": 1.1933140413992978,
+        "x2": 0.9516417222313474,
+        "x3": 0.8778300573235529
+      },
+      "residual": 7.945033519973776e-16,
+      "stored_projected": {
+        "x0": 0.8538299812767194,
+        "x1": 1.1933140413992978,
+        "x2": 0.9516417222313472,
+        "x3": 0.8778300573235529
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.02438527923788096,
+      "name": "random_014",
+      "pass": true,
+      "projected": {
+        "x0": 0.9921325572584898,
+        "x1": 1.4107354180244056,
+        "x2": 1.4854718184270188,
+        "x3": 1.1266370710187394,
+        "x4": 1.185204107731483,
+        "x5": 1.4351604253605048,
+        "x6": 1.2100783139492512
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9921325572584897,
+        "x1": 1.4107354180244056,
+        "x2": 1.4854718184270188,
+        "x3": 1.1266370710187394,
+        "x4": 1.1852041077314832,
+        "x5": 1.4351604253605048,
+        "x6": 1.2100783139492512
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.011836500157846847,
+      "name": "random_015",
+      "pass": true,
+      "projected": {
+        "x0": 0.9000654577993678,
+        "x1": 1.0120765617465446
+      },
+      "residual": 3.95516952522712e-16,
+      "stored_projected": {
+        "x0": 0.9000654577993678,
+        "x1": 1.0120765617465444
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.017199706371798518,
+      "name": "random_016",
+      "pass": true,
+      "projected": {
+        "x0": 1.2663250190151305,
+        "x1": 0.9770735455629956
+      },
+      "residual": 2.8831104170734534e-15,
+      "stored_projected": {
+        "x0": 1.2663250190151305,
+        "x1": 0.9770735455629956
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.042827997121700934,
+      "name": "random_017",
+      "pass": true,
+      "projected": {
+        "x0": 0.8836301581164773,
+        "x1": 1.0515175843894626
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8836301581164773,
+        "x1": 1.0515175843894626
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.019498391489490174,
+      "name": "random_018",
+      "pass": true,
+      "projected": {
+        "x0": 1.1606456850461981,
+        "x1": 0.7881168542195045,
+        "x2": 0.7618403958353566,
+        "x3": 1.4006924671842662,
+        "x4": 0.8701743808588945,
+        "x5": 0.8695569302433721,
+        "x6": 0.8008683654664142
+      },
+      "residual": 1.3877787807814457e-16,
+      "stored_projected": {
+        "x0": 1.1606456850461981,
+        "x1": 0.7881168542195045,
+        "x2": 0.7618403958353566,
+        "x3": 1.4006924671842662,
+        "x4": 0.8701743808588945,
+        "x5": 0.8695569302433721,
+        "x6": 0.8008683654664142
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.02539999693377648,
+      "name": "random_019",
+      "pass": true,
+      "projected": {
+        "x0": 0.7538309045148713,
+        "x1": 1.451418524510235,
+        "x2": 1.092359059536699
+      },
+      "residual": 1.0408340855860843e-17,
+      "stored_projected": {
+        "x0": 0.7538309045148714,
+        "x1": 1.451418524510235,
+        "x2": 1.092359059536699
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.024199545269031113,
+      "name": "random_020",
+      "pass": true,
+      "projected": {
+        "x0": 0.8960808681622512,
+        "x1": 0.8897843893965296,
+        "x2": 1.082145521483465
+      },
+      "residual": 1.1102230246251565e-16,
+      "stored_projected": {
+        "x0": 0.8960808681622511,
+        "x1": 0.8897843893965296,
+        "x2": 1.082145521483465
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.02708493708377974,
+      "name": "random_021",
+      "pass": true,
+      "projected": {
+        "x0": 1.2833650467338056,
+        "x1": 0.5424282982076105,
+        "x2": 1.0773316019722419,
+        "x3": 1.0063666960858784
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.2833650467338056,
+        "x1": 0.5424282982076105,
+        "x2": 1.0773316019722419,
+        "x3": 1.0063666960858781
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.027365668225359352,
+      "name": "random_022",
+      "pass": true,
+      "projected": {
+        "x0": 0.934174905205847,
+        "x1": 0.8390899228837221
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.934174905205847,
+        "x1": 0.8390899228837221
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.0036371808711547216,
+      "name": "random_023",
+      "pass": true,
+      "projected": {
+        "x0": 0.6173998988457757,
+        "x1": 1.0251729006140007,
+        "x2": 1.1528783794689115
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.6173998988457757,
+        "x1": 1.0251729006140007,
+        "x2": 1.1528783794689117
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.04912690685170262,
+      "name": "random_024",
+      "pass": true,
+      "projected": {
+        "x0": 1.1771492853074466,
+        "x1": 1.198961634472441,
+        "x2": 0.8501253567753073,
+        "x3": 0.5905206336543983,
+        "x4": 1.4821986098173885,
+        "x5": 1.097466124350143,
+        "x6": 0.9137513799835077
+      },
+      "residual": 2.220446049250313e-16,
+      "stored_projected": {
+        "x0": 1.1771492853074466,
+        "x1": 1.198961634472441,
+        "x2": 0.8501253567753073,
+        "x3": 0.5905206336543983,
+        "x4": 1.4821986098173885,
+        "x5": 1.097466124350143,
+        "x6": 0.9137513799835077
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.04252217790170654,
+      "name": "random_025",
+      "pass": true,
+      "projected": {
+        "x0": 0.8181441480285236,
+        "x1": 1.1833392087878654,
+        "x2": 0.9611529898096993
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8181441480285236,
+        "x1": 1.1833392087878654,
+        "x2": 0.9611529898096993
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.014590897912108436,
+      "name": "random_026",
+      "pass": true,
+      "projected": {
+        "x0": 1.1457800293618725,
+        "x1": 1.3168573131708445,
+        "x2": 0.5529967160144119,
+        "x3": 1.1498939807890605
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1457800293618725,
+        "x1": 1.3168573131708445,
+        "x2": 0.5529967160144119,
+        "x3": 1.1498939807890607
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.006415162567415034,
+      "name": "random_027",
+      "pass": true,
+      "projected": {
+        "x0": 0.794670267365055,
+        "x1": 0.7692679483471828,
+        "x2": 1.2918457570980455,
+        "x3": 0.9620347945862118,
+        "x4": 0.583729858922859,
+        "x5": 1.1586920042006363,
+        "x6": 0.8494300482720805
+      },
+      "residual": 4.597017211338539e-16,
+      "stored_projected": {
+        "x0": 0.794670267365055,
+        "x1": 0.7692679483471828,
+        "x2": 1.2918457570980457,
+        "x3": 0.9620347945862119,
+        "x4": 0.583729858922859,
+        "x5": 1.1586920042006363,
+        "x6": 0.8494300482720805
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.037567403703381075,
+      "name": "random_028",
+      "pass": true,
+      "projected": {
+        "x0": 0.9241227276767944,
+        "x1": 1.2376220045297952,
+        "x2": 1.1109505194451423
+      },
+      "residual": 1.7208456881689926e-15,
+      "stored_projected": {
+        "x0": 0.9241227276767945,
+        "x1": 1.2376220045297952,
+        "x2": 1.1109505194451423
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.046142324068132345,
+      "name": "random_029",
+      "pass": true,
+      "projected": {
+        "x0": 1.065201643589663,
+        "x1": 1.19874630628272
+      },
+      "residual": 9.020562075079397e-16,
+      "stored_projected": {
+        "x0": 1.065201643589663,
+        "x1": 1.19874630628272
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.04989265534915291,
+      "name": "random_030",
+      "pass": true,
+      "projected": {
+        "x0": 0.7382179201601565,
+        "x1": 1.3020431623140019,
+        "x2": 1.017299555788525,
+        "x3": 1.0532129926685216
+      },
+      "residual": 1.734723475976807e-16,
+      "stored_projected": {
+        "x0": 0.7382179201601565,
+        "x1": 1.3020431623140019,
+        "x2": 1.017299555788525,
+        "x3": 1.0532129926685216
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.03329321623303702,
+      "name": "random_031",
+      "pass": true,
+      "projected": {
+        "x0": 1.083161373911035,
+        "x1": 1.248079210196695,
+        "x2": 1.1479389155289015,
+        "x3": 0.6736038988686457,
+        "x4": 0.5300508091653541,
+        "x5": 0.7448143792516363,
+        "x6": 0.9208746595395302
+      },
+      "residual": 3.9621084191310274e-15,
+      "stored_projected": {
+        "x0": 1.083161373911035,
+        "x1": 1.248079210196695,
+        "x2": 1.1479389155289015,
+        "x3": 0.6736038988686457,
+        "x4": 0.5300508091653541,
+        "x5": 0.7448143792516363,
+        "x6": 0.9208746595395302
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.006640849978312352,
+      "name": "random_032",
+      "pass": true,
+      "projected": {
+        "x0": 1.028299396493995,
+        "x1": 1.0112583139963482
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.028299396493995,
+        "x1": 1.0112583139963482
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.04720813144602237,
+      "name": "random_033",
+      "pass": true,
+      "projected": {
+        "x0": 0.8254963679809526,
+        "x1": 1.1728708660133222,
+        "x2": 1.0137173765326501
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8254963679809526,
+        "x1": 1.1728708660133225,
+        "x2": 1.0137173765326501
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.008041885890181748,
+      "name": "random_034",
+      "pass": true,
+      "projected": {
+        "x0": 0.7221748439379294,
+        "x1": 0.9835600815937757,
+        "x2": 0.8699714338414031
+      },
+      "residual": 6.435824095873954e-16,
+      "stored_projected": {
+        "x0": 0.7221748439379294,
+        "x1": 0.9835600815937757,
+        "x2": 0.8699714338414031
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.014524709627745325,
+      "name": "random_035",
+      "pass": true,
+      "projected": {
+        "x0": 0.8319059415672643,
+        "x1": 1.2773696927359965,
+        "x2": 1.30426920488312,
+        "x3": 1.1943463906363159,
+        "x4": 1.1587318949510141,
+        "x5": 0.9345453044242475,
+        "x6": 0.7979349351922467
+      },
+      "residual": 2.67841304690819e-15,
+      "stored_projected": {
+        "x0": 0.8319059415672643,
+        "x1": 1.2773696927359965,
+        "x2": 1.30426920488312,
+        "x3": 1.1943463906363159,
+        "x4": 1.1587318949510144,
+        "x5": 0.9345453044242475,
+        "x6": 0.7979349351922467
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.005637708713921885,
+      "name": "random_036",
+      "pass": true,
+      "projected": {
+        "x0": 1.3857994918506777,
+        "x1": 0.8777675429572149,
+        "x2": 0.7086686320815802,
+        "x3": 0.6096666681801794
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.3857994918506777,
+        "x1": 0.8777675429572149,
+        "x2": 0.7086686320815802,
+        "x3": 0.6096666681801794
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.04422045686885036,
+      "name": "random_037",
+      "pass": true,
+      "projected": {
+        "x0": 0.692338901890446,
+        "x1": 0.9107756861808287,
+        "x2": 0.8144570769489694
+      },
+      "residual": 1.3877787807814457e-17,
+      "stored_projected": {
+        "x0": 0.692338901890446,
+        "x1": 0.9107756861808287,
+        "x2": 0.8144570769489694
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.04714119384306131,
+      "name": "random_038",
+      "pass": true,
+      "projected": {
+        "x0": 0.9273642240866513,
+        "x1": 0.8640310734017684,
+        "x2": 1.2388487663836956,
+        "x3": 0.9594704534498903
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9273642240866513,
+        "x1": 0.8640310734017682,
+        "x2": 1.2388487663836956,
+        "x3": 0.9594704534498903
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.00768618959532924,
+      "name": "random_039",
+      "pass": true,
+      "projected": {
+        "x0": 0.9289314621336828,
+        "x1": 1.1045250158776112,
+        "x2": 0.9505488561190156
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9289314621336828,
+        "x1": 1.1045250158776112,
+        "x2": 0.9505488561190156
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.029065012552032254,
+      "name": "random_040",
+      "pass": true,
+      "projected": {
+        "x0": 1.076334195596034,
+        "x1": 0.9377260347460663,
+        "x2": 1.0190549756129244,
+        "x3": 1.1010524640736594
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.076334195596034,
+        "x1": 0.9377260347460663,
+        "x2": 1.0190549756129241,
+        "x3": 1.1010524640736594
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.011122732633038424,
+      "name": "random_041",
+      "pass": true,
+      "projected": {
+        "x0": 1.081941357315948,
+        "x1": 1.022033213168409,
+        "x2": 0.8669459449071709
+      },
+      "residual": 1.0408340855860843e-16,
+      "stored_projected": {
+        "x0": 1.081941357315948,
+        "x1": 1.0220332131684091,
+        "x2": 0.8669459449071711
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.042230535881482734,
+      "name": "random_042",
+      "pass": true,
+      "projected": {
+        "x0": 0.6277397063394117,
+        "x1": 0.5129993808907463,
+        "x2": 1.1762747852380264,
+        "x3": 0.9266861814081319
+      },
+      "residual": 1.4363510381087963e-15,
+      "stored_projected": {
+        "x0": 0.6277397063394117,
+        "x1": 0.5129993808907463,
+        "x2": 1.1762747852380264,
+        "x3": 0.9266861814081317
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.031086493163709594,
+      "name": "random_043",
+      "pass": true,
+      "projected": {
+        "x0": 1.3687711708778685,
+        "x1": 1.2029197036260058
+      },
+      "residual": 8.916478666520788e-16,
+      "stored_projected": {
+        "x0": 1.3687711708778685,
+        "x1": 1.2029197036260058
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.019079323881159335,
+      "name": "random_044",
+      "pass": true,
+      "projected": {
+        "x0": 0.529635358525521,
+        "x1": 1.1926467553237423,
+        "x2": 0.8727397955393842,
+        "x3": 1.3428180138386008,
+        "x4": 0.7920499759614825,
+        "x5": 0.7074889683147845,
+        "x6": 1.0465471668437423
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.529635358525521,
+        "x1": 1.1926467553237423,
+        "x2": 0.8727397955393842,
+        "x3": 1.3428180138386008,
+        "x4": 0.7920499759614825,
+        "x5": 0.7074889683147845,
+        "x6": 1.0465471668437425
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.012772540709846791,
+      "name": "random_045",
+      "pass": true,
+      "projected": {
+        "x0": 0.6923033683598314,
+        "x1": 1.1712568537726884,
+        "x2": 0.9210947137361768,
+        "x3": 1.2698307021903747
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.6923033683598314,
+        "x1": 1.1712568537726884,
+        "x2": 0.9210947137361768,
+        "x3": 1.2698307021903747
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.03320870934157716,
+      "name": "random_046",
+      "pass": true,
+      "projected": {
+        "x0": 1.2728996364742489,
+        "x1": 1.1170759984682717,
+        "x2": 0.821104428378814
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.2728996364742489,
+        "x1": 1.1170759984682719,
+        "x2": 0.821104428378814
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.034752325405155965,
+      "name": "random_047",
+      "pass": true,
+      "projected": {
+        "x0": 1.057431184942898,
+        "x1": 0.9389180593558526,
+        "x2": 0.5452971188705511
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0574311849428981,
+        "x1": 0.9389180593558526,
+        "x2": 0.5452971188705511
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.0158703822883437,
+      "name": "random_048",
+      "pass": true,
+      "projected": {
+        "x0": 0.7830475951051368,
+        "x1": 0.7328121529035332
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7830475951051367,
+        "x1": 0.7328121529035333
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.04071742395776501,
+      "name": "random_049",
+      "pass": true,
+      "projected": {
+        "x0": 1.224661459330416,
+        "x1": 1.0877115984792953
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.224661459330416,
+        "x1": 1.0877115984792955
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.0205034766475915,
+      "name": "random_050",
+      "pass": true,
+      "projected": {
+        "x0": 1.0748365970911429,
+        "x1": 1.0106349962723475
+      },
+      "residual": 1.0685896612017132e-15,
+      "stored_projected": {
+        "x0": 1.0748365970911429,
+        "x1": 1.0106349962723475
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.009283862422256539,
+      "name": "random_051",
+      "pass": true,
+      "projected": {
+        "x0": 1.3540469473580972,
+        "x1": 1.3702796608437982,
+        "x2": 0.7063045846737925,
+        "x3": 1.0678057257380147,
+        "x4": 1.0449256332211228,
+        "x5": 0.7511038077587303,
+        "x6": 1.1940174781030266
+      },
+      "residual": 2.14064876935538e-15,
+      "stored_projected": {
+        "x0": 1.3540469473580972,
+        "x1": 1.3702796608437982,
+        "x2": 0.7063045846737925,
+        "x3": 1.0678057257380147,
+        "x4": 1.0449256332211228,
+        "x5": 0.7511038077587303,
+        "x6": 1.1940174781030266
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.012511922045022345,
+      "name": "random_052",
+      "pass": true,
+      "projected": {
+        "x0": 0.9520330716323155,
+        "x1": 1.0851178859961006,
+        "x2": 0.8140592253054462
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9520330716323155,
+        "x1": 1.0851178859961006,
+        "x2": 0.8140592253054462
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.03288926371074874,
+      "name": "random_053",
+      "pass": true,
+      "projected": {
+        "x0": 1.1204768347829333,
+        "x1": 0.5796381342034977
+      },
+      "residual": 1.547373340571312e-15,
+      "stored_projected": {
+        "x0": 1.1204768347829333,
+        "x1": 0.5796381342034977
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.04144148985821566,
+      "name": "random_054",
+      "pass": true,
+      "projected": {
+        "x0": 1.0435193146415265,
+        "x1": 0.9652672225325175
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0435193146415265,
+        "x1": 0.9652672225325175
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.005968072062546098,
+      "name": "random_055",
+      "pass": true,
+      "projected": {
+        "x0": 0.8704958765477375,
+        "x1": 0.8404505295497893,
+        "x2": 1.2410947409979103
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8704958765477375,
+        "x1": 0.8404505295497893,
+        "x2": 1.2410947409979105
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.046423329206344593,
+      "name": "random_056",
+      "pass": true,
+      "projected": {
+        "x0": 1.112900947907822,
+        "x1": 1.025093880101851,
+        "x2": 0.8886442317351863,
+        "x3": 0.8174670750824431
+      },
+      "residual": 1.5057399771478686e-15,
+      "stored_projected": {
+        "x0": 1.112900947907822,
+        "x1": 1.025093880101851,
+        "x2": 0.8886442317351863,
+        "x3": 0.8174670750824431
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.017960555156885216,
+      "name": "random_057",
+      "pass": true,
+      "projected": {
+        "x0": 0.9330730759645256,
+        "x1": 0.9306004294495852,
+        "x2": 1.206270876362834
+      },
+      "residual": 1.2004286453759505e-15,
+      "stored_projected": {
+        "x0": 0.9330730759645256,
+        "x1": 0.9306004294495851,
+        "x2": 1.206270876362834
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.03835743087074922,
+      "name": "random_058",
+      "pass": true,
+      "projected": {
+        "x0": 1.2680239832726752,
+        "x1": 0.9496511394809444,
+        "x2": 0.864521728773331,
+        "x3": 1.1877365712852184
+      },
+      "residual": 2.0122792321330962e-16,
+      "stored_projected": {
+        "x0": 1.2680239832726752,
+        "x1": 0.9496511394809444,
+        "x2": 0.8645217287733309,
+        "x3": 1.1877365712852184
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.02679393935220095,
+      "name": "random_059",
+      "pass": true,
+      "projected": {
+        "x0": 1.109806576618437,
+        "x1": 0.7896855837617578,
+        "x2": 1.0788159566725553
+      },
+      "residual": 6.453171330633722e-16,
+      "stored_projected": {
+        "x0": 1.1098065766184368,
+        "x1": 0.7896855837617578,
+        "x2": 1.0788159566725553
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.04709436426806876,
+      "name": "random_060",
+      "pass": true,
+      "projected": {
+        "x0": 0.8316246034639723,
+        "x1": 0.9358917430873396,
+        "x2": 1.0547619658835452
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8316246034639723,
+        "x1": 0.9358917430873396,
+        "x2": 1.0547619658835452
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.023071033195522173,
+      "name": "random_061",
+      "pass": true,
+      "projected": {
+        "x0": 0.5600922697818386,
+        "x1": 1.4810235542996306,
+        "x2": 0.7986788448389559,
+        "x3": 0.895057356780862
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.5600922697818386,
+        "x1": 1.4810235542996306,
+        "x2": 0.798678844838956,
+        "x3": 0.895057356780862
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.034301098795311624,
+      "name": "random_062",
+      "pass": true,
+      "projected": {
+        "x0": 0.9521010394074942,
+        "x1": 1.0412434301269993
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9521010394074941,
+        "x1": 1.041243430126999
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.027532477600348687,
+      "name": "random_063",
+      "pass": true,
+      "projected": {
+        "x0": 1.0170485705875647,
+        "x1": 1.1700074168411732
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.017048570587565,
+        "x1": 1.1700074168411732
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.02188516916852601,
+      "name": "random_064",
+      "pass": true,
+      "projected": {
+        "x0": 0.9522933418520051,
+        "x1": 1.056063453254207
+      },
+      "residual": 4.822531263215524e-16,
+      "stored_projected": {
+        "x0": 0.9522933418520051,
+        "x1": 1.056063453254207
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.019107422794140287,
+      "name": "random_065",
+      "pass": true,
+      "projected": {
+        "x0": 1.0823902158755137,
+        "x1": 1.157202871022625,
+        "x2": 0.9657275353744735
+      },
+      "residual": 5.412337245047638e-16,
+      "stored_projected": {
+        "x0": 1.0823902158755137,
+        "x1": 1.157202871022625,
+        "x2": 0.9657275353744736
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.03748448939708071,
+      "name": "random_066",
+      "pass": true,
+      "projected": {
+        "x0": 1.3181471154667603,
+        "x1": 1.3458896383784051,
+        "x2": 1.1112980428257346,
+        "x3": 0.6398253619108172
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.3181471154667603,
+        "x1": 1.3458896383784051,
+        "x2": 1.1112980428257346,
+        "x3": 0.6398253619108172
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.008555787654802416,
+      "name": "random_067",
+      "pass": true,
+      "projected": {
+        "x0": 0.509387837901555,
+        "x1": 1.1350215734010787,
+        "x2": 0.8171316203800967,
+        "x3": 0.9911550835572801,
+        "x4": 1.2343514872428318,
+        "x5": 1.1853411637479323,
+        "x6": 1.2218326642221078
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.509387837901555,
+        "x1": 1.1350215734010787,
+        "x2": 0.8171316203800967,
+        "x3": 0.9911550835572801,
+        "x4": 1.2343514872428318,
+        "x5": 1.1853411637479323,
+        "x6": 1.2218326642221078
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.03135388712224618,
+      "name": "random_068",
+      "pass": true,
+      "projected": {
+        "x0": 0.8848201882781547,
+        "x1": 0.947693136777842
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8848201882781547,
+        "x1": 0.947693136777842
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.021960348450399493,
+      "name": "random_069",
+      "pass": true,
+      "projected": {
+        "x0": 1.1502427256822307,
+        "x1": 0.9648509949495251,
+        "x2": 0.7735680916224545,
+        "x3": 1.0028687231008606
+      },
+      "residual": 4.475586568020162e-16,
+      "stored_projected": {
+        "x0": 1.1502427256822307,
+        "x1": 0.9648509949495251,
+        "x2": 0.7735680916224545,
+        "x3": 1.0028687231008608
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.040189498079426844,
+      "name": "random_070",
+      "pass": true,
+      "projected": {
+        "x0": 0.6273236549805196,
+        "x1": 1.1939671794403959,
+        "x2": 0.5281611180211048,
+        "x3": 0.9167408779062276
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.6273236549805196,
+        "x1": 1.1939671794403959,
+        "x2": 0.5281611180211048,
+        "x3": 0.9167408779062277
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.04978469356354287,
+      "name": "random_071",
+      "pass": true,
+      "projected": {
+        "x0": 0.8633601270166203,
+        "x1": 0.704415576467159
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8633601270166203,
+        "x1": 0.704415576467159
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.013576150565125428,
+      "name": "random_072",
+      "pass": true,
+      "projected": {
+        "x0": 1.01556241716231,
+        "x1": 0.5436541434334332,
+        "x2": 0.7110300781520874,
+        "x3": 0.6260372491206767,
+        "x4": 0.5140946384302035,
+        "x5": 1.174082852654421,
+        "x6": 0.8629957954210496
+      },
+      "residual": 4.614364446098307e-16,
+      "stored_projected": {
+        "x0": 1.01556241716231,
+        "x1": 0.5436541434334332,
+        "x2": 0.7110300781520874,
+        "x3": 0.6260372491206767,
+        "x4": 0.5140946384302035,
+        "x5": 1.1740828526544211,
+        "x6": 0.8629957954210496
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.03687640769173217,
+      "name": "random_073",
+      "pass": true,
+      "projected": {
+        "x0": 1.2625082637758607,
+        "x1": 1.0476328792860927,
+        "x2": 1.388941420951236
+      },
+      "residual": 5.48172618408671e-16,
+      "stored_projected": {
+        "x0": 1.2625082637758607,
+        "x1": 1.0476328792860927,
+        "x2": 1.388941420951236
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.032743285205076356,
+      "name": "random_074",
+      "pass": true,
+      "projected": {
+        "x0": 0.9029886235839614,
+        "x1": 0.9254876869920048,
+        "x2": 1.298995930235142,
+        "x3": 0.7929392639533097,
+        "x4": 1.0806075175640348,
+        "x5": 1.338060195220823,
+        "x6": 0.5566723293936922
+      },
+      "residual": 1.547373340571312e-15,
+      "stored_projected": {
+        "x0": 0.9029886235839614,
+        "x1": 0.9254876869920049,
+        "x2": 1.2989959302351417,
+        "x3": 0.7929392639533097,
+        "x4": 1.0806075175640348,
+        "x5": 1.338060195220823,
+        "x6": 0.5566723293936922
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.0019506585693166156,
+      "name": "random_075",
+      "pass": true,
+      "projected": {
+        "x0": 0.9101675994710087,
+        "x1": 1.1481618927487625,
+        "x2": 1.1161959195010864,
+        "x3": 0.8159783355823511,
+        "x4": 0.8608229686222634,
+        "x5": 0.5404869713117817,
+        "x6": 1.1489825952405974
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9101675994710087,
+        "x1": 1.1481618927487625,
+        "x2": 1.1161959195010864,
+        "x3": 0.8159783355823511,
+        "x4": 0.8608229686222634,
+        "x5": 0.5404869713117817,
+        "x6": 1.1489825952405974
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.021060515713481665,
+      "name": "random_076",
+      "pass": true,
+      "projected": {
+        "x0": 1.243347570686908,
+        "x1": 0.6854213914453235,
+        "x2": 1.2399247177330261,
+        "x3": 1.1850370846180318
+      },
+      "residual": 1.0304257447302234e-15,
+      "stored_projected": {
+        "x0": 1.243347570686908,
+        "x1": 0.6854213914453235,
+        "x2": 1.2399247177330261,
+        "x3": 1.1850370846180316
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.03420013527280874,
+      "name": "random_077",
+      "pass": true,
+      "projected": {
+        "x0": 0.7270793606068354,
+        "x1": 1.207074091390897
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7270793606068354,
+        "x1": 1.207074091390897
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.02003125572091846,
+      "name": "random_078",
+      "pass": true,
+      "projected": {
+        "x0": 0.7270561493336378,
+        "x1": 1.181875097108828,
+        "x2": 0.9341503882181957,
+        "x3": 1.1262182467915656
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7270561493336378,
+        "x1": 1.181875097108828,
+        "x2": 0.9341503882181957,
+        "x3": 1.1262182467915656
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.03594640928708537,
+      "name": "random_079",
+      "pass": true,
+      "projected": {
+        "x0": 1.0673254599448838,
+        "x1": 1.1896149525801372,
+        "x2": 0.7990013646992102
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0673254599448838,
+        "x1": 1.1896149525801372,
+        "x2": 0.7990013646992103
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.04416226991429684,
+      "name": "random_080",
+      "pass": true,
+      "projected": {
+        "x0": 0.9332078070688801,
+        "x1": 0.9494888328536996,
+        "x2": 1.0554811322903264
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9332078070688801,
+        "x1": 0.9494888328536996,
+        "x2": 1.0554811322903264
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.006129557940830033,
+      "name": "random_081",
+      "pass": true,
+      "projected": {
+        "x0": 0.9601282027160233,
+        "x1": 0.8980636435844325,
+        "x2": 0.9693255815041212,
+        "x3": 1.0516454272685913,
+        "x4": 1.1319262780779011,
+        "x5": 1.4533062423040994,
+        "x6": 1.204387333179264
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9601282027160233,
+        "x1": 0.8980636435844325,
+        "x2": 0.9693255815041212,
+        "x3": 1.0516454272685913,
+        "x4": 1.1319262780779011,
+        "x5": 1.4533062423040994,
+        "x6": 1.204387333179264
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.043561284516862364,
+      "name": "random_082",
+      "pass": true,
+      "projected": {
+        "x0": 1.0285848206497397,
+        "x1": 1.2878548175558238,
+        "x2": 1.0864731193921904,
+        "x3": 1.1829846172230254,
+        "x4": 0.8100849061613519,
+        "x5": 0.9268214828141387,
+        "x6": 0.8306731599179309
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0285848206497397,
+        "x1": 1.2878548175558238,
+        "x2": 1.0864731193921904,
+        "x3": 1.1829846172230254,
+        "x4": 0.8100849061613519,
+        "x5": 0.9268214828141387,
+        "x6": 0.8306731599179309
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 4.440892098500626e-16,
+      "displacement": 0.024311881823030568,
+      "name": "random_083",
+      "pass": true,
+      "projected": {
+        "x0": 0.8464786362526298,
+        "x1": 1.0446446540527736,
+        "x2": 1.1350192021123475
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8464786362526298,
+        "x1": 1.0446446540527734,
+        "x2": 1.135019202112348
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.01812648356950375,
+      "name": "random_084",
+      "pass": true,
+      "projected": {
+        "x0": 1.2679283165064288,
+        "x1": 0.9109353820711692,
+        "x2": 0.9911096588477204
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.2679283165064288,
+        "x1": 0.9109353820711693,
+        "x2": 0.9911096588477205
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.035680767563391495,
+      "name": "random_085",
+      "pass": true,
+      "projected": {
+        "x0": 0.9998257146703643,
+        "x1": 1.2012744728991012
+      },
+      "residual": 2.2898349882893854e-16,
+      "stored_projected": {
+        "x0": 0.9998257146703643,
+        "x1": 1.2012744728991012
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.030329619218608023,
+      "name": "random_086",
+      "pass": true,
+      "projected": {
+        "x0": 0.6679091386401456,
+        "x1": 0.8706492256458127,
+        "x2": 1.0689968509297458,
+        "x3": 0.9175547598386801,
+        "x4": 0.5931210712862955,
+        "x5": 0.9274635560599886,
+        "x6": 0.5145169802239631
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.6679091386401456,
+        "x1": 0.8706492256458127,
+        "x2": 1.0689968509297458,
+        "x3": 0.9175547598386802,
+        "x4": 0.5931210712862955,
+        "x5": 0.9274635560599886,
+        "x6": 0.5145169802239631
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.012169520499047876,
+      "name": "random_087",
+      "pass": true,
+      "projected": {
+        "x0": 1.0045694619439252,
+        "x1": 0.9840767946142912,
+        "x2": 1.027862182417099
+      },
+      "residual": 1.0408340855860843e-17,
+      "stored_projected": {
+        "x0": 1.0045694619439252,
+        "x1": 0.9840767946142912,
+        "x2": 1.027862182417099
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.01971953008469468,
+      "name": "random_088",
+      "pass": true,
+      "projected": {
+        "x0": 1.0563526814712407,
+        "x1": 0.9317547385352338
+      },
+      "residual": 3.400058012914542e-16,
+      "stored_projected": {
+        "x0": 1.0563526814712407,
+        "x1": 0.931754738535234
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.01998357676248845,
+      "name": "random_089",
+      "pass": true,
+      "projected": {
+        "x0": 0.9246108224628558,
+        "x1": 1.1192448062218758,
+        "x2": 0.8825114390156169,
+        "x3": 0.7952958696727754,
+        "x4": 0.6905310697766964,
+        "x5": 1.080796206596395,
+        "x6": 0.6154769671941869
+      },
+      "residual": 7.979727989493313e-16,
+      "stored_projected": {
+        "x0": 0.9246108224628558,
+        "x1": 1.1192448062218758,
+        "x2": 0.8825114390156169,
+        "x3": 0.7952958696727754,
+        "x4": 0.6905310697766964,
+        "x5": 1.080796206596395,
+        "x6": 0.6154769671941869
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.015043743639506557,
+      "name": "random_090",
+      "pass": true,
+      "projected": {
+        "x0": 0.8432830812810939,
+        "x1": 0.7395065823044735,
+        "x2": 1.098696321695589
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8432830812810939,
+        "x1": 0.7395065823044735,
+        "x2": 1.098696321695589
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.008921635712192177,
+      "name": "random_091",
+      "pass": true,
+      "projected": {
+        "x0": 1.051173529700719,
+        "x1": 0.9059226069211592,
+        "x2": 1.0622516715349009,
+        "x3": 1.1185697986933754
+      },
+      "residual": 4.5102810375396984e-17,
+      "stored_projected": {
+        "x0": 1.051173529700719,
+        "x1": 0.9059226069211592,
+        "x2": 1.0622516715349009,
+        "x3": 1.1185697986933754
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.047104563537189836,
+      "name": "random_092",
+      "pass": true,
+      "projected": {
+        "x0": 1.0854067999513786,
+        "x1": 1.249372344888592
+      },
+      "residual": 6.245004513516506e-16,
+      "stored_projected": {
+        "x0": 1.0854067999513786,
+        "x1": 1.249372344888592
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.03109797500596212,
+      "name": "random_093",
+      "pass": true,
+      "projected": {
+        "x0": 0.8042292661876117,
+        "x1": 1.1448949539422237,
+        "x2": 0.6235098770490645
+      },
+      "residual": 1.27675647831893e-15,
+      "stored_projected": {
+        "x0": 0.8042292661876116,
+        "x1": 1.1448949539422237,
+        "x2": 0.6235098770490646
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.023963847832273788,
+      "name": "random_094",
+      "pass": true,
+      "projected": {
+        "x0": 0.8654614599428394,
+        "x1": 1.0386667879978673,
+        "x2": 1.1013508697647245,
+        "x3": 1.13352327037923
+      },
+      "residual": 8.465450562766819e-16,
+      "stored_projected": {
+        "x0": 0.8654614599428394,
+        "x1": 1.0386667879978673,
+        "x2": 1.1013508697647245,
+        "x3": 1.13352327037923
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.03217382116424364,
+      "name": "random_095",
+      "pass": true,
+      "projected": {
+        "x0": 0.8848801893901048,
+        "x1": 1.0552858450211708,
+        "x2": 0.9079997311168457,
+        "x3": 0.7723679291984908
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8848801893901048,
+        "x1": 1.0552858450211708,
+        "x2": 0.9079997311168457,
+        "x3": 0.7723679291984907
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.041692521699934926,
+      "name": "random_096",
+      "pass": true,
+      "projected": {
+        "x0": 0.9775548171304719,
+        "x1": 0.8688845868912242,
+        "x2": 1.0121592050971728
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9775548171304718,
+        "x1": 0.8688845868912242,
+        "x2": 1.0121592050971728
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.009299457808514822,
+      "name": "random_097",
+      "pass": true,
+      "projected": {
+        "x0": 0.9204708950582012,
+        "x1": 0.8186214335802731,
+        "x2": 0.625230722014871,
+        "x3": 1.0728960816600142,
+        "x4": 1.2515792060694522,
+        "x5": 1.057686310749442,
+        "x6": 1.1606236128169858
+      },
+      "residual": 2.8622937353617317e-15,
+      "stored_projected": {
+        "x0": 0.9204708950582012,
+        "x1": 0.8186214335802731,
+        "x2": 0.625230722014871,
+        "x3": 1.0728960816600142,
+        "x4": 1.2515792060694522,
+        "x5": 1.057686310749442,
+        "x6": 1.1606236128169858
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.04578583676513687,
+      "name": "random_098",
+      "pass": true,
+      "projected": {
+        "x0": 1.0345411792278398,
+        "x1": 1.1959900653729143,
+        "x2": 1.430637758845681,
+        "x3": 1.0114834585420704
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.03454117922784,
+        "x1": 1.1959900653729143,
+        "x2": 1.430637758845681,
+        "x3": 1.0114834585420704
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.029310730507074112,
+      "name": "random_099",
+      "pass": true,
+      "projected": {
+        "x0": 1.0792439354836552,
+        "x1": 1.0790791723192141
+      },
+      "residual": 5.238864897449957e-16,
+      "stored_projected": {
+        "x0": 1.0792439354836552,
+        "x1": 1.0790791723192141
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 4.440892098500626e-16,
+      "displacement": 0.021160820862995033,
+      "name": "random_100",
+      "pass": true,
+      "projected": {
+        "x0": 0.7672965516002817,
+        "x1": 1.1648969965209217,
+        "x2": 1.1219620517598035
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7672965516002817,
+        "x1": 1.1648969965209217,
+        "x2": 1.121962051759803
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.015941922469885683,
+      "name": "random_101",
+      "pass": true,
+      "projected": {
+        "x0": 0.8524379468900545,
+        "x1": 0.628890851175149,
+        "x2": 1.1266010663175559,
+        "x3": 1.1463783120476492,
+        "x4": 0.6910146118978405,
+        "x5": 0.6279277465993881,
+        "x6": 1.0771680200268092
+      },
+      "residual": 2.01574867908505e-15,
+      "stored_projected": {
+        "x0": 0.8524379468900545,
+        "x1": 0.628890851175149,
+        "x2": 1.1266010663175559,
+        "x3": 1.1463783120476492,
+        "x4": 0.6910146118978405,
+        "x5": 0.6279277465993881,
+        "x6": 1.0771680200268092
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.002933555977297053,
+      "name": "random_102",
+      "pass": true,
+      "projected": {
+        "x0": 1.064349684144957,
+        "x1": 1.0748137639829984,
+        "x2": 1.1262489310637953,
+        "x3": 1.240886832362574
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.064349684144957,
+        "x1": 1.0748137639829987,
+        "x2": 1.1262489310637953,
+        "x3": 1.240886832362574
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.037248500802007284,
+      "name": "random_103",
+      "pass": true,
+      "projected": {
+        "x0": 0.8728012191520516,
+        "x1": 1.0578579048221342,
+        "x2": 0.9585732036983531,
+        "x3": 1.1626266077939547
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8728012191520516,
+        "x1": 1.0578579048221342,
+        "x2": 0.958573203698353,
+        "x3": 1.1626266077939547
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.022494928717441964,
+      "name": "random_104",
+      "pass": true,
+      "projected": {
+        "x0": 0.9404152426552054,
+        "x1": 0.881126413996576,
+        "x2": 1.1730471095114048,
+        "x3": 0.7177072135157484,
+        "x4": 0.8995659382868945,
+        "x5": 1.0526638596969127,
+        "x6": 0.7969835714526672
+      },
+      "residual": 6.904199434387692e-16,
+      "stored_projected": {
+        "x0": 0.9404152426552054,
+        "x1": 0.881126413996576,
+        "x2": 1.1730471095114048,
+        "x3": 0.7177072135157484,
+        "x4": 0.8995659382868945,
+        "x5": 1.0526638596969127,
+        "x6": 0.7969835714526672
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.011401075633517443,
+      "name": "random_105",
+      "pass": true,
+      "projected": {
+        "x0": 0.7566841879567904,
+        "x1": 0.7938212251134795,
+        "x2": 0.7322534336990673,
+        "x3": 0.9887244028570275
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7566841879567904,
+        "x1": 0.7938212251134795,
+        "x2": 0.7322534336990673,
+        "x3": 0.9887244028570275
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.038843505276206086,
+      "name": "random_106",
+      "pass": true,
+      "projected": {
+        "x0": 1.040964748448741,
+        "x1": 1.0760382791003906,
+        "x2": 0.8668450267869652
+      },
+      "residual": 2.636779683484747e-16,
+      "stored_projected": {
+        "x0": 1.040964748448741,
+        "x1": 1.0760382791003906,
+        "x2": 0.8668450267869652
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.03739609393577226,
+      "name": "random_107",
+      "pass": true,
+      "projected": {
+        "x0": 0.6861021457589811,
+        "x1": 0.8656868907625171
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.6861021457589811,
+        "x1": 0.865686890762517
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.0029136824981242926,
+      "name": "random_108",
+      "pass": true,
+      "projected": {
+        "x0": 0.893929148117558,
+        "x1": 0.923590047672366
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.893929148117558,
+        "x1": 0.9235900476723659
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.037946833635709165,
+      "name": "random_109",
+      "pass": true,
+      "projected": {
+        "x0": 1.2801756046740012,
+        "x1": 1.1398699681046545,
+        "x2": 0.6514238150270093,
+        "x3": 1.1126600277783922
+      },
+      "residual": 6.245004513516506e-16,
+      "stored_projected": {
+        "x0": 1.2801756046740012,
+        "x1": 1.1398699681046545,
+        "x2": 0.6514238150270093,
+        "x3": 1.1126600277783922
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.037350712350218696,
+      "name": "random_110",
+      "pass": true,
+      "projected": {
+        "x0": 0.6965429681598825,
+        "x1": 0.8080202940503131,
+        "x2": 0.8773339214764216,
+        "x3": 0.8139348224598005
+      },
+      "residual": 1.734723475976807e-16,
+      "stored_projected": {
+        "x0": 0.6965429681598825,
+        "x1": 0.8080202940503131,
+        "x2": 0.8773339214764218,
+        "x3": 0.8139348224598005
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.0016854712599557592,
+      "name": "random_111",
+      "pass": true,
+      "projected": {
+        "x0": 0.9212549651233998,
+        "x1": 0.9798235642960165,
+        "x2": 0.5931848719452162
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9212549651233999,
+        "x1": 0.9798235642960165,
+        "x2": 0.5931848719452162
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.04281463291756468,
+      "name": "random_112",
+      "pass": true,
+      "projected": {
+        "x0": 0.9932680005256873,
+        "x1": 1.087817105533101,
+        "x2": 0.9079508300180227
+      },
+      "residual": 2.1371793224034263e-15,
+      "stored_projected": {
+        "x0": 0.9932680005256874,
+        "x1": 1.087817105533101,
+        "x2": 0.9079508300180228
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.034668814679120974,
+      "name": "random_113",
+      "pass": true,
+      "projected": {
+        "x0": 1.2338252367834708,
+        "x1": 0.7443287253154324,
+        "x2": 1.33294619494462
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.2338252367834708,
+        "x1": 0.7443287253154323,
+        "x2": 1.33294619494462
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.027007939260015046,
+      "name": "random_114",
+      "pass": true,
+      "projected": {
+        "x0": 1.0480582176799245,
+        "x1": 1.1609823104284502,
+        "x2": 0.767580062570808
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0480582176799245,
+        "x1": 1.1609823104284502,
+        "x2": 0.767580062570808
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.010387456992698385,
+      "name": "random_115",
+      "pass": true,
+      "projected": {
+        "x0": 1.0608361552857504,
+        "x1": 0.8521338967597399,
+        "x2": 1.018770149107236,
+        "x3": 0.861802971065353
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0608361552857504,
+        "x1": 0.8521338967597399,
+        "x2": 1.0187701491072358,
+        "x3": 0.861802971065353
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.04902108138840888,
+      "name": "random_116",
+      "pass": true,
+      "projected": {
+        "x0": 0.8286081192746084,
+        "x1": 0.8456017404840873
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8286081192746083,
+        "x1": 0.8456017404840874
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.022942114951013018,
+      "name": "random_117",
+      "pass": true,
+      "projected": {
+        "x0": 0.9266646489093763,
+        "x1": 0.9309428657969491,
+        "x2": 0.7320057934893566,
+        "x3": 0.8485233284606126
+      },
+      "residual": 1.8388068845354155e-16,
+      "stored_projected": {
+        "x0": 0.9266646489093763,
+        "x1": 0.9309428657969491,
+        "x2": 0.7320057934893566,
+        "x3": 0.8485233284606126
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.006883279797932795,
+      "name": "random_118",
+      "pass": true,
+      "projected": {
+        "x0": 0.9001484442472993,
+        "x1": 1.0707027334116286,
+        "x2": 0.840794604330601
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9001484442472993,
+        "x1": 1.0707027334116288,
+        "x2": 0.8407946043306012
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.013795322197332385,
+      "name": "random_119",
+      "pass": true,
+      "projected": {
+        "x0": 0.9383268773941315,
+        "x1": 0.9887342317936587
+      },
+      "residual": 3.365363543395006e-16,
+      "stored_projected": {
+        "x0": 0.9383268773941315,
+        "x1": 0.9887342317936587
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.036799956892560104,
+      "name": "random_120",
+      "pass": true,
+      "projected": {
+        "x0": 0.7147340125177628,
+        "x1": 0.7378356568370865
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7147340125177627,
+        "x1": 0.7378356568370865
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.03526825012244339,
+      "name": "random_121",
+      "pass": true,
+      "projected": {
+        "x0": 1.1201732922932743,
+        "x1": 1.2071612674208354,
+        "x2": 0.870310487722163,
+        "x3": 0.8247576079747114
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1201732922932741,
+        "x1": 1.2071612674208354,
+        "x2": 0.870310487722163,
+        "x3": 0.8247576079747114
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.02226379384231733,
+      "name": "random_122",
+      "pass": true,
+      "projected": {
+        "x0": 0.7305271324443079,
+        "x1": 0.8060490211101798,
+        "x2": 0.8462927804168744,
+        "x3": 1.374354172956006,
+        "x4": 1.306192359053484,
+        "x5": 1.1071661863700286,
+        "x6": 1.3805858772708994
+      },
+      "residual": 7.494005416219807e-16,
+      "stored_projected": {
+        "x0": 0.7305271324443079,
+        "x1": 0.8060490211101801,
+        "x2": 0.8462927804168744,
+        "x3": 1.374354172956006,
+        "x4": 1.306192359053484,
+        "x5": 1.1071661863700286,
+        "x6": 1.3805858772708994
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.0491911147406312,
+      "name": "random_123",
+      "pass": true,
+      "projected": {
+        "x0": 0.5664178686457719,
+        "x1": 0.880527515869107
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.5664178686457719,
+        "x1": 0.8805275158691069
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.048533817235277055,
+      "name": "random_124",
+      "pass": true,
+      "projected": {
+        "x0": 0.7948160279974181,
+        "x1": 0.8933190449410848,
+        "x2": 1.146043980030977
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7948160279974181,
+        "x1": 0.8933190449410848,
+        "x2": 1.146043980030977
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.04849030029225304,
+      "name": "random_125",
+      "pass": true,
+      "projected": {
+        "x0": 0.8102776257492812,
+        "x1": 1.1441441295360708,
+        "x2": 0.8672511323580306
+      },
+      "residual": 6.036837696399289e-16,
+      "stored_projected": {
+        "x0": 0.8102776257492812,
+        "x1": 1.1441441295360708,
+        "x2": 0.8672511323580306
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.018199502508029486,
+      "name": "random_126",
+      "pass": true,
+      "projected": {
+        "x0": 1.1846289326316992,
+        "x1": 0.724608166034501,
+        "x2": 0.9400094593881476
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.184628932631699,
+        "x1": 0.724608166034501,
+        "x2": 0.9400094593881476
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.007840331607746664,
+      "name": "random_127",
+      "pass": true,
+      "projected": {
+        "x0": 1.0525863802186146,
+        "x1": 1.164701946024284,
+        "x2": 0.7350003667513485,
+        "x3": 1.4438647103752815,
+        "x4": 0.7395583328596199,
+        "x5": 0.7561652551166713,
+        "x6": 0.843330111246016
+      },
+      "residual": 2.411265631607762e-16,
+      "stored_projected": {
+        "x0": 1.0525863802186146,
+        "x1": 1.164701946024284,
+        "x2": 0.7350003667513486,
+        "x3": 1.4438647103752815,
+        "x4": 0.73955833285962,
+        "x5": 0.7561652551166712,
+        "x6": 0.8433301112460161
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.015616715236256629,
+      "name": "random_128",
+      "pass": true,
+      "projected": {
+        "x0": 0.8415347436785252,
+        "x1": 0.9785436857827325,
+        "x2": 0.9444061486898552
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8415347436785252,
+        "x1": 0.9785436857827325,
+        "x2": 0.9444061486898552
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.039658762750792,
+      "name": "random_129",
+      "pass": true,
+      "projected": {
+        "x0": 1.2038103617455225,
+        "x1": 1.3700452005736645,
+        "x2": 0.9811311342671081,
+        "x3": 1.153763373906815
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.2038103617455225,
+        "x1": 1.3700452005736645,
+        "x2": 0.9811311342671081,
+        "x3": 1.153763373906815
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.004438224837133846,
+      "name": "random_130",
+      "pass": true,
+      "projected": {
+        "x0": 0.9482140789579936,
+        "x1": 0.8091556373793728,
+        "x2": 1.03319001103428,
+        "x3": 0.9942551568395583,
+        "x4": 1.2492874019145543,
+        "x5": 0.8263389534375034,
+        "x6": 0.9265937124232483
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9482140789579936,
+        "x1": 0.8091556373793728,
+        "x2": 1.03319001103428,
+        "x3": 0.9942551568395583,
+        "x4": 1.2492874019145543,
+        "x5": 0.8263389534375034,
+        "x6": 0.9265937124232483
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.01675346328722177,
+      "name": "random_131",
+      "pass": true,
+      "projected": {
+        "x0": 0.884303238518968,
+        "x1": 0.8035836864301131,
+        "x2": 0.8451974114188837,
+        "x3": 0.592691780443836,
+        "x4": 0.9122221064361207,
+        "x5": 1.0760120293645221,
+        "x6": 0.9708869665481523
+      },
+      "residual": 6.800116025829084e-16,
+      "stored_projected": {
+        "x0": 0.884303238518968,
+        "x1": 0.8035836864301131,
+        "x2": 0.8451974114188838,
+        "x3": 0.592691780443836,
+        "x4": 0.9122221064361207,
+        "x5": 1.0760120293645221,
+        "x6": 0.9708869665481522
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.035624512896636984,
+      "name": "random_132",
+      "pass": true,
+      "projected": {
+        "x0": 0.9698841245845478,
+        "x1": 0.9802741006398562,
+        "x2": 1.3146165096606843,
+        "x3": 1.2497995485218463,
+        "x4": 0.8590124497162266,
+        "x5": 1.0889135309132973,
+        "x6": 0.6264353997474634
+      },
+      "residual": 9.298117831235686e-16,
+      "stored_projected": {
+        "x0": 0.9698841245845478,
+        "x1": 0.9802741006398562,
+        "x2": 1.3146165096606843,
+        "x3": 1.2497995485218463,
+        "x4": 0.8590124497162266,
+        "x5": 1.0889135309132973,
+        "x6": 0.6264353997474634
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.04671292844539099,
+      "name": "random_133",
+      "pass": true,
+      "projected": {
+        "x0": 0.9479678642840915,
+        "x1": 1.2354069467696078
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9479678642840916,
+        "x1": 1.2354069467696078
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.01246701244072923,
+      "name": "random_134",
+      "pass": true,
+      "projected": {
+        "x0": 1.0169876852551059,
+        "x1": 1.2368415433446331,
+        "x2": 1.1714956135847496,
+        "x3": 1.2558146591616273,
+        "x4": 1.083832910952974,
+        "x5": 0.781102234645089,
+        "x6": 0.8361015354600985
+      },
+      "residual": 8.291978215169138e-16,
+      "stored_projected": {
+        "x0": 1.0169876852551059,
+        "x1": 1.2368415433446331,
+        "x2": 1.1714956135847496,
+        "x3": 1.2558146591616273,
+        "x4": 1.083832910952974,
+        "x5": 0.781102234645089,
+        "x6": 0.8361015354600985
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.007027979282445251,
+      "name": "random_135",
+      "pass": true,
+      "projected": {
+        "x0": 0.7380013211492762,
+        "x1": 0.8135272759255208
+      },
+      "residual": 1.3010426069826053e-16,
+      "stored_projected": {
+        "x0": 0.7380013211492762,
+        "x1": 0.8135272759255208
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.025347700243879695,
+      "name": "random_136",
+      "pass": true,
+      "projected": {
+        "x0": 0.8375887066211453,
+        "x1": 1.3187652512793413,
+        "x2": 1.0552565506716813,
+        "x3": 1.1597625168549146
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8375887066211452,
+        "x1": 1.3187652512793413,
+        "x2": 1.0552565506716813,
+        "x3": 1.1597625168549146
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.02155239863259939,
+      "name": "random_137",
+      "pass": true,
+      "projected": {
+        "x0": 1.341836443061888,
+        "x1": 1.0356208542924636,
+        "x2": 0.5517523194564757
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.341836443061888,
+        "x1": 1.0356208542924639,
+        "x2": 0.5517523194564757
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.013760574601282327,
+      "name": "random_138",
+      "pass": true,
+      "projected": {
+        "x0": 0.9415442873033523,
+        "x1": 0.8480082419180706
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9415442873033523,
+        "x1": 0.8480082419180706
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.029984412966353347,
+      "name": "random_139",
+      "pass": true,
+      "projected": {
+        "x0": 1.1070942345592365,
+        "x1": 0.8822649919386346,
+        "x2": 0.5087544086999353
+      },
+      "residual": 1.2732870313669764e-15,
+      "stored_projected": {
+        "x0": 1.1070942345592365,
+        "x1": 0.8822649919386347,
+        "x2": 0.5087544086999353
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.03481263942231255,
+      "name": "random_140",
+      "pass": true,
+      "projected": {
+        "x0": 1.101649826672974,
+        "x1": 0.5653536917018593,
+        "x2": 1.0846741195823917
+      },
+      "residual": 7.216449660063518e-16,
+      "stored_projected": {
+        "x0": 1.101649826672974,
+        "x1": 0.5653536917018593,
+        "x2": 1.0846741195823917
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.037905499430221035,
+      "name": "random_141",
+      "pass": true,
+      "projected": {
+        "x0": 0.8184489512646164,
+        "x1": 0.9502945794437745,
+        "x2": 1.3348117612939587
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8184489512646163,
+        "x1": 0.9502945794437746,
+        "x2": 1.3348117612939587
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.01383611273087626,
+      "name": "random_142",
+      "pass": true,
+      "projected": {
+        "x0": 1.4867133309804608,
+        "x1": 0.7021481324119165,
+        "x2": 1.1750366729012942,
+        "x3": 0.6418842441847057,
+        "x4": 0.8831411730505728,
+        "x5": 0.7765137564994542,
+        "x6": 0.9372353083602223
+      },
+      "residual": 2.185751579730777e-16,
+      "stored_projected": {
+        "x0": 1.4867133309804608,
+        "x1": 0.7021481324119165,
+        "x2": 1.1750366729012942,
+        "x3": 0.6418842441847057,
+        "x4": 0.8831411730505728,
+        "x5": 0.7765137564994542,
+        "x6": 0.9372353083602223
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.014178120991035825,
+      "name": "random_143",
+      "pass": true,
+      "projected": {
+        "x0": 0.929332028499547,
+        "x1": 0.8035963635707619,
+        "x2": 1.0893180190227898,
+        "x3": 0.8663105392201942
+      },
+      "residual": 7.320533068622126e-16,
+      "stored_projected": {
+        "x0": 0.929332028499547,
+        "x1": 0.8035963635707619,
+        "x2": 1.0893180190227896,
+        "x3": 0.8663105392201942
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.02301507985054324,
+      "name": "random_144",
+      "pass": true,
+      "projected": {
+        "x0": 0.9727230380415576,
+        "x1": 1.3974685667259734
+      },
+      "residual": 1.7694179454963432e-16,
+      "stored_projected": {
+        "x0": 0.9727230380415576,
+        "x1": 1.3974685667259734
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.03970472391705636,
+      "name": "random_145",
+      "pass": true,
+      "projected": {
+        "x0": 0.7931554980161948,
+        "x1": 0.8842962848930558,
+        "x2": 1.020971021856277
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7931554980161948,
+        "x1": 0.8842962848930558,
+        "x2": 1.0209710218562769
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.017498616549949664,
+      "name": "random_146",
+      "pass": true,
+      "projected": {
+        "x0": 0.8405631207159399,
+        "x1": 0.6973573260891683,
+        "x2": 1.0369178721931083,
+        "x3": 1.06930366756598
+      },
+      "residual": 1.4918621893400541e-15,
+      "stored_projected": {
+        "x0": 0.8405631207159399,
+        "x1": 0.6973573260891683,
+        "x2": 1.0369178721931083,
+        "x3": 1.06930366756598
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.001962154045933709,
+      "name": "random_147",
+      "pass": true,
+      "projected": {
+        "x0": 1.0033228482311065,
+        "x1": 0.5327883504442814,
+        "x2": 0.6555685872304599
+      },
+      "residual": 1.659263004771816e-15,
+      "stored_projected": {
+        "x0": 1.0033228482311065,
+        "x1": 0.5327883504442815,
+        "x2": 0.6555685872304599
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.037115401536534295,
+      "name": "random_148",
+      "pass": true,
+      "projected": {
+        "x0": 1.1595098907751655,
+        "x1": 0.8320723293121932,
+        "x2": 1.1424578619306398,
+        "x3": 0.8074330049858739
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1595098907751655,
+        "x1": 0.8320723293121932,
+        "x2": 1.1424578619306398,
+        "x3": 0.807433004985874
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.03117359303685019,
+      "name": "random_149",
+      "pass": true,
+      "projected": {
+        "x0": 0.8827890889206552,
+        "x1": 0.9152848746842627
+      },
+      "residual": 1.0928757898653885e-15,
+      "stored_projected": {
+        "x0": 0.8827890889206551,
+        "x1": 0.9152848746842627
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.027814150584052455,
+      "name": "random_150",
+      "pass": true,
+      "projected": {
+        "x0": 1.0965996987019002,
+        "x1": 0.6034420397736135,
+        "x2": 1.0678276230295822,
+        "x3": 1.177531107895141,
+        "x4": 1.1354535739871594,
+        "x5": 1.0968031281670434,
+        "x6": 1.1359130585518258
+      },
+      "residual": 4.787836793695988e-16,
+      "stored_projected": {
+        "x0": 1.0965996987019002,
+        "x1": 0.6034420397736135,
+        "x2": 1.0678276230295822,
+        "x3": 1.177531107895141,
+        "x4": 1.1354535739871594,
+        "x5": 1.0968031281670434,
+        "x6": 1.1359130585518258
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.016801221144019177,
+      "name": "random_151",
+      "pass": true,
+      "projected": {
+        "x0": 1.0040206969123773,
+        "x1": 0.8869506145567765,
+        "x2": 1.102443997913034,
+        "x3": 0.8177861194800894
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.004020696912377,
+        "x1": 0.8869506145567765,
+        "x2": 1.102443997913034,
+        "x3": 0.8177861194800893
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.010441753451021621,
+      "name": "random_152",
+      "pass": true,
+      "projected": {
+        "x0": 0.688396267495591,
+        "x1": 0.8836767343954456,
+        "x2": 1.1726470392379276,
+        "x3": 0.8934565054984801
+      },
+      "residual": 1.627170620466245e-15,
+      "stored_projected": {
+        "x0": 0.688396267495591,
+        "x1": 0.8836767343954456,
+        "x2": 1.1726470392379276,
+        "x3": 0.8934565054984801
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.006004272062963473,
+      "name": "random_153",
+      "pass": true,
+      "projected": {
+        "x0": 1.1425202762769955,
+        "x1": 0.7786194988920867,
+        "x2": 1.224418523874162
+      },
+      "residual": 3.4954678040932663e-16,
+      "stored_projected": {
+        "x0": 1.1425202762769955,
+        "x1": 0.7786194988920867,
+        "x2": 1.224418523874162
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.017027356690262823,
+      "name": "random_154",
+      "pass": true,
+      "projected": {
+        "x0": 1.3067102573360108,
+        "x1": 1.095948096088347,
+        "x2": 0.7082107578244345,
+        "x3": 0.7594900336700674
+      },
+      "residual": 4.822531263215524e-16,
+      "stored_projected": {
+        "x0": 1.3067102573360108,
+        "x1": 1.095948096088347,
+        "x2": 0.7082107578244345,
+        "x3": 0.7594900336700674
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.02033033040427465,
+      "name": "random_155",
+      "pass": true,
+      "projected": {
+        "x0": 0.7352977277751997,
+        "x1": 1.1722862827277878,
+        "x2": 1.2774475647345465,
+        "x3": 1.2098865676204005
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7352977277751997,
+        "x1": 1.1722862827277878,
+        "x2": 1.2774475647345465,
+        "x3": 1.2098865676204005
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.045117238522013325,
+      "name": "random_156",
+      "pass": true,
+      "projected": {
+        "x0": 1.0480026371007156,
+        "x1": 0.9546144266654103
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.0480026371007156,
+        "x1": 0.9546144266654104
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.009519296207402717,
+      "name": "random_157",
+      "pass": true,
+      "projected": {
+        "x0": 1.0969574475824082,
+        "x1": 0.9640517249521022
+      },
+      "residual": 5.134781488891349e-16,
+      "stored_projected": {
+        "x0": 1.0969574475824082,
+        "x1": 0.9640517249521021
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.04119474857908967,
+      "name": "random_158",
+      "pass": true,
+      "projected": {
+        "x0": 0.9114688399046136,
+        "x1": 0.9218017590384079,
+        "x2": 1.0298812970412576
+      },
+      "residual": 1.366962099069724e-15,
+      "stored_projected": {
+        "x0": 0.9114688399046137,
+        "x1": 0.9218017590384079,
+        "x2": 1.0298812970412576
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.012413829698268541,
+      "name": "random_159",
+      "pass": true,
+      "projected": {
+        "x0": 1.0761929928739757,
+        "x1": 1.3844908794057098,
+        "x2": 1.2277081885894965
+      },
+      "residual": 9.749145934989656e-16,
+      "stored_projected": {
+        "x0": 1.0761929928739757,
+        "x1": 1.3844908794057098,
+        "x2": 1.2277081885894965
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.04187458542548361,
+      "name": "random_160",
+      "pass": true,
+      "projected": {
+        "x0": 1.0439334656185069,
+        "x1": 0.9515112817988378
+      },
+      "residual": 2.2690183065776637e-15,
+      "stored_projected": {
+        "x0": 1.043933465618507,
+        "x1": 0.9515112817988379
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.03037659296098924,
+      "name": "random_161",
+      "pass": true,
+      "projected": {
+        "x0": 1.1299626651955836,
+        "x1": 0.9684933347539203,
+        "x2": 0.8971289546632267,
+        "x3": 1.1845799304293765,
+        "x4": 1.3307385597308496,
+        "x5": 0.7651640126082833,
+        "x6": 1.3191010020812484
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1299626651955836,
+        "x1": 0.9684933347539203,
+        "x2": 0.8971289546632268,
+        "x3": 1.1845799304293765,
+        "x4": 1.3307385597308496,
+        "x5": 0.7651640126082833,
+        "x6": 1.3191010020812486
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.033546231805101745,
+      "name": "random_162",
+      "pass": true,
+      "projected": {
+        "x0": 1.1805729930673285,
+        "x1": 1.313881519032238,
+        "x2": 1.2539102386105536,
+        "x3": 1.209910931770783,
+        "x4": 0.8643071523499084,
+        "x5": 0.7115455886292009,
+        "x6": 1.0319496569322624
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1805729930673285,
+        "x1": 1.313881519032238,
+        "x2": 1.2539102386105536,
+        "x3": 1.209910931770783,
+        "x4": 0.8643071523499084,
+        "x5": 0.7115455886292009,
+        "x6": 1.0319496569322626
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.015077506547694297,
+      "name": "random_163",
+      "pass": true,
+      "projected": {
+        "x0": 1.1844567478999997,
+        "x1": 0.8998429785734203,
+        "x2": 1.238011654687556,
+        "x3": 0.692230101456826
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1844567478999994,
+        "x1": 0.8998429785734203,
+        "x2": 1.2380116546875561,
+        "x3": 0.692230101456826
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.004602868481338951,
+      "name": "random_164",
+      "pass": true,
+      "projected": {
+        "x0": 0.7864179794848352,
+        "x1": 1.2836342768714235,
+        "x2": 1.0806665053125908,
+        "x3": 1.1296673823175891,
+        "x4": 0.8911161209343357,
+        "x5": 1.2478957208119659,
+        "x6": 0.5609300942626761
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.7864179794848352,
+        "x1": 1.2836342768714235,
+        "x2": 1.0806665053125908,
+        "x3": 1.1296673823175891,
+        "x4": 0.8911161209343357,
+        "x5": 1.2478957208119659,
+        "x6": 0.5609300942626761
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.015593056709450548,
+      "name": "random_165",
+      "pass": true,
+      "projected": {
+        "x0": 0.9669253561945559,
+        "x1": 1.170376008407643
+      },
+      "residual": 3.677613769070831e-16,
+      "stored_projected": {
+        "x0": 0.9669253561945559,
+        "x1": 1.170376008407643
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.046660299497450236,
+      "name": "random_166",
+      "pass": true,
+      "projected": {
+        "x0": 0.8576651460131965,
+        "x1": 1.1428353994999598,
+        "x2": 1.0866429527335961
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8576651460131965,
+        "x1": 1.1428353994999598,
+        "x2": 1.0866429527335963
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.0203281345030894,
+      "name": "random_167",
+      "pass": true,
+      "projected": {
+        "x0": 1.1754174983238155,
+        "x1": 0.9000660452570121,
+        "x2": 1.2054649511328792,
+        "x3": 0.8880491448986697
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1754174983238155,
+        "x1": 0.9000660452570122,
+        "x2": 1.2054649511328792,
+        "x3": 0.8880491448986697
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.022917398397253208,
+      "name": "random_168",
+      "pass": true,
+      "projected": {
+        "x0": 0.9271892494916566,
+        "x1": 1.1347595050843189,
+        "x2": 1.3789110772596826,
+        "x3": 1.0758126431313257,
+        "x4": 0.7845306971272518,
+        "x5": 0.9456966796891073,
+        "x6": 1.236234703854246
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9271892494916566,
+        "x1": 1.1347595050843189,
+        "x2": 1.3789110772596829,
+        "x3": 1.0758126431313257,
+        "x4": 0.7845306971272518,
+        "x5": 0.9456966796891073,
+        "x6": 1.236234703854246
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.006620932383479383,
+      "name": "random_169",
+      "pass": true,
+      "projected": {
+        "x0": 1.2520289953800177,
+        "x1": 0.8143229864465992,
+        "x2": 0.8330416430295824,
+        "x3": 1.0537601106078351
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.2520289953800177,
+        "x1": 0.8143229864465991,
+        "x2": 0.8330416430295824,
+        "x3": 1.0537601106078351
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.03172704637065738,
+      "name": "random_170",
+      "pass": true,
+      "projected": {
+        "x0": 0.9474514818464685,
+        "x1": 1.248245133320136,
+        "x2": 0.8875816072468311,
+        "x3": 0.9793589385368596,
+        "x4": 0.6985722931644615,
+        "x5": 1.3617189931309701,
+        "x6": 0.6573960655306927
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9474514818464685,
+        "x1": 1.2482451333201359,
+        "x2": 0.8875816072468311,
+        "x3": 0.9793589385368596,
+        "x4": 0.6985722931644615,
+        "x5": 1.3617189931309701,
+        "x6": 0.6573960655306927
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.008004789759710196,
+      "name": "random_171",
+      "pass": true,
+      "projected": {
+        "x0": 1.2117798437085667,
+        "x1": 1.4447814236689793,
+        "x2": 0.6168939520813667,
+        "x3": 0.8317556979608131
+      },
+      "residual": 2.96637714392034e-16,
+      "stored_projected": {
+        "x0": 1.2117798437085667,
+        "x1": 1.4447814236689793,
+        "x2": 0.6168939520813667,
+        "x3": 0.8317556979608131
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.0048598049500933604,
+      "name": "random_172",
+      "pass": true,
+      "projected": {
+        "x0": 0.882143044619784,
+        "x1": 0.7306587755821943,
+        "x2": 1.1309981517557597,
+        "x3": 0.5632513721610622
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.882143044619784,
+        "x1": 0.7306587755821944,
+        "x2": 1.1309981517557597,
+        "x3": 0.5632513721610622
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.041134741294846955,
+      "name": "random_173",
+      "pass": true,
+      "projected": {
+        "x0": 1.292693088144433,
+        "x1": 1.0379895943096278
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.292693088144433,
+        "x1": 1.0379895943096278
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.04902212474188605,
+      "name": "random_174",
+      "pass": true,
+      "projected": {
+        "x0": 0.9147104153936544,
+        "x1": 1.2247282770233043,
+        "x2": 1.0721663430639388,
+        "x3": 1.1205807381074242
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9147104153936543,
+        "x1": 1.2247282770233043,
+        "x2": 1.0721663430639388,
+        "x3": 1.1205807381074242
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.006483947727978112,
+      "name": "random_175",
+      "pass": true,
+      "projected": {
+        "x0": 0.6517480077444231,
+        "x1": 1.180766065500771,
+        "x2": 0.9220949876614392,
+        "x3": 1.4197770853010812
+      },
+      "residual": 1.3955850364233413e-15,
+      "stored_projected": {
+        "x0": 0.6517480077444232,
+        "x1": 1.180766065500771,
+        "x2": 0.9220949876614392,
+        "x3": 1.4197770853010812
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.0344023881040494,
+      "name": "random_176",
+      "pass": true,
+      "projected": {
+        "x0": 1.3161304359583095,
+        "x1": 1.0620084534909524,
+        "x2": 0.9850321810878773,
+        "x3": 1.2200868434311976
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.3161304359583095,
+        "x1": 1.0620084534909524,
+        "x2": 0.9850321810878773,
+        "x3": 1.2200868434311978
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.017628494682946527,
+      "name": "random_177",
+      "pass": true,
+      "projected": {
+        "x0": 0.8158584054371012,
+        "x1": 1.0766675223719393,
+        "x2": 1.053989866506611,
+        "x3": 0.7569771997711213,
+        "x4": 0.7064151411840345,
+        "x5": 0.8341163374055679,
+        "x6": 0.7798901168753838
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8158584054371011,
+        "x1": 1.0766675223719393,
+        "x2": 1.053989866506611,
+        "x3": 0.7569771997711213,
+        "x4": 0.7064151411840345,
+        "x5": 0.8341163374055678,
+        "x6": 0.7798901168753838
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.04067270823622626,
+      "name": "random_178",
+      "pass": true,
+      "projected": {
+        "x0": 0.6205570408956114,
+        "x1": 1.3233564125649442,
+        "x2": 1.120498133057253,
+        "x3": 1.1631892565714261,
+        "x4": 0.8197271913794064,
+        "x5": 0.6090088523525481,
+        "x6": 1.1685572029021118
+      },
+      "residual": 1.7832957333041577e-15,
+      "stored_projected": {
+        "x0": 0.6205570408956114,
+        "x1": 1.3233564125649442,
+        "x2": 1.120498133057253,
+        "x3": 1.1631892565714261,
+        "x4": 0.8197271913794064,
+        "x5": 0.6090088523525481,
+        "x6": 1.168557202902112
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.008099009536230994,
+      "name": "random_179",
+      "pass": true,
+      "projected": {
+        "x0": 0.8273673139985579,
+        "x1": 0.9035446951927513
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8273673139985578,
+        "x1": 0.9035446951927513
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 3.3306690738754696e-16,
+      "displacement": 0.02492015269372644,
+      "name": "random_180",
+      "pass": true,
+      "projected": {
+        "x0": 0.9129367933723017,
+        "x1": 0.7022444014234516,
+        "x2": 1.101512793574357,
+        "x3": 1.3614625777976714,
+        "x4": 1.1362519442785766,
+        "x5": 0.9780841785605306,
+        "x6": 0.8087833837974777
+      },
+      "residual": 6.0472460372551495e-15,
+      "stored_projected": {
+        "x0": 0.9129367933723016,
+        "x1": 0.7022444014234516,
+        "x2": 1.101512793574357,
+        "x3": 1.3614625777976714,
+        "x4": 1.1362519442785766,
+        "x5": 0.978084178560531,
+        "x6": 0.8087833837974777
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": -0.045386208571290165,
+      "name": "random_181",
+      "pass": true,
+      "projected": {
+        "x0": 1.2350188527630788,
+        "x1": 0.8071703673583204
+      },
+      "residual": 1.3877787807814457e-17,
+      "stored_projected": {
+        "x0": 1.2350188527630788,
+        "x1": 0.8071703673583203
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.035439206697887915,
+      "name": "random_182",
+      "pass": true,
+      "projected": {
+        "x0": 0.9121342317156433,
+        "x1": 1.3288408650669694,
+        "x2": 0.8815312716384445
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9121342317156433,
+        "x1": 1.3288408650669694,
+        "x2": 0.8815312716384446
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.03409644173918125,
+      "name": "random_183",
+      "pass": true,
+      "projected": {
+        "x0": 1.1475423568317638,
+        "x1": 0.9159978820293423,
+        "x2": 1.1358567164502769,
+        "x3": 0.7335273427115272,
+        "x4": 1.179048701492945,
+        "x5": 1.4836906130992582,
+        "x6": 1.1326251846718254
+      },
+      "residual": 8.083811398051921e-15,
+      "stored_projected": {
+        "x0": 1.1475423568317638,
+        "x1": 0.9159978820293423,
+        "x2": 1.1358567164502769,
+        "x3": 0.7335273427115272,
+        "x4": 1.179048701492945,
+        "x5": 1.4836906130992582,
+        "x6": 1.1326251846718252
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.036534931629296996,
+      "name": "random_184",
+      "pass": true,
+      "projected": {
+        "x0": 0.6273115099598857,
+        "x1": 1.3600083928158806,
+        "x2": 1.134230085556721,
+        "x3": 0.6240846004550571,
+        "x4": 1.1047433582214485,
+        "x5": 0.8522140685304445,
+        "x6": 1.067829312978294
+      },
+      "residual": 5.759281940243e-16,
+      "stored_projected": {
+        "x0": 0.6273115099598857,
+        "x1": 1.3600083928158806,
+        "x2": 1.134230085556721,
+        "x3": 0.6240846004550571,
+        "x4": 1.1047433582214485,
+        "x5": 0.8522140685304447,
+        "x6": 1.067829312978294
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.010219040720062342,
+      "name": "random_185",
+      "pass": true,
+      "projected": {
+        "x0": 0.5487409586886247,
+        "x1": 0.8539465908368433,
+        "x2": 1.1717702864643467,
+        "x3": 0.8503842988328698,
+        "x4": 1.0016339302263504,
+        "x5": 0.8028258298717204,
+        "x6": 0.8696260987181045
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.5487409586886247,
+        "x1": 0.8539465908368433,
+        "x2": 1.1717702864643467,
+        "x3": 0.8503842988328698,
+        "x4": 1.0016339302263504,
+        "x5": 0.8028258298717204,
+        "x6": 0.8696260987181045
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.0036319451894694585,
+      "name": "random_186",
+      "pass": true,
+      "projected": {
+        "x0": 1.0871840602514309,
+        "x1": 1.0283174117172718,
+        "x2": 1.251079179802387
+      },
+      "residual": 1.968477464364682e-15,
+      "stored_projected": {
+        "x0": 1.0871840602514309,
+        "x1": 1.0283174117172718,
+        "x2": 1.251079179802387
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.0048152698283918105,
+      "name": "random_187",
+      "pass": true,
+      "projected": {
+        "x0": 0.9177590039840317,
+        "x1": 0.7463391222063892,
+        "x2": 1.308861307689213,
+        "x3": 1.2892240912160773
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9177590039840317,
+        "x1": 0.7463391222063892,
+        "x2": 1.308861307689213,
+        "x3": 1.2892240912160773
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.0013309828673842006,
+      "name": "random_188",
+      "pass": true,
+      "projected": {
+        "x0": 0.9125970628453924,
+        "x1": 1.0778365971746195
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.9125970628453927,
+        "x1": 1.0778365971746198
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.041685529355700496,
+      "name": "random_189",
+      "pass": true,
+      "projected": {
+        "x0": 0.9030637494950143,
+        "x1": 0.9542742566425909
+      },
+      "residual": 1.8735013540549517e-16,
+      "stored_projected": {
+        "x0": 0.9030637494950143,
+        "x1": 0.9542742566425909
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.01774611874143539,
+      "name": "random_190",
+      "pass": true,
+      "projected": {
+        "x0": 0.8897604772891297,
+        "x1": 1.2530956924920726,
+        "x2": 0.7748666546551826
+      },
+      "residual": 1.3877787807814457e-17,
+      "stored_projected": {
+        "x0": 0.8897604772891297,
+        "x1": 1.2530956924920726,
+        "x2": 0.7748666546551826
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": -0.009309517881493867,
+      "name": "random_191",
+      "pass": true,
+      "projected": {
+        "x0": 0.8777861476311986,
+        "x1": 1.379124871748193,
+        "x2": 0.6391524369611408,
+        "x3": 0.9458844592342174,
+        "x4": 1.2494662382819413,
+        "x5": 0.9173295446791077,
+        "x6": 1.349882838733603
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8777861476311983,
+        "x1": 1.379124871748193,
+        "x2": 0.6391524369611408,
+        "x3": 0.9458844592342173,
+        "x4": 1.2494662382819413,
+        "x5": 0.9173295446791077,
+        "x6": 1.349882838733603
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.01934398556378411,
+      "name": "random_192",
+      "pass": true,
+      "projected": {
+        "x0": 0.5716847132169547,
+        "x1": 1.1924184276694951,
+        "x2": 1.1892055412812377,
+        "x3": 0.8394876476122665
+      },
+      "residual": 5.238864897449957e-16,
+      "stored_projected": {
+        "x0": 0.5716847132169547,
+        "x1": 1.1924184276694951,
+        "x2": 1.1892055412812377,
+        "x3": 0.8394876476122665
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 2.220446049250313e-16,
+      "displacement": 0.0044063372814460156,
+      "name": "random_193",
+      "pass": true,
+      "projected": {
+        "x0": 1.168308910749459,
+        "x1": 1.3347255108646097,
+        "x2": 1.2648131052452234,
+        "x3": 0.8955563268074486
+      },
+      "residual": 1.8795728862208705e-15,
+      "stored_projected": {
+        "x0": 1.168308910749459,
+        "x1": 1.3347255108646094,
+        "x2": 1.2648131052452234,
+        "x3": 0.8955563268074486
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.024209653913831675,
+      "name": "random_194",
+      "pass": true,
+      "projected": {
+        "x0": 0.9360426899351306,
+        "x1": 0.8596973868750694
+      },
+      "residual": 9.8879238130678e-16,
+      "stored_projected": {
+        "x0": 0.9360426899351306,
+        "x1": 0.8596973868750694
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.00821157100763148,
+      "name": "random_195",
+      "pass": true,
+      "projected": {
+        "x0": 0.8141510051712926,
+        "x1": 1.2589026306724185,
+        "x2": 0.867966196467318
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 0.8141510051712926,
+        "x1": 1.2589026306724185,
+        "x2": 0.867966196467318
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.02119440702934916,
+      "name": "random_196",
+      "pass": true,
+      "projected": {
+        "x0": 1.0214422388269984,
+        "x1": 1.1729470603296506
+      },
+      "residual": 4.85722573273506e-17,
+      "stored_projected": {
+        "x0": 1.0214422388269984,
+        "x1": 1.1729470603296506
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 1.1102230246251565e-16,
+      "displacement": 0.027446190251834146,
+      "name": "random_197",
+      "pass": true,
+      "projected": {
+        "x0": 1.1265263580087126,
+        "x1": 1.1378101728035532,
+        "x2": 0.9961105340656012
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1265263580087126,
+        "x1": 1.1378101728035532,
+        "x2": 0.9961105340656011
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": -0.03257305599594382,
+      "name": "random_198",
+      "pass": true,
+      "projected": {
+        "x0": 1.0119624366659747,
+        "x1": 0.9613001338783197
+      },
+      "residual": 2.609024107869118e-15,
+      "stored_projected": {
+        "x0": 1.0119624366659747,
+        "x1": 0.9613001338783197
+      }
+    },
+    {
+      "band_ok": true,
+      "box_ok": true,
+      "coord_diff": 0.0,
+      "displacement": 0.0066094245360220905,
+      "name": "random_199",
+      "pass": true,
+      "projected": {
+        "x0": 1.1055777579894295,
+        "x1": 0.9405337200995434,
+        "x2": 0.7723335529003439,
+        "x3": 0.6303986927687752,
+        "x4": 1.1365979258892736,
+        "x5": 0.7631678067097993,
+        "x6": 1.228080942686049
+      },
+      "residual": 0.0,
+      "stored_projected": {
+        "x0": 1.1055777579894295,
+        "x1": 0.9405337200995434,
+        "x2": 0.7723335529003439,
+        "x3": 0.6303986927687752,
+        "x4": 1.1365979258892736,
+        "x5": 0.7631678067097993,
+        "x6": 1.228080942686049
+      }
+    }
+  ],
+  "schema": "tensorlbm.project-volume-contract/1",
+  "summary": {
+    "baseline_bad_accepts": 20,
+    "controls_pass": 8,
+    "controls_total": 8,
+    "extremes_pass": 10,
+    "extremes_total": 10,
+    "invalid_total": 23,
+    "passed": true,
+    "regression_max_coord_diff": 4.440892098500626e-16,
+    "regression_max_residual": 8.083811398051921e-15,
+    "regression_pass": 208,
+    "regression_total": 208,
+    "repaired_contract_rejects": 23
+  },
+  "task_key": "theme-adapp-1230-0248-04"
+}
