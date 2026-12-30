@@ -1,0 +1,14 @@
+command: PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x223_test_x219_numeric_representation_audit.py tools/suboff_accuracy/x229_test_x223_numeric_lexical_audit.py
+exit_code: 0
+........................................................................ [ 76%]
+......................                                                   [100%]
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+94 passed, 1 warning in 11.96s
