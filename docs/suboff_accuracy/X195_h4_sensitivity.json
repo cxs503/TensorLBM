@@ -1,0 +1,176 @@
+{
+  "lane": "X195",
+  "target": "H4",
+  "description": "H4 domain/boundary sensitivity micro audit",
+  "runs": {
+    "baseline": {
+      "tag": "X195_baseline",
+      "L": 40.0,
+      "grid": [
+        84,
+        84,
+        240
+      ],
+      "n_cells": 1693440,
+      "P": 1,
+      "pin": "none",
+      "stream": "slice",
+      "init": "uniform",
+      "gemm_backend": "torch",
+      "threads": [
+        128
+      ],
+      "cpus": [
+        128
+      ],
+      "thread_budget": {
+        "requested": 0,
+        "allowed_per_rank": 128,
+        "effective": 128,
+        "affinity_cpus": 128,
+        "ranks": 1,
+        "placement": "affinity",
+        "total_allowed_cpus": 128
+      },
+      "nzl": [
+        84
+      ],
+      "tau": 0.5072,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "eps": 0.5,
+      "warm": 30,
+      "steps": 100,
+      "ms_per_step": 121.809,
+      "ms_min": 100.581,
+      "mlups": 13.902,
+      "setup_s_max": 1.5,
+      "bbox_cells": 25137,
+      "finite": true,
+      "torch": "2.7.1",
+      "r_over_l": 0.058343056589365005,
+      "fx_last": 0.4469490051269531,
+      "fx_mean_tail": 0.4469490051269531,
+      "fx_min_tail": 0.4469490051269531,
+      "fx_max_tail": 0.4469490051269531,
+      "wall_s": 22.2,
+      "C_T": 0.42334695536159705
+    },
+    "equilibrium_inlet": {
+      "tag": "X195_equilibrium_inlet",
+      "L": 40.0,
+      "grid": [
+        84,
+        84,
+        240
+      ],
+      "n_cells": 1693440,
+      "P": 1,
+      "pin": "none",
+      "stream": "slice",
+      "init": "uniform",
+      "gemm_backend": "torch",
+      "threads": [
+        128
+      ],
+      "cpus": [
+        128
+      ],
+      "thread_budget": {
+        "requested": 0,
+        "allowed_per_rank": 128,
+        "effective": 128,
+        "affinity_cpus": 128,
+        "ranks": 1,
+        "placement": "affinity",
+        "total_allowed_cpus": 128
+      },
+      "nzl": [
+        84
+      ],
+      "tau": 0.5072,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "eps": 0.5,
+      "warm": 30,
+      "steps": 100,
+      "ms_per_step": 115.922,
+      "ms_min": 105.29,
+      "mlups": 14.608,
+      "setup_s_max": 1.4,
+      "bbox_cells": 25137,
+      "finite": true,
+      "torch": "2.7.1",
+      "r_over_l": 0.058343056589365005,
+      "fx_last": 0.4469490051269531,
+      "fx_mean_tail": 0.4469490051269531,
+      "fx_min_tail": 0.4469490051269531,
+      "fx_max_tail": 0.4469490051269531,
+      "wall_s": 20.1,
+      "C_T": 0.42334695536159705
+    },
+    "full_zero_gradient_outlet": {
+      "tag": "X195_full_zero_gradient_outlet",
+      "L": 40.0,
+      "grid": [
+        84,
+        84,
+        240
+      ],
+      "n_cells": 1693440,
+      "P": 1,
+      "pin": "none",
+      "stream": "slice",
+      "init": "uniform",
+      "gemm_backend": "torch",
+      "threads": [
+        128
+      ],
+      "cpus": [
+        128
+      ],
+      "thread_budget": {
+        "requested": 0,
+        "allowed_per_rank": 128,
+        "effective": 128,
+        "affinity_cpus": 128,
+        "ranks": 1,
+        "placement": "affinity",
+        "total_allowed_cpus": 128
+      },
+      "nzl": [
+        84
+      ],
+      "tau": 0.5072,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "eps": 0.5,
+      "warm": 30,
+      "steps": 100,
+      "ms_per_step": 116.085,
+      "ms_min": 104.538,
+      "mlups": 14.588,
+      "setup_s_max": 1.4,
+      "bbox_cells": 25137,
+      "finite": true,
+      "torch": "2.7.1",
+      "r_over_l": 0.058343056589365005,
+      "fx_last": 0.4469490051269531,
+      "fx_mean_tail": 0.4469490051269531,
+      "fx_min_tail": 0.4469490051269531,
+      "fx_max_tail": 0.4469490051269531,
+      "wall_s": 20.2,
+      "C_T": 0.42334695536159705
+    }
+  },
+  "diffs_pct": {
+    "equilibrium_inlet": 0.0,
+    "full_zero_gradient_outlet": 0.0
+  },
+  "wall_s": 62.47,
+  "L": 40.0,
+  "steps": 100,
+  "warmup": 30,
+  "Re": 1000.0,
+  "u_in": 0.06
+}
