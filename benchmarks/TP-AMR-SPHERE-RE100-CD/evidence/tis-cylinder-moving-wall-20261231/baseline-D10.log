@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/956341db97d9/mixed/examples/cylinder_bfl_cv_validate.py", line 96, in <module>
+    main()
+  File "/workspace/scratch/956341db97d9/mixed/examples/cylinder_bfl_cv_validate.py", line 88, in main
+    result = run_cylinder_bfl_control_volume(config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/956341db97d9/mixed/src/tensorlbm/cylinder_bfl_control_volume.py", line 378, in run_cylinder_bfl_control_volume
+    raise FloatingPointError(f"cylinder benchmark diverged at step {step}")
+FloatingPointError: cylinder benchmark diverged at step 17
