@@ -1,0 +1,10 @@
+{
+  "checked_checks_per_mode": 6,
+  "checked_worker_runs": 2,
+  "evidence": "theme-siteadapt-1230-2114-83_evidence.json",
+  "evidence_sha256": "ddf9a0786d7aa5fc83ff575dcef53c4a7250775506af7f57765853bed44a12fa",
+  "fresh_overall": "PASS",
+  "mismatches": [],
+  "ok": true,
+  "saved_overall": "PASS"
+}
