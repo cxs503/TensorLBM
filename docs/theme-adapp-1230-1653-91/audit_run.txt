@@ -1,0 +1,7 @@
+{
+  "old_false_accepts": 14,
+  "strict_rejects": 14,
+  "legal_controls_accepted": 6,
+  "strict_json_rejected": 4,
+  "corrected_artifact_pass": true
+}

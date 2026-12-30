@@ -1,0 +1,43 @@
+{
+  "schema": "tensorlbm.adapp-x183-residual-verification/v1",
+  "task_key": "theme-adapp-1230-1653-91",
+  "records": [
+    {
+      "name": "pytest_new",
+      "command": "PYTHONPATH=src python3 -m pytest tests/test_theme-adapp-1230-1653-91_x183_residual_audit.py -q --disable-warnings",
+      "rc": 0,
+      "passed": 48,
+      "log": "pytest_new.txt"
+    },
+    {
+      "name": "pytest_related",
+      "command": "PYTHONPATH=src python3 -m pytest tests/test_theme-adapp-1230-1152-52_l120_confirmation_audit.py -q --disable-warnings",
+      "rc": 0,
+      "passed": 44,
+      "log": "pytest_related.txt"
+    },
+    {
+      "name": "audit",
+      "command": "PYTHONPATH=src python3 tools/theme-adapp-1230-1653-91_x183_residual_audit.py --audit",
+      "rc": 0,
+      "passed": null,
+      "log": "audit_run.txt"
+    },
+    {
+      "name": "cli_canonical",
+      "command": "PYTHONPATH=src python3 tools/theme-adapp-1230-1653-91_x183_residual_audit.py --check --results docs/theme-adapp-1230-1653-91/corrected_results.json",
+      "rc": 0,
+      "passed": null,
+      "log": null
+    },
+    {
+      "name": "cli_original_x183",
+      "command": "PYTHONPATH=src python3 tools/theme-adapp-1230-1653-91_x183_residual_audit.py --check --results docs/theme-adapp-1230-1152-52/corrected_results.json",
+      "rc": 1,
+      "passed": null,
+      "log": null
+    }
+  ],
+  "remote_jobs": 0,
+  "gpu_jobs": 0
+}
