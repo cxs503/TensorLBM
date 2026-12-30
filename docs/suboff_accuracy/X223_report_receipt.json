@@ -1,0 +1,21 @@
+{
+  "schema": "suboff-acc/x223-report-receipt/v1",
+  "lane": "X223",
+  "title": "DONE — implementation complete, pending independent verification — X223: 12/12 X219 numeric false accepts",
+  "mission_id": 36921,
+  "payload_bytes": 66014,
+  "post_http_status": 200,
+  "submission_id": 40470,
+  "report_id": 40470,
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "title_matches": true,
+    "mission_matches": true,
+    "markdown_sha256_matches": true,
+    "figure_count_matches": true
+  },
+  "readback_status": "published",
+  "markdown_sha256": "3d9640f569d123112311c2f3a6fd39d3771f72a02841ca4971d4faf845894414",
+  "figure_count": 1
+}
