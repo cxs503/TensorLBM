@@ -1,0 +1,68 @@
+{
+  "checks": {
+    "audit_rc": 0,
+    "check_evidence_rc": 0,
+    "check_target_rc": 1,
+    "pytest_command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x153_test_audit_x152.py tools/suboff_accuracy/x159_test_x153_strict_gate_audit.py",
+    "pytest_failed": 0,
+    "pytest_passed": 144,
+    "pytest_skipped": 0,
+    "pytest_wall_s": 48.02,
+    "site_gate": {
+      "docs/suboff_accuracy/X159_prereg.json": [],
+      "docs/suboff_accuracy/X159_verification.json": [],
+      "docs/suboff_accuracy/X159_x153_strict_gate_audit.json": [],
+      "docs/suboff_accuracy/X159_x153_strict_gate_audit.md": [],
+      "tools/suboff_accuracy/x159_test_x153_strict_gate_audit.py": [],
+      "tools/suboff_accuracy/x159_x153_strict_gate_audit.py": []
+    },
+    "site_gate_file_count": 6
+  },
+  "disposition": "request_changes_to_x153; pending independent review",
+  "evidence": {
+    "json_sha256": "acdb720b13b51efbb42fe47029bc1e87f99875eb91824edf4f8ecd1702a1dee6",
+    "markdown_sha256": "09c35b2c6ed11815c2efec958f4b528e0116ffbdcdc12492c8a34839616fde6a",
+    "summary": {
+      "n_case_mutation_runs": 56,
+      "n_case_mutation_types": 14,
+      "n_evidence_type_mutations": 2,
+      "n_legal_control_runs": 16,
+      "n_x153_case_correct_rejection": 0,
+      "n_x153_case_false_accept": 56,
+      "n_x153_case_uncaught_crash": 0,
+      "n_x153_evidence_false_accept": 2,
+      "n_x159_case_strict_rejection": 56,
+      "n_x159_evidence_false_accept": 0,
+      "n_x159_legal_control_accept": 16,
+      "thresholds_passed": true
+    }
+  },
+  "generated_utc": "2026-12-30T07:46:31.279015+00:00",
+  "implementation_commit": "684c76122f47a8dbd8abd961446285504e2022b3",
+  "prereg_commit": "e0ee3e72c28a1daf9ab87f69cd1f54465278d4c4",
+  "report": {
+    "figures": 1,
+    "id": 40134,
+    "mission_id": 36592,
+    "readback_checks": {
+      "figures": true,
+      "id": true,
+      "markdown_present": true,
+      "mission_id": true,
+      "scenario_key": true,
+      "status": true,
+      "title": true
+    },
+    "scenario_key": "suboff",
+    "status": "published",
+    "title": "DONE — X159 finds 56/56 X153 false accepts and stale evidence; 144 tests pass"
+  },
+  "resources": {
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy/x159-verification/v1",
+  "target_commit": "2282cba46c3a72da9d70ce3df7553ac4d74c3064"
+}

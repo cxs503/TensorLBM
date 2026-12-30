@@ -1,0 +1,867 @@
+{
+  "case_mutations": {
+    "n_cases": 4,
+    "n_mutation_types": 14,
+    "n_runs": 56,
+    "n_x153_correct_rejection": 0,
+    "n_x153_false_accept": 56,
+    "n_x153_uncaught_crash": 0,
+    "n_x159_strict_rejection": 56,
+    "results": [
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check names do not match the archived source check set",
+              "summary.n_checks does not match the required recomputed value",
+              "summary.n_pass does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check names do not match the archived source check set",
+              "summary.n_checks does not match the required recomputed value",
+              "summary.n_pass does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check names do not match the archived source check set",
+              "summary.n_checks does not match the required recomputed value",
+              "summary.n_pass does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check names do not match the archived source check set",
+              "summary.n_checks does not match the required recomputed value",
+              "summary.n_pass does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "drop_nonratio_check"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check sres_finite_flag.actual does not match the archived source"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check sres_finite_flag.actual does not match the archived source"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check sres_finite_flag.actual does not match the archived source"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check sres_finite_flag.actual does not match the archived source"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_nonratio_check_actual"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check sres_finite_flag.expected does not match the archived source"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check sres_finite_flag.expected does not match the archived source"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check sres_finite_flag.expected does not match the archived source"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check sres_finite_flag.expected does not match the archived source"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_nonratio_check_expected"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check names do not match the archived source check set"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check names do not match the archived source check set"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check names do not match the archived source check set"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "check names do not match the archived source check set"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "rename_nonratio_check"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "ratio check tolerance must be exactly 1e-12"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "ratio check tolerance must be exactly 1e-12"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "ratio check tolerance must be exactly 1e-12"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "ratio check tolerance must be exactly 1e-12"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_ratio_tolerance"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.ct_over_cd_scaled_error is required"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.ct_over_cd_scaled_error is required"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.ct_over_cd_scaled_error is required"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.ct_over_cd_scaled_error is required"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "drop_summary_ct_over_cd_scaled_error"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.ct_over_cd_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.ct_over_cd_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.ct_over_cd_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.ct_over_cd_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_summary_ct_over_cd_scaled_error"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.fx_last_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.fx_last_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.fx_last_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.fx_last_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_summary_fx_last_scaled_error"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.max_fx_summary_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.max_fx_summary_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.max_fx_summary_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.max_fx_summary_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_summary_max_fx_summary_scaled_error"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.max_stdout_fx_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.max_stdout_fx_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.max_stdout_fx_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.max_stdout_fx_scaled_error does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_summary_max_stdout_fx_scaled_error"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.coefficient_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.coefficient_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.coefficient_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.coefficient_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_summary_coefficient_tolerance"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.history_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.history_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.history_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.history_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_summary_history_tolerance"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.stdout_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.stdout_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.stdout_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "summary.stdout_tolerance does not match the required recomputed value"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "forge_summary_stdout_tolerance"
+      },
+      {
+        "cases": [
+          {
+            "case": "L12_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "inputs.raw_fx[0].step must be a strict integer"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L12_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "inputs.raw_fx[0].step must be a strict integer"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_uniform",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "inputs.raw_fx[0].step must be a strict integer"
+            ],
+            "x159_rejected": true
+          },
+          {
+            "case": "L20_rest",
+            "x153_errors": [],
+            "x153_exception": null,
+            "x153_outcome": "false_accept",
+            "x159_errors": [
+              "inputs.raw_fx[0].step must be a strict integer"
+            ],
+            "x159_rejected": true
+          }
+        ],
+        "mutation": "raw_step_float_coercion"
+      }
+    ]
+  },
+  "checks_not_run": [
+    "No solver step, force history, stationarity assessment, or physical C_T comparison was performed.",
+    "No remote job, GPU job, concurrency, permission, rollback, or resource-exhaustion test was performed.",
+    "No different-model or human independent review was performed."
+  ],
+  "committed_evidence": {
+    "archived_prereg_sha256": "08cbb73ba61afb68a560a871f3f8b75820a89bda9b3ed400e5c96cd0b2d48bcc",
+    "cli_returncode": 1,
+    "cli_stdout": "CHECK FAIL",
+    "current_prereg_sha256": "01fd0caa206d91c31cb395e1e207e1c1e2c61bd98374c52e7ccfc9a63d57a630",
+    "prereg_hash_mismatch": true,
+    "x153_check_evidence_return": false
+  },
+  "disposition": "request_changes_to_x153_strict_gate_and_regenerate_committed_evidence",
+  "evidence_type_mutations": {
+    "n_mutations": 2,
+    "n_x153_false_accept": 2,
+    "n_x159_false_accept": 0,
+    "results": [
+      {
+        "mutation": "bool_true_to_int",
+        "path": [
+          "independent_recompute",
+          "cases",
+          0,
+          "source_hash_match"
+        ],
+        "x153_accepted": true,
+        "x159_accepted": false
+      },
+      {
+        "mutation": "int_to_float",
+        "path": [
+          "summary",
+          "n_cases"
+        ],
+        "x153_accepted": true,
+        "x159_accepted": false
+      }
+    ]
+  },
+  "findings": [
+    {
+      "finding": "The committed X153 evidence is stale: its archived prereg hash does not match the current prereg, so the default --check returns 1.",
+      "id": "X159-F1",
+      "remediation": "Regenerate the X153 evidence after the final prereg update and add a regression test that checks the committed default paths.",
+      "severity": "blocking"
+    },
+    {
+      "finding": "X153 accepts deletion or renaming of non-ratio checks and forged actual/expected/tolerance fields when pass remains true.",
+      "id": "X159-F2",
+      "remediation": "Bind the complete check-name multiset and every source semantic field; validate the ratio tolerance explicitly.",
+      "severity": "high"
+    },
+    {
+      "finding": "X153 does not validate derived summary fields; forged scaled errors and tolerances, or a missing ct_over_cd_scaled_error, are accepted.",
+      "id": "X159-F3",
+      "remediation": "Require and recompute or source-bind every summary field, including ct_over_cd_scaled_error.",
+      "severity": "high"
+    },
+    {
+      "finding": "X153 accepts raw step and count type coercion because its typed equality treats int and float as equal; its evidence check also accepts true-to-int and int-to-float mutations.",
+      "id": "X159-F4",
+      "remediation": "Use strict JSON type equality for counts, steps, booleans, and evidence comparison; reject non-finite overflow literals.",
+      "severity": "medium"
+    }
+  ],
+  "legal_controls": {
+    "n_cases": 4,
+    "n_control_types": 4,
+    "n_runs": 16,
+    "n_x159_accepted": 16,
+    "results": [
+      {
+        "case": "L12_uniform",
+        "control": "fully_repaired_base",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L12_rest",
+        "control": "fully_repaired_base",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L20_uniform",
+        "control": "fully_repaired_base",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L20_rest",
+        "control": "fully_repaired_base",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L12_uniform",
+        "control": "reordered_checks",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L12_rest",
+        "control": "reordered_checks",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L20_uniform",
+        "control": "reordered_checks",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L20_rest",
+        "control": "reordered_checks",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L12_uniform",
+        "control": "extra_check_metadata",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L12_rest",
+        "control": "extra_check_metadata",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L20_uniform",
+        "control": "extra_check_metadata",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L20_rest",
+        "control": "extra_check_metadata",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L12_uniform",
+        "control": "extra_top_level_metadata",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L12_rest",
+        "control": "extra_top_level_metadata",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L20_uniform",
+        "control": "extra_top_level_metadata",
+        "x159_accepted": true,
+        "x159_errors": []
+      },
+      {
+        "case": "L20_rest",
+        "control": "extra_top_level_metadata",
+        "x159_accepted": true,
+        "x159_errors": []
+      }
+    ]
+  },
+  "overstated_claims": [
+    "The 56 case mutations cover four archived cases but do not prove completeness against all possible evidence attacks.",
+    "A strict evidence gate does not establish physical accuracy or engineering acceptance."
+  ],
+  "schema": "suboff-accuracy/x159-x153-strict-gate-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "gpu_jobs": 0,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "One check, summary, type, or evidence-binding field is changed at a time; legal metadata controls are retained."
+  },
+  "source_files": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "docs/suboff_accuracy/X152_target_X150_evidence.json": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8",
+    "docs/suboff_accuracy/X153_prereg.json": "01fd0caa206d91c31cb395e1e207e1c1e2c61bd98374c52e7ccfc9a63d57a630",
+    "docs/suboff_accuracy/X153_x152_strict_gate_audit.json": "244eb7c7d58a0ca2398c7c77664ab6567a3291a461b030de6cc4ed80679a4b69",
+    "docs/suboff_accuracy/X153_x152_strict_gate_audit.md": "5f1ca7b447b79102bb64ce1a5233dc1b9a79df799847a0ebb9d14be707dc24f7",
+    "docs/suboff_accuracy/X159_prereg.json": "3a9ed0d26952b3903bb8f3a42e31ed19598d3f4f11d20232c8726554c053eb21",
+    "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+    "tools/suboff_accuracy/x153_audit_x152.py": "23915d7f7a57a93318162d520746800f33425c89ffc2ab6af7fb4fe32340a72b",
+    "tools/suboff_accuracy/x153_test_audit_x152.py": "8e4d1a4d4f98b6c4f75f194c147631d78436003b6fdd82e60365db230dd5ad36",
+    "tools/suboff_accuracy/x159_test_x153_strict_gate_audit.py": "0c38d92086b6543f25287b3acbcefee86a1916cf0e576a29cc197a81d0234621",
+    "tools/suboff_accuracy/x159_x153_strict_gate_audit.py": "5d3b8d85cdafe5aa947f3935fb6a4578427db15ac5766483003c430b56d1800c"
+  },
+  "summary": {
+    "n_case_mutation_runs": 56,
+    "n_case_mutation_types": 14,
+    "n_evidence_type_mutations": 2,
+    "n_legal_control_runs": 16,
+    "n_x153_case_correct_rejection": 0,
+    "n_x153_case_false_accept": 56,
+    "n_x153_case_uncaught_crash": 0,
+    "n_x153_evidence_false_accept": 2,
+    "n_x159_case_strict_rejection": 56,
+    "n_x159_evidence_false_accept": 0,
+    "n_x159_legal_control_accept": 16,
+    "thresholds_passed": true
+  },
+  "target": {
+    "code_sha256": "23915d7f7a57a93318162d520746800f33425c89ffc2ab6af7fb4fe32340a72b",
+    "commit": "2282cba46c3a72da9d70ce3df7553ac4d74c3064",
+    "test_sha256": "8e4d1a4d4f98b6c4f75f194c147631d78436003b6fdd82e60365db230dd5ad36"
+  }
+}
