@@ -1,0 +1,148 @@
+{
+  "schema": "suboff-acc/x155-epsilon-ct-sensitivity/v1",
+  "config": {
+    "L": 20,
+    "Re": 1000.0,
+    "u_in": 0.06,
+    "steps": 100,
+    "warm": 20,
+    "eps_values": [
+      0.3,
+      0.5,
+      0.7,
+      1.0
+    ]
+  },
+  "geometry_gate": {
+    "l_over_d": 8.57,
+    "r_over_l": 0.058343057176196034,
+    "gate": "pass"
+  },
+  "arms": [
+    {
+      "tag": "x155-eps0.3",
+      "eps": 0.3,
+      "L": 20,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "steps": 100,
+      "warm": 20,
+      "log_every": 10,
+      "fx_mean_tail": 0.1049647331237793,
+      "fx_last": 0.1049647331237793,
+      "C_T": 0.3324142401884692,
+      "finite": true,
+      "ms_per_step": 17.129,
+      "wall_s": 6.375,
+      "ftt_steps": 333.33333333333337,
+      "warmup_ftt": 0.05999999999999999,
+      "sampling_ftt": 0.23999999999999996,
+      "stationary": "not_stationary"
+    },
+    {
+      "tag": "x155-eps0.5",
+      "eps": 0.5,
+      "L": 20,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "steps": 100,
+      "warm": 20,
+      "log_every": 10,
+      "fx_mean_tail": 0.2392716407775879,
+      "fx_last": 0.2392716407775879,
+      "C_T": 0.7577526117647166,
+      "finite": true,
+      "ms_per_step": 17.29,
+      "wall_s": 6.086,
+      "ftt_steps": 333.33333333333337,
+      "warmup_ftt": 0.05999999999999999,
+      "sampling_ftt": 0.23999999999999996,
+      "stationary": "not_stationary"
+    },
+    {
+      "tag": "x155-eps0.7",
+      "eps": 0.7,
+      "L": 20,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "steps": 100,
+      "warm": 20,
+      "log_every": 10,
+      "fx_mean_tail": 0.4819650650024414,
+      "fx_last": 0.4819650650024414,
+      "C_T": 1.526341716043266,
+      "finite": true,
+      "ms_per_step": 17.489,
+      "wall_s": 6.11,
+      "ftt_steps": 333.33333333333337,
+      "warmup_ftt": 0.05999999999999999,
+      "sampling_ftt": 0.23999999999999996,
+      "stationary": "not_stationary"
+    },
+    {
+      "tag": "x155-eps1.0",
+      "eps": 1.0,
+      "L": 20,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "steps": 100,
+      "warm": 20,
+      "log_every": 10,
+      "fx_mean_tail": 1.148421287536621,
+      "fx_last": 1.148421287536621,
+      "C_T": 3.6369509867906795,
+      "finite": true,
+      "ms_per_step": 18.364,
+      "wall_s": 6.275,
+      "ftt_steps": 333.33333333333337,
+      "warmup_ftt": 0.05999999999999999,
+      "sampling_ftt": 0.23999999999999996,
+      "stationary": "not_stationary"
+    },
+    {
+      "tag": "x155-eps0.5-repeat",
+      "eps": 0.5,
+      "L": 20,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "steps": 100,
+      "warm": 20,
+      "log_every": 10,
+      "fx_mean_tail": 0.2392716407775879,
+      "fx_last": 0.2392716407775879,
+      "C_T": 0.7577526117647166,
+      "finite": true,
+      "ms_per_step": 16.034,
+      "wall_s": 5.931,
+      "ftt_steps": 333.33333333333337,
+      "warmup_ftt": 0.05999999999999999,
+      "sampling_ftt": 0.23999999999999996,
+      "stationary": "not_stationary"
+    }
+  ],
+  "analysis": {
+    "eps_ladder": [
+      0.3,
+      0.5,
+      0.7,
+      1.0
+    ],
+    "ct_ladder": [
+      0.3324142401884692,
+      0.7577526117647166,
+      1.526341716043266,
+      3.6369509867906795
+    ],
+    "monotonic_non_decreasing": true,
+    "rel_change_1p0_vs_0p3_pct": 994.1020410944592,
+    "rel_change_0p7_vs_0p5_pct": 101.43008316244477,
+    "scaling_exponent_p": 1.9767854038933148,
+    "verdict": {
+      "x137_supported": true,
+      "x137_falsified": false,
+      "reason": "C_T(eps) monotonic non-decreasing and |C_T(1.0)-C_T(0.3)|/C_T(0.3) > 5% -> widening eps fattens the effective hull and raises the total force (X137 supported)"
+    },
+    "repeat_bitwise_identical": true
+  },
+  "payload_sha256": "559165c44b464b1a7b9b1444d97527c2fcdd79b9f3eee33d2550a69e379046ad"
+}
