@@ -1,0 +1,18 @@
+{
+  "schema": "suboff-x185-report-receipt/v1",
+  "title": "DONE — X185 audits X180 budget gate: 16/16 false accepts, 16/16 strict",
+  "mission_id": 36737,
+  "submission_id": "1263ad09ab9e48ecbf9fafb313fa729a",
+  "report_id": 40274,
+  "created_at": "2026-12-30T12:05:01.638334+00:00",
+  "status": "published",
+  "readback_ok": true,
+  "ledger_ok": true,
+  "checked_fields": [
+    "markdown",
+    "figures",
+    "mission_id"
+  ],
+  "figures_checked": 1,
+  "disposition": "REQUEST_CHANGES to X180; pending independent review"
+}

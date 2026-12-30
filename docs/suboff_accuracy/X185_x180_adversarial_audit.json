@@ -1,0 +1,802 @@
+{
+  "canonical": {
+    "accepted": true,
+    "n_rows": 5,
+    "strict": {
+      "cross_resolution_blocked": false,
+      "eligible_count": 0,
+      "exception": null,
+      "group_count": 0,
+      "row_statuses": [
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "NOT_SUPPORTED"
+      ],
+      "selected_id": null
+    },
+    "x180": {
+      "cross_resolution_blocked": false,
+      "eligible_count": 0,
+      "exception": null,
+      "group_count": 0,
+      "row_statuses": [
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "NOT_SUPPORTED"
+      ],
+      "selected_id": null
+    }
+  },
+  "cfd_validation": false,
+  "checks_not_run": [
+    "flow solver execution",
+    "remote or accelerator jobs",
+    "physical C_T accuracy or stationarity",
+    "independent model or human review",
+    "concurrency, permissions, rollback, and resource-exhaustion testing"
+  ],
+  "disposition": "REQUEST_CHANGES",
+  "findings": [
+    {
+      "evidence": "M01/M02/M03 false-accepted; a consistent Re rebinding selected a candidate.",
+      "id": "F1",
+      "severity": "high",
+      "title": "Payload target anchor is not frozen"
+    },
+    {
+      "evidence": "M04-M09 false-accepted.",
+      "id": "F2",
+      "severity": "high",
+      "title": "REAL coverage accepts reserved evidence labels and extra non-REAL dimensions"
+    },
+    {
+      "evidence": "M10/M11 false-accepted README substitution and resolved-path alias duplication.",
+      "id": "F3",
+      "severity": "high",
+      "title": "Source provenance is not bound to evidence semantics"
+    },
+    {
+      "evidence": "M14 selected accelerator in one mixed-hardware group; M15 returned l240 with two groups and cross_resolution_blocked=true.",
+      "id": "F5",
+      "severity": "high",
+      "title": "Selection can cross hardware classes or return a global choice with multiple groups"
+    },
+    {
+      "evidence": "M12/M13/M16 false-accepted.",
+      "id": "F4",
+      "severity": "medium",
+      "title": "Run metadata can contradict budget and measured-step records"
+    }
+  ],
+  "independence_limitations": [
+    "Same executor and working-tree context as X180",
+    "X185 inherits X180 base budget/protocol arithmetic and independently audits the added semantic and selection bindings",
+    "No second model or human reviewer repeated the audit"
+  ],
+  "independent_recompute": {
+    "all_exact": true,
+    "budget_identity_max_rel_diff": 0.0,
+    "direct_anchor": {
+      "C_T_case_wsa": 0.0031420662705313055,
+      "L_m": 4.356,
+      "Re": 11647265.09120281,
+      "WSA_m2": 5.998,
+      "nu_m2_s": 1.139e-06,
+      "resistance_n": 87.4,
+      "rho_kg_m3": 1000.0,
+      "source": "benchmarks/LBM-SUBOFF-BENCH/case.json + src/tensorlbm/suboff_reference_data.py",
+      "speed_kn": 5.92,
+      "speed_mps": 3.04550848
+    },
+    "independent_mutation_predicate_matches": 16,
+    "max_relative_diff": 0.0,
+    "strict_status_exact_matches": 16,
+    "target_anchor_max_rel_diff": 0.0,
+    "target_anchor_mismatch_paths": []
+  },
+  "invariants": {
+    "all_16_correct": true,
+    "all_16_strict_mutations_rejected": true,
+    "all_16_x180_false_accepts_reproduced": true,
+    "all_8_legal_controls_accepted": true,
+    "canonical_archive_accepted": true,
+    "independent_recompute_exact": true
+  },
+  "legal_controls": {
+    "n_accepted": 8,
+    "n_controls": 8,
+    "rows": [
+      {
+        "accepted": true,
+        "description": "L=240 exact ten-flow-through minimum with bound run metadata",
+        "expected": "ELIGIBLE",
+        "id": "L01",
+        "observation": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "L=120 exact ten-flow-through minimum",
+        "expected": "ELIGIBLE",
+        "id": "L02",
+        "observation": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "zero Mach",
+        "expected": "ELIGIBLE",
+        "id": "L03",
+        "observation": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "Mach 0.249 below the exclusive limit",
+        "expected": "ELIGIBLE",
+        "id": "L04",
+        "observation": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "smallk GEMM backend",
+        "expected": "ELIGIBLE",
+        "id": "L05",
+        "observation": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "BGK collision",
+        "expected": "ELIGIBLE",
+        "id": "L06",
+        "observation": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "bounce-back wall treatment",
+        "expected": "ELIGIBLE",
+        "id": "L07",
+        "observation": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "20 total flow-throughs with two warm-up and 18 sampled",
+        "expected": "ELIGIBLE",
+        "id": "L08",
+        "observation": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      }
+    ]
+  },
+  "mutations": {
+    "n_correct": 16,
+    "n_mutations": 16,
+    "n_strict_rejected": 16,
+    "n_x180_false_accepts": 16,
+    "rows": [
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "target Re and row/coverage Re rebound consistently to 1e6",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "target_anchor",
+        "id": "M01",
+        "independent_predicate": true,
+        "input_sha256": "9bd0096c2728cea4419f4a4a38a70d2a3f67b52b663f086a31e6880363fedf20",
+        "strict": {
+          "cross_resolution_blocked": null,
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "target C_T changed while Re stays frozen",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "target_anchor",
+        "id": "M02",
+        "independent_predicate": true,
+        "input_sha256": "35117c1c1f903940d827d14049b752c576be781146c43b0bce8876df10f888fb",
+        "strict": {
+          "cross_resolution_blocked": null,
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "target_anchor removed",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "target_anchor",
+        "id": "M03",
+        "independent_predicate": true,
+        "input_sha256": "92e956086ae5afcb3200b70228ced14f3166cf574aefe9e47bc1911fd19c0255",
+        "strict": {
+          "cross_resolution_blocked": null,
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "lattice REAL value is MOCK",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "coverage_semantics",
+        "id": "M04",
+        "independent_predicate": true,
+        "input_sha256": "f915cf32ba4af2b8fee54df947e9ce1227faa02ad23c90fd0390c70c8a0664c8",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "GEMM REAL value is STUB",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "coverage_semantics",
+        "id": "M05",
+        "independent_predicate": true,
+        "input_sha256": "04275f29a6bc4bf28cf8efab1691d00eef2e1ecacb7368a7ae3090c123727648",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "checkpoint REAL value is WITHHELD",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "coverage_semantics",
+        "id": "M06",
+        "independent_predicate": true,
+        "input_sha256": "d86a1b0c7697d8a9085767addef296053dde3c8ef043baf56013eac1cc95e3e9",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "collision REAL value is NOT_SUPPORTED",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "coverage_semantics",
+        "id": "M07",
+        "independent_predicate": true,
+        "input_sha256": "5145897d2cc44a0230d56fb0f7759619a963a5065a62612e982f2bf1d69cc8c2",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "wall treatment REAL value is unknown",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "coverage_semantics",
+        "id": "M08",
+        "independent_predicate": true,
+        "input_sha256": "c0c6d57d4902bde7c5ba7eb6022cd99ad9b445ea877401a6c01818c7404904d3",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "extra turbulence coverage dimension is MOCK",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "coverage_semantics",
+        "id": "M09",
+        "independent_predicate": true,
+        "input_sha256": "fb342a4ed981bcfb687cbcfefa59370439a1558280835f7d22d1030205fe409d",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "source file substituted with README.md",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "source_binding",
+        "id": "M10",
+        "independent_predicate": true,
+        "input_sha256": "d6ccde75c0112adffe06bd7df32e3236f3e76eb8c3969fbd6cdf52c357ce6a36",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "same source file duplicated through ./ alias",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "source_binding",
+        "id": "M11",
+        "independent_predicate": true,
+        "input_sha256": "3517b09658f21fe8c7bbca17cbc02af783d1a7e4bbf9fd4571a23732deb0cde6",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "row nodes/procs contradict budget",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "run_metadata",
+        "id": "M12",
+        "independent_predicate": true,
+        "input_sha256": "a6e25a6bae4b3cbe6691da55716cd82d9103a7ab69e6224c7edd91056dcbc16b",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "row s_per_step contradicts budget",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "run_metadata",
+        "id": "M13",
+        "independent_predicate": true,
+        "input_sha256": "b2d2a5bdcd75327c0fd83febb874c5aabf01c00d7d59dfc5f2e300709c6fb62b",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "CPU and accelerator candidates ranked in one group",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "selection_comparability",
+        "id": "M14",
+        "independent_predicate": true,
+        "input_sha256": "1b10a0d0c0fb11ced5b1a64ca0d8dd804e4099db38b98728d04b647048852c80",
+        "strict": {
+          "cross_resolution_blocked": true,
+          "eligible_count": 2,
+          "exception": null,
+          "group_count": 2,
+          "row_statuses": [
+            "ELIGIBLE",
+            "ELIGIBLE"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "two_groups_no_global_selection",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 2,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE",
+            "ELIGIBLE"
+          ],
+          "selected_id": "accelerator_candidate"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "two resolution groups with one uncosted still return a global selection",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "selection_comparability",
+        "id": "M15",
+        "independent_predicate": true,
+        "input_sha256": "687b59ae76370e82c31dabff0cacdb0d2c4400fdc5ffc7578db7f156227ffcca",
+        "strict": {
+          "cross_resolution_blocked": true,
+          "eligible_count": 2,
+          "exception": null,
+          "group_count": 2,
+          "row_statuses": [
+            "ELIGIBLE",
+            "ELIGIBLE"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "two_groups_no_global_selection",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": true,
+          "eligible_count": 2,
+          "exception": null,
+          "group_count": 2,
+          "row_statuses": [
+            "ELIGIBLE",
+            "ELIGIBLE"
+          ],
+          "selected_id": "l240_costed"
+        },
+        "x180_false_accept": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "measured_steps is zero",
+        "expected_x180": "FALSE_ACCEPT",
+        "family": "run_metadata",
+        "id": "M16",
+        "independent_predicate": true,
+        "input_sha256": "42685d0eaec83f37210c9798fd7ef9b6ae1ea9aec0175f55a448c1659d61a377",
+        "strict": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 0,
+          "exception": null,
+          "group_count": 0,
+          "row_statuses": [
+            "WITHHELD"
+          ],
+          "selected_id": null
+        },
+        "strict_expectation": "no_eligible",
+        "strict_ok": true,
+        "x180": {
+          "cross_resolution_blocked": false,
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x180_false_accept": true
+      }
+    ]
+  },
+  "overstated_claims_avoided": [
+    "No archived or synthetic candidate is claimed physically accurate",
+    "No engineering acceptance or stationarity claim is made",
+    "No remote compute or solver validation is claimed"
+  ],
+  "physical_C_T_accuracy_evaluated": false,
+  "prereg": {
+    "created_at": "2026-12-30T11:55:31.621835+00:00",
+    "kind": "audit",
+    "lane": "X185",
+    "predicted_strict_rejections": 16,
+    "predicted_x180_false_accepts": 16
+  },
+  "reviewed_commit": "999ccd261932333ab622ad04b40e2a8d5761ee89",
+  "schema": "suboff-x180-adversarial-audit/v1",
+  "source_sha256": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "docs/suboff_accuracy/X180_confirm_budget_repair.json": "f07626bdd84241765cbecc0f1f7e2ba1ffdf8ccdd1cb3ff2dbe9b74b80b50319",
+    "docs/suboff_accuracy/X180_confirm_budget_repair.md": "e4fc6076c4b22fb17011289f9fdff5c5182706fafccb203694784423134041e0",
+    "tools/suboff_accuracy/x119_confirm_budget.py": "1dfbac0ca7c50071fd6ab02fe86e81118f7dae8960ae9b8ff6c1359711379fbe",
+    "tools/suboff_accuracy/x143_x141_adversarial_audit.py": "db3ebf4ab8b106509f17ef79860738592b3a1c2fb35454417662a4f9f4af9f35",
+    "tools/suboff_accuracy/x180_confirm_budget_repair.py": "a2ad4af1a9ff6159d8946f16b2dda5620a7fb106a225282c20294aa4a500a787"
+  },
+  "target": "X180",
+  "tool": "X185"
+}

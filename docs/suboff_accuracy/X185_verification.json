@@ -1,0 +1,78 @@
+{
+  "schema": "suboff-x185-verification/v1",
+  "generated_at": "2026-12-30T12:03:28Z",
+  "reviewed_commit": "999ccd261932333ab622ad04b40e2a8d5761ee89",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x180_confirm_budget_repair.py --check",
+      "exit_code": 0,
+      "result": "X180 --check PASS"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x180_test_confirm_budget_repair.py",
+      "exit_code": 0,
+      "result": "62 passed, 1 warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x185_x180_adversarial_audit.py --selftest",
+      "exit_code": 0,
+      "result": "X185 SELFTEST PASS"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x185_x180_adversarial_audit.py --check",
+      "exit_code": 0,
+      "result": "X185 --check PASS"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x185_test_x180_adversarial_audit.py",
+      "exit_code": 0,
+      "result": "56 passed, 1 warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x119_test_confirm_budget.py tools/suboff_accuracy/x143_test_x141_adversarial_audit.py tools/suboff_accuracy/x180_test_confirm_budget_repair.py tools/suboff_accuracy/x185_test_x180_adversarial_audit.py",
+      "exit_code": 0,
+      "result": "228 passed, 1 warning"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x185_x180_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x185_test_x180_adversarial_audit.py": [],
+    "docs/suboff_accuracy/X185_x180_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X185_x180_adversarial_audit.md": [],
+    "docs/suboff_accuracy/X185_verification.json": []
+  },
+  "key_numbers": {
+    "x180_false_accepts": 16,
+    "predeclared_mutations": 16,
+    "x185_strict_rejections": 16,
+    "legal_controls_accepted": 8,
+    "legal_controls_total": 8,
+    "canonical_rows": 5,
+    "canonical_eligible_rows": 0,
+    "independent_target_anchor_max_rel_diff": 0.0,
+    "independent_budget_identity_max_rel_diff": 0.0,
+    "x185_pytest_passed": 56,
+    "related_pytest_passed": 228
+  },
+  "resource_usage": {
+    "wall_seconds_approx": 540,
+    "tool_calls_approx_including_parallel_children": 100,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  },
+  "checks_not_run": [
+    "flow solver execution",
+    "remote or accelerator jobs",
+    "physical C_T accuracy or stationarity",
+    "independent model or human review",
+    "concurrency, permissions, rollback, and resource-exhaustion testing"
+  ],
+  "disposition": "REQUEST_CHANGES to X180; pending independent review"
+}
