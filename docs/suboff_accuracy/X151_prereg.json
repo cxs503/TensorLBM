@@ -1,0 +1,12 @@
+{
+ "lane": "X151",
+ "kind": "hypothesis",
+ "target": null,
+ "hypothesis": "Q1 确认算预算表（H8 车道补充，主题板未解决问题 Q1，纯容器计算）：(P1) 协议§4 定常三件下最小有效确认算总长 = 2 FTT 热身 + 8 FTT 采样 = 10 FTT，而非 Q1 字面的 2+5=7 FTT，因为 CI95 需 ≥8 个完整 FTT 块（仓内 x59 门 min_blocks=8）；(P2) 最便宜实测有效配置 = GPU 嵌套 L=60 depth-2（finest hull 240 格，0.5137973 s/root-step，FTT=5000 root steps），10 FTT 成本 ≈ 25,690 s ≈ 7.14 GPU·h（单卡），低于最便宜 CPU 实测路径 L=240 P=16 快批 ≈ 16.32 node·h；(P3) GEMM on/off 因子（H8 A/B：0.879–0.992）只改成本 ≤10%，不改最便宜路径排序；(P4) 2 节点 P=32 慢批选项 10 FTT 成本 ≥51 node·h（效率 0.816<1），永不为 node·h 最便宜。",
+ "predicted_sign": "P2 成本比 GPU_nested/CPU_fast ≈ 0.44（<1）；P3 排序不变；P4 2 节点 node·h 高于 1 节点慢批",
+ "predicted_magnitude": "最小总长 10 FTT（步数 = 10×FTT_steps）；GPU 嵌套 10 FTT ≈ 25,690 s ≈ 7.14 GPU·h；CPU L=240 P=16 快批 10 FTT = 240,000 步 × 0.244847 s/步 ≈ 58,763 s ≈ 16.32 node·h（261.1 core·h）；慢批 ≈ 150,780 s ≈ 41.88 node·h；2 节点 ≈ 92,359 s 墙钟 × 2 节点 ≈ 51.3 node·h",
+ "distinguishing_experiment": "确定性预算表计算：仅从仓内证据（X07_throughput_table.json 9 记录 + 机器转录的 H8 嵌套探针读数 + SP0 表）复算每配置 10 FTT 成本并排序；最小长度由 x59 门 min_blocks 与协议§4 三约束机器推导。若表显示不同最小长度或不同最便宜路径，即区分/证伪。",
+ "falsification_condition": "P1 证伪：x59 min_blocks≠8 或窗口≥20%约束先于 8 FTT 绑定；P2 证伪：任一实测配置 10 FTT 成本低于 GPU 嵌套，或嵌套 s/step 推导（(T110-T10)/100）被原始 JSON 否定；P3 证伪：GEMM 因子改变最便宜路径排序；P4 证伪：2 节点 node·h 成为最低。",
+ "planned_runs": "无远端运行（纯容器计算）：容器内 build + --check + pytest；证据 = docs/suboff_accuracy/X151_confirm_budget.json/.md",
+ "created_at": "2026-12-30T05:45:04.262356+00:00"
+}
