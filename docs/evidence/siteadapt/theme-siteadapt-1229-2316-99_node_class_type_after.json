@@ -1,0 +1,523 @@
+{
+  "cli_invalid_thresholds": [
+    {
+      "returncode": 1,
+      "stderr_tail": "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36351/tools/siteadapt_node_class.py\", line 141, in classify_node\n    raise ValueError(\"threshold_kb must be positive\")\nValueError: threshold_kb must be positive\n",
+      "stdout_empty": true,
+      "threshold_token": "0"
+    },
+    {
+      "returncode": 1,
+      "stderr_tail": "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36351/tools/siteadapt_node_class.py\", line 141, in classify_node\n    raise ValueError(\"threshold_kb must be positive\")\nValueError: threshold_kb must be positive\n",
+      "stdout_empty": true,
+      "threshold_token": "-1"
+    },
+    {
+      "returncode": 2,
+      "stderr_tail": "usage: siteadapt_node_class.py [-h] [--json] [--meminfo-file MEMINFO_FILE]\n                               [--threshold-kb THRESHOLD_KB]\nsiteadapt_node_class.py: error: argument --threshold-kb: invalid int value: '1.5'\n",
+      "stdout_empty": true,
+      "threshold_token": "1.5"
+    },
+    {
+      "returncode": 2,
+      "stderr_tail": "usage: siteadapt_node_class.py [-h] [--json] [--meminfo-file MEMINFO_FILE]\n                               [--threshold-kb THRESHOLD_KB]\nsiteadapt_node_class.py: error: argument --threshold-kb: invalid int value: 'nan'\n",
+      "stdout_empty": true,
+      "threshold_token": "nan"
+    },
+    {
+      "returncode": 2,
+      "stderr_tail": "usage: siteadapt_node_class.py [-h] [--json] [--meminfo-file MEMINFO_FILE]\n                               [--threshold-kb THRESHOLD_KB]\nsiteadapt_node_class.py: error: argument --threshold-kb: invalid int value: 'inf'\n",
+      "stdout_empty": true,
+      "threshold_token": "inf"
+    },
+    {
+      "returncode": 2,
+      "stderr_tail": "usage: siteadapt_node_class.py [-h] [--json] [--meminfo-file MEMINFO_FILE]\n                               [--threshold-kb THRESHOLD_KB]\nsiteadapt_node_class.py: error: argument --threshold-kb: invalid int value: 'true'\n",
+      "stdout_empty": true,
+      "threshold_token": "true"
+    }
+  ],
+  "invalid_cases": [
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_bool_true",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "True",
+      "value_type": "bool"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_bool_false",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "False",
+      "value_type": "bool"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_float_integral",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "525000000.0",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_float_fraction",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "525000000.5",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_nan",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "nan",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_pos_inf",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "inf",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_neg_inf",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "-inf",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_decimal",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "Decimal('525000000')",
+      "value_type": "Decimal"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_fraction",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "Fraction(525000000, 1)",
+      "value_type": "Fraction"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_string",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "'525000000'",
+      "value_type": "str"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "mem_none",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "None",
+      "value_type": "NoneType"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "mem_total_kb must be non-negative",
+        "error_type": "ValueError"
+      },
+      "expected_error": "ValueError",
+      "id": "mem_negative_int",
+      "kind": "mem_total",
+      "record": null,
+      "value_repr": "-1",
+      "value_type": "int"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_bool_true",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "True",
+      "value_type": "bool"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_bool_false",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "False",
+      "value_type": "bool"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_float_integral",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "560000000.0",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_float_fraction",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "560000000.5",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_nan",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "nan",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_pos_inf",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "inf",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_neg_inf",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "-inf",
+      "value_type": "float"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_decimal",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "Decimal('560000000')",
+      "value_type": "Decimal"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_fraction",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "Fraction(560000000, 1)",
+      "value_type": "Fraction"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_string",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "'560000000'",
+      "value_type": "str"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "expected_error": "TypeError",
+      "id": "threshold_none",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be an integer",
+        "error_type": "TypeError"
+      },
+      "value_repr": "None",
+      "value_type": "NoneType"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be positive",
+        "error_type": "ValueError"
+      },
+      "expected_error": "ValueError",
+      "id": "threshold_zero",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be positive",
+        "error_type": "ValueError"
+      },
+      "value_repr": "0",
+      "value_type": "int"
+    },
+    {
+      "classify": {
+        "accepted": false,
+        "error": "threshold_kb must be positive",
+        "error_type": "ValueError"
+      },
+      "expected_error": "ValueError",
+      "id": "threshold_negative",
+      "kind": "threshold",
+      "record": {
+        "accepted": false,
+        "error": "threshold_kb must be positive",
+        "error_type": "ValueError"
+      },
+      "value_repr": "-1",
+      "value_type": "int"
+    }
+  ],
+  "schema": "theme-siteadapt-1229-2316-99-node-class-type/v1",
+  "subject": {
+    "audit_script_sha256": "b1fb1eaea1a36a4cc0c89e2a101fc5000c221cdfb93934562ad79e33c324ddf0",
+    "commit": "714049dfe32cbf38890d04b616310e2ecce58d79",
+    "file": "tools/siteadapt_node_class.py",
+    "sha256": "6325c4879c3ec49db233639774dc59234250079c41ab61f335bff7e1a564e3c7"
+  },
+  "summary": {
+    "classify_false_accept_count": 0,
+    "classify_false_accepts": [],
+    "cli_fail_closed_count": 6,
+    "cli_invalid_count": 6,
+    "invalid_case_count": 25,
+    "record_false_accept_count": 0,
+    "record_false_accepts": [],
+    "valid_control_count": 7,
+    "valid_controls_passed": 7
+  },
+  "valid_controls": [
+    {
+      "expected": "fast",
+      "id": "mem_zero",
+      "mem_total": 0,
+      "outcome": {
+        "accepted": true,
+        "error": null,
+        "error_type": null,
+        "value_repr": "'fast'"
+      },
+      "threshold": 560000000
+    },
+    {
+      "expected": "fast",
+      "id": "mem_below",
+      "mem_total": 559999999,
+      "outcome": {
+        "accepted": true,
+        "error": null,
+        "error_type": null,
+        "value_repr": "'fast'"
+      },
+      "threshold": 560000000
+    },
+    {
+      "expected": "slow",
+      "id": "mem_boundary",
+      "mem_total": 560000000,
+      "outcome": {
+        "accepted": true,
+        "error": null,
+        "error_type": null,
+        "value_repr": "'slow'"
+      },
+      "threshold": 560000000
+    },
+    {
+      "expected": "slow",
+      "id": "mem_above",
+      "mem_total": 560000001,
+      "outcome": {
+        "accepted": true,
+        "error": null,
+        "error_type": null,
+        "value_repr": "'slow'"
+      },
+      "threshold": 560000000
+    },
+    {
+      "expected": "slow",
+      "id": "custom_low",
+      "mem_total": 500000000,
+      "outcome": {
+        "accepted": true,
+        "error": null,
+        "error_type": null,
+        "value_repr": "'slow'"
+      },
+      "threshold": 490000000
+    },
+    {
+      "expected": "fast",
+      "id": "custom_high",
+      "mem_total": 500000000,
+      "outcome": {
+        "accepted": true,
+        "error": null,
+        "error_type": null,
+        "value_repr": "'fast'"
+      },
+      "threshold": 510000000
+    },
+    {
+      "expected": "slow",
+      "id": "large_integer",
+      "mem_total": 1000000000000000000000000000000,
+      "outcome": {
+        "accepted": true,
+        "error": null,
+        "error_type": null,
+        "value_repr": "'slow'"
+      },
+      "threshold": 560000000
+    }
+  ]
+}

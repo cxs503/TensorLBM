@@ -131,6 +131,10 @@ def classify_node(
     ``mem_total_kb >= threshold_kb`` -> ``"slow"`` (the larger-memory,
     lower aggregate-bandwidth batch); otherwise ``"fast"``.
     """
+    if type(mem_total_kb) is not int:
+        raise TypeError("mem_total_kb must be an integer")
+    if type(threshold_kb) is not int:
+        raise TypeError("threshold_kb must be an integer")
     if mem_total_kb < 0:
         raise ValueError("mem_total_kb must be non-negative")
     if threshold_kb <= 0:
