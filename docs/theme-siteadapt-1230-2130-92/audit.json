@@ -1,0 +1,278 @@
+{
+  "schema": "siteadapt-t14-strict-receipt-audit/1",
+  "task_key": "theme-siteadapt-1230-2130-92",
+  "decision": "replace the permissive receipt check with the strict receipt gate",
+  "hypothesis": "the base receipt gate accepts all 12 predeclared type/UTC/schema/stream-boundary mutations",
+  "thresholds": {
+    "baseline_false_passes": 12,
+    "strict_rejections": 12,
+    "strict_crashes": 0,
+    "historical_controls": 1,
+    "legal_controls": 6,
+    "expected_codes_present": 12
+  },
+  "baseline_tool_sha256": "4a6a39e02a464da345076ed97dce6b92c90c74acc424518f9b01735512292c68",
+  "strict_tool_sha256": "ab0a400b20e6aa14efab57ee5be7c44bf7124653ac3bdd761341e3e1e8b6b412",
+  "canonical_receipt_sha256": "87a564e4e3e3c8e4a8a8fd023ee0b48984f5c7b5acf7e67ca7bf9f8835572053",
+  "canonical": {
+    "outcome": "accepted",
+    "passed": true,
+    "error_codes": []
+  },
+  "n_mutations": 12,
+  "baseline_false_passes": 12,
+  "current_rejected": 12,
+  "current_crashed": 0,
+  "expected_codes_present": 12,
+  "canonical_passed": 1,
+  "n_canonical": 1,
+  "controls": [
+    {
+      "name": "historical_receipt",
+      "outcome": "accepted",
+      "passed": true,
+      "error_codes": []
+    },
+    {
+      "name": "fresh_generated_receipt",
+      "rc": 0,
+      "outcome": "accepted",
+      "passed": true,
+      "error_codes": []
+    },
+    {
+      "name": "explicit_plus_zero_utc",
+      "outcome": "accepted",
+      "passed": true,
+      "error_codes": []
+    },
+    {
+      "name": "metadata_only",
+      "outcome": "accepted",
+      "passed": true,
+      "error_codes": []
+    },
+    {
+      "name": "disabled_subreaper_control",
+      "outcome": "accepted",
+      "passed": true,
+      "error_codes": []
+    },
+    {
+      "name": "empty_stream_control",
+      "outcome": "accepted",
+      "passed": true,
+      "error_codes": []
+    }
+  ],
+  "controls_passed": 6,
+  "n_controls": 6,
+  "mutations": [
+    {
+      "name": "float_rc",
+      "severity": "HIGH",
+      "expected_code": "rc_type",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "rc_type"
+        ]
+      }
+    },
+    {
+      "name": "float_affinity",
+      "severity": "HIGH",
+      "expected_code": "affinity_cpus_type",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "affinity_cpus_type"
+        ]
+      }
+    },
+    {
+      "name": "float_mem_total",
+      "severity": "HIGH",
+      "expected_code": "mem_total_kb_type",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "mem_total_kb_type"
+        ]
+      }
+    },
+    {
+      "name": "naive_utc",
+      "severity": "HIGH",
+      "expected_code": "non_utc_timestamp",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "non_utc_timestamp"
+        ]
+      }
+    },
+    {
+      "name": "non_utc_offset",
+      "severity": "HIGH",
+      "expected_code": "non_utc_timestamp",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "non_utc_timestamp"
+        ]
+      }
+    },
+    {
+      "name": "float_stream_bytes",
+      "severity": "MEDIUM",
+      "expected_code": "stream_bytes_type",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "stream_bytes_type"
+        ]
+      }
+    },
+    {
+      "name": "extra_root_key",
+      "severity": "MEDIUM",
+      "expected_code": "unknown_root_field",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "unknown_root_field"
+        ]
+      }
+    },
+    {
+      "name": "extra_stream_key",
+      "severity": "MEDIUM",
+      "expected_code": "unknown_stream_field",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "unknown_stream_field"
+        ]
+      }
+    },
+    {
+      "name": "mem_gb_mismatch",
+      "severity": "HIGH",
+      "expected_code": "mem_total_gb_mismatch",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "mem_total_gb_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "symlink_stdout",
+      "severity": "HIGH",
+      "expected_code": "stream_symlink",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "stream_symlink"
+        ]
+      }
+    },
+    {
+      "name": "hardlink_stdout",
+      "severity": "HIGH",
+      "expected_code": "stream_hardlinked",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "stream_hardlinked"
+        ]
+      }
+    },
+    {
+      "name": "shared_stream_file",
+      "severity": "MEDIUM",
+      "expected_code": "stream_files_not_distinct",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "stream_files_not_distinct"
+        ]
+      }
+    }
+  ],
+  "ok": true,
+  "independent_review": "pending"
+}

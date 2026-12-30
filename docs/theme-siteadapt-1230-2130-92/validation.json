@@ -1,0 +1,86 @@
+{
+  "schema": "siteadapt-t14-receipt-validation/1",
+  "task_key": "theme-siteadapt-1230-2130-92",
+  "commands": [
+    {
+      "name": "audit",
+      "command": "python3 tools/theme-siteadapt-1230-2130-92_t14_receipt_audit.py --out docs/theme-siteadapt-1230-2130-92/audit.json --md docs/theme-siteadapt-1230-2130-92/audit.md",
+      "exit_code": 0,
+      "summary": ""
+    },
+    {
+      "name": "focused_pytest",
+      "command": "python3 -m pytest -q tests/test_theme-siteadapt-1230-2130-92_t14_receipt_gate.py",
+      "exit_code": 0,
+      "summary": "28 passed, 1 warning in 0.94s"
+    },
+    {
+      "name": "regression_pytest",
+      "command": "python3 -m pytest -q tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme-siteadapt-1230-1627-76_strict_json_evidence.py tests/test_theme-siteadapt-1230-1806-44_t14_residual_gate.py tests/test_theme-siteadapt-1230-1929-02_t14_snapshot_gate.py tests/test_theme-siteadapt-1230-2130-92_t14_receipt_gate.py",
+      "exit_code": 0,
+      "summary": "150 passed, 1 warning in 6.50s"
+    },
+    {
+      "name": "ruff",
+      "command": "ruff check tools/theme-siteadapt-1230-2130-92_t14_receipt_gate.py tools/theme-siteadapt-1230-2130-92_t14_receipt_audit.py tests/test_theme-siteadapt-1230-2130-92_t14_receipt_gate.py",
+      "exit_code": 0,
+      "summary": ""
+    },
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/theme-siteadapt-1230-2130-92_t14_receipt_gate.py tools/theme-siteadapt-1230-2130-92_t14_receipt_audit.py tests/test_theme-siteadapt-1230-2130-92_t14_receipt_gate.py",
+      "exit_code": 0,
+      "summary": ""
+    },
+    {
+      "name": "optimized_audit",
+      "command": "python3 -O tools/theme-siteadapt-1230-2130-92_t14_receipt_audit.py --out docs/theme-siteadapt-1230-2130-92/audit.json --md docs/theme-siteadapt-1230-2130-92/audit.md",
+      "exit_code": 0,
+      "summary": ""
+    }
+  ],
+  "site_gate": [
+    {
+      "file": "tools/theme-siteadapt-1230-2130-92_t14_receipt_gate.py",
+      "findings": []
+    },
+    {
+      "file": "tools/theme-siteadapt-1230-2130-92_t14_receipt_audit.py",
+      "findings": []
+    },
+    {
+      "file": "tests/test_theme-siteadapt-1230-2130-92_t14_receipt_gate.py",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-2130-92/audit.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-2130-92/audit.md",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-2130-92/pytest_output.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-2130-92/report.md",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-2130-92/validation.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-2130-92/commands.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-2130-92/site_gate.txt",
+      "findings": []
+    }
+  ],
+  "remote_jobs": 0,
+  "independent_review": "pending"
+}
