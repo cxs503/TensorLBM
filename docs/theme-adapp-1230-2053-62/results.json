@@ -1,0 +1,131 @@
+{
+  "controls": [
+    {
+      "control": "fresh",
+      "error": null,
+      "strict_accepted": true
+    },
+    {
+      "control": "serialized",
+      "error": null,
+      "strict_accepted": true
+    }
+  ],
+  "mutation_names": [
+    "missing_source_hashes",
+    "wrong_source_hash",
+    "source_hash_wrong_type",
+    "config_parameters_tamper",
+    "config_fd_step_tamper",
+    "summary_count_tamper",
+    "summary_min_tamper",
+    "summary_all_finite_false",
+    "within_limit_false",
+    "ranking_tamper",
+    "raw_ad_string",
+    "gradient_extra_key"
+  ],
+  "rows": [
+    {
+      "mutation": "missing_source_hashes",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result: key mismatch; missing=['source_hashes'], extra=[]"
+    },
+    {
+      "mutation": "wrong_source_hash",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.source_hashes.wall_force: must equal '7fd7eb6fec42d86ae963563a919d76eef671d17332647b0d13953f169a85b95d'"
+    },
+    {
+      "mutation": "source_hash_wrong_type",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.source_hashes.wall_force: must equal '7fd7eb6fec42d86ae963563a919d76eef671d17332647b0d13953f169a85b95d'"
+    },
+    {
+      "mutation": "config_parameters_tamper",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.config.parameters: array length mismatch"
+    },
+    {
+      "mutation": "config_fd_step_tamper",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.config.fd_relative_step: must equal float 1e-06"
+    },
+    {
+      "mutation": "summary_count_tamper",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.summary.nonzero_gradient_count: must equal integer 16"
+    },
+    {
+      "mutation": "summary_min_tamper",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.summary.min_objective: must equal float 1.42805212170069e-10"
+    },
+    {
+      "mutation": "summary_all_finite_false",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.summary.all_finite: must equal True"
+    },
+    {
+      "mutation": "within_limit_false",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.rows[0].gradients.kappa.within_limit: does not match the recomputed result"
+    },
+    {
+      "mutation": "ranking_tamper",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.rows[0].gradient_ranking: is not derived from raw AD values"
+    },
+    {
+      "mutation": "raw_ad_string",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.rows[0].gradients.kappa.ad: must be a real JSON number"
+    },
+    {
+      "mutation": "gradient_extra_key",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": false,
+      "strict_error": "result.rows[0].gradients.kappa: key mismatch; missing=[], extra=['extra']"
+    }
+  ],
+  "schema": "tensorlbm-theme-adapp-1230-2053-62-wall-force-evidence-audit-v1",
+  "source_drift": {
+    "changed_file": "src/tensorlbm/theme_adapp_1230_1924_95_wall_force_ad.py",
+    "hash_changed": true,
+    "old_accepts_original": true,
+    "strict_accepts_original": false,
+    "strict_error": "result.source_hashes.wall_force: must equal 'c56e5e875ba4d78d632340b1a69b421d6f80408f799db4e8d6e6e5a82f3133fe'"
+  },
+  "summary": {
+    "control_count": 2,
+    "controls_accepted": 2,
+    "mutation_count": 12,
+    "old_false_accept_count": 12,
+    "pass": true,
+    "source_drift_detected": true,
+    "strict_reject_count": 12
+  }
+}

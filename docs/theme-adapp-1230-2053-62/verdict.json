@@ -1,0 +1,27 @@
+{
+  "engineering_assessment": "not_assessed",
+  "independent_review": "pending",
+  "metrics": {
+    "control_count": 2,
+    "controls_accepted": 2,
+    "mutation_count": 12,
+    "old_false_accept_count": 12,
+    "pass": true,
+    "source_drift_detected": true,
+    "strict_reject_count": 12
+  },
+  "notes": [
+    "The strict evidence gate is implemented and exercised; the legacy checker remains unchanged.",
+    "No physical C_T reference was run, so no engineering accuracy conclusion is made."
+  ],
+  "schema": "tensorlbm-theme-adapp-1230-2053-62-verdict-v1",
+  "status": "implementation-complete-pending-independent-verification",
+  "tests": {
+    "new_focused_failed": 0,
+    "new_focused_passed": 28,
+    "new_focused_skipped": 0,
+    "prior_regression_failed": 0,
+    "prior_regression_passed": 16,
+    "prior_regression_skipped": 0
+  }
+}
