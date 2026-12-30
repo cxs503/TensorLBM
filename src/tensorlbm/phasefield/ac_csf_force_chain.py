@@ -77,6 +77,8 @@ import torch
 
 from ..d3q19 import C as _C3D
 from ..d3q19 import W_EXACT64 as _W3D
+from ..d3q19 import OPPOSITE as _OPP3D
+from .exterior_wall import stationary_exterior_stream
 from .isotropic_fd import isotropic_gradient_3d, isotropic_laplacian_3d
 
 __all__ = [
@@ -127,8 +129,14 @@ class ForceChainConfig:
     sub_iterations: int = 2
     bc: Boundary = "periodic"
     momentum_density: Literal["reference", "physical"] = "reference"
+    # Independent hydrodynamic topology in (z, y, x) order. True = stationary wall.
+    # First increment supports frozen uniform pure phase only.
+    hydro_closed_axes: tuple[bool, bool, bool] = (False, False, False)
 
     def __post_init__(self) -> None:
+        if (not isinstance(self.hydro_closed_axes, tuple) or len(self.hydro_closed_axes) != 3
+                or any(type(v) is not bool for v in self.hydro_closed_axes)):
+            raise ValueError("hydro_closed_axes must be a tuple of three bools (z,y,x)")
         unknown = [t for t in self.terms if t not in _CHAIN_TERMS]
         if unknown:
             raise ValueError(f"unknown force chain term(s) {unknown}; allowed {_CHAIN_TERMS}")
@@ -460,6 +468,12 @@ def ac_csf_step(
     device = f.device
     phi = phi.to(dtype=dtype, device=device)
 
+    if any(config.hydro_closed_axes):
+        if (advance_phase_field or config.formulation != "density_deviation"
+                or config.momentum_density != "reference"
+                or not bool((phi == 1).all() or (phi == -1).all())):
+            raise ValueError("stationary hydro walls currently require frozen uniform pure phase and reference density-deviation formulation")
+
     if beta is None or kappa is None:
         from ..allen_cahn_lbm import free_energy_parameters
 
@@ -527,7 +541,13 @@ def ac_csf_step(
     f_post = f - (f - f_eq) / tau.unsqueeze(0) + _guo_source(
         u_eq[0], u_eq[1], u_eq[2], force[0], force[1], force[2], tau
     )
-    f_new = _stream(f_post)
+    if any(config.hydro_closed_axes):
+        f_new, wall_impulse = stationary_exterior_stream(
+            f_post, config.hydro_closed_axes, _C3D.tolist(), _OPP3D.tolist()
+        )
+    else:
+        f_new = _stream(f_post)
+        wall_impulse = f.new_zeros(3)
 
     diag: dict[str, torch.Tensor] = {
         "u": torch.stack(u_eq),
@@ -538,6 +558,8 @@ def ac_csf_step(
         "max_abs_u": max(float(x.abs().max()) for x in u_eq),
         "max_abs_phi": float(phi.abs().max()),
     }
+    if any(config.hydro_closed_axes):
+        diag["wall_impulse"] = wall_impulse
     for key, value in parts.items():
         diag[f"part_{key}"] = value
     diag["tau_range"] = torch.tensor([float(tau.min()), float(tau.max())])
