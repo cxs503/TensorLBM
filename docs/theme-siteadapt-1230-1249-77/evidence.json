@@ -1,0 +1,140 @@
+{
+  "base": {
+    "checks": [
+      {
+        "duration_s": 3.4093566983938217,
+        "metrics": {
+          "numpy_version": "2.4.6",
+          "public_api_ok": true,
+          "public_api_symbols": [
+            "equilibrium",
+            "macroscopic",
+            "collide_bgk",
+            "stream"
+          ],
+          "python_version": "3.11.6",
+          "tensorlbm_version": "0.3.0",
+          "torch_num_threads": 1,
+          "torch_version": "2.7.1"
+        },
+        "name": "import",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.021922878921031952,
+        "metrics": {
+          "inverse_residual_max": 4.440892098500626e-16,
+          "matrix_size": 8,
+          "numpy_linalg_inv_available": true,
+          "rank": 8,
+          "tolerance": 1e-12,
+          "torch_linalg_inv_available": true
+        },
+        "name": "linalg",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.0012757182121276855,
+        "metrics": {
+          "absolute_max_error": 1.3322676295501878e-15,
+          "dtype": "float64",
+          "finite": true,
+          "relative_max_error": 1.7935364305017586e-16,
+          "shape": [
+            16,
+            19,
+            13
+          ],
+          "tolerance": 1e-12
+        },
+        "name": "gemm",
+        "status": "PASS"
+      },
+      {
+        "duration_s": 0.0023574121296405792,
+        "metrics": {
+          "finite": true,
+          "grid": [
+            16,
+            16
+          ],
+          "mass_after": 255.69393143822828,
+          "mass_before": 255.69393143822833,
+          "mass_relative_drift": 2.2231039485792604e-16,
+          "min_population": 0.02355551282146607,
+          "reference_max_abs_error": 0.0,
+          "tau": 0.8,
+          "tolerance": 1e-12
+        },
+        "name": "single_step",
+        "status": "PASS"
+      }
+    ],
+    "duration_s": 3.4349709898233414,
+    "environment": {
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.6",
+      "tensorlbm_version": "0.3.0",
+      "torch_num_threads": 1,
+      "torch_version": "2.7.1"
+    },
+    "finished_at": "2026-12-30T13:00:09.216007+00:00",
+    "schema_version": "1.0",
+    "started_at": "2026-12-30T13:00:05.781060+00:00",
+    "suite": "tensorlbm.torch_wheel_smoke",
+    "summary": {
+      "failed": 0,
+      "overall": "PASS",
+      "passed": 4,
+      "skipped": 0,
+      "total": 4
+    }
+  },
+  "d3q19_step": {
+    "duration_s": 0.011680789291858673,
+    "metrics": {
+      "directions": 19,
+      "dtype": "float64",
+      "equilibrium_max_abs_error": 1.6653345369377348e-16,
+      "finite": true,
+      "grid": [
+        6,
+        5,
+        4
+      ],
+      "input_sha256": "821fdb052051cd8bb8ae7b120aae0b2b4d046246fc2cf4ae085e1eaa628bd2fb",
+      "lattice": "D3Q19",
+      "mass_after": 121.28784000316844,
+      "mass_before": 121.28784000316844,
+      "mass_relative_drift": 0.0,
+      "min_population": 0.024368548808211814,
+      "moment_max_abs_error": 4.440892098500626e-16,
+      "output_sha256": "5a96ca3bac565948e4531b4a4434416a4d10cc0c5232da64183029d918c2b62c",
+      "reference_max_abs_error": 1.6653345369377348e-16,
+      "stream_roll_max_abs_error": 0.0,
+      "tau": 0.8,
+      "tolerance": 1e-12
+    },
+    "name": "d3q19_step",
+    "status": "PASS"
+  },
+  "duration_s": 3.446898929774761,
+  "finished_at": "2026-12-30T13:00:09.227913+00:00",
+  "schema_version": "1.0",
+  "source": {
+    "base_tool_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+    "strict_tool_sha256": "8bcd4a57fb836f88ab6d4fc76ce3a7534325db68fbc58da1460a82b792449111",
+    "tool_sha256": "8b818ac5bead87511c662290c631d2a1008bb855ab4a5b05b63827b592a313b6"
+  },
+  "started_at": "2026-12-30T13:00:05.781014+00:00",
+  "suite": "tensorlbm.torch_wheel_smoke.d3q19",
+  "summary": {
+    "base_overall": "PASS",
+    "d3q19_overall": "PASS",
+    "failed": 0,
+    "overall": "PASS",
+    "passed": 5,
+    "skipped": 0,
+    "total": 5
+  }
+}
