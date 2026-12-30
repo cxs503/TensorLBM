@@ -6,6 +6,8 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m36811 root-recovery ledger](migrations/m36811-root-recovery-2026-12-31.json) records the original claim files and source snapshot under the mission archive. The formal solver and benchmark paths retain their existing entry points.
+
 The [later December 30 evidence ledger](migrations/concurrent-benchmark-evidence-wave-2026-12-30.json)
 indexes the original SUBOFF audits, CPU diagnostics and queue-blocked H2 campaign.
 

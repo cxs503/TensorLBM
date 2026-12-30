@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "batch": "m36811 claims and source snapshot placement",
+  "observed_main": "0929f589eed1a703ad238909cbc4924a014de55f",
+  "observed_main_tree": "779e4cc31d2c4f35843f2fed4dcc4911db663ac6",
+  "source_pr": {
+    "number": 4437,
+    "merge_commit": "87d41cb3a52dbf72bc3b373f5f6396d9a732aa06"
+  },
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "themes",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "claims",
+    "themes"
+  ],
+  "entries": [
+    {
+      "old_path": "claims/theme-adapp-36811-drag-sens.md",
+      "new_path": "development/missions/m36811/claims/theme-adapp-36811-drag-sens.md",
+      "git_mode": "100644",
+      "git_blob": "6a22ccb23ff4d3d0ac74a0aff82f0f772378d129",
+      "size_bytes": 900,
+      "sha256": "1b80d8b06fa0051396870cbf1b53ffe8bb1396f4d6fd093422a65bf5fcd4d5db",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/0929f589eed1a703ad238909cbc4924a014de55f/claims/theme-adapp-36811-drag-sens.md"
+    },
+    {
+      "old_path": "themes/CLAIMS.jsonl",
+      "new_path": "development/missions/m36811/claims/CLAIMS.jsonl",
+      "git_mode": "100644",
+      "git_blob": "e96807d8ac4a868f15881221248e382be16c62d3",
+      "size_bytes": 518,
+      "sha256": "0e1bad64fe72f852c2c0e81c2d242bb44439a07a51dea583049c329e919949f9",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/0929f589eed1a703ad238909cbc4924a014de55f/themes/CLAIMS.jsonl"
+    },
+    {
+      "old_path": "src/tensorlbm/shape_gradient.py.bak",
+      "new_path": "development/missions/m36811/source_snapshots/shape_gradient.py.bak",
+      "git_mode": "100644",
+      "git_blob": "dbe9eb16b45337e9d2ff2debdf6cdb2fc6ca376d",
+      "size_bytes": 23321,
+      "sha256": "f6906e112ee0d9642b3b7505585801f851631b2780266904d75bdaa34a7b126c",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/0929f589eed1a703ad238909cbc4924a014de55f/src/tensorlbm/shape_gradient.py.bak"
+    }
+  ],
+  "retained_paths": [
+    {
+      "path": "src/tensorlbm/shape_gradient.py",
+      "git_blob": "744508c45b5ec422062c5057d916e7f074d7b301",
+      "size_bytes": 23496,
+      "sha256": "bde7e8b5254db96f08e13b47b72b92cb49ba83fdb1c748f06f222525ddfff934"
+    },
+    {
+      "path": "benchmarks/m36811_drag_sensitivity.py",
+      "git_blob": "543cef8a7f783e918d7bb0bf3a7cc9d84159c5f7",
+      "size_bytes": 7414,
+      "sha256": "a86f0c9fe83edec6b238df247c42b2786cadd4bf539fa08fef5728bcb3b52865"
+    }
+  ],
+  "compatibility": {
+    "solver_import": "tensorlbm.shape_gradient",
+    "benchmark_command": "PYTHONPATH=src python benchmarks/m36811_drag_sensitivity.py",
+    "claim_registration": "The preserved JSONL is the repository's single-entry mission record. Other reports refer to the separate shared tp-agent claims registry. No shared registry was edited.",
+    "old_paths": "Git history preserves the original absolute repository paths. No tracked executable consumer of these three paths was found."
+  },
+  "validation": {
+    "baseline_repository_layout": [
+      "Unexpected claims/ root",
+      "Unexpected themes/ root",
+      "Backup under src/"
+    ],
+    "scientific_acceptance": "not_evaluated",
+    "scoped_repository_layout": {
+      "isolation": "Real Git blobs in an isolated Git index covering the three moves, maintained entry points, checker and layout policy",
+      "baseline_exit": 1,
+      "candidate_exit": 0,
+      "unchanged_moved_sha256": 3,
+      "unchanged_maintained_sha256": 2,
+      "full_checkout_ci": "pending"
+    }
+  }
+}
