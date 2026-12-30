@@ -45,7 +45,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
 
     eps = torch.finfo(torch.float64).eps
     active = torch.nonzero(
-        torch.linalg.vector_norm(work, dim=0) > 0.0, as_tuple=False
+        torch.sqrt(torch.sum(work ** 2, dim=0)) > 0.0, as_tuple=False
     ).flatten().tolist()
     for _ in range(_SWEEP_CAP):
         rotations = 0
@@ -76,7 +76,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
         if rotations == 0:
             break
 
-    values = torch.linalg.vector_norm(work, dim=0) * scale
+    values = torch.sqrt(torch.sum(work ** 2, dim=0)) * scale
     return torch.sort(values, descending=True).values[: min(rows, columns)]
 
 

@@ -216,7 +216,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
     work = work / scale
 
     eps = torch.finfo(torch.float64).eps
-    norms = torch.linalg.vector_norm(work, dim=0)
+    norms = torch.sqrt(torch.sum(work ** 2, dim=0))
     active = torch.nonzero(norms > 0.0, as_tuple=False).flatten().tolist()
 
     for _ in range(50):
@@ -252,7 +252,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
         if rotations == 0:
             break
 
-    values = torch.linalg.vector_norm(work, dim=0) * scale
+    values = torch.sqrt(torch.sum(work ** 2, dim=0)) * scale
     return torch.sort(values, descending=True).values[: min(rows, columns)]
 
 
