@@ -1,0 +1,82 @@
+{
+  "task_key": "theme-siteadapt-1230-1929-02",
+  "checks": [
+    {
+      "name": "adversarial_audit",
+      "command": "PYTHONPATH=$PWD/src python3 tools/theme-siteadapt-1230-1929-02_t14_snapshot_audit.py --out docs/theme-siteadapt-1230-1929-02/audit.json --md docs/theme-siteadapt-1230-1929-02/audit.md",
+      "exit_code": 0,
+      "ok": true,
+      "baseline_false_passes": 12,
+      "current_rejected": 12,
+      "canonical_passed": 6
+    },
+    {
+      "name": "focused_pytest",
+      "command": "PYTHONPATH=$PWD/src pytest -q --disable-warnings --json-report --json-report-file=docs/theme-siteadapt-1230-1929-02/pytest_new.json tests/test_theme-siteadapt-1230-1929-02_t14_snapshot_gate.py",
+      "exit_code": 0,
+      "summary": {
+        "passed": 28,
+        "total": 28,
+        "collected": 28
+      }
+    },
+    {
+      "name": "regression_pytest",
+      "command": "PYTHONPATH=$PWD/src pytest -q --disable-warnings --json-report --json-report-file=docs/theme-siteadapt-1230-1929-02/pytest_regression.json --deselect=tests/test_theme_siteadapt_1230_0942_96_retest_escape_cleanup.py::test_cli_check_accepts_archived_source_commit_ancestor tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme-siteadapt-1230-1627-76_strict_json_evidence.py tests/test_theme-siteadapt-1230-1806-44_t14_residual_gate.py tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py tests/test_theme_siteadapt_1229_1943_37_repro_semantics.py tests/test_theme_siteadapt_1229_2112_09_node_selection.py tests/test_theme_siteadapt_1230_0942_96_retest_escape_cleanup.py",
+      "exit_code": 0,
+      "summary": {
+        "passed": 225,
+        "total": 225,
+        "collected": 226,
+        "deselected": 1
+      }
+    },
+    {
+      "name": "known_baseline_failure",
+      "command": "PYTHONPATH=$PWD/src pytest -q --disable-warnings --json-report --json-report-file=docs/theme-siteadapt-1230-1929-02/pytest_known_baseline_failure.json tests/test_theme_siteadapt_1230_0942_96_retest_escape_cleanup.py::test_cli_check_accepts_archived_source_commit_ancestor",
+      "exit_code": 1,
+      "summary": {
+        "failed": 1,
+        "total": 1,
+        "collected": 1
+      },
+      "error": "source hashes do not match the checked-out tools",
+      "existing_tools_diff_exit_code": 0
+    },
+    {
+      "name": "ruff",
+      "command": "ruff check tools/theme-siteadapt-1230-1929-02_t14_snapshot_gate.py tools/theme-siteadapt-1230-1929-02_t14_snapshot_audit.py tests/test_theme-siteadapt-1230-1929-02_t14_snapshot_gate.py",
+      "exit_code": 0
+    },
+    {
+      "name": "repository_layout",
+      "command": "python3 tools/check_repository_layout.py",
+      "exit_code": 1,
+      "violations": [
+        "root-file: regression_report.md",
+        "source-backup: src/tensorlbm/shape_gradient.py.bak",
+        "root-directory: claims/",
+        "root-directory: themes/"
+      ],
+      "all_violations_tracked_at_parent": true,
+      "tracked_at_parent": {
+        "regression_report.md": true,
+        "src/tensorlbm/shape_gradient.py.bak": true,
+        "claims": true,
+        "themes": true
+      }
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check HEAD~1 HEAD",
+      "exit_code": 0
+    },
+    {
+      "name": "progress_report",
+      "report_id": 40558,
+      "readback_ok": true,
+      "ledger_ok": true
+    }
+  ],
+  "independent_review": "pending"
+}

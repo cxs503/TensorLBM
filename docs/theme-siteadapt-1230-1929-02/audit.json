@@ -1,0 +1,313 @@
+{
+  "schema": "siteadapt-t14-snapshot-audit/1",
+  "task_key": "theme-siteadapt-1230-1929-02",
+  "generated_utc": "2026-12-30T19:41:32.809Z",
+  "current_commit": "07b0a7d2a615d1d502ee123aa0d01a16961d8ad1",
+  "baseline_tool": "tools/theme-siteadapt-1230-1806-44_t14_residual_gate.py",
+  "baseline_tool_sha256": "4b89e09f9badc4a37819e358efce7119c42406b745c23fbca3e44ec08b55e31b",
+  "current_tool": "tools/theme-siteadapt-1230-1929-02_t14_snapshot_gate.py",
+  "current_tool_sha256": "54dd153030d2ffd9b01354f95140f7489a0ddd3bfb2f0ef13ae2b7083f0c4c4d",
+  "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+  "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4",
+  "n_mutations": 12,
+  "baseline_false_passes": 12,
+  "current_rejected": 12,
+  "current_crashed": 0,
+  "canonical_passed": 6,
+  "n_canonical": 6,
+  "provenance_ok": true,
+  "ok": true,
+  "mutations": [
+    {
+      "name": "final_symlink",
+      "severity": "HIGH",
+      "expected_code": "source_symlink",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_symlink"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "parent_symlink",
+      "severity": "HIGH",
+      "expected_code": "source_symlink",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_symlink"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "hardlink",
+      "severity": "HIGH",
+      "expected_code": "source_hardlinked",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_hardlinked"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "final_symlink_pinned",
+      "severity": "HIGH",
+      "expected_code": "source_symlink",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_symlink"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "parent_symlink_pinned",
+      "severity": "HIGH",
+      "expected_code": "source_symlink",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_symlink"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "hardlink_pinned",
+      "severity": "HIGH",
+      "expected_code": "source_hardlinked",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_hardlinked"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "toctou_replace_valid",
+      "severity": "HIGH",
+      "expected_code": "source_changed_during_read",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_changed_during_read"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "toctou_replace_symlink",
+      "severity": "HIGH",
+      "expected_code": "source_changed_during_read",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_changed_during_read"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "toctou_replace_hardlink",
+      "severity": "HIGH",
+      "expected_code": "source_changed_during_read",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_changed_during_read"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "toctou_append_whitespace",
+      "severity": "MEDIUM",
+      "expected_code": "source_changed_during_read",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_changed_during_read"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "toctou_replace_loadavg",
+      "severity": "HIGH",
+      "expected_code": "source_changed_during_read",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_changed_during_read"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    },
+    {
+      "name": "toctou_replace_parent_directory",
+      "severity": "HIGH",
+      "expected_code": "source_changed_during_read",
+      "baseline": {
+        "outcome": "accepted",
+        "passed": true,
+        "error_codes": [],
+        "source_sha256": "698324145aa38004d15c7fe7fff9a1d3f09b7b9035b9e3009dfa28bf52cfcdb4"
+      },
+      "current": {
+        "outcome": "rejected",
+        "passed": false,
+        "error_codes": [
+          "source_changed_during_read"
+        ],
+        "source_sha256": null
+      },
+      "expected_code_present": true
+    }
+  ],
+  "canonical_controls": [
+    {
+      "name": "historical_full_metrics",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "historical_medium_metrics",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "historical_over_metrics",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "historical_small_metrics",
+      "passed": true,
+      "findings": [
+        {
+          "severity": "WARNING",
+          "code": "items_not_ok",
+          "path": "$.counted_rounds[0].n_ok",
+          "message": "1 item(s) executed but failed their internal check; execution/ledger gate passes, correctness acceptance remains separate"
+        }
+      ]
+    },
+    {
+      "name": "explicit_utc_offset",
+      "passed": true,
+      "findings": []
+    },
+    {
+      "name": "declared_excluded_round",
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "provenance": {
+    "correct_hash_passed": true,
+    "wrong_hash_rejected": true,
+    "wrong_hash_codes": [
+      "source_hash_mismatch"
+    ]
+  },
+  "limitations": [
+    "Executor-side adversarial audit; independent engineering acceptance remains pending.",
+    "The audit demonstrates filesystem and double-read boundaries; it does not rerun a remote workload.",
+    "The snapshot gate validates the bytes read from one file description; later replacement of the path cannot change those bytes."
+  ]
+}

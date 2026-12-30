@@ -1,0 +1,10 @@
+Verification record
+
+adversarial audit: rc=0; baseline false accepts=12/12; snapshot rejects=12/12; controls=6/6; provenance=true
+focused pytest: rc=0; passed=28; failed=0
+regression pytest: rc=0; passed=225; failed=0; deselected=1
+known baseline failure: rc=1; failed=1; error="source hashes do not match the checked-out tools"; existing-tools diff rc=0
+ruff: rc=0
+repository layout: rc=1; four violations, all tracked at HEAD~1; no new layout path introduced
+git diff --check HEAD~1 HEAD: rc=0
+independent review: pending
