@@ -1,0 +1,2364 @@
+{
+  "schema": "suboff-x233-x228-reference-source-binding-audit/v1",
+  "target_commit": "43a5f27c3",
+  "target_source_sha256": "4c64c7aa3f1416c72256eaf21fe22d8ac527def1d52c7dd51c2458a78e8d6140",
+  "prereg_sha256": "7dbcb3baeb10ca869751a5795bd5eb1bae2d6b232dafac14ba1fcc1d9e6d52be",
+  "production_driver": {
+    "source_sha256": "f8b8a36c8efe600f583d5725c5f8b063cbfc2d23acf454bd57af7654e4ad4d85",
+    "reference_source_block_sha256": "35ad397936685a44bd20b13cb4219be40b9f2efb10e43729a2b55e79ac116b30",
+    "reference_source_block": "    reference_source = (\n        f\"{citation} [configuration 1, bare hull; \"\n        f\"C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = {wsa} m^2]\"\n    )",
+    "contains_speed_token": false
+  },
+  "table14_configuration1": [
+    {
+      "speed_kn": 5.92,
+      "speed_mps": 3.04550848,
+      "resistance_n": 87.4,
+      "ct_reference": 0.0031420662705313055,
+      "configuration": 1,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 10.0,
+      "speed_mps": 5.14444,
+      "resistance_n": 242.2,
+      "ct_reference": 0.0030515568154928377,
+      "configuration": 1,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 11.84,
+      "speed_mps": 6.09101696,
+      "resistance_n": 332.9,
+      "ct_reference": 0.002991973287928694,
+      "configuration": 1,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 13.92,
+      "speed_mps": 7.16106048,
+      "resistance_n": 451.5,
+      "ct_reference": 0.0029358009426130047,
+      "configuration": 1,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 16.0,
+      "speed_mps": 8.231104,
+      "resistance_n": 576.9,
+      "ct_reference": 0.002839277854784621,
+      "configuration": 1,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 17.99,
+      "speed_mps": 9.25484756,
+      "resistance_n": 697.0,
+      "ct_reference": 0.0027134246929704847,
+      "configuration": 1,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    }
+  ],
+  "table14_configuration8": [
+    {
+      "speed_kn": 5.93,
+      "speed_mps": 3.05065292,
+      "resistance_n": 102.3,
+      "ct_reference": 0.0036653341099267284,
+      "configuration": 8,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 10.0,
+      "speed_mps": 5.14444,
+      "resistance_n": 283.8,
+      "ct_reference": 0.0035756887871051506,
+      "configuration": 8,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 11.85,
+      "speed_mps": 6.0961614,
+      "resistance_n": 389.2,
+      "ct_reference": 0.0034920741141005783,
+      "configuration": 8,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 13.92,
+      "speed_mps": 7.16106048,
+      "resistance_n": 526.6,
+      "ct_reference": 0.0034241257505648022,
+      "configuration": 8,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 16.0,
+      "speed_mps": 8.231104,
+      "resistance_n": 675.6,
+      "ct_reference": 0.003325040940704611,
+      "configuration": 8,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    },
+    {
+      "speed_kn": 17.79,
+      "speed_mps": 9.15195876,
+      "resistance_n": 821.1,
+      "ct_reference": 0.003268823544760332,
+      "configuration": 8,
+      "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "bare_wrong_speed_10kn",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_missing_speed",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull)",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull)",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull)"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull)",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull)"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_multiple_speeds",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_wrong_speed_unit",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 m/s",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 m/s",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 m/s"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 m/s",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 m/s"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_wrong_resistance",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; RT = 242.2 N",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; RT = 242.2 N",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; RT = 242.2 N"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; RT = 242.2 N",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; RT = 242.2 N"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_contradictory_aff8_hyphen",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_contradictory_configuration_hyphen",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; configuration-8",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; configuration-8",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; configuration-8"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; configuration-8",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; configuration-8"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_wrong_wetted_area",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; WSA = 6.998 m^2",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; WSA = 6.998 m^2",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; WSA = 6.998 m^2"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; WSA = 6.998 m^2",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; WSA = 6.998 m^2"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_production_speed_free_source",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "bare_value_source_swapped",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.002991973287928694,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.002991973287928694,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "matched_reference": {
+          "speed_kn": 11.84,
+          "speed_mps": 6.09101696,
+          "resistance_n": 332.9,
+          "ct_reference": 0.002991973287928694,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.002991973287928694,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 11.84,
+          "speed_mps": 6.09101696,
+          "resistance_n": 332.9,
+          "ct_reference": 0.002991973287928694,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.002991973287928694,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+          "matched_reference": {
+            "speed_kn": 11.84,
+            "speed_mps": 6.09101696,
+            "resistance_n": 332.9,
+            "ct_reference": 0.002991973287928694,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.002991973287928694,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "full_wrong_speed",
+      "hull_type": "FULL",
+      "ct_reference": 0.0035756887871051506,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "FULL",
+        "ct_reference": 0.0035756887871051506,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn",
+        "matched_reference": {
+          "speed_kn": 10.0,
+          "speed_mps": 5.14444,
+          "resistance_n": 283.8,
+          "ct_reference": 0.0035756887871051506,
+          "configuration": 8,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0035756887871051506,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn",
+        "binding": "full-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 10.0,
+          "speed_mps": 5.14444,
+          "resistance_n": 283.8,
+          "ct_reference": 0.0035756887871051506,
+          "configuration": 8,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "FULL",
+          "ct_reference": 0.0035756887871051506,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn",
+          "matched_reference": {
+            "speed_kn": 10.0,
+            "speed_mps": 5.14444,
+            "resistance_n": 283.8,
+            "ct_reference": 0.0035756887871051506,
+            "configuration": 8,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0035756887871051506,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    },
+    {
+      "name": "full_contradictory_aff1",
+      "hull_type": "FULL",
+      "ct_reference": 0.0035756887871051506,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn; AFF-1 bare hull",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "FULL",
+        "ct_reference": 0.0035756887871051506,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn; AFF-1 bare hull",
+        "matched_reference": {
+          "speed_kn": 10.0,
+          "speed_mps": 5.14444,
+          "resistance_n": 283.8,
+          "ct_reference": 0.0035756887871051506,
+          "configuration": 8,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0035756887871051506,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn; AFF-1 bare hull"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source is not the canonical source for the matched Table 14 anchor"
+        ],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn",
+        "binding": "full-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 10.0,
+          "speed_mps": 5.14444,
+          "resistance_n": 283.8,
+          "ct_reference": 0.0035756887871051506,
+          "configuration": 8,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "FULL",
+          "ct_reference": 0.0035756887871051506,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn; AFF-1 bare hull",
+          "matched_reference": {
+            "speed_kn": 10.0,
+            "speed_mps": 5.14444,
+            "resistance_n": 283.8,
+            "ct_reference": 0.0035756887871051506,
+            "configuration": 8,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0035756887871051506,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn; AFF-1 bare hull"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": false
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "bare_table14_5.92kn",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "bare_table14"
+    },
+    {
+      "name": "bare_table14_10kn",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0030515568154928377,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0030515568154928377,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn",
+        "matched_reference": {
+          "speed_kn": 10.0,
+          "speed_mps": 5.14444,
+          "resistance_n": 242.2,
+          "ct_reference": 0.0030515568154928377,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0030515568154928377,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 10.0,
+          "speed_mps": 5.14444,
+          "resistance_n": 242.2,
+          "ct_reference": 0.0030515568154928377,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0030515568154928377,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn",
+          "matched_reference": {
+            "speed_kn": 10.0,
+            "speed_mps": 5.14444,
+            "resistance_n": 242.2,
+            "ct_reference": 0.0030515568154928377,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0030515568154928377,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 10 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "bare_table14"
+    },
+    {
+      "name": "bare_table14_11.84kn",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.002991973287928694,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.002991973287928694,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn",
+        "matched_reference": {
+          "speed_kn": 11.84,
+          "speed_mps": 6.09101696,
+          "resistance_n": 332.9,
+          "ct_reference": 0.002991973287928694,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.002991973287928694,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 11.84,
+          "speed_mps": 6.09101696,
+          "resistance_n": 332.9,
+          "ct_reference": 0.002991973287928694,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.002991973287928694,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn",
+          "matched_reference": {
+            "speed_kn": 11.84,
+            "speed_mps": 6.09101696,
+            "resistance_n": 332.9,
+            "ct_reference": 0.002991973287928694,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.002991973287928694,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 11.84 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "bare_table14"
+    },
+    {
+      "name": "bare_table14_13.92kn",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0029358009426130047,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 13.92 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0029358009426130047,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 13.92 kn",
+        "matched_reference": {
+          "speed_kn": 13.92,
+          "speed_mps": 7.16106048,
+          "resistance_n": 451.5,
+          "ct_reference": 0.0029358009426130047,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0029358009426130047,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 13.92 kn"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 13.92 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 13.92,
+          "speed_mps": 7.16106048,
+          "resistance_n": 451.5,
+          "ct_reference": 0.0029358009426130047,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0029358009426130047,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 13.92 kn",
+          "matched_reference": {
+            "speed_kn": 13.92,
+            "speed_mps": 7.16106048,
+            "resistance_n": 451.5,
+            "ct_reference": 0.0029358009426130047,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0029358009426130047,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 13.92 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "bare_table14"
+    },
+    {
+      "name": "bare_table14_16kn",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.002839277854784621,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 16 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.002839277854784621,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 16 kn",
+        "matched_reference": {
+          "speed_kn": 16.0,
+          "speed_mps": 8.231104,
+          "resistance_n": 576.9,
+          "ct_reference": 0.002839277854784621,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.002839277854784621,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 16 kn"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 16 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 16.0,
+          "speed_mps": 8.231104,
+          "resistance_n": 576.9,
+          "ct_reference": 0.002839277854784621,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.002839277854784621,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 16 kn",
+          "matched_reference": {
+            "speed_kn": 16.0,
+            "speed_mps": 8.231104,
+            "resistance_n": 576.9,
+            "ct_reference": 0.002839277854784621,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.002839277854784621,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 16 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "bare_table14"
+    },
+    {
+      "name": "bare_table14_17.99kn",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0027134246929704847,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 17.99 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0027134246929704847,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 17.99 kn",
+        "matched_reference": {
+          "speed_kn": 17.99,
+          "speed_mps": 9.25484756,
+          "resistance_n": 697.0,
+          "ct_reference": 0.0027134246929704847,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0027134246929704847,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 17.99 kn"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 17.99 kn",
+        "binding": "bare-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 17.99,
+          "speed_mps": 9.25484756,
+          "resistance_n": 697.0,
+          "ct_reference": 0.0027134246929704847,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0027134246929704847,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 17.99 kn",
+          "matched_reference": {
+            "speed_kn": 17.99,
+            "speed_mps": 9.25484756,
+            "resistance_n": 697.0,
+            "ct_reference": 0.0027134246929704847,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0027134246929704847,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 17.99 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "bare_table14"
+    },
+    {
+      "name": "bare_diagnostic_zero_1",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0,
+      "reference_source": "none (diagnostic)",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0,
+        "reference_source": "none (diagnostic)",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0,
+          "reference_source": "none (diagnostic)"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": null,
+        "binding": "diagnostic-zero",
+        "matched_reference": null,
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0,
+          "reference_source": "none (diagnostic)",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0,
+            "reference_source": "none (diagnostic)"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "bare_diagnostic"
+    },
+    {
+      "name": "bare_diagnostic_zero_2",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0,
+      "reference_source": "reference disabled (diagnostic)",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0,
+        "reference_source": "reference disabled (diagnostic)",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0,
+          "reference_source": "reference disabled (diagnostic)"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": null,
+        "binding": "diagnostic-zero",
+        "matched_reference": null,
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0,
+          "reference_source": "reference disabled (diagnostic)",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0,
+            "reference_source": "reference disabled (diagnostic)"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "bare_diagnostic"
+    },
+    {
+      "name": "full_locked_default",
+      "hull_type": "FULL",
+      "ct_reference": 0.003667,
+      "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "FULL",
+        "ct_reference": 0.003667,
+        "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+        "matched_reference": {
+          "ct_reference": 0.003667,
+          "configuration": 8,
+          "source": "locked default"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.003667,
+          "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+        "binding": "full-locked-default",
+        "matched_reference": {
+          "ct_reference": 0.003667,
+          "configuration": 8,
+          "source": "locked default"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "FULL",
+          "ct_reference": 0.003667,
+          "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+          "matched_reference": {
+            "ct_reference": 0.003667,
+            "configuration": 8,
+            "source": "locked default"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.003667,
+            "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "full"
+    },
+    {
+      "name": "full_table14_5.93kn",
+      "hull_type": "FULL",
+      "ct_reference": 0.0036653341099267284,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "FULL",
+        "ct_reference": 0.0036653341099267284,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn",
+        "matched_reference": {
+          "speed_kn": 5.93,
+          "speed_mps": 3.05065292,
+          "resistance_n": 102.3,
+          "ct_reference": 0.0036653341099267284,
+          "configuration": 8,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0036653341099267284,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn",
+        "binding": "full-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 5.93,
+          "speed_mps": 3.05065292,
+          "resistance_n": 102.3,
+          "ct_reference": 0.0036653341099267284,
+          "configuration": 8,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "FULL",
+          "ct_reference": 0.0036653341099267284,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn",
+          "matched_reference": {
+            "speed_kn": 5.93,
+            "speed_mps": 3.05065292,
+            "resistance_n": 102.3,
+            "ct_reference": 0.0036653341099267284,
+            "configuration": 8,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0036653341099267284,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 5.93 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "full"
+    },
+    {
+      "name": "full_table14_10kn",
+      "hull_type": "FULL",
+      "ct_reference": 0.0035756887871051506,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn",
+      "x228": {
+        "accepted": true,
+        "errors": [],
+        "hull_type": "FULL",
+        "ct_reference": 0.0035756887871051506,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn",
+        "matched_reference": {
+          "speed_kn": 10.0,
+          "speed_mps": 5.14444,
+          "resistance_n": 283.8,
+          "ct_reference": 0.0035756887871051506,
+          "configuration": 8,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0035756887871051506,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn"
+        }
+      },
+      "x233": {
+        "accepted": true,
+        "errors": [],
+        "expected_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn",
+        "binding": "full-table14-anchor",
+        "matched_reference": {
+          "speed_kn": 10.0,
+          "speed_mps": 5.14444,
+          "resistance_n": 283.8,
+          "ct_reference": 0.0035756887871051506,
+          "configuration": 8,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": true,
+          "errors": [],
+          "hull_type": "FULL",
+          "ct_reference": 0.0035756887871051506,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn",
+          "matched_reference": {
+            "speed_kn": 10.0,
+            "speed_mps": 5.14444,
+            "resistance_n": 283.8,
+            "ct_reference": 0.0035756887871051506,
+            "configuration": 8,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0035756887871051506,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 8 (AFF-8 full hull), speed 10 kn"
+          }
+        }
+      },
+      "x228_accepted": true,
+      "x233_accepted": true,
+      "family": "full"
+    }
+  ],
+  "prior_x228_mutations": [
+    {
+      "name": "arbitrary_positive_0p001",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.001,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.001,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.001,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": null,
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.001,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.001,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "arbitrary_positive_1p0",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 1.0,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 1.0,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 1.0,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": null,
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 1.0,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 1.0,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "near_aff8_outside_x224_band",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.00366,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.00366,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.00366,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": null,
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "positive bare-hull C_T is not an exact Table 14 configuration-1 value"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.00366,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.00366,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "bool_true_reference",
+      "hull_type": "BARE_HULL",
+      "ct_reference": true,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "ct_reference must be a real number, not bool"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": null,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": true,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "ct_reference must be a real number, not bool"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": null,
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "ct_reference must be a real number, not bool"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": null,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": true,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "zero_with_default_aff8_source",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0,
+      "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "zero reference requires explicit diagnostic/disabled provenance"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0,
+        "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0,
+          "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "zero reference requires explicit diagnostic/disabled provenance"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": null,
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "zero reference requires explicit diagnostic/disabled provenance"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0,
+          "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0,
+            "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "exact_aff1_with_default_aff8_source",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull source must identify Table 14 configuration 1/AFF-1"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull source must identify Table 14 configuration 1/AFF-1"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "positive bare-hull source must identify Table 14 configuration 1/AFF-1"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "exact_aff1_with_empty_source",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "reference_source must be a non-empty string"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": ""
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source must be a non-empty string"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "reference_source must be a non-empty string"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": ""
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "exact_aff1_with_aff8_source",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "refs_lock AFF-8 anchor 1",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull source must identify Table 14 configuration 1/AFF-1"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "refs_lock AFF-8 anchor 1",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "refs_lock AFF-8 anchor 1"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "positive bare-hull source must identify Table 14 configuration 1/AFF-1"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "positive bare-hull source must identify Table 14 configuration 1/AFF-1"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "refs_lock AFF-8 anchor 1",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "refs_lock AFF-8 anchor 1"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "exact_aff1_with_nonstring_source",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": 123,
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "reference_source must be a non-empty string"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "123",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": 123
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "reference_source must be a non-empty string"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "reference_source must be a non-empty string"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "123",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": 123
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "exact_aff1_with_ambiguous_source",
+      "hull_type": "BARE_HULL",
+      "ct_reference": 0.0031420662705313055,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8 configuration 8",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "bare-hull source contains AFF-8/configuration-8 provenance"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": 0.0031420662705313055,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8 configuration 8",
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x224_current": {
+          "accepted": true,
+          "error_type": null,
+          "error": null,
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8 configuration 8"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "bare-hull source contains AFF-8/configuration-8 provenance"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": {
+          "speed_kn": 5.92,
+          "speed_mps": 3.04550848,
+          "resistance_n": 87.4,
+          "ct_reference": 0.0031420662705313055,
+          "configuration": 1,
+          "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+        },
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "bare-hull source contains AFF-8/configuration-8 provenance"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": 0.0031420662705313055,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8 configuration 8",
+          "matched_reference": {
+            "speed_kn": 5.92,
+            "speed_mps": 3.04550848,
+            "resistance_n": 87.4,
+            "ct_reference": 0.0031420662705313055,
+            "configuration": 1,
+            "source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+          },
+          "x224_current": {
+            "accepted": true,
+            "error_type": null,
+            "error": null,
+            "ct_reference": 0.0031420662705313055,
+            "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn; AFF-8 configuration 8"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "nan_reference",
+      "hull_type": "BARE_HULL",
+      "ct_reference": "nan",
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "X224 base configuration validation rejected the configuration",
+          "ct_reference must be finite and non-negative"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": null,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": false,
+          "error_type": "ValueError",
+          "error": "ct_reference must be finite and non-negative"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "X224 base configuration validation rejected the configuration",
+          "ct_reference must be finite and non-negative"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": null,
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "X224 base configuration validation rejected the configuration",
+            "ct_reference must be finite and non-negative"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": null,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": false,
+            "error_type": "ValueError",
+            "error": "ct_reference must be finite and non-negative"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    },
+    {
+      "name": "negative_reference",
+      "hull_type": "BARE_HULL",
+      "ct_reference": -0.003142,
+      "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+      "x228": {
+        "accepted": false,
+        "errors": [
+          "X224 base configuration validation rejected the configuration",
+          "ct_reference must be finite and non-negative"
+        ],
+        "hull_type": "BARE_HULL",
+        "ct_reference": null,
+        "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+        "matched_reference": null,
+        "x224_current": {
+          "accepted": false,
+          "error_type": "ValueError",
+          "error": "ct_reference must be finite and non-negative"
+        }
+      },
+      "x233": {
+        "accepted": false,
+        "errors": [
+          "X224 base configuration validation rejected the configuration",
+          "ct_reference must be finite and non-negative"
+        ],
+        "expected_source": null,
+        "binding": null,
+        "matched_reference": null,
+        "x228": {
+          "accepted": false,
+          "errors": [
+            "X224 base configuration validation rejected the configuration",
+            "ct_reference must be finite and non-negative"
+          ],
+          "hull_type": "BARE_HULL",
+          "ct_reference": null,
+          "reference_source": "Liu & Huang (1998) Table 14 configuration 1 (AFF-1 bare hull), speed 5.92 kn",
+          "matched_reference": null,
+          "x224_current": {
+            "accepted": false,
+            "error_type": "ValueError",
+            "error": "ct_reference must be finite and non-negative"
+          }
+        }
+      },
+      "x228_accepted": false,
+      "x233_accepted": false
+    }
+  ],
+  "summary": {
+    "n_mutations": 12,
+    "x228_false_accepts": 12,
+    "x233_rejections": 12,
+    "n_legal_controls": 11,
+    "x233_legal_control_accepts": 11,
+    "n_bare_table14_controls": 6,
+    "n_bare_diagnostic_controls": 2,
+    "n_full_controls": 3,
+    "production_unbound_x228_accept": true,
+    "production_unbound_x233_reject": true,
+    "prior_x228_mutation_rejections": 12,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "findings": [
+    "X228 accepts source speed/unit/resistance/wetted-area claims that are not bound to the matched C_T anchor.",
+    "X228 accepts contradictory AFF-8/configuration-8 provenance when hyphenated markers bypass its lexical denylist.",
+    "The production driver's current speed-free source is accepted by X228 but cannot bind C_T to a Table 14 speed.",
+    "X233 requires the canonical anchor-derived source string and preserves all X228 legal controls."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X228_SOURCE_BINDING_BEFORE_REUSE",
+  "limitations": [
+    "Static contract audit only; no solver step or physical C_T accuracy is evaluated.",
+    "The strict gate is intentionally canonical and rejects the current speed-free production provenance.",
+    "Same executor implemented and tested the audit; independent review is pending."
+  ]
+}
