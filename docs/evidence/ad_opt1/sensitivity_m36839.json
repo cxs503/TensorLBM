@@ -1,0 +1,30 @@
+[
+  {
+    "parameter": "r_over_l",
+    "ad_gradient": 7391.8369051499385,
+    "fd_gradient": 7391.836903783163,
+    "rel_error": 1.8490341743691484e-10,
+    "pass": true
+  },
+  {
+    "parameter": "l_over_d_mult",
+    "ad_gradient": -989.1102883562803,
+    "fd_gradient": -989.1104802591143,
+    "rel_error": 1.9401560801551308e-07,
+    "pass": true
+  },
+  {
+    "parameter": "nose_len_mult",
+    "ad_gradient": -57.459428165927704,
+    "fd_gradient": -57.45942823978111,
+    "rel_error": 1.2853139911569643e-09,
+    "pass": true
+  },
+  {
+    "parameter": "stern_len_mult",
+    "ad_gradient": -95.50743917870153,
+    "fd_gradient": -95.50743925501591,
+    "rel_error": 7.99041200062835e-10,
+    "pass": true
+  }
+]
