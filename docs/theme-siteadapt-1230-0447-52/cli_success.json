@@ -1,0 +1,39 @@
+{
+  "app_keys": [
+    "L",
+    "P",
+    "cells",
+    "dtype",
+    "enabled",
+    "fallback_calls",
+    "finite",
+    "grid",
+    "kind",
+    "memory",
+    "ms_min",
+    "ms_per_step_max",
+    "ms_per_step_mean",
+    "native_calls",
+    "peak_rss_gb",
+    "requested_cpus",
+    "setup_s_max",
+    "sme_available",
+    "steps",
+    "tag",
+    "threads_per_worker",
+    "wall_s",
+    "warmup",
+    "workers"
+  ],
+  "cells": 1536,
+  "fallback_calls": 84,
+  "finite": true,
+  "grid": [
+    8,
+    8,
+    24
+  ],
+  "native_calls": 0,
+  "returncode": 0,
+  "steps": 40
+}

@@ -13,12 +13,16 @@ import argparse
 import ctypes
 import ctypes.util
 import json
+import math
 import multiprocessing
 import os
 import platform
 import queue
 import resource
+import signal
 import statistics
+import subprocess
+import sys
 import time
 from functools import partial
 from pathlib import Path
@@ -157,6 +161,133 @@ def _memory_record() -> dict[str, object]:
         "mem_total_kb": mem_total_kb,
         "memory_batch": batch,
         "affinity_cpus": len(os.sched_getaffinity(0)),
+    }
+
+
+def _positive_seconds(value: object, name: str = "max_wall_s") -> float:
+    """Return a finite positive wall-clock budget without coercing booleans."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} must be a finite positive number of seconds")
+    seconds = float(value)
+    if not math.isfinite(seconds) or seconds <= 0.0:
+        raise ValueError(f"{name} must be a finite positive number of seconds")
+    return seconds
+
+
+def _enable_child_subreaper() -> bool:
+    """Ask Linux to reparent escaped descendants to this process when possible."""
+    if not sys.platform.startswith("linux"):
+        return False
+    try:
+        libc = ctypes.CDLL(None, use_errno=True)
+        return int(libc.prctl(36, 1, 0, 0, 0)) == 0  # PR_SET_CHILD_SUBREAPER
+    except (AttributeError, OSError):
+        return False
+
+
+def _process_stat(pid: int) -> tuple[str, int] | None:
+    """Return ``(state, ppid)`` for one process, or ``None`` if it disappeared."""
+    try:
+        stat = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8")
+        fields = stat[stat.rfind(")") + 2 :].split()
+        return fields[0], int(fields[1])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def _direct_children(pid: int) -> list[int]:
+    """Read one process's direct children without scanning the whole procfs."""
+    try:
+        text = Path(f"/proc/{pid}/task/{pid}/children").read_text(encoding="utf-8")
+    except OSError:
+        return []
+    return [int(value) for value in text.split() if value.isdigit()]
+
+
+def _descendant_pids(root_pid: int) -> set[int]:
+    """Return ``root_pid`` and its current descendants using procfs parent links."""
+    seen = {root_pid}
+    stack = [root_pid]
+    while stack:
+        for child in _direct_children(stack.pop()):
+            if child not in seen:
+                seen.add(child)
+                stack.append(child)
+    return seen
+
+
+def _pid_alive(pid: int) -> bool:
+    """Treat zombies as dead and processes that disappear as dead."""
+    stat = _process_stat(pid)
+    return stat is not None and stat[0] != "Z"
+
+
+def _signal_pids(pids: set[int], sig: int) -> None:
+    for pid in sorted(pids):
+        if pid in (os.getpid(), os.getppid()):
+            continue
+        try:
+            os.kill(pid, sig)
+        except ProcessLookupError:
+            pass
+
+
+def _reap_adopted(pid: int) -> None:
+    """Reap one escaped child after the subreaper has adopted it."""
+    stat = _process_stat(pid)
+    if stat is None or stat[1] != os.getpid():
+        return
+    try:
+        os.waitpid(pid, os.WNOHANG)
+    except (ChildProcessError, OSError):
+        pass
+
+
+def _join_process(proc, timeout: float) -> None:
+    """Bound a join for multiprocessing workers or subprocess probes."""
+    try:
+        if hasattr(proc, "join"):
+            proc.join(timeout=timeout)
+        else:
+            proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        pass
+
+
+def _process_alive(proc) -> bool:
+    if hasattr(proc, "is_alive"):
+        return proc.is_alive()
+    return proc.poll() is None
+
+
+def _terminate_workers(procs: list, grace_s: float = 0.25) -> dict[str, object]:
+    """Terminate workers and their descendants with bounded joins and escalation."""
+    tracked: set[int] = set()
+    for proc in procs:
+        if proc.pid is not None:
+            tracked.update(_descendant_pids(proc.pid))
+    _signal_pids(tracked, signal.SIGTERM)
+    deadline = time.perf_counter() + grace_s
+    for proc in procs:
+        if proc.pid is not None:
+            _join_process(proc, max(0.0, deadline - time.perf_counter()))
+    for proc in procs:
+        if proc.pid is not None and _process_alive(proc):
+            proc.kill()
+    for proc in procs:
+        if proc.pid is not None:
+            _join_process(proc, 0.5)
+    _signal_pids(tracked, signal.SIGKILL)
+    reap_deadline = time.perf_counter() + 0.5
+    while time.perf_counter() < reap_deadline:
+        if not any(_pid_alive(pid) for pid in tracked):
+            break
+        time.sleep(0.01)
+    for pid in tracked:
+        _reap_adopted(pid)
+    return {
+        "terminated_pids": sorted(tracked),
+        "surviving_pids": sorted(pid for pid in tracked if _pid_alive(pid)),
     }
 
 
@@ -353,10 +484,19 @@ def run_app_once(
     warmup: int,
     enabled: bool,
     tag: str,
+    max_wall_s: float = 0.0,
+    _worker_target=None,
 ) -> dict[str, object]:
     from multiprocessing import shared_memory
 
     from tensorlbm.suboff_fast_cpu import SuboffFastConfig
+
+    if isinstance(max_wall_s, bool) or not isinstance(max_wall_s, (int, float)):
+        raise ValueError("max_wall_s must be a finite non-negative number of seconds")
+    max_wall_s = float(max_wall_s)
+    if not math.isfinite(max_wall_s) or max_wall_s < 0.0:
+        raise ValueError("max_wall_s must be a finite non-negative number of seconds")
+    target = _app_worker if _worker_target is None else _worker_target
 
     os.environ["OMP_NUM_THREADS"] = str(threads)
     os.environ["OPENBLAS_NUM_THREADS"] = str(threads)
@@ -381,12 +521,15 @@ def run_app_once(
     shm_hi = [shared_memory.SharedMemory(create=True, size=19 * ny * nx * 8) for _ in range(P)]
     names = {"lo": [shm.name for shm in shm_lo], "hi": [shm.name for shm in shm_hi]}
     procs = [
-        ctx.Process(target=_app_worker, args=(rank, cfg, barrier, q, names, threads, enabled))
+        ctx.Process(target=target, args=(rank, cfg, barrier, q, names, threads, enabled))
         for rank in range(P)
     ]
     records = []
     dead = ""
+    timed_out = False
+    subreaper_enabled = _enable_child_subreaper()
     t0 = time.perf_counter()
+    deadline = t0 + max_wall_s if max_wall_s > 0.0 else None
     try:
         for proc in procs:
             proc.start()
@@ -397,16 +540,20 @@ def run_app_once(
                     break
             if dead:
                 break
+            timeout = 2.0
+            if deadline is not None:
+                remaining = deadline - time.perf_counter()
+                if remaining <= 0.0:
+                    timed_out = True
+                    dead = f"wall timeout after {max_wall_s:.3f} s"
+                    break
+                timeout = min(timeout, remaining)
             try:
-                records.append(q.get(timeout=2.0))
+                records.append(q.get(timeout=timeout))
             except queue.Empty:
                 continue
     finally:
-        for proc in procs:
-            if proc.is_alive():
-                proc.terminate()
-        for proc in procs:
-            proc.join()
+        cleanup = _terminate_workers(procs)
         for shm in shm_lo + shm_hi:
             shm.close()
             shm.unlink()
@@ -419,6 +566,12 @@ def run_app_once(
             "enabled": enabled,
             "error": dead or (errors[0] if errors else f"only {len(records)}/{P} workers reported"),
             "wall_s": wall_s,
+            "timed_out": timed_out,
+            "max_wall_s": max_wall_s,
+            "reported": len(records),
+            "subreaper_enabled": subreaper_enabled,
+            "cleanup": cleanup,
+            "workers": records,
         }
     return {
         "kind": "app",
@@ -459,12 +612,13 @@ def run_app(args) -> list[dict[str, object]]:
             warmup=args.warmup,
             enabled=state == "on",
             tag=state,
+            max_wall_s=getattr(args, "max_wall", getattr(args, "max_wall_s", 0.0)),
         )
         for state in states
     ]
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("micro", "app", "all"), default="all")
     parser.add_argument("--out", required=True)
@@ -476,10 +630,18 @@ def main() -> None:
     parser.add_argument("--threads-app", type=int, default=16)
     parser.add_argument("--steps", type=int, default=40)
     parser.add_argument("--sme-state", choices=("both", "on", "off"), default="both")
+    parser.add_argument(
+        "--max-wall",
+        type=float,
+        default=0.0,
+        help="application wall-clock deadline in seconds; 0 disables it",
+    )
     parser.add_argument("--smoke", action="store_true", help="use small microbenchmark shapes")
     args = parser.parse_args()
     if args.repeats < 3 or args.steps < 40:
         parser.error("at least three repeats and forty application steps are required")
+    if not math.isfinite(args.max_wall) or args.max_wall < 0.0:
+        parser.error("--max-wall must be a finite non-negative number of seconds")
 
     full_threads = len(os.sched_getaffinity(0))
     thread_list = [full_threads if value == 0 else value for value in args.threads]
@@ -501,7 +663,8 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")
     print(json.dumps({"out": str(out), "memory": report["memory"]}, allow_nan=False))
+    return 1 if any("error" in record for record in report["app"]) else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
