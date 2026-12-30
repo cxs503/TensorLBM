@@ -90,17 +90,49 @@ def _mm(a, x, mode="float64"):
     return _mm_backend()(a, x, mode)
 
 
+def _storage_byte_span(tensor: torch.Tensor) -> tuple[int, int] | None:
+    """Return the conservative byte interval occupied by a strided tensor."""
+    if tensor.numel() == 0:
+        return None
+    if tensor.layout != torch.strided:
+        raise ValueError("_mm_out requires strided tensors")
+    item_size = tensor.element_size()
+    offset = tensor.storage_offset() * item_size
+    extents = [
+        (size - 1) * stride
+        for size, stride in zip(tensor.shape, tensor.stride())
+        if size > 1
+    ]
+    low = offset
+    high = offset + sum(extents) * item_size + item_size
+    base = tensor.untyped_storage().data_ptr()
+    return base + low, base + high
+
+
+def _storage_overlaps(left: torch.Tensor, right: torch.Tensor) -> bool:
+    """Whether two tensors have overlapping byte ranges, not merely a shared storage."""
+    left_span = _storage_byte_span(left)
+    right_span = _storage_byte_span(right)
+    if left_span is None or right_span is None:
+        return False
+    return max(left_span[0], right_span[0]) < min(left_span[1], right_span[1])
+
+
 def _mm_out(a, x, out, mode="float64"):
     """Inference-only matrix product into a preallocated output tensor.
 
     The default ``torch`` backend keeps the exact ``torch.mm(..., out=...)`` path.  The opt-in
     ``smallk`` backend first tries the kernel's direct-output entry point; unsupported shapes or a
     missing build fall back to the same torch output path.  This lets allocation-free production
-    loops share the common dispatcher without changing their default numerics.
+    loops share the common dispatcher without changing their default numerics.  ``out`` must not
+    overlap the storage of either input: the small-K kernel rejects such buffers, and allowing the
+    torch fallback to run would silently overwrite an input while it is still being read.
     """
     expected = (a.shape[0], x.shape[1])
     if tuple(out.shape) != expected:
         raise RuntimeError(f"out has shape {tuple(out.shape)}; expected {expected}")
+    if _storage_overlaps(a, out) or _storage_overlaps(x, out):
+        raise ValueError("out must not overlap the storage of a or x")
     fn = _mm_backend()
     if fn is _smallk_mm:
         from .kernels.small_k_gemm import small_k_mm_out
