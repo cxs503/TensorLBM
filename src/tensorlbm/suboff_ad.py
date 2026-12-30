@@ -145,6 +145,7 @@ class SuboffAdGeometry:
         dtype: torch.dtype | None = None,
         weight_dtype: torch.dtype | str | None = "float64",
     ) -> None:
+        mults = _validate_suboff_mults(mults)
         self.grid = grid
         self.device = torch.device(device)
         self.dtype = dtype or (torch.float32 if self.device.type != "cpu" else torch.float64)
@@ -258,6 +259,42 @@ def _validate_positive_scalar(name: str, value: Any, *, allow_tensor: bool) -> N
         raise ValueError(f"{name} must be finite and positive")
 
 
+def _validate_suboff_mults(mults: dict | None) -> dict:
+    """Return a validated copy of the differentiable SUBOFF geometry overrides.
+
+    The CAD layer already rejects non-positive multipliers, collapsed hull
+    segments and sail positions that leave the supported deck window.  The AD
+    entry points must enforce the same physical contract before a grid or SDF
+    is built; otherwise a typo is silently ignored and invalid values can
+    propagate NaN or nonphysical weights into the drag gradient.
+    """
+    if mults is None:
+        return {}
+    if not isinstance(mults, dict):
+        raise ValueError("mults must be a dict")
+    unknown = sorted(repr(name) for name in mults if name not in DIFF_PARAM_NAMES)
+    if unknown:
+        raise ValueError(f"unknown SUBOFF geometry multiplier(s): {', '.join(unknown)}")
+
+    validated: dict[str, Any] = {}
+    for name, value in mults.items():
+        _validate_positive_scalar(f"mults.{name}", value, allow_tensor=True)
+        validated[name] = value
+
+    # Reuse the CAD physical-domain checks for combined values.  Validation
+    # reads detached scalars only; the returned mapping keeps the original
+    # tensors so valid autograd graphs are unchanged.
+    mother = SuboffConfig()
+    physical = {name: float(getattr(mother, name)) for name in DIFF_PARAM_NAMES}
+    for name, value in validated.items():
+        physical[name] = float(value.detach()) if isinstance(value, torch.Tensor) else float(value)
+    try:
+        SuboffConfig(**physical)
+    except ValueError as exc:
+        raise ValueError(f"invalid SUBOFF geometry multipliers: {exc}") from exc
+    return validated
+
+
 def _validate_integer(name: str, value: Any, *, minimum: int) -> None:
     if isinstance(value, bool) or not isinstance(value, numbers.Integral) or value < minimum:
         raise ValueError(f"{name} must be an integer >= {minimum}")
@@ -313,8 +350,7 @@ class SuboffAdConfig:
             raise ValueError(f"invalid device {self.device!r}") from exc
         if not isinstance(self.checkpoint, bool):
             raise ValueError("checkpoint must be a bool")
-        if not isinstance(self.mults, dict):
-            raise ValueError("mults must be a dict")
+        self.mults = _validate_suboff_mults(self.mults)
 
         if self.init not in ("rest", "uniform"):
             raise ValueError(f"init must be 'rest' or 'uniform', got {self.init!r}")
