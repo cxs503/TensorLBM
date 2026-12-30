@@ -1,0 +1,764 @@
+{
+  "config": {
+    "dtypes": [
+      "torch.float64",
+      "torch.float32"
+    ],
+    "fd_limit": 1e-06,
+    "fd_step": 1e-05,
+    "history_variants": [
+      "clone",
+      "scaled",
+      "shifted"
+    ],
+    "invalid_cases": [
+      "complex",
+      "bool",
+      "integer",
+      "nan",
+      "positive_infinity",
+      "negative_infinity",
+      "meta",
+      "list",
+      "wrong_shape",
+      "sparse"
+    ],
+    "paths": [
+      "apply",
+      "eager",
+      "gemm"
+    ],
+    "shape": [
+      19,
+      3,
+      4,
+      5
+    ],
+    "tau": 0.8,
+    "u_conv": 0.05
+  },
+  "gradients": [
+    {
+      "ad_directional": -0.007048021042749356,
+      "direction": "uniform",
+      "fd_directional": -0.007048021042740866,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "apply",
+      "relative_error": 1.204556093114184e-12
+    },
+    {
+      "ad_directional": 0.0032223910696117524,
+      "direction": "wave",
+      "fd_directional": 0.00322239106960554,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "apply",
+      "relative_error": 1.927909528716024e-12
+    },
+    {
+      "ad_directional": -0.007048021042749356,
+      "direction": "uniform",
+      "fd_directional": -0.007048021042736655,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "eager",
+      "relative_error": 1.8020346211158084e-12
+    },
+    {
+      "ad_directional": 0.0032223910696117524,
+      "direction": "wave",
+      "fd_directional": 0.003222391069604135,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "eager",
+      "relative_error": 2.3638256867283075e-12
+    },
+    {
+      "ad_directional": -0.007048021042749356,
+      "direction": "uniform",
+      "fd_directional": -0.007048021042739822,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "gemm",
+      "relative_error": 1.3527258454753853e-12
+    },
+    {
+      "ad_directional": 0.0032223910696117524,
+      "direction": "wave",
+      "fd_directional": 0.003222391069602015,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "gemm",
+      "relative_error": 3.0218047223949904e-12
+    }
+  ],
+  "invalid": [
+    {
+      "accepted": false,
+      "case": "complex",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "complex",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "complex",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "integer",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "integer",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "integer",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "nan",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "nan",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "nan",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "positive_infinity",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "positive_infinity",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "positive_infinity",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "negative_infinity",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "negative_infinity",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "negative_infinity",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "TypeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "TypeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "TypeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "complex",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "complex",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "complex",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "integer",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "integer",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "integer",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "nan",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "nan",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "nan",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "positive_infinity",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "positive_infinity",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "positive_infinity",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "negative_infinity",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "negative_infinity",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "negative_infinity",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "TypeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "TypeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "TypeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    }
+  ],
+  "mode": "fixed",
+  "schema": "tensorlbm.outlet-history-contract/v1",
+  "summary": {
+    "gradient_pass": 6,
+    "gradient_total": 6,
+    "invalid_accepted": 0,
+    "invalid_contract_rejected": 60,
+    "invalid_noncontract_errors": 0,
+    "invalid_rejected": 60,
+    "invalid_total": 60,
+    "max_gradient_relative_error": 3.0218047223949904e-12,
+    "pass": true,
+    "valid_bitwise_equal": 18,
+    "valid_total": 18
+  },
+  "valid": [
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "89f9219a07d9ab47f0953c6ff72c6668c04109c5a97dd30fc86a8fe7f76ff67c",
+      "path": "apply",
+      "reference_sha256": "89f9219a07d9ab47f0953c6ff72c6668c04109c5a97dd30fc86a8fe7f76ff67c"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "c0f629f861ca0390ece3c0b7d97098ca6366ec8b9ba2f9a4f22d0325c4b9cad9",
+      "path": "eager",
+      "reference_sha256": "c0f629f861ca0390ece3c0b7d97098ca6366ec8b9ba2f9a4f22d0325c4b9cad9"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "92e3980c20b09ed7b90db844a6d9abd30a4314d9d7031bca6d0b4853c71c67fa",
+      "path": "gemm",
+      "reference_sha256": "92e3980c20b09ed7b90db844a6d9abd30a4314d9d7031bca6d0b4853c71c67fa"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "3f32191823ba0749f1da2fc7f01a1a9463fe45bad6b3c14bfb463bd59638846d",
+      "path": "apply",
+      "reference_sha256": "3f32191823ba0749f1da2fc7f01a1a9463fe45bad6b3c14bfb463bd59638846d"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "09ea0dcd90c6347db9258a456ad9c36729a3fce699d852d1020d7268c53d22f9",
+      "path": "eager",
+      "reference_sha256": "09ea0dcd90c6347db9258a456ad9c36729a3fce699d852d1020d7268c53d22f9"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "32016e3f2037891f80cbdb397fa554eaa2db627793c4aa210c9a6660b6604412",
+      "path": "gemm",
+      "reference_sha256": "32016e3f2037891f80cbdb397fa554eaa2db627793c4aa210c9a6660b6604412"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "f41662e2ab0b366b16de64acd201068e8951cde72f8bfd34083d5fdd3c21ff2f",
+      "path": "apply",
+      "reference_sha256": "f41662e2ab0b366b16de64acd201068e8951cde72f8bfd34083d5fdd3c21ff2f"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "f2b4d45355557ea9e6fbdb37dec001a24e75650289606826a5fddbfc1a671c9b",
+      "path": "eager",
+      "reference_sha256": "f2b4d45355557ea9e6fbdb37dec001a24e75650289606826a5fddbfc1a671c9b"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "a16cf20c3c75f6802686dc987af055f871d5fb74e22b4b0751b88da0c3a66b5a",
+      "path": "gemm",
+      "reference_sha256": "a16cf20c3c75f6802686dc987af055f871d5fb74e22b4b0751b88da0c3a66b5a"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "d9a407ac71c52231efe713a8486a4dda2fad0e92897299f6900c8c01b6016812",
+      "path": "apply",
+      "reference_sha256": "d9a407ac71c52231efe713a8486a4dda2fad0e92897299f6900c8c01b6016812"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "d2c5fa0144cefb03de662b45385f9e31c1e6f127e796c8db7c66c8f96d0ad434",
+      "path": "eager",
+      "reference_sha256": "d2c5fa0144cefb03de662b45385f9e31c1e6f127e796c8db7c66c8f96d0ad434"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "fdaef8a3cfd788049a0ebeba31def17e1f02776e803361818ee8d4dbf1744b1b",
+      "path": "gemm",
+      "reference_sha256": "fdaef8a3cfd788049a0ebeba31def17e1f02776e803361818ee8d4dbf1744b1b"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "71f996389a479487c47460c015c848dd6b1a47c41f050fa00d249d711b3baf79",
+      "path": "apply",
+      "reference_sha256": "71f996389a479487c47460c015c848dd6b1a47c41f050fa00d249d711b3baf79"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "b47e20c466c1e99c5fd15765273ec731372058c3acb2a85e82e5e89558ccf01f",
+      "path": "eager",
+      "reference_sha256": "b47e20c466c1e99c5fd15765273ec731372058c3acb2a85e82e5e89558ccf01f"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "61e00a584a48c5a3aa337063078f407d349c1acf9a90330b9073aee5bf389ba5",
+      "path": "gemm",
+      "reference_sha256": "61e00a584a48c5a3aa337063078f407d349c1acf9a90330b9073aee5bf389ba5"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "bfbd1ac65228d2a87b75900651c08bf1d382fbc86512b498abb814f27d7a5c4a",
+      "path": "apply",
+      "reference_sha256": "bfbd1ac65228d2a87b75900651c08bf1d382fbc86512b498abb814f27d7a5c4a"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "29d81646bf01e8998073fc811acecb0c1246ea37774580a2b92923bd4e773615",
+      "path": "eager",
+      "reference_sha256": "29d81646bf01e8998073fc811acecb0c1246ea37774580a2b92923bd4e773615"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "1005720f5d07b15e3989c23758da347ee701265f7f10f68135afc913917213ff",
+      "path": "gemm",
+      "reference_sha256": "1005720f5d07b15e3989c23758da347ee701265f7f10f68135afc913917213ff"
+    }
+  ],
+  "verification_problems": []
+}
