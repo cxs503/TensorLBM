@@ -17,14 +17,98 @@ if TYPE_CHECKING:
 LINALG_MAX_BATCH = 16384
 
 
+def _eigvalsh3_pure_torch(matrix: torch.Tensor) -> torch.Tensor:
+    """Eigenvalues of batched symmetric 3×3 matrices without LAPACK.
+
+    Cyclic Jacobi rotations use only elementary tensor operations.  The fixed
+    sweep count avoids host synchronisation in the diagnostic path; twelve
+    sweeps are ample for a 3×3 symmetric system.
+    """
+    if matrix.shape[-2:] != (3, 3):
+        raise ValueError("pure-torch eigvalsh fallback requires 3×3 matrices")
+    scale = matrix.abs().amax(dim=(-2, -1), keepdim=True)
+    scale = scale.clamp_min(torch.finfo(matrix.dtype).tiny)
+    work = matrix / scale
+    for _ in range(12):
+        for p, q in ((0, 1), (0, 2), (1, 2)):
+            app = work[..., p, p]
+            aqq = work[..., q, q]
+            apq = work[..., p, q]
+            safe_apq = torch.where(apq == 0, torch.ones_like(apq), apq)
+            tau = (aqq - app) / (2.0 * safe_apq)
+            sign = torch.where(tau >= 0, torch.ones_like(tau), -torch.ones_like(tau))
+            tangent = sign / (torch.abs(tau) + torch.hypot(tau, torch.ones_like(tau)))
+            tangent = torch.where(apq == 0, torch.zeros_like(tangent), tangent)
+            cosine = 1.0 / torch.sqrt(1.0 + tangent * tangent)
+            sine = tangent * cosine
+
+            updated = work.clone()
+            updated[..., p, p] = app - tangent * apq
+            updated[..., q, q] = aqq + tangent * apq
+            updated[..., p, q] = 0.0
+            updated[..., q, p] = 0.0
+            for r in range(3):
+                if r == p or r == q:
+                    continue
+                arp = work[..., r, p]
+                arq = work[..., r, q]
+                updated[..., r, p] = cosine * arp - sine * arq
+                updated[..., p, r] = updated[..., r, p]
+                updated[..., r, q] = sine * arp + cosine * arq
+                updated[..., q, r] = updated[..., r, q]
+            work = updated
+    values = torch.sort(torch.diagonal(work, dim1=-2, dim2=-1), dim=-1).values
+    return values * scale.squeeze(-1)
+
+
+def _solve3_spd_pure_torch(matrix: torch.Tensor, rhs: torch.Tensor) -> torch.Tensor:
+    """Solve batched SPD 3×3 systems with a pure-torch Cholesky path."""
+    if matrix.shape[-2:] != (3, 3):
+        raise ValueError("pure-torch solve fallback requires 3×3 matrices")
+    squeeze_rhs = rhs.shape[-1] == 1
+    vector = rhs.squeeze(-1) if squeeze_rhs else rhs
+    if vector.shape != matrix.shape[:-1]:
+        raise ValueError("rhs shape must match the leading matrix dimensions")
+
+    l00 = torch.sqrt(matrix[..., 0, 0])
+    l10 = matrix[..., 1, 0] / l00
+    l20 = matrix[..., 2, 0] / l00
+    l11 = torch.sqrt(matrix[..., 1, 1] - l10 * l10)
+    l21 = (matrix[..., 2, 1] - l20 * l10) / l11
+    l22 = torch.sqrt(matrix[..., 2, 2] - l20 * l20 - l21 * l21)
+
+    y0 = vector[..., 0] / l00
+    y1 = (vector[..., 1] - l10 * y0) / l11
+    y2 = (vector[..., 2] - l20 * y0 - l21 * y1) / l22
+    x2 = y2 / l22
+    x1 = (y1 - l21 * x2) / l11
+    x0 = (y0 - l10 * x1 - l20 * x2) / l00
+    result = torch.stack((x0, x1, x2), dim=-1)
+    return result.unsqueeze(-1) if squeeze_rhs else result
+
+
+def _eigvalsh_impl(matrix: torch.Tensor) -> torch.Tensor:
+    try:
+        return torch.linalg.eigvalsh(matrix)
+    except (AttributeError, RuntimeError, NotImplementedError):
+        return _eigvalsh3_pure_torch(matrix)
+
+
+def _solve_impl(matrix: torch.Tensor, rhs: torch.Tensor) -> torch.Tensor:
+    try:
+        return torch.linalg.solve(matrix, rhs)
+    except (AttributeError, RuntimeError, NotImplementedError):
+        return _solve3_spd_pure_torch(matrix, rhs)
+
+
 def _eigvalsh_chunked(matrix: torch.Tensor) -> torch.Tensor:
     """``torch.linalg.eigvalsh`` in result-identical, batch-size-safe chunks."""
     rows = matrix.shape[0]
     if rows <= LINALG_MAX_BATCH:
-        return torch.linalg.eigvalsh(matrix)
+        return _eigvalsh_impl(matrix)
     return torch.cat(
         [
-            torch.linalg.eigvalsh(matrix[start : start + LINALG_MAX_BATCH])
+            _eigvalsh_impl(matrix[start : start + LINALG_MAX_BATCH])
             for start in range(0, rows, LINALG_MAX_BATCH)
         ]
     )
@@ -34,10 +118,10 @@ def _solve_chunked(matrix: torch.Tensor, rhs: torch.Tensor) -> torch.Tensor:
     """``torch.linalg.solve`` in result-identical, batch-size-safe chunks."""
     rows = matrix.shape[0]
     if rows <= LINALG_MAX_BATCH:
-        return torch.linalg.solve(matrix, rhs)
+        return _solve_impl(matrix, rhs)
     return torch.cat(
         [
-            torch.linalg.solve(
+            _solve_impl(
                 matrix[start : start + LINALG_MAX_BATCH],
                 rhs[start : start + LINALG_MAX_BATCH],
             )
