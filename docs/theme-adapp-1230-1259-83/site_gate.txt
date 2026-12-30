@@ -1,0 +1,5 @@
+site_gate scan_strict results (all must be []):
+tools/theme-adapp-1230-1259-83_ckpt_first_order_ad_fd.py -> []
+tests/test_theme-adapp-1230-1259-83_ckpt_first_order_ad_fd.py -> []
+docs/theme-adapp-1230-1259-83/report.md -> []
+docs/theme-adapp-1230-1259-83/results.json -> []
