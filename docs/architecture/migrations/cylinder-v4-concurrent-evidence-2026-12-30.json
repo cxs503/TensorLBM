@@ -1,0 +1,83 @@
+{
+  "source_main": "3dfda019c4a8f5cbd252b8e26a67d38acd348d60",
+  "origin_prs": [
+    4203,
+    4222
+  ],
+  "current_scientific_acceptance": "not_evaluated",
+  "scope": "Register the eight unchanged evidence files that caused the existing exact-ownership governance test to fail. Preserve all published paths and original claims.",
+  "entries": [
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1229-2316-99_node_class_type_audit.md",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "documentation",
+      "git_mode": "100644",
+      "git_blob": "6a1ed75050d4f6ba0cecc2f2f2bfd52e8082c077",
+      "size_bytes": 1326,
+      "sha256": "5fbf4ece6bb20578c65f373e94f51f5d90107a418526981d64bfe6c8d3c8aed2"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1229-2316-99_node_class_type_before.json",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "c8d7a5a9c88455242cb71389bd4517c236f08720",
+      "size_bytes": 16308,
+      "sha256": "c0da36c6d634c76cd2ba3ae14a2966d6bf52b0fece1cc2a6618ecf2ba3f5d219"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1229-2316-99_node_class_type_after.json",
+      "manifest": "benchmarks/theme_siteadapt_1229_2112_09_node_selection_history/benchmark_case.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "ea82d6e777d67ff82d9bb748fdaada599008c1a3",
+      "size_bytes": 14540,
+      "sha256": "bebc92f420e922546f9976acb61df5e4cc07d0a9af6665fe49e4aa9a43371a8a"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1230_0009_37/periodic_ad_probe.json",
+      "manifest": "benchmarks/periodic_distributed_ad_probe_history/benchmark_case.json",
+      "role": "results",
+      "git_mode": "100644",
+      "git_blob": "888a7e8d25fae9d8afbef1b51e4b12dbf5e0b044",
+      "size_bytes": 1765,
+      "sha256": "179601a052535e172bfe53524c8e5b0502b24f1addd13a81d273345ff2e1263e"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1230_0009_37/checks.json",
+      "manifest": "benchmarks/periodic_distributed_ad_probe_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "f9f09d046b9ecd038456f79fef4b7fd86fe8c15a",
+      "size_bytes": 1484,
+      "sha256": "6c605ec6507738012d9a24ef7e9df524f0d461db9a44911500b4bac317eb7d21"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1230_0009_37/probe_stdout.txt",
+      "manifest": "benchmarks/periodic_distributed_ad_probe_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "2c205601b358b79737a3c0f40968df8a482dc6d1",
+      "size_bytes": 1047,
+      "sha256": "30a8a985a2c55a4be3138a5c0a4f4cf9b239320aac5088420c9b4262c34de419"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1230_0009_37/probe_stderr.txt",
+      "manifest": "benchmarks/periodic_distributed_ad_probe_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1230_0009_37/pytest.txt",
+      "manifest": "benchmarks/periodic_distributed_ad_probe_history/benchmark_case.json",
+      "role": "evidence",
+      "git_mode": "100644",
+      "git_blob": "e00022715bfa00359095acd04d7dee570cf36e40",
+      "size_bytes": 453,
+      "sha256": "c544e2a7d6d571d0993432b76e10ff3cc3daf4a38a091799e0aab02aa789fab0"
+    }
+  ]
+}

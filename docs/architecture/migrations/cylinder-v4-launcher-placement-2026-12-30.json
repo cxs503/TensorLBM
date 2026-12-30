@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "base_main": "3dfda019c4a8f5cbd252b8e26a67d38acd348d60",
+  "base_main_tree": "61e23e081bd7f3b9ec81e40db87bf4dff139f772",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 98,
+  "scripts_tracked_files_after": 95,
+  "entries": [
+    {
+      "old_path": "scripts/run_cylinder_v4_domain_width.sh",
+      "new_path": "benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v4_domain_width.sh",
+      "mode": "100755",
+      "original_git_blob": "1896940846b58e2ab08a8eb02188610b4a582a38",
+      "original_bytes": 2722,
+      "original_sha256": "85b23da919d9e9bd3125c764bfd11062d2ecfc95e50a05817631a77243d8f5b3",
+      "candidate_git_blob": "1edf75afd42b849910e367d68c19a857ac2b0631",
+      "candidate_sha256": "a29ade1010d41a63bd606706ba3ac6007c255890041a5cb7bae3084349071ca2",
+      "dependencies": [
+        "Bash",
+        "CUDA-enabled PyTorch",
+        "examples/cylinder_bfl_cv_validate.py",
+        "Optional matching continuation checkpoint"
+      ],
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3dfda019c4a8f5cbd252b8e26a67d38acd348d60/scripts/run_cylinder_v4_domain_width.sh",
+      "compatibility_command": "bash benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v4_domain_width.sh W20|W30|W40 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]"
+    },
+    {
+      "old_path": "scripts/run_cylinder_v4_equivalent_level.sh",
+      "new_path": "benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v4_equivalent_level.sh",
+      "mode": "100755",
+      "original_git_blob": "e2b1acaff84e5e24f56b329de3fc67ed33f81eae",
+      "original_bytes": 3466,
+      "original_sha256": "016fff962dee878b5a6ef43199fd04971895127ae7c8ed77f738b7636a4773c6",
+      "candidate_git_blob": "2de3f4bf3750bf3fd3ba809536e39f661c21c149",
+      "candidate_sha256": "d69ce7cdb42b5f8c6aae98fa8234b3c993b71cc97beb8cfcca6d58445b7be079",
+      "dependencies": [
+        "Bash",
+        "CUDA-enabled PyTorch",
+        "examples/cylinder_bfl_cv_validate.py",
+        "Optional matching result checkpoint"
+      ],
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3dfda019c4a8f5cbd252b8e26a67d38acd348d60/scripts/run_cylinder_v4_equivalent_level.sh",
+      "compatibility_command": "bash benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v4_equivalent_level.sh R9|R12|R15|R18 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]"
+    },
+    {
+      "old_path": "scripts/run_cylinder_v4_r18_convergence_assess.sh",
+      "new_path": "benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v4_r18_convergence_assess.sh",
+      "mode": "100755",
+      "original_git_blob": "65cd8e793f4d1b3fef25e7674c6149b42d6e822d",
+      "original_bytes": 1399,
+      "original_sha256": "89f9beb71786d40264377a30df848cd938100a5f559792584ec78e05aa8945f0",
+      "candidate_git_blob": "a1f2059b98e9ba68d6fe3d07c17fef71be2d6b28",
+      "candidate_sha256": "50c26505b94dafe3090b059681f21110f49e9dc72061eafe1437e74575450ce1",
+      "dependencies": [
+        "Bash",
+        "Python 3",
+        "examples/cylinder_grid_convergence_assess.py",
+        "Original matching V4 R9/54000, R12/72000, R15/90000 and R18/108000 JSON results"
+      ],
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3dfda019c4a8f5cbd252b8e26a67d38acd348d60/scripts/run_cylinder_v4_r18_convergence_assess.sh",
+      "compatibility_command": "bash benchmarks/cylinder_drag_geometry_history/tools/run_cylinder_v4_r18_convergence_assess.sh RESULT_DIR [WAIT_FOR_PID]"
+    }
+  ],
+  "updated_consumers": [
+    "benchmarks/cylinder_drag_geometry_history/benchmark_case.json",
+    "benchmarks/cylinder_drag_geometry_history/README.md",
+    "tests/test_validation_campaign_launchers.py"
+  ],
+  "compatibility_scope": "Repository-relative sources, existing launcher arguments, working-directory resolution, and existing evidence links. Historical inventories refer to the source revision recorded for each original path.",
+  "scientific_acceptance": "not_evaluated",
+  "compatibility_checks": {
+    "bash_syntax": "Passed for all three moved files",
+    "real_interpreter_preflights": "Passed all 14 existing launcher import preflights and the seven V4 combinations invoked from outside the repository",
+    "assessor_missing_input": "Real invocation refused an absent R9 member with exit 2 and did not write a result",
+    "registry_and_links": "Verified one case owner per relocated launcher, original SHA-256 values and all added documentation links",
+    "limitations": "The original four member JSON files are absent from tracked main. The full assessment and CUDA campaigns were not run."
+  }
+}
