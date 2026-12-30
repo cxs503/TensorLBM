@@ -1,0 +1,119 @@
+{
+  "schema": "suboff-accuracy-x192-verification/v1",
+  "generated_at": "2026-12-30T13:06:15.504778+00:00",
+  "hardware": "generic CPU runner",
+  "commands": {
+    "py_compile": {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x192_x184_report_audit.py tools/suboff_accuracy/x192_test_x184_report_audit.py",
+      "exit_code": 0,
+      "wall_s": 0.056,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "x192_check": {
+      "command": "python3 tools/suboff_accuracy/x192_x184_report_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 8.311,
+      "stdout_tail": "{\"mode\": \"check\", \"pass\": true, \"errors\": [], \"summary\": {\"n_mutations\": 12, \"old_false_accepts\": 12, \"strict_rejects\": 12, \"n_legal_controls\": 4, \"legal_accepts\": 4, \"replay_max_absolute_difference\": 0.0, \"verdict\": \"X184_REPORT_GATE_FAIL_OPEN_CONFIRMED\"}}\n",
+      "stderr_tail": ""
+    },
+    "x192_pytest": {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x192_test_x184_report_audit.py",
+      "exit_code": 0,
+      "wall_s": 17.69,
+      "stdout_tail": "...................................                                      [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n35 passed, 1 warning in 15.32s\n",
+      "stderr_tail": ""
+    },
+    "x184_pytest": {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x184_test_x114_evidence_audit.py",
+      "exit_code": 0,
+      "wall_s": 9.25,
+      "stdout_tail": ".........................................                                [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n41 passed, 1 warning in 7.21s\n",
+      "stderr_tail": ""
+    },
+    "x184_check": {
+      "command": "python3 tools/suboff_accuracy/x184_x114_evidence_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 8.822,
+      "stdout_tail": "{\"mode\": \"check\", \"pass\": true, \"summary\": {\"n_mutations\": 16, \"old_false_accepts\": 12, \"old_expected_pattern_matched\": true, \"strict_rejects\": 16, \"n_legal_controls\": 4, \"legal_accepts\": 4, \"max_independent_error\": 1.4823838978506815e-16, \"verdict\": \"X114_GATE_FAIL_OPEN_CONFIRMED\"}}\n",
+      "stderr_tail": ""
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "wall_s": 0.035,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x192_x184_report_audit.py": {
+      "exit_code": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "tools/suboff_accuracy/x192_test_x184_report_audit.py": {
+      "exit_code": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/suboff_accuracy/X192_prereg.json": {
+      "exit_code": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/suboff_accuracy/X192_old_gate_cli_replay.json": {
+      "exit_code": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/suboff_accuracy/X192_x184_report_audit.json": {
+      "exit_code": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/suboff_accuracy/X192_x184_report_audit.md": {
+      "exit_code": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/suboff_accuracy/X192_verification.json": {
+      "exit_code": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/suboff_accuracy/X192_report_receipt.json": {
+      "exit_code": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    }
+  },
+  "old_gate_cli_replay": {
+    "n_mutations": 12,
+    "accepted": 12,
+    "rejected": 0
+  },
+  "summary": {
+    "x192_check_pass": true,
+    "x192_pytest_passed": 35,
+    "x192_pytest_failed": 0,
+    "x192_pytest_skipped": 0,
+    "x184_pytest_passed": 41,
+    "x184_pytest_failed": 0,
+    "x184_pytest_skipped": 0,
+    "x184_check_pass": true,
+    "old_gate_cli_accepted": 12,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "all_site_gate_empty": true,
+    "status": "pending_independent_review",
+    "report_published": true
+  },
+  "report_receipt": {
+    "report_id": 40307,
+    "status": "published",
+    "readback_title_matches": true,
+    "readback_mission_matches": true
+  }
+}
