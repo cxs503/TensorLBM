@@ -1,0 +1,19 @@
+[
+  {
+    "diameter": 10,
+    "source_start_step": 6000,
+    "source_checkpoint_sha256": "0c64a5681f3287b39803a243a7bd3d8e11f990cf6cca095dfe1fac6593330d16",
+    "source_bfl_blob": "fa96caa8f9efea2d1cc8f788608f8e88e536a76c",
+    "end_step": 6040,
+    "elapsed_s": {
+      "dense": 4.198028411999985,
+      "sparse_stationary": 3.5889522199940984
+    },
+    "exact": {
+      "populations": true,
+      "drag_force_history": true,
+      "bfl_drag_history": true,
+      "lift_force_history": true
+    }
+  }
+]

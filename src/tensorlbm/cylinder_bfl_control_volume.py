@@ -9,6 +9,7 @@ from pathlib import Path
 
 import torch
 
+from .bfl_common import bfl_boundary_link_indices, bfl_bounce_back_sparse, bfl_force_ledger_sparse
 from .bfl_d3q19 import bouzidi_bounce_back_d3q19, compute_q_cylinder_d3q19
 from .boundaries3d import far_field_bc_3d
 from .checkpoint_io import atomic_torch_save
@@ -16,6 +17,7 @@ from .chunked_collision import (
     NaturalKBCCollisionExecutor,
     collide_in_z_chunks,
 )
+from .cylinder_contract import BFL_MOVING_WALL_CORRECTION
 from .control_volume_force import box_control_volume, observe_control_volume_force
 from .cuda_memory_budget import require_cuda_memory_budget
 from .cumulant import collide_cumulant_d3q19
@@ -68,6 +70,7 @@ class CylinderBFLControlVolumeConfig:
     collision_chunk_cells: int = 0
     compile_natural_kbc: bool = False
     device: str = "cpu"
+    bfl_backend: str = "dense"
 
     @property
     def nu(self) -> float:
@@ -118,6 +121,8 @@ class CylinderBFLControlVolumeConfig:
             "planar_cumulant_d2q9",
         }:
             raise ValueError("unknown collision_model")
+        if self.bfl_backend not in {"dense", "sparse_stationary"}:
+            raise ValueError("unknown bfl_backend")
         if self.collision_chunk_cells < 0:
             raise ValueError("collision_chunk_cells must be non-negative")
         if self.compile_natural_kbc and self.collision_model != "natural_kbc_d3q19":
@@ -214,6 +219,11 @@ def run_cylinder_bfl_control_volume(
         config.radius,
         device,
     )
+    # The cylinder is interior in x/y and periodic in z; only z may wrap.
+    sparse_links = (
+        bfl_boundary_link_indices(bfl_mask, bfl_q, lattice="D3Q19", allow_wrap=True)
+        if config.bfl_backend == "sparse_stationary" else None
+    )
     rho = torch.ones(shape, device=device)
     ux = torch.full_like(rho, config.lattice_speed)
     zero = torch.zeros_like(rho)
@@ -249,6 +259,8 @@ def run_cylinder_bfl_control_volume(
         "schema_version": 4,
         "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
         "bfl_population_reconstruction": ("post_collision_outgoing_and_upstream_v2"),
+        "bfl_moving_wall_correction": BFL_MOVING_WALL_CORRECTION,
+        "bfl_backend": config.bfl_backend,
         "shape_zyx": list(shape),
         "radius": config.radius,
         "center_x_fraction": config.center_x_fraction,
@@ -277,13 +289,33 @@ def run_cylinder_bfl_control_volume(
             source_configuration.setdefault("compile_natural_kbc", False)
         if source_configuration != checkpoint_signature:
             raise ValueError("checkpoint configuration does not match cylinder run")
-        f = state["populations"].to(device=device)
-        start_step = int(state["step"])
-        forces = state["drag_force_history"].tolist()
-        bfl_forces = state["bfl_drag_history"].tolist()
-        lift_forces = state["lift_force_history"].tolist()
-        if start_step >= config.steps:
-            raise ValueError("checkpoint already reached or exceeded requested steps")
+        if state.get("schema") != "tensorlbm-cylinder-checkpoint-v4":
+            raise ValueError("checkpoint schema does not match cylinder run")
+        start_step = state.get("step")
+        if type(start_step) is not int or not 0 < start_step < config.steps:
+            raise ValueError("checkpoint step must be positive and below requested steps")
+        saved = state.get("populations")
+        if (
+            not isinstance(saved, torch.Tensor)
+            or saved.shape != f.shape
+            or saved.dtype != f.dtype
+            or not bool(torch.isfinite(saved).all())
+        ):
+            raise ValueError("checkpoint populations must match shape/dtype and be finite")
+        expected_samples = max(0, start_step - config.warmup_steps)
+        histories = []
+        for name in ("drag_force_history", "bfl_drag_history", "lift_force_history"):
+            history = state.get(name)
+            if (
+                not isinstance(history, torch.Tensor)
+                or history.shape != (expected_samples,)
+                or history.dtype != torch.float64
+                or not bool(torch.isfinite(history).all())
+            ):
+                raise ValueError(f"checkpoint {name} must contain {expected_samples} finite FP64 samples")
+            histories.append(history.tolist())
+        f = saved.to(device=device)
+        forces, bfl_forces, lift_forces = histories
 
     def save_checkpoint(step: int) -> None:
         if checkpoint is None:
@@ -340,21 +372,29 @@ def run_cylinder_bfl_control_volume(
             )
         post = torch.where(solid_q, old, collided)
         f = apply_outer(stream3d(post))
-        rho_post, ux_post, uy_post, uz_post = macroscopic3d(post)
         activation = _ramp(step, config.ramp_steps)
-        f, bfl_force = bouzidi_bounce_back_d3q19(
-            f,
-            post,
-            bfl_mask,
-            bfl_q,
-            wall_velocity=(
-                (1.0 - activation) * ux_post,
-                (1.0 - activation) * uy_post,
-                (1.0 - activation) * uz_post,
-            ),
-            wall_density=rho_post,
-            return_force=True,
-        )
+        if sparse_links is not None and activation == 1.0:
+            # The moving-wall correction is exactly zero after activation.
+            # Reuse the existing sparse kernels, including the independent
+            # original momentum-exchange ledger and summation order.
+            f, post = f.contiguous(), post.contiguous()
+            bfl_force, _ = bfl_force_ledger_sparse(f, post, sparse_links)
+            f = bfl_bounce_back_sparse(f, post, sparse_links)
+        else:
+            rho_post, ux_post, uy_post, uz_post = macroscopic3d(post)
+            f, bfl_force = bouzidi_bounce_back_d3q19(
+                f,
+                post,
+                bfl_mask,
+                bfl_q,
+                wall_velocity=(
+                    (1.0 - activation) * ux_post,
+                    (1.0 - activation) * uy_post,
+                    (1.0 - activation) * uz_post,
+                ),
+                wall_density=rho_post,
+                return_force=True,
+            )
         f = apply_equilibrium_difference_sponge(
             f,
             sigma,

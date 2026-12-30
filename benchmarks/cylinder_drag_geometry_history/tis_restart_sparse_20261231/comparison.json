@@ -1,0 +1,54 @@
+[
+  {
+    "diameter": 10,
+    "steps": 100,
+    "exact": {
+      "populations": true,
+      "drag_force_history": true,
+      "bfl_drag_history": true,
+      "lift_force_history": true
+    },
+    "dense_elapsed_s": 11.455976349003322,
+    "sparse_elapsed_s": 9.58781669200107,
+    "tensor_sha256": {
+      "dense": {
+        "populations": "b1b941ba9653926c3da32ce6a6315933e500ece44733ac07396573975587d27b",
+        "drag_force_history": "f9a2f8d2a6bf2a412b7e1f54f156d66712527804bcf2a6203b97c50531217914",
+        "bfl_drag_history": "9281d761e8b4545f37e91d7577d80b87fd8eae8f170c6a6ef6c2878d37da4780",
+        "lift_force_history": "9b1cbe2cefbbef4af432d16fcd5394eb2562d892e17609809c9ffe405f68b015"
+      },
+      "sparse_stationary": {
+        "populations": "b1b941ba9653926c3da32ce6a6315933e500ece44733ac07396573975587d27b",
+        "drag_force_history": "f9a2f8d2a6bf2a412b7e1f54f156d66712527804bcf2a6203b97c50531217914",
+        "bfl_drag_history": "9281d761e8b4545f37e91d7577d80b87fd8eae8f170c6a6ef6c2878d37da4780",
+        "lift_force_history": "9b1cbe2cefbbef4af432d16fcd5394eb2562d892e17609809c9ffe405f68b015"
+      }
+    }
+  },
+  {
+    "diameter": 12,
+    "steps": 100,
+    "exact": {
+      "populations": true,
+      "drag_force_history": true,
+      "bfl_drag_history": true,
+      "lift_force_history": true
+    },
+    "dense_elapsed_s": 16.062757090003288,
+    "sparse_elapsed_s": 11.10700183800509,
+    "tensor_sha256": {
+      "dense": {
+        "populations": "c9d166f4a200e2366184adb454cc9175b57e05ff79eb3be6b0697799209fcafa",
+        "drag_force_history": "e94d8ed71ab0a40a84b3ec4e08ca5b64fbb4f944d8d8383de5b1d5452f6d3c61",
+        "bfl_drag_history": "36a5a72bfc6d33609ab332ab7f8fe77004b1f7db451baf326cbd8813c88b5f79",
+        "lift_force_history": "4e1ea55093e7b777df37001f65d100f65ff5a66989aa7c4c0c7a6efd84614bd6"
+      },
+      "sparse_stationary": {
+        "populations": "c9d166f4a200e2366184adb454cc9175b57e05ff79eb3be6b0697799209fcafa",
+        "drag_force_history": "e94d8ed71ab0a40a84b3ec4e08ca5b64fbb4f944d8d8383de5b1d5452f6d3c61",
+        "bfl_drag_history": "36a5a72bfc6d33609ab332ab7f8fe77004b1f7db451baf326cbd8813c88b5f79",
+        "lift_force_history": "4e1ea55093e7b777df37001f65d100f65ff5a66989aa7c4c0c7a6efd84614bd6"
+      }
+    }
+  }
+]
