@@ -1,0 +1,161 @@
+{
+  "artifact_sha256": {
+    "docs/suboff_accuracy/X118_normalization_fix.json": "11ba904f8c087738b13be1283051bfe8b05c3ad35dfefb02898800d52bbc964c",
+    "docs/suboff_accuracy/X118_normalization_fix.md": "a73bcbf315fc9bde5b25b3823d89ac4ee66e991fc4504ebe222dffabef36035c",
+    "docs/suboff_accuracy/X118_prereg.json": "c5a070527ef31721b6f4100184cc40a19a2f533f26a8ccf627c2e0f8067112f4",
+    "docs/suboff_accuracy/X118_review.md": "541fc6d44a0cf73f9c80ab344c5b9869d5dbe46b7a089be2f2eb1f72eb358776",
+    "tools/suboff_accuracy/x118_test_x10_normalization_fix.py": "638c9153768532088b273441ec76106a8167bf971b51821d828bf452ed7feb7f",
+    "tools/suboff_accuracy/x118_x10_normalization_fix.py": "13b85d6e83d8df50863cf7dd4b2e8d4036a32f960978644f7b55d9000f00c698"
+  },
+  "base_commit": "433f7fef32bbf6a6c86d2321fbbb3edf9f443295",
+  "checks_not_run": [
+    "full repository test suite",
+    "remote production run",
+    "physical C_T accuracy against the experimental anchor",
+    "grid/time convergence study",
+    "independent external review"
+  ],
+  "commands": [
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x118_x10_normalization_fix.py tools/suboff_accuracy/x118_test_x10_normalization_fix.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x118_x10_normalization_fix.py --selftest",
+      "exit_code": 0,
+      "result": {
+        "api_passed": 24,
+        "api_total": 24,
+        "invalid_rejected": 18,
+        "invalid_total": 18
+      }
+    },
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x118_x10_normalization_fix.py --run",
+      "exit_code": 0,
+      "result": {
+        "all_valid_ct_claims_false": true,
+        "max_api_rel_error": 2.906557081673859e-16,
+        "n_api_cases": 24,
+        "n_api_passed": 24,
+        "n_invalid_cases": 18,
+        "n_invalid_rejected": 18,
+        "n_micro_runs": 2,
+        "n_not_stationary": 2,
+        "n_stationary": 0
+      }
+    },
+    {
+      "attempt": 1,
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x118_test_x10_normalization_fix.py",
+      "exit_code": 1,
+      "note": "Initial tail-mean test compared full-precision summary to seven-digit force-file values; remediated by replaying the file-tail mean.",
+      "result": {
+        "failed": 1,
+        "passed": 70,
+        "skipped": 0
+      }
+    },
+    {
+      "attempt": 2,
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x118_test_x10_normalization_fix.py",
+      "exit_code": 0,
+      "result": {
+        "failed": 0,
+        "passed": 77,
+        "skipped": 0,
+        "wall_s": 0.35,
+        "warnings": 1
+      }
+    },
+    {
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x10_reynolds_staircase_test.py",
+      "exit_code": 0,
+      "result": {
+        "failed": 0,
+        "passed": 17,
+        "skipped": 0,
+        "wall_s": 89.45,
+        "warnings": 1
+      }
+    },
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x118_x10_normalization_fix.py --check",
+      "exit_code": 0,
+      "result": {
+        "errors": [],
+        "ok": true,
+        "summary": {
+          "all_valid_ct_claims_false": true,
+          "max_api_rel_error": 2.906557081673859e-16,
+          "n_api_cases": 24,
+          "n_api_passed": 24,
+          "n_invalid_cases": 18,
+          "n_invalid_rejected": 18,
+          "n_micro_runs": 2,
+          "n_not_stationary": 2,
+          "n_stationary": 0
+        }
+      }
+    }
+  ],
+  "disposition": "REQUEST CHANGES before X10 is used as a C_T evidence generator; X118 ready for independent review.",
+  "generated_at": "2026-12-29T23:35:22.869515+00:00",
+  "independence_limitation": "Same-executor implementation and self-review; no second model or external reviewer has reproduced the bundle.",
+  "quantitative_summary": {
+    "all_valid_ct_claims_false": true,
+    "max_api_rel_error": 2.906557081673859e-16,
+    "n_api_cases": 24,
+    "n_api_passed": 24,
+    "n_invalid_cases": 18,
+    "n_invalid_rejected": 18,
+    "n_micro_runs": 2,
+    "n_not_stationary": 2,
+    "n_stationary": 0
+  },
+  "resource_account": {
+    "gpu_jobs": 0,
+    "local_micro_runs": [
+      {
+        "L": 40.0,
+        "ms_per_step": 205.587,
+        "run_id": "L40_Re1e3",
+        "steps": 30,
+        "wall_s": 13.7
+      },
+      {
+        "L": 60.0,
+        "ms_per_step": 820.237,
+        "run_id": "L60_Re1e3",
+        "steps": 30,
+        "wall_s": 37.8
+      }
+    ],
+    "local_micro_solver_wall_s": 51.5,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0
+  },
+  "schema": "suboff-accuracy-x118-verification/v1",
+  "site_scan": {
+    "command": "site_gate.scan_strict(file_text)",
+    "expected": "[]",
+    "files": [
+      "tools/suboff_accuracy/x118_x10_normalization_fix.py",
+      "tools/suboff_accuracy/x118_test_x10_normalization_fix.py",
+      "docs/suboff_accuracy/X118_prereg.json",
+      "docs/suboff_accuracy/X118_normalization_fix.json",
+      "docs/suboff_accuracy/X118_normalization_fix.md",
+      "docs/suboff_accuracy/X118_review.md"
+    ],
+    "results": {
+      "docs/suboff_accuracy/X118_normalization_fix.json": "[]",
+      "docs/suboff_accuracy/X118_normalization_fix.md": "[]",
+      "docs/suboff_accuracy/X118_prereg.json": "[]",
+      "docs/suboff_accuracy/X118_review.md": "[]",
+      "tools/suboff_accuracy/x118_test_x10_normalization_fix.py": "[]",
+      "tools/suboff_accuracy/x118_x10_normalization_fix.py": "[]"
+    },
+    "status": "PASS"
+  }
+}
