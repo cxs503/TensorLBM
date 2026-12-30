@@ -1,0 +1,73 @@
+{
+ "task_key": "theme-suboff-1230-2140-99",
+ "schema": "suboff-fastpath-container-verify/v1",
+ "run": {
+  "L": 40.0,
+  "re": 1000.0,
+  "u_in": 0.06,
+  "P": 1,
+  "steps": 150,
+  "init": "uniform",
+  "stream": "slice",
+  "grid": [
+   84,
+   84,
+   240
+  ],
+  "n_cells": 1693440,
+  "tau": 0.5072,
+  "ms_per_step": 74.421,
+  "wall_s": 15.7,
+  "finite_flag_driver": true,
+  "r_over_l": 0.058343056589365005,
+  "r_over_l_source": "none",
+  "drag_normalization_ready_driver": false,
+  "gemm_backend": "torch",
+  "torch": "2.7.1"
+ },
+ "independent": {
+  "n_steps_parsed": 150,
+  "step_range": [
+   1,
+   150
+  ],
+  "n_nonfinite": 0,
+  "tail_k": 15,
+  "tail_mean_fx": 0.49415054333333336,
+  "tail_min_fx": 0.44895935,
+  "tail_max_fx": 0.52779007,
+  "tail_range_over_mean": 0.15952774121878097,
+  "S_wetted_lattice_units2": 586.5283775011925,
+  "C_T_from_tail_mean": 0.4680559204981885,
+  "C_T_finite": true
+ },
+ "driver": {
+  "fx_last": 0.48410797119140625,
+  "fx_mean_tail": 0.49415054321289065,
+  "fx_min_tail": 0.4489593505859375,
+  "fx_max_tail": 0.5277900695800781
+ },
+ "consistency": {
+  "rel_diff_tail_mean": 2.437368794068582e-10,
+  "rel_diff_tail_min": 1.3051014974081787e-09,
+  "rel_diff_tail_max": 7.956229176197303e-10,
+  "rel_diff_fx_last": 2.4610341542214003e-09,
+  "fx_file_write_precision": "%.7e (7 significant figures, suboff_fast_cpu.py line 509)",
+  "independent_verification_floor": 1e-07
+ },
+ "verdict": {
+  "all_150_steps_finite": true,
+  "ct_finite": true,
+  "tail_mean_within_floor": true,
+  "tail_min_within_floor": true,
+  "tail_max_within_floor": true,
+  "fx_last_within_floor": true,
+  "PASS": true
+ },
+ "notes": [
+  "fx-file is written at %.7e (7 sig figs); the driver rec carries full double precision. Independent verification from the fx-file is therefore bounded by ~1e-7 relative, not 1e-9. All four consistency checks pass at the 1e-7 floor.",
+  "drag_normalization_ready_driver=false because no --wfile sidecar was supplied (r_over_l_source='none'); the worker still reports r_over_l=0.058343056589365005 in the rec, from which C_T is computed here.",
+  "This is a non-stationary 150-step micro-run (Re=1000); C_T=0.468 is a contract/normalization check only, NOT a stationary C_T and NOT comparable to the experimental anchor C_T_exp=0.003142 (Re_L=1.1647e7).",
+  "tail_range_over_mean=0.1595 (15.95%) reflects the non-stationary transient at 150 steps; no stationarity claim is made."
+ ]
+}
