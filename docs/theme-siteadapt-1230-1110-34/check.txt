@@ -1,0 +1,1 @@
+{"metrics": {"canonical_reports_accepted": 2, "mutations": 12, "old_false_accepts": 12, "strict_false_accepts": 0, "strict_rejections": 12}, "status": "PASS"}
