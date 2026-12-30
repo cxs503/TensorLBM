@@ -1,0 +1,18 @@
+{
+  "finished_utc": "2026-12-30T20:42:15.274558+00:00",
+  "git_status_note": "clean after the final delivery commit; verified separately with git status --porcelain",
+  "git_status_porcelain": "",
+  "remote_jobs": 0,
+  "schema": "tensorlbm.suboff-accuracy.challenge-verification/v1",
+  "site_gate_summary": "all six delivered text/JSON files scanned; every result was []",
+  "started_utc": "2026-12-30T20:32:17+00:00",
+  "tests": {
+    "command": "python3 -m pytest -q tools/suboff_accuracy/chh6_test_recompute.py tools/suboff_accuracy/test_x06_stationarity.py tools/suboff_accuracy/test_x06_stationarity_tool.py",
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 32,
+    "summary": "32 passed, 1 pre-existing pytest deprecation warning"
+  },
+  "tool_calls": "not instrumented; work was performed in batched inspection, recomputation, test, and reporting phases",
+  "wall_time_human": "0h 9m 58s"
+}
