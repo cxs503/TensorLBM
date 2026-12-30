@@ -1,0 +1,155 @@
+{
+  "lane": "X162",
+  "kind": "audit",
+  "target": "X149 self-verification and raw JSON evidence gate",
+  "hypothesis": "X149 verify_committed 只核对少量摘要布尔值与 Markdown token，未绑定自身 JSON 语义哈希、Markdown 全文或目标来源工件；24/24 预声明变异会被假接受。X162 严格门将拒绝 24/24 并接受 6/6 合法重排。",
+  "predicted_sign": "x149_verify_false_accepts=24；x162_strict_rejections=24；x162_legal_controls_accepted=6",
+  "predicted_magnitude": {
+    "mutations": 24,
+    "x149_false_accepts": 24,
+    "x162_rejections": 24,
+    "legal_controls": 6,
+    "legal_controls_accepted": 6
+  },
+  "distinguishing_experiment": "对已提交 X149 审计工件逐项应用 24 个单变量变异，调用 X149 verify_committed 与 X162 严格门；严格门以拒绝重复键/非有限数的 JSON 解析、规范化全工件哈希、Markdown 哈希和目标来源工件哈希绑定证据。",
+  "falsification_condition": [
+    "任一预声明变异被 X149 verify_committed 拒绝或崩溃",
+    "任一预声明变异被 X162 严格门接受",
+    "任一合法重排控件被 X162 严格门拒绝"
+  ],
+  "planned_runs": [
+    "x162_static_mutations_v1",
+    "x162_pytest_v1"
+  ],
+  "mutations": [
+    {
+      "id": "M01",
+      "mutation": "add an extra top-level key"
+    },
+    {
+      "id": "M02",
+      "mutation": "replace generated_at with an invalid timestamp"
+    },
+    {
+      "id": "M03",
+      "mutation": "change disposition to approve"
+    },
+    {
+      "id": "M04",
+      "mutation": "forge a finding statement"
+    },
+    {
+      "id": "M05",
+      "mutation": "forge a mutation description"
+    },
+    {
+      "id": "M06",
+      "mutation": "forge mutation reference errors"
+    },
+    {
+      "id": "M07",
+      "mutation": "add an extra mutation-record key"
+    },
+    {
+      "id": "M08",
+      "mutation": "forge a legal-control description"
+    },
+    {
+      "id": "M09",
+      "mutation": "rename a legal-control id"
+    },
+    {
+      "id": "M10",
+      "mutation": "add an extra scope key"
+    },
+    {
+      "id": "M11",
+      "mutation": "add an extra summary key"
+    },
+    {
+      "id": "M12",
+      "mutation": "add an extra baseline-checks key"
+    },
+    {
+      "id": "M13",
+      "mutation": "replace independence limitations"
+    },
+    {
+      "id": "M14",
+      "mutation": "empty checks_not_run"
+    },
+    {
+      "id": "M15",
+      "mutation": "replace overstated claims"
+    },
+    {
+      "id": "M16",
+      "mutation": "coerce n_mutations from int to float"
+    },
+    {
+      "id": "M17",
+      "mutation": "append a false physical-C_T claim to Markdown"
+    },
+    {
+      "id": "M18",
+      "mutation": "replace Markdown with required tokens plus false 0/24 text"
+    },
+    {
+      "id": "M19",
+      "mutation": "duplicate a top-level JSON key with the expected value last"
+    },
+    {
+      "id": "M20",
+      "mutation": "duplicate a nested JSON key with the expected value last"
+    },
+    {
+      "id": "M21",
+      "mutation": "insert NaN in an unchecked top-level field"
+    },
+    {
+      "id": "M22",
+      "mutation": "insert Infinity in an unchecked summary field"
+    },
+    {
+      "id": "M23",
+      "mutation": "alter the X148 audit Markdown in the target root"
+    },
+    {
+      "id": "M24",
+      "mutation": "alter the X144 baseline JSON in the target root"
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "L01",
+      "mutation": "unchanged payload"
+    },
+    {
+      "id": "L02",
+      "mutation": "reverse top-level JSON key order"
+    },
+    {
+      "id": "L03",
+      "mutation": "reverse mutation-record order"
+    },
+    {
+      "id": "L04",
+      "mutation": "reverse legal-control order"
+    },
+    {
+      "id": "L05",
+      "mutation": "reverse finding order"
+    },
+    {
+      "id": "L06",
+      "mutation": "reverse baseline-checks key order"
+    }
+  ],
+  "resource_plan": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  },
+  "created_at": "2026-12-30T08:12:28.680400+00:00"
+}

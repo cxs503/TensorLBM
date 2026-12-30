@@ -1,0 +1,408 @@
+{
+  "schema": "suboff-accuracy/x162/x149-self-verification-audit/v1",
+  "generated_at": "2026-12-30T08:13:41.272457+00:00",
+  "scope": {
+    "purpose": "adversarial audit of X149 self-verification and raw JSON evidence gate",
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "mutation_count": 24,
+    "legal_control_count": 6
+  },
+  "target_sha256": {
+    "x149_code": "8017210e941107412bb036f2b79b565579cdd861e4f379bd3472ba5e7eef90c6",
+    "x149_evidence_json": "39603440b152f6bdf8c7e08f3ac3574c28dda8a55809013aafb559cf92d8df9c",
+    "x149_evidence_markdown": "dd42d47969802552b24609e3359d48a2154d87e276b8ff00f8ea914a124ced3a"
+  },
+  "target_canonical_sha256": "a6d1e4e4abf3d429b316648713fc33bf6f8692393a5fbfb38db81b366a42520d",
+  "baseline_checks": {
+    "x149_verify_passed": true,
+    "x162_strict_passed": true
+  },
+  "mutations": [
+    {
+      "id": "M01",
+      "description": "add an extra top-level key",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M02",
+      "description": "replace generated_at with an invalid timestamp",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M03",
+      "description": "change disposition to approve",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M04",
+      "description": "forge a finding statement",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M05",
+      "description": "forge a mutation description",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M06",
+      "description": "forge mutation reference errors",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M07",
+      "description": "add an extra mutation-record key",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M08",
+      "description": "forge a legal-control description",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M09",
+      "description": "rename a legal-control id",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M10",
+      "description": "add an extra scope key",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M11",
+      "description": "add an extra summary key",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M12",
+      "description": "add an extra baseline-checks key",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M13",
+      "description": "replace independence limitations",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M14",
+      "description": "empty checks_not_run",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M15",
+      "description": "replace overstated claims",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M16",
+      "description": "coerce n_mutations from int to float",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M17",
+      "description": "append a false physical-C_T claim to Markdown",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_markdown_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M18",
+      "description": "replace Markdown with required tokens plus false 0/24 text",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "x149_markdown_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M19",
+      "description": "duplicate a top-level JSON key with the expected value last",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "json_parse:EvidenceError"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M20",
+      "description": "duplicate a nested JSON key with the expected value last",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "json_parse:EvidenceError"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M21",
+      "description": "insert NaN in an unchecked top-level field",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "json_parse:EvidenceError"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M22",
+      "description": "insert Infinity in an unchecked summary field",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "json_parse:EvidenceError"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M23",
+      "description": "alter the X148 audit Markdown in the target root",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "source_hash_mismatch:x149_code",
+        "source_hash_mismatch:x149_evidence_json",
+        "source_hash_mismatch:x149_evidence_markdown"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "M24",
+      "description": "alter the X144 baseline JSON in the target root",
+      "target_passed": true,
+      "target_error_type": null,
+      "strict_passed": false,
+      "strict_errors": [
+        "source_hash_mismatch:x149_code",
+        "source_hash_mismatch:x149_evidence_json",
+        "source_hash_mismatch:x149_evidence_markdown"
+      ],
+      "false_accept": true
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "L01",
+      "description": "unchanged payload",
+      "target_passed": true,
+      "strict_passed": true,
+      "accepted_by_strict": true
+    },
+    {
+      "id": "L02",
+      "description": "reverse top-level JSON key order",
+      "target_passed": true,
+      "strict_passed": true,
+      "accepted_by_strict": true
+    },
+    {
+      "id": "L03",
+      "description": "reverse mutation-record order",
+      "target_passed": false,
+      "strict_passed": true,
+      "accepted_by_strict": true
+    },
+    {
+      "id": "L04",
+      "description": "reverse legal-control order",
+      "target_passed": true,
+      "strict_passed": true,
+      "accepted_by_strict": true
+    },
+    {
+      "id": "L05",
+      "description": "reverse finding order",
+      "target_passed": true,
+      "strict_passed": true,
+      "accepted_by_strict": true
+    },
+    {
+      "id": "L06",
+      "description": "reverse baseline-checks key order",
+      "target_passed": true,
+      "strict_passed": true,
+      "accepted_by_strict": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "X162-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X149 verify_committed accepts forged narrative fields, extra keys, invalid timestamps, and summary type coercion because it checks only selected summary values and Markdown tokens.",
+      "evidence": [
+        "M01-M16"
+      ],
+      "remediation": "Bind the complete canonical JSON payload and exact Markdown; enforce strict field types and reject unknown keys."
+    },
+    {
+      "id": "X162-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X149 raw JSON loading accepts duplicate object keys and non-finite numbers, so ambiguous or non-standard evidence can pass --verify.",
+      "evidence": [
+        "M19-M22"
+      ],
+      "remediation": "Parse with duplicate-key rejection, parse_constant rejection, and finite-float validation before any semantic check."
+    },
+    {
+      "id": "X162-F3",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X149 verify_committed does not bind the reviewed X148 audit Markdown or X144 baseline JSON; altering either source artifact leaves --verify successful.",
+      "evidence": [
+        "M23-M24"
+      ],
+      "remediation": "Pin and rehash every reviewed source artifact and rerun the X149 reference checks inside the self-verification path."
+    },
+    {
+      "id": "X162-F4",
+      "severity": "medium",
+      "blocking": false,
+      "finding": "X149 verify_committed rejects a legal mutation-record reordering even though record order is not semantic.",
+      "evidence": [
+        "L03"
+      ],
+      "remediation": "Canonicalize known record lists by stable id before hashing while rejecting duplicate ids and unknown records."
+    }
+  ],
+  "summary": {
+    "n_mutations": 24,
+    "n_target_false_accepts": 24,
+    "n_target_crashes": 0,
+    "n_strict_rejections": 24,
+    "n_legal_controls": 6,
+    "n_legal_controls_accepted": 6,
+    "n_target_legal_false_rejections": 1,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "independence_limitations": [
+    "The audit was designed and executed in one session; no different-model or human review has been performed.",
+    "The 24 mutations are constructed counterexamples, not an estimate of natural corruption frequency.",
+    "The strict gate is version-pinned to the reviewed X149 artifact and is not a drop-in production validator."
+  ],
+  "checks_not_run": [
+    "solver execution or checkpoint resume",
+    "physical C_T accuracy, stationarity, or engineering acceptance",
+    "remote or accelerator execution",
+    "concurrency, permissions, rollback, and resource-exhaustion behavior",
+    "full repository test suite"
+  ],
+  "overstated_claims": [
+    "No physical resistance or engineering-acceptance claim is made.",
+    "The audit proves evidence-gate defects, not fabrication or physical inaccuracy of any simulated force.",
+    "Passing the X162 strict gate establishes fidelity to pinned artifacts only and remains pending independent review."
+  ],
+  "disposition": "REQUEST_CHANGES"
+}
