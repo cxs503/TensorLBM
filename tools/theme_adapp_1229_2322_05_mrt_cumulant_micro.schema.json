@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tensorlbm.invalid/schemas/theme-adapp-1229-2322-05-mrt-cumulant-micro.schema.json",
+  "title": "TensorLBM differentiable MRT/cumulant microbenchmark report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "kind", "created_utc", "git_sha", "config", "environment",
+    "summary", "workloads", "correctness", "regression"
+  ],
+  "properties": {
+    "schema_version": {"const": "tensorlbm.adapp.t13.mrt_cumulant_micro.v1"},
+    "kind": {"const": "differentiable_d3q19_collision_micro"},
+    "created_utc": {"type": "string", "minLength": 1},
+    "git_sha": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{40}$"}]},
+    "config": {"$ref": "#/$defs/config"},
+    "environment": {"$ref": "#/$defs/environment"},
+    "summary": {"$ref": "#/$defs/summary"},
+    "workloads": {
+      "type": "array", "minItems": 8, "maxItems": 8,
+      "items": {"$ref": "#/$defs/workload"}
+    },
+    "correctness": {
+      "type": "array", "minItems": 8, "maxItems": 8,
+      "items": {"$ref": "#/$defs/correctness"}
+    },
+    "regression": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/regression"}]}
+  },
+  "$defs": {
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "nonnegative": {"type": "number", "minimum": 0},
+    "timing": {
+      "type": "object", "additionalProperties": false,
+      "required": ["median_ms", "min_ms", "max_ms"],
+      "properties": {
+        "median_ms": {"$ref": "#/$defs/positive"},
+        "min_ms": {"$ref": "#/$defs/positive"},
+        "max_ms": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "samples": {
+      "type": "array", "minItems": 3,
+      "items": {"$ref": "#/$defs/positive"}
+    },
+    "config": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "grid", "repeats", "warmup", "seed", "threads", "dtype", "tau", "rate_values",
+        "fd_step", "fd_tolerance", "forward_tolerance", "negative_control_tolerance",
+        "max_duration_s", "max_regression_ratio"
+      ],
+      "properties": {
+        "grid": {"type": "integer", "minimum": 4},
+        "repeats": {"type": "integer", "minimum": 3},
+        "warmup": {"type": "integer", "minimum": 0},
+        "seed": {"type": "integer", "minimum": 0},
+        "threads": {"type": "integer", "minimum": 1},
+        "dtype": {"const": "float64"},
+        "tau": {"const": 0.9},
+        "rate_values": {
+          "type": "object", "additionalProperties": false, "required": ["mrt", "cumulant"],
+          "properties": {"mrt": {"const": 1.19}, "cumulant": {"const": 1.1}}
+        },
+        "fd_step": {"const": 1e-6},
+        "fd_tolerance": {"const": 1e-6},
+        "forward_tolerance": {"const": 1e-12},
+        "negative_control_tolerance": {"const": 1e-10},
+        "max_duration_s": {"$ref": "#/$defs/positive"},
+        "max_regression_ratio": {"type": "number", "exclusiveMinimum": 1}
+      }
+    },
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["machine_class", "device", "dtype", "torch", "python"],
+      "properties": {
+        "machine_class": {"enum": ["arm64", "x86-64", "other"]},
+        "device": {"const": "cpu"},
+        "dtype": {"const": "float64"},
+        "torch": {"type": "string", "minLength": 1},
+        "python": {"type": "string", "minLength": 1}
+      }
+    },
+    "workload_id": {
+      "enum": [
+        "eager_mrt_periodic", "eager_mrt_soft", "eager_cumulant_periodic", "eager_cumulant_soft",
+        "gemm_mrt_periodic", "gemm_mrt_soft", "gemm_cumulant_periodic", "gemm_cumulant_soft"
+      ]
+    },
+    "control": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": [
+            "control_workload_id", "forward_latency_ratio", "backward_latency_ratio",
+            "total_latency_ratio", "forward_speedup", "backward_speedup", "total_speedup"
+          ],
+          "properties": {
+            "control_workload_id": {"enum": ["eager_mrt_periodic", "eager_mrt_soft", "eager_cumulant_periodic", "eager_cumulant_soft"]},
+            "forward_latency_ratio": {"$ref": "#/$defs/positive"},
+            "backward_latency_ratio": {"$ref": "#/$defs/positive"},
+            "total_latency_ratio": {"$ref": "#/$defs/positive"},
+            "forward_speedup": {"$ref": "#/$defs/positive"},
+            "backward_speedup": {"$ref": "#/$defs/positive"},
+            "total_speedup": {"$ref": "#/$defs/positive"}
+          }
+        }
+      ]
+    },
+    "workload": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "workload_id", "implementation", "collision", "geometry", "rate_key", "cells",
+        "forward_ms", "backward_ms", "total_ms", "forward_mlups", "backward_mlups",
+        "total_mlups", "backward_forward_ratio", "samples_ms", "control"
+      ],
+      "properties": {
+        "workload_id": {"$ref": "#/$defs/workload_id"},
+        "implementation": {"enum": ["eager", "gemm"]},
+        "collision": {"enum": ["mrt", "cumulant"]},
+        "geometry": {"enum": ["periodic", "soft"]},
+        "rate_key": {"enum": ["s_e", "omega_even"]},
+        "cells": {"type": "integer", "minimum": 64},
+        "forward_ms": {"$ref": "#/$defs/timing"},
+        "backward_ms": {"$ref": "#/$defs/timing"},
+        "total_ms": {"$ref": "#/$defs/timing"},
+        "forward_mlups": {"$ref": "#/$defs/positive"},
+        "backward_mlups": {"$ref": "#/$defs/positive"},
+        "total_mlups": {"$ref": "#/$defs/positive"},
+        "backward_forward_ratio": {"$ref": "#/$defs/positive"},
+        "samples_ms": {
+          "type": "object", "additionalProperties": false,
+          "required": ["forward", "backward", "total"],
+          "properties": {
+            "forward": {"$ref": "#/$defs/samples"},
+            "backward": {"$ref": "#/$defs/samples"},
+            "total": {"$ref": "#/$defs/samples"}
+          }
+        },
+        "control": {"$ref": "#/$defs/control"}
+      }
+    },
+    "direction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["direction", "ad", "fd", "relative_error", "step", "tolerance", "pass"],
+      "properties": {
+        "direction": {"enum": ["tau", "rate", "weight"]},
+        "ad": {"type": "number"},
+        "fd": {"type": "number"},
+        "relative_error": {"$ref": "#/$defs/nonnegative"},
+        "step": {"const": 1e-6},
+        "tolerance": {"const": 1e-6},
+        "pass": {"type": "boolean"}
+      }
+    },
+    "correctness": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "workload_id", "reference_id", "rate_key", "forward_relative_max_error",
+        "forward_tolerance", "forward_pass", "negative_control_relative_difference",
+        "negative_control_tolerance", "negative_control_pass", "directions"
+      ],
+      "properties": {
+        "workload_id": {"$ref": "#/$defs/workload_id"},
+        "reference_id": {
+          "anyOf": [
+            {"type": "null"},
+            {"enum": ["eager_mrt_periodic", "eager_mrt_soft", "eager_cumulant_periodic", "eager_cumulant_soft"]}
+          ]
+        },
+        "rate_key": {"enum": ["s_e", "omega_even"]},
+        "forward_relative_max_error": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonnegative"}]},
+        "forward_tolerance": {"anyOf": [{"type": "null"}, {"const": 1e-12}]},
+        "forward_pass": {"anyOf": [{"type": "null"}, {"type": "boolean"}]},
+        "negative_control_relative_difference": {"$ref": "#/$defs/nonnegative"},
+        "negative_control_tolerance": {"const": 1e-10},
+        "negative_control_pass": {"type": "boolean"},
+        "directions": {
+          "type": "array", "minItems": 2, "maxItems": 3,
+          "items": {"$ref": "#/$defs/direction"}
+        }
+      }
+    },
+    "regression_row": {
+      "type": "object", "additionalProperties": false,
+      "required": ["workload_id", "phase", "baseline_median_ms", "candidate_median_ms", "ratio", "passed"],
+      "properties": {
+        "workload_id": {"$ref": "#/$defs/workload_id"},
+        "phase": {"enum": ["forward", "backward", "total"]},
+        "baseline_median_ms": {"$ref": "#/$defs/positive"},
+        "candidate_median_ms": {"$ref": "#/$defs/positive"},
+        "ratio": {"$ref": "#/$defs/positive"},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "regression": {
+      "type": "object", "additionalProperties": false,
+      "required": ["baseline_sha256", "max_allowed_ratio", "compatible", "reason", "passed", "rows"],
+      "properties": {
+        "baseline_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "max_allowed_ratio": {"type": "number", "exclusiveMinimum": 1},
+        "compatible": {"type": "boolean"},
+        "reason": {"anyOf": [{"type": "null"}, {"type": "string", "minLength": 1}]},
+        "passed": {"type": "boolean"},
+        "rows": {"type": "array", "items": {"$ref": "#/$defs/regression_row"}}
+      }
+    },
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "workload_count", "gemm_workload_count", "duration_s", "duration_within_budget",
+        "all_correctness_passed", "max_forward_relative_error",
+        "max_directional_fd_relative_error", "min_negative_control_relative_difference",
+        "all_gates_passed"
+      ],
+      "properties": {
+        "workload_count": {"const": 8},
+        "gemm_workload_count": {"const": 4},
+        "duration_s": {"$ref": "#/$defs/positive"},
+        "duration_within_budget": {"type": "boolean"},
+        "all_correctness_passed": {"type": "boolean"},
+        "max_forward_relative_error": {"$ref": "#/$defs/nonnegative"},
+        "max_directional_fd_relative_error": {"$ref": "#/$defs/nonnegative"},
+        "min_negative_control_relative_difference": {"$ref": "#/$defs/nonnegative"},
+        "all_gates_passed": {"type": "boolean"}
+      }
+    }
+  }
+}

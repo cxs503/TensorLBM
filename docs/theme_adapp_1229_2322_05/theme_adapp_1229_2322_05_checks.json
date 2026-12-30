@@ -1,0 +1,32 @@
+{
+  "schema_version": "tensorlbm.adapp.t13.mrt_cumulant_micro.v1",
+  "git_sha": "24b395fa37eb078a362605ab1b52ab53610d4334",
+  "benchmark": {
+    "workload_count": 8,
+    "gemm_workload_count": 4,
+    "duration_s": 1.1320529766380787,
+    "duration_within_budget": true,
+    "all_correctness_passed": true,
+    "max_forward_relative_error": 1.1244299187071152e-16,
+    "max_directional_fd_relative_error": 5.282836782833102e-08,
+    "min_negative_control_relative_difference": 0.0006429693214811229,
+    "all_gates_passed": true
+  },
+  "tests": {
+    "passed": 120,
+    "failed": 0,
+    "skipped": 0,
+    "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_adapp_1229_2322_05_mrt_cumulant_micro.py tests/test_theme_adapp_1229_1635_90_mrt_cumulant_ad.py tests/test_theme_adapp_1229_2133_20_ad_step_micro.py"
+  },
+  "schema_validation": "passed",
+  "strict_report_validation": "passed",
+  "site_gate": "all listed files returned []",
+  "remote_jobs": [],
+  "independent_review": "pending",
+  "baseline_regression": {
+    "rows": 24,
+    "compatible": true,
+    "passed": true,
+    "worst_ratio": 1.0015997494184292
+  }
+}
