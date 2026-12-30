@@ -1,0 +1,8 @@
+{
+  "lane": "X171",
+  "endpoint": "/tensor/reports",
+  "http_status": 200,
+  "report_id": 40189,
+  "title": "DONE — X171 finds X144 repair patch fails 1/1; one-line fix matches 3/3 anchors",
+  "status": "published"
+}

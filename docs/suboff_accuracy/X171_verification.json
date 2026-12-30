@@ -1,0 +1,53 @@
+{
+  "lane": "X171",
+  "checks": [
+    {
+      "name": "x171_pytest",
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x171_test_x144_repair_audit.py",
+      "exit_code": 0,
+      "passed": 23,
+      "stdout_tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n23 passed, 1 warning in 0.35s",
+      "stderr_tail": ""
+    },
+    {
+      "name": "x144_pytest",
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x144_test_x52_reference_fix.py",
+      "exit_code": 0,
+      "passed": 25,
+      "stdout_tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n25 passed, 1 warning in 0.35s",
+      "stderr_tail": ""
+    },
+    {
+      "name": "evidence_check",
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x171_x144_repair_audit.py --check-evidence",
+      "exit_code": 0,
+      "passed": null,
+      "stdout_tail": "{\"check\": \"PASS\", \"evidence\": \"docs/suboff_accuracy/X171_x144_repair_audit.json\"}",
+      "stderr_tail": ""
+    },
+    {
+      "name": "one_line_patch_git_apply_check",
+      "command": "python3 -c \"import x171_x144_repair_audit as x; print(x.build_evidence()['one_line_repair']['diff'], end='')\" | git apply --check",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x171_x144_repair_audit.py": [],
+    "tools/suboff_accuracy/x171_test_x144_repair_audit.py": [],
+    "docs/suboff_accuracy/X171_x144_repair_audit.json": [],
+    "docs/suboff_accuracy/X171_x144_repair_audit.md": []
+  },
+  "key_numbers": {
+    "x144_name_error": "NameError",
+    "x144_binding_count": 0,
+    "artifacts_with_aff8_default": 4,
+    "anchors_matched": 3,
+    "a1_default_reference_bias_pct": 16.706640925811268
+  },
+  "remote_jobs": 0,
+  "solver_steps": 0,
+  "completion_level": "已实测（容器静态 AST 与隔离构造器执行）",
+  "independent_review": "pending"
+}
