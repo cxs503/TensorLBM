@@ -1,0 +1,35 @@
+.......................................F.                                [100%]
+=================================== FAILURES ===================================
+____________ test_cli_check_accepts_archived_source_commit_ancestor ____________
+
+    def test_cli_check_accepts_archived_source_commit_ancestor() -> None:
+        path = ROOT / "docs/theme-siteadapt-1230-0942-96/results.json"
+        proc = subprocess.run(
+            [sys.executable, str(AUDIT_PATH), "--check", str(path)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+>       assert proc.returncode == 0, proc.stdout + proc.stderr
+E       AssertionError: {"check": "FAIL", "error": "current commit is not an ancestor of HEAD"}
+E
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/bin/python3', '<worktree>/tools/theme-siteadapt-1230-0942-96_escape_clean...ts.json'], returncode=1, stdout='{"check": "FAIL", "error": "current commit is not an ancestor of HEAD"}\n', stderr='').returncode
+
+tests/test_theme_siteadapt_1230_0942_96_retest_escape_cleanup.py:190: AssertionError
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme_siteadapt_1230_0942_96_retest_escape_cleanup.py::test_cli_check_accepts_archived_source_commit_ancestor
+1 failed, 40 passed, 1 warning in 3.25s

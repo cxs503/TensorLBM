@@ -1,0 +1,9 @@
+{
+  "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_siteadapt_1230_1254_82_ledger_contract.py tests/test_theme-siteadapt-1230-0416-37_three_col_ledger.py -q",
+  "exit_code": 0,
+  "passed": 57,
+  "failed": 0,
+  "skipped": 0,
+  "log": "pytest.txt",
+  "warnings": 1
+}

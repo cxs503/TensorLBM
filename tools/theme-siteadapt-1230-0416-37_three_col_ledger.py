@@ -9,7 +9,8 @@ three-column ledger, with three hard semantic rules:
   normalise the ledger but may never inflate the useful-work numerator;
 * "no matrix-multiply fill, no peak addition" (禁矩阵乘填空、禁峰值相加) -- the
   useful work must be measured, never estimated by summing per-core peaks;
-* "record waited_s and wall_s in the same job" (同一作业里记 waited_s 与 wall_s).
+* "record waited_s and wall_s in the same job" (同一作业里记 waited_s 与 wall_s);
+* useful core-time cannot exceed the requested cores times the useful wall-time.
 
 Every campaign ledger (g3 / g4 / fs_mass / sdaa / scale / closure ...) currently
 hand-computes or re-implements these columns.  This module is the single
@@ -53,7 +54,10 @@ _ABS_FLOOR = 1.0e-15
 CODE_MISSING_PAIR = "MISSING_PAIR"
 CODE_PEAK_ADDITION = "PEAK_ADDITION"
 CODE_USEFUL_OVER_WALL = "USEFUL_OVER_WALL"
+CODE_USEFUL_CORE_OVER_WINDOW = "USEFUL_CORE_OVER_WINDOW"
 CODE_CALIBRATION_AS_NUMERATOR = "CALIBRATION_AS_NUMERATOR"
+CODE_CALIBRATION_REQUIRED = "CALIBRATION_REQUIRED"
+CODE_STEPS_EQUIV_MISMATCH = "STEPS_EQUIV_MISMATCH"
 CODE_INVALID = "INVALID"
 
 
@@ -149,6 +153,12 @@ def compute_three_col_ledger(
         if not _is_number(claimed_useful_steps) or claimed_useful_steps < 0.0:
             reasons.append(f"{CODE_INVALID}: claimed_useful_steps must be a finite number >= 0, got {claimed_useful_steps}")
             calib_ok = False
+        elif calibration_s is None:
+            reasons.append(
+                f"{CODE_CALIBRATION_REQUIRED}: claimed_useful_steps requires calibration_s "
+                "so the step count has a defined core-second denominator"
+            )
+            calib_ok = False
 
     if reasons:
         raise LedgerContractError(reasons)
@@ -164,6 +174,13 @@ def compute_three_col_ledger(
         reasons.append(
             f"{CODE_USEFUL_OVER_WALL}: useful_s={useful_s!r} exceeds wall_s={wall_s!r} "
             f"(useful wall-time cannot exceed the running wall-time)"
+        )
+    useful_window_core_budget = float(requested_cores) * float(useful_s)
+    if float(useful_core_s) > useful_window_core_budget * (1.0 + _EPS) + _ABS_FLOOR:
+        reasons.append(
+            f"{CODE_USEFUL_CORE_OVER_WINDOW}: useful_core_s={useful_core_s!r} exceeds "
+            f"requested_cores*useful_s={useful_window_core_budget!r} "
+            "(useful core-time cannot exceed the core-time available during the useful window)"
         )
     if calibration_s is not None and claimed_useful_steps is not None:
         # Correct usage: useful_core_s == claimed_useful_steps * calibration_s
@@ -200,6 +217,9 @@ def compute_three_col_ledger(
         "effective_efficiency": effective_efficiency,
         "waste": waste,
         "calibration_s": (float(calibration_s) if calibration_s is not None else None),
+        "claimed_useful_steps": (
+            float(claimed_useful_steps) if claimed_useful_steps is not None else None
+        ),
         "useful_steps_equiv": useful_steps_equiv,
     }
 
@@ -259,6 +279,7 @@ def validate_ledger_record(record: Any) -> tuple[bool, list[str]]:
             useful_s=record["useful_s"],
             useful_core_s=record["useful_core_s"],
             calibration_s=record.get("calibration_s"),
+            claimed_useful_steps=record.get("claimed_useful_steps"),
         )
     except LedgerContractError as exc:
         return False, list(exc.reasons)
@@ -274,6 +295,30 @@ def validate_ledger_record(record: Any) -> tuple[bool, list[str]]:
         reasons.append(f"{CODE_INVALID}: effective_efficiency out of [0,1]: {record['effective_efficiency']!r}")
     if not _rel_close(record["waste"], 1.0 - record["effective_efficiency"]):
         reasons.append(f"{CODE_INVALID}: waste != 1 - effective_efficiency")
+
+    expected_steps = recomputed["useful_steps_equiv"]
+    stored_steps = record.get("useful_steps_equiv")
+    if expected_steps is None:
+        if stored_steps is not None:
+            reasons.append(
+                f"{CODE_STEPS_EQUIV_MISMATCH}: useful_steps_equiv={stored_steps!r} "
+                "must be null when calibration_s is absent"
+            )
+    else:
+        if "useful_steps_equiv" not in record:
+            reasons.append(
+                f"{CODE_INVALID}: missing field 'useful_steps_equiv' required with calibration_s"
+            )
+        elif not _is_number(stored_steps):
+            reasons.append(
+                f"{CODE_STEPS_EQUIV_MISMATCH}: useful_steps_equiv must be a finite number "
+                f"when calibration_s is present, got {stored_steps!r}"
+            )
+        elif not _rel_close(float(stored_steps), float(expected_steps)):
+            reasons.append(
+                f"{CODE_STEPS_EQUIV_MISMATCH}: stored useful_steps_equiv={stored_steps!r} "
+                f"!= recomputed {expected_steps!r}"
+            )
 
     return (len(reasons) == 0), reasons
 

@@ -1,0 +1,60 @@
+
+==================================== ERRORS ====================================
+__ ERROR collecting tests/test_theme_siteadapt_1230_0640_93_waste_closure.py ___
+tests/test_theme_siteadapt_1230_0640_93_waste_closure.py:84: in <lambda>
+    ids=lambda s_r: f"{s_r[0]}-r{s_r[1].get('round')}",
+                                 ^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'get'
+
+The above exception was the direct cause of the following exception:
+/usr/lib/python3.11/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/usr/lib/python3.11/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/site-packages/_pytest/python.py:270: in pytest_pycollect_makeitem
+    return list(collector._genfunctions(name, obj))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/site-packages/_pytest/python.py:496: in _genfunctions
+    self.ihook.pytest_generate_tests.call_extra(methods, dict(metafunc=metafunc))
+/usr/lib/python3.11/site-packages/pluggy/_caller.py:262: in call_extra
+    return self._hookexec(self.name, hookimpls, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/site-packages/_pytest/python.py:144: in pytest_generate_tests
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+/usr/lib/python3.11/site-packages/_pytest/python.py:1426: in parametrize
+    ids = self._resolve_parameter_set_ids(
+/usr/lib/python3.11/site-packages/_pytest/python.py:1546: in _resolve_parameter_set_ids
+    return id_maker.make_unique_parameterset_ids()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/site-packages/_pytest/python.py:933: in make_unique_parameterset_ids
+    resolved_ids = list(self._resolve_ids())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/site-packages/_pytest/python.py:1011: in _resolve_ids
+    yield "-".join(
+/usr/lib/python3.11/site-packages/_pytest/python.py:1012: in <genexpr>
+    self._idval(val, argname, idx)
+/usr/lib/python3.11/site-packages/_pytest/python.py:1020: in _idval
+    idval = self._idval_from_function(val, argname, idx)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/site-packages/_pytest/python.py:1086: in _idval_from_function
+    raise ValueError(msg) from e
+E   ValueError: tests/test_theme_siteadapt_1230_0640_93_waste_closure.py::test_closing_identity_holds_on_evidence: error raised while trying to determine id of parameter 'source' at position 0
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+ERROR tests/test_theme_siteadapt_1230_0640_93_waste_closure.py - ValueError: ...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 0.43s

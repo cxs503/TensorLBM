@@ -1,0 +1,365 @@
+{
+  "schema": "siteadapt-t14-ledger-contract-audit/1",
+  "baseline_ref": "3a65524da560a3420ad698600734c0efe9c99970",
+  "tool_sha256": "eddc9b3d68c684243f3091ba465a7581423b031926c6ae5ba5240bfca5d93d3a",
+  "n_invalid": 12,
+  "baseline_accepted_invalid": 9,
+  "current_rejected_invalid": 12,
+  "current_crashed_invalid": 0,
+  "expected_codes_ok": true,
+  "n_valid_controls": 8,
+  "valid_controls_accepted": 8,
+  "samples": {
+    "n_records": 4,
+    "max_relative_error": 0.0,
+    "records": [
+      {
+        "case": "well_utilized_all_cores",
+        "relative_errors": {
+          "utilization": 0.0,
+          "effective_efficiency": 0.0,
+          "waste": 0.0
+        },
+        "validated": true,
+        "reasons": []
+      },
+      {
+        "case": "running_but_underutilized",
+        "relative_errors": {
+          "utilization": 0.0,
+          "effective_efficiency": 0.0,
+          "waste": 0.0
+        },
+        "validated": true,
+        "reasons": []
+      },
+      {
+        "case": "calibration_normalized",
+        "relative_errors": {
+          "utilization": 0.0,
+          "effective_efficiency": 0.0,
+          "waste": 0.0
+        },
+        "validated": true,
+        "reasons": []
+      },
+      {
+        "case": "queue_bound_mostly_wait",
+        "relative_errors": {
+          "utilization": 0.0,
+          "effective_efficiency": 0.0,
+          "waste": 0.0
+        },
+        "validated": true,
+        "reasons": []
+      }
+    ]
+  },
+  "invalid": [
+    {
+      "name": "useful_window_overclaim",
+      "path": "compute",
+      "expected_code": "USEFUL_CORE_OVER_WINDOW",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "record": {
+          "schema": "tensorlbm.three-col-ledger/v1",
+          "task_key": "theme-siteadapt-1230-0416-37",
+          "requested_cores": 4,
+          "waited_s": 10.0,
+          "wall_s": 100.0,
+          "useful_s": 1.0,
+          "useful_core_s": 300.0,
+          "utilization": 0.01,
+          "effective_efficiency": 0.75,
+          "waste": 0.25,
+          "calibration_s": null,
+          "useful_steps_equiv": null
+        }
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "USEFUL_CORE_OVER_WINDOW"
+        ],
+        "exception": "LedgerContractError"
+      }
+    },
+    {
+      "name": "zero_useful_window_nonzero_core_time",
+      "path": "compute",
+      "expected_code": "USEFUL_CORE_OVER_WINDOW",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "record": {
+          "schema": "tensorlbm.three-col-ledger/v1",
+          "task_key": "theme-siteadapt-1230-0416-37",
+          "requested_cores": 4,
+          "waited_s": 10.0,
+          "wall_s": 100.0,
+          "useful_s": 0.0,
+          "useful_core_s": 1.0,
+          "utilization": 0.0,
+          "effective_efficiency": 0.0025,
+          "waste": 0.9975,
+          "calibration_s": null,
+          "useful_steps_equiv": null
+        }
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "USEFUL_CORE_OVER_WINDOW"
+        ],
+        "exception": "LedgerContractError"
+      }
+    },
+    {
+      "name": "claimed_steps_without_calibration",
+      "path": "compute",
+      "expected_code": "CALIBRATION_REQUIRED",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "record": {
+          "schema": "tensorlbm.three-col-ledger/v1",
+          "task_key": "theme-siteadapt-1230-0416-37",
+          "requested_cores": 4,
+          "waited_s": 10.0,
+          "wall_s": 100.0,
+          "useful_s": 50.0,
+          "useful_core_s": 200.0,
+          "utilization": 0.5,
+          "effective_efficiency": 0.5,
+          "waste": 0.5,
+          "calibration_s": null,
+          "useful_steps_equiv": null
+        }
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "CALIBRATION_REQUIRED"
+        ],
+        "exception": "LedgerContractError"
+      }
+    },
+    {
+      "name": "claimed_steps_mismatch",
+      "path": "compute",
+      "expected_code": "CALIBRATION_AS_NUMERATOR",
+      "baseline": {
+        "outcome": "rejected",
+        "codes": [
+          "CALIBRATION_AS_NUMERATOR"
+        ],
+        "exception": "LedgerContractError"
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "CALIBRATION_AS_NUMERATOR"
+        ],
+        "exception": "LedgerContractError"
+      }
+    },
+    {
+      "name": "peak_addition_regression",
+      "path": "compute",
+      "expected_code": "PEAK_ADDITION",
+      "baseline": {
+        "outcome": "rejected",
+        "codes": [
+          "PEAK_ADDITION"
+        ],
+        "exception": "LedgerContractError"
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "PEAK_ADDITION",
+          "USEFUL_CORE_OVER_WINDOW"
+        ],
+        "exception": "LedgerContractError"
+      }
+    },
+    {
+      "name": "useful_over_wall_regression",
+      "path": "compute",
+      "expected_code": "USEFUL_OVER_WALL",
+      "baseline": {
+        "outcome": "rejected",
+        "codes": [
+          "USEFUL_OVER_WALL"
+        ],
+        "exception": "LedgerContractError"
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "USEFUL_OVER_WALL"
+        ],
+        "exception": "LedgerContractError"
+      }
+    },
+    {
+      "name": "tampered_useful_steps_equiv",
+      "path": "validate",
+      "expected_code": "STEPS_EQUIV_MISMATCH",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "reasons": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "STEPS_EQUIV_MISMATCH"
+        ],
+        "reasons": [
+          "STEPS_EQUIV_MISMATCH: stored useful_steps_equiv=123.0 != recomputed 100.0"
+        ]
+      }
+    },
+    {
+      "name": "string_useful_steps_equiv",
+      "path": "validate",
+      "expected_code": "STEPS_EQUIV_MISMATCH",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "reasons": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "STEPS_EQUIV_MISMATCH"
+        ],
+        "reasons": [
+          "STEPS_EQUIV_MISMATCH: useful_steps_equiv must be a finite number when calibration_s is present, got '100'"
+        ]
+      }
+    },
+    {
+      "name": "missing_useful_steps_equiv",
+      "path": "validate",
+      "expected_code": "INVALID",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "reasons": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "INVALID"
+        ],
+        "reasons": [
+          "INVALID: missing field 'useful_steps_equiv' required with calibration_s"
+        ]
+      }
+    },
+    {
+      "name": "nonnull_steps_without_calibration",
+      "path": "validate",
+      "expected_code": "STEPS_EQUIV_MISMATCH",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "reasons": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "STEPS_EQUIV_MISMATCH"
+        ],
+        "reasons": [
+          "STEPS_EQUIV_MISMATCH: useful_steps_equiv=1.0 must be null when calibration_s is absent"
+        ]
+      }
+    },
+    {
+      "name": "tampered_claimed_steps_in_record",
+      "path": "validate",
+      "expected_code": "CALIBRATION_AS_NUMERATOR",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "reasons": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "CALIBRATION_AS_NUMERATOR"
+        ],
+        "reasons": [
+          "CALIBRATION_AS_NUMERATOR: claimed_useful_steps*calibration_s=1998.0 != useful_core_s=200.0; calibration may only appear as a denominator (useful steps = useful_core_s / calibration_s)"
+        ]
+      }
+    },
+    {
+      "name": "self_consistent_but_impossible_window_record",
+      "path": "validate",
+      "expected_code": "USEFUL_CORE_OVER_WINDOW",
+      "baseline": {
+        "outcome": "accepted",
+        "codes": [],
+        "reasons": []
+      },
+      "current": {
+        "outcome": "rejected",
+        "codes": [
+          "USEFUL_CORE_OVER_WINDOW"
+        ],
+        "reasons": [
+          "USEFUL_CORE_OVER_WINDOW: useful_core_s=300.0 exceeds requested_cores*useful_s=4.0 (useful core-time cannot exceed the core-time available during the useful window)"
+        ]
+      }
+    }
+  ],
+  "valid_controls": [
+    {
+      "name": "canonical_no_calibration",
+      "compute": "accepted",
+      "validate": "accepted"
+    },
+    {
+      "name": "zero_useful",
+      "compute": "accepted",
+      "validate": "accepted"
+    },
+    {
+      "name": "one_core_useful_all_wall",
+      "compute": "accepted",
+      "validate": "accepted"
+    },
+    {
+      "name": "all_cores_useful_all_wall",
+      "compute": "accepted",
+      "validate": "accepted"
+    },
+    {
+      "name": "calibration_with_claimed_steps",
+      "compute": "accepted",
+      "validate": "accepted"
+    },
+    {
+      "name": "calibration_without_claimed_steps",
+      "compute": "accepted",
+      "validate": "accepted"
+    },
+    {
+      "name": "roundoff_inside_window_tolerance",
+      "compute": "accepted",
+      "validate": "accepted"
+    },
+    {
+      "name": "queue_wait_exceeds_running_wall",
+      "compute": "accepted",
+      "validate": "accepted"
+    }
+  ],
+  "fixed_contract": true
+}
