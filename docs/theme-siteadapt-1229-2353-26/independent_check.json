@@ -1,0 +1,12 @@
+{
+  "destination_files": [
+    "sentinel"
+  ],
+  "error_message": "archive path changed after verification",
+  "error_type": "ArchiveChangedError",
+  "evil_extracted": false,
+  "sentinel": "KEEP",
+  "status": "REJECTED",
+  "task_key": "theme-siteadapt-1229-2353-26",
+  "tool_sha256": "c0970ce262f909408fa36da04f4f2e8bd86c3512c733d3cd0791be0052653548"
+}

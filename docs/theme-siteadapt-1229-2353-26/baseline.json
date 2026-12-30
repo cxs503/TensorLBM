@@ -1,0 +1,183 @@
+{
+  "auditor": "theme-siteadapt-1229-1835-83_artifact_contract_audit.py",
+  "auditor_sha256": "07edcd4a8cad504092fdbca3e90320e646588486572d1b4b2237897c6e259519",
+  "label": "baseline",
+  "races": [
+    {
+      "coordinated_manifest_swap": false,
+      "destination_files": [
+        "payload.bin",
+        "sentinel.txt"
+      ],
+      "destination_unchanged": false,
+      "error_code": null,
+      "error_message": null,
+      "error_type": null,
+      "evil_extracted": true,
+      "injection": {
+        "called": true,
+        "hook": "tarfile_open",
+        "path_reads": 2
+      },
+      "name": "legacy_swap_after_verify",
+      "status": "UNSAFE_ACCEPT",
+      "strict": false,
+      "summary": {
+        "bytes": 23,
+        "dest": "/tmp/artifact-snapshot-rsit2ozu/legacy/dest",
+        "files": 1,
+        "manifest_sha256": "8e7653fdfea6305d868d778f8c7e699c15bd936bd3d3101c642822b1e945e791"
+      },
+      "symlink_swap": false
+    },
+    {
+      "coordinated_manifest_swap": false,
+      "destination_files": [
+        "payload.bin",
+        "sentinel.txt"
+      ],
+      "destination_unchanged": false,
+      "error_code": null,
+      "error_message": null,
+      "error_type": null,
+      "evil_extracted": true,
+      "injection": {
+        "called": true,
+        "hook": "tarfile_open",
+        "path_reads": 3
+      },
+      "name": "strict_swap_after_verify",
+      "status": "UNSAFE_ACCEPT",
+      "strict": true,
+      "summary": {
+        "bytes": 23,
+        "dest": "/tmp/artifact-snapshot-rsit2ozu/strict/dest",
+        "files": 1,
+        "manifest_sha256": "8e7653fdfea6305d868d778f8c7e699c15bd936bd3d3101c642822b1e945e791"
+      },
+      "symlink_swap": false
+    },
+    {
+      "coordinated_manifest_swap": false,
+      "destination_files": [
+        "payload.bin",
+        "sentinel.txt"
+      ],
+      "destination_unchanged": false,
+      "error_code": null,
+      "error_message": null,
+      "error_type": null,
+      "evil_extracted": true,
+      "injection": {
+        "called": true,
+        "hook": "tarfile_open",
+        "path_reads": 3
+      },
+      "name": "strict_symlink_swap_after_verify",
+      "status": "UNSAFE_ACCEPT",
+      "strict": true,
+      "summary": {
+        "bytes": 23,
+        "dest": "/tmp/artifact-snapshot-rsit2ozu/symlink/dest",
+        "files": 1,
+        "manifest_sha256": "8e7653fdfea6305d868d778f8c7e699c15bd936bd3d3101c642822b1e945e791"
+      },
+      "symlink_swap": true
+    },
+    {
+      "coordinated_manifest_swap": true,
+      "destination_files": [
+        "payload.bin",
+        "sentinel.txt"
+      ],
+      "destination_unchanged": false,
+      "error_code": null,
+      "error_message": null,
+      "error_type": null,
+      "evil_extracted": true,
+      "injection": {
+        "called": true,
+        "hook": "strict_validate",
+        "path_reads": null
+      },
+      "name": "strict_coordinated_swap_after_audit",
+      "status": "UNSAFE_ACCEPT",
+      "strict": true,
+      "summary": {
+        "bytes": 23,
+        "dest": "/tmp/artifact-snapshot-rsit2ozu/coordinated/dest",
+        "files": 1,
+        "manifest_sha256": "4481cf2b859a6bc923bf12c1c8ccf125813d2bf4af2fa04524e70bd92bdf3acc"
+      },
+      "symlink_swap": false
+    }
+  ],
+  "schema": 1,
+  "summary": {
+    "destination_preserved": 0,
+    "evil_extractions": 4,
+    "race_cases": 4,
+    "rejected": 0,
+    "unsafe_accepts": 4,
+    "valid_roundtrips_passed": 6
+  },
+  "task_key": "theme-siteadapt-1229-2353-26",
+  "tool": "theme-siteadapt-1229-1538-54_artifact_pack.py",
+  "tool_sha256": "b28ee642299c02697f3cf9bb12d9a690edf66209067c1b986484a0162a4c5f9f",
+  "valid_roundtrips": [
+    {
+      "bytes": 0,
+      "files": 0,
+      "kind": "empty",
+      "manifest_sha256": "7b43e0a61a3b1726cfdf15b532a3304b91e47f0c7242b91525ec8404b0b667ab",
+      "packed_files": 0,
+      "status": "PASS",
+      "suffix": ".tar"
+    },
+    {
+      "bytes": 256,
+      "files": 1,
+      "kind": "single",
+      "manifest_sha256": "4717b2cfb3740c453ac10bb13d4ad830847651325013d4d802a3ba3294a18464",
+      "packed_files": 1,
+      "status": "PASS",
+      "suffix": ".tar"
+    },
+    {
+      "bytes": 11,
+      "files": 2,
+      "kind": "nested_unicode",
+      "manifest_sha256": "dfacfdec4667827532e6708ba31d1518444405c6322dcf522e2cc78fa2a630f7",
+      "packed_files": 2,
+      "status": "PASS",
+      "suffix": ".tar"
+    },
+    {
+      "bytes": 0,
+      "files": 0,
+      "kind": "empty",
+      "manifest_sha256": "7b43e0a61a3b1726cfdf15b532a3304b91e47f0c7242b91525ec8404b0b667ab",
+      "packed_files": 0,
+      "status": "PASS",
+      "suffix": ".tar.gz"
+    },
+    {
+      "bytes": 256,
+      "files": 1,
+      "kind": "single",
+      "manifest_sha256": "4717b2cfb3740c453ac10bb13d4ad830847651325013d4d802a3ba3294a18464",
+      "packed_files": 1,
+      "status": "PASS",
+      "suffix": ".tar.gz"
+    },
+    {
+      "bytes": 11,
+      "files": 2,
+      "kind": "nested_unicode",
+      "manifest_sha256": "dfacfdec4667827532e6708ba31d1518444405c6322dcf522e2cc78fa2a630f7",
+      "packed_files": 2,
+      "status": "PASS",
+      "suffix": ".tar.gz"
+    }
+  ]
+}

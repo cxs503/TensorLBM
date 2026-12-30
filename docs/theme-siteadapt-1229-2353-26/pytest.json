@@ -1,0 +1,722 @@
+{
+  "commands": {
+    "combined": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_siteadapt_1229_2353_26_archive_snapshot.py tests/test_theme_siteadapt_1229_1538_54_artifact_pack.py tests/test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink.py tests/test_theme_siteadapt_1229_1835_83_artifact_contract_audit.py tests/test_theme_siteadapt_1229_1912_19_strict_contract.py tests/test_theme_siteadapt_1229_2219_59_pack_source_guard.py",
+    "existing": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_siteadapt_1229_1538_54_artifact_pack.py tests/test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink.py tests/test_theme_siteadapt_1229_1835_83_artifact_contract_audit.py tests/test_theme_siteadapt_1229_1912_19_strict_contract.py tests/test_theme_siteadapt_1229_2219_59_pack_source_guard.py",
+    "new": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_siteadapt_1229_2353_26_archive_snapshot.py"
+  },
+  "existing": {
+    "cases": [
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_collect_manifest_and_roundtrip",
+        "status": "passed",
+        "time_s": 0.006
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_manifest_hash_and_archive_deterministic",
+        "status": "passed",
+        "time_s": 0.007
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_large_file_skipped_and_recorded",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_baseline_delta_only_changed",
+        "status": "passed",
+        "time_s": 0.007
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_symlink_skipped",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_tampered_content_rejected_without_partial_dest",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_path_traversal_rejected",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_manifest_tamper_detected",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_missing_member_in_archive_detected",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1538_54_artifact_pack",
+        "name": "test_cli_pack_unpack_json",
+        "status": "passed",
+        "time_s": 0.006
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_final_file_symlink_cannot_overwrite_outside_file",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_parent_directory_symlink_cannot_escape_destination",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_nested_directory_symlink_is_rejected",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_destination_root_symlink_is_rejected",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_symlink_to_inside_destination_is_still_rejected",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_regular_existing_file_is_replaced",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_existing_hardlink_does_not_mutate_outside_inode",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_normal_nested_roundtrip_is_unchanged",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_preflight_rejects_before_writing_any_member",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink",
+        "name": "test_cli_reports_symlink_escape_without_writing",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_valid_pack_outputs_pass[empty]",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_valid_pack_outputs_pass[nested]",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_valid_pack_outputs_pass[unicode]",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_valid_pack_outputs_pass[large_skip]",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_valid_pack_outputs_pass[delta]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[missing_hash]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[bad_counts]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[bad_size]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[duplicate_entry]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[extra_member]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[duplicate_member]",
+        "status": "passed",
+        "time_s": 0.006
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[noncanonical_path]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[bad_max_bytes]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_predeclared_mutation_is_accepted_by_legacy_and_rejected_by_auditor[bad_skipped]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_duplicate_json_key_is_rejected",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_external_manifest_mismatch_is_rejected",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_missing_member_is_rejected",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_content_tamper_is_rejected",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_non_regular_expected_member_is_rejected",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_path_prefix_conflict_is_rejected",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_case_insensitive_path_collision_is_rejected",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1835_83_artifact_contract_audit",
+        "name": "test_cli_returns_zero_for_valid_and_two_for_invalid",
+        "status": "passed",
+        "time_s": 0.006
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_accepts_real_pack_outputs[empty]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_accepts_real_pack_outputs[nested]",
+        "status": "passed",
+        "time_s": 0.006
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_accepts_real_pack_outputs[unicode]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_accepts_real_pack_outputs[large_skip]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_accepts_real_pack_outputs[delta]",
+        "status": "passed",
+        "time_s": 0.006
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[missing_hash]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[bad_counts]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[bad_size]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[duplicate_entry]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[extra_member]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[duplicate_member]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[noncanonical_path]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[bad_max_bytes]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_predeclared_mutation_without_writing[bad_skipped]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[missing_hash]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[bad_counts]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[bad_size]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[duplicate_entry]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[extra_member]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[duplicate_member]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[noncanonical_path]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[bad_max_bytes]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_legacy_default_still_accepts_predeclared_mutation[bad_skipped]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejection_preserves_existing_destination",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_cli_rejects_with_exit_two",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_cli_accepts_valid_archive",
+        "status": "passed",
+        "time_s": 0.007
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_external_manifest_mismatch",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_rejects_duplicate_json_key",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_1912_19_strict_contract",
+        "name": "test_strict_missing_archive_is_typed_error",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_normal_roundtrip_and_deterministic_archive",
+        "status": "passed",
+        "time_s": 0.007
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_mutate_after_collect_fails_without_replacing_outputs",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_mutate_during_copy_fails_without_replacing_outputs",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_truncate_during_copy_is_typed_source_change",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_grow_during_copy_is_typed_source_change",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_final_symlink_swap_is_rejected",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_parent_symlink_swap_is_rejected",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_fifo_swap_is_rejected_without_blocking",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_source_root_symlink_is_rejected",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_stable_symlink_is_skipped",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_large_file_skip_contract_is_preserved",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_delta_mode_is_preserved",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_custom_manifest_is_preserved_on_failure",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_second_publish_failure_rolls_back_archive",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_archive_and_manifest_paths_must_differ",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2219_59_pack_source_guard",
+        "name": "test_cli_failure_is_nonzero_and_preserves_outputs",
+        "status": "passed",
+        "time_s": 0.004
+      }
+    ],
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 87,
+    "time_s": 0.32300000000000023
+  },
+  "exit_codes": {
+    "combined": 0,
+    "existing": 0,
+    "new": 0
+  },
+  "new": {
+    "cases": [
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_predeclared_archive_race_fails_closed[legacy_swap_after_verify-False-False-False]",
+        "status": "passed",
+        "time_s": 0.007
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_predeclared_archive_race_fails_closed[strict_swap_after_verify-True-False-False]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_predeclared_archive_race_fails_closed[strict_symlink_swap_after_verify-True-True-False]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_predeclared_archive_race_fails_closed[strict_coordinated_swap_after_audit-True-False-True]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_valid_roundtrip_is_byte_exact[empty-.tar]",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_valid_roundtrip_is_byte_exact[empty-.tar.gz]",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_valid_roundtrip_is_byte_exact[single-.tar]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_valid_roundtrip_is_byte_exact[single-.tar.gz]",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_valid_roundtrip_is_byte_exact[nested_unicode-.tar]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_valid_roundtrip_is_byte_exact[nested_unicode-.tar.gz]",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_unlink_after_verification_is_typed_and_preserves_destination",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_directory_replacement_is_typed_and_preserves_destination",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_swap_after_identity_check_cannot_change_extracted_snapshot",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_strict_uses_embedded_manifest_after_external_manifest_swap",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_auditor_fileobj_accepts_valid_and_leaves_handle_open",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_auditor_fileobj_rejects_content_tamper",
+        "status": "passed",
+        "time_s": 0.003
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_path_auditor_api_remains_compatible",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_cli_strict_tar_gz_roundtrip",
+        "status": "passed",
+        "time_s": 0.005
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_cli_invalid_archive_returns_two",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_race_cases_leave_no_pack_temporary_files",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_evidence_checker_accepts_fixed_evidence",
+        "status": "passed",
+        "time_s": 0.038
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_evidence_checker_rejects_tampered_evidence",
+        "status": "passed",
+        "time_s": 0.037
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_snapshot_open_rejects_directory",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_missing_archive_keeps_typed_error_contract[False]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_missing_archive_keeps_typed_error_contract[True]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_default_and_strict_roundtrip_parity[.tar]",
+        "status": "passed",
+        "time_s": 0.006
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1229_2353_26_archive_snapshot",
+        "name": "test_default_and_strict_roundtrip_parity[.tar.gz]",
+        "status": "passed",
+        "time_s": 0.005
+      }
+    ],
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 27,
+    "time_s": 0.16800000000000004
+  },
+  "reported_wall_time_s": 2.17,
+  "total": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 114,
+    "time_s": 0.49100000000000027
+  }
+}
