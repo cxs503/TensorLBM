@@ -1,0 +1,742 @@
+{
+  "schema": "suboff-x117-evidence-adversarial-audit/v1",
+  "lane": "X128",
+  "generated_utc": "2026-12-30T01:19:00.374742+00:00",
+  "base_commit": "5bd2a96ac07470679183dea517158e1c195661af",
+  "scope": "Static adversarial audit of X117 evidence comparators; 0 solver steps, 0 remote jobs, no C_T accuracy claim",
+  "target": {
+    "path": "docs/suboff_accuracy/X117_initial_field_metrics.json",
+    "sha256": "88768c0e5e1c44b5e01f936022295800d9df27e3f596f22b4f3b943786c2bdc4",
+    "strict_self_compare_pass": true,
+    "strict_self_compare_mismatches": []
+  },
+  "source_artifacts": [
+    {
+      "path": "tools/suboff_accuracy/x117_initial_field_metrics.py",
+      "sha256": "b81ad88471f29562bfdc29483bcbc14293d2754f7d4f237e4f4f6873aa25c97d"
+    },
+    {
+      "path": "tools/suboff_accuracy/x117_test_initial_field_metrics.py",
+      "sha256": "ea130597f932493057f671d4f54f7b724a8dbbc82a575d86bc9c909162045c61"
+    },
+    {
+      "path": "docs/suboff_accuracy/X117_initial_field_metrics.json",
+      "sha256": "88768c0e5e1c44b5e01f936022295800d9df27e3f596f22b4f3b943786c2bdc4"
+    },
+    {
+      "path": "docs/suboff_accuracy/X117_initial_field_metrics.md",
+      "sha256": "6ba2d6666ceb001e97fa43de330d83355527eaebdff420d743f13952a1f49567"
+    },
+    {
+      "path": "docs/suboff_accuracy/X117_prereg.json",
+      "sha256": "d5726e383495521b2359655ea97b66efc9f4eabe000ea2a5c1135298b66c9e30"
+    },
+    {
+      "path": "docs/suboff_accuracy/X128_prereg.json",
+      "sha256": "75e8426673436bfdfae02434700d13e4794eaaab9659e2f96bb03a4d9fc0d330"
+    }
+  ],
+  "preregistration": {
+    "lane": "X128",
+    "kind": "audit",
+    "target": "X117",
+    "hypothesis": "X117 的 check_payload 使用 Python 相等性、compare_metrics 使用直接 float() 转换与 abs_tol，因此布尔/数值、嵌套 list/dict 内布尔/数值、数值字符串、极小数值到布尔以及 JSON 重复键存在可复现假接受；严格类型敏感参考门可全部拒绝且不改变真实 payload 与合法 int/float 数值对照。",
+    "predicted_sign": "旧门对预声明类型/结构变异假接受；严格门拒绝。真实 X117 payload 严格复算 0 mismatches。",
+    "predicted_magnitude": "19 类预声明变异中旧门假接受 15/19、拒绝 4/19；严格门拒绝 19/19；合法数值/结构对照 8/8 通过。",
+    "distinguishing_experiment": "从真实 X117 JSON 逐字段复制并仅改变一个叶节点或注入重复键；分别调用 X117 check_payload（全 payload）、compare_metrics（叶节点）与 X128 严格递归比较/严格 JSON 加载；合法 int=1 与 float=1.0 作为负控制。",
+    "falsification_condition": "若真实 payload 严格复算非 0 mismatches；或旧门假接受少于 12/19；或严格门未拒绝 19/19；或合法 int/float 对照任一失败，则假设证伪。",
+    "planned_runs": [
+      "python3 tools/suboff_accuracy/x128_x117_evidence_audit.py run",
+      "python3 tools/suboff_accuracy/x128_x117_evidence_audit.py --check",
+      "pytest -q tools/suboff_accuracy/x128_test_x117_evidence_audit.py"
+    ],
+    "created_at": "2026-12-30T01:15:50.012582+00:00",
+    "mutation_catalogue": [
+      "summary_zero_int_to_false",
+      "summary_zero_float_to_false",
+      "summary_true_to_int",
+      "summary_true_to_float",
+      "stationary_false_to_int",
+      "stationary_false_to_float",
+      "nested_list_true_to_int",
+      "nested_list_false_to_int",
+      "nested_dict_true_to_int",
+      "numeric_to_string_same",
+      "numeric_ratio_to_string_same",
+      "tiny_float_to_false",
+      "duplicate_same_key",
+      "duplicate_shadow_key",
+      "duplicate_nested_key",
+      "extra_key_negative_control",
+      "missing_key_negative_control",
+      "null_to_false_negative_control",
+      "list_to_dict_negative_control"
+    ],
+    "updates": [
+      {
+        "observed_at": "2026-12-30T01:19:00.173841+00:00",
+        "observed": {
+          "n_mutations": 19,
+          "n_old_false_accepts": 14,
+          "n_old_rejections": 5,
+          "n_strict_rejections": 19,
+          "n_legal_controls_passed": 8,
+          "real_payload_strict_mismatches": 0
+        },
+        "interpretation": "Core hypothesis and acceptance hold; the magnitude prediction is off by one because X117 compare_metrics applies its final max_relative gate and rejects tiny_float_to_false.",
+        "falsification_condition_triggered": false
+      }
+    ]
+  },
+  "method": "Copy the real payload, mutate one leaf or inject one duplicate key, then compare X117 check_payload/json.loads or leaf compare_metrics against the X128 recursive type-sensitive comparator and strict loader",
+  "mutations": [
+    {
+      "name": "summary_zero_int_to_false",
+      "class": "bool_number",
+      "path": "/summary/n_transient_removal_supported",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/summary/n_transient_removal_supported",
+          "expected": 0,
+          "actual": false,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "summary_zero_float_to_false",
+      "class": "bool_number",
+      "path": "/summary/max_x50_metric_rel_diff",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/summary/max_x50_metric_rel_diff",
+          "expected": 0.0,
+          "actual": false,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "summary_true_to_int",
+      "class": "bool_number",
+      "path": "/summary/all_adversarial_passed",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/summary/all_adversarial_passed",
+          "expected": true,
+          "actual": 1,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "summary_true_to_float",
+      "class": "bool_number",
+      "path": "/summary/all_independent_recomputes_pass",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/summary/all_independent_recomputes_pass",
+          "expected": true,
+          "actual": 1.0,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "stationary_false_to_int",
+      "class": "bool_number",
+      "path": "/cases/0/stationary",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/cases/0/stationary",
+          "expected": false,
+          "actual": 0,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "stationary_false_to_float",
+      "class": "bool_number",
+      "path": "/cases/0/stationary",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/cases/0/stationary",
+          "expected": false,
+          "actual": 0.0,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "nested_list_true_to_int",
+      "class": "nested_bool_number",
+      "path": "/adversarial_cases/13/pass",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/adversarial_cases/13/pass",
+          "expected": true,
+          "actual": 1,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "nested_list_false_to_int",
+      "class": "nested_bool_number",
+      "path": "/adversarial_cases/13/rejected",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/adversarial_cases/13/rejected",
+          "expected": false,
+          "actual": 0,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "nested_dict_true_to_int",
+      "class": "nested_bool_number",
+      "path": "/cases/0/histories/uniform/sha_match",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/cases/0/histories/uniform/sha_match",
+          "expected": true,
+          "actual": 1,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "numeric_to_string_same",
+      "class": "numeric_string",
+      "path": "/cases/0/metrics/common_tail_mean",
+      "old_entrypoint": "compare_metrics",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/cases/0/metrics/common_tail_mean",
+          "expected": 0.2382170475,
+          "actual": "0.2382170475",
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "numeric_ratio_to_string_same",
+      "class": "numeric_string",
+      "path": "/cases/0/metrics/ratios/startup_l1_rest_over_uniform",
+      "old_entrypoint": "compare_metrics",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/cases/0/metrics/ratios/startup_l1_rest_over_uniform",
+          "expected": 0.9011388054361538,
+          "actual": "0.9011388054361538",
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "tiny_float_to_false",
+      "class": "bool_number_abs_tol",
+      "path": "/summary/max_independent_recompute_rel_diff",
+      "old_entrypoint": "compare_metrics",
+      "expected_old_accept": false,
+      "old_accepted": false,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/summary/max_independent_recompute_rel_diff",
+          "expected": 5.152140174529149e-16,
+          "actual": false,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "duplicate_same_key",
+      "class": "duplicate_key",
+      "path": null,
+      "old_entrypoint": "json_loads_check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": "ValueError: duplicate JSON key 'lane'",
+      "strict_mismatches": [],
+      "pass": true
+    },
+    {
+      "name": "duplicate_shadow_key",
+      "class": "duplicate_key",
+      "path": null,
+      "old_entrypoint": "json_loads_check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": "ValueError: duplicate JSON key 'n_transient_removal_supported'",
+      "strict_mismatches": [],
+      "pass": true
+    },
+    {
+      "name": "duplicate_nested_key",
+      "class": "duplicate_key",
+      "path": null,
+      "old_entrypoint": "json_loads_check_payload",
+      "expected_old_accept": true,
+      "old_accepted": true,
+      "old_error": null,
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": "ValueError: duplicate JSON key 'pass'",
+      "strict_mismatches": [],
+      "pass": true
+    },
+    {
+      "name": "extra_key_negative_control",
+      "class": "extra_key",
+      "path": "/summary",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": false,
+      "old_accepted": false,
+      "old_error": "/summary",
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/summary/__x128_extra__",
+          "expected": null,
+          "actual": 1,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "missing_key_negative_control",
+      "class": "missing_key",
+      "path": "/summary/n_cases",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": false,
+      "old_accepted": false,
+      "old_error": "/summary",
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/summary/n_cases",
+          "expected": 2,
+          "actual": null,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "null_to_false_negative_control",
+      "class": "null_bool",
+      "path": "/cases/0/C_T",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": false,
+      "old_accepted": false,
+      "old_error": "/cases",
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/cases/0/C_T",
+          "expected": null,
+          "actual": false,
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "list_to_dict_negative_control",
+      "class": "container_type",
+      "path": "/cases",
+      "old_entrypoint": "check_payload",
+      "expected_old_accept": false,
+      "old_accepted": false,
+      "old_error": "/cases",
+      "old_matches_reference_expectation": true,
+      "strict_rejected": true,
+      "strict_error": null,
+      "strict_mismatches": [
+        {
+          "path": "/cases",
+          "expected": [
+            {
+              "L": 12.0,
+              "config": {
+                "Re": 1000.0,
+                "u_in": 0.06,
+                "eps": 0.5,
+                "steps": 80,
+                "warmup_steps": 0,
+                "collision": "BGK D3Q19",
+                "stream": "slice"
+              },
+              "histories": {
+                "uniform": {
+                  "fx_sha256": "6a3e1bd3320e9305ecd80a95857ef23fc5ca306275fbe7a4eb28bf36604bf9ea",
+                  "source_fx_sha256": "6a3e1bd3320e9305ecd80a95857ef23fc5ca306275fbe7a4eb28bf36604bf9ea",
+                  "sha_match": true,
+                  "n_samples": 80,
+                  "first_step": 1,
+                  "last_step": 80,
+                  "finite": true
+                },
+                "rest": {
+                  "fx_sha256": "3d6237658f4637f0276957b5d3ecd25e17bf03add6353ca5dfb38e01fd9365d8",
+                  "source_fx_sha256": "3d6237658f4637f0276957b5d3ecd25e17bf03add6353ca5dfb38e01fd9365d8",
+                  "sha_match": true,
+                  "n_samples": 80,
+                  "first_step": 1,
+                  "last_step": 80,
+                  "finite": true
+                }
+              },
+              "metrics": {
+                "common_tail_mean": 0.2382170475,
+                "tail_samples_per_arm": 16,
+                "early_samples": 40,
+                "uniform": {
+                  "tail_mean": 0.238916918125,
+                  "last": 0.22469902,
+                  "startup_l1": 0.6130730744999999,
+                  "startup_l1_relative": 2.5735902654070126,
+                  "period2_alt_projection_diagnostic": 0.07927025200000001,
+                  "period2_second_difference_diagnostic": 0.017521541315789476,
+                  "period2_detrended_parity_amplitude": 0.053871934138836716,
+                  "first_inside_band_step": 69,
+                  "first_sustained_inside_band_step": 69
+                },
+                "rest": {
+                  "tail_mean": 0.237517176875,
+                  "last": 0.2243526,
+                  "startup_l1": 0.552463938,
+                  "startup_l1_relative": 2.3191620574509892,
+                  "period2_alt_projection_diagnostic": 0.060599905999999995,
+                  "period2_second_difference_diagnostic": 0.010574206578947368,
+                  "period2_detrended_parity_amplitude": 0.038914770939962484,
+                  "first_inside_band_step": 68,
+                  "first_sustained_inside_band_step": 68
+                },
+                "ratios": {
+                  "startup_l1_rest_over_uniform": 0.9011388054361538,
+                  "period2_projection_rest_over_uniform_diagnostic": 0.7644722259745054,
+                  "period2_second_difference_rest_over_uniform_diagnostic": 0.6034975113415655,
+                  "period2_detrended_parity_rest_over_uniform": 0.7223570410461374
+                },
+                "hypothesis_checks": {
+                  "startup_l1_ratio_pass": false,
+                  "period2_detrended_parity_ratio_pass": false,
+                  "sustained_entry_pass": true
+                },
+                "transient_removal_supported": false
+              },
+              "independent_recompute": {
+                "max_relative_diff": 5.152140174529149e-16,
+                "mismatches": [],
+                "pass": true
+              },
+              "x50_metric_comparison": {
+                "max_relative_diff": 0.0,
+                "mismatches": [],
+                "pass": true
+              },
+              "flow_through": 0.39999999999999997,
+              "warmup_flow_through": 0.0,
+              "stationary": false,
+              "stationarity_reason": "未定常: warmup<2 flow-through, total flow-through<5, and no valid eight-block CI95",
+              "C_T": null
+            },
+            {
+              "L": 20.0,
+              "config": {
+                "Re": 1000.0,
+                "u_in": 0.06,
+                "eps": 0.5,
+                "steps": 80,
+                "warmup_steps": 0,
+                "collision": "BGK D3Q19",
+                "stream": "slice"
+              },
+              "histories": {
+                "uniform": {
+                  "fx_sha256": "25960a0aa2fa116b2447c2ebebcf5cab13be91b0f0d21df44ba1b315f9370efe",
+                  "source_fx_sha256": "25960a0aa2fa116b2447c2ebebcf5cab13be91b0f0d21df44ba1b315f9370efe",
+                  "sha_match": true,
+                  "n_samples": 80,
+                  "first_step": 1,
+                  "last_step": 80,
+                  "finite": true
+                },
+                "rest": {
+                  "fx_sha256": "a19fa5537055d3003285bd463a1d2ab0ab592544ed0efdf7f24fd56c3df2f8f8",
+                  "source_fx_sha256": "a19fa5537055d3003285bd463a1d2ab0ab592544ed0efdf7f24fd56c3df2f8f8",
+                  "sha_match": true,
+                  "n_samples": 80,
+                  "first_step": 1,
+                  "last_step": 80,
+                  "finite": true
+                }
+              },
+              "metrics": {
+                "common_tail_mean": 0.36409303531250004,
+                "tail_samples_per_arm": 16,
+                "early_samples": 40,
+                "uniform": {
+                  "tail_mean": 0.364608585625,
+                  "last": 0.34218979,
+                  "startup_l1": 1.1867491984375,
+                  "startup_l1_relative": 3.2594669036141175,
+                  "period2_alt_projection_diagnostic": 0.32997476975,
+                  "period2_second_difference_diagnostic": 0.10485719171052633,
+                  "period2_detrended_parity_amplitude": 0.2758870287495311,
+                  "first_inside_band_step": 60,
+                  "first_sustained_inside_band_step": 60
+                },
+                "rest": {
+                  "tail_mean": 0.363577485,
+                  "last": 0.33740377,
+                  "startup_l1": 1.0144559606875,
+                  "startup_l1_relative": 2.786254781876823,
+                  "period2_alt_projection_diagnostic": 0.17226599400000003,
+                  "period2_second_difference_diagnostic": 0.03412129506578949,
+                  "period2_detrended_parity_amplitude": 0.12944609953283304,
+                  "first_inside_band_step": 60,
+                  "first_sustained_inside_band_step": 60
+                },
+                "ratios": {
+                  "startup_l1_rest_over_uniform": 0.8548191665291665,
+                  "period2_projection_rest_over_uniform_diagnostic": 0.5220580777448971,
+                  "period2_second_difference_rest_over_uniform_diagnostic": 0.3254072945228815,
+                  "period2_detrended_parity_rest_over_uniform": 0.46919965798882474
+                },
+                "hypothesis_checks": {
+                  "startup_l1_ratio_pass": false,
+                  "period2_detrended_parity_ratio_pass": false,
+                  "sustained_entry_pass": true
+                },
+                "transient_removal_supported": false
+              },
+              "independent_recompute": {
+                "max_relative_diff": 4.0241943583113965e-16,
+                "mismatches": [],
+                "pass": true
+              },
+              "x50_metric_comparison": {
+                "max_relative_diff": 0.0,
+                "mismatches": [],
+                "pass": true
+              },
+              "flow_through": 0.24,
+              "warmup_flow_through": 0.0,
+              "stationary": false,
+              "stationarity_reason": "未定常: warmup<2 flow-through, total flow-through<5, and no valid eight-block CI95",
+              "C_T": null
+            }
+          ],
+          "actual": {
+            "0": {}
+          },
+          "rel_diff": null
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "int_float_equal",
+      "pass": true,
+      "max_relative_diff": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "nested_int_float_equal",
+      "pass": true,
+      "max_relative_diff": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "bool_equal",
+      "pass": true,
+      "max_relative_diff": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "null_equal",
+      "pass": true,
+      "max_relative_diff": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "string_equal",
+      "pass": true,
+      "max_relative_diff": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "numeric_within_relative_tol",
+      "pass": true,
+      "max_relative_diff": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "zero_int_float_equal",
+      "pass": true,
+      "max_relative_diff": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "exact_nested_dict_list",
+      "pass": true,
+      "max_relative_diff": 0.0,
+      "mismatches": []
+    }
+  ],
+  "summary": {
+    "n_mutations": 19,
+    "n_old_false_accepts": 14,
+    "n_old_rejections": 5,
+    "preregistered_predicted_old_false_accepts": 15,
+    "old_false_accept_magnitude_delta": -1,
+    "n_old_reference_expectations_matched": 19,
+    "n_strict_rejections": 19,
+    "n_strict_false_accepts": 0,
+    "n_legal_controls": 8,
+    "n_legal_controls_passed": 8,
+    "real_payload_strict_mismatches": 0,
+    "core_acceptance_pass": true
+  },
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "Python equality accepts bool/number substitutions",
+      "evidence": "Nested bool-to-int and int/float-to-bool mutations pass X117 check_payload because Python compares True == 1 and False == 0."
+    },
+    {
+      "severity": "medium",
+      "title": "Leaf compare_metrics accepts numeric strings",
+      "evidence": "Exact numeric strings are converted with float() and pass the legacy leaf comparator."
+    },
+    {
+      "severity": "low",
+      "title": "Default JSON loading accepts duplicate keys",
+      "evidence": "Same-key and shadowed duplicate-key documents parse to the expected final value and pass X117 check_payload."
+    },
+    {
+      "severity": "info",
+      "title": "One predeclared magnitude prediction was not reproduced",
+      "evidence": "The tiny-float-to-False leaf mutation is rejected because X117 compare_metrics also applies its final max_relative gate; observed old false accepts are 14 rather than 15."
+    }
+  ],
+  "checks_not_run": [
+    "No flow-solver step or field output",
+    "No remote or GPU job",
+    "No stationarity or experimental C_T assessment",
+    "No external reviewer sign-off",
+    "No concurrent-writer or filesystem fault injection"
+  ],
+  "independence_limitations": "X128 reimplements the strict comparator without calling X117 metric code; X117 is imported only to reproduce legacy acceptance. This is an independent implementation, not an external reviewer signature.",
+  "disposition": "Request changes to X117 evidence comparison before treating --check as a type-sensitive reproducibility gate. The real X117 payload passes the X128 strict gate; physical drag accuracy remains untested."
+}
