@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "actual_rank": 2,
+      "backend": "float32",
+      "backend_values": [
+        1.0,
+        8.881784197001252e-16
+      ],
+      "expect_fallback": true,
+      "fallback_calls": 1,
+      "matrix": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          8.881784285819094e-16
+        ]
+      ],
+      "name": "float32_downcast",
+      "passed": true,
+      "reference_rank": 2,
+      "shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "actual_rank": 1,
+      "backend": "unsorted",
+      "backend_values": [
+        0.0,
+        1e-16,
+        1.0
+      ],
+      "expect_fallback": true,
+      "fallback_calls": 1,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1e-16,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "name": "unsorted_values",
+      "passed": true,
+      "reference_rank": 1,
+      "shape": [
+        3,
+        3
+      ]
+    },
+    {
+      "actual_rank": 2,
+      "backend": "float64",
+      "backend_values": [
+        1.0,
+        1e-10,
+        0.0
+      ],
+      "expect_fallback": false,
+      "fallback_calls": 0,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1e-10,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "name": "valid_float64_full",
+      "passed": true,
+      "reference_rank": 2,
+      "shape": [
+        3,
+        3
+      ]
+    },
+    {
+      "actual_rank": 1,
+      "backend": "float64",
+      "backend_values": [
+        1.0,
+        1e-16,
+        0.0
+      ],
+      "expect_fallback": false,
+      "fallback_calls": 0,
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1e-16,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "name": "valid_float64_deficient",
+      "passed": true,
+      "reference_rank": 1,
+      "shape": [
+        3,
+        3
+      ]
+    },
+    {
+      "actual_rank": 0,
+      "backend": "float64",
+      "backend_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expect_fallback": false,
+      "fallback_calls": 0,
+      "matrix": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "name": "valid_float64_zero",
+      "passed": true,
+      "reference_rank": 0,
+      "shape": [
+        3,
+        3
+      ]
+    },
+    {
+      "actual_rank": 2,
+      "backend": "float64",
+      "backend_values": [
+        35.12722333357467,
+        2.4653966969165175,
+        4.162000462579691e-16
+      ],
+      "expect_fallback": false,
+      "fallback_calls": 0,
+      "matrix": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        [
+          6.0,
+          7.0,
+          8.0,
+          9.0,
+          10.0
+        ],
+        [
+          11.0,
+          12.0,
+          13.0,
+          14.0,
+          15.0
+        ]
+      ],
+      "name": "valid_float64_rectangular",
+      "passed": true,
+      "reference_rank": 2,
+      "shape": [
+        3,
+        5
+      ]
+    }
+  ],
+  "reference": {
+    "method": "numpy.linalg.matrix_rank on max-normalized float64 matrix",
+    "qualification": "independent algebraic reference; not experimental data"
+  },
+  "schema": "tensorlbm.rank-svd-output-contract/1",
+  "summary": {
+    "disposition": "PASS",
+    "failed": 0,
+    "false_accepts": 0,
+    "malformed_cases": 2,
+    "passed": 6,
+    "total": 6
+  },
+  "task_key": "theme-siteadapt-1230-1837-62"
+}

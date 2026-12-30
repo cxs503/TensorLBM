@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-12-30T18:50:03.101917+00:00",
+  "rows": [
+    {
+      "collected": 23,
+      "failed": 0,
+      "file": "tests/test_theme_siteadapt_1230_1837_62_svd_output_contract.py"
+    }
+  ],
+  "schema": "tensorlbm.pytest-cache-summary/1",
+  "source": ".pytest_cache/v/cache",
+  "summary": {
+    "collected": 23,
+    "failed": 0,
+    "passed": 23
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "tensorlbm.site-gate/1",
+  "task_key": "theme-siteadapt-1230-1837-62",
+  "files": [
+    {
+      "file": "src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py",
+      "findings": []
+    },
+    {
+      "file": "benchmarks/theme_siteadapt_1230_1837_62_svd_output_contract.py",
+      "findings": []
+    },
+    {
+      "file": "tests/test_theme_siteadapt_1230_1837_62_svd_output_contract.py",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/REPORT.md",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/case.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/commands.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/verdict.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/before.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/after.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/after_optimized.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/pytest_new_summary.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/pytest_related_summary.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1837-62/report_receipt.json",
+      "findings": []
+    }
+  ]
+}

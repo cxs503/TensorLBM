@@ -1,0 +1,22 @@
+{
+  "schema": "tensorlbm.rank-svd-output-contract.verdict/1",
+  "task_key": "theme-siteadapt-1230-1837-62",
+  "development_status": "fixed-pending-verification",
+  "pre_change": {
+    "malformed_cases": 2,
+    "false_accepts": 2,
+    "disposition": "REQUEST_CHANGES"
+  },
+  "post_change": {
+    "cases": 6,
+    "passed": 6,
+    "malformed_false_accepts": 0,
+    "valid_controls_unchanged": 4,
+    "new_pytest_passed": 23,
+    "related_pytest_passed": 151,
+    "remote_jobs": 0
+  },
+  "engineering_validation": "not_performed",
+  "independent_review": "pending",
+  "notes": "This is an algebraic backend-contract repair. It does not establish SUBOFF physical accuracy or engineering usability."
+}
