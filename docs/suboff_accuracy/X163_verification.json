@@ -1,0 +1,89 @@
+{
+  "schema": "suboff-accuracy-x163-verification/v1",
+  "lane": "X163",
+  "date": "2026-12-30T08:23:41.877502+00:00",
+  "target_tool_commit": "9625a0fdd3ffd558d21b74e1f12f72c6d63eeb59",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x163_x147_normalization_audit.py --run",
+      "exit_code": 0,
+      "result": "PASS; bias=2.88, canonical_C_T=0.6224682714004935, rel_diff=0.000e+00, mutations=19/19 rejected"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x163_x147_normalization_audit.py --check",
+      "exit_code": 0,
+      "result": "PASS; committed evidence replay"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x163_test_x147_normalization_audit.py",
+      "exit_code": 0,
+      "result": "49 passed, 0 failed, 0 skipped, 1 warning in 0.28s"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x163_x147_normalization_audit.py tools/suboff_accuracy/x163_test_x147_normalization_audit.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "site_gate": {
+    "files": [
+      {
+        "path": "docs/suboff_accuracy/X163_prereg.json",
+        "findings": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X163_x147_normalization_audit.json",
+        "findings": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X163_x147_normalization_audit.md",
+        "findings": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X163_verification.json",
+        "findings": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X163_report_receipt.json",
+        "findings": []
+      },
+      {
+        "path": "tools/suboff_accuracy/x163_x147_normalization_audit.py",
+        "findings": []
+      },
+      {
+        "path": "tools/suboff_accuracy/x163_test_x147_normalization_audit.py",
+        "findings": []
+      }
+    ],
+    "all_empty": true
+  },
+  "resource_use": {
+    "solver_runs": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "pytest_wall_s": 0.28
+  },
+  "not_run": [
+    "solver rerun",
+    "remote computation",
+    "experimental-anchor comparison",
+    "grid refinement",
+    "wall-model sensitivity",
+    "long-run stationarity",
+    "different-model verification"
+  ],
+  "disposition": "REQUEST_CHANGES to X147 before absolute C_T or broad error-budget exclusion is reused; pending independent review.",
+  "report": {
+    "id": 40154,
+    "status": "published",
+    "markdown_sha256": "89986c4c0717eeb695ae93e4cdaf16a59a147c2ec3c243a639833db610a1f38a",
+    "figures": 1
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema": "suboff-accuracy-x163-x147-normalization-audit/v1",
+  "lane": "X163",
+  "target": "X147 stream-mode sensitivity",
+  "scope": {
+    "static_audit_only": true,
+    "solver_runs": 0,
+    "remote_runs": 0,
+    "physical_accuracy_claim": false,
+    "valid_absolute_ct_claim": false,
+    "relative_equivalence_claim": true
+  },
+  "sources": {
+    "target_evidence": {
+      "path": "docs/suboff_accuracy/X147_stream_mode_sensitivity.json",
+      "sha256": "4cc65edbb4ad326b9585250a427c529625f4382effe779cbbdc2ac69c85412ea"
+    },
+    "target_tool": {
+      "path": "tools/suboff_accuracy/x147_stream_mode_sensitivity.py",
+      "sha256": "7152b048968100c0e5ee7466ef1d75b58f01bba8036107b0ea82f4e5ed971581"
+    },
+    "target_report": {
+      "path": "docs/suboff_accuracy/X147_stream_mode_sensitivity.md",
+      "sha256": "1e596bc63b56156205e341ba31fba7f7f01e86142e0525da62a1109a1eeb6691"
+    }
+  },
+  "prereg": {
+    "canonical_sha256": "0f735eb309354a6b13a151bd26b041ae1da674c8c6f51c54e3f5f903be586c4a"
+  },
+  "reference": {
+    "formula": "C_T = fx / (0.5 * rho0 * u_in^2 * (S/L^2) * L^2)",
+    "rho0": 1.0,
+    "area_ratio": 0.315764851302,
+    "qualification": "Protocol coefficient definition; analytic bare-hull wetted area; no experimental accuracy qualification for this transient Re=1000 micro-case."
+  },
+  "config": {
+    "L": 40.0,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "area_ratio": 0.315764851302,
+    "steps": 60,
+    "warm": 0
+  },
+  "arms": {
+    "slice": {
+      "stream": "slice",
+      "fx_mean_tail": 0.5660743713378906,
+      "x147_C_T": 1.7927086216334212,
+      "canonical_C_T": 0.6224682714004935,
+      "x147_over_canonical": 2.8799999999999994,
+      "stationary": "未定常(微型尾窗, 仅 6 步, 不作正式定常判定)",
+      "valid_ct_claim": false,
+      "physical_accuracy_claim": false
+    },
+    "roll": {
+      "stream": "roll",
+      "fx_mean_tail": 0.5660743713378906,
+      "x147_C_T": 1.7927086216334212,
+      "canonical_C_T": 0.6224682714004935,
+      "x147_over_canonical": 2.8799999999999994,
+      "stationary": "未定常(微型尾窗, 仅 6 步, 不作正式定常判定)",
+      "valid_ct_claim": false,
+      "physical_accuracy_claim": false
+    }
+  },
+  "comparison": {
+    "x147_abs_diff": 0.0,
+    "x147_rel_diff": 0.0,
+    "canonical_abs_diff": 0.0,
+    "canonical_rel_diff": 0.0,
+    "equiv_tol": 1e-06,
+    "equivalent": true,
+    "scale_invariance_rel_error": 0.0
+  },
+  "secondary_finding": {
+    "json_fx_exact": "0.5660743713378906",
+    "markdown_row_tokens": [
+      "0.565313…"
+    ],
+    "all_rows_match_json": false,
+    "note": "The committed Markdown table does not reproduce the committed JSON force token."
+  },
+  "summary": {
+    "n_arms": 2,
+    "n_not_stationary": 2,
+    "expected_bias_factor": 2.88,
+    "canonical_ct": 0.6224682714004935,
+    "normalization_defect_reproduced": true,
+    "relative_equivalence_preserved": true
+  },
+  "mutation_campaign": [
+    {
+      "mutation": "missing_dynamic_pressure",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "mutation": "missing_length_squared",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "mutation": "area_ratio_plus_1pct",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "mutation": "u_in_plus_1pct",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "mutation": "length_plus_1pct",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "mutation": "rho0_plus_1pct",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "mutation": "raw_force_plus_0p1pct",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "mutation": "relative_difference_nonzero",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "equivalent_true_with_nonzero_difference",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "stationary_claim",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "physical_accuracy_claim",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "source_hash_mismatch",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "prereg_hash_mismatch",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "wrong_schema",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "extra_root_key",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "swapped_stream_labels",
+      "rejected": true,
+      "error_count": 1
+    },
+    {
+      "mutation": "missing_arm",
+      "rejected": true,
+      "error_count": 3
+    },
+    {
+      "mutation": "boolean_as_number",
+      "rejected": true,
+      "error_count": 2
+    },
+    {
+      "mutation": "markdown_force_consistency_flipped",
+      "rejected": true,
+      "error_count": 1
+    }
+  ]
+}
