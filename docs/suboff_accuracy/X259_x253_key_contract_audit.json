@@ -1,0 +1,771 @@
+{
+  "legal_controls": [
+    {
+      "name": "canonical_accept",
+      "x253_accepted": true,
+      "x253_contract": {
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "false_accept": true,
+        "rejected": false
+      },
+      "x253_validate": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 3,
+          "ok": true
+        }
+      },
+      "x259": {
+        "accepted": true,
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "rejected": false,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 3,
+          "ok": true
+        },
+        "result_ok": true
+      },
+      "x259_accepted": true
+    },
+    {
+      "name": "canonical_reject",
+      "x253_accepted": true,
+      "x253_contract": {
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "false_accept": true,
+        "rejected": false
+      },
+      "x253_validate": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": false,
+        "result": {
+          "errors": [
+            "denied"
+          ],
+          "n_independent_checks": 3,
+          "ok": false
+        }
+      },
+      "x259": {
+        "accepted": true,
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "rejected": false,
+        "result": {
+          "errors": [
+            "denied"
+          ],
+          "n_independent_checks": 3,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_accepted": true
+    },
+    {
+      "name": "unicode_reject",
+      "x253_accepted": true,
+      "x253_contract": {
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "false_accept": true,
+        "rejected": false
+      },
+      "x253_validate": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": false,
+        "result": {
+          "errors": [
+            "拒绝：证据不足"
+          ],
+          "n_independent_checks": 2,
+          "ok": false
+        }
+      },
+      "x259": {
+        "accepted": true,
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "rejected": false,
+        "result": {
+          "errors": [
+            "拒绝：证据不足"
+          ],
+          "n_independent_checks": 2,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_accepted": true
+    },
+    {
+      "name": "zero_checks_reject",
+      "x253_accepted": true,
+      "x253_contract": {
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "false_accept": true,
+        "rejected": false
+      },
+      "x253_validate": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": false,
+        "result": {
+          "errors": [
+            "no checks performed"
+          ],
+          "n_independent_checks": 0,
+          "ok": false
+        }
+      },
+      "x259": {
+        "accepted": true,
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "rejected": false,
+        "result": {
+          "errors": [
+            "no checks performed"
+          ],
+          "n_independent_checks": 0,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_accepted": true
+    },
+    {
+      "name": "reordered_keys",
+      "x253_accepted": true,
+      "x253_contract": {
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "false_accept": true,
+        "rejected": false
+      },
+      "x253_validate": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 2,
+          "ok": true
+        }
+      },
+      "x259": {
+        "accepted": true,
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "rejected": false,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 2,
+          "ok": true
+        },
+        "result_ok": true
+      },
+      "x259_accepted": true
+    },
+    {
+      "name": "json_roundtrip",
+      "x253_accepted": true,
+      "x253_contract": {
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "false_accept": true,
+        "rejected": false
+      },
+      "x253_validate": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 2,
+          "ok": true
+        }
+      },
+      "x259": {
+        "accepted": true,
+        "crashed": false,
+        "errors": [],
+        "exception_type": null,
+        "rejected": false,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 2,
+          "ok": true
+        },
+        "result_ok": true
+      },
+      "x259_accepted": true
+    }
+  ],
+  "limitations": [
+    "The delegate is injected to isolate the result-key contract; production provenance files are not modified.",
+    "The same executor performed implementation and tests; independent review is pending.",
+    "No solver step, physical C_T, stationarity, or grid-convergence claim is made."
+  ],
+  "mutation_campaign": [
+    {
+      "name": "extra_str_int",
+      "typed_keys": [
+        {
+          "repr": "2",
+          "type": "int"
+        },
+        {
+          "repr": "'errors'",
+          "type": "str"
+        },
+        {
+          "repr": "'extra'",
+          "type": "str"
+        },
+        {
+          "repr": "'n_independent_checks'",
+          "type": "str"
+        },
+        {
+          "repr": "'ok'",
+          "type": "str"
+        }
+      ],
+      "x253_contract": {
+        "crashed": true,
+        "errors": [],
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "rejected": false
+      },
+      "x253_crashed": true,
+      "x253_false_accept": false,
+      "x253_validate": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x259": {
+        "accepted": false,
+        "crashed": false,
+        "errors": [
+          "delegate result keys must be strings",
+          "delegate result keys differ: missing=[], extra=['<int>x1', '<str>x1']"
+        ],
+        "exception_type": null,
+        "rejected": true,
+        "result": {
+          "errors": [
+            "delegate result keys must be strings",
+            "delegate result keys differ: missing=[], extra=['<int>x1', '<str>x1']"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_crashed": false,
+      "x259_rejected": true
+    },
+    {
+      "name": "extra_int_none",
+      "typed_keys": [
+        {
+          "repr": "None",
+          "type": "NoneType"
+        },
+        {
+          "repr": "2",
+          "type": "int"
+        },
+        {
+          "repr": "'errors'",
+          "type": "str"
+        },
+        {
+          "repr": "'n_independent_checks'",
+          "type": "str"
+        },
+        {
+          "repr": "'ok'",
+          "type": "str"
+        }
+      ],
+      "x253_contract": {
+        "crashed": true,
+        "errors": [],
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "rejected": false
+      },
+      "x253_crashed": true,
+      "x253_false_accept": false,
+      "x253_validate": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x259": {
+        "accepted": false,
+        "crashed": false,
+        "errors": [
+          "delegate result keys must be strings",
+          "delegate result keys differ: missing=[], extra=['<NoneType>x1', '<int>x1']"
+        ],
+        "exception_type": null,
+        "rejected": true,
+        "result": {
+          "errors": [
+            "delegate result keys must be strings",
+            "delegate result keys differ: missing=[], extra=['<NoneType>x1', '<int>x1']"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_crashed": false,
+      "x259_rejected": true
+    },
+    {
+      "name": "extra_str_none",
+      "typed_keys": [
+        {
+          "repr": "None",
+          "type": "NoneType"
+        },
+        {
+          "repr": "'errors'",
+          "type": "str"
+        },
+        {
+          "repr": "'extra'",
+          "type": "str"
+        },
+        {
+          "repr": "'n_independent_checks'",
+          "type": "str"
+        },
+        {
+          "repr": "'ok'",
+          "type": "str"
+        }
+      ],
+      "x253_contract": {
+        "crashed": true,
+        "errors": [],
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "rejected": false
+      },
+      "x253_crashed": true,
+      "x253_false_accept": false,
+      "x253_validate": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x259": {
+        "accepted": false,
+        "crashed": false,
+        "errors": [
+          "delegate result keys must be strings",
+          "delegate result keys differ: missing=[], extra=['<NoneType>x1', '<str>x1']"
+        ],
+        "exception_type": null,
+        "rejected": true,
+        "result": {
+          "errors": [
+            "delegate result keys must be strings",
+            "delegate result keys differ: missing=[], extra=['<NoneType>x1', '<str>x1']"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_crashed": false,
+      "x259_rejected": true
+    },
+    {
+      "name": "extra_bytes_str",
+      "typed_keys": [
+        {
+          "repr": "b'extra'",
+          "type": "bytes"
+        },
+        {
+          "repr": "'errors'",
+          "type": "str"
+        },
+        {
+          "repr": "'extra'",
+          "type": "str"
+        },
+        {
+          "repr": "'n_independent_checks'",
+          "type": "str"
+        },
+        {
+          "repr": "'ok'",
+          "type": "str"
+        }
+      ],
+      "x253_contract": {
+        "crashed": true,
+        "errors": [],
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "rejected": false
+      },
+      "x253_crashed": true,
+      "x253_false_accept": false,
+      "x253_validate": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x259": {
+        "accepted": false,
+        "crashed": false,
+        "errors": [
+          "delegate result keys must be strings",
+          "delegate result keys differ: missing=[], extra=['<bytes>x1', '<str>x1']"
+        ],
+        "exception_type": null,
+        "rejected": true,
+        "result": {
+          "errors": [
+            "delegate result keys must be strings",
+            "delegate result keys differ: missing=[], extra=['<bytes>x1', '<str>x1']"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_crashed": false,
+      "x259_rejected": true
+    },
+    {
+      "name": "extra_tuple_str",
+      "typed_keys": [
+        {
+          "repr": "'errors'",
+          "type": "str"
+        },
+        {
+          "repr": "'extra'",
+          "type": "str"
+        },
+        {
+          "repr": "'n_independent_checks'",
+          "type": "str"
+        },
+        {
+          "repr": "'ok'",
+          "type": "str"
+        },
+        {
+          "repr": "(1, 2)",
+          "type": "tuple"
+        }
+      ],
+      "x253_contract": {
+        "crashed": true,
+        "errors": [],
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "rejected": false
+      },
+      "x253_crashed": true,
+      "x253_false_accept": false,
+      "x253_validate": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x259": {
+        "accepted": false,
+        "crashed": false,
+        "errors": [
+          "delegate result keys must be strings",
+          "delegate result keys differ: missing=[], extra=['<str>x1', '<tuple>x1']"
+        ],
+        "exception_type": null,
+        "rejected": true,
+        "result": {
+          "errors": [
+            "delegate result keys must be strings",
+            "delegate result keys differ: missing=[], extra=['<str>x1', '<tuple>x1']"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_crashed": false,
+      "x259_rejected": true
+    },
+    {
+      "name": "missing_plus_str_int",
+      "typed_keys": [
+        {
+          "repr": "2",
+          "type": "int"
+        },
+        {
+          "repr": "'errors'",
+          "type": "str"
+        },
+        {
+          "repr": "'extra'",
+          "type": "str"
+        },
+        {
+          "repr": "'ok'",
+          "type": "str"
+        }
+      ],
+      "x253_contract": {
+        "crashed": true,
+        "errors": [],
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "rejected": false
+      },
+      "x253_crashed": true,
+      "x253_false_accept": false,
+      "x253_validate": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x259": {
+        "accepted": false,
+        "crashed": false,
+        "errors": [
+          "delegate result keys must be strings",
+          "delegate result keys differ: missing=['n_independent_checks'], extra=['<int>x1', '<str>x1']",
+          "delegate result.n_independent_checks must be a non-negative integer"
+        ],
+        "exception_type": null,
+        "rejected": true,
+        "result": {
+          "errors": [
+            "delegate result keys must be strings",
+            "delegate result keys differ: missing=['n_independent_checks'], extra=['<int>x1', '<str>x1']",
+            "delegate result.n_independent_checks must be a non-negative integer"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_crashed": false,
+      "x259_rejected": true
+    },
+    {
+      "name": "extra_bool_str",
+      "typed_keys": [
+        {
+          "repr": "True",
+          "type": "bool"
+        },
+        {
+          "repr": "'errors'",
+          "type": "str"
+        },
+        {
+          "repr": "'extra'",
+          "type": "str"
+        },
+        {
+          "repr": "'n_independent_checks'",
+          "type": "str"
+        },
+        {
+          "repr": "'ok'",
+          "type": "str"
+        }
+      ],
+      "x253_contract": {
+        "crashed": true,
+        "errors": [],
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "rejected": false
+      },
+      "x253_crashed": true,
+      "x253_false_accept": false,
+      "x253_validate": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x259": {
+        "accepted": false,
+        "crashed": false,
+        "errors": [
+          "delegate result keys must be strings",
+          "delegate result keys differ: missing=[], extra=['<bool>x1', '<str>x1']"
+        ],
+        "exception_type": null,
+        "rejected": true,
+        "result": {
+          "errors": [
+            "delegate result keys must be strings",
+            "delegate result keys differ: missing=[], extra=['<bool>x1', '<str>x1']"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_crashed": false,
+      "x259_rejected": true
+    },
+    {
+      "name": "extra_float_str",
+      "typed_keys": [
+        {
+          "repr": "1.5",
+          "type": "float"
+        },
+        {
+          "repr": "'errors'",
+          "type": "str"
+        },
+        {
+          "repr": "'extra'",
+          "type": "str"
+        },
+        {
+          "repr": "'n_independent_checks'",
+          "type": "str"
+        },
+        {
+          "repr": "'ok'",
+          "type": "str"
+        }
+      ],
+      "x253_contract": {
+        "crashed": true,
+        "errors": [],
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "rejected": false
+      },
+      "x253_crashed": true,
+      "x253_false_accept": false,
+      "x253_validate": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x259": {
+        "accepted": false,
+        "crashed": false,
+        "errors": [
+          "delegate result keys must be strings",
+          "delegate result keys differ: missing=[], extra=['<float>x1', '<str>x1']"
+        ],
+        "exception_type": null,
+        "rejected": true,
+        "result": {
+          "errors": [
+            "delegate result keys must be strings",
+            "delegate result keys differ: missing=[], extra=['<float>x1', '<str>x1']"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "result_ok": false
+      },
+      "x259_crashed": false,
+      "x259_rejected": true
+    }
+  ],
+  "prereg": {
+    "falsification_condition": "若 X253 崩溃数 <4/8、出现任一假接受、X259 任一变异未被结构化拒绝或抛出异常、或 X259 拒绝任一合法控件，则相应预测证伪；不得事后调整变异集合或阈值。",
+    "hypothesis": "X253 仅测试字段值类型而未测试对象键类型；当额外键集合含混合 Python 类型时，sorted(set(result) - RESULT_KEYS) 抛出 TypeError，且 strict_validate 不捕获该合同校验异常。8 类预声明键变异中至少 4 类崩溃、0 类假接受；X259 键集硬化校验无异常拒绝 8/8 并接受 6/6 合法控件。",
+    "kind": "audit",
+    "lane": "X259",
+    "predicted_magnitude": {
+      "gpu_jobs": 0,
+      "legal_control_total": 6,
+      "mutation_total": 8,
+      "node_hours": 0.0,
+      "remote_jobs": 0,
+      "solver_steps": 0,
+      "x253_crashes": ">=4/8",
+      "x253_false_accepts": "0/8",
+      "x259_legal_accepts": "6/6",
+      "x259_rejections": "8/8",
+      "x259_unhandled_exceptions": 0
+    }
+  },
+  "prereg_sha256": "0727f4bd4b1121e2f6bd6a455b57ee41079c73f7ccab84208f690fe1f6542668",
+  "schema": "tensorlbm.suboff_accuracy.x259-key-contract-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "physical_ct_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "summary": {
+    "gpu_jobs": 0,
+    "legal_control_total": 6,
+    "mutation_total": 8,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "x253_contract_crashes": 8,
+    "x253_crashes": 8,
+    "x253_false_accepts": 0,
+    "x253_legal_accepts": 6,
+    "x253_validate_crashes": 8,
+    "x259_crashes": 0,
+    "x259_legal_accepts": 6,
+    "x259_rejections": 8
+  },
+  "target": {
+    "commit": "bf239b5a13ada2e5eefefcf5c20b83de9be46490",
+    "source_sha256": {
+      "docs/suboff_accuracy/X253_prereg.json": "bc57a4b0cc3c334dff1850868769593218b73410bd066645a74e5c1a0270045c",
+      "docs/suboff_accuracy/X253_x249_delegate_result_audit.json": "a063793c4ab83bcb1d9a686ecaac2444164793129601332287f5dd9e07c1b352",
+      "tools/suboff_accuracy/x253_test_x249_delegate_result_audit.py": "e3425bc40f5819eb41498a4b376673c6671d78efab70675055d18173d78631ad",
+      "tools/suboff_accuracy/x253_x249_delegate_result_audit.py": "b7208ac4068b2e33dfe98e5bc142dcb5044e3a0cac6fbd710ee521f8d8ee3f66"
+    }
+  }
+}

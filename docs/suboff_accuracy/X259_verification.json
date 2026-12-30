@@ -1,0 +1,80 @@
+{
+  "commands": [
+    {
+      "cmd": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x259_test_x253_key_contract_audit.py",
+      "name": "focused_pytest",
+      "passed": 61,
+      "rc": 0,
+      "wall_s": 1.5204421281814575
+    },
+    {
+      "cmd": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x253_test_x249_delegate_result_audit.py",
+      "name": "x253_regression",
+      "passed": 60,
+      "rc": 0,
+      "wall_s": 2.1916059106588364
+    },
+    {
+      "cmd": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x253_test_x249_delegate_result_audit.py tools/suboff_accuracy/x259_test_x253_key_contract_audit.py",
+      "name": "combined_pytest",
+      "passed": 121,
+      "rc": 0,
+      "wall_s": 1.806482583284378
+    },
+    {
+      "cmd": "/usr/bin/python3 tools/suboff_accuracy/x259_x253_key_contract_audit.py --check",
+      "name": "check",
+      "rc": 0,
+      "result": {
+        "ok": true,
+        "problems": []
+      },
+      "wall_s": 0.17546267062425613
+    },
+    {
+      "cmd": "/usr/bin/python3 -O tools/suboff_accuracy/x259_x253_key_contract_audit.py --check",
+      "name": "optimized_check",
+      "rc": 0,
+      "result": {
+        "ok": true,
+        "problems": []
+      },
+      "wall_s": 0.17518453672528267
+    },
+    {
+      "cmd": "/usr/bin/python3 -m py_compile tools/suboff_accuracy/x259_x253_key_contract_audit.py tools/suboff_accuracy/x259_test_x253_key_contract_audit.py",
+      "name": "py_compile",
+      "rc": 0,
+      "wall_s": 0.05853390693664551
+    },
+    {
+      "cmd": "git diff --check",
+      "name": "git_diff_check",
+      "rc": 0,
+      "wall_s": 0.03490061312913895
+    }
+  ],
+  "independent_review": "not_run",
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "tensorlbm.suboff_accuracy.x259-verification/v1",
+  "sha256": {
+    "docs/suboff_accuracy/X259_prereg.json": "0727f4bd4b1121e2f6bd6a455b57ee41079c73f7ccab84208f690fe1f6542668",
+    "docs/suboff_accuracy/X259_x253_key_contract_audit.json": "4a5d1cd91d48e75eca1eaaae5c91a86331d1e37e69eb1ced7101acbd7255e546",
+    "docs/suboff_accuracy/X259_x253_key_contract_audit.md": "d2d8ba6270f697093be5dac0acdb928e79b39b30d0ef468398b45c131260a2eb",
+    "tools/suboff_accuracy/x259_test_x253_key_contract_audit.py": "4806dc6114fb2a4a8fd9f85fa056bb4958cd670d48ab5beefc2dfc859f86d2fa",
+    "tools/suboff_accuracy/x259_x253_key_contract_audit.py": "459e882a43eab94c50f6c36e3a9d0a56378a5432c087534e82ed63f1c6571b4d"
+  },
+  "site_gate": {
+    "docs/suboff_accuracy/X259_prereg.json": [],
+    "docs/suboff_accuracy/X259_x253_key_contract_audit.json": [],
+    "docs/suboff_accuracy/X259_x253_key_contract_audit.md": [],
+    "tools/suboff_accuracy/x259_test_x253_key_contract_audit.py": [],
+    "tools/suboff_accuracy/x259_x253_key_contract_audit.py": []
+  },
+  "status": "implementation-complete-pending-independent-verification"
+}
