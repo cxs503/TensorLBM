@@ -1,0 +1,410 @@
+{
+  "checks_not_run": [
+    "solver steps",
+    "remote compute",
+    "GPU",
+    "physical C_T",
+    "stationarity",
+    "grid convergence",
+    "filesystem TOCTOU stress",
+    "independent human review"
+  ],
+  "counts": {
+    "n_legal_controls": 6,
+    "n_legal_strict_final_matches": 6,
+    "n_legal_target_final_matches": 6,
+    "n_mutations": 6,
+    "n_prediction_mismatch": 3,
+    "n_x254_contract_accept": 6,
+    "n_x254_final_crash": 0,
+    "n_x254_final_false_accept": 3,
+    "n_x254_final_other": 3,
+    "n_x254_legal_contract_accept": 6,
+    "n_x261_contract_reject": 6,
+    "n_x261_final_crash": 0,
+    "n_x261_final_reject": 6,
+    "n_x261_legal_contract_accept": 6
+  },
+  "findings": [
+    {
+      "evidence": {
+        "mutations": [
+          "M01",
+          "M05"
+        ]
+      },
+      "id": "X261-F1",
+      "remediation": "Require type(result) is dict before any consistency check or downstream consumption.",
+      "severity": "high_blocking",
+      "title": "X254 final-false-accepts outer dict subclasses that mask non-empty errors during consistency reads"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "M03"
+        ]
+      },
+      "id": "X261-F2",
+      "remediation": "Require type(errors) is list before evaluating truthiness or iterating errors.",
+      "severity": "high_blocking",
+      "title": "X254 final-false-accepts an outer list subclass that reports false while iteration yields real errors"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "M02",
+          "M04",
+          "M06"
+        ]
+      },
+      "id": "X261-F3",
+      "remediation": "Reject subclasses at the boundary or copy into exact built-in containers once and validate the copy.",
+      "severity": "medium",
+      "title": "Inner subclasses pass X254 consistency but X240 rejects them; repeated reads remain non-atomic"
+    }
+  ],
+  "independence_limitations": [
+    "Same executor and shared context; no second-model review.",
+    "Static/module-boundary audit only; no solver field or physical C_T computation.",
+    "The injected subclasses demonstrate a contract bypass; production emission of such objects is not established."
+  ],
+  "legal_controls": {
+    "cases": [
+      {
+        "description": "real X240 and X154 modules",
+        "expected_final_ok": true,
+        "id": "L01",
+        "layer": "real",
+        "strict": {
+          "errors": [],
+          "n_independent_checks": 134,
+          "ok": true,
+          "status": "accept"
+        },
+        "strict_final_matches": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 134,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_final_matches": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": true
+      },
+      {
+        "description": "valid outer success with extra key",
+        "expected_final_ok": true,
+        "id": "L02",
+        "layer": "x240",
+        "strict": {
+          "errors": [],
+          "n_independent_checks": 65,
+          "ok": true,
+          "status": "accept"
+        },
+        "strict_final_matches": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 65,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_final_matches": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": true
+      },
+      {
+        "description": "valid outer failure with reason",
+        "expected_final_ok": false,
+        "id": "L03",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "reason"
+          ],
+          "n_independent_checks": 32,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_final_matches": true,
+        "target": {
+          "errors": [
+            "reason"
+          ],
+          "n_independent_checks": 32,
+          "ok": false,
+          "status": "reject"
+        },
+        "target_final_matches": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": true
+      },
+      {
+        "description": "valid inner success",
+        "expected_final_ok": true,
+        "id": "L04",
+        "layer": "x154",
+        "strict": {
+          "errors": [],
+          "n_independent_checks": 83,
+          "ok": true,
+          "status": "accept"
+        },
+        "strict_final_matches": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 83,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_final_matches": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": true
+      },
+      {
+        "description": "valid inner failure with reason",
+        "expected_final_ok": false,
+        "id": "L05",
+        "layer": "x154",
+        "strict": {
+          "errors": [
+            "reason"
+          ],
+          "n_independent_checks": 50,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_final_matches": true,
+        "target": {
+          "errors": [
+            "reason"
+          ],
+          "n_independent_checks": 50,
+          "ok": false,
+          "status": "reject"
+        },
+        "target_final_matches": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": true
+      },
+      {
+        "description": "minimal valid outer success",
+        "expected_final_ok": true,
+        "id": "L06",
+        "layer": "x240",
+        "strict": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true,
+          "status": "accept"
+        },
+        "strict_final_matches": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_final_matches": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": true
+      }
+    ],
+    "n_predeclared": 6
+  },
+  "mutation_audit": {
+    "cases": [
+      {
+        "classification": "accept",
+        "description": "outer dict subclass masks errors during item access",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M01",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X261 non-exact gate result: result must be an exact dict"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 59,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": false
+      },
+      {
+        "classification": "reject",
+        "description": "inner dict subclass masks errors during item access",
+        "expectation_match": false,
+        "expected": "false_accept",
+        "id": "M02",
+        "layer": "x154",
+        "strict": {
+          "errors": [
+            "X261 non-exact gate result: result must be an exact dict"
+          ],
+          "n_independent_checks": 47,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [
+            "failure"
+          ],
+          "n_independent_checks": 48,
+          "ok": false,
+          "status": "reject"
+        },
+        "target_false_accept": false,
+        "x254_contract_accept": true,
+        "x261_contract_accept": false
+      },
+      {
+        "classification": "accept",
+        "description": "outer list subclass reports false while containing an error",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M03",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X261 non-exact gate result: errors must be an exact list"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 59,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": false
+      },
+      {
+        "classification": "reject",
+        "description": "inner list subclass reports false while containing an error",
+        "expectation_match": false,
+        "expected": "false_accept",
+        "id": "M04",
+        "layer": "x154",
+        "strict": {
+          "errors": [
+            "X261 non-exact gate result: errors must be an exact list"
+          ],
+          "n_independent_checks": 47,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [
+            "failure"
+          ],
+          "n_independent_checks": 48,
+          "ok": false,
+          "status": "reject"
+        },
+        "target_false_accept": false,
+        "x254_contract_accept": true,
+        "x261_contract_accept": false
+      },
+      {
+        "classification": "accept",
+        "description": "outer dict subclass changes get(errors) after contract reads",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M05",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X261 non-exact gate result: result must be an exact dict"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 59,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true,
+        "x254_contract_accept": true,
+        "x261_contract_accept": false
+      },
+      {
+        "classification": "reject",
+        "description": "inner dict subclass changes get(errors) after contract reads",
+        "expectation_match": false,
+        "expected": "false_accept",
+        "id": "M06",
+        "layer": "x154",
+        "strict": {
+          "errors": [
+            "X261 non-exact gate result: result must be an exact dict"
+          ],
+          "n_independent_checks": 47,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [
+            "failure"
+          ],
+          "n_independent_checks": 48,
+          "ok": false,
+          "status": "reject"
+        },
+        "target_false_accept": false,
+        "x254_contract_accept": true,
+        "x261_contract_accept": false
+      }
+    ],
+    "n_predeclared": 6
+  },
+  "prereg": {
+    "kind": "audit",
+    "lane": "X261",
+    "sha256": "200954b5fb65ccf1802934351d1f96b6a37a5ac952cf4168e4eca9b3dd086fd5",
+    "target": "X254 ConsistentModuleProxy/_consistency_error exact result-container contract"
+  },
+  "reviewed_commit": "e9b5ad0049ddde91114c2c022fcadc6ed6a362c1",
+  "schema": "suboff-accuracy-x261-x254-container-contract-audit/v1",
+  "source_files": {
+    "tools/suboff_accuracy/x154_x127_adversarial_audit.py": "b64bacdad26efd48de4f4196d0001d657bd4856777a54522387781da62889e3e",
+    "tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py": "c3db95e5f05c68b54d23a7917d53e41ad861995218ba10031b4aa6dfb74e003d",
+    "tools/suboff_accuracy/x244_x240_toctou_audit.py": "f50854565ccf43b92b27a4920931505b7377d07e81fc055e0980019d70f69be1",
+    "tools/suboff_accuracy/x251_x244_result_contract_audit.py": "5571f27fb0c92d09fa9affe8d3f8ab2fd0470bdba44260f905d0291adcfa8629",
+    "tools/suboff_accuracy/x254_x251_consistency_audit.py": "774f255623a4cb2228abb642043dfb2fb8fe5c4a6d58406a34e5af9374a97967"
+  },
+  "strict_gate_pass": true,
+  "summary": {
+    "prediction_mismatch": 3,
+    "x254_contract_accept": 6,
+    "x254_final_crash": 0,
+    "x254_final_false_accept": 3,
+    "x261_contract_reject": 6,
+    "x261_final_crash": 0,
+    "x261_final_reject": 6,
+    "x261_legal_contract_accept": 6
+  },
+  "target_gate_pass": false
+}
