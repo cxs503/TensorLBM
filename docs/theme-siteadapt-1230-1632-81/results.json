@@ -1,0 +1,470 @@
+{
+  "after_tool": "tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py",
+  "after_tool_sha256": "baed514e666deb545a9e6032f8d756303a3fd995b3318e29c34aaed73f91c7ea",
+  "all_expectations": true,
+  "before_ref": "72a5b55f0c66b0f77a47685d3d2dd6a6207a2405",
+  "before_tool": "tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py",
+  "before_tool_sha256": "88856212a59aa736b9c2c31e474b6d325b8f18d91d748ae3cc5ae1afbef5b553",
+  "controls": [
+    {
+      "after": {
+        "accepted": true
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "name": "canonical"
+    },
+    {
+      "after": {
+        "accepted": true
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "name": "compact"
+    },
+    {
+      "after": {
+        "accepted": true
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "name": "stricter_cap"
+    },
+    {
+      "after": {
+        "accepted": true
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "name": "empty_allowlist"
+    },
+    {
+      "after": {
+        "accepted": true
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "name": "heavy_file"
+    },
+    {
+      "after": {
+        "accepted": true
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "name": "snapshot_file"
+    }
+  ],
+  "coverage_probes": [
+    {
+      "after": {
+        "all_pass": false,
+        "counts": {
+          "allowlist_drift": 0,
+          "allowlist_entries": 0,
+          "allowlist_stale": 0,
+          "heavy_tracked": 1,
+          "new_heavy_tracked": 1,
+          "oversize_tracked": 0,
+          "total_findings": 1,
+          "tracked_entries": 2
+        },
+        "findings": [
+          {
+            "kind": "new_heavy_tracked",
+            "path": "models/export.ckpt",
+            "reason": "tracked heavy file is not in the frozen allowlist",
+            "size_bytes": 5
+          }
+        ]
+      },
+      "after_expected": true,
+      "before": {
+        "all_pass": true,
+        "counts": {
+          "allowlist_drift": 0,
+          "allowlist_entries": 0,
+          "allowlist_stale": 0,
+          "heavy_tracked": 0,
+          "new_heavy_tracked": 0,
+          "oversize_tracked": 0,
+          "total_findings": 0,
+          "tracked_entries": 2
+        },
+        "findings": []
+      },
+      "before_false_accept": true,
+      "name": "model.ckpt"
+    },
+    {
+      "after": {
+        "all_pass": false,
+        "counts": {
+          "allowlist_drift": 0,
+          "allowlist_entries": 0,
+          "allowlist_stale": 0,
+          "heavy_tracked": 1,
+          "new_heavy_tracked": 1,
+          "oversize_tracked": 0,
+          "total_findings": 1,
+          "tracked_entries": 2
+        },
+        "findings": [
+          {
+            "kind": "new_heavy_tracked",
+            "path": "models/export.onnx",
+            "reason": "tracked heavy file is not in the frozen allowlist",
+            "size_bytes": 5
+          }
+        ]
+      },
+      "after_expected": true,
+      "before": {
+        "all_pass": true,
+        "counts": {
+          "allowlist_drift": 0,
+          "allowlist_entries": 0,
+          "allowlist_stale": 0,
+          "heavy_tracked": 0,
+          "new_heavy_tracked": 0,
+          "oversize_tracked": 0,
+          "total_findings": 0,
+          "tracked_entries": 2
+        },
+        "findings": []
+      },
+      "before_false_accept": true,
+      "name": "model.onnx"
+    },
+    {
+      "after": {
+        "all_pass": false,
+        "counts": {
+          "allowlist_drift": 0,
+          "allowlist_entries": 0,
+          "allowlist_stale": 0,
+          "heavy_tracked": 1,
+          "new_heavy_tracked": 1,
+          "oversize_tracked": 0,
+          "total_findings": 1,
+          "tracked_entries": 2
+        },
+        "findings": [
+          {
+            "kind": "new_heavy_tracked",
+            "path": "models/export.safetensors",
+            "reason": "tracked heavy file is not in the frozen allowlist",
+            "size_bytes": 5
+          }
+        ]
+      },
+      "after_expected": true,
+      "before": {
+        "all_pass": true,
+        "counts": {
+          "allowlist_drift": 0,
+          "allowlist_entries": 0,
+          "allowlist_stale": 0,
+          "heavy_tracked": 0,
+          "new_heavy_tracked": 0,
+          "oversize_tracked": 0,
+          "total_findings": 0,
+          "tracked_entries": 2
+        },
+        "findings": []
+      },
+      "before_false_accept": true,
+      "name": "model.safetensors"
+    },
+    {
+      "after": {
+        "all_pass": false,
+        "counts": {
+          "oversize_snapshot_tracked": 0,
+          "total_findings": 1,
+          "tracked_snapshot_entries": 1
+        },
+        "findings": [
+          {
+            "actual_entry_count": 1,
+            "actual_inventory_sha256": "a50d8de3a196988616bd4b3e9b1deb12d127ffd32d3c00cf242e281e6b98d282",
+            "expected_entry_count": 0,
+            "expected_inventory_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "kind": "snapshot_inventory_drift",
+            "reason": "singular snapshot inventory differs from the frozen baseline"
+          }
+        ]
+      },
+      "after_expected": true,
+      "before": {
+        "all_pass": true,
+        "counts": {
+          "allowlist_drift": 0,
+          "allowlist_entries": 0,
+          "allowlist_stale": 0,
+          "heavy_tracked": 0,
+          "new_heavy_tracked": 0,
+          "oversize_tracked": 0,
+          "total_findings": 0,
+          "tracked_entries": 2
+        },
+        "findings": []
+      },
+      "before_false_accept": true,
+      "name": "singular-snapshot"
+    }
+  ],
+  "invalid_cases": [
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "policy keys mismatch: missing=[], extra=['extra']",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "extra_top_level"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "policy task_key does not match the ratchet contract",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "wrong_task_key"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "allowlist sha256 must be a 64-character lowercase hex string",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "nonhex_sha256"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "allowlist path must be a canonical repository-relative path",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "absolute_path"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "allowlist path must be a canonical repository-relative path",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "parent_path"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "allowlist path must be a canonical repository-relative path",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "backslash_path"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "policy heavy_suffixes does not match the ratchet contract",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "duplicate_suffix"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "allowlist paths must be unique and sorted",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "unsorted_allowlist"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "policy max_bytes must be an integer in [1, 20971520]",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "raised_max_bytes"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "policy snapshot_dir_names does not match the ratchet contract",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "removed_snapshot_name"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "allowlist path is not heavy: src/mod.py",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "nonheavy_allowlist_path"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "unsupported policy schema_version: True",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "bool_schema_version"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "allowlist paths must be unique and sorted",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": false,
+        "error_message": "duplicate allowlist path: benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/out/dhc_ra1e5_N128.npz",
+        "error_type": "RatchetError"
+      },
+      "before_false_accept": false,
+      "name": "duplicate_allowlist_path"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "duplicate JSON key: max_bytes",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "duplicate_json_key"
+    },
+    {
+      "after": {
+        "accepted": false,
+        "error_message": "non-finite JSON constant: NaN",
+        "error_type": "RatchetError"
+      },
+      "after_expected": true,
+      "before": {
+        "accepted": true
+      },
+      "before_false_accept": true,
+      "name": "nonfinite_json_constant"
+    }
+  ],
+  "live": {
+    "legacy": {
+      "all_pass": true,
+      "counts": {
+        "allowlist_drift": 0,
+        "allowlist_entries": 556,
+        "allowlist_stale": 0,
+        "heavy_tracked": 556,
+        "new_heavy_tracked": 0,
+        "oversize_tracked": 0,
+        "total_findings": 0,
+        "tracked_entries": 25181
+      },
+      "findings": []
+    },
+    "singular_snapshot": {
+      "all_pass": true,
+      "counts": {
+        "oversize_snapshot_tracked": 0,
+        "total_findings": 0,
+        "tracked_snapshot_entries": 8
+      },
+      "findings": []
+    }
+  },
+  "schema_version": 1,
+  "snapshot_tool": "tools/theme-siteadapt-1230-1632-81_snapshot_ratchet.py",
+  "snapshot_tool_sha256": "e22fe0c910e1020ca404b5428c2854c42cfd9fcf7f763c87a683bb454277b09c",
+  "summary": {
+    "after_control_accepts": 6,
+    "after_coverage_detections": 4,
+    "after_rejections": 15,
+    "before_coverage_false_accepts": 4,
+    "before_false_accepts": 14,
+    "ci_wired": true,
+    "controls": 6,
+    "coverage_probes": 4,
+    "invalid_cases": 15,
+    "legacy_live_findings": 0,
+    "snapshot_live_findings": 0
+  },
+  "task_key": "theme-siteadapt-1230-1632-81"
+}
