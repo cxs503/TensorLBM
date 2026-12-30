@@ -1,0 +1,63 @@
+{
+  "task_key": "theme-adapp-1230-1212-61",
+  "audited_task_key": "theme-adapp-1230-1002-82",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: AD geometry-optimization gradient evidence integrity and traceability for the SUBOFF C_T error budget",
+  "hypothesis": "The original full-geometry AD/FD evidence gate accepts semantic mutations to physical configuration, geometry baseline, FD raw rows, and derived report fields because it does not bind or recompute all of them.",
+  "canonical_artifacts": [
+    "docs/theme-adapp-1230-1002-82/diagnostic_h1e-5.json",
+    "docs/theme-adapp-1230-1002-82/results.json"
+  ],
+  "predeclared_mutations": [
+    "config_L",
+    "config_steps",
+    "config_re",
+    "config_u_in",
+    "config_epsilon",
+    "config_dtype",
+    "config_init",
+    "config_form",
+    "config_threads",
+    "config_solver",
+    "config_fd_step_unsupported",
+    "baseline_sail_scale",
+    "parameter_values",
+    "eager_parameter_values",
+    "bare_parameter_values",
+    "repeat_parameter_values",
+    "fd_plus_loss",
+    "fd_minus_loss",
+    "fd_gradient_consistent",
+    "fd_per_parameter_error",
+    "fd_active_l2",
+    "controls_full_appendage",
+    "controls_bare_appendage",
+    "cross_gradient_max",
+    "source_commit_malformed",
+    "source_adapter_path",
+    "source_script_path",
+    "eager_loss",
+    "eager_volume",
+    "repeat_volume",
+    "full_volume",
+    "generated_at_invalid",
+    "wall_seconds_negative"
+  ],
+  "acceptance": {
+    "old_false_accepts": "33/33",
+    "strict_rejects": "33/33",
+    "canonical_integrity_accepts": "2/2",
+    "diagnostic_acceptance_pass": true,
+    "original_acceptance_pass": false,
+    "independent_recompute_max_relative_difference_lte": 1e-12,
+    "pytest_passed_gte": 30,
+    "audit_command_rc": 0,
+    "site_gate": []
+  },
+  "stop_rule": "If any predeclared mutation is not reproduced or any canonical artifact is rejected, report HONEST-FAIL without changing the mutation set or thresholds.",
+  "independence_limitations": [
+    "No solver rerun; coherent fabrication of all raw solver fields is outside this gate.",
+    "A valid-but-wrong source commit requires a trusted commit manifest and is not tested here.",
+    "The executor is not an independent different-model engineering verifier."
+  ]
+}
