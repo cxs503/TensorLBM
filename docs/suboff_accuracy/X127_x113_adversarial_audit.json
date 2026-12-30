@@ -1,0 +1,437 @@
+{
+  "baseline_x113": {
+    "baseline": {
+      "generated_utc": "2026-12-29T16:26:29.906949+00:00",
+      "source_commit": "4c6f2a03bb8100fcb0924c24ce47fe2e69a3839c",
+      "x113": {
+        "errors": [],
+        "n_independent_checks": 43,
+        "ok": true
+      },
+      "x87": {
+        "errors": [],
+        "n_differences": 0,
+        "n_independent_checks": 38,
+        "ok": true
+      }
+    },
+    "reproduced": true,
+    "summary": {
+      "n_mutations": 12,
+      "n_x113_rejected": 12,
+      "n_x87_false_accept": 12,
+      "n_x87_rejected": 0,
+      "no_git_honest_control_passed": true,
+      "thresholds_passed": true,
+      "x87_false_accept_rate": 1.0
+    }
+  },
+  "generated_utc": "2026-12-30T01:15:00.950974+00:00",
+  "limitations": [
+    "The audit and reference implementation share one executor and working-tree context; independent review remains pending.",
+    "The explicit timestamp expectation must be supplied by a trusted caller; this audit does not create an external trust anchor.",
+    "The manifest duplicate-key findings address parser ambiguity, not a coordinated rewrite of every anchored input and the entire trust anchor.",
+    "The predeclared nested-archive parent-HEAD mechanism was falsified before the main audit and is not claimed as a defect.",
+    "No solver, resistance, stationarity, grid-convergence, hardware-ranking, or C_T accuracy claim is made."
+  ],
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "wall_s": 9.809614151716232
+  },
+  "results": [
+    {
+      "category": "manifest_duplicate_key",
+      "expected_valid": false,
+      "id": "manifest_duplicate_x07_report",
+      "mutation": "duplicate_top_x07_report",
+      "wall_s": 0.06550149247050285,
+      "x113": {
+        "mode": "direct",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        }
+      },
+      "x113_false_accept": true,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "strict manifest load: DuplicateKeyError: duplicate JSON key: x07_report"
+        ],
+        "n_independent_checks": 1,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "manifest_duplicate_key",
+      "expected_valid": false,
+      "id": "manifest_duplicate_files",
+      "mutation": "duplicate_top_files",
+      "wall_s": 0.07212912663817406,
+      "x113": {
+        "mode": "direct",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        }
+      },
+      "x113_false_accept": true,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "strict manifest load: DuplicateKeyError: duplicate JSON key: files"
+        ],
+        "n_independent_checks": 1,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "manifest_duplicate_key",
+      "expected_valid": false,
+      "id": "manifest_duplicate_raw_sha256",
+      "mutation": "duplicate_raw_sha256",
+      "wall_s": 0.06352052837610245,
+      "x113": {
+        "mode": "direct",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        }
+      },
+      "x113_false_accept": true,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "strict manifest load: DuplicateKeyError: duplicate JSON key: raw_sha256"
+        ],
+        "n_independent_checks": 1,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "manifest_duplicate_key",
+      "expected_valid": false,
+      "id": "manifest_duplicate_semantic_sha256",
+      "mutation": "duplicate_semantic_sha256",
+      "wall_s": 0.06424913927912712,
+      "x113": {
+        "mode": "direct",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        }
+      },
+      "x113_false_accept": true,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "strict manifest load: DuplicateKeyError: duplicate JSON key: semantic_sha256"
+        ],
+        "n_independent_checks": 1,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "manifest_duplicate_key",
+      "expected_valid": false,
+      "id": "manifest_duplicate_file_entry_sha256",
+      "mutation": "duplicate_file_entry_sha256",
+      "wall_s": 0.06889555975794792,
+      "x113": {
+        "mode": "direct",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        }
+      },
+      "x113_false_accept": true,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "strict manifest load: DuplicateKeyError: duplicate JSON key: sha256"
+        ],
+        "n_independent_checks": 1,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "timestamp_trust_anchor",
+      "expected_valid": false,
+      "id": "timestamp_evidence_relabel",
+      "mutation": "timestamp_evidence_relabel",
+      "wall_s": 0.17133966088294983,
+      "x113": {
+        "mode": "cli_default_timestamp",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        },
+        "returncode": 0
+      },
+      "x113_false_accept": true,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "generated_utc does not match the explicit expectation: '2000-01-01T00:00:00+00:00' != '2026-12-29T16:26:29.906949+00:00'"
+        ],
+        "n_independent_checks": 44,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "report_duplicate_key_control",
+      "expected_valid": false,
+      "id": "report_duplicate_physical_validation",
+      "mutation": "report_duplicate",
+      "wall_s": 0.05548933893442154,
+      "x113": {
+        "mode": "direct",
+        "ok": false,
+        "result": {
+          "errors": [
+            "duplicate JSON key: physical_validation"
+          ],
+          "n_independent_checks": 39,
+          "ok": false
+        }
+      },
+      "x113_false_accept": false,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "strict report load: DuplicateKeyError: duplicate JSON key: physical_validation"
+        ],
+        "n_independent_checks": 2,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "markdown_control",
+      "expected_valid": false,
+      "id": "markdown_false_pass_append",
+      "mutation": "markdown_append",
+      "wall_s": 0.0896783210337162,
+      "x113": {
+        "mode": "direct",
+        "ok": false,
+        "result": {
+          "errors": [
+            "Markdown does not match a fresh X07 render: sha256 a90d9bd5ef115275cb69f832927eab70896619a997b3c498084de0f6b561a2df != eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+          ],
+          "n_independent_checks": 43,
+          "ok": false
+        }
+      },
+      "x113_false_accept": false,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "Markdown does not match a fresh X07 render: sha256 a90d9bd5ef115275cb69f832927eab70896619a997b3c498084de0f6b561a2df != eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+        ],
+        "n_independent_checks": 44,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "timestamp_control",
+      "expected_valid": false,
+      "id": "timestamp_report_only",
+      "mutation": "timestamp_report_only",
+      "wall_s": 0.08756955713033676,
+      "x113": {
+        "mode": "direct",
+        "ok": false,
+        "result": {
+          "errors": [
+            "generated_utc does not match the expected provenance timestamp: '2000-01-01T00:00:00+00:00' != '2026-12-29T16:26:29.906949+00:00'"
+          ],
+          "n_independent_checks": 43,
+          "ok": false
+        }
+      },
+      "x113_false_accept": false,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [
+          "generated_utc does not match the explicit expectation: '2000-01-01T00:00:00+00:00' != '2026-12-29T16:26:29.906949+00:00'"
+        ],
+        "n_independent_checks": 44,
+        "ok": false
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "expected_valid": true,
+      "id": "baseline_source_repo",
+      "mutation": "baseline",
+      "wall_s": 0.7638028115034103,
+      "x113": {
+        "mode": "direct",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        }
+      },
+      "x113_false_accept": false,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "expected_valid": true,
+      "id": "no_git_archive_null_commit",
+      "mutation": "no_git_null",
+      "wall_s": 0.07753201946616173,
+      "x113": {
+        "mode": "direct",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        }
+      },
+      "x113_false_accept": false,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "expected_valid": true,
+      "id": "nested_no_git_archive_null_commit",
+      "mutation": "nested_null",
+      "wall_s": 0.21370651945471764,
+      "x113": {
+        "mode": "direct",
+        "ok": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 43,
+          "ok": true
+        }
+      },
+      "x113_false_accept": false,
+      "x113_false_reject": false,
+      "x127": {
+        "errors": [],
+        "n_independent_checks": 44,
+        "ok": true
+      },
+      "x127_false_accept": false,
+      "x127_false_reject": false
+    }
+  ],
+  "reviewed_artifacts": {
+    "x07_markdown": {
+      "path": "docs/suboff_accuracy/X07_throughput_table.md",
+      "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+    },
+    "x07_report": {
+      "path": "docs/suboff_accuracy/X07_throughput_table.json",
+      "sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b"
+    },
+    "x07_tool": {
+      "path": "tools/suboff_accuracy/x07_throughput_ledger.py",
+      "sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa"
+    },
+    "x113_evidence": {
+      "path": "docs/suboff_accuracy/X113_x87_provenance_audit.json",
+      "sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d"
+    },
+    "x113_tool": {
+      "path": "tools/suboff_accuracy/x113_x87_provenance_audit.py",
+      "sha256": "0a32e70a97980bae87e7f2efb36aa589f65d972d54dad0a8a2899f071fd386f6"
+    },
+    "x62_manifest": {
+      "path": "docs/suboff_accuracy/X62_x07_input_manifest.json",
+      "sha256": "953157e914d1823b5c2bef2087888e305ff9ae6731d6cc31352aff2b27607d96"
+    },
+    "x62_tool": {
+      "path": "tools/suboff_accuracy/x62_x07_mutation_audit.py",
+      "sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c"
+    },
+    "x87_tool": {
+      "path": "tools/suboff_accuracy/x87_x62_report_audit.py",
+      "sha256": "d4ec2647b51e8fdeb88e88c49e103ceee1af59541bb5384787e299757d9e7246"
+    }
+  },
+  "schema": "suboff-accuracy-x127-x113-adversarial-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "gpu_jobs": 0,
+    "n_honest_controls": 3,
+    "n_invalid_cases": 9,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "Derived report/Markdown, X113 evidence timestamp, and matching X62 manifest hashes may be refreshed; anchored source inputs and tools stay unchanged."
+  },
+  "source_commit": "388a52b47f25f5fdabcfda1702900c35fa8678d8",
+  "summary": {
+    "baseline_x113_reproduced": true,
+    "n_honest_controls": 3,
+    "n_invalid_cases": 9,
+    "n_x113_correct_reject": 3,
+    "n_x113_false_accept": 6,
+    "n_x113_false_reject": 0,
+    "n_x113_honest_accept": 3,
+    "n_x127_honest_accept": 3,
+    "n_x127_invalid_reject": 9,
+    "target_gate_pass": false,
+    "thresholds_passed": true
+  },
+  "thresholds": {
+    "baseline_x113_must_reproduce": true,
+    "minimum_x113_false_accept": 6,
+    "required_honest_controls": 3,
+    "required_invalid_cases": 9,
+    "required_x113_false_reject": 0,
+    "required_x127_honest_accept": 3,
+    "required_x127_invalid_reject": 9
+  }
+}
