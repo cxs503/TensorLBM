@@ -1,0 +1,59 @@
+{
+  "lane": "X178",
+  "kind": "audit",
+  "target": "X173 X170 force-observable evidence gate (commit 23988540075c24ecd9dc794f5bb289c68b707d68)",
+  "hypothesis": "X173 --check reproduces the physical observer values but its evidence-file contract fails open on duplicate keys, overwritten non-finite values, bool/int and int/float coercion, and unvalidated created_at semantics. Strict parsing, recursive type-sensitive comparison, and UTC validation reject all predeclared mutations while accepting semantics-preserving format controls.",
+  "predicted_sign": "X173 accepts 12/12 predeclared invalid mutations; X178 rejects 12/12 and accepts the canonical evidence plus 4/4 legal format controls.",
+  "predicted_magnitude": "Independent recomputation of 12 arm means, observer differences, and four OLS slopes has maximum relative difference <=1e-12; X173 false accepts >=10/12 with target 12/12.",
+  "distinguishing_experiment": "Mutate only the X173 evidence JSON text/type/time fields in temporary files while keeping X170 raw artifacts, X173 Markdown, preregistration, and tool hashes fixed. Compare X173.check_evidence with the X178 strict gate. Legal controls change only whitespace, key order, or Unicode escaping.",
+  "falsification_condition": "The hypothesis is falsified if X173 accepts fewer than 10/12 mutations, if X178 accepts any invalid mutation, if X178 rejects the canonical evidence or any legal control, or if independent recomputation exceeds 1e-12 relative difference.",
+  "planned_runs": [
+    "PYTHONPATH=src:. python3 tools/suboff_accuracy/x178_x173_evidence_gate_audit.py --write",
+    "PYTHONPATH=src:. python3 tools/suboff_accuracy/x178_x173_evidence_gate_audit.py --check",
+    "PYTHONPATH=src:. python3 -m pytest -q tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py"
+  ],
+  "mutation_classes": [
+    "duplicate_top_level_key",
+    "duplicate_nested_key",
+    "duplicate_same_value_key",
+    "nan_in_overwritten_duplicate",
+    "infinity_in_overwritten_duplicate",
+    "huge_exponent_in_overwritten_duplicate",
+    "int_to_float_coercion",
+    "bool_to_int_coercion",
+    "nested_int_to_float_coercion",
+    "invalid_created_at_string",
+    "nonstring_created_at",
+    "naive_created_at_no_timezone"
+  ],
+  "legal_controls": [
+    "canonical",
+    "whitespace_only",
+    "key_order_only",
+    "unicode_escape_only"
+  ],
+  "thresholds": {
+    "max_recompute_rel_diff": 1e-12,
+    "minimum_x173_false_accepts": 10,
+    "expected_x173_false_accepts": 12,
+    "expected_x178_strict_rejections": 12,
+    "expected_legal_control_accepts": 4,
+    "minimum_pytest_passed": 30
+  },
+  "analysis": "Record legacy rc, strict acceptance, and rejection reason for every mutation. Independently recompute physical observables with standard-library math.fsum and OLS rather than X173 helpers. Decide by counts, typed contracts, and maximum relative difference.",
+  "independence_limitations": [
+    "Same executor and repository; no different-model or human review.",
+    "No solver step, remote job, GPU job, or new physical computation.",
+    "Code inspection preceded preregistration; no blind solver prediction is claimed.",
+    "The strict gate is a proposed evidence boundary, not a production solver modification."
+  ],
+  "prior_exploratory_inspection": true,
+  "remote_or_solver_runs": 0,
+  "created_at": "2026-12-30T11:04:24.429464+00:00",
+  "updates": [
+    {
+      "at": "2026-12-30T11:17:56.737262+00:00",
+      "update": "The identical canonical X173 mutation campaign is reproduced once and cached for file-level mutations; the X173.check_evidence parse/rebuild/compare path is unchanged. Final counts and verification are recorded in X178_x173_evidence_gate_audit.json and X178_verification.json."
+    }
+  ]
+}

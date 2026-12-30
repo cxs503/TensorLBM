@@ -1,0 +1,75 @@
+{
+  "commands": [
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x178_x173_evidence_gate_audit.py --check",
+      "exit_code": 0,
+      "result": "x173_false_accepts=12/12, strict_rejects=12/12, legal_accepts=4/4, independent_max_rel=0.000e+00",
+      "wall_seconds": 30.704
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 -m pytest -q tools/suboff_accuracy/x173_test_x170_observable_audit.py tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 135,
+      "skipped": 0,
+      "wall_seconds": 70.637,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 -m pytest -q tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 62,
+      "skipped": 0,
+      "wall_seconds": 28.66,
+      "warnings": 1
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x178_x173_evidence_gate_audit.py tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "POST /tensor/reports (paper-level X178 progress report)",
+      "exit_code": 0,
+      "http_status": 200,
+      "payload_bytes": 82568,
+      "readback_figure_count": 1,
+      "readback_scenario_match": true,
+      "readback_title_match": true,
+      "report_id": 40243
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 -m pytest -q tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py (post-rebase)",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 62,
+      "skipped": 0,
+      "wall_seconds": 28.17,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x178_x173_evidence_gate_audit.py --check (post-rebase)",
+      "exit_code": 0,
+      "result": "x173_false_accepts=12/12, strict_rejects=12/12, legal_accepts=4/4, independent_max_rel=0.000e+00"
+    }
+  ],
+  "created_at": "2026-12-30T11:17:34.026190+00:00",
+  "gpu_jobs": [],
+  "node_hours": 0.0,
+  "remote_jobs": [],
+  "schema": "tensorlbm.suboff-accuracy/x178-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X178_prereg.json": [],
+    "docs/suboff_accuracy/X178_report_receipt.json": [],
+    "docs/suboff_accuracy/X178_verification.json": [],
+    "docs/suboff_accuracy/X178_x173_evidence_gate_audit.json": [],
+    "docs/suboff_accuracy/X178_x173_evidence_gate_audit.md": [],
+    "tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py": [],
+    "tools/suboff_accuracy/x178_x173_evidence_gate_audit.py": []
+  },
+  "status": "待独立复核"
+}
