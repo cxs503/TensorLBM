@@ -1,0 +1,40 @@
+{
+  "config": {
+    "fd_relative_step": 1e-06,
+    "field_shape": [
+      2,
+      3,
+      4
+    ],
+    "floor_cases": [
+      "active_floor",
+      "inactive_floor"
+    ],
+    "laws": [
+      "log",
+      "reichardt",
+      "spalding"
+    ],
+    "near_wall_cells": 8,
+    "objective": "0.5 * ||f_forced - f_equilibrium||_2^2",
+    "parameters": [
+      "nu",
+      "nu_floor",
+      "kappa",
+      "b"
+    ]
+  },
+  "hypothesis": "Composing the implicit wall-law root with the production D3Q19 Guo wall-force kernel yields finite coefficient gradients; active/inactive viscosity-floor routing and law-specific intercept semantics are exact; nonzero AD gradients match central differences within 1e-6 relative error.",
+  "reference_qualification": "No experimental or ship-scale drag reference is used. The reference is central finite differentiation of the same FP64 forward wall-force objective; this is a closure-level gradient-consistency probe, not C_T engineering validation.",
+  "safety_and_limits": "Synthetic 2x3x4 near-wall field only; no production service, no remote compute, no claim of engineering usability.",
+  "scenario": "infra-for:suboff",
+  "schema": "tensorlbm-theme-adapp-1230-1924-95-case-v1",
+  "serves": "pending-card: SUBOFF wall-model coefficient sensitivity gradient finite-ness, AD/FD consistency and ranking credibility",
+  "stopping_rule": "Any non-finite value, non-positive objective, wrong zero-gradient route, or AD/FD threshold exceedance fails the probe; thresholds are not relaxed after observing results.",
+  "task_key": "theme-adapp-1230-1924-95",
+  "thresholds": {
+    "minimum_objective": 0.0,
+    "nonzero_ad_fd_relative_error": 1e-06,
+    "zero_ad_fd_absolute_error": 1e-12
+  }
+}
