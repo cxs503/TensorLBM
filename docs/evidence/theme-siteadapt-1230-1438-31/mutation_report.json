@@ -1,0 +1,68 @@
+{
+  "total": 12,
+  "caught": 12,
+  "survived": 0,
+  "crashes": 0,
+  "rows": [
+    {
+      "name": "drop_run_identity",
+      "caught": true,
+      "error": "$ keys mismatch: missing=['run_identity'] extra=[]"
+    },
+    {
+      "name": "alter_source_hash",
+      "caught": true,
+      "error": "source hash mismatch: src/tensorlbm/gemm_collision.py"
+    },
+    {
+      "name": "alter_initial_state_hash",
+      "caught": true,
+      "error": "initial state hash mismatch"
+    },
+    {
+      "name": "truncate_history",
+      "caught": true,
+      "error": "D2Q9.reference_fp64 history length mismatch"
+    },
+    {
+      "name": "reorder_steps",
+      "caught": true,
+      "error": "D2Q9.reference_fp64 history step sequence mismatch at 1"
+    },
+    {
+      "name": "alter_mass_summary",
+      "caught": true,
+      "error": "D2Q9.reference_fp64.summary.mass_drift_rel mismatch: got 0.0010000000000315304 expected 3.1530333899354452e-14"
+    },
+    {
+      "name": "alter_energy_increase_count",
+      "caught": true,
+      "error": "$.observations.energy_increase_count.mixed_bf16.D2Q9 mismatch: got 8 expected 7"
+    },
+    {
+      "name": "hide_worst_per_step_error",
+      "caught": true,
+      "error": "D2Q9.mixed_bf16_conservative.summary.op_rel_err_max mismatch: got 1.5820588461416745e-05 expected 0.0009064173187424405"
+    },
+    {
+      "name": "rename_route",
+      "caught": true,
+      "error": "case routes keys mismatch: missing=['mixed_bf16'] extra=['mixed_bf16_typo']"
+    },
+    {
+      "name": "alter_case_steps",
+      "caught": true,
+      "error": "case steps mismatch"
+    },
+    {
+      "name": "claim_engineering_pass",
+      "caught": true,
+      "error": "engineering acceptance must remain not_evaluated"
+    },
+    {
+      "name": "widen_predeclared_bound",
+      "caught": true,
+      "error": "$.predeclared_bounds.single_step_op_rel_err mismatch: got 1 expected 0.02"
+    }
+  ]
+}
