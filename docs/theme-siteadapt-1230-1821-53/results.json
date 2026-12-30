@@ -1,0 +1,127 @@
+{
+  "after": {
+    "all_pass": true,
+    "cases": [
+      {
+        "created_count": 0,
+        "error_type": "InjectedAllocationFailure",
+        "exception_identity": true,
+        "expected_created_count": 0,
+        "fail_at": 1,
+        "leaked_names": [],
+        "passed": true,
+        "processes": 2,
+        "workers_started": []
+      },
+      {
+        "created_count": 1,
+        "error_type": "InjectedAllocationFailure",
+        "exception_identity": true,
+        "expected_created_count": 1,
+        "fail_at": 2,
+        "leaked_names": [],
+        "passed": true,
+        "processes": 2,
+        "workers_started": []
+      },
+      {
+        "created_count": 2,
+        "error_type": "InjectedAllocationFailure",
+        "exception_identity": true,
+        "expected_created_count": 2,
+        "fail_at": 3,
+        "leaked_names": [],
+        "passed": true,
+        "processes": 2,
+        "workers_started": []
+      },
+      {
+        "created_count": 3,
+        "error_type": "InjectedAllocationFailure",
+        "exception_identity": true,
+        "expected_created_count": 3,
+        "fail_at": 4,
+        "leaked_names": [],
+        "passed": true,
+        "processes": 2,
+        "workers_started": []
+      }
+    ],
+    "legal": {
+      "L": 4.0,
+      "P": 1,
+      "cells": 1536,
+      "dtype": "float64",
+      "enabled": false,
+      "fallback_calls": 80,
+      "finite": true,
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "kind": "app",
+      "native_calls": 0,
+      "steps": 40,
+      "tag": "off",
+      "threads_per_worker": 1,
+      "warmup": 0,
+      "workers": [
+        {
+          "fallback_calls": 80,
+          "finite": true,
+          "native_calls": 0,
+          "nzl": 8,
+          "rank": 0,
+          "threads": 1,
+          "z0": 0
+        }
+      ]
+    }
+  },
+  "before": [
+    {
+      "created": 1,
+      "exception_identity": true,
+      "fail_at": 2,
+      "leaked": 1
+    },
+    {
+      "created": 2,
+      "exception_identity": true,
+      "fail_at": 3,
+      "leaked": 2
+    },
+    {
+      "created": 3,
+      "exception_identity": true,
+      "fail_at": 4,
+      "leaked": 3
+    }
+  ],
+  "checks": {
+    "all_fixed_cases_pass": true,
+    "exception_identity_preserved": true,
+    "fixed_leaks_at_fail_points_2_3_4": [
+      0,
+      0,
+      0
+    ],
+    "legacy_leaks_at_fail_points_2_3_4": [
+      1,
+      2,
+      3
+    ],
+    "legal_finite": true,
+    "legal_matches_pre_fix": true,
+    "no_workers_started_on_setup_failure": true
+  },
+  "schema": "tensorlbm-sme-f64-shm-setup-cleanup/1",
+  "source_sha256_after": "745f5909dc9fd3339db916e2265a642f1a023808918731b2dabe62ec7e4e41a4",
+  "source_sha256_before": "682a9fb68cca6d142d5c8c3731649ba99881184ed1e890752f12f8e63bb2fb8f",
+  "subject": "benchmarks/sme_f64_gemm_benchmark.py",
+  "summary": {
+    "passed": true,
+    "remote_jobs": 0
+  }
+}
