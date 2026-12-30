@@ -1,0 +1,48 @@
+{
+  "schema_version": "tensorlbm.siteadapt.t08.strict_witness_figure.v1",
+  "task_key": "theme-siteadapt-1230-2027-43",
+  "source_evidence": "docs/theme-siteadapt-1230-2027-43/evidence.json",
+  "source_sha256": "2e0b58db4464c0c6442957ab89c22963db2a5ae50e328a6b4f98a61d336db0d0",
+  "chart": "grouped_bar",
+  "x_labels": [
+    "empty_results",
+    "omit_6_of_7",
+    "duplicate_label",
+    "witness_false",
+    "missing_metadata",
+    "nan_tolerance",
+    "inconsistent_throughput"
+  ],
+  "series": [
+    {
+      "name": "old_gate_ok",
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "strict_gate_rejected",
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "stateful_kernel": {
+    "old_last_iteration_witness_ok": 1,
+    "strict_witness_ok": 0
+  },
+  "caption": "Old gate false accepts versus strict gate rejections for seven predeclared mutations; the stateful kernel is accepted only by the old last-iteration witness.",
+  "independence": "Visualization only; all values are read from evidence.json."
+}

@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "error": "result label set differs from baseline: missing=['BF16_128x128x128', 'BF16_64x64x64', 'FP16_128x128x128', 'FP16_64x64x64', 'FP64_128x128x128', 'FP64_256x256x256'], extra=[]",
+  "exit_code": 2
+}

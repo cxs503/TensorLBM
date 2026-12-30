@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "regressions": [],
+  "labels_checked": [
+    "BF16_128x128x128",
+    "BF16_64x64x64",
+    "FP16_128x128x128",
+    "FP16_64x64x64",
+    "FP64_128x128x128",
+    "FP64_256x256x256",
+    "FP64_64x64x64"
+  ],
+  "row_checks": 7
+}

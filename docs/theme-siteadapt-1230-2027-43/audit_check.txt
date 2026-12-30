@@ -1,0 +1,1 @@
+T08 strict witness audit: old_false_accepts=7/7, strict_rejects=7/7, stateful_old=1/1, stateful_strict_reject=1/1, controls=14/14, 50pct_regressions=7/7, max_rel_l2=1.679e-03

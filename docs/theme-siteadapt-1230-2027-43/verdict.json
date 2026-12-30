@@ -1,0 +1,42 @@
+{
+  "schema_version": "tensorlbm.siteadapt.t08.strict_witness_verdict.v1",
+  "task_key": "theme-siteadapt-1230-2027-43",
+  "status": "implementation-complete-pending-independent-verification",
+  "checks": {
+    "pytest": {
+      "exit_code": 0,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0
+    },
+    "audit": {
+      "old_gate_false_accepts": 7,
+      "strict_gate_rejections": 7,
+      "stateful_old_accepts": 1,
+      "stateful_strict_rejects": 1,
+      "real_control_rows": 14,
+      "real_control_witness_ok": 14,
+      "regressions_at_50pct_drop": 7,
+      "max_relative_l2_error": 0.0016786956662579802,
+      "max_relative_l2_error_below_3_percent": true
+    },
+    "cli_accept": {
+      "exit_code": 0,
+      "ok": true,
+      "labels": 7
+    },
+    "cli_reject": {
+      "exit_code": 2,
+      "ok": false,
+      "error": "result label set differs from baseline: missing=['BF16_128x128x128', 'BF16_64x64x64', 'FP16_128x128x128', 'FP16_64x64x64', 'FP64_128x128x128', 'FP64_256x256x256'], extra=[]"
+    },
+    "site_gate": {
+      "files": 21,
+      "all_clear": true
+    },
+    "remote_jobs": 0
+  },
+  "disposition": "implementation complete, pending independent verification",
+  "independent_verification": "pending",
+  "standard_changes": "none"
+}
