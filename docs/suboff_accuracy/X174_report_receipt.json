@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-30T10:53:53.241564+00:00",
+  "figure_name": "x174_mutation_outcomes.png",
+  "lane": "X174",
+  "payload_bytes": 185272,
+  "readback": {
+    "has_figure": true,
+    "scenario_key": "suboff",
+    "title_matches": true
+  },
+  "report_id": 40228,
+  "schema": "tensorlbm.suboff-accuracy/x174-report-receipt/v1",
+  "status": "published",
+  "title": "DONE — X174 reproduces 12/12 X170 raw-artifact false accepts and rejects all 12"
+}
