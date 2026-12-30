@@ -1,0 +1,13 @@
+{
+  "report_id": 40595,
+  "readback": {
+    "status": "published",
+    "title": "DONE — implementation complete, pending independent verification — X250 rejects 6/6; X244 blocks 3/3 FIFOs",
+    "mission_id": 37034,
+    "figures": 1,
+    "markdown_present": true,
+    "contains_fifo_result": true,
+    "contains_x250_result": true,
+    "contains_error_statement": true
+  }
+}

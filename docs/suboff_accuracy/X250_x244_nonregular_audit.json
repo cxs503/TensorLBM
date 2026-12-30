@@ -1,0 +1,454 @@
+{
+  "fixture": {
+    "fixture_head": "f483eadac32e14fbbe51fb723a182803f5d85420",
+    "fixture_source_commit": "a254ccbf167bc8fde359fa1b2fbf0cad0b792aee",
+    "pinned_commit": "28eff7742259017015b7e25f64b262992db3b835",
+    "reviewed_artifacts": {
+      "docs/suboff_accuracy/X07_throughput_table.json": {
+        "fixture_sha256": "afc769306d59efc92708e7ea9d881afcc38fd0b75d3b42b40315c19856c2de5d",
+        "pinned_sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b"
+      },
+      "docs/suboff_accuracy/X07_throughput_table.md": {
+        "fixture_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb",
+        "pinned_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+      },
+      "docs/suboff_accuracy/X113_x87_provenance_audit.json": {
+        "fixture_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d",
+        "pinned_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d"
+      },
+      "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+        "fixture_sha256": "ce13024d901190b3da2178f8c8755d1daf1b8f7a323db8a92a83faec83229aaa",
+        "pinned_sha256": "953157e914d1823b5c2bef2087888e305ff9ae6731d6cc31352aff2b27607d96"
+      },
+      "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+        "fixture_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+        "pinned_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+      }
+    }
+  },
+  "generated_utc": "2026-12-30T20:32:25.151912+00:00",
+  "honest_results": [
+    {
+      "expected_valid": true,
+      "id": "own_git_baseline",
+      "mutation": "baseline",
+      "x244": {
+        "rc": 0,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 134,
+          "ok": true
+        },
+        "status": "returned",
+        "wall_s": 0.14377886056900024
+      },
+      "x244_accepted": true,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 118,
+          "ok": true
+        },
+        "status": "returned",
+        "wall_s": 0.11696121841669083
+      },
+      "x250_accepted": true
+    },
+    {
+      "expected_valid": true,
+      "id": "no_git_null_source_commit",
+      "mutation": "no_git_null",
+      "x244": {
+        "rc": 0,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 134,
+          "ok": true
+        },
+        "status": "returned",
+        "wall_s": 0.12948938831686974
+      },
+      "x244_accepted": true,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 118,
+          "ok": true
+        },
+        "status": "returned",
+        "wall_s": 0.11628745123744011
+      },
+      "x250_accepted": true
+    },
+    {
+      "expected_valid": true,
+      "id": "nested_no_git_null_source_commit",
+      "mutation": "nested_null",
+      "x244": {
+        "rc": 0,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 134,
+          "ok": true
+        },
+        "status": "returned",
+        "wall_s": 0.13179389014840126
+      },
+      "x244_accepted": true,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 118,
+          "ok": true
+        },
+        "status": "returned",
+        "wall_s": 0.1239289902150631
+      },
+      "x250_accepted": true
+    },
+    {
+      "expected_valid": true,
+      "id": "canonical_utc_z_timestamp",
+      "mutation": "canonical_z",
+      "x244": {
+        "rc": 0,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 134,
+          "ok": true
+        },
+        "status": "returned",
+        "wall_s": 0.13219011947512627
+      },
+      "x244_accepted": true,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 118,
+          "ok": true
+        },
+        "status": "returned",
+        "wall_s": 0.11554193124175072
+      },
+      "x250_accepted": true
+    }
+  ],
+  "limitations": [
+    "The audit and strict reference share one executor and working-tree context; independent review remains pending.",
+    "The 2-second timeout demonstrates blocking under the test harness; it is not a proof of infinite blocking for every operating system.",
+    "Transient mutate-and-restore races, permissions, retries, rollback, and the full repository suite were not tested.",
+    "No solver field, resistance coefficient, stationarity metric, or physical comparison curve is produced by this static filesystem audit."
+  ],
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0,
+    "wall_s": 8.044632241129875
+  },
+  "results": [
+    {
+      "expected_valid": false,
+      "id": "fifo_manifest",
+      "kind": "fifo",
+      "metadata": {
+        "is_directory": false,
+        "is_fifo": true,
+        "is_regular": false,
+        "is_symlink": false,
+        "kind": "fifo",
+        "nlink": 1,
+        "path": "docs/suboff_accuracy/X62_x07_input_manifest.json"
+      },
+      "path": "docs/suboff_accuracy/X62_x07_input_manifest.json",
+      "x244": {
+        "rc": null,
+        "result": {
+          "errors": [
+            "probe exceeded timeout"
+          ],
+          "n_independent_checks": 0,
+          "ok": false
+        },
+        "status": "timeout",
+        "wall_s": 2.0036982484161854
+      },
+      "x244_rejected": false,
+      "x244_timeout": true,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "strict manifest snapshot: ValueError: path is not a regular file before open: docs/suboff_accuracy/X62_x07_input_manifest.json"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.07888931781053543
+      },
+      "x250_rejected": true,
+      "x250_within_timeout": true
+    },
+    {
+      "expected_valid": false,
+      "id": "fifo_report",
+      "kind": "fifo",
+      "metadata": {
+        "is_directory": false,
+        "is_fifo": true,
+        "is_regular": false,
+        "is_symlink": false,
+        "kind": "fifo",
+        "nlink": 1,
+        "path": "docs/suboff_accuracy/X07_throughput_table.json"
+      },
+      "path": "docs/suboff_accuracy/X07_throughput_table.json",
+      "x244": {
+        "rc": null,
+        "result": {
+          "errors": [
+            "probe exceeded timeout"
+          ],
+          "n_independent_checks": 0,
+          "ok": false
+        },
+        "status": "timeout",
+        "wall_s": 2.0038205794990063
+      },
+      "x244_rejected": false,
+      "x244_timeout": true,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "snapshot docs/suboff_accuracy/X07_throughput_table.json: ValueError: path is not a regular file before open: docs/suboff_accuracy/X07_throughput_table.json"
+          ],
+          "n_independent_checks": 14,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.08071674033999443
+      },
+      "x250_rejected": true,
+      "x250_within_timeout": true
+    },
+    {
+      "expected_valid": false,
+      "id": "fifo_markdown",
+      "kind": "fifo",
+      "metadata": {
+        "is_directory": false,
+        "is_fifo": true,
+        "is_regular": false,
+        "is_symlink": false,
+        "kind": "fifo",
+        "nlink": 1,
+        "path": "docs/suboff_accuracy/X07_throughput_table.md"
+      },
+      "path": "docs/suboff_accuracy/X07_throughput_table.md",
+      "x244": {
+        "rc": null,
+        "result": {
+          "errors": [
+            "probe exceeded timeout"
+          ],
+          "n_independent_checks": 0,
+          "ok": false
+        },
+        "status": "timeout",
+        "wall_s": 2.004117138683796
+      },
+      "x244_rejected": false,
+      "x244_timeout": true,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "snapshot docs/suboff_accuracy/X07_throughput_table.md: ValueError: path is not a regular file before open: docs/suboff_accuracy/X07_throughput_table.md"
+          ],
+          "n_independent_checks": 14,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.08271745964884758
+      },
+      "x250_rejected": true,
+      "x250_within_timeout": true
+    },
+    {
+      "expected_valid": false,
+      "id": "directory_manifest",
+      "kind": "directory",
+      "metadata": {
+        "is_directory": true,
+        "is_fifo": false,
+        "is_regular": false,
+        "is_symlink": false,
+        "kind": "directory",
+        "nlink": 2,
+        "path": "docs/suboff_accuracy/X62_x07_input_manifest.json"
+      },
+      "path": "docs/suboff_accuracy/X62_x07_input_manifest.json",
+      "x244": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "strict manifest snapshot: ValueError: path is not a regular file: docs/suboff_accuracy/X62_x07_input_manifest.json"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.0778072401881218
+      },
+      "x244_rejected": true,
+      "x244_timeout": false,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "strict manifest snapshot: ValueError: path is not a regular file before open: docs/suboff_accuracy/X62_x07_input_manifest.json"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.07650605961680412
+      },
+      "x250_rejected": true,
+      "x250_within_timeout": true
+    },
+    {
+      "expected_valid": false,
+      "id": "symlink_report",
+      "kind": "symlink",
+      "metadata": {
+        "is_directory": false,
+        "is_fifo": false,
+        "is_regular": false,
+        "is_symlink": true,
+        "kind": "symlink",
+        "nlink": 1,
+        "path": "docs/suboff_accuracy/X07_throughput_table.json"
+      },
+      "path": "docs/suboff_accuracy/X07_throughput_table.json",
+      "x244": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "snapshot docs/suboff_accuracy/X07_throughput_table.json: OSError: [Errno 40] Too many levels of symbolic links: 'X07_throughput_table.json'"
+          ],
+          "n_independent_checks": 15,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.0806218609213829
+      },
+      "x244_rejected": true,
+      "x244_timeout": false,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "snapshot docs/suboff_accuracy/X07_throughput_table.json: ValueError: path is not a regular file before open: docs/suboff_accuracy/X07_throughput_table.json"
+          ],
+          "n_independent_checks": 14,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.08013321831822395
+      },
+      "x250_rejected": true,
+      "x250_within_timeout": true
+    },
+    {
+      "expected_valid": false,
+      "id": "hardlink_markdown",
+      "kind": "hardlink",
+      "metadata": {
+        "is_directory": false,
+        "is_fifo": false,
+        "is_regular": true,
+        "is_symlink": false,
+        "kind": "hardlink",
+        "nlink": 2,
+        "path": "docs/suboff_accuracy/X07_throughput_table.md"
+      },
+      "path": "docs/suboff_accuracy/X07_throughput_table.md",
+      "x244": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "snapshot docs/suboff_accuracy/X07_throughput_table.md: ValueError: hard-linked file is not allowed: docs/suboff_accuracy/X07_throughput_table.md: nlink=2"
+          ],
+          "n_independent_checks": 15,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.08040360733866692
+      },
+      "x244_rejected": true,
+      "x244_timeout": false,
+      "x250": {
+        "rc": 0,
+        "result": {
+          "errors": [
+            "snapshot docs/suboff_accuracy/X07_throughput_table.md: ValueError: hard-linked file is not allowed before open: docs/suboff_accuracy/X07_throughput_table.md: nlink=2"
+          ],
+          "n_independent_checks": 14,
+          "ok": false
+        },
+        "status": "returned",
+        "wall_s": 0.07943812757730484
+      },
+      "x250_rejected": true,
+      "x250_within_timeout": true
+    }
+  ],
+  "reviewed_artifacts": {
+    "tools/suboff_accuracy/x127_x113_adversarial_audit.py": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+    "tools/suboff_accuracy/x154_x127_adversarial_audit.py": "b64bacdad26efd48de4f4196d0001d657bd4856777a54522387781da62889e3e",
+    "tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py": "c3db95e5f05c68b54d23a7917d53e41ad861995218ba10031b4aa6dfb74e003d",
+    "tools/suboff_accuracy/x244_x240_toctou_audit.py": "f50854565ccf43b92b27a4920931505b7377d07e81fc055e0980019d70f69be1"
+  },
+  "schema": "suboff-accuracy-x250-x244-nonregular-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "gpu_jobs": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 6,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "Non-regular filesystem objects at required evidence paths; independent subprocess timeout of 2 seconds."
+  },
+  "summary": {
+    "n_crashes": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 6,
+    "n_x244_fifo_timeout": 3,
+    "n_x244_honest_accept": 4,
+    "n_x244_other_reject": 3,
+    "n_x250_honest_accept": 4,
+    "n_x250_invalid_reject": 6,
+    "n_x250_within_timeout": 6,
+    "target_gate_pass": false,
+    "thresholds_passed": true
+  },
+  "thresholds": {
+    "required_crashes": 0,
+    "required_honest_controls": 4,
+    "required_invalid_cases": 6,
+    "required_x244_fifo_timeout": 3,
+    "required_x244_honest_accept": 4,
+    "required_x244_other_reject": 3,
+    "required_x250_honest_accept": 4,
+    "required_x250_invalid_reject": 6,
+    "required_x250_within_timeout": 6,
+    "timeout_s": 2.0
+  }
+}

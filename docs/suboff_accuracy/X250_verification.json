@@ -1,0 +1,68 @@
+{
+  "schema": "suboff-accuracy-x250-verification/v1",
+  "verified_at": "2026-12-30T20:37:23.129018+00:00",
+  "commit": "014eba833e491ee2089136f125d09e2b37bbb8bb",
+  "commands": [
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x250_x244_nonregular_audit.py tools/suboff_accuracy/x250_test_x244_nonregular_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x250_x244_nonregular_audit.py audit",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x250_x244_nonregular_audit.py check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x250_test_x244_nonregular_audit.py",
+      "exit_code": 0,
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x244_test_x240_toctou_audit.py",
+      "exit_code": 0,
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x250_test_x244_nonregular_audit.py tools/suboff_accuracy/x244_test_x240_toctou_audit.py",
+      "exit_code": 0,
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "site_gate": {
+    "files_scanned": 6,
+    "all_clean": true,
+    "findings": []
+  },
+  "report": {
+    "report_id": 40595,
+    "status": "published",
+    "figures": 1
+  },
+  "audit_summary": {
+    "x244_fifo_timeout": 3,
+    "x244_other_reject": 3,
+    "x250_invalid_reject": 6,
+    "x250_within_timeout": 6,
+    "x244_honest_accept": 4,
+    "x250_honest_accept": 4,
+    "crashes": 0,
+    "thresholds_passed": true,
+    "target_gate_pass": false
+  },
+  "resource": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0,
+    "gpu_jobs": 0
+  },
+  "disposition": "implementation-complete-pending-independent-verification"
+}
