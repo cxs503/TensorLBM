@@ -1,0 +1,11 @@
+$ PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme-siteadapt-1230-2103-70-soft-hard-raw-gate.py
+exitcode=0
+
+$ PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme-siteadapt-1229-1609-71-soft-hard.py tests/test_theme-siteadapt-1229-1754-52-soft-hard-audit.py tests/test_theme-siteadapt-1230-1913-89-soft-hard-contract.py
+exitcode=0
+
+$ PYTHONPATH=src python3 benchmarks/theme-siteadapt-1230-2103-70-soft-hard-raw-gate.py mutations --output docs/theme-siteadapt-1230-2103-70-evidence/mutations.json --check
+exitcode=0
+
+$ PYTHONPATH=src python3 benchmarks/theme-siteadapt-1230-2103-70-soft-hard-raw-gate.py audit --result docs/theme-siteadapt-1230-2103-70-evidence/canonical/result.json --evidence-dir docs/theme-siteadapt-1230-2103-70-evidence/canonical --output docs/theme-siteadapt-1230-2103-70-evidence/canonical-verdict.json
+exitcode=0

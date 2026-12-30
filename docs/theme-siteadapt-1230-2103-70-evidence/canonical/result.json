@@ -1,0 +1,172 @@
+{
+  "config": {
+    "L": 60.0,
+    "P": 1,
+    "eps": 0.5,
+    "geometry_Cb_max": 0.68,
+    "geometry_Cb_min": 0.55,
+    "geometry_L_over_B_max": 8.9,
+    "geometry_L_over_B_min": 8.3,
+    "log_every": 100,
+    "max_repeat_ratio_spread": 0.1,
+    "max_tail_cv": 0.05,
+    "pin": "none",
+    "ratio_max": 2.08,
+    "ratio_min": 1.8,
+    "re": 1000.0,
+    "repeats": 1,
+    "steps": 8000,
+    "threads": 1,
+    "u_in": 0.06,
+    "warm": 4000
+  },
+  "geometry": {
+    "L_over_B": 8.570000086199492,
+    "block_coefficient_voxel": 0.6169999790039472,
+    "grid": [
+      126,
+      126,
+      360
+    ],
+    "hard_bbox_cells": [
+      360,
+      126,
+      126
+    ],
+    "hard_fluid_cells": 2188983,
+    "hard_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "hard_solid_cells": 3526377,
+    "n_cells": 5715360,
+    "r_over_l": 0.058343056589365005,
+    "soft_fractional_cells": 100,
+    "soft_production_max_abs_diff": 0.0,
+    "soft_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "soft_threshold_mismatch_cells": 0
+  },
+  "python": "3.11.0",
+  "repeats": [
+    {
+      "arms": [
+        {
+          "analysis": {
+            "cd_tail": 1.94,
+            "fx_cv_tail": 0.0,
+            "fx_max_tail": 4.608353462026869,
+            "fx_mean_tail": 4.608353462026869,
+            "fx_min_tail": 4.608353462026869,
+            "fx_std_tail": 0.0,
+            "fy_mean_tail": 0.0,
+            "fz_mean_tail": 0.0,
+            "n_rows": 81,
+            "n_tail_rows": 8,
+            "sres_fx_mean_tail": 4.608353462026869,
+            "sres_vs_fx_tail_rel_diff": 0.0,
+            "tail_fraction": 0.1,
+            "tail_step_first": 7300,
+            "tail_step_last": 8000,
+            "wetted_area_lu2": 1319.6888493776833
+          },
+          "arm": "soft",
+          "command_template": "python -m tensorlbm.suboff_fast_cpu --L 60.0 --P 1 --threads 1 --pin none --steps 8000 --warm 4000 --log-every 100 --re 1000.0 --u-in 0.06 --eps 0.5 --init rest --wfile <soft.npy> --fx-file <soft_fx.txt> --tag <soft-r1>",
+          "fx_file": "theme-siteadapt-1229-1754-52-soft-r1_fx.txt",
+          "fx_sha256": "8c9c0c19bae97cb17d00beab20b772237ea306ef6d8544a230fb51169ace49c5",
+          "repeat": 1,
+          "returncode": 0,
+          "sres": {
+            "L": 60.0,
+            "P": 1,
+            "eps": 0.5,
+            "finite": true,
+            "fx_mean_tail": 4.608353462026869,
+            "grid": [
+              126,
+              126,
+              360
+            ],
+            "init": "rest",
+            "n_cells": 5715360,
+            "pin": "none",
+            "r_over_l": 0.058343056589365005,
+            "re": 1000.0,
+            "steps": 8000,
+            "stream": "slice",
+            "tag": "theme-siteadapt-1229-1754-52-soft-r1",
+            "tau": 0.5108,
+            "u_in": 0.06,
+            "warm": 4000
+          },
+          "stderr_bytes": 0,
+          "stderr_file": "theme-siteadapt-1229-1754-52-soft-r1_stderr.txt",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_file": "theme-siteadapt-1229-1754-52-soft-r1_stdout.txt",
+          "stdout_sha256": "b2954da100b535cfab5d00159f52029af079a6d489ce4a1bb494363c385a54c4",
+          "timed_out": false,
+          "wall_external_s": 1.0
+        },
+        {
+          "analysis": {
+            "cd_tail": 1.0,
+            "fx_cv_tail": 0.0,
+            "fx_max_tail": 2.37543992887983,
+            "fx_mean_tail": 2.37543992887983,
+            "fx_min_tail": 2.37543992887983,
+            "fx_std_tail": 0.0,
+            "fy_mean_tail": 0.0,
+            "fz_mean_tail": 0.0,
+            "n_rows": 81,
+            "n_tail_rows": 8,
+            "sres_fx_mean_tail": 2.37543992887983,
+            "sres_vs_fx_tail_rel_diff": 0.0,
+            "tail_fraction": 0.1,
+            "tail_step_first": 7300,
+            "tail_step_last": 8000,
+            "wetted_area_lu2": 1319.6888493776833
+          },
+          "arm": "hard",
+          "command_template": "python -m tensorlbm.suboff_fast_cpu --L 60.0 --P 1 --threads 1 --pin none --steps 8000 --warm 4000 --log-every 100 --re 1000.0 --u-in 0.06 --eps 0.5 --init rest --wfile <hard.npy> --fx-file <hard_fx.txt> --tag <hard-r1>",
+          "fx_file": "theme-siteadapt-1229-1754-52-hard-r1_fx.txt",
+          "fx_sha256": "ce2f685c00579105fd97b68f50f738f63ba88747ca8eb92cde7178cd4f03c750",
+          "repeat": 1,
+          "returncode": 0,
+          "sres": {
+            "L": 60.0,
+            "P": 1,
+            "eps": 0.5,
+            "finite": true,
+            "fx_mean_tail": 2.37543992887983,
+            "grid": [
+              126,
+              126,
+              360
+            ],
+            "init": "rest",
+            "n_cells": 5715360,
+            "pin": "none",
+            "r_over_l": 0.058343056589365005,
+            "re": 1000.0,
+            "steps": 8000,
+            "stream": "slice",
+            "tag": "theme-siteadapt-1229-1754-52-hard-r1",
+            "tau": 0.5108,
+            "u_in": 0.06,
+            "warm": 4000
+          },
+          "stderr_bytes": 0,
+          "stderr_file": "theme-siteadapt-1229-1754-52-hard-r1_stderr.txt",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_file": "theme-siteadapt-1229-1754-52-hard-r1_stdout.txt",
+          "stdout_sha256": "0ee3a27796b5e379cdf748b176fc2ee951f3a972f9cf4eed5303dab11f5beb69",
+          "timed_out": false,
+          "wall_external_s": 1.0
+        }
+      ],
+      "repeat": 1
+    }
+  ],
+  "schema": "tensorlbm-suboff-soft-hard-audit/1",
+  "script_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "solver_module": "tensorlbm.suboff_fast_cpu",
+  "solver_source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "utc_end": "2026-01-01T00:00:01+00:00",
+  "utc_start": "2026-01-01T00:00:00+00:00"
+}

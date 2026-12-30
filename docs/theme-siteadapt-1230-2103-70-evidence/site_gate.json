@@ -1,0 +1,106 @@
+{
+  "benchmarks/theme-siteadapt-1230-2103-70-soft-hard-raw-gate.py": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical-verdict.json": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical.exitcode.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical.stderr.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical.stdout.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical/result.json": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical/theme-siteadapt-1229-1754-52-hard-r1_fx.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical/theme-siteadapt-1229-1754-52-hard-r1_stderr.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical/theme-siteadapt-1229-1754-52-hard-r1_stdout.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical/theme-siteadapt-1229-1754-52-soft-r1_fx.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical/theme-siteadapt-1229-1754-52-soft-r1_stderr.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/canonical/theme-siteadapt-1229-1754-52-soft-r1_stdout.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/commands.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/mutations.exitcode.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/mutations.json": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/mutations.stderr.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/mutations.stdout.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/pytest-new.exitcode.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/pytest-new.json": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/pytest-new.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/pytest-regression.exitcode.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/pytest-regression.json": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/pytest-regression.txt": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-evidence/site_gate.json": {
+    "findings": [],
+    "returncode": 0
+  },
+  "docs/theme-siteadapt-1230-2103-70-report.md": {
+    "findings": [],
+    "returncode": 0
+  },
+  "tests/test_theme-siteadapt-1230-2103-70-soft-hard-raw-gate.py": {
+    "findings": [],
+    "returncode": 0
+  }
+}

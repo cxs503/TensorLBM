@@ -1,0 +1,1 @@
+SRES {"L": 60.0, "P": 1, "eps": 0.5, "finite": true, "fx_mean_tail": 2.37543992887983, "grid": [126, 126, 360], "init": "rest", "n_cells": 5715360, "pin": "none", "r_over_l": 0.058343056589365005, "re": 1000.0, "steps": 8000, "stream": "slice", "tag": "theme-siteadapt-1229-1754-52-hard-r1", "tau": 0.5108, "u_in": 0.06, "warm": 4000}

@@ -1,0 +1,158 @@
+{
+  "baseline_legacy_verdict": "PASS",
+  "baseline_raw_verdict": "PASS",
+  "contract_script_sha256": "308fb3016b95a9a9b945ad28b7b4e1652522bfd16e690263a5fc24daec11a640",
+  "control_records": [
+    {
+      "control": "canonical",
+      "reasons": [],
+      "verdict": "PASS"
+    },
+    {
+      "control": "json_roundtrip",
+      "reasons": [],
+      "verdict": "PASS"
+    },
+    {
+      "control": "copied_directory",
+      "reasons": [],
+      "verdict": "PASS"
+    },
+    {
+      "control": "nonempty_stderr",
+      "reasons": [],
+      "verdict": "PASS"
+    }
+  ],
+  "gate_script_sha256": "2ee4461170bf90e6a2c12497530b15668268354ab5c0c6648014c3c58429b0ae",
+  "legacy_false_accepts": 12,
+  "legal_controls": 4,
+  "legal_controls_passed": 4,
+  "missed": 0,
+  "raw_rejected": 12,
+  "records": [
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "missing_solver_module",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: provenance solver_module is not canonical"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "missing_solver_source_sha256",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: provenance solver_source_sha256 is not a lowercase SHA-256"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "missing_script_sha256",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: provenance script_sha256 is not a lowercase SHA-256"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "missing_python",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: provenance python version is missing"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "missing_utc_start",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: provenance utc_start is not a timezone-aware ISO timestamp"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "missing_utc_end",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: provenance utc_end is not a timezone-aware ISO timestamp"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "missing_command_template",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: repeat 1 soft command_template does not match config"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "negative_wall_time",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: repeat 1 soft wall_external_s is not finite and non-negative"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "stderr_size_mismatch",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: repeat 1 soft stderr_bytes does not match raw stderr"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "hardlinked_fx",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw: repeat 1 soft raw fx_file cannot be read safely: ValueError"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "symlink_evidence_root",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw evidence_dir is not a non-symlink directory"
+      ],
+      "rejected": true
+    },
+    {
+      "legacy_false_accept": true,
+      "legacy_verdict": "PASS",
+      "mutation": "evidence_omitted",
+      "raw_verdict": "FAIL",
+      "reasons": [
+        "raw evidence_dir is required"
+      ],
+      "rejected": true
+    }
+  ],
+  "schema": "tensorlbm-suboff-soft-hard-raw-mutations/1",
+  "total": 12,
+  "verdict": "PASS"
+}
