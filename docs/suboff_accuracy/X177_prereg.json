@@ -1,0 +1,45 @@
+{
+  "lane": "X177",
+  "kind": "audit",
+  "target": "X171 (commit 5ac82530a) reference-repair executability and evidence gate",
+  "hypothesis": "X171 的 execute_constructor 人工注入 v_ms/rt_n/rho/wsa，且证据未绑定源提交/真实赋值数据流；因此删除或改名真实驱动绑定的 4/4 变异仍被 X171 --check-evidence 接受，预声明 12 类证据变异中至少 10/12 被 X171 --check 接受；X177 严格门将全部拒绝。",
+  "predicted_sign": "X171 false-accept; X177 reject",
+  "predicted_magnitude": "source-binding false accepts 4/4; evidence mutations >=10/12; independent C_T max relative difference <=1e-12",
+  "distinguishing_experiment": "在临时副本中仅改变 solver_run.py 的真实赋值语句或证据字段，比较 X171 与 X177 的返回码；X177 另用 AST 检查调用点前绑定并由 results.json 原始 P1/P2/P3 字段独立复算参考。",
+  "falsification_condition": "若 X171 拒绝任一真实绑定变异，或 X177 无法拒绝全部预声明变异，则相应假设证伪并如实记录。",
+  "planned_runs": [
+    "container-only mutation campaign; 0 solver steps; 0 remote jobs"
+  ],
+  "created_at": "2026-12-30T11:00:37.557926+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T11:01:26.136512+00:00",
+      "note": "Freeze the mutation campaign before running it. Four same-line-count source-binding renames preserve X171 diff line numbers but remove the real call-site binding. Twelve primary evidence mutations target contract, raw reference, normalization, provenance, physical config, artifact result/identity, duplicate JSON keys, and reference qualification; two supplemental duplicate-key mutations probe artifact and X171 evidence parsers.",
+      "source_mutations": [
+        "rename_v_ms_binding",
+        "rename_rt_n_binding",
+        "rename_rho_binding",
+        "rename_wsa_binding"
+      ],
+      "evidence_mutations": [
+        "case_M1_threshold_5_to_15",
+        "case_decision_rule_2of3_to_1of3",
+        "case_hull_code_S0_to_AFF8",
+        "results_P1_RT_N_87.4_to_88.4",
+        "results_WSA_5.998_to_6.998",
+        "results_CT_ref_source_citation",
+        "refs_nu_1.139e-6_to_1.0",
+        "artifact_Ct_cv_times_1.01",
+        "artifact_reference_error_pct_plus_1",
+        "artifact_run_id_changed",
+        "case_duplicate_schema_key",
+        "tau_anchor_grade_C_to_A"
+      ],
+      "supplemental_mutations": [
+        "artifact_duplicate_Ct_cv_key",
+        "x171_evidence_duplicate_lane_key"
+      ],
+      "decision_rule": "X171 --check accepts if build_evidence checks are all true; X171 --check-evidence accepts if recomputed evidence equals recorded evidence. X177 must reject every mutated bundle and accept the original."
+    }
+  ]
+}
