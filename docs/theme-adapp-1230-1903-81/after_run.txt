@@ -1,0 +1,1 @@
+{"phase": "after", "invalid_contract_rejected": 28, "invalid_returned": 0, "invalid_post_eval_errors": 0, "valid_count": 12, "out": "docs/theme-adapp-1230-1903-81/after.json"}
