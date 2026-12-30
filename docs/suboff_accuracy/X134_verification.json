@@ -1,0 +1,79 @@
+{
+  "schema": "suboff-adversarial-audit-verification/v1",
+  "tool": "X134",
+  "target": "X125",
+  "date": "2026-12-30T02:40:08Z",
+  "target_last_commit": "3ea686e9c9952999ab5340d4e6748b35c1973086",
+  "verification_base_commit": "3c13b2306db930e4d67523df56b4efa335588063",
+  "status": "PASS_WITH_EXPECTED_TARGET_DEFECT",
+  "status_note": "Executor verification only; target gate defect confirmed and independent review pending.",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x134_test_x125_adversarial_audit.py",
+      "exit_code": 0,
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x125_test_confirm_budget_audit.py",
+      "exit_code": 0,
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x119_test_confirm_budget.py",
+      "exit_code": 0,
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x134_test_x125_adversarial_audit.py tools/suboff_accuracy/x125_test_confirm_budget_audit.py tools/suboff_accuracy/x119_test_confirm_budget.py",
+      "exit_code": 0,
+      "passed": 220,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x134_x125_adversarial_audit.py --check",
+      "exit_code": 0,
+      "baseline_pass": true,
+      "strict_reference_pass": true,
+      "target_gate_pass": false,
+      "target_defects": 35,
+      "reference_rejections": 35
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x134_x125_adversarial_audit.py tools/suboff_accuracy/x134_test_x125_adversarial_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "independence_limitations": [
+    "same executor and working-tree context",
+    "no second model or human reviewer repeated the audit",
+    "no solver run or physical C_T accuracy evaluation"
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x134_x125_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x134_test_x125_adversarial_audit.py": [],
+    "docs/suboff_accuracy/X134_x125_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X134_x125_adversarial_audit.md": [],
+    "docs/suboff_accuracy/X134_verification.json": []
+  }
+}
