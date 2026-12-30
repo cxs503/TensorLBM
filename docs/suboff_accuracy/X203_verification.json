@@ -1,0 +1,57 @@
+{
+  "all_commands_passed": true,
+  "all_site_scans_clean": true,
+  "base_commit": "c2f1211ee",
+  "commands": {
+    "diff_check": {
+      "command": "git diff --check",
+      "output_tail": "",
+      "returncode": 0,
+      "wall_s": 0.03891639783978462
+    },
+    "evidence_check": {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x203_x197_adversarial_audit.py --check",
+      "output_tail": "X203 --check PASS\nstable_sha256=6215cf83ac5615fce8bfafe8bc9342e992ace1bf7f7846a348f6635783013ac8\ngate_pass=True\n",
+      "returncode": 0,
+      "wall_s": 0.4983835890889168
+    },
+    "related_x197_pytest": {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x197_test_x195_adversarial_audit.py",
+      "failed": 0,
+      "output_tail": "...................................................                      [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n51 passed, 1 warning in 1.47s\n",
+      "passed": 51,
+      "returncode": 0,
+      "skipped": 0,
+      "wall_s": 2.120925061404705
+    },
+    "selftest": {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x203_x197_adversarial_audit.py --selftest",
+      "output_tail": "X203 SELFTEST PASS\n",
+      "returncode": 0,
+      "wall_s": 0.49546894803643227
+    },
+    "targeted_pytest": {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x203_test_x197_adversarial_audit.py",
+      "failed": 0,
+      "output_tail": "........................................................                 [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n56 passed, 1 warning in 2.94s\n",
+      "passed": 56,
+      "returncode": 0,
+      "skipped": 0,
+      "wall_s": 3.591802340000868
+    }
+  },
+  "created_at": "2026-12-30T15:20:00.997251+00:00",
+  "node_hours": 0.0,
+  "note": "Static evidence-integrity audit; no solver or remote computation was performed.",
+  "remote_jobs": 0,
+  "schema": "suboff-accuracy/x203/verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X203_prereg.json": [],
+    "docs/suboff_accuracy/X203_verification.json": [],
+    "docs/suboff_accuracy/X203_x197_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X203_x197_adversarial_audit.md": [],
+    "tools/suboff_accuracy/x203_test_x197_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x203_x197_adversarial_audit.py": []
+  },
+  "solver_steps": 0
+}
