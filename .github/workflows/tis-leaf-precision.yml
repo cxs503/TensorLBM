@@ -1,0 +1,124 @@
+name: TIS FP64-parent FP32-leaf CPU
+on:
+  pull_request:
+    paths:
+      - 'src/tensorlbm/static_block_amr.py'
+      - 'src/tensorlbm/collision_precision.py'
+      - 'src/tensorlbm/kinetic_flux_register.py'
+      - 'src/tensorlbm/reflux_accuracy.py'
+      - 'tests/test_tis_leaf_precision.py'
+      - 'benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py'
+      - 'benchmarks/TP-AMR-SPHERE-RE100-CD/verify_leaf_precision_gate.py'
+      - '.github/workflows/tis-leaf-precision.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tis-leaf-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONPATH: src
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  TORCH_DEVICE_BACKEND_AUTOLOAD: '0'
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+      - run: |
+          python -m unittest discover -s tests -p test_tis_leaf_precision.py -v
+          python -m unittest discover -s tests -p test_tis_collision_precision.py -v
+          python -m unittest discover -s tests -p test_tis_reflux_accuracy.py -v
+  depth8:
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - case: fp64
+            precision: uniform
+            collision: native
+          - case: leaf-native
+            precision: fp64_parents_fp32_leaf
+            collision: native
+          - case: leaf-nearest
+            precision: fp64_parents_fp32_leaf
+            collision: fp64_nearest
+          - case: leaf-cost
+            precision: fp64_parents_fp32_leaf
+            collision: four_moment_consensus_cost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+      - name: Actual CPU depth8 trajectory
+        env:
+          CASE: ${{ matrix.case }}
+          PRECISION: ${{ matrix.precision }}
+          COLLISION: ${{ matrix.collision }}
+        run: |
+          d="reports/leaf/$CASE"
+          mkdir -p "$d"
+          python -c 'import torch,platform; print(platform.platform(),torch.__version__)' > "$d/environment.txt"
+          python -m pip freeze > "$d/dependencies.txt"
+          python - "$d" <<'PY'
+          import json, pathlib, subprocess, sys
+          def git(*args): return subprocess.check_output(["git",*args],text=True).strip()
+          source={"base_commit":git("rev-parse","HEAD"),
+                  "runtime_blob":git("hash-object","src/tensorlbm/static_block_amr.py"),
+                  "driver_blob":git("hash-object","benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py")}
+          pathlib.Path(sys.argv[1],"source.json").write_text(json.dumps(source,indent=2)+"\n")
+          PY
+          set +e
+          python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py --depth 8 --steps 64 --dtype float64 --rounding nearest --precision-policy "$PRECISION" --collision-policy "$COLLISION" --progress-jsonl "$d/history.jsonl" --out "$d/report.json" > "$d/run.log" 2>&1
+          rc=$?
+          echo "$rc" > "$d/exit_code.txt"
+          cat "$d/run.log"
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-leaf-${{ matrix.case }}
+          path: reports/leaf/${{ matrix.case }}
+          if-no-files-found: error
+  gate:
+    needs: [regression, depth8]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tis-leaf-*
+          path: reports/download
+      - name: Fixed storage gate
+        run: |
+          mkdir -p reports/leaf reports/leaf-gate
+          for c in fp64 leaf-native leaf-nearest leaf-cost; do
+            mv "reports/download/tis-leaf-$c" "reports/leaf/$c"
+          done
+          python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_leaf_precision_gate.py --input reports/leaf --out reports/leaf-gate/comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-leaf-gate
+          path: reports/leaf-gate/
+          if-no-files-found: warn

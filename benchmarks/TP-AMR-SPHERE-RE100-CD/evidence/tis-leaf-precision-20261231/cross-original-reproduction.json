@@ -1,0 +1,42 @@
+{
+  "remote_run": 52844351639,
+  "artifacts": {
+    "fp32-consensus": 18283401281,
+    "fp32-four-moment": 18282795716,
+    "fp32-nearest": 18282041623,
+    "fp64-native": 18280861355,
+    "fp32-native": 18279534216
+  },
+  "results": {
+    "fp32-nearest": {
+      "exact_history_match": true,
+      "remote_report_sha256": "68b58c5d87ea1836de7536a2437f283df18fce858f7392cbb8aa9bf671097453",
+      "legacy_gate": false,
+      "candidate_passed_substeps": 17
+    },
+    "fp64-native": {
+      "exact_history_match": true,
+      "remote_report_sha256": "8731e79d85db491dca928f56d1de7525e6b64e58dfd8e87b783433d9dc67c425",
+      "legacy_gate": true,
+      "candidate_passed_substeps": 16320
+    },
+    "fp32-native": {
+      "exact_history_match": true,
+      "remote_report_sha256": "99206e1c8d41b2065825a87979cebb92f298b81465c5a9b238c0b5e0384231b9",
+      "legacy_gate": false,
+      "candidate_passed_substeps": 8
+    },
+    "fp32-four-moment": {
+      "exact_history_match": true,
+      "remote_report_sha256": "00e081aa311298c5a1cba0ee1a8bc0a922337325e97e30a016a6f3f08be1b9c1",
+      "legacy_gate": false,
+      "candidate_passed_substeps": 5
+    },
+    "fp32-consensus": {
+      "exact_history_match": true,
+      "remote_report_sha256": "acd44f8c2a7f19ce71509dc78b43695aa0132318b8f56a442145ef0e948b86ac",
+      "legacy_gate": false,
+      "candidate_passed_substeps": 16
+    }
+  }
+}
