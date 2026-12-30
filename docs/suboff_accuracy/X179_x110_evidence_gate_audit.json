@@ -1,0 +1,185 @@
+{
+  "schema": "suboff-x179-x110-evidence-gate-audit/v1",
+  "created_at": "2026-12-30T11:19:12.122887+00:00",
+  "target_artifact": "docs/suboff_accuracy/X110_nested_mass_root_cause.json",
+  "target_sha256": "03984b218c25ad1f1f040757decd84d978e6695564080544cad4d8a942015a14",
+  "target_tool": "tools/suboff_accuracy/x110_nested_mass_root_cause.py",
+  "target_tool_sha256": "57ea1ce2103df8179f07b6aeade79e3680db2c735aa6af0f2ee1bdbff0c5dec5",
+  "target_code_commit": "1c0b6d54b6ed71e249a51f7d8d7d77b7f0e7c306",
+  "prereg_sha256": "10ea699a118a8741252ed4cc366b5f818ff598896b8987bacd433f9da967d55f",
+  "independent_recompute": {
+    "cases_checked": 20,
+    "periodic_controls_checked": 3,
+    "comparisons_checked": 4,
+    "derived_values_checked": 346,
+    "max_relative_error": 2.2634799006264552e-15,
+    "max_absolute_error": 6.505213034913027e-19,
+    "tolerance": {
+      "relative": 1e-12,
+      "absolute": 1e-15
+    }
+  },
+  "mutation_campaign": [
+    {
+      "mutation": "case_initial_mass_rebind",
+      "expected_binding": "initial/final mass",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "case raw-summary binding failed: root_mass_delta"
+    },
+    {
+      "mutation": "case_final_mass_rebind",
+      "expected_binding": "initial/final mass",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "case raw-summary binding failed: root_mass_delta"
+    },
+    {
+      "mutation": "raw_collision_history_rebind",
+      "expected_binding": "coarse collision history",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "case raw-summary binding failed: coarse_advance_mass_delta"
+    },
+    {
+      "mutation": "raw_stream_history_rebind",
+      "expected_binding": "coarse stream history",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "case raw-summary binding failed: coarse_advance_mass_delta"
+    },
+    {
+      "mutation": "raw_restriction_history_rebind",
+      "expected_binding": "restriction history",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "case raw-summary binding failed: restriction_rounding_mass_delta"
+    },
+    {
+      "mutation": "raw_replacement_history_rebind",
+      "expected_binding": "outer replacement history",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "case raw-summary binding failed: outer_restriction_replacement_mass_delta"
+    },
+    {
+      "mutation": "raw_reflux_history_rebind",
+      "expected_binding": "outer reflux history",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "case raw-summary binding failed: outer_reflux_mass_delta"
+    },
+    {
+      "mutation": "raw_residual_history_rebind",
+      "expected_binding": "reflux residual history",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "case raw-summary binding failed: reflux_mass_residual_sum"
+    },
+    {
+      "mutation": "comparison_baseline_rebind",
+      "expected_binding": "comparison baseline",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "comparison 1 raw-case binding failed: baseline_drift_rel"
+    },
+    {
+      "mutation": "comparison_collision_drift_rebind",
+      "expected_binding": "comparison collision drift",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "comparison 1 raw-case binding failed: collision_fp64_drift_rel"
+    },
+    {
+      "mutation": "periodic_history_rebind",
+      "expected_binding": "periodic history",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "periodic float32 raw-summary binding failed: max_mass_drift_rel"
+    },
+    {
+      "mutation": "periodic_final_mass_rebind",
+      "expected_binding": "periodic initial/final mass",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x110_status": "PASS",
+      "x179_strict_accepted": false,
+      "x179_rejection_reason": "periodic float32 raw-summary binding failed: mass_drift_rel"
+    }
+  ],
+  "controls": [
+    {
+      "control": "untouched",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x179_strict_accepted": true,
+      "x179_rejection_reason": ""
+    },
+    {
+      "control": "deep_copy",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x179_strict_accepted": true,
+      "x179_rejection_reason": ""
+    },
+    {
+      "control": "reversed_cases",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x179_strict_accepted": true,
+      "x179_rejection_reason": ""
+    },
+    {
+      "control": "reversed_comparisons",
+      "x110_check_rc": 0,
+      "x110_check_accepted": true,
+      "x179_strict_accepted": true,
+      "x179_rejection_reason": ""
+    }
+  ],
+  "summary": {
+    "mutation_classes": 12,
+    "x110_mutations_accepted": 12,
+    "x179_mutations_rejected": 12,
+    "legal_controls": 4,
+    "legal_controls_accepted": 4,
+    "original_strict_accepted": true,
+    "prediction_confirmed": true
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "disposition": "REQUEST_CHANGES_TO_EVIDENCE_GATE",
+  "independence_limitation": "Separate executor and independent raw-field recomputation; no second-model verification and no solver rerun.",
+  "overstated_claims": "The mutations falsify the evidence gate, not the untouched X110 numerical result. No SUBOFF C_T or engineering-acceptance claim is made.",
+  "checks_not_run": [
+    "X110 solver rerun",
+    "full-scale SUBOFF resistance calculation",
+    "second-model independent verification"
+  ]
+}
