@@ -1,0 +1,830 @@
+{
+  "invalid_cases": [
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "threads": true
+      },
+      "name": "threads_true",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "threads": false
+      },
+      "name": "threads_false",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "threads": 0
+      },
+      "name": "threads_zero",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "threads": -1
+      },
+      "name": "threads_negative",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "threads": 1.0
+      },
+      "name": "threads_float",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "threads": "1"
+      },
+      "name": "threads_string",
+      "observed": {
+        "error_message": "'<' not supported between instances of 'str' and 'int'",
+        "error_type": "TypeError"
+      },
+      "passed": false,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "threads": null
+      },
+      "name": "threads_none",
+      "observed": {
+        "error_message": "'<' not supported between instances of 'NoneType' and 'int'",
+        "error_type": "TypeError"
+      },
+      "passed": false,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "repeats": true
+      },
+      "name": "repeats_true",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "repeats": 2
+      },
+      "name": "repeats_two",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "repeats": 3.0
+      },
+      "name": "repeats_float",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "repeats": "3"
+      },
+      "name": "repeats_string",
+      "observed": {
+        "error_message": "'<' not supported between instances of 'str' and 'int'",
+        "error_type": "TypeError"
+      },
+      "passed": false,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "repeats": null
+      },
+      "name": "repeats_none",
+      "observed": {
+        "error_message": "'<' not supported between instances of 'NoneType' and 'int'",
+        "error_type": "TypeError"
+      },
+      "passed": false,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "warmup": true
+      },
+      "name": "warmup_true",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "warmup": false
+      },
+      "name": "warmup_false",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "warmup": -1
+      },
+      "name": "warmup_negative",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "warmup": 1.0
+      },
+      "name": "warmup_float",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "warmup": "1"
+      },
+      "name": "warmup_string",
+      "observed": {
+        "error_message": "'<' not supported between instances of 'str' and 'int'",
+        "error_type": "TypeError"
+      },
+      "passed": false,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "warmup": null
+      },
+      "name": "warmup_none",
+      "observed": {
+        "error_message": "'<' not supported between instances of 'NoneType' and 'int'",
+        "error_type": "TypeError"
+      },
+      "passed": false,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "seed": true
+      },
+      "name": "seed_true",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "seed": false
+      },
+      "name": "seed_false",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "seed": 1.0
+      },
+      "name": "seed_float",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "seed": "1"
+      },
+      "name": "seed_string",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "seed": null
+      },
+      "name": "seed_none",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": true
+      },
+      "name": "duration_true",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": false
+      },
+      "name": "duration_false",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": 0
+      },
+      "name": "duration_zero",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": -1
+      },
+      "name": "duration_negative",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": "NaN"
+      },
+      "name": "duration_nan",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": "Infinity"
+      },
+      "name": "duration_inf",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": "-Infinity"
+      },
+      "name": "duration_negative_inf",
+      "observed": {
+        "error_message": "invalid benchmark configuration",
+        "error_type": "ValueError"
+      },
+      "passed": true,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": "10"
+      },
+      "name": "duration_string",
+      "observed": {
+        "error_message": "'<=' not supported between instances of 'str' and 'int'",
+        "error_type": "TypeError"
+      },
+      "passed": false,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "max_duration_s": null
+      },
+      "name": "duration_none",
+      "observed": {
+        "error_message": "'<=' not supported between instances of 'NoneType' and 'int'",
+        "error_type": "TypeError"
+      },
+      "passed": false,
+      "set_num_threads_called": 0
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "git_sha": ""
+      },
+      "name": "git_sha_empty",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "git_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "name": "git_sha_short",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "git_sha": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "name": "git_sha_uppercase",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "git_sha": "gggggggggggggggggggggggggggggggggggggggg"
+      },
+      "name": "git_sha_nonhex",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "git_sha": 123
+      },
+      "name": "git_sha_integer",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_changed": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "TENSORLBM_SMALL_K_THREADS"
+      ],
+      "kernel_status_called": 0,
+      "kwargs": {
+        "git_sha": true
+      },
+      "name": "git_sha_bool",
+      "observed": {
+        "error_message": "torch.set_num_threads reached",
+        "error_type": "SideEffectReached"
+      },
+      "passed": false,
+      "set_num_threads_called": 1
+    }
+  ],
+  "kind": "t08_config_fail_fast_probe",
+  "schema_version": "tensorlbm.siteadapt.t08.config-probe.v1",
+  "subject": "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
+  "summary": {
+    "invalid_failed": 28,
+    "invalid_passed": 10,
+    "invalid_total": 38,
+    "overall_pass": false,
+    "valid_failed": 0,
+    "valid_passed": 6,
+    "valid_total": 6
+  },
+  "valid_cases": [
+    {
+      "environment_actual": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "environment_expected": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "kernel_status_called": 1,
+      "kwargs": {
+        "git_sha": null,
+        "max_duration_s": 10,
+        "repeats": 3,
+        "seed": 0,
+        "threads": 1,
+        "warmup": 0
+      },
+      "name": "minimal",
+      "observed": {
+        "error_message": "valid configuration entered benchmark",
+        "error_type": "BenchmarkEntered"
+      },
+      "passed": true,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_actual": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "environment_expected": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "kernel_status_called": 1,
+      "kwargs": {
+        "git_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "max_duration_s": 10.0,
+        "repeats": 7,
+        "seed": 20261229,
+        "threads": 1,
+        "warmup": 2
+      },
+      "name": "defaults",
+      "observed": {
+        "error_message": "valid configuration entered benchmark",
+        "error_type": "BenchmarkEntered"
+      },
+      "passed": true,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_actual": {
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "TENSORLBM_SMALL_K_THREADS": "2"
+      },
+      "environment_expected": {
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "TENSORLBM_SMALL_K_THREADS": "2"
+      },
+      "kernel_status_called": 1,
+      "kwargs": {
+        "git_sha": "0123456789abcdef0123456789abcdef01234567",
+        "max_duration_s": 10.5,
+        "repeats": 4,
+        "seed": 42,
+        "threads": 2,
+        "warmup": 1
+      },
+      "name": "two_threads",
+      "observed": {
+        "error_message": "valid configuration entered benchmark",
+        "error_type": "BenchmarkEntered"
+      },
+      "passed": true,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_actual": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "environment_expected": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "kernel_status_called": 1,
+      "kwargs": {
+        "git_sha": null,
+        "max_duration_s": 1,
+        "repeats": 3,
+        "seed": -1,
+        "threads": 1,
+        "warmup": 0
+      },
+      "name": "negative_seed",
+      "observed": {
+        "error_message": "valid configuration entered benchmark",
+        "error_type": "BenchmarkEntered"
+      },
+      "passed": true,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_actual": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "environment_expected": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "kernel_status_called": 1,
+      "kwargs": {
+        "git_sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "max_duration_s": 0.5,
+        "repeats": 100,
+        "seed": 2147483648,
+        "threads": 1,
+        "warmup": 10
+      },
+      "name": "large_repeats",
+      "observed": {
+        "error_message": "valid configuration entered benchmark",
+        "error_type": "BenchmarkEntered"
+      },
+      "passed": true,
+      "set_num_threads_called": 1
+    },
+    {
+      "environment_actual": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "environment_expected": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENSORLBM_SMALL_K_THREADS": "1"
+      },
+      "kernel_status_called": 1,
+      "kwargs": {
+        "git_sha": null,
+        "max_duration_s": 10.0,
+        "repeats": 3,
+        "seed": 0,
+        "threads": 1,
+        "warmup": 0
+      },
+      "name": "zero_seed",
+      "observed": {
+        "error_message": "valid configuration entered benchmark",
+        "error_type": "BenchmarkEntered"
+      },
+      "passed": true,
+      "set_num_threads_called": 1
+    }
+  ]
+}

@@ -37,6 +37,37 @@ def _is_finite_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def _validate_benchmark_config(
+    *,
+    threads: object,
+    repeats: object,
+    warmup: object,
+    seed: object,
+    max_duration_s: object,
+    git_sha: object,
+) -> None:
+    """Validate public inputs before any process-wide benchmark side effect."""
+
+    for name, value in (
+        ("threads", threads),
+        ("repeats", repeats),
+        ("warmup", warmup),
+        ("seed", seed),
+    ):
+        if not _is_int(value):
+            raise ValueError(f"config.{name} must be an integer")
+    if threads < 1 or repeats < 3 or warmup < 0:
+        raise ValueError("invalid thread or repetition counts")
+    if not _is_finite_number(max_duration_s) or max_duration_s <= 0:
+        raise ValueError("max_duration_s must be finite and positive")
+    if git_sha is not None and (
+        not isinstance(git_sha, str)
+        or len(git_sha) != 40
+        or any(c not in "0123456789abcdef" for c in git_sha)
+    ):
+        raise ValueError("git_sha must be null or a 40-character lowercase hexadecimal SHA")
+
+
 def _validate_shape(shape: object) -> None:
     if (
         not isinstance(shape, list)
@@ -299,13 +330,14 @@ def validate_report(report: object) -> None:
         "max_duration_s",
     }:
         raise ValueError("invalid config object")
-    for key in ("threads", "repeats", "warmup", "seed"):
-        if not _is_int(config[key]):
-            raise ValueError(f"config.{key} must be an integer")
-    if config["threads"] < 1 or config["repeats"] < 3 or config["warmup"] < 0:
-        raise ValueError("invalid thread or repetition counts")
-    if not _is_finite_number(config["max_duration_s"]) or config["max_duration_s"] <= 0:
-        raise ValueError("max_duration_s must be finite and positive")
+    _validate_benchmark_config(
+        threads=config["threads"],
+        repeats=config["repeats"],
+        warmup=config["warmup"],
+        seed=config["seed"],
+        max_duration_s=config["max_duration_s"],
+        git_sha=git_sha,
+    )
 
     environment = report["environment"]
     if not isinstance(environment, dict) or set(environment) != {
@@ -485,8 +517,14 @@ def run_benchmark(
     max_duration_s: float = 10.0,
 ) -> dict[str, object]:
     """Run the fixed CI workload and return a validated, serializable report."""
-    if threads < 1 or repeats < 3 or warmup < 0 or max_duration_s <= 0:
-        raise ValueError("invalid benchmark configuration")
+    _validate_benchmark_config(
+        threads=threads,
+        repeats=repeats,
+        warmup=warmup,
+        seed=seed,
+        max_duration_s=max_duration_s,
+        git_sha=git_sha,
+    )
     os.environ["OMP_NUM_THREADS"] = str(threads)
     os.environ["OPENBLAS_NUM_THREADS"] = str(threads)
     os.environ["MKL_NUM_THREADS"] = str(threads)
@@ -559,12 +597,24 @@ def main() -> int:
     args = parser.parse_args()
     if args.repeats < 3:
         parser.error("at least three repeats are required")
+    git_sha = args.git_sha if args.git_sha is not None else _git_sha()
+    try:
+        _validate_benchmark_config(
+            threads=args.threads,
+            repeats=args.repeats,
+            warmup=args.warmup,
+            seed=args.seed,
+            max_duration_s=args.max_duration,
+            git_sha=git_sha,
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
     report = run_benchmark(
         threads=args.threads,
         repeats=args.repeats,
         warmup=args.warmup,
         seed=args.seed,
-        git_sha=args.git_sha or _git_sha(),
+        git_sha=git_sha,
         max_duration_s=args.max_duration,
     )
     out = Path(args.out)
