@@ -82,6 +82,32 @@ def _equilibration_scales(matrix: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return row_scale, column_scale
 
 
+def _rescale_matrix(
+    matrix: np.ndarray,
+    column_scale: np.ndarray,
+    row_scale: np.ndarray,
+    *,
+    divide: bool,
+) -> np.ndarray:
+    """Apply positive diagonal scales without intermediate overflow.
+
+    Sequential multiplication or division can overflow even when the final
+    float64 result is representable.  Decomposing every factor into a binary
+    mantissa and exponent lets ``ldexp`` apply the combined exponent once.
+    """
+    mantissa, exponent = np.frexp(matrix)
+    column_mantissa, column_exponent = np.frexp(column_scale)
+    row_mantissa, row_exponent = np.frexp(row_scale)
+    if divide:
+        mantissa = mantissa / column_mantissa[:, None] / row_mantissa[None, :]
+        exponent = exponent - column_exponent[:, None] - row_exponent[None, :]
+    else:
+        mantissa = mantissa * column_mantissa[:, None] * row_mantissa[None, :]
+        exponent = exponent + column_exponent[:, None] + row_exponent[None, :]
+    with np.errstate(over="ignore", under="ignore", invalid="ignore"):
+        return np.ldexp(mantissa, exponent)
+
+
 def _residual(matrix: np.ndarray, inverse: np.ndarray) -> float:
     """Return the larger left/right identity residual after equilibration.
 
@@ -94,7 +120,9 @@ def _residual(matrix: np.ndarray, inverse: np.ndarray) -> float:
     row_scale, column_scale = _equilibration_scales(matrix)
     with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
         balanced = matrix / row_scale[:, None] / column_scale[None, :]
-        balanced_inverse = inverse * column_scale[:, None] * row_scale[None, :]
+    balanced_inverse = _rescale_matrix(
+        inverse, column_scale, row_scale, divide=False
+    )
     if not np.all(np.isfinite(balanced_inverse)):
         return float("inf")
     identity = np.eye(matrix.shape[0])
@@ -137,8 +165,9 @@ def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
             inverse[row] -= augmented[row, row + 1 : n] @ inverse[row + 1 :]
         inverse[row] /= augmented[row, row]
 
-    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
-        result = inverse.numpy() / column_scale[:, None] / row_scale[None, :]
+    result = _rescale_matrix(
+        inverse.numpy(), column_scale, row_scale, divide=True
+    )
     if not np.all(np.isfinite(result)):
         raise RuntimeError("pure-torch inverse produced non-finite values")
     return result

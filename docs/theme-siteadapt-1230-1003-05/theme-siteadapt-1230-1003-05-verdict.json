@@ -1,0 +1,15 @@
+{
+  "independent_review": "not_run",
+  "metrics": {
+    "family_accepted": 100,
+    "fixed_counterexamples_accepted": 3,
+    "legacy_counterexample_failures": 3,
+    "max_equilibrated_two_sided_residual": 2.000888343900442e-11,
+    "max_relative_frobenius_error": 5.684237806060323e-13,
+    "passed": true
+  },
+  "schema": "extreme-scale-no-lapack-inverse-verdict-v1",
+  "script_sha256": "39b4b3701d3968de0689f203af3e86401a6d0a2aba9806141d256ad54f303a42",
+  "source_sha256": "2303ebc0674441ff583d3d483fff61f0c614cfbbb638ee648867b2d5ff764a50",
+  "status": "implementation-complete-pending-independent-verification"
+}
