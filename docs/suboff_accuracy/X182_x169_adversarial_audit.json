@@ -1,0 +1,230 @@
+{
+  "schema": "suboff-accuracy-x182-x169-adversarial-audit/v1",
+  "target": {
+    "artifact": "docs/suboff_accuracy/X169_soft_band_geometry.json",
+    "artifact_sha256": "c7925b917a7eca805b81f63db3afcaa16869f600a8f358d2aa5392fa821c8e13",
+    "tool": "tools/suboff_accuracy/x169_soft_band_geometry.py",
+    "tool_sha256_archived": "d11ef35a1be10446b69fb0e675bd2941949b63110770f721b6198fbf7cef305c",
+    "tool_sha256_current": "98887302823ceb1677b7b23212d5520c78cc9aec5478f18f2e5e175073a2f66e",
+    "tool_hash_matches_current": false,
+    "source_commit": "3f8ca21881c8",
+    "original_target_check_accepted": true,
+    "original_target_check_error": null,
+    "original_strict_check_accepted": true,
+    "original_strict_check_error": null
+  },
+  "prereg_binding": {
+    "snapshot": "docs/suboff_accuracy/X182_prereg_snapshot.json",
+    "snapshot_sha256": "cf4e7176d6129350ee7d10826fdcea549f5706e0d5ac1d5b99f7f8a990686cd3",
+    "artifact_claimed_prereg_created_at": "2026-12-30T09:06:37Z",
+    "registered_hypothesis_sha256": "6e1b3d63243d76ce664d186d079b6868b1772a54cb2b3f08f3933e33c92d4394",
+    "prereg_file_sha256": "c8a2c50bc714369f00cb482ec14e3d85b8f3ab197afc00c65cfef42dab923abd",
+    "prereg_file_matches_registered_hypothesis": false,
+    "verdict": "TIMESTAMP_ONLY_MISMATCH"
+  },
+  "recomputation": {
+    "artifact": "docs/suboff_accuracy/X182_recomputation.json",
+    "artifact_sha256": "63b9a45019fba6aceeae21a9e19cf4d5ba81e1e5583808f32c43eff82665067a",
+    "arms": 4,
+    "arms_max_relative_difference": 0.0,
+    "geometry_points": 6,
+    "geometry_max_relative_difference": 0.0
+  },
+  "mutations": [
+    {
+      "name": "config_re",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: config.re mismatch: 2000.0 != 1000.0"
+    },
+    {
+      "name": "config_u_in",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: config.u_in mismatch: 0.12 != 0.06"
+    },
+    {
+      "name": "config_log_every",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: config.log_every changed"
+    },
+    {
+      "name": "config_area_ratio",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: config.analytical_S_over_L2 mismatch: 0.32 != 0.315764851302"
+    },
+    {
+      "name": "arm_re",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: arm.re mismatch: 2000.0 != 1000.0"
+    },
+    {
+      "name": "arm_u_in",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: arm.u_in mismatch: 0.12 != 0.06"
+    },
+    {
+      "name": "arm_warm",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: arm.warm changed"
+    },
+    {
+      "name": "arm_fx_last",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: arm.fx_last mismatch: 0.2099294662475586 != 0.1049647331237793"
+    },
+    {
+      "name": "geom_cells_per_diameter",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: geom.cells_per_diameter mismatch: 99.0 != 2.3337222635746"
+    },
+    {
+      "name": "geom_S_ratio",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: geom.S_eff_over_nom mismatch: 99.0 != 1.2578774598786109"
+    },
+    {
+      "name": "geom_A_hard_ratio",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: geom.A_front_eff_over_hard mismatch: 99.0 != 5.377670952102219"
+    },
+    {
+      "name": "analysis_V_fit",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: analysis.fit_C_T_vs_V_eff.exponent mismatch: 9.0 != 2.141209784772247"
+    },
+    {
+      "name": "prediction_pass",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: analysis.prediction_verdicts.veff_ratio_L20_eps1p0_vs_0p3.pass boolean mismatch"
+    },
+    {
+      "name": "resolution_R2",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: analysis.resolution_scaling.eps=0.5.fit.R2 mismatch: 0.1 != 0.9988767755251561"
+    },
+    {
+      "name": "eps_scan_budget",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: analysis.eps_scan.L=120.eps_for_5pct mismatch: 99.0 != 0.03188529241317965"
+    },
+    {
+      "name": "tool_hash",
+      "target_accepted": true,
+      "strict_accepted": false,
+      "target_error": null,
+      "strict_error": "ValueError: tool_sha256 is neither the archived nor current target-tool hash"
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "json_key_order",
+      "target_accepted": true,
+      "strict_accepted": true,
+      "target_error": null,
+      "strict_error": null
+    },
+    {
+      "name": "current_tool_hash",
+      "target_accepted": true,
+      "strict_accepted": true,
+      "target_error": null,
+      "strict_error": null
+    },
+    {
+      "name": "later_valid_timestamp",
+      "target_accepted": true,
+      "strict_accepted": true,
+      "target_error": null,
+      "strict_error": null
+    },
+    {
+      "name": "positive_timing_metadata",
+      "target_accepted": true,
+      "strict_accepted": true,
+      "target_error": null,
+      "strict_error": null
+    }
+  ],
+  "summary": {
+    "n_mutations": 16,
+    "target_false_accepts": 16,
+    "strict_rejections": 16,
+    "n_legal_controls": 4,
+    "strict_legal_accepts": 4
+  },
+  "scope": {
+    "solver_steps": 400,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "hardware": "generic CPU runner",
+    "note": "Container micro force arms plus zero-solver geometry recomputation; no remote submission."
+  },
+  "findings": [
+    {
+      "id": "X182-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "The target gate accepts unbound physical configuration and force-arm metadata after provenance rehash.",
+      "evidence": "config_re/config_u_in/config_log_every/config_area_ratio and four arm mutations are accepted by the target check."
+    },
+    {
+      "id": "X182-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "The target gate accepts unbound geometry ratios and analysis fields, including prediction verdicts and resolution uncertainty.",
+      "evidence": "Three geometry, three analysis, and one tool-hash mutation are accepted by the target check."
+    },
+    {
+      "id": "X182-F3",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "The artifact stores only a preregistration timestamp; the shared lane file and registered hypothesis are different predictions.",
+      "evidence": "Prereg snapshot has two different SHA-256 values and matches_registered_hypothesis=false."
+    },
+    {
+      "id": "X182-F4",
+      "severity": "medium",
+      "non_blocking": true,
+      "finding": "The archived target-tool hash does not match the current target-tool bytes, and the target validator does not check it.",
+      "evidence": "target.tool_hash_matches_current=false while the original target check is accepted."
+    }
+  ],
+  "limitations": [
+    "Same-executor audit; independent second-model review remains not run.",
+    "No physical C_T accuracy, stationarity, grid-convergence, or engineering acceptance is claimed.",
+    "The four force arms are transient micro runs and are not steady drag values.",
+    "Geometry recomputation covers six predeclared points, not every archived grid point.",
+    "No remote compute, concurrency, permissions, rollback, or large-allocation exhaustion test was run."
+  ],
+  "disposition": "request_changes"
+}

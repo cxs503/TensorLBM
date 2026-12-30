@@ -1,0 +1,84 @@
+{
+  "schema": "suboff-accuracy-x182-verification/v1",
+  "created_at": "2026-12-30T11:48:00.234355+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x182_x169_audit.py --recompute",
+      "exit_code": 0,
+      "result": "4 force arms and 6 geometry points written"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x182_x169_audit.py --check",
+      "exit_code": 0,
+      "result": "CHECK PASS"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x182_x169_audit.py --selftest",
+      "exit_code": 0,
+      "result": "SELFTEST PASS"
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tools/suboff_accuracy/x182_test_x169_audit.py",
+      "exit_code": 0,
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tools/suboff_accuracy/x169_test_soft_band_geometry.py",
+      "exit_code": 0,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tools/suboff_accuracy/x182_test_x169_audit.py tools/suboff_accuracy/x169_test_soft_band_geometry.py",
+      "exit_code": 0,
+      "passed": 81,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x182_x169_audit.py tools/suboff_accuracy/x182_test_x169_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "files_scanned": 7,
+    "results": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "key_numbers": {
+    "target_false_accepts": 16,
+    "strict_rejections": 16,
+    "strict_legal_accepts": 4,
+    "arms_max_relative_difference": 0.0,
+    "geometry_max_relative_difference": 0.0,
+    "prereg_file_matches_registered_hypothesis": false,
+    "target_tool_hash_matches_current": false
+  },
+  "resources": {
+    "solver_steps": 400,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "wall_s": null,
+    "tool_calls": null,
+    "note": "Wall time and tool-call count were not instrumented; no remote or accelerator job was submitted."
+  },
+  "disposition": "request_changes_pending_independent_review"
+}
