@@ -14,7 +14,7 @@ from .solver3d import collide_bgk3d
 
 
 def _round_four_moments(
-    original: torch.Tensor, ideal: torch.Tensor, *, consensus: bool = False
+    original: torch.Tensor, ideal: torch.Tensor, *, consensus: bool = False, cost_tiebreak: bool = False
 ) -> torch.Tensor:
     rounded = ideal.float()
     basis = torch.cat((torch.ones((1, 19), dtype=torch.float64), C.T.double()))
@@ -53,6 +53,18 @@ def _round_four_moments(
         # This removes the index-order tie break without a larger pair search.
         best_score = ranked.gather(0, best[None, :])
         winners = feasible & (ranked == best_score)
+        if cost_tiebreak:
+            # Among equally good conserved-moment candidates prefer the
+            # smallest additional squared population error (per local ULP).
+            # Exact cost ties still use consensus, never direction order.
+            ulp = delta.abs().clamp_min(torch.finfo(torch.float64).tiny)
+            fraction = (ideal - rounded.double()).abs() / ulp
+            cost = torch.cat((torch.zeros((1, n), dtype=torch.float64),
+                              torch.where(eligible, 1 - 2 * fraction, 0.0)))
+            pair_cost = cost[i] + cost[j]
+            ranked_cost = torch.where(winners, pair_cost, float("inf"))
+            best = ranked_cost.argmin(dim=0)
+            winners = winners & (ranked_cost == ranked_cost.gather(0, best[None, :]))
     active = feasible.any(dim=0)
     columns = torch.arange(n)[active]
     updated = rounded.clone()
@@ -88,10 +100,12 @@ def collide_bgk3d_mixed(
     The default mixed policy is ordinary nearest rounding. The four_moment
     candidate is bounded to adjacent FP32 values. The four_moment_consensus
     variant retains only moves shared by every equally optimal pair, removing
-    direction-index tie selection for the same input. No clipping, density
+    direction-index tie selection for the same input. The experimental
+    four_moment_consensus_cost breaks moment-score ties by normalized squared
+    rounding error before taking the same consensus. No clipping, density
     rescaling or global residual redistribution. Existing BGK remains unchanged.
     """
-    if policy not in ("fp64_nearest", "four_moment", "four_moment_consensus"):
+    if policy not in ("fp64_nearest", "four_moment", "four_moment_consensus", "four_moment_consensus_cost"):
         raise ValueError("unknown mixed collision policy")
     if f.device.type != "cpu" or f.dtype != torch.float32 or f.requires_grad:
         raise ValueError("mixed collision requires an FP32 CPU state without AD")
@@ -114,7 +128,10 @@ def collide_bgk3d_mixed(
         if not torch.isfinite(ideal.float()).all():
             raise FloatingPointError("FP32 collision overflow")
         out[:, start:start + chunk_cells] = (
-            _round_four_moments(original, ideal, consensus=policy == "four_moment_consensus")
+            _round_four_moments(
+                original, ideal, consensus=policy.startswith("four_moment_consensus"),
+                cost_tiebreak=policy == "four_moment_consensus_cost",
+            )
             if policy != "fp64_nearest" else ideal.float()
         )
     return out.reshape_as(f)

@@ -11,7 +11,7 @@ from tensorlbm.kinetic_flux_register import (
     build_kinetic_interface_links,
     observe_kinetic_interface_transfer,
 )
-from tensorlbm.reflux_accuracy import summarize_reflux_accuracy
+from tensorlbm.reflux_accuracy import (summarize_reflux_accuracy, fp32_storage_quantum, assess_reflux_accuracy)
 from tensorlbm.solver3d import collide_bgk3d, stream3d
 
 
@@ -68,6 +68,25 @@ class TestRefluxAccuracy(unittest.TestCase):
             atol=2e-14,
         )
         self.assertTrue(report.accuracy.candidate_passed)
+
+
+    def test_fp32_storage_lattice_mismatch(self):
+        # Exact dyadic quarter-ULP mismatch with positive real transfer scales.
+        f = torch.full((19, 2, 2, 2), 0.125, dtype=torch.float32)
+        mask = torch.ones_like(f, dtype=torch.bool)
+        quantum = fp32_storage_quantum(f, mask, C, 0.2)
+        self.assertTrue(torch.equal(quantum, torch.full((4,), 2.0**-27, dtype=torch.float64)))
+        transfers = [torch.full((19,), 0.125, dtype=torch.float64) for _ in range(4)]
+        raw = torch.zeros(19, dtype=torch.float64)
+        raw[0] = 2.0**-29
+        transfers[0][0] += raw[0]
+        evidence = assess_reflux_accuracy(transfers, raw, torch.zeros_like(raw),
+                                           f.double().flatten(1).sum(1), C, 0, quantum)
+        self.assertTrue(evidence.storage_infeasible[0])
+        self.assertGreater(evidence.storage_residual_floor[0], 0)
+        self.assertFalse(evidence.candidate_passed)
+        self.assertIsNone(fp32_storage_quantum(f.double(), mask, C, 0.2))
+        self.assertEqual(summarize_reflux_accuracy([evidence])["storage_infeasible_sample_count"], 1)
 
     def test_empty_and_legacy_are_not_passing(self):
         self.assertFalse(summarize_reflux_accuracy([])["candidate_all_passed"])

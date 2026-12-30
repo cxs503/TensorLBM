@@ -22,7 +22,7 @@ from tensorlbm.static_block_amr import (
 
 
 def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native", *, progress=None):
-    if collision_policy not in ("native", "fp64_nearest", "four_moment", "four_moment_consensus"):
+    if collision_policy not in ("native", "fp64_nearest", "four_moment", "four_moment_consensus","four_moment_consensus_cost"):
         raise ValueError("unknown collision policy")
     if collision_policy != "native" and dtype != torch.float32:
         raise ValueError("mixed collision policies require float32")
@@ -86,7 +86,8 @@ def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native", *, pro
             samples=entry.accuracy_samples
             checks.append({**check.to_dict(), "sample_count":len(samples),
                            "candidate_passed_count":sum(s.candidate_passed for s in samples),
-                           "limited_sample_count":sum(s.limited_directions > 0 for s in samples)})
+                           "limited_sample_count":sum(s.limited_directions > 0 for s in samples),
+                           "storage_infeasible_sample_count":sum(any(s.storage_infeasible) for s in samples)})
         snapshot=measure_composite_inventory(amr.level_populations,configs)
         row=asdict(snapshot)
         row["step"]=step
@@ -116,7 +117,7 @@ def main():
     p.add_argument("--steps",type=int,required=True)
     p.add_argument("--dtype",choices=("float32","float64"),default="float32")
     p.add_argument("--rounding",choices=("nearest","balanced","joint"),default="joint")
-    p.add_argument("--collision-policy",choices=("native","fp64_nearest","four_moment","four_moment_consensus"),default="native")
+    p.add_argument("--collision-policy",choices=("native","fp64_nearest","four_moment","four_moment_consensus","four_moment_consensus_cost"),default="native")
     p.add_argument("--cap",type=float,default=.2)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--progress-jsonl",type=Path,help="append each completed root step immediately")

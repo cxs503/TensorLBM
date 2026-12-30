@@ -9,6 +9,7 @@ global error bound. Existing certification is intentionally unchanged.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import Sequence
 
 import torch
@@ -29,6 +30,45 @@ class RefluxAccuracy:
     limited_directions: int
     valid: bool
     candidate_passed: bool
+    # Optional conservative representability diagnosis; never changes a gate.
+    storage_quantum: tuple[float, ...] = (0.0,) * 4
+    storage_residual_floor: tuple[float, ...] = (0.0,) * 4
+    storage_infeasible: tuple[bool, ...] = (False,) * 4
+
+
+def fp32_storage_quantum(
+    populations: torch.Tensor, mask: torch.Tensor, velocities: torch.Tensor,
+    maximum_correction_fraction: float,
+) -> torch.Tensor | None:
+    """Lower bound on the dyadic spacing of possible stored moment increments.
+
+    Assumes nonnegative IEEE FP32 populations and the relative correction cap.
+    A moment is an integer sum of signed population changes (D3Q19/27).
+    Use the smallest spacing over all participating directions. This is a
+    necessary representability condition, not a sufficient feasibility test.
+    Zero or a full removal cap conservatively uses the subnormal grid.
+    """
+    if populations.dtype != torch.float32 or populations.device.type != "cpu":
+        return None
+    if not (0 < maximum_correction_fraction <= 1):
+        raise ValueError("invalid correction cap")
+    if not bool(((velocities == 0) | (velocities.abs() == 1)).all()):
+        return None
+    selected = populations[mask]
+    if not bool(torch.isfinite(selected).all()) or bool((selected < 0).any()):
+        return None
+    minima = torch.where(mask, populations.double(), float("inf")).flatten(1).amin(1)
+    quantum = [0.0] * 4
+    for d, minimum in enumerate(minima.tolist()):
+        if not math.isfinite(minimum):
+            continue
+        lower = math.nextafter(minimum * (1 - maximum_correction_fraction), 0.0)
+        exponent = max(-149, math.frexp(lower)[1] - 24) if lower > 0 else -149
+        spacing = math.ldexp(1.0, exponent)
+        for i, weight in enumerate((1, *velocities[d].tolist())):
+            if weight != 0:
+                quantum[i] = min(quantum[i] or spacing, spacing)
+    return torch.tensor(quantum, dtype=torch.float64, device=populations.device)
 
 
 def assess_reflux_accuracy(
@@ -38,6 +78,7 @@ def assess_reflux_accuracy(
     correction_inventory: torch.Tensor,
     velocities: torch.Tensor,
     limited_directions: int,
+    storage_quantum: torch.Tensor | None = None,
 ) -> RefluxAccuracy:
     """Compare actual stored correction with raw transport, before projection.
 
@@ -86,6 +127,23 @@ def assess_reflux_accuracy(
     def as_tuple(x: torch.Tensor) -> tuple[float, ...]:
         return tuple(float(v) for v in x.tolist())
 
+    quantum = (0.0,) * 4
+    floor = (0.0,) * 4
+    infeasible = (False,) * 4
+    if valid and storage_quantum is not None:
+        quantum = as_tuple(storage_quantum)
+        # Subtract the existing arithmetic allowance before treating the
+        # lattice distance as a lower bound; never infer feasibility from zero.
+        floor = tuple(
+            max(0.0, abs(math.remainder(t, q)) - e) if q > 0 else 0.0
+            for t, q, e in zip(as_tuple(net), quantum, as_tuple(envelope))
+        )
+        threshold = torch.minimum(
+            RELATIVE_TOLERANCE * gross,
+            torch.maximum(RELATIVE_TOLERANCE * net, envelope),
+        )
+        infeasible = tuple(f > t for f, t in zip(floor, as_tuple(threshold)))
+
     return RefluxAccuracy(
         as_tuple(gross),
         as_tuple(inventory),
@@ -96,6 +154,7 @@ def assess_reflux_accuracy(
         limited_directions,
         valid,
         passes,
+        quantum, floor, infeasible,
     )
 
 
@@ -108,6 +167,13 @@ def summarize_reflux_accuracy(samples: Sequence[RefluxAccuracy]) -> dict:
         "candidate_all_passed": valid and all(s.candidate_passed for s in samples),
         "limited_sample_count": sum(s.limited_directions > 0 for s in samples),
         "valid": valid,
+        "storage_infeasible_sample_count": sum(any(s.storage_infeasible) for s in samples),
+        "storage_infeasible_by_moment": [
+            sum(s.storage_infeasible[i] for s in samples) for i in range(4)
+        ],
+        "max_storage_residual_floor": [
+            max((s.storage_residual_floor[i] for s in samples), default=0.0) for i in range(4)
+        ],
         "max_absolute_residual": [
             max((s.absolute_residual[i] for s in samples), default=0.0) for i in range(4)
         ],

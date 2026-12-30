@@ -254,3 +254,74 @@ jobs:
           name: tis-depth8-gate
           path: reports/depth8-gate
           if-no-files-found: warn
+  consensus-cost-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+      - name: Record environment and local regression
+        run: |
+          set -o pipefail
+          mkdir -p reports/tis-consensus-cost
+          git rev-parse HEAD > reports/tis-consensus-cost/commit.txt
+          python -m pip freeze > reports/tis-consensus-cost/dependencies.txt
+          python -c 'import torch, platform; print(platform.platform(), torch.__version__)' > reports/tis-consensus-cost/environment.txt
+          python -m unittest discover -s tests -p test_tis_collision_precision.py -v 2>&1 | tee reports/tis-consensus-cost/collision-unit.log
+          python -m unittest discover -s tests -p test_tis_reflux_accuracy.py -v 2>&1 | tee reports/tis-consensus-cost/reflux-unit.log
+      - name: Actual root and four-interface comparison
+        run: |
+          set -eu
+          for policy in fp64_nearest four_moment_consensus four_moment_consensus_cost; do
+            python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py --depth 0 --steps 64 --collision-policy "$policy" --out "reports/tis-consensus-cost/root-$policy.json"
+            python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py --depth 4 --steps 4 --collision-policy "$policy" --out "reports/tis-consensus-cost/amr-$policy.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("reports/tis-consensus-cost")
+          def load(scope, policy):
+              return json.loads((p / f"{scope}-{policy}.json").read_text())
+          def axes(r):
+              return [max(abs(s["momentum_drift"][i]) for s in r["history"]) for i in range(3)]
+          a = load("root", "fp64_nearest")
+          b = load("root", "four_moment_consensus_cost")
+          c = load("amr", "four_moment_consensus_cost")
+          baseline_amr = load("amr", "fp64_nearest")
+          complete = all(
+              len(r["history"]) == n and all(row["finite"] and row["minimum_population"] >= 0 for row in r["history"])
+              for r, n in ((a, 64), (b, 64), (c, 4), (baseline_amr, 4))
+          )
+          checks = {
+              "complete_finite_positive": complete,
+              "root_mass_strict_improvement": b["max_abs_mass_drift"] < a["max_abs_mass_drift"],
+              "root_max_momentum_no_regression": max(axes(b)) <= max(axes(a)),
+              "root_no_transverse_regression": all(x <= y for x, y in zip(axes(b)[1:], axes(a)[1:])),
+              "amr_mass_no_regression": c["max_abs_mass_drift"] <= baseline_amr["max_abs_mass_drift"],
+              "amr_max_momentum_no_regression": c["max_abs_momentum_drift"] <= baseline_amr["max_abs_momentum_drift"],
+              "amr_legacy_gate": c["legacy_gate"] is True,
+              "amr_candidate_gate": c["diagnostic"]["candidate_all_passed"] is True,
+          }
+          result = {"checks": checks, "root_nearest_axes": axes(a), "root_cost_axes": axes(b),
+                    "amr_storage_infeasible_samples": sum(x["storage_infeasible_sample_count"] for x in c["diagnostic"]["interfaces"])}
+          (p / "comparison.json").write_text(json.dumps(result, indent=2) + "\n")
+          print(json.dumps(result, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("Candidate withheld; existing gates unchanged")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-consensus-cost-cpu-evidence
+          path: reports/tis-consensus-cost
+          if-no-files-found: warn

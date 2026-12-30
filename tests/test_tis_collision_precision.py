@@ -103,6 +103,25 @@ class MixedCollisionTest(unittest.TestCase):
         self.assertTrue(after.sum() < before.sum())
         self.assertTrue((public >= 0).all())
 
+
+    def test_cost_consensus_reflection_and_local_invariant(self):
+        original = self.f.reshape(19, -1).double()
+        ideal = collide_bgk3d(original.reshape(19, 1, 1, -1), 0.7).reshape_as(original)
+        candidate = _round_four_moments(original, ideal, consensus=True, cost_tiebreak=True)
+        for axes in ((1, 0, 2), (2, 1, 0), (0, 1, 2)):
+            velocities = C[:, list(axes)].clone()
+            velocities[:, 0] *= -1
+            permutation = ((velocities[:, None, :] == C[None, :, :]).all(-1)
+                           .to(torch.int64).argmax(1))
+            actual = _round_four_moments(original[permutation], ideal[permutation],
+                                         consensus=True, cost_tiebreak=True)
+            self.assertTrue(torch.equal(actual, candidate[permutation]))
+        public = collide_bgk3d_mixed(self.f, 0.7, policy="four_moment_consensus_cost")
+        self.assertTrue(torch.equal(public, candidate.reshape_as(self.f)))
+        self.assertTrue((residual(self.f, public).abs() <=
+                         residual(self.f, ideal.float().reshape_as(self.f)).abs() + 1e-15).all())
+        self.assertTrue((public >= 0).all())
+
     def test_scope_rejections(self):
         for f in (self.f.double(), self.f.clone().requires_grad_(), -self.f):
             with self.assertRaises(ValueError):
