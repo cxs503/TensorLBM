@@ -1,0 +1,88 @@
+{
+  "task_key": "theme-siteadapt-1230-1924-93",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: SUBOFF 生产算例墙上时间与有效效率证据——把线程推荐绑定到逐调用 witness 的几何/调用数/容差完整率，防止缺失或篡改 witness 的假性能报告进入线程选择与回归证据",
+  "report": {
+    "threads": [
+      1,
+      2
+    ],
+    "repeats": 3,
+    "warmup": 1,
+    "seed": 20261230,
+    "duration_s": 12.130617748945951,
+    "git_sha": "77e975e13ead8fb61d62b813bbbe3031db172ace",
+    "sha256": "68719221a26ad5bb6cfcdb02cb6aac5c36e30867a00fcd51dd81bf61cfa58e08"
+  },
+  "audit": {
+    "overall": "PASS",
+    "baseline": {
+      "status": "PASS",
+      "metrics": {
+        "workload_count": 4,
+        "row_count": 8,
+        "sample_count": 24,
+        "witness_count": 8,
+        "witness_field_count": 52,
+        "minimum_duration_s": 0.4815364480018616,
+        "max_recompute_relative_error": 0.0
+      }
+    },
+    "legacy_probe": {
+      "source_sha256": "a6bf3900fe908e5d5cbf13056deef3b33aed1ac7accbfdc093671cadcb18ac16",
+      "false_pass_count": 16,
+      "expected_false_pass_count": 16,
+      "mismatch_count": 0,
+      "status": "PASS"
+    },
+    "stale_auditor": {
+      "path": "tools/theme-siteadapt-1229-1933-33_t12_report_audit.py",
+      "sha256": "5fe71310b04dfc574120b7124dc672dad6ccd14bc2cfd67fc1ebaeeafc038010",
+      "baseline_status": "REJECTED",
+      "error_type": "ContractError",
+      "error": "gemm[0].rows[0]: unexpected keys ['witness']"
+    },
+    "mutation_summary": {
+      "total": 16,
+      "caught": 16,
+      "survived": 0,
+      "crashes": 0,
+      "legacy_false_passes": 16,
+      "legacy_mismatches": 0,
+      "serialization_controls_accepted": 6
+    },
+    "benchmark_sha256": "a6bf3900fe908e5d5cbf13056deef3b33aed1ac7accbfdc093671cadcb18ac16",
+    "probe_sha256": "471d81baaffd18f996774e55359c101e161b947845d208b16a1b2d247bbbabef"
+  },
+  "tests": {
+    "new": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "log": "pytest_new.txt"
+    },
+    "related": {
+      "passed": 207,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "log": "pytest_related.txt"
+    },
+    "check_exit_code": 0
+  },
+  "resources": {
+    "wall_clock_minutes_since_claim": 6.892,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0,
+    "gpu_jobs": 0
+  },
+  "completion": {
+    "contract_audit": "已实测",
+    "targeted_pytest": "已实测",
+    "related_regression": "已实测",
+    "remote_performance_measurement": "未做",
+    "physical_accuracy_assessment": "未做",
+    "independent_engineering_verification": "待独立复核"
+  }
+}

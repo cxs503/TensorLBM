@@ -1,0 +1,284 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+  "machine_class": "other",
+  "git_sha": "77e975e13ead8fb61d62b813bbbe3031db172ace",
+  "generated_at": "2026-12-30T19:26:44.398888+00:00",
+  "threads": [
+    1,
+    2
+  ],
+  "repeats": 3,
+  "warmup": 1,
+  "seed": 20261230,
+  "gemm": [
+    {
+      "shape": [
+        19,
+        19,
+        4096
+      ],
+      "rows": [
+        {
+          "shape": [
+            19,
+            19,
+            4096
+          ],
+          "threads": 1,
+          "median_ms": 0.7264502346515656,
+          "min_ms": 0.65641850233078,
+          "max_ms": 0.7875822484493256,
+          "samples_ms": [
+            0.7264502346515656,
+            0.7875822484493256,
+            0.65641850233078
+          ],
+          "witness": {
+            "kind": "scalar_output",
+            "input_index": [
+              11,
+              15
+            ],
+            "output_index": [
+              11,
+              951
+            ],
+            "calls": 4,
+            "rtol": 1e-12,
+            "atol": 1e-15
+          }
+        },
+        {
+          "shape": [
+            19,
+            19,
+            4096
+          ],
+          "threads": 2,
+          "median_ms": 0.31739845871925354,
+          "min_ms": 0.31659752130508423,
+          "max_ms": 0.49426034092903137,
+          "samples_ms": [
+            0.49426034092903137,
+            0.31739845871925354,
+            0.31659752130508423
+          ],
+          "witness": {
+            "kind": "scalar_output",
+            "input_index": [
+              11,
+              15
+            ],
+            "output_index": [
+              11,
+              951
+            ],
+            "calls": 4,
+            "rtol": 1e-12,
+            "atol": 1e-15
+          }
+        }
+      ],
+      "recommended": {
+        "recommended_threads": 2,
+        "best_median_ms": 0.31739845871925354,
+        "full_core_threads": 2,
+        "full_core_median_ms": 0.31739845871925354,
+        "full_core_penalty_ratio": 1.0
+      }
+    },
+    {
+      "shape": [
+        19,
+        19,
+        65536
+      ],
+      "rows": [
+        {
+          "shape": [
+            19,
+            19,
+            65536
+          ],
+          "threads": 1,
+          "median_ms": 13.270217925310135,
+          "min_ms": 12.879788875579834,
+          "max_ms": 14.428660273551941,
+          "samples_ms": [
+            14.428660273551941,
+            12.879788875579834,
+            13.270217925310135
+          ],
+          "witness": {
+            "kind": "scalar_output",
+            "input_index": [
+              6,
+              10
+            ],
+            "output_index": [
+              6,
+              60187
+            ],
+            "calls": 4,
+            "rtol": 1e-12,
+            "atol": 1e-15
+          }
+        },
+        {
+          "shape": [
+            19,
+            19,
+            65536
+          ],
+          "threads": 2,
+          "median_ms": 6.979562342166901,
+          "min_ms": 6.71834871172905,
+          "max_ms": 8.25699046254158,
+          "samples_ms": [
+            8.25699046254158,
+            6.979562342166901,
+            6.71834871172905
+          ],
+          "witness": {
+            "kind": "scalar_output",
+            "input_index": [
+              6,
+              10
+            ],
+            "output_index": [
+              6,
+              60187
+            ],
+            "calls": 4,
+            "rtol": 1e-12,
+            "atol": 1e-15
+          }
+        }
+      ],
+      "recommended": {
+        "recommended_threads": 2,
+        "best_median_ms": 6.979562342166901,
+        "full_core_threads": 2,
+        "full_core_median_ms": 6.979562342166901,
+        "full_core_penalty_ratio": 1.0
+      }
+    }
+  ],
+  "step": [
+    {
+      "grid": 8,
+      "cells": 512,
+      "rows": [
+        {
+          "grid": 8,
+          "cells": 512,
+          "threads": 1,
+          "median_ms": 3.2475218176841736,
+          "min_ms": 3.224138170480728,
+          "max_ms": 3.2962821424007416,
+          "samples_ms": [
+            3.224138170480728,
+            3.2475218176841736,
+            3.2962821424007416
+          ],
+          "witness": {
+            "kind": "scalar_output",
+            "input_index": 8672,
+            "output_index": 2520,
+            "separation": 0.32073364895997764,
+            "calls": 4,
+            "rtol": 1e-12,
+            "atol": 1e-15
+          }
+        },
+        {
+          "grid": 8,
+          "cells": 512,
+          "threads": 2,
+          "median_ms": 3.367282450199127,
+          "min_ms": 3.2250098884105682,
+          "max_ms": 4.131928086280823,
+          "samples_ms": [
+            3.367282450199127,
+            3.2250098884105682,
+            4.131928086280823
+          ],
+          "witness": {
+            "kind": "scalar_output",
+            "input_index": 8672,
+            "output_index": 2520,
+            "separation": 0.32073364895997764,
+            "calls": 4,
+            "rtol": 1e-12,
+            "atol": 1e-15
+          }
+        }
+      ],
+      "recommended": {
+        "recommended_threads": 1,
+        "best_median_ms": 3.2475218176841736,
+        "full_core_threads": 2,
+        "full_core_median_ms": 3.367282450199127,
+        "full_core_penalty_ratio": 1.036877545167766
+      }
+    },
+    {
+      "grid": 32,
+      "cells": 32768,
+      "rows": [
+        {
+          "grid": 32,
+          "cells": 32768,
+          "threads": 1,
+          "median_ms": 58.049559593200684,
+          "min_ms": 57.9126812517643,
+          "max_ms": 63.003286719322205,
+          "samples_ms": [
+            63.003286719322205,
+            58.049559593200684,
+            57.9126812517643
+          ],
+          "witness": {
+            "kind": "scalar_output",
+            "input_index": 28915,
+            "output_index": 94450,
+            "separation": 0.06945434402430226,
+            "calls": 4,
+            "rtol": 1e-12,
+            "atol": 1e-15
+          }
+        },
+        {
+          "grid": 32,
+          "cells": 32768,
+          "threads": 2,
+          "median_ms": 37.84547001123428,
+          "min_ms": 35.45112907886505,
+          "max_ms": 46.90947011113167,
+          "samples_ms": [
+            46.90947011113167,
+            37.84547001123428,
+            35.45112907886505
+          ],
+          "witness": {
+            "kind": "scalar_output",
+            "input_index": 28915,
+            "output_index": 94450,
+            "separation": 0.06945434402430226,
+            "calls": 4,
+            "rtol": 1e-12,
+            "atol": 1e-15
+          }
+        }
+      ],
+      "recommended": {
+        "recommended_threads": 2,
+        "best_median_ms": 37.84547001123428,
+        "full_core_threads": 2,
+        "full_core_median_ms": 37.84547001123428,
+        "full_core_penalty_ratio": 1.0
+      }
+    }
+  ],
+  "duration_s": 12.130617748945951
+}
