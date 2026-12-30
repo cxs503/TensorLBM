@@ -1,0 +1,204 @@
+{
+  "schema_version": "tensorlbm.adapp.t13.micro_evidence_audit.v1",
+  "reviewed_commit": "24b395fa37eb078a362605ab1b52ab53610d4334",
+  "reviewed_commit_matches": true,
+  "current_commit": "8a1b45d7c2b04c8e92cf902db5e0a2de0f702b4a",
+  "archived_report_path": "docs/theme_adapp_1229_2322_05/theme_adapp_1229_2322_05_results.json",
+  "archived_report_sha256": "040b97298fcc99b024b9feec76bddd798ba80ec931d1f6f30cadb4067d6d7940",
+  "fresh_report_sha256": "bce48a2d81585acab312036baec2309c6c350cec709f3c29ea068fc87725305d",
+  "config_equal": true,
+  "correctness_recompute": {
+    "direction_rows_compared": 20,
+    "max_ad_abs_difference": 0.0,
+    "max_fd_abs_difference": 0.0,
+    "max_relative_error_abs_difference": 0.0,
+    "max_forward_error_abs_difference": 0.0,
+    "max_negative_control_abs_difference": 0.0,
+    "mismatch_count": 0,
+    "passed": true
+  },
+  "strict_gate": {
+    "archived": {
+      "passed": true,
+      "direction_rows_checked": 20,
+      "timing_identities_checked": 40,
+      "raw_total_sample_sum_s": 0.56145398,
+      "duration_s": 1.1320529766380787,
+      "duration_minus_raw_total_s": 0.5705989966380787,
+      "direction_sensitivity_floor": 1e-12
+    },
+    "fresh": {
+      "passed": true,
+      "direction_rows_checked": 20,
+      "timing_identities_checked": 40,
+      "raw_total_sample_sum_s": 0.54708486,
+      "duration_s": 1.087619338184595,
+      "duration_minus_raw_total_s": 0.5405344781845951,
+      "direction_sensitivity_floor": 1e-12
+    }
+  },
+  "mutations": [
+    {
+      "mutation_id": "M01_ad_sign",
+      "description": "flip the AD sign",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/tau relative_error is not bound to ad/fd"
+    },
+    {
+      "mutation_id": "M02_fd_sign",
+      "description": "flip the FD sign",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/tau relative_error is not bound to ad/fd"
+    },
+    {
+      "mutation_id": "M03_ad_scale",
+      "description": "scale only AD",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/tau relative_error is not bound to ad/fd"
+    },
+    {
+      "mutation_id": "M04_fd_scale",
+      "description": "scale only FD",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/tau relative_error is not bound to ad/fd"
+    },
+    {
+      "mutation_id": "M05_relative_zero",
+      "description": "set relative_error to zero without changing AD/FD",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/tau relative_error is not bound to ad/fd"
+    },
+    {
+      "mutation_id": "M06_relative_at_tolerance",
+      "description": "set relative_error to the pass tolerance",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/tau relative_error is not bound to ad/fd"
+    },
+    {
+      "mutation_id": "M07_tau_zero",
+      "description": "zero the tau direction",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/tau is below the sensitivity floor"
+    },
+    {
+      "mutation_id": "M08_rate_zero",
+      "description": "zero the rate direction",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/rate is below the sensitivity floor"
+    },
+    {
+      "mutation_id": "M09_weight_zero",
+      "description": "zero the weight direction",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_soft/weight is below the sensitivity floor"
+    },
+    {
+      "mutation_id": "M10_all_directions_zero",
+      "description": "zero every direction",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic/tau is below the sensitivity floor"
+    },
+    {
+      "mutation_id": "M11_forward_drift",
+      "description": "drift forward samples but not total samples",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic total sample is not forward + backward"
+    },
+    {
+      "mutation_id": "M12_backward_drift",
+      "description": "drift backward samples but not total samples",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic total sample is not forward + backward"
+    },
+    {
+      "mutation_id": "M13_total_drift",
+      "description": "drift total samples and derived fields",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "eager_mrt_periodic total sample is not forward + backward"
+    },
+    {
+      "mutation_id": "M14_duration_below_raw_sum",
+      "description": "set duration below the raw sample sum",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "duration_s is below the sum of raw total samples"
+    },
+    {
+      "mutation_id": "M15_timestamp_invalid",
+      "description": "use an invalid timestamp",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "created_utc is not an ISO timestamp"
+    },
+    {
+      "mutation_id": "M16_timestamp_naive",
+      "description": "use a timezone-naive timestamp",
+      "original_accepted": true,
+      "original_all_gates_passed": true,
+      "original_error": null,
+      "strict_rejected": true,
+      "strict_rejection_reason": "created_utc must include a timezone"
+    }
+  ],
+  "summary": {
+    "mutation_count": 16,
+    "original_false_accepts": 16,
+    "strict_rejections": 16,
+    "all_checks_passed": true,
+    "audit_duration_s": 1.1412316486239433
+  },
+  "independence_limitations": [
+    "The auditor did not author the reviewed benchmark, but shares the same model family and repository context.",
+    "The fresh control executes the same benchmark code; it is not a third-party implementation.",
+    "Timing values are intentionally not compared across runs."
+  ],
+  "checks_not_run": [
+    "full repository test suite",
+    "accelerator execution",
+    "production-size grids",
+    "third-party reproduction"
+  ]
+}
