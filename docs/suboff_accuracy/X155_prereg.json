@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-30T06:53:20.312884+00:00",
+  "distinguishing_experiment": "冻结 X151 当前工件与 prereg 哈希；用只改 prereg 语义/车道/时间而同步更新哈希的对照区分“哈希绑定”与“语义绑定”；独立重跑 L=20/30 的 ti0/ti5/反相六臂并从原始 C_T 序列复算尾差；严格门同时校验 prereg 字段、入口语义、车道、UTC 时间、source_commit、原始序列哈希与报告回执。",
+  "falsification_condition": "若 X151 --check 拒绝当前工件，或六臂复现最大差>1e-12，或独立尾差与 35.41224557985552% 相对差>1e-10，或 12 类变异中 X151 假接受<10，或严格门不能 12/12 拒绝且 4/4 接受合法控件，则相应预测证伪。",
+  "hypothesis": "X151 的入口湍流实验没有有效的车道内盲预测：仓库与黑板 X151 prereg 都是 Q1 确认算预算假设，入口假设仅留在 X149 的 HYPOTHESES 行；X151 validate_payload 只校验 prereg 哈希，不校验假设语义、车道、时间顺序或来源，因此会接受这一无关 prereg。关键数值臂应可复现，但证据资格不能由 --check 自证。",
+  "kind": "audit",
+  "lane": "X155",
+  "planned_runs": [
+    "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x151_inlet_turbulence_sensitivity.py --check",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x151_test_inlet_turbulence_sensitivity.py",
+    "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x155_x151_prereg_audit.py --run",
+    "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x155_x151_prereg_audit.py --check",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x155_test_x151_prereg_audit.py"
+  ],
+  "predicted_magnitude": "X151_prereg 的入口相关语义 token 命中 0/6；6 个重跑臂与归档 C_T 序列最大绝对差<=1e-12；独立复算最大尾差=35.41224557985552%；预期 X151 假接受 10–12/12。",
+  "predicted_sign": "X151 --check 对当前无关 prereg 返回 0；12 类预声明证据变异中至少 10 类被 X151 假接受；严格语义门 12/12 拒绝。",
+  "resource_budget": {
+    "gpu_jobs": 0,
+    "local_micro_runs": 6,
+    "max_L": 30,
+    "node_hours": 0,
+    "remote_jobs": 0,
+    "steps_per_run": 80
+  },
+  "target": "X151 inlet-turbulence preregistration and evidence gate"
+}
