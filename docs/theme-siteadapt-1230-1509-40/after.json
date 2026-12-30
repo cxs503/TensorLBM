@@ -1,0 +1,167 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.input-witness-probe.v1",
+  "task_key": "theme-siteadapt-1230-1509-40",
+  "created_utc": "2026-12-30T15:28:43.788896+00:00",
+  "git_sha": "1a203c9ea6fa70503ec8c58af8b480abc411b84c",
+  "benchmark": {
+    "path": "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
+    "sha256": "e200a7e9b54bf0c60d895fe636ac507d3d18b776596ea4c25d51b61dc008ab73"
+  },
+  "probe": {
+    "path": "tools/theme-siteadapt-1230-1509-40_t08_input_witness_probe.py",
+    "sha256": "c06239a5ab348e0aeffa382c54a52e197dfb8ca49686225e6d778f3b2d39cfb0"
+  },
+  "config": {
+    "threads": 1,
+    "repeats": 3,
+    "warmup": 1,
+    "seed": 20261230,
+    "fault": "cache first verified output; replay it on all later calls"
+  },
+  "cached_cases": [
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "cached": true,
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2,
+      "unique_input_count": 2
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "cached": true,
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2,
+      "unique_input_count": 2
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "cached": true,
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2,
+      "unique_input_count": 2
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "cached": true,
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2,
+      "unique_input_count": 2
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "cached": true,
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2,
+      "unique_input_count": 2
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "cached": true,
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2,
+      "unique_input_count": 2
+    }
+  ],
+  "legal_controls": [
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 42030
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 40190
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 41140
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 45990
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.002178850816562772,
+      "median_ns": 41520
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 61620
+    }
+  ],
+  "summary": {
+    "cached_count": 6,
+    "cached_rejected": 6,
+    "cached_false_accepts": 0,
+    "legal_control_count": 6,
+    "legal_control_passed": 6,
+    "legal_control_unique_input_min": 5,
+    "cached_unique_input_max": 2,
+    "status": "PASS"
+  }
+}

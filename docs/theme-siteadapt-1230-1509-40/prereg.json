@@ -1,0 +1,68 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.input-witness-prereg.v1",
+  "task_key": "theme-siteadapt-1230-1509-40",
+  "decision": "Should the T08 CPU GEMM microbenchmark accept timed samples from a route that replays a cached output instead of consuming the current input?",
+  "alternatives": [
+    "fixed-input timing with only a per-call NaN output sentinel",
+    "distinct precomputed input state for every warmup and timed call, with reference recomputation outside the timed region"
+  ],
+  "hypothesis": "The current runner falsely accepts all 6 predeclared cached-output fault injections; the fixed runner rejects all 6 while retaining all 6 legal controls and the real canonical numerical gates.",
+  "metrics": [
+    "cached_false_accept_count",
+    "cached_reject_count",
+    "legal_control_accept_count",
+    "legal_control_unique_input_min",
+    "cached_unique_input_max",
+    "canonical_row_count",
+    "canonical_numerical_gates_passed",
+    "canonical_duration_within_budget"
+  ],
+  "baseline_control": "Committed T08 runner at the starting worktree commit; real canonical run plus deterministic cached-output writers that compute the first result and replay it on later calls.",
+  "predeclared_thresholds": {
+    "cached_false_accept_count_before": 6,
+    "cached_reject_count_after": 6,
+    "cached_false_accept_count_after": 0,
+    "legal_control_accept_count": 6,
+    "legal_control_unique_input_min": 5,
+    "cached_unique_input_max": 2,
+    "canonical_row_count": 18,
+    "canonical_numerical_gates_passed": true,
+    "canonical_duration_within_budget": true,
+    "existing_fp64_tolerance": 1e-12,
+    "existing_bf16_tolerance": 0.01,
+    "input_witness_min_relative_separation_factor": 10.0
+  },
+  "stopping_rule": "Stop after the 6 cached-output cases and 6 legal controls are recorded; do not tune thresholds after observing results.",
+  "variables": {
+    "controlled": [
+      "benchmark source except the input-state witness",
+      "shapes",
+      "seed",
+      "threads",
+      "repeats",
+      "warmup",
+      "route order",
+      "numerical tolerances"
+    ],
+    "changed": [
+      "whether the target route recomputes the current input or replays its first cached output",
+      "the single perturbed input element active for each warmup and timed call"
+    ]
+  },
+  "confounders": [
+    "native kernel availability",
+    "timer noise",
+    "reference-kernel cache state",
+    "input-value-dependent kernel performance",
+    "thread scheduling"
+  ],
+  "repetition_rationale": "Six route families cover both precision paths and all dispatch backends; five calls per case cover one availability probe, one warmup, and three timed calls. This is a correctness fault-injection matrix, not a statistical performance sample.",
+  "environment": {
+    "runner": "CPU-only container",
+    "torch": "recorded in canonical report",
+    "source_identity": "git HEAD plus SHA-256 of benchmark and probe"
+  },
+  "analysis": "Count exact cached-route rejections and legal-control acceptances; require distinct observed inputs on every legal call; compare canonical numerical fields without using timing differences as evidence of improvement.",
+  "safety_resource_limits": "Micro shapes only; one process; no remote performance claim; each local command under two minutes.",
+  "interpretation_limits": "Fault injection demonstrates runner behavior, not native kernel performance. Distinct input states prevent simple cache replay but do not prove that a route performs the intended operation for every possible input. No claim is made about physical accuracy or engineering acceptance."
+}

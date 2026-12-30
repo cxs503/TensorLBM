@@ -27,6 +27,7 @@ FP64_ROUTES = ("torch_mm", "small_k", "sme_f64")
 BF16_ROUTES = ("torch_fp32_accum", "torch_bf16", "sme_bf16_fp32_accum")
 FP64_TOLERANCE = 1e-12
 BF16_TOLERANCE = 1e-2
+INPUT_WITNESS_MIN_RELATIVE_SEPARATION = 10.0
 
 
 def _is_int(value: object) -> bool:
@@ -132,6 +133,75 @@ def _torch_mm_out(a: torch.Tensor, x: torch.Tensor, out: torch.Tensor) -> bool:
     return True
 
 
+def _prepare_input_witness(
+    inputs: tuple[torch.Tensor, ...],
+    x: torch.Tensor,
+    reference: torch.Tensor,
+    tolerance: float,
+    reference_fn: Callable[[], torch.Tensor],
+    call_count: int,
+) -> tuple[tuple[torch.Tensor, ...], Callable[[int], None], Callable[[], None]]:
+    """Precompute distinct input states and return an activation callback.
+
+    Every warmup and timed call receives a distinct logical input state.  The
+    perturbation is applied to every representation of the left-hand operand
+    (for example BF16 and FP32 views), so a route cannot obtain a false timing
+    result by replaying either the availability-probe result or the previous
+    call's result.  References are computed before timing starts, avoiding an
+    interleaved reference-kernel cache effect.  The selected output row has
+    the smallest reference magnitude and the selected reduction index has the
+    largest right-hand operand magnitude, making each witness distinguishable
+    without changing the workload shape.
+    """
+    if not _is_int(call_count) or call_count < 1:
+        raise ValueError("input witness call_count must be a positive integer")
+    if not inputs or any(tensor.shape != inputs[0].shape for tensor in inputs):
+        raise ValueError("input witness tensors must have one common non-empty shape")
+    row = int(reference.abs().amax(dim=1).argmin())
+    reduction = int(x.float().abs().amax(dim=1).argmax())
+    originals = [float(tensor[row, reduction].item()) for tensor in inputs]
+    bf16_inputs = [tensor for tensor in inputs if tensor.dtype == torch.bfloat16]
+    fp32_inputs = [tensor for tensor in inputs if tensor.dtype == torch.float32]
+
+    def synchronize_representations() -> None:
+        if len(bf16_inputs) == 1 and len(fp32_inputs) == 1:
+            fp32_inputs[0][row, reduction] = bf16_inputs[0][row, reduction].to(torch.float32)
+
+    def activate_delta(delta: float) -> None:
+        for tensor, original in zip(inputs, originals, strict=True):
+            tensor[row, reduction] = original + delta
+        synchronize_representations()
+
+    def restore() -> None:
+        activate_delta(0.0)
+
+    deltas: list[float] = []
+    references: list[torch.Tensor] = []
+    try:
+        for call_index in range(call_count):
+            delta = float(call_index + 1)
+            for _ in range(8):
+                activate_delta(delta)
+                witness_reference = reference_fn()
+                separation = _relative_max_error(reference, witness_reference)
+                if separation > INPUT_WITNESS_MIN_RELATIVE_SEPARATION * tolerance:
+                    break
+                delta *= 2.0
+            else:  # pragma: no cover - deterministic random workloads never take this path
+                raise AssertionError("input witness is not distinguishable at the row tolerance")
+            deltas.append(delta)
+            references.append(witness_reference)
+    finally:
+        restore()
+
+    def activate_call(call_index: int) -> None:
+        if not _is_int(call_index) or call_index < 0 or call_index >= len(deltas):
+            raise ValueError("input witness call_index is out of range")
+        activate_delta(deltas[call_index])
+
+    return tuple(references), activate_call, restore
+
+
 def _measure_ns(
     fn: Callable[[], bool],
     repeats: int,
@@ -140,36 +210,63 @@ def _measure_ns(
     output: torch.Tensor,
     reference: torch.Tensor,
     tolerance: float,
+    input_references: tuple[torch.Tensor, ...] | None = None,
+    activate_input: Callable[[int], None] | None = None,
+    restore_input: Callable[[], None] | None = None,
 ) -> list[int]:
-    """Time calls only after proving that each call rewrites the full output.
+    """Time calls after per-call write and input-state witnesses.
 
-    A boolean success value is not a write witness: a broken route can return
-    ``True`` while leaving the previous result in place.  Poisoning the output
-    before each call and comparing it with the reference under the row's
-    existing tolerance closes that false-performance path.  Both operations
-    stay outside the timed region and are applied identically to every route.
+    Poisoning the output before each call rejects routes that stop writing.
+    When supplied, ``input_references`` and ``activate_input`` provide a
+    distinct precomputed input state for every warmup and timed call.  A route
+    that replays a cached result from the availability probe or an earlier
+    call therefore fails before it can contribute a timing sample.  Input
+    activation stays outside the timed region, reference kernels never run
+    between timed calls, and the original input is restored on every exit
+    path.
     """
-    for _ in range(warmup):
-        output.fill_(float("nan"))
-        if not fn():
-            raise AssertionError("route became unavailable after the availability probe")
-        if not _relative_max_error(output, reference) <= tolerance:
-            raise AssertionError(
-                "route did not reproduce the verified output within tolerance during warmup"
-            )
-    samples: list[int] = []
-    for _ in range(repeats):
-        output.fill_(float("nan"))
-        start = time.perf_counter_ns()
-        ok = fn()
-        samples.append(time.perf_counter_ns() - start)
-        if not ok:
-            raise AssertionError("route became unavailable during timing")
-        if not _relative_max_error(output, reference) <= tolerance:
-            raise AssertionError(
-                "route did not reproduce the verified output within tolerance during timing"
-            )
-    return samples
+    if (input_references is None) != (activate_input is None):
+        raise ValueError("input references and activation callback must be supplied together")
+    if input_references is not None and len(input_references) != warmup + repeats:
+        raise ValueError("input references must cover every warmup and timed call")
+    call_index = 0
+    try:
+        for _ in range(warmup):
+            output.fill_(float("nan"))
+            if input_references is not None and activate_input is not None:
+                activate_input(call_index)
+                active_reference = input_references[call_index]
+            else:
+                active_reference = reference
+            call_index += 1
+            if not fn():
+                raise AssertionError("route became unavailable after the availability probe")
+            if not _relative_max_error(output, active_reference) <= tolerance:
+                raise AssertionError(
+                    "route did not reproduce the verified output within tolerance during warmup"
+                )
+        samples: list[int] = []
+        for _ in range(repeats):
+            output.fill_(float("nan"))
+            if input_references is not None and activate_input is not None:
+                activate_input(call_index)
+                active_reference = input_references[call_index]
+            else:
+                active_reference = reference
+            call_index += 1
+            start = time.perf_counter_ns()
+            ok = fn()
+            samples.append(time.perf_counter_ns() - start)
+            if not ok:
+                raise AssertionError("route became unavailable during timing")
+            if not _relative_max_error(output, active_reference) <= tolerance:
+                raise AssertionError(
+                    "route did not reproduce the verified output within tolerance during timing"
+                )
+        return samples
+    finally:
+        if restore_input is not None:
+            restore_input()
 
 
 def _timing_fields(samples: list[int], shape: tuple[int, int, int]) -> dict[str, object]:
@@ -224,9 +321,23 @@ def _run_fp64_shape(
             rows.append(row)
             continue
         error = _relative_max_error(out, ref)
-        samples = _measure_ns(
-            routes[route], repeats, warmup, output=out, reference=ref, tolerance=FP64_TOLERANCE
+        input_refs, activate_input, restore_input = _prepare_input_witness(
+            (a,), x, ref, FP64_TOLERANCE, lambda: torch.mm(a, x), warmup + repeats
         )
+        try:
+            samples = _measure_ns(
+                routes[route],
+                repeats,
+                warmup,
+                output=out,
+                reference=ref,
+                tolerance=FP64_TOLERANCE,
+                input_references=input_refs,
+                activate_input=activate_input,
+                restore_input=restore_input,
+            )
+        finally:
+            restore_input()
         row.update(
             {
                 "available": True,
@@ -279,14 +390,23 @@ def _run_bf16_shape(
             rows.append(row)
             continue
         error = _relative_max_error(output.float(), ref)
-        samples = _measure_ns(
-            routes[route],
-            repeats,
-            warmup,
-            output=output,
-            reference=ref,
-            tolerance=BF16_TOLERANCE,
+        input_refs, activate_input, restore_input = _prepare_input_witness(
+            (a, a32), x32, ref, BF16_TOLERANCE, lambda: torch.mm(a32, x32), warmup + repeats
         )
+        try:
+            samples = _measure_ns(
+                routes[route],
+                repeats,
+                warmup,
+                output=output,
+                reference=ref,
+                tolerance=BF16_TOLERANCE,
+                input_references=input_refs,
+                activate_input=activate_input,
+                restore_input=restore_input,
+            )
+        finally:
+            restore_input()
         row.update(
             {
                 "available": True,

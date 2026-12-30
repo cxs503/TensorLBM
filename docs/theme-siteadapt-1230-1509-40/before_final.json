@@ -1,0 +1,179 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.input-witness-probe.v1",
+  "task_key": "theme-siteadapt-1230-1509-40",
+  "created_utc": "2026-12-30T15:20:18.856346+00:00",
+  "git_sha": "1a203c9ea6fa70503ec8c58af8b480abc411b84c",
+  "benchmark": {
+    "path": "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
+    "sha256": "ee70be701b775ef042f427053240625af115957b30ea12aa7a3e28cab1c2f4bc"
+  },
+  "probe": {
+    "path": "tools/theme-siteadapt-1230-1509-40_t08_input_witness_probe.py",
+    "sha256": "c06239a5ab348e0aeffa382c54a52e197dfb8ca49686225e6d778f3b2d39cfb0"
+  },
+  "config": {
+    "threads": 1,
+    "repeats": 3,
+    "warmup": 1,
+    "seed": 20261230,
+    "fault": "cache first verified output; replay it on all later calls"
+  },
+  "cached_cases": [
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "cached": true,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 15590
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "cached": true,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 14190
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "cached": true,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 13660
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "cached": true,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 14770
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "cached": true,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.002178850816562772,
+      "median_ns": 14700
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "cached": true,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 13630
+    }
+  ],
+  "legal_controls": [
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 21640
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 20680
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 19850
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 24700
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.002178850816562772,
+      "median_ns": 21610
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "cached": false,
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "unique_input_count": 1,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 43180
+    }
+  ],
+  "summary": {
+    "cached_count": 6,
+    "cached_rejected": 0,
+    "cached_false_accepts": 6,
+    "legal_control_count": 6,
+    "legal_control_passed": 6,
+    "legal_control_unique_input_min": 1,
+    "cached_unique_input_max": 1,
+    "status": "FAIL"
+  }
+}
