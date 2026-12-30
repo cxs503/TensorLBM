@@ -1,0 +1,471 @@
+{
+  "baseline_commit": "70b824df8",
+  "cases": [
+    {
+      "after": {
+        "siteadapt": {
+          "accepted": false,
+          "error_type": "ValueError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "t05": {
+          "accepted": false,
+          "error_type": "ValueError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "theme": {
+          "accepted": false,
+          "error_type": "ValueError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        }
+      },
+      "before": {
+        "siteadapt": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 2097152,
+          "record": {
+            "mem_total_gb_decimal": 592.0,
+            "mem_total_kb": 592000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          }
+        },
+        "t05": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 2097152,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "theme": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 2097152,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        }
+      },
+      "id": "oversized_regular",
+      "kind": "file",
+      "size_bytes": 2097152
+    },
+    {
+      "after": {
+        "siteadapt": {
+          "accepted": false,
+          "error_type": "ValueError",
+          "os_read_bytes": 24,
+          "path_read_text_bytes": 0
+        },
+        "t05": {
+          "accepted": false,
+          "error_type": "ValueError",
+          "os_read_bytes": 24,
+          "path_read_text_bytes": 0
+        },
+        "theme": {
+          "accepted": false,
+          "error_type": "ValueError",
+          "os_read_bytes": 24,
+          "path_read_text_bytes": 0
+        }
+      },
+      "before": {
+        "siteadapt": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 26,
+          "record": {
+            "mem_total_gb_decimal": 592.0,
+            "mem_total_kb": 592000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          }
+        },
+        "t05": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 26,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "theme": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 26,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        }
+      },
+      "id": "invalid_utf8",
+      "kind": "file",
+      "size_bytes": 24
+    },
+    {
+      "after": {
+        "siteadapt": {
+          "accepted": true,
+          "os_read_bytes": 23,
+          "path_read_text_bytes": 0,
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          }
+        },
+        "t05": {
+          "accepted": true,
+          "os_read_bytes": 23,
+          "path_read_text_bytes": 0,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "theme": {
+          "accepted": true,
+          "os_read_bytes": 23,
+          "path_read_text_bytes": 0,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        }
+      },
+      "before": {
+        "siteadapt": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 23,
+          "record": {
+            "mem_total_gb_decimal": 525.0,
+            "mem_total_kb": 525000000,
+            "node_class": "fast",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          }
+        },
+        "t05": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 23,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 525000000,
+            "node_class": "fast"
+          }
+        },
+        "theme": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 23,
+          "record": {
+            "mem_total_gb": 500.68,
+            "node_class": "fast_batch",
+            "threshold_gb": 550.0
+          }
+        }
+      },
+      "id": "valid_fast",
+      "kind": "file",
+      "size_bytes": 23
+    },
+    {
+      "after": {
+        "siteadapt": {
+          "accepted": true,
+          "os_read_bytes": 23,
+          "path_read_text_bytes": 0,
+          "record": {
+            "mem_total_gb_decimal": 592.0,
+            "mem_total_kb": 592000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          }
+        },
+        "t05": {
+          "accepted": true,
+          "os_read_bytes": 23,
+          "path_read_text_bytes": 0,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "theme": {
+          "accepted": true,
+          "os_read_bytes": 23,
+          "path_read_text_bytes": 0,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        }
+      },
+      "before": {
+        "siteadapt": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 23,
+          "record": {
+            "mem_total_gb_decimal": 592.0,
+            "mem_total_kb": 592000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          }
+        },
+        "t05": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 23,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "theme": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 23,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        }
+      },
+      "id": "valid_slow",
+      "kind": "file",
+      "size_bytes": 23
+    },
+    {
+      "after": {
+        "siteadapt": {
+          "accepted": true,
+          "os_read_bytes": 1048576,
+          "path_read_text_bytes": 0,
+          "record": {
+            "mem_total_gb_decimal": 592.0,
+            "mem_total_kb": 592000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          }
+        },
+        "t05": {
+          "accepted": true,
+          "os_read_bytes": 1048576,
+          "path_read_text_bytes": 0,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "theme": {
+          "accepted": true,
+          "os_read_bytes": 1048576,
+          "path_read_text_bytes": 0,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        }
+      },
+      "before": {
+        "siteadapt": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 1048576,
+          "record": {
+            "mem_total_gb_decimal": 592.0,
+            "mem_total_kb": 592000000,
+            "node_class": "slow",
+            "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+            "threshold_kb": 560000000
+          }
+        },
+        "t05": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 1048576,
+          "record": {
+            "affinity_cpus": 128,
+            "mem_total_kb": 592000000,
+            "node_class": "slow"
+          }
+        },
+        "theme": {
+          "accepted": true,
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 1048576,
+          "record": {
+            "mem_total_gb": 564.58,
+            "node_class": "slow_batch",
+            "threshold_gb": 550.0
+          }
+        }
+      },
+      "id": "exact_limit",
+      "kind": "file",
+      "size_bytes": 1048576
+    },
+    {
+      "after": {
+        "siteadapt": {
+          "accepted": false,
+          "error_type": "FileNotFoundError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "t05": {
+          "accepted": false,
+          "error_type": "FileNotFoundError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "theme": {
+          "accepted": false,
+          "error_type": "FileNotFoundError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        }
+      },
+      "before": {
+        "siteadapt": {
+          "accepted": false,
+          "error_type": "FileNotFoundError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "t05": {
+          "accepted": false,
+          "error_type": "FileNotFoundError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "theme": {
+          "accepted": false,
+          "error_type": "FileNotFoundError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        }
+      },
+      "id": "missing",
+      "kind": "missing",
+      "size_bytes": null
+    },
+    {
+      "after": {
+        "siteadapt": {
+          "accepted": false,
+          "error_type": "IsADirectoryError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "t05": {
+          "accepted": false,
+          "error_type": "IsADirectoryError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "theme": {
+          "accepted": false,
+          "error_type": "IsADirectoryError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        }
+      },
+      "before": {
+        "siteadapt": {
+          "accepted": false,
+          "error_type": "IsADirectoryError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "t05": {
+          "accepted": false,
+          "error_type": "IsADirectoryError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        },
+        "theme": {
+          "accepted": false,
+          "error_type": "IsADirectoryError",
+          "os_read_bytes": 0,
+          "path_read_text_bytes": 0
+        }
+      },
+      "id": "directory",
+      "kind": "directory",
+      "size_bytes": null
+    }
+  ],
+  "limit_bytes": 1048576,
+  "schema_version": 1,
+  "subject": {
+    "siteadapt": {
+      "file": "tools/siteadapt_node_class.py",
+      "sha256": "70524563d5513adfdca3c7a4a2749e65f017f6cb3db34534c4d1e632d6a56fda"
+    },
+    "t05": {
+      "file": "tools/t05_node_batch_detect.py",
+      "sha256": "085bf14c607dc6571feb2ff8a226f4caf3e04d1d11c78c408ec17ef081c83e89"
+    },
+    "theme": {
+      "file": "tools/theme_siteadapt_1229_1640_96_node_batch_classify.py",
+      "sha256": "2ed8a80b47b3faa4cd02df7b69a9ae6041531583a909e006926d3c7da10add45"
+    }
+  },
+  "summary": {
+    "baseline_invalid_utf8_accepts": 3,
+    "baseline_oversized_accepts": 3,
+    "baseline_oversized_path_read_bytes": {
+      "siteadapt": 2097152,
+      "t05": 2097152,
+      "theme": 2097152
+    },
+    "current_invalid_utf8_os_read_bytes": {
+      "siteadapt": 24,
+      "t05": 24,
+      "theme": 24
+    },
+    "current_invalid_utf8_rejects": 3,
+    "current_oversized_os_read_bytes": {
+      "siteadapt": 0,
+      "t05": 0,
+      "theme": 0
+    },
+    "current_oversized_rejects": 3,
+    "missing_and_directory_rejected": true,
+    "valid_control_labels_preserved": true
+  }
+}

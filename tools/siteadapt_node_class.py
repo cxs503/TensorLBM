@@ -40,8 +40,8 @@ import argparse
 import json
 import os
 import re
+import stat
 import sys
-from pathlib import Path
 from typing import Optional
 
 #: Default split between the two observed memory batches, in kB.
@@ -53,10 +53,55 @@ DEFAULT_THRESHOLD_KB = 560_000_000
 #: Default location of the kernel memory report.
 DEFAULT_MEMINFO_PATH = "/proc/meminfo"
 
+#: Hard byte limit for production meminfo snapshots.  Real kernel reports are
+#: only a few KiB; the cap prevents an accidental or hostile file from being
+#: loaded in full merely to classify a node.
+MAX_MEMINFO_BYTES = 1024 * 1024
+
 #: The only class labels this module may emit (generic, site-free).
 GENERIC_CLASSES = ("fast", "slow")
 
 _MEMINFO_KEYS = ("MemTotal", "MemAvailable", "MemFree")
+
+
+def read_meminfo_strict(
+    path: str = DEFAULT_MEMINFO_PATH, max_bytes: int = MAX_MEMINFO_BYTES
+) -> str:
+    """Read a meminfo file with a hard byte cap and strict UTF-8 decoding.
+
+    Regular files larger than ``max_bytes`` are rejected from descriptor
+    metadata before any content is read.  Pseudo-files and files that grow
+    after the metadata check are read in bounded chunks and rejected as soon
+    as more than ``max_bytes`` bytes are observed.
+    """
+    if type(max_bytes) is not int:
+        raise TypeError("max_bytes must be an integer")
+    if max_bytes <= 0:
+        raise ValueError("max_bytes must be positive")
+
+    descriptor = os.open(path, os.O_RDONLY)
+    try:
+        metadata = os.fstat(descriptor)
+        if stat.S_ISREG(metadata.st_mode) and metadata.st_size > max_bytes:
+            raise ValueError(f"meminfo exceeds the {max_bytes}-byte limit")
+
+        chunks: list[bytes] = []
+        total = 0
+        while total <= max_bytes:
+            chunk = os.read(descriptor, min(64 * 1024, max_bytes + 1 - total))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            total += len(chunk)
+        if total > max_bytes:
+            raise ValueError(f"meminfo exceeds the {max_bytes}-byte limit")
+    finally:
+        os.close(descriptor)
+
+    try:
+        return b"".join(chunks).decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValueError("meminfo must be valid UTF-8") from exc
 
 
 def parse_meminfo(text: str) -> dict[str, int]:
@@ -178,7 +223,7 @@ def node_class_record(
     :func:`memory_units`, because the kernel's ``kB`` unit is KiB.
     """
     if meminfo_text is None:
-        meminfo_text = Path(meminfo_path).read_text(encoding="utf-8", errors="replace")
+        meminfo_text = read_meminfo_strict(meminfo_path)
     total = mem_total_kb(meminfo_text)
     record = {
         "node_class": classify_node(total, threshold_kb),
@@ -230,7 +275,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     try:
         text: Optional[str] = None
         if args.meminfo_file is not None:
-            text = Path(args.meminfo_file).read_text(encoding="utf-8", errors="replace")
+            text = read_meminfo_strict(args.meminfo_file)
         record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)
     except (OSError, ValueError) as exc:
         message = " ".join(str(exc).splitlines())
