@@ -64,6 +64,7 @@ import numpy as np
 import torch
 
 from .d2q9 import C, _w_for
+from .linalg_safe import inverse_f64
 
 __all__ = [
     "M0",
@@ -114,7 +115,7 @@ M0: np.ndarray = _build_m0()
 # vector is κ = M0ᵀ f and the population vector is f = (M0ᵀ)⁻¹ κ.  Storing the
 # transpose of the inverse lets ``moments_to_populations`` do one mat-vec per
 # moment component: f_v = Σ_m M0INV[v, m] κ_m.
-M0INV: np.ndarray = np.linalg.inv(M0).T
+M0INV: np.ndarray = inverse_f64(M0).T
 """``(M0ᵀ)⁻¹``: ``f = M0INV @ κ`` at ``u = 0`` (``f_v = Σ_m M0INV[v,m] κ_m``)."""
 
 _M0_CACHE: dict[tuple[str, torch.dtype], torch.Tensor] = {}

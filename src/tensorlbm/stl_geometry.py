@@ -964,7 +964,7 @@ _ICOSA_VERTS = np.array(
     ],
     dtype=np.float64,
 )
-_ICOSA_VERTS /= np.linalg.norm(_ICOSA_VERTS[0])  # project onto the unit sphere
+_ICOSA_VERTS /= np.sqrt(np.sum(_ICOSA_VERTS[0] ** 2))  # project onto the unit sphere
 _ICOSA_FACES = np.array(
     [
         [0, 11, 5],

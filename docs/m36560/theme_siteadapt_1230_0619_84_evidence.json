@@ -1,0 +1,47 @@
+{
+  "task_key": "theme-siteadapt-1230-0619-84",
+  "theme": "SITE_ADAPT",
+  "mission": "m36560",
+  "summary": "Extended no-LAPACK import coverage to the last 3 modules with module-level np.linalg calls: central_moment_d2q9, verification/spurious_current, stl_geometry. All 3 now import cleanly with every LAPACK entry point disabled; inverse results match the LAPACK path to <=1e-12.",
+  "scan": {
+    "method": "AST walk over src/tensorlbm for module-level (top-level) calls to np.linalg.* / torch.linalg.*",
+    "remaining_module_level_linalg_calls": [
+      {"file": "src/tensorlbm/central_moment_d2q9.py", "line": 117, "call": "np.linalg.inv(M0).T", "kind": "inverse", "shape": "9x9"},
+      {"file": "src/tensorlbm/verification/spurious_current.py", "line": 211, "call": "np.linalg.inv(MOMENT_MATRIX)", "kind": "inverse", "shape": "9x9"},
+      {"file": "src/tensorlbm/stl_geometry.py", "line": 967, "call": "np.linalg.norm(_ICOSA_VERTS[0])", "kind": "vector-norm", "shape": "3"}
+    ],
+    "total": 3
+  },
+  "fix": {
+    "central_moment_d2q9": {"before": "M0INV = np.linalg.inv(M0).T", "after": "M0INV = inverse_f64(M0).T", "import_added": "from .linalg_safe import inverse_f64"},
+    "spurious_current": {"before": "MOMENT_MATRIX_INV = np.linalg.inv(MOMENT_MATRIX)", "after": "MOMENT_MATRIX_INV = inverse_f64(MOMENT_MATRIX)", "import_added": "from ..linalg_safe import inverse_f64"},
+    "stl_geometry": {"before": "_ICOSA_VERTS /= np.linalg.norm(_ICOSA_VERTS[0])", "after": "_ICOSA_VERTS /= np.sqrt(np.sum(_ICOSA_VERTS[0] ** 2))"}
+  },
+  "no_lapack_import_check": {
+    "mock": "np.linalg.inv / np.linalg.norm / np.linalg.matrix_rank set to None; torch.linalg.inv set to None",
+    "results": [
+      {"module": "tensorlbm.central_moment_d2q9", "import": "OK"},
+      {"module": "tensorlbm.verification.spurious_current", "import": "OK"},
+      {"module": "tensorlbm.stl_geometry", "import": "OK"}
+    ],
+    "all_import_ok": true
+  },
+  "numerical_consistency": {
+    "M0INV": {"identity_residual_max_abs": 0.0, "rel_diff_vs_np_linalg": 0.0, "rel_diff_vs_torch_linalg": 0.0, "threshold": "<=1e-12"},
+    "MOMENT_MATRIX_INV": {"identity_residual_max_abs": 4.440892098500626e-16, "rel_diff_vs_np_linalg": 3.3306690738754696e-16, "threshold": "<=1e-12"},
+    "ICOSA_VERTS[0]": {"norm": 1.0, "old_norm": 1.0, "bit_identical": true}
+  },
+  "test_evidence": {
+    "new_test_file": "tests/test_theme_siteadapt_1230_0619_84_no_lapack_remaining.py",
+    "assertions": 7,
+    "passed": 7,
+    "failed": 0,
+    "existing_tests_no_regression": {
+      "test_central_moment_d2q9.py": "all pass (incl. 3 roundtrip seeds + 4 hermite4 u cases)",
+      "test_spurious_current_suppression.py": "32 passed / 0 failed",
+      "test_geometry_voxel.py": "imports OK (fixture-based tests not run manually)",
+      "test_voxel_accel.py": "imports OK (1 non-fixture test passed)"
+    }
+  },
+  "site_gate": "[]"
+}
