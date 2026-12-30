@@ -1,0 +1,47 @@
+{
+  "after": {
+    "invalid_failed": 0,
+    "invalid_passed": 38,
+    "invalid_total": 38,
+    "overall_pass": true,
+    "valid_failed": 0,
+    "valid_passed": 6,
+    "valid_total": 6
+  },
+  "before": {
+    "invalid_failed": 28,
+    "invalid_passed": 10,
+    "invalid_total": 38,
+    "overall_pass": false,
+    "valid_failed": 0,
+    "valid_passed": 6,
+    "valid_total": 6
+  },
+  "delta": {
+    "invalid_cases_newly_fail_closed": 28,
+    "invalid_contract_failures_removed": 28,
+    "valid_controls_preserved": 6
+  },
+  "kind": "t08_fail_fast_configuration_remediation",
+  "micro_after": {
+    "all_numerical_gates_passed": true,
+    "available_count": 12,
+    "duration_s": 0.04936898127198219,
+    "duration_within_budget": true,
+    "git_sha": "6fc8749c442783ab8e222285b20a021800275a1d",
+    "max_relative_error_bf16": 0.002769489074125886,
+    "max_relative_error_fp64": 5.4486570600446575e-17,
+    "row_count": 18
+  },
+  "schema_version": "tensorlbm.siteadapt.t08.config-summary.v1",
+  "tests": {
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "overall_pass": true,
+    "passed": 157,
+    "skipped": 0,
+    "tests": 157
+  },
+  "verdict": "PASS"
+}
