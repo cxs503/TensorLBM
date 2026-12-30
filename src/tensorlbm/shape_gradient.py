@@ -461,6 +461,7 @@ def shape_gradient_through_flow(
     checkpoint: bool = False,
     u_ref: float | None = None,
     differentiate: tuple[str, ...] = ("y_c",),
+    objective: str = "lift",
 ) -> dict:
     """``dC_L/dy_c`` with the flow response included (unrolled discrete adjoint).
 
@@ -539,7 +540,10 @@ def shape_gradient_through_flow(
                 diameter=live["diameter"],
             )
             sw = torch.where(geom.wall_mask(), torch.zeros_like(w), 1.0 - w)
-            J = J + lift_from_probe(probe, sw)[1] / scale
+            if objective == "drag":
+                J = J + drag_from_probe(probe, sw) / scale
+            else:
+                J = J + lift_from_probe(probe, sw)[1] / scale
             n_meas += 1
     J = J / max(n_meas, 1)
     J.backward()
@@ -565,6 +569,7 @@ def frozen_field_gradient(
     *,
     u_ref: float | None = None,
     differentiate: tuple[str, ...] = ("y_c",),
+    objective: str = "lift",
 ) -> dict:
     """Exact frozen-field derivative of the same objective (theoretical ceiling).
 
