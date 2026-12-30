@@ -1,0 +1,29 @@
+{
+  "all_clear": true,
+  "files": [
+    {
+      "file": "tools/theme-siteadapt-1230-0737-20_replay_evidence_gate.py",
+      "findings": []
+    },
+    {
+      "file": "benchmarks/theme-siteadapt-1230-0737-20_replay_evidence_audit.py",
+      "findings": []
+    },
+    {
+      "file": "tests/test_theme-siteadapt-1230-0737-20_replay_evidence_gate.py",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-0737-20/README.md",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-0737-20/results.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-0737-20/pytest.txt",
+      "findings": []
+    }
+  ]
+}
