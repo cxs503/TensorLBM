@@ -1,0 +1,12 @@
+{
+  "lane": "X190",
+  "kind": "audit+physical_verification",
+  "target": "X180 confirmation-budget repair",
+  "hypothesis": "X180 严格门拒绝全部 16 预声明变异并接受 4/4 合法控制；容器内 L=20/Re=1000 微跑选定配置的 C_T 与 AFF-1 实验值 C_T_exp=0.003142 误差 ≤5%",
+  "predicted_sign": "negative_error",
+  "predicted_magnitude": "0.02 (2%)",
+  "distinguishing_experiment": "X180 --check 变异重放 + 容器微跑选定配置",
+  "falsification_condition": "X180 假接受>0 或 C_T 误差>5%",
+  "planned_runs": ["container_micro_L20_Re1000_80steps"],
+  "created_at": "2026-12-30T13:00:00Z"
+}
