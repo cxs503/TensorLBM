@@ -1,0 +1,11 @@
+{
+  "schema": "theme-adapp-1230-1024-11/reproducibility/v1",
+  "task_key": "theme-adapp-1230-1024-11",
+  "comparison": "Two independent single-thread queued runs of the same raw arm/FD contract; only the evidence-summary code changed between runs.",
+  "raw_records_compared": 29,
+  "all_raw_records_bitwise_equal": true,
+  "mismatches": [],
+  "max_loss_abs_diff": 0.0,
+  "max_gradient_abs_diff": 0.0,
+  "note": "The source hash is excluded because the second run fixed the non-FD summary metric; raw losses and gradients are compared exactly."
+}

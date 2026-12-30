@@ -1,0 +1,76 @@
+{
+  "schema": "theme-adapp-1230-1024-11/diagnostics/v1",
+  "task_key": "theme-adapp-1230-1024-11",
+  "purpose": "Explain why the full envelope uses one intra-op thread: an 8-thread autograd backward segfaulted at 80 steps, while the same FP64 checkpointed backward succeeded with one thread.",
+  "variants": [
+    {
+      "variant": "bf16_cp8_t8",
+      "rc": 139,
+      "segfault_in_backward": true,
+      "result": null
+    },
+    {
+      "variant": "f32_cp8_t8",
+      "rc": 139,
+      "segfault_in_backward": true,
+      "result": null
+    },
+    {
+      "variant": "f32_nocp_t8",
+      "rc": 139,
+      "segfault_in_backward": true,
+      "result": null
+    },
+    {
+      "variant": "f64_cp8_t1",
+      "rc": 0,
+      "segfault_in_backward": false,
+      "result": {
+        "steps": 80,
+        "mode": "float64",
+        "checkpoint": 1,
+        "threads": 1,
+        "loss": 9.512716815868442,
+        "grads": {
+          "r_over_l": -137.06784326837328,
+          "l_over_d_mult": -4.309824740530387,
+          "nose_len_mult": -0.06147965094138503,
+          "stern_len_mult": -0.1546395655097643
+        }
+      }
+    },
+    {
+      "variant": "f64_cp8_t8",
+      "rc": 139,
+      "segfault_in_backward": true,
+      "result": null
+    },
+    {
+      "variant": "f64_nocp_t8",
+      "rc": 0,
+      "segfault_in_backward": false,
+      "result": {
+        "steps": 80,
+        "mode": "float64",
+        "checkpoint": 0,
+        "threads": 8,
+        "loss": 9.512716815868442,
+        "grads": {
+          "r_over_l": -137.06784326837328,
+          "l_over_d_mult": -4.309824740530387,
+          "nose_len_mult": -0.06147965094138503,
+          "stern_len_mult": -0.1546395655097643
+        }
+      }
+    }
+  ],
+  "summary": {
+    "variants": 6,
+    "segfaults": 4,
+    "successes": 2,
+    "single_thread_fp64_checkpoint_success": true
+  },
+  "limitations": [
+    "The diagnostic isolates thread-count sensitivity but does not root-cause the runtime autograd failure."
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "theme-adapp-1230-1024-11/independent-audit/v1",
+  "task_key": "theme-adapp-1230-1024-11",
+  "independence_limitation": "Recomputed locally by the same executor with NumPy rather than the benchmark checker; this is not independent-model or engineering acceptance.",
+  "recomputation": "NumPy float64 L2 norms from raw gradients in results.json; FD is not run at 80/320 steps.",
+  "max_metric_difference": 1.734723475976807e-18,
+  "rows": [
+    {
+      "steps": 40,
+      "reference_l2_norm": 192.12585796746873,
+      "fp32": {
+        "relative_l2": 2.8316107528754462e-08,
+        "absolute_l2": 5.440256453261052e-06,
+        "stored_relative_l2": 2.8316107528754465e-08,
+        "status": "recomputed"
+      },
+      "bf16": {
+        "relative_l2": 0.005526063585282274,
+        "absolute_l2": 1.0616997075051433,
+        "stored_relative_l2": 0.005526063585282275,
+        "status": "recomputed"
+      },
+      "fd": {
+        "relative_l2": 1.942310286174008e-07,
+        "absolute_l2": 3.73168030170221e-05,
+        "stored_relative_l2": 1.9423102861740082e-07,
+        "status": "recomputed"
+      },
+      "bf16_parameter_relative": {
+        "r_over_l": 0.005507825218262814,
+        "l_over_d_mult": 0.015440114329269566,
+        "nose_len_mult": 0.02567027081322305,
+        "stern_len_mult": 0.023104507834992166
+      }
+    },
+    {
+      "steps": 80,
+      "reference_l2_norm": 137.1356844175874,
+      "fp32": {
+        "relative_l2": 6.532936203454884e-08,
+        "absolute_l2": 8.958986775172205e-06,
+        "stored_relative_l2": 6.532936203454882e-08,
+        "status": "recomputed"
+      },
+      "bf16": {
+        "relative_l2": 0.009403186871740115,
+        "absolute_l2": 1.2895124673625535,
+        "stored_relative_l2": 0.009403186871740113,
+        "status": "recomputed"
+      },
+      "fd": {
+        "relative_l2": null,
+        "absolute_l2": null,
+        "stored_relative_l2": 0.0,
+        "status": "not_run"
+      },
+      "bf16_parameter_relative": {
+        "r_over_l": 0.009356439507404737,
+        "l_over_d_mult": 0.031181531340188376,
+        "nose_len_mult": 0.05303871420179897,
+        "stern_len_mult": 0.04588924575168271
+      }
+    },
+    {
+      "steps": 160,
+      "reference_l2_norm": 97.39070051335459,
+      "fp32": {
+        "relative_l2": 1.1038836993162663e-07,
+        "absolute_l2": 1.0750800676168445e-05,
+        "stored_relative_l2": 1.103883699316266e-07,
+        "status": "recomputed"
+      },
+      "bf16": {
+        "relative_l2": 0.015404635716925862,
+        "absolute_l2": 1.500268263624452,
+        "stored_relative_l2": 0.01540463571692586,
+        "status": "recomputed"
+      },
+      "fd": {
+        "relative_l2": 3.831729101182283e-07,
+        "absolute_l2": 3.731747813415491e-05,
+        "stored_relative_l2": 3.8317291011822836e-07,
+        "status": "recomputed"
+      },
+      "bf16_parameter_relative": {
+        "r_over_l": 0.015293783649636194,
+        "l_over_d_mult": 0.06209371196130136,
+        "nose_len_mult": 0.09892020276535343,
+        "stern_len_mult": 0.07709141406628842
+      }
+    },
+    {
+      "steps": 320,
+      "reference_l2_norm": 71.50190874113548,
+      "fp32": {
+        "relative_l2": 1.6876263994203076e-07,
+        "absolute_l2": 1.2066850880048189e-05,
+        "stored_relative_l2": 1.6876263994203076e-07,
+        "status": "recomputed"
+      },
+      "bf16": {
+        "relative_l2": 0.021924991705952097,
+        "absolute_l2": 1.5676787561091392,
+        "stored_relative_l2": 0.021924991705952097,
+        "status": "recomputed"
+      },
+      "fd": {
+        "relative_l2": null,
+        "absolute_l2": null,
+        "stored_relative_l2": 0.0,
+        "status": "not_run"
+      },
+      "bf16_parameter_relative": {
+        "r_over_l": 0.02168031946717348,
+        "l_over_d_mult": 0.11559450017080339,
+        "nose_len_mult": 0.18461624612652602,
+        "stern_len_mult": 0.08775444031808452
+      }
+    }
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "scope": "BF16 per-parameter optimization at 320 steps",
+      "evidence": {
+        "parameter": "nose_len_mult",
+        "steps": 320,
+        "relative_error": 0.18461624612652602
+      },
+      "statement": "The vector-level BF16 gate passes, but the worst parameter exceeds 15%; do not clear unconstrained per-parameter BF16 optimization at this horizon."
+    },
+    {
+      "severity": "medium",
+      "scope": "multi-thread CPU autograd runtime",
+      "evidence": "diagnostics.json: 4/6 eight-thread backward variants segfaulted; one-thread FP64 checkpointed backward succeeded.",
+      "statement": "Use one intra-op thread for this evidence path; runtime root cause remains unknown."
+    },
+    {
+      "severity": "limitation",
+      "scope": "engineering applicability",
+      "evidence": "One L=8 bare-hull geometry, Re=1000, no experimental drag reference.",
+      "statement": "No claim is made about SUBOFF C_T accuracy, mesh convergence, or industrial usability."
+    }
+  ],
+  "disposition": "approve_with_notes_for_vector_level_envelope; request_changes_before_using_BF16_for_unconstrained_per_parameter_320_step_optimization"
+}
