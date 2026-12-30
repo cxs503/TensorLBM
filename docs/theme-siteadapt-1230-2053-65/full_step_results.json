@@ -1,0 +1,88 @@
+{
+  "task_key": "theme-siteadapt-1230-2053-65",
+  "schema": "full-step-drag-energy-consistency/1",
+  "case": {
+    "grid_nz_ny_nx": [
+      8,
+      10,
+      20
+    ],
+    "steps": 50,
+    "dtype": "float64",
+    "device": "cpu",
+    "tau": 0.5036,
+    "u_in": 0.08,
+    "sphere_radius_lu": 2.3,
+    "soft_epsilon_lu": 0.02,
+    "seed": 23,
+    "initial_noise_amplitude": 0.005,
+    "cd_definition": "Fx / (0.5 * rho0 * U_in^2 * pi * radius^2)",
+    "energy_definition": "0.5 * sum_cells w_fluid * rho * |u|^2",
+    "closures": [
+      "equilibrium inlet",
+      "copy outlet",
+      "free-slip lateral walls"
+    ]
+  },
+  "thresholds": {
+    "cd_and_energy_max_rel": 1e-10,
+    "final_population_max_rel": 1e-10,
+    "negative_control_sensitivity_floor": 1e-06
+  },
+  "reference": {
+    "path": "tensorlbm.autograd_path.differentiable_step",
+    "qualification": "in-repo eager implementation; internal numerical reference, not experimental data",
+    "engineering_accuracy_claim": false
+  },
+  "candidates": {
+    "gemm_split": "tensorlbm.gemm_step.differentiable_step_gemm(form='split')",
+    "gemm_packed": "tensorlbm.gemm_step.differentiable_step_gemm(form='packed')"
+  },
+  "observables": {
+    "eager_mean_cd": 7.861014782026814,
+    "eager_mean_energy": 5.624565770612227,
+    "gemm_split_mean_cd": 7.861014782026832,
+    "gemm_split_mean_energy": 5.624565770612235,
+    "gemm_packed_mean_cd": 7.861014782026832,
+    "gemm_packed_mean_energy": 5.624565770612235
+  },
+  "comparisons": {
+    "eager_vs_gemm_split": {
+      "final_population_max_rel": 1.612987006410904e-14,
+      "force_history_max_rel": 1.3341600783572815e-10,
+      "cd_history_max_rel": 2.4199280254099543e-15,
+      "energy_history_max_rel": 2.6168602604648505e-15,
+      "mean_cd_rel": 2.259704234956605e-15,
+      "mean_energy_rel": 1.4211951825804717e-15,
+      "within_predeclared_bound": true
+    },
+    "eager_vs_gemm_packed": {
+      "final_population_max_rel": 1.478483356165956e-14,
+      "force_history_max_rel": 2.001240117135426e-10,
+      "cd_history_max_rel": 2.27730844074432e-15,
+      "energy_history_max_rel": 2.91628284981888e-15,
+      "mean_cd_rel": 2.259704234956605e-15,
+      "mean_energy_rel": 1.4211951825804717e-15,
+      "within_predeclared_bound": true
+    },
+    "negative_control_tau_plus_1pct": {
+      "final_population_max_rel": 0.1614362384875679,
+      "force_history_max_rel": 1.656513113068795,
+      "cd_history_max_rel": 0.019559558730061058,
+      "energy_history_max_rel": 0.012313307309094834,
+      "mean_cd_rel": 0.0810738531046641,
+      "mean_energy_rel": 0.00782716193492939,
+      "exceeds_sensitivity_floor": true
+    }
+  },
+  "source_sha256": {
+    "src/tensorlbm/autograd_path.py": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+    "src/tensorlbm/gemm_step.py": "c300542b578285c51691e2773e7185994c8d332f03222b112d841a37e72b14a4",
+    "src/tensorlbm/soft_geometry.py": "857735695a3d8ed59d9f5696fb3409b9bec0ccb81fcce9aeef8ceea6a7bcfefe",
+    "src/tensorlbm/d3q19.py": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+    "theme_siteadapt_1230_2053_65_full_step_witness.py": "18b142ed58748e3e652b9a78aa15ae5413f669bf0991598c89933492e0d92a58"
+  },
+  "torch_version": "2.7.1",
+  "all_candidates_within_bound": true,
+  "negative_control_sensitive": true
+}
