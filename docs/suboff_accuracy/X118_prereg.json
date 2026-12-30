@@ -1,0 +1,46 @@
+{
+  "lane": "X118",
+  "kind": "audit",
+  "target": "X10",
+  "hypothesis": "X10 的两个 C_T 函数遗漏动态压力 q=0.5*rho0*u_in^2 与格子长度平方 L^2；对同一原始格子力，旧/正确之比恒为 q*L^2。隔离的严格 API 可同时修复解析面积与 piDL 口径，并在合法参数下与独立公式和生产 piDL 参考一致。",
+  "predicted_sign": "旧 X10 / 正确 C_T > 1（当 q*L^2>1）；本单 L=40/60 预注册点均为正偏差。",
+  "predicted_magnitude": "u_in=0.06、rho0=1 时 q*L^2：L=40 为 2.88，L=60 为 6.48；24 组合法参数的最大相对误差 <=1e-12。",
+  "distinguishing_experiment": "同一真实 fx 分别送入旧 X10、X118 严格 API、生产 suboff_fast_cpu.drag_coefficient；改变 L/u_in/rho0 后检验旧/正确比是否等于 q*L^2，而新 API 不随遗漏因子漂移。",
+  "falsification_condition": "任一合法参数组新 API 与独立公式或生产 piDL 参考相对误差 >1e-12；或旧/正确比偏离 q*L^2 >1e-12；或 18 类预声明非法输入任一被接受；或真实微型力史不能复算。",
+  "planned_runs": [
+    {
+      "run_id": "x118_api_matrix_v1",
+      "kind": "deterministic API probe",
+      "cases": 24,
+      "remote": false
+    },
+    {
+      "run_id": "x118_micro_L40_v1",
+      "kind": "real production micro-run",
+      "L": 40,
+      "Re": 1000,
+      "steps": 30,
+      "warm_steps": 5,
+      "log_every": 1,
+      "remote": false
+    },
+    {
+      "run_id": "x118_micro_L60_v1",
+      "kind": "real production micro-run",
+      "L": 60,
+      "Re": 1000,
+      "steps": 30,
+      "warm_steps": 5,
+      "log_every": 1,
+      "remote": false
+    },
+    {
+      "run_id": "x118_pytest_v1",
+      "kind": "targeted pytest",
+      "minimum_passed": 30,
+      "remote": false
+    }
+  ],
+  "created_at": "2026-12-29T23:27:03.643232+00:00",
+  "updates": []
+}
