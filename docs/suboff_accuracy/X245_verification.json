@@ -1,0 +1,59 @@
+{
+  "schema": "suboff-x245-verification/v1",
+  "verified_at": "2026-12-30T20:18:36.156406+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x245_x207_fastpath_evidence_audit.py",
+      "rc": 0,
+      "result": "pass=true; numerical max rel=0.0; actual_backend=smallk+torch; dispatch/native/fallback=100/50/50; mutations=12/12 old false accepts, 12/12 strict rejects; controls=6/6"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x245_x207_fastpath_evidence_audit.py --check",
+      "rc": 0,
+      "result": "pass=true; validation_errors=[]"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x245_test_x207_fastpath_evidence_audit.py tests/test_suboff_fast_cpu.py tests/test_gemm_step.py",
+      "rc": 0,
+      "counts": {
+        "passed": 105,
+        "failed": 0,
+        "skipped": 0,
+        "warnings": 1
+      },
+      "wall_s": 37.88
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/theme_siteadapt_*_production_gemm_provenance.py --check",
+      "rc": 1,
+      "counts": {
+        "mutations_rejected": 19,
+        "mutations_total": 19
+      },
+      "result": "FAIL: stale committed bundle subject hash mismatch; implementation reused, stale JSON not used as evidence"
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x245_x207_fastpath_evidence_audit.py": [],
+    "tools/suboff_accuracy/x245_test_x207_fastpath_evidence_audit.py": [],
+    "docs/suboff_accuracy/X245_x207_fastpath_evidence_audit.json": [],
+    "docs/suboff_accuracy/X245_x207_fastpath_evidence_audit.md": [],
+    "docs/suboff_accuracy/X245_prereg.json": [],
+    "docs/suboff_accuracy/X245_verification.json": [],
+    "docs/suboff_accuracy/X245_report_receipt.json": []
+  },
+  "resources": {
+    "solver_steps": 200,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "independent_review": "pending",
+  "physical_C_T_claim": false,
+  "stationary": false,
+  "report": {
+    "id": 40583,
+    "status": "published",
+    "receipt": "docs/suboff_accuracy/X245_report_receipt.json"
+  }
+}

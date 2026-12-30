@@ -1,0 +1,65 @@
+{
+  "lane": "X245",
+  "kind": "audit",
+  "target": "X207 production fast-path GEMM evidence gate and pure-smallk routing claim (tools/suboff_accuracy/x207_fastpath_gemm.py)",
+  "hypothesis": "X207 的 _production_faithfulness_gate 只检查首臂 eps、力史长度、首臂非零力与正计时，不绑定第二臂几何/边界/配置/有限性/步号/末态/后端见证；因此 12 类预声明原始记录变异会被假接受。生产 worker 的真实路由必须由 dispatch/native/fallback 原始事件判定：L=20/50 步 smallk 臂将为 smallk+torch，native 与 fallback 各 50，而不是纯 smallk。",
+  "predicted_sign": "X207 gate false_accept；X245 strict reject；smallk actual_backend=smallk+torch。",
+  "predicted_magnitude": {
+    "x207_false_accepts": 12,
+    "x245_rejections": 12,
+    "legal_controls": 6,
+    "dispatch_attempts": 100,
+    "native_launch_calls": 50,
+    "fallback_dispatches": 50,
+    "numerical_max_rel": 0.0
+  },
+  "distinguishing_experiment": "同一 L=20/50 步/P=1/eps=0.5 生产算例，用现有 worker 仪器化分别测 torch 与 smallk 的 dispatch/native/fallback，并对 X207 原始记录门施加预声明 12 类单概念变异；严格门必须同时绑定数值等价与真实路由分类。",
+  "falsification_condition": "若 X207 拒绝任一预声明变异，或 X245 拒绝 canonical/合法控件，或仪器化计数不符合 100/50/50，则相应预测证伪并原样记录。",
+  "planned_runs": [
+    {
+      "run_id": "x245_x207_raw_torch",
+      "solver_steps": 50,
+      "remote_jobs": 0
+    },
+    {
+      "run_id": "x245_x207_raw_smallk",
+      "solver_steps": 50,
+      "remote_jobs": 0
+    },
+    {
+      "run_id": "x245_provenance_torch",
+      "solver_steps": 50,
+      "remote_jobs": 0
+    },
+    {
+      "run_id": "x245_provenance_smallk",
+      "solver_steps": 50,
+      "remote_jobs": 0
+    },
+    {
+      "run_id": "x245_mutation_campaign",
+      "solver_steps": 0,
+      "remote_jobs": 0
+    }
+  ],
+  "created_at": "2026-12-30T20:11:55.286037+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-30T20:17:26.994710+00:00",
+      "observed": {
+        "numerical_max_rel": 0.0,
+        "actual_backend": "smallk+torch",
+        "dispatch_attempts": 100,
+        "native_launch_calls": 50,
+        "fallback_dispatches": 50,
+        "x207_false_accepts": 12,
+        "x245_rejections": 12,
+        "legal_controls_accepted": 6,
+        "falsified": [
+          "pure_smallk_route_claim"
+        ]
+      },
+      "note": "All predeclared counts reproduced. X207 numerical equivalence retained, but the pure-smallk routing claim is falsified; actual route is mixed."
+    }
+  ]
+}
