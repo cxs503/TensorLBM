@@ -120,6 +120,9 @@ agent_memory_context_update.md
 *.gz
 *.zst
 *.7z
+*.stl
+*.pkl
+*.pickle
 
 # Regenerable solver state and field snapshot directories
 checkpoint/

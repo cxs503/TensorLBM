@@ -1,0 +1,49 @@
+{
+  "all_pass": true,
+  "counts": {
+    "allowlist_drift": 0,
+    "allowlist_entries": 556,
+    "allowlist_stale": 0,
+    "heavy_tracked": 556,
+    "new_heavy_tracked": 0,
+    "oversize_tracked": 0,
+    "total_findings": 0,
+    "tracked_entries": 24443
+  },
+  "findings": [],
+  "policy": {
+    "allowlist_entries": 556,
+    "heavy_suffixes": [
+      ".bin",
+      ".dat",
+      ".h5",
+      ".hdf5",
+      ".npy",
+      ".npz",
+      ".tar",
+      ".tgz",
+      ".zip",
+      ".gz",
+      ".zst",
+      ".7z",
+      ".stl",
+      ".pkl",
+      ".pickle",
+      ".pt",
+      ".pth"
+    ],
+    "max_bytes": 20971520,
+    "snapshot_dir_names": [
+      "checkpoint",
+      "checkpoints",
+      "field_snapshots",
+      "restart",
+      "restarts",
+      "snapshots",
+      "state_dumps",
+      "state_snapshots"
+    ]
+  },
+  "schema_version": 1,
+  "task_key": "theme-siteadapt-1230-0947-98"
+}
