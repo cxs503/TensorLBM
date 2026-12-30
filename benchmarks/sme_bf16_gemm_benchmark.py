@@ -57,17 +57,57 @@ def _relative_max_error(got: torch.Tensor, ref: torch.Tensor) -> float:
     )
 
 
-def _measure(fn, repeats: int, warmup: int) -> dict[str, object]:
+def _measure(
+    fn,
+    repeats: int,
+    warmup: int,
+    *,
+    out: torch.Tensor | None = None,
+    reference: torch.Tensor | None = None,
+    tolerance: float | None = None,
+    route: str = "route",
+) -> dict[str, object]:
+    """Time a route and witness every output write outside the timed region.
+
+    A route that stops writing ``out`` after the initial parity probe otherwise
+    retains a stale correct result and still reports positive GFLOP/s.  Poisoning
+    the output before each call makes a missing write observable; the poison and
+    validation are deliberately outside the timed interval.
+    """
+    witness = out is not None
+    if witness != (reference is not None) or witness != (tolerance is not None):
+        raise ValueError("out, reference, and tolerance must be supplied together")
+
+    def check_output(phase: str) -> None:
+        if not witness:
+            return
+        assert out is not None and reference is not None and tolerance is not None
+        if not bool(torch.isfinite(out).all()):
+            raise AssertionError(f"{route} produced non-finite output during {phase}")
+        rel = _relative_max_error(out, reference)
+        if rel > tolerance:
+            raise AssertionError(
+                f"{route} output parity failed during {phase}: {rel} > {tolerance}"
+            )
+
     for _ in range(warmup):
+        if witness:
+            assert out is not None
+            out.fill_(float("nan"))
         if fn() is False:
             raise AssertionError("route became unavailable during warmup")
+        check_output("warmup")
     samples: list[float] = []
     for _ in range(repeats):
+        if witness:
+            assert out is not None
+            out.fill_(float("nan"))
         t0 = time.perf_counter()
         available = fn()
         samples.append(time.perf_counter() - t0)
         if available is False:
             raise AssertionError("route became unavailable during timing")
+        check_output("timing")
     return {
         "median_s": statistics.median(samples),
         "min_s": min(samples),
@@ -296,7 +336,15 @@ def run_micro(
                         raise AssertionError(f"SME microbenchmark parity failed for {(M, K, N)}")
                 if route_name in ("torch_fp32", "system_blas") and rel > 1e-4:
                     raise AssertionError(f"FP32 route failed for {(M, K, N)}: {rel}")
-                timing = _measure(fn, repeats, warmup)
+                timing = _measure(
+                    fn,
+                    repeats,
+                    warmup,
+                    out=actual,
+                    reference=reference,
+                    tolerance=1e-2 if route_name in ("sme_bf16", "torch_bf16") else 1e-4,
+                    route=route_name,
+                )
                 median = float(timing["median_s"])
                 row.update(
                     {

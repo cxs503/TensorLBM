@@ -1,0 +1,317 @@
+{
+ "kind": "pre-fix-no-write-probe",
+ "source_commit": "aeba3976a918c251bd9131f4de6e3d11d42dd183",
+ "rows": [
+  {
+   "benchmark": "fp64",
+   "route": "portable",
+   "position": "after_probe",
+   "raised": false,
+   "error": null,
+   "calls": 3,
+   "writes": 1,
+   "timing": {
+    "median_s": 1.0728836059570312e-06,
+    "min_s": 1.0728836059570312e-06,
+    "max_s": 1.0728836059570312e-06,
+    "samples_s": [
+     1.0728836059570312e-06
+    ]
+   }
+  },
+  {
+   "benchmark": "fp64",
+   "route": "portable",
+   "position": "warmup",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 0,
+   "timing": {
+    "median_s": 1.0021030902862549e-06,
+    "min_s": 1.0021030902862549e-06,
+    "max_s": 1.0021030902862549e-06,
+    "samples_s": [
+     1.0021030902862549e-06
+    ]
+   }
+  },
+  {
+   "benchmark": "fp64",
+   "route": "portable",
+   "position": "timed",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 1,
+   "timing": {
+    "median_s": 1.4007091522216797e-06,
+    "min_s": 1.4007091522216797e-06,
+    "max_s": 1.4007091522216797e-06,
+    "samples_s": [
+     1.4007091522216797e-06
+    ]
+   }
+  },
+  {
+   "benchmark": "fp64",
+   "route": "torch",
+   "position": "after_probe",
+   "raised": false,
+   "error": null,
+   "calls": 3,
+   "writes": 1,
+   "timing": {
+    "median_s": 8.530914783477783e-07,
+    "min_s": 8.530914783477783e-07,
+    "max_s": 8.530914783477783e-07,
+    "samples_s": [
+     8.530914783477783e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "fp64",
+   "route": "torch",
+   "position": "warmup",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 0,
+   "timing": {
+    "median_s": 7.003545761108398e-07,
+    "min_s": 7.003545761108398e-07,
+    "max_s": 7.003545761108398e-07,
+    "samples_s": [
+     7.003545761108398e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "fp64",
+   "route": "torch",
+   "position": "timed",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 1,
+   "timing": {
+    "median_s": 9.499490261077881e-07,
+    "min_s": 9.499490261077881e-07,
+    "max_s": 9.499490261077881e-07,
+    "samples_s": [
+     9.499490261077881e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "fp64",
+   "route": "sme",
+   "position": "after_probe",
+   "raised": false,
+   "error": null,
+   "calls": 3,
+   "writes": 1,
+   "timing": {
+    "median_s": 6.51925802230835e-07,
+    "min_s": 6.51925802230835e-07,
+    "max_s": 6.51925802230835e-07,
+    "samples_s": [
+     6.51925802230835e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "fp64",
+   "route": "sme",
+   "position": "warmup",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 0,
+   "timing": {
+    "median_s": 6.51925802230835e-07,
+    "min_s": 6.51925802230835e-07,
+    "max_s": 6.51925802230835e-07,
+    "samples_s": [
+     6.51925802230835e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "fp64",
+   "route": "sme",
+   "position": "timed",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 1,
+   "timing": {
+    "median_s": 7.599592208862305e-07,
+    "min_s": 7.599592208862305e-07,
+    "max_s": 7.599592208862305e-07,
+    "samples_s": [
+     7.599592208862305e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "portable",
+   "position": "after_probe",
+   "raised": false,
+   "error": null,
+   "calls": 3,
+   "writes": 1,
+   "timing": {
+    "median_s": 9.611248970031738e-07,
+    "min_s": 9.611248970031738e-07,
+    "max_s": 9.611248970031738e-07,
+    "samples_s": [
+     9.611248970031738e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "portable",
+   "position": "warmup",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 0,
+   "timing": {
+    "median_s": 8.009374141693115e-07,
+    "min_s": 8.009374141693115e-07,
+    "max_s": 8.009374141693115e-07,
+    "samples_s": [
+     8.009374141693115e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "portable",
+   "position": "timed",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 1,
+   "timing": {
+    "median_s": 1.1026859283447266e-06,
+    "min_s": 1.1026859283447266e-06,
+    "max_s": 1.1026859283447266e-06,
+    "samples_s": [
+     1.1026859283447266e-06
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch",
+   "position": "after_probe",
+   "raised": false,
+   "error": null,
+   "calls": 3,
+   "writes": 1,
+   "timing": {
+    "median_s": 7.487833499908447e-07,
+    "min_s": 7.487833499908447e-07,
+    "max_s": 7.487833499908447e-07,
+    "samples_s": [
+     7.487833499908447e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch",
+   "position": "warmup",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 0,
+   "timing": {
+    "median_s": 5.699694156646729e-07,
+    "min_s": 5.699694156646729e-07,
+    "max_s": 5.699694156646729e-07,
+    "samples_s": [
+     5.699694156646729e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch",
+   "position": "timed",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 1,
+   "timing": {
+    "median_s": 8.23289155960083e-07,
+    "min_s": 8.23289155960083e-07,
+    "max_s": 8.23289155960083e-07,
+    "samples_s": [
+     8.23289155960083e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "sme",
+   "position": "after_probe",
+   "raised": false,
+   "error": null,
+   "calls": 3,
+   "writes": 1,
+   "timing": {
+    "median_s": 6.593763828277588e-07,
+    "min_s": 6.593763828277588e-07,
+    "max_s": 6.593763828277588e-07,
+    "samples_s": [
+     6.593763828277588e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "sme",
+   "position": "warmup",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 0,
+   "timing": {
+    "median_s": 6.295740604400635e-07,
+    "min_s": 6.295740604400635e-07,
+    "max_s": 6.295740604400635e-07,
+    "samples_s": [
+     6.295740604400635e-07
+    ]
+   }
+  },
+  {
+   "benchmark": "bf16",
+   "route": "sme",
+   "position": "timed",
+   "raised": false,
+   "error": null,
+   "calls": 2,
+   "writes": 1,
+   "timing": {
+    "median_s": 8.195638656616211e-07,
+    "min_s": 8.195638656616211e-07,
+    "max_s": 8.195638656616211e-07,
+    "samples_s": [
+     8.195638656616211e-07
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "cases": 18,
+  "false_accepts": 18,
+  "raised": 0
+ }
+}

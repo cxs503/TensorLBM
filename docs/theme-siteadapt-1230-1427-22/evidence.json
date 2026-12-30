@@ -1,0 +1,279 @@
+{
+ "schema_version": "tensorlbm.siteadapt.sme-output-witness.v1",
+ "kind": "sme_output_witness",
+ "source_commit": "bd1fc369fe53f46d15aca0d8d57002ace55cd5f6",
+ "failures": [
+  {
+   "benchmark": "fp64",
+   "route": "portable",
+   "position": "after_probe",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: portable produced non-finite output during warmup",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "fp64",
+   "route": "portable",
+   "position": "warmup",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: portable produced non-finite output during warmup",
+   "calls": 1,
+   "writes": 0,
+   "timing": null
+  },
+  {
+   "benchmark": "fp64",
+   "route": "portable",
+   "position": "timed",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: portable produced non-finite output during timing",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "fp64",
+   "route": "torch",
+   "position": "after_probe",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch produced non-finite output during warmup",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "fp64",
+   "route": "torch",
+   "position": "warmup",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch produced non-finite output during warmup",
+   "calls": 1,
+   "writes": 0,
+   "timing": null
+  },
+  {
+   "benchmark": "fp64",
+   "route": "torch",
+   "position": "timed",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch produced non-finite output during timing",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "fp64",
+   "route": "sme",
+   "position": "after_probe",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: sme produced non-finite output during warmup",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "fp64",
+   "route": "sme",
+   "position": "warmup",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: sme produced non-finite output during warmup",
+   "calls": 1,
+   "writes": 0,
+   "timing": null
+  },
+  {
+   "benchmark": "fp64",
+   "route": "sme",
+   "position": "timed",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: sme produced non-finite output during timing",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "sme",
+   "position": "after_probe",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: sme produced non-finite output during warmup",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "sme",
+   "position": "warmup",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: sme produced non-finite output during warmup",
+   "calls": 1,
+   "writes": 0,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "sme",
+   "position": "timed",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: sme produced non-finite output during timing",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch_fp32",
+   "position": "after_probe",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch_fp32 produced non-finite output during warmup",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch_fp32",
+   "position": "warmup",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch_fp32 produced non-finite output during warmup",
+   "calls": 1,
+   "writes": 0,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch_fp32",
+   "position": "timed",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch_fp32 produced non-finite output during timing",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch_bf16",
+   "position": "after_probe",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch_bf16 produced non-finite output during warmup",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch_bf16",
+   "position": "warmup",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch_bf16 produced non-finite output during warmup",
+   "calls": 1,
+   "writes": 0,
+   "timing": null
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch_bf16",
+   "position": "timed",
+   "raised": true,
+   "rejected": true,
+   "error": "AssertionError: torch_bf16 produced non-finite output during timing",
+   "calls": 2,
+   "writes": 1,
+   "timing": null
+  }
+ ],
+ "legal_controls": [
+  {
+   "benchmark": "fp64",
+   "route": "portable",
+   "passed": true,
+   "calls": 4,
+   "sample_count": 3
+  },
+  {
+   "benchmark": "fp64",
+   "route": "torch",
+   "passed": true,
+   "calls": 4,
+   "sample_count": 3
+  },
+  {
+   "benchmark": "fp64",
+   "route": "sme",
+   "passed": true,
+   "calls": 4,
+   "sample_count": 3
+  },
+  {
+   "benchmark": "bf16",
+   "route": "sme",
+   "passed": true,
+   "calls": 4,
+   "sample_count": 3
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch_fp32",
+   "passed": true,
+   "calls": 4,
+   "sample_count": 3
+  },
+  {
+   "benchmark": "bf16",
+   "route": "torch_bf16",
+   "passed": true,
+   "calls": 4,
+   "sample_count": 3
+  }
+ ],
+ "canonical_smoke": {
+  "fp64": {
+   "row_count": 12,
+   "available_count": 9,
+   "max_relative_error": 2.3025914980950304e-17,
+   "tolerance": 1e-12,
+   "passed": true
+  },
+  "bf16": {
+   "row_count": 12,
+   "available_count": 9,
+   "max_relative_error": 1.6722333384677768e-06,
+   "tolerance_by_route": {
+    "sme_bf16": 0.01,
+    "torch_bf16": 0.01,
+    "other": 0.0001
+   },
+   "passed": true
+  }
+ },
+ "summary": {
+  "failure_cases": 18,
+  "failure_rejected": 18,
+  "failure_false_accepts": 0,
+  "legal_controls": 6,
+  "legal_passed": 6,
+  "canonical_benchmarks": 2,
+  "canonical_passed": 2,
+  "status": "PASS"
+ }
+}
