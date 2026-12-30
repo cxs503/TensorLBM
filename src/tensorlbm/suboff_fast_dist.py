@@ -350,12 +350,12 @@ def _worker(
             t0 = time.perf_counter()
             F = cur
             f2, rhoJ, K = F[:19], F[19:23], F[23:29]
-            torch.mm(ker.P, f2, out=rhoJ)
+            gs._mm_out(ker.P, f2, rhoJ)
             rho, J = rhoJ[0], rhoJ[1:4]
             for i, (a, b) in enumerate(gs.K_PAIRS):
                 torch.mul(J[a], J[b], out=K[i])
                 K[i].div_(rho)
-            fp = torch.mm(ker.M, F, out=fpost.view(19, -1)).view(19, nzl, ny, nx)
+            fp = gs._mm_out(ker.M, F, fpost.view(19, -1)).view(19, nzl, ny, nx)
             if not plan.empty:
                 gs.soft_mix_into(fp, f2.view(19, nzl, ny, nx), plan)
             # intra-node halo send (shared memory)
@@ -935,12 +935,12 @@ def _fullnode_rank(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
             """Collision (moments + K + post-collision GEMM) on a column range of the slab."""
             F = cur
             f2c, rJc, Kc = F[:19][:, cols], F[19:23][:, cols], F[23:29][:, cols]
-            torch.mm(ker.P, f2c, out=rJc)
+            gs._mm_out(ker.P, f2c, rJc)
             rho_c, Jc = rJc[0], rJc[1:4]
             for i, (a, b) in enumerate(gs.K_PAIRS):
                 torch.mul(Jc[a], Jc[b], out=Kc[i])
                 Kc[i].div_(rho_c)
-            torch.mm(ker.M, F[:, cols], out=fpost_v[:, cols])
+            gs._mm_out(ker.M, F[:, cols], fpost_v[:, cols])
 
         def build_ops(sends: list, want_recv: bool) -> dict:
             """P2P ops grouped by gloo group.
