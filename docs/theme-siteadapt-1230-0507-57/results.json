@@ -1,0 +1,4412 @@
+{
+  "controls": {
+    "clean": {
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "wheel_match",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "PASS",
+        "returncode": 0,
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "strict": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "runtime_inventory",
+            "status": "PASS"
+          }
+        ],
+        "overall": "PASS",
+        "returncode": 0,
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.809264428913593,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:22:57Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.2431383281946182,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.022700779139995575,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.001262422651052475,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0023871921002864838,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.269544828683138,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:22:55.893295+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:22:52.623754+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:22:52Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 6,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "runtime_inventory",
+            "status": "PASS"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1607,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "PASS",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+    },
+    "source_shadow": {
+      "original": {
+        "checks": [
+          {
+            "errors": [
+              "PYTHONPATH contains a shadowing package directory",
+              "sys.path contains a shadowing package directory"
+            ],
+            "name": "environment",
+            "status": "FAIL"
+          },
+          {
+            "errors": [
+              "module origin is outside the expected installation root",
+              "module origin failed containment",
+              "distribution root failed containment",
+              "module is not listed by the distribution"
+            ],
+            "name": "tensorlbm",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "wheel_match",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 4,
+          "total": 6
+        }
+      },
+      "strict": {
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "runtime_inventory",
+            "status": "PASS"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [
+                "PYTHONPATH contains a shadowing package directory",
+                "sys.path contains a shadowing package directory"
+              ],
+              "name": "environment",
+              "status": "FAIL"
+            },
+            {
+              "errors": [
+                "module origin is outside the expected installation root",
+                "module origin failed containment",
+                "distribution root failed containment",
+                "module is not listed by the distribution"
+              ],
+              "name": "tensorlbm",
+              "status": "FAIL"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 5.00050463154912,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 1,
+            "sys_path_shadow_count": 2,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:23:10Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": "2e37b5feca206d82e1751d3c4a2d0ecac4710893af164c953322947d2b2f4b69",
+              "direct_url_present": true,
+              "distribution_file_count": 3149,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": false,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": false,
+              "origin_class": "source_checkout",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": false,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.279898289591074,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.02252170816063881,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0012898631393909454,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.00241813063621521,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.3061907291412354,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:23:08.428740+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:23:05.122558+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:23:05Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 2,
+            "overall": "FAIL",
+            "passed": 4,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "runtime_inventory",
+            "status": "PASS"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1607,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "PASS",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      }
+    }
+  },
+  "mutations": [
+    {
+      "description": "add an unlisted Python module to the installed package",
+      "id": "extra_python_module",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "wheel_match",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "PASS",
+        "returncode": 0,
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "original_false_accept": true,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "extra runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.933419179171324,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:23:24Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.3151426315307617,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.022154320031404495,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0012812800705432892,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0023282580077648163,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.3409621380269527,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:23:22.462841+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:23:19.121881+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:23:19Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 6,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "extra runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "extra runtime paths"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 1,
+          "extra_runtime_paths": [
+            "tensorlbm/_inventory_extra.py"
+          ],
+          "installed_runtime_files": 1608,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+    },
+    {
+      "description": "add unlisted package data to the installed package",
+      "id": "extra_package_data",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "wheel_match",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "PASS",
+        "returncode": 0,
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "original_false_accept": true,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "extra runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 6.255410518497229,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:23:24Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 4.513842727988958,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.02372138202190399,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0013594329357147217,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.002628479152917862,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 4.541604068130255,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:23:23.087787+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:23:18.546176+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:23:18Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 6,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "extra runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "extra runtime paths"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 1,
+          "extra_runtime_paths": [
+            "tensorlbm/_inventory_extra.json"
+          ],
+          "installed_runtime_files": 1608,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+    },
+    {
+      "description": "add unlisted legacy bytecode outside __pycache__",
+      "id": "extra_legacy_pyc",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "wheel_match",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "PASS",
+        "returncode": 0,
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "original_false_accept": true,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "extra runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 5.748186871409416,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:23:37Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 4.078622721135616,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.021733008325099945,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0014492794871330261,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0033655203878879547,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 4.105330169200897,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:23:36.269749+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:23:32.164420+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:23:32Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 6,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "extra runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "extra runtime paths"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 1,
+          "extra_runtime_paths": [
+            "tensorlbm/_inventory_extra.pyc"
+          ],
+          "installed_runtime_files": 1608,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+    },
+    {
+      "description": "replace an expected runtime file with a same-content symlink",
+      "id": "expected_file_symlink",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "wheel_match",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "PASS",
+        "returncode": 0,
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "original_false_accept": true,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "installed symlink files",
+              "expected symlink paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.916179448366165,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:23:39Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.3123083412647247,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.020773880183696747,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0012592002749443054,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0023230910301208496,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.336730230599642,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:23:37.511445+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:23:34.174725+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:23:34Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 6,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "installed symlink files",
+              "expected symlink paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "installed symlink files",
+            "expected symlink paths"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 1,
+          "expected_symlink_paths": [
+            "tensorlbm/ice_properties.json"
+          ],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1606,
+          "installed_special_files": [],
+          "installed_symlink_files": [
+            "tensorlbm/ice_properties.json"
+          ],
+          "matched_runtime_files": 1606,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+    },
+    {
+      "description": "remove a runtime file listed by the wheel",
+      "id": "missing_runtime_file",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "installed runtime files are missing from the candidate wheel"
+            ],
+            "name": "wheel_match",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 5,
+          "total": 6
+        }
+      },
+      "original_false_accept": false,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "missing runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [
+                "installed runtime files are missing from the candidate wheel"
+              ],
+              "name": "wheel_match",
+              "status": "FAIL"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.8761335499584675,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:23:51Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.2963209487497807,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.023144450038671494,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0012941397726535797,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0023869387805461884,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.3232103995978832,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:23:50.133620+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:23:46.810416+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:23:46Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 1,
+            "overall": "FAIL",
+            "passed": 5,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1606,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 1,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "missing runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "missing runtime paths"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1606,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1606,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 1,
+          "missing_runtime_paths": [
+            "tensorlbm/ice_properties.json"
+          ],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+    },
+    {
+      "description": "change a runtime file listed by the wheel",
+      "id": "modified_runtime_file",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "installed runtime files differ from the candidate wheel"
+            ],
+            "name": "wheel_match",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 5,
+          "total": 6
+        }
+      },
+      "original_false_accept": false,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "mismatched runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [
+                "installed runtime files differ from the candidate wheel"
+              ],
+              "name": "wheel_match",
+              "status": "FAIL"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.852535206824541,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:23:51Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.285887658596039,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.022672418504953384,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0012713819742202759,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.002346683293581009,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.3122384883463383,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:23:50.365542+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:23:47.053310+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:23:47Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 1,
+            "overall": "FAIL",
+            "passed": 5,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1606,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 1,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "mismatched runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "mismatched runtime paths"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1607,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1606,
+          "mismatched_runtime_files": 1,
+          "mismatched_runtime_paths": [
+            "tensorlbm/ice_properties.json"
+          ],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+    },
+    {
+      "description": "add a wheel member containing a parent-directory traversal",
+      "id": "wheel_path_traversal",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "installed runtime files are missing from the candidate wheel"
+            ],
+            "name": "wheel_match",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 5,
+          "total": 6
+        }
+      },
+      "original_false_accept": false,
+      "severity": "critical",
+      "strict": {
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "unsafe wheel members"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [
+                "installed runtime files are missing from the candidate wheel"
+              ],
+              "name": "wheel_match",
+              "status": "FAIL"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.976568978279829,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1613,
+            "wheel_sha256": "42cb7dfa6fd6867e476fcd796f49bc14f35a077df88c3f8e50de063eabc39df3"
+          },
+          "finished_at": "2026-12-30T05:24:05Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.3305063880980015,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.02360539883375168,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0013317093253135681,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.002519790083169937,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.3580473996698856,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:24:04.379105+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:24:01.021067+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:24:01Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 1,
+            "overall": "FAIL",
+            "passed": 5,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1613,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 1,
+            "runtime_file_count": 1608,
+            "sha256": "42cb7dfa6fd6867e476fcd796f49bc14f35a077df88c3f8e50de063eabc39df3"
+          }
+        },
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "unsafe wheel members"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "42cb7dfa6fd6867e476fcd796f49bc14f35a077df88c3f8e50de063eabc39df3"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "unsafe wheel members"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1607,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [
+            "tensorlbm/../../inventory_escape.py"
+          ],
+          "wheel_sha256": "42cb7dfa6fd6867e476fcd796f49bc14f35a077df88c3f8e50de063eabc39df3",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "42cb7dfa6fd6867e476fcd796f49bc14f35a077df88c3f8e50de063eabc39df3"
+    },
+    {
+      "description": "duplicate a runtime member in the wheel central directory",
+      "id": "duplicate_wheel_member",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "wheel_match",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "PASS",
+        "returncode": 0,
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "original_false_accept": true,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "duplicate wheel members"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.907136149704456,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1613,
+            "wheel_sha256": "efc468f8404633be727e2f859115b7eb11a1ebc6d2a594e56e6d0cb627d679ab"
+          },
+          "finished_at": "2026-12-30T05:24:07Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.28474210947752,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.022420451045036316,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0012768693268299103,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.00237153097987175,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.310875501483679,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:24:05.650562+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:24:02.339697+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:24:02Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 6,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1613,
+            "matched_runtime_files": 1608,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1608,
+            "sha256": "efc468f8404633be727e2f859115b7eb11a1ebc6d2a594e56e6d0cb627d679ab"
+          }
+        },
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "duplicate wheel members"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "efc468f8404633be727e2f859115b7eb11a1ebc6d2a594e56e6d0cb627d679ab"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [
+            "tensorlbm/ice_properties.json"
+          ],
+          "errors": [
+            "duplicate wheel members"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1607,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "efc468f8404633be727e2f859115b7eb11a1ebc6d2a594e56e6d0cb627d679ab",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "efc468f8404633be727e2f859115b7eb11a1ebc6d2a594e56e6d0cb627d679ab"
+    },
+    {
+      "description": "add a symlink member to the wheel runtime tree",
+      "id": "wheel_symlink_member",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "installed runtime files are missing from the candidate wheel"
+            ],
+            "name": "wheel_match",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 5,
+          "total": 6
+        }
+      },
+      "original_false_accept": false,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "wheel symlink members",
+              "missing runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [
+                "installed runtime files are missing from the candidate wheel"
+              ],
+              "name": "wheel_match",
+              "status": "FAIL"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.947635039687157,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1613,
+            "wheel_sha256": "9f19f2da5228e49bc00539efe65308c72627e2e68e0c7e2374bc551ed38b5e69"
+          },
+          "finished_at": "2026-12-30T05:24:20Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.3544743917882442,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.022409722208976746,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0012571513652801514,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.002376072108745575,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.380571410059929,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:24:18.667155+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:24:15.286591+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:24:15Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 1,
+            "overall": "FAIL",
+            "passed": 5,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1613,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 1,
+            "runtime_file_count": 1608,
+            "sha256": "9f19f2da5228e49bc00539efe65308c72627e2e68e0c7e2374bc551ed38b5e69"
+          }
+        },
+        "checks": [
+          {
+            "errors": [
+              "companion provenance gate did not pass"
+            ],
+            "name": "base_gate",
+            "status": "FAIL"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "wheel symlink members",
+              "missing runtime paths"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "9f19f2da5228e49bc00539efe65308c72627e2e68e0c7e2374bc551ed38b5e69"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "wheel symlink members",
+            "missing runtime paths"
+          ],
+          "expected_runtime_files": 1608,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1607,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 1,
+          "missing_runtime_paths": [
+            "tensorlbm/_inventory_link.py"
+          ],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "9f19f2da5228e49bc00539efe65308c72627e2e68e0c7e2374bc551ed38b5e69",
+          "wheel_symlink_members": [
+            "tensorlbm/_inventory_link.py"
+          ]
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 2,
+          "overall": "FAIL",
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "9f19f2da5228e49bc00539efe65308c72627e2e68e0c7e2374bc551ed38b5e69"
+    },
+    {
+      "description": "add an unlisted symlink directory to the installed package",
+      "id": "extra_symlink_directory",
+      "matches_predeclaration": true,
+      "original": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "environment",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "tensorlbm",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "torch",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "numpy",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "wheel_match",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "smoke",
+            "status": "PASS"
+          }
+        ],
+        "overall": "PASS",
+        "returncode": 0,
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "original_false_accept": true,
+      "severity": "high",
+      "strict": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "installed symlink files"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "overall": "FAIL",
+        "returncode": 1,
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "strict_rejected": true,
+      "strict_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 4.937901392579079,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1612,
+            "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          },
+          "finished_at": "2026-12-30T05:24:20Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1612,
+              "distribution_root_class": "custom_target",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "custom_target",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 3.3504971601068974,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.022455159574747086,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0012221969664096832,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.00235849991440773,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 3.3765942975878716,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T05:24:18.667151+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T05:24:15.290577+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T05:24:15Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 6,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1612,
+            "matched_runtime_files": 1607,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1607,
+            "sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+          }
+        },
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [
+              "installed symlink files"
+            ],
+            "name": "runtime_inventory",
+            "status": "FAIL"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [
+            "installed symlink files"
+          ],
+          "expected_runtime_files": 1607,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1607,
+          "installed_special_files": [],
+          "installed_symlink_files": [
+            "tensorlbm/_inventory_extra_link"
+          ],
+          "matched_runtime_files": 1607,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "FAIL",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 1,
+          "overall": "FAIL",
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "wheel_sha256": "f3348d175abb65fb5e36d79e8c63cee7ceceff89d4da7bdcd1321bd8812d3fbf"
+    }
+  ],
+  "schema_version": "1.0",
+  "subject": {
+    "commit": "c0a623028e2b63bcfd6d437dffa6893a45d29f12",
+    "files": {
+      "benchmarks/theme-siteadapt-1230-0507-57_wheel_inventory_audit.py": "b9e271dee1b11719b347434b11805f14c4a11f2de71cd064c847fccdf7392306",
+      "tools/theme-siteadapt-1230-0334-25_wheel_isolation_gate.py": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+      "tools/theme-siteadapt-1230-0507-57_wheel_inventory_gate.py": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+      "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0"
+    },
+    "git_available": true
+  },
+  "suite": "tensorlbm-wheel-runtime-inventory-audit",
+  "summary": {
+    "clean_original_overall": "PASS",
+    "clean_strict_overall": "PASS",
+    "declared_false_accept_count": 4,
+    "declared_false_accept_reproduced_count": 4,
+    "declared_false_accepts_reproduced": [
+      "extra_python_module",
+      "extra_package_data",
+      "extra_legacy_pyc",
+      "expected_file_symlink"
+    ],
+    "mutation_count": 10,
+    "predeclaration_match_count": 10,
+    "source_original_overall": "FAIL",
+    "source_strict_overall": "FAIL",
+    "strict_rejected_count": 10
+  }
+}
