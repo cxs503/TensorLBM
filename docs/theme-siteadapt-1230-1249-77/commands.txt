@@ -1,0 +1,16 @@
+Commands and exit codes
+
+1. python3 -m py_compile tools/theme-siteadapt-1230-1249-77_d3q19_wheel_smoke.py
+   rc=0
+2. python3 -m py_compile tests/test_theme-siteadapt-1230-1249-77_d3q19_wheel_smoke.py
+   rc=0
+3. PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme-siteadapt-1230-1249-77_d3q19_wheel_smoke.py --threads 1 --output docs/theme-siteadapt-1230-1249-77/evidence.json
+   rc=0; stdout and output file byte-identical
+4. PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme-siteadapt-1230-1249-77_d3q19_wheel_smoke.py --check docs/theme-siteadapt-1230-1249-77/evidence.json --threads 1
+   rc=0; ok=true; mismatches=[]
+5. Same --check command on a structurally valid output-hash forgery
+   rc=1; ok=false; one output_sha256 mismatch
+6. PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1229_1625_80_wheel_smoke.py tests/test_theme-siteadapt-1230-1249-77_d3q19_wheel_smoke.py
+   rc=0; 65 passed, 1 third-party deprecation warning
+7. site_gate.scan_strict on every added source, test, and evidence file
+   all results []
