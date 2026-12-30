@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "case": "defective",
+      "command": "python3 tools/theme-adapp-1230-1152-52_l120_confirmation_audit.py --check --results docs/theme-adapp-1229-2337-19/theme-adapp-1229-2337-19_results.json",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "pass": true
+    },
+    {
+      "case": "corrected",
+      "command": "python3 tools/theme-adapp-1230-1152-52_l120_confirmation_audit.py --check --results docs/theme-adapp-1230-1152-52/corrected_results.json",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

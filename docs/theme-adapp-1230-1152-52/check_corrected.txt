@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "schema_correct": true,
+    "task_key_correct": true,
+    "finite_numbers": true,
+    "source_hashes_match": true,
+    "record_count": true,
+    "group_count": true,
+    "model_matches": true,
+    "backward_ratio_matches": true,
+    "config_matches": true,
+    "groups_recompute": true,
+    "cross_validation_recompute": true,
+    "selection_rule": true,
+    "recommendation_recompute": true
+  },
+  "passed": 13,
+  "total": 13,
+  "pass": true,
+  "details": {
+    "groups_max_relative_difference": 0.0,
+    "group_mismatches": [],
+    "recommendation_max_relative_difference": 0.0,
+    "recommendation_mismatches": []
+  }
+}

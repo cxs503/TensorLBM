@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "schema_correct": true,
+    "task_key_correct": true,
+    "finite_numbers": true,
+    "source_hashes_match": true,
+    "record_count": true,
+    "group_count": true,
+    "model_matches": true,
+    "backward_ratio_matches": true,
+    "config_matches": true,
+    "groups_recompute": true,
+    "cross_validation_recompute": true,
+    "selection_rule": false,
+    "recommendation_recompute": false
+  },
+  "passed": 11,
+  "total": 13,
+  "pass": false,
+  "details": {
+    "groups_max_relative_difference": 0.0,
+    "group_mismatches": [],
+    "recommendation_max_relative_difference": 0.0,
+    "recommendation_mismatches": [
+      "cap.6.0.cheapest_path",
+      "cap.6.0.cheapest_form",
+      "cap.6.0.ad_step_s",
+      "cap.6.0.measured_per_rank_rss_gib",
+      "cap.6.0.max_feasible_window",
+      "cap.6.0.corrected_rss_at_wmax_gib",
+      "cap.6.0.n_candidates",
+      "cap.8.0.cheapest_path",
+      "cap.8.0.cheapest_form",
+      "cap.8.0.ad_step_s",
+      "cap.8.0.measured_per_rank_rss_gib",
+      "cap.8.0.max_feasible_window",
+      "cap.8.0.corrected_rss_at_wmax_gib",
+      "cap.8.0.n_candidates",
+      "cap.12.0.cheapest_path",
+      "cap.12.0.cheapest_form",
+      "cap.12.0.ad_step_s",
+      "cap.12.0.measured_per_rank_rss_gib",
+      "cap.12.0.max_feasible_window",
+      "cap.12.0.corrected_rss_at_wmax_gib"
+    ]
+  }
+}
