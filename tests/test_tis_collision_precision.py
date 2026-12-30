@@ -3,7 +3,7 @@ import unittest
 
 import torch
 
-from tensorlbm.collision_precision import collide_bgk3d_mixed
+from tensorlbm.collision_precision import _round_four_moments, collide_bgk3d_mixed
 from tensorlbm.d3q19 import C, equilibrium3d
 from tensorlbm.solver3d import collide_bgk3d, stream3d
 
@@ -68,6 +68,40 @@ class MixedCollisionTest(unittest.TestCase):
             )
             f = stream3d(candidate)
         self.assertTrue(torch.isfinite(f).all())
+
+    def test_consensus_reflection_on_identical_ideal(self):
+        original = self.f.reshape(19, -1).double()
+        ideal = collide_bgk3d(
+            original.reshape(19, 1, 1, -1), 0.7
+        ).reshape_as(original)
+        candidate = _round_four_moments(original, ideal, consensus=True)
+        transformed_velocities = []
+        for axis in range(3):
+            reflected = C.clone()
+            reflected[:, axis] *= -1
+            transformed_velocities.append(reflected)
+        transformed_velocities.extend((C[:, [1, 0, 2]], C[:, [2, 1, 0]]))
+        for velocities in transformed_velocities:
+            permutation = (
+                (velocities[:, None, :] == C[None, :, :]).all(dim=-1)
+                .to(torch.int64).argmax(dim=1)
+            )
+            transformed = _round_four_moments(
+                original[permutation], ideal[permutation], consensus=True
+            )
+            self.assertTrue(torch.equal(transformed, candidate[permutation]))
+
+        # A real perturbed, streamed BGK input must retain all four local
+        # guarantees and the same exact output on the public opt-in path.
+        public = collide_bgk3d_mixed(
+            self.f, 0.7, policy="four_moment_consensus", chunk_cells=125
+        )
+        self.assertTrue(torch.equal(public, candidate.reshape_as(self.f)))
+        nearest = ideal.float().reshape_as(self.f)
+        before, after = residual(self.f, nearest).abs(), residual(self.f, public).abs()
+        self.assertTrue((after <= before + 1e-15).all())
+        self.assertTrue(after.sum() < before.sum())
+        self.assertTrue((public >= 0).all())
 
     def test_scope_rejections(self):
         for f in (self.f.double(), self.f.clone().requires_grad_(), -self.f):
