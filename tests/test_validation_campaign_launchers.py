@@ -9,6 +9,7 @@ import pytest
 
 ROOT = Path(__file__).parents[1]
 FLAT_PLATE_LAUNCHERS = Path("benchmarks/flat_plate_wall_model_history/tools")
+CYLINDER_LAUNCHERS = Path("benchmarks/cylinder_drag_geometry_history/tools")
 SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
 
 
@@ -25,8 +26,8 @@ SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
         ("scripts/run_suboff_nested_v13_mass_conservative_l90.sh", "L90"),
         ("scripts/run_suboff_nested_v16_aff8_allocation_probe.sh", "L90"),
         (SPHERE_LAUNCHERS / "run_sphere_v3_equivalent_level.sh", "R9"),
-        ("scripts/run_cylinder_v4_equivalent_level.sh", "R9"),
-        ("scripts/run_cylinder_v4_domain_width.sh", "W30"),
+        (CYLINDER_LAUNCHERS / "run_cylinder_v4_equivalent_level.sh", "R9"),
+        (CYLINDER_LAUNCHERS / "run_cylinder_v4_domain_width.sh", "W30"),
         (FLAT_PLATE_LAUNCHERS / "run_flat_plate_v4_equivalent_level.sh", "L256"),
         (FLAT_PLATE_LAUNCHERS / "run_flat_plate_v5_mass_conservative_level.sh", "L256"),
     ),
@@ -532,7 +533,7 @@ def test_cylinder_domain_launcher_changes_only_lateral_clearance(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_cylinder_v4_domain_width.sh"),
+            str(ROOT / CYLINDER_LAUNCHERS / "run_cylinder_v4_domain_width.sh"),
             "W30",
             "0",
             str(tmp_path),
@@ -579,7 +580,7 @@ def test_cylinder_domain_launcher_can_extend_an_identical_checkpoint(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_cylinder_v4_domain_width.sh"),
+            str(ROOT / CYLINDER_LAUNCHERS / "run_cylinder_v4_domain_width.sh"),
             "W30",
             "0",
             str(result_dir),
@@ -699,7 +700,7 @@ def test_cylinder_launcher_names_natural_kbc_variant_separately(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_cylinder_v4_equivalent_level.sh"),
+            str(ROOT / CYLINDER_LAUNCHERS / "run_cylinder_v4_equivalent_level.sh"),
             "R9",
             "0",
             str(tmp_path),
@@ -733,7 +734,7 @@ def test_cylinder_r18_extends_the_same_scaled_grid_family(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_cylinder_v4_equivalent_level.sh"),
+            str(ROOT / CYLINDER_LAUNCHERS / "run_cylinder_v4_equivalent_level.sh"),
             "R18",
             "0",
             str(tmp_path),
@@ -1440,7 +1441,7 @@ def test_cylinder_r18_assessor_extends_matching_grid_family(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_cylinder_v4_r18_convergence_assess.sh"),
+            str(ROOT / CYLINDER_LAUNCHERS / "run_cylinder_v4_r18_convergence_assess.sh"),
             str(tmp_path),
         ],
         cwd=ROOT,

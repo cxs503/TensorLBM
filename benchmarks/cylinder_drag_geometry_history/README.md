@@ -40,3 +40,13 @@ assessment watcher live in [tools](tools/). The
 [launcher placement ledger](../../docs/architecture/migrations/cylinder-v8-launcher-placement-2026-12-28.json)
 records the original commands and checksums. CUDA and the matching original V7
 and V8 result files are required for a full campaign and assessment.
+
+## V4 grid and domain controls
+
+The [domain-width launcher](tools/run_cylinder_v4_domain_width.sh),
+[equivalent-level launcher](tools/run_cylinder_v4_equivalent_level.sh) and
+[R18 assessment command](tools/run_cylinder_v4_r18_convergence_assess.sh) are
+registered with this campaign. The [placement ledger](../../docs/architecture/migrations/cylinder-v4-launcher-placement-2026-12-30.json)
+records the original revisions and commands. The GPU launches require CUDA.
+The assessment needs the original matching R9, R12, R15 and R18 result JSON
+files, which are absent from the tracked tree.

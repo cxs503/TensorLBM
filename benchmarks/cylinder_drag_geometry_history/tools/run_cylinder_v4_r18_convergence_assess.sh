@@ -15,7 +15,7 @@ if [[ -n $wait_for_pid ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 if [[ -n ${TENSORLBM_PYTHON:-} ]]; then
   python=$TENSORLBM_PYTHON
 elif [[ -x $root/.venv/bin/python ]]; then
@@ -43,5 +43,5 @@ for input in "${inputs[@]}"; do
   }
 done
 output="$result_dir/cylinder-v4-r9-r12-r15-r18-convergence.json"
-exec "$python" examples/cylinder_grid_convergence_assess.py \
+exec "$python" "$root"/examples/cylinder_grid_convergence_assess.py \
   "${inputs[@]}" --output "$output"
