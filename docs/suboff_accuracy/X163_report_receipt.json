@@ -1,0 +1,15 @@
+{
+  "schema": "suboff-accuracy-x163-report-receipt/v1",
+  "lane": "X163",
+  "date": "2026-12-30T08:24:56.944502+00:00",
+  "report_id": 40154,
+  "title": "DONE — X163 finds 2.88x C_T normalization bias in X147; relative equivalence preserved",
+  "mission_id": 36617,
+  "scenario_key": "suboff",
+  "status": "published",
+  "markdown_sha256": "89986c4c0717eeb695ae93e4cdaf16a59a147c2ec3c243a639833db610a1f38a",
+  "markdown_chars": 3487,
+  "figures": 1,
+  "code_commit": "851d26d1050eee954812374b88bad23acab3f56d",
+  "readback": "GET /tensor/reports/40154 matched id, title, mission_id, status, Markdown SHA256, and figure count."
+}

@@ -1,0 +1,16 @@
+{
+  "lane": "X163",
+  "kind": "audit",
+  "target": "X147 stream-mode sensitivity evidence",
+  "hypothesis": "X147 compute_ct omits dynamic pressure and lattice-length-squared, so archived C_T is 2.88 times the canonical C_T at L=40,u_in=0.06,rho0=1; the slice/roll relative difference remains exactly zero because both arms share the same positive scale.",
+  "predicted_sign": "X147_C_T / canonical_C_T > 1",
+  "predicted_magnitude": "ratio = 0.5*rho0*u_in^2*L^2 = 2.88; canonical C_T = 0.6224682714004935 for both arms",
+  "distinguishing_experiment": "Independently recompute C_T from archived raw fx_mean_tail and config using C_T=fx/(0.5*rho0*u_in^2*(S/L^2)*L^2); compare with X147 compute_ct and test invariance of the relative difference under the common scale.",
+  "falsification_condition": "Reject the hypothesis if X147 source already includes q*L^2, if archived fx is already normalized, or if independent canonical recomputation differs from 0.6224682714004935 by more than 1e-12 relative.",
+  "planned_runs": [
+    "local static audit of committed X147 JSON and source",
+    "pytest mutation campaign; no solver or remote run"
+  ],
+  "created_at": "2026-12-30T08:16:37.810203+00:00",
+  "updates": []
+}
