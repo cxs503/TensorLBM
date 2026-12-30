@@ -1,0 +1,18 @@
+{
+  "figure_count": 1,
+  "markdown_chars": 2258,
+  "markdown_sha256": "642305592594c78b9a236a9baf3b3cb6aa157ec6100d5de60623ff65bb029b75",
+  "mission_id": 36917,
+  "ok": true,
+  "payload_figure_count": 1,
+  "payload_markdown_sha256": "642305592594c78b9a236a9baf3b3cb6aa157ec6100d5de60623ff65bb029b75",
+  "post_http_status": 200,
+  "posted_utc": "2026-12-30T17:54:49.237917+00:00",
+  "readback_http_status": 200,
+  "report_id": 40467,
+  "scenario_key": "suboff",
+  "schema": "suboff-x222-report-receipt/v1",
+  "source_commit": "bda1b0d0735cc27adf310e64ebf21369baf4faf0",
+  "status": "published",
+  "title": "DONE — X222 finds 12/12 X218 metadata false accepts; strict gate rejects 80/80"
+}
