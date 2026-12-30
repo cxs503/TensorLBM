@@ -1,0 +1,12 @@
+{
+  "lane": "X227",
+  "kind": "hypothesis",
+  "target": "H5",
+  "hypothesis": "Container micro-example (L<=40) will show C_T(stair) - C_T(smooth) proportional to L^(-p) with p approx 2, and L approx 60 required for <2% error.",
+  "predicted_sign": "positive",
+  "predicted_magnitude": "C_T(stair) > C_T(smooth), error ~ 5-10% at L=20, ~2-5% at L=30, ~1-2% at L=40",
+  "distinguishing_experiment": "Run L=20/30/40 stair vs smooth, fit C_T(L) ~ L^(-p), compare p to H5 prediction (p=1).",
+  "falsification_condition": "p < 1.5 or error at L=40 > 5%",
+  "planned_runs": "x227_stair_estimation.py --l 20/30/40 --steps 1000 --warmup 200",
+  "created_at": "2026-12-30T18:30:00+00:00"
+}

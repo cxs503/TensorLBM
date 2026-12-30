@@ -1,0 +1,30 @@
+{
+  "lane": "X227",
+  "hypothesis": "H5 stair geometry error",
+  "runs": [
+    {
+      "length_lu": 20,
+      "C_T": -249.3529804786046,
+      "converged": true,
+      "elapsed_s": 6.5779173374176025
+    },
+    {
+      "length_lu": 30,
+      "C_T": -187.28578402201333,
+      "converged": true,
+      "elapsed_s": 9.636620044708252
+    },
+    {
+      "length_lu": 40,
+      "C_T": -156.46201706727345,
+      "converged": true,
+      "elapsed_s": 10.938926219940186
+    }
+  ],
+  "fit": {
+    "a": 1874.318952956976,
+    "p": 0.6745798376902479
+  },
+  "L_2pct_estimate": 23455102.1629436,
+  "prereg": "docs/suboff_accuracy/prereg/X227.json"
+}
