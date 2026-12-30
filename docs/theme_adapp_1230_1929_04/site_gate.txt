@@ -1,0 +1,7 @@
+src/tensorlbm/gemm_step.py []
+tools/theme_adapp_1230_1929_04_population_materialization_contract.py []
+tests/test_theme_adapp_1230_1929_04_population_materialization_contract.py []
+docs/theme_adapp_1230_1929_04/baseline.json []
+docs/theme_adapp_1230_1929_04/results.json []
+docs/theme_adapp_1230_1929_04/pytest.txt []
+docs/theme_adapp_1230_1929_04/REPORT.md []

@@ -252,6 +252,10 @@ def _validate_population(f: torch.Tensor) -> None:
     """Reject malformed D3Q19 population tensors before collision or geometry work."""
     if not isinstance(f, torch.Tensor):
         raise TypeError(f"f must be a torch.Tensor, got {type(f).__name__}")
+    if f.layout != torch.strided or f.is_nested:
+        raise ValueError("f must be a dense strided tensor")
+    if f.device.type == "meta":
+        raise ValueError("f must be on a concrete device")
     if f.ndim != 4:
         raise ValueError(f"f must have shape (19, nz, ny, nx); got {tuple(f.shape)}")
     if f.shape[0] != 19:

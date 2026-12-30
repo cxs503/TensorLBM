@@ -1,0 +1,375 @@
+{
+  "baseline_comparison": {
+    "fd_all_within_limit": true,
+    "invalid_all_contract_pass": true,
+    "valid_all_bitwise_match": true,
+    "valid_rows": [
+      {
+        "bitwise_match": true,
+        "case": "float32/split/contiguous"
+      },
+      {
+        "bitwise_match": true,
+        "case": "float32/split/noncontiguous"
+      },
+      {
+        "bitwise_match": true,
+        "case": "float32/packed/contiguous"
+      },
+      {
+        "bitwise_match": true,
+        "case": "float32/packed/noncontiguous"
+      },
+      {
+        "bitwise_match": true,
+        "case": "float64/split/contiguous"
+      },
+      {
+        "bitwise_match": true,
+        "case": "float64/split/noncontiguous"
+      },
+      {
+        "bitwise_match": true,
+        "case": "float64/packed/contiguous"
+      },
+      {
+        "bitwise_match": true,
+        "case": "float64/packed/noncontiguous"
+      }
+    ]
+  },
+  "config": {
+    "dtypes": [
+      "torch.float32",
+      "torch.float64"
+    ],
+    "fd_eps": 1e-06,
+    "fd_limit": 1e-06,
+    "forms": [
+      "split",
+      "packed"
+    ],
+    "layouts": [
+      "contiguous",
+      "noncontiguous"
+    ],
+    "tau": 0.8
+  },
+  "invalid": [
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "device_type": "meta",
+      "error_type": "ValueError",
+      "expected_error": "ValueError",
+      "layout": "torch.strided",
+      "message": "f must be on a concrete device",
+      "message_fragment": "concrete device",
+      "name": "meta"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "device_type": "cpu",
+      "error_type": "ValueError",
+      "expected_error": "ValueError",
+      "layout": "torch.sparse_coo",
+      "message": "f must be a dense strided tensor",
+      "message_fragment": "dense strided",
+      "name": "sparse_coo"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "device_type": "cpu",
+      "error_type": "ValueError",
+      "expected_error": "ValueError",
+      "layout": "torch.sparse_csr",
+      "message": "f must be a dense strided tensor",
+      "message_fragment": "dense strided",
+      "name": "sparse_csr"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "device_type": "cpu",
+      "error_type": "ValueError",
+      "expected_error": "ValueError",
+      "layout": "torch.sparse_bsr",
+      "message": "f must be a dense strided tensor",
+      "message_fragment": "dense strided",
+      "name": "sparse_bsr"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "device_type": "cpu",
+      "error_type": "ValueError",
+      "expected_error": "ValueError",
+      "layout": "torch.jagged",
+      "message": "f must be a dense strided tensor",
+      "message_fragment": "dense strided",
+      "name": "nested_jagged"
+    }
+  ],
+  "kind": "differentiable_gemm_population_materialization_contract",
+  "passed": true,
+  "phase": "current",
+  "schema_version": "tensorlbm.adapp.population_materialization.v1",
+  "summary": {
+    "invalid_accepted": 0,
+    "invalid_contract_pass": 5,
+    "invalid_total": 5,
+    "max_tau_ad_fd_rel_error": 6.051548217649664e-11,
+    "tau_ad_fd_limit": 1e-06,
+    "unavailable_cases": 1,
+    "valid_all_finite": true,
+    "valid_cases": 8
+  },
+  "task_key": "theme-adapp-1230-1929-04",
+  "unavailable_cases": [
+    {
+      "name": "mkldnn",
+      "reason": "MKLDNN tensor construction is unavailable in this build",
+      "status": "not_run"
+    }
+  ],
+  "valid": {
+    "float32/packed/contiguous": {
+      "finite": true,
+      "grad_f": {
+        "dtype": "float32",
+        "sha256": "90c629a7e7c8a376a6bb75e614ef50187b9bd377b6c0f33bb1f6c83f1c82b743",
+        "shape": [
+          19,
+          3,
+          4,
+          5
+        ]
+      },
+      "grad_tau": {
+        "dtype": "float32",
+        "sha256": "7837fe57daf578708a2f5330d270e470959e1d0854a41b674f033d9b883b842f",
+        "shape": []
+      },
+      "output": {
+        "dtype": "float32",
+        "sha256": "8e3d7efbabf8b9902619a572b54d33851978558dc47b32f2ecf78b1fdc632fa1",
+        "shape": [
+          19,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "float32/packed/noncontiguous": {
+      "finite": true,
+      "grad_f": {
+        "dtype": "float32",
+        "sha256": "d9b5fa11dc8e72a2af583aeeace21799e90b89527da946647fc9d8a8885dc124",
+        "shape": [
+          19,
+          3,
+          5,
+          4
+        ]
+      },
+      "grad_tau": {
+        "dtype": "float32",
+        "sha256": "df4588c3d35e470663543d15447367c6f1054af210b2d38eca19593465050cc3",
+        "shape": []
+      },
+      "output": {
+        "dtype": "float32",
+        "sha256": "aa15745898fc9df646c8428eac4b82a1580d996668d4ed8a67d85b29bc6fe84c",
+        "shape": [
+          19,
+          3,
+          5,
+          4
+        ]
+      }
+    },
+    "float32/split/contiguous": {
+      "finite": true,
+      "grad_f": {
+        "dtype": "float32",
+        "sha256": "90c629a7e7c8a376a6bb75e614ef50187b9bd377b6c0f33bb1f6c83f1c82b743",
+        "shape": [
+          19,
+          3,
+          4,
+          5
+        ]
+      },
+      "grad_tau": {
+        "dtype": "float32",
+        "sha256": "7837fe57daf578708a2f5330d270e470959e1d0854a41b674f033d9b883b842f",
+        "shape": []
+      },
+      "output": {
+        "dtype": "float32",
+        "sha256": "a3261e64bfacd8115dcba45bde960c47a522e92941fd5607fefbb2b2dab653ea",
+        "shape": [
+          19,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "float32/split/noncontiguous": {
+      "finite": true,
+      "grad_f": {
+        "dtype": "float32",
+        "sha256": "d9b5fa11dc8e72a2af583aeeace21799e90b89527da946647fc9d8a8885dc124",
+        "shape": [
+          19,
+          3,
+          5,
+          4
+        ]
+      },
+      "grad_tau": {
+        "dtype": "float32",
+        "sha256": "df4588c3d35e470663543d15447367c6f1054af210b2d38eca19593465050cc3",
+        "shape": []
+      },
+      "output": {
+        "dtype": "float32",
+        "sha256": "d4438b9e0a46776ea00cc9b85846842bd570b35b2f382de265b96a703cdf6d37",
+        "shape": [
+          19,
+          3,
+          5,
+          4
+        ]
+      }
+    },
+    "float64/packed/contiguous": {
+      "finite": true,
+      "grad_f": {
+        "dtype": "float64",
+        "sha256": "4faae0e45820e4f2386c9ee4d96e2195236f5b693d265c9483ef301ffad7f470",
+        "shape": [
+          19,
+          3,
+          4,
+          5
+        ]
+      },
+      "grad_tau": {
+        "dtype": "float64",
+        "sha256": "ab58f3d43d8e4116fe72ef8f0120d8fd4b480dc2d3d0a0bc7669efb6fd57097c",
+        "shape": []
+      },
+      "output": {
+        "dtype": "float64",
+        "sha256": "5bcd5d65d9b9815569a0b3c526ee19d0621d9983663de52402e16a56f01e805d",
+        "shape": [
+          19,
+          3,
+          4,
+          5
+        ]
+      },
+      "tau_ad": -4.808644629050651,
+      "tau_ad_fd_rel_error": 2.0190790390827295e-11,
+      "tau_fd": -4.808644629147741
+    },
+    "float64/packed/noncontiguous": {
+      "finite": true,
+      "grad_f": {
+        "dtype": "float64",
+        "sha256": "092b418730683aff44d99f2eca84225c33bfb36c34a485c2b6719e19d5539c83",
+        "shape": [
+          19,
+          3,
+          5,
+          4
+        ]
+      },
+      "grad_tau": {
+        "dtype": "float64",
+        "sha256": "df712cacf1079c74b125f0f3ba96dff650c1973ad1e9b1a21912da046e6a5764",
+        "shape": []
+      },
+      "output": {
+        "dtype": "float64",
+        "sha256": "5f5a87afe1e28e1c92262278a89ed2af7c0b8dd6cb55cb956e01d989484b64d0",
+        "shape": [
+          19,
+          3,
+          5,
+          4
+        ]
+      },
+      "tau_ad": -2.210730560955157,
+      "tau_ad_fd_rel_error": 2.6880414363839927e-11,
+      "tau_fd": -2.210730561014582
+    },
+    "float64/split/contiguous": {
+      "finite": true,
+      "grad_f": {
+        "dtype": "float64",
+        "sha256": "4faae0e45820e4f2386c9ee4d96e2195236f5b693d265c9483ef301ffad7f470",
+        "shape": [
+          19,
+          3,
+          4,
+          5
+        ]
+      },
+      "grad_tau": {
+        "dtype": "float64",
+        "sha256": "ab58f3d43d8e4116fe72ef8f0120d8fd4b480dc2d3d0a0bc7669efb6fd57097c",
+        "shape": []
+      },
+      "output": {
+        "dtype": "float64",
+        "sha256": "e5d74a05c51b87ec557c6820a03d483d894a15ebd9420c403cea744efabfdf13",
+        "shape": [
+          19,
+          3,
+          4,
+          5
+        ]
+      },
+      "tau_ad": -4.808644629050651,
+      "tau_ad_fd_rel_error": 6.051548217649664e-11,
+      "tau_fd": -4.808644629341648
+    },
+    "float64/split/noncontiguous": {
+      "finite": true,
+      "grad_f": {
+        "dtype": "float64",
+        "sha256": "092b418730683aff44d99f2eca84225c33bfb36c34a485c2b6719e19d5539c83",
+        "shape": [
+          19,
+          3,
+          5,
+          4
+        ]
+      },
+      "grad_tau": {
+        "dtype": "float64",
+        "sha256": "edca0f9b91491b5cfbf07acb826fa4b41183c9a6487beda6c9b235ddcf9fe0bb",
+        "shape": []
+      },
+      "output": {
+        "dtype": "float64",
+        "sha256": "36457920c8ba4c9a067a9d4ff25d30c7880abe8af814c9e5a94ae1188f90de8c",
+        "shape": [
+          19,
+          3,
+          5,
+          4
+        ]
+      },
+      "tau_ad": -2.210730560955156,
+      "tau_ad_fd_rel_error": 6.03243471835525e-11,
+      "tau_fd": -2.210730561088517
+    }
+  }
+}
