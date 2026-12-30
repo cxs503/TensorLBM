@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "batch": "SDAA first-physics Couette verification driver placement",
+  "observed_main": "9b385c9efb85513ab0978b035006ff45641059e1",
+  "observed_main_tree": "00dffac08b21e1899239cdc8276cf9bf9778db43",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 91,
+  "tracked_scripts_after": 90,
+  "entries": [
+    {
+      "old_path": "scripts/sdaa_first_case.py",
+      "new_path": "development/verification/sdaa_first_physics/sdaa_first_case.py",
+      "original_path_at_revision": "https://github.com/cxs503/TensorLBM/blob/9b385c9efb85513ab0978b035006ff45641059e1/scripts/sdaa_first_case.py",
+      "git_blob": "63c19a30b3cd7af8f014eaffc5c39007269128ef",
+      "git_mode": "100644",
+      "size_bytes": 8291,
+      "sha256": "b5e3bfd8bd0e1d8fe00e07a5b88ff00de7cc8f3f77385b735214e59fb71f96db",
+      "candidate_sha256": "b5e3bfd8bd0e1d8fe00e07a5b88ff00de7cc8f3f77385b735214e59fb71f96db"
+    }
+  ],
+  "stable_report": {
+    "path": "docs/sdaa_first_physics.md",
+    "git_blob": "3bab62f7b390760ef6c71ead08d1e0b7ddc08457",
+    "git_mode": "100644",
+    "size_bytes": 3981,
+    "sha256": "157ca6e72d1e4ecb9e54f5045589156fdba392728bfcab9163b989f0d4245549"
+  },
+  "unchanged_bindings": [
+    {
+      "path": "src/tensorlbm/d2q9.py",
+      "git_blob": "c1590f13125ed11a05363b1227e30e117c61d9d2",
+      "git_mode": "100644",
+      "size_bytes": 3589,
+      "sha256": "2af96b358cff30d4880dfea9abe4ee6d93fbcd78336274122dfe1f24534b1db9"
+    },
+    {
+      "path": "src/tensorlbm/solver.py",
+      "git_blob": "0f61f57abd3d5f61d08a7d4f2f55920f7dc74f7d",
+      "git_mode": "100644",
+      "size_bytes": 25932,
+      "sha256": "23620eedc3c633b52c83b6901cc35a5d1d39885d6db9c95daa7619ede4cb3369"
+    },
+    {
+      "path": "benchmarks/verified/couette_2d/evidence/sdaa/sdaa_couette_result.json",
+      "git_blob": "59ba779a0eb1fd797c64190af9238d281486b86b",
+      "git_mode": "100644",
+      "size_bytes": 3116,
+      "sha256": "505cbb9c746d2d37f60302c7fa91531fc3eae1dcba60f23b49581386199c8f2a"
+    }
+  ],
+  "compatibility": {
+    "working_directory": "repository root",
+    "historical_entry": "PYTHONPATH=src python scripts/sdaa_first_case.py",
+    "archive_entry": "PYTHONPATH=src python development/verification/sdaa_first_physics/sdaa_first_case.py",
+    "recorded_output_path": "outputs/sdaa/couette_2d/sdaa_couette_result.json",
+    "device_runtime": "SDAA through torch.sdaa and the matching PyTorch runtime",
+    "preflight": "Confirm the archive entry reaches --help with real Python and packaged imports before merging. Device execution and original scientific results are separate checks.",
+    "static_checks": [
+      "Original source is preserved by reusing its Git blob and file mode.",
+      "No checkout path is derived from the script's location.",
+      "The report uses the new command and links to the preserved archive."
+    ],
+    "execution_status": "pending"
+  },
+  "scientific_acceptance": "not_evaluated"
+}
