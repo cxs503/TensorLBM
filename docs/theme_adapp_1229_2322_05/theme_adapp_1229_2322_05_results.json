@@ -1,0 +1,772 @@
+{
+  "schema_version": "tensorlbm.adapp.t13.mrt_cumulant_micro.v1",
+  "kind": "differentiable_d3q19_collision_micro",
+  "created_utc": "2026-12-29T23:30:20.618344+00:00",
+  "git_sha": "24b395fa37eb078a362605ab1b52ab53610d4334",
+  "config": {
+    "grid": 8,
+    "repeats": 5,
+    "warmup": 1,
+    "seed": 20261229,
+    "threads": 1,
+    "dtype": "float64",
+    "tau": 0.9,
+    "rate_values": {
+      "mrt": 1.19,
+      "cumulant": 1.1
+    },
+    "fd_step": 1e-06,
+    "fd_tolerance": 1e-06,
+    "forward_tolerance": 1e-12,
+    "negative_control_tolerance": 1e-10,
+    "max_duration_s": 10.0,
+    "max_regression_ratio": 1.35
+  },
+  "environment": {
+    "machine_class": "other",
+    "device": "cpu",
+    "dtype": "float64",
+    "torch": "2.7.1",
+    "python": "3.11.6"
+  },
+  "summary": {
+    "workload_count": 8,
+    "gemm_workload_count": 4,
+    "duration_s": 1.1320529766380787,
+    "duration_within_budget": true,
+    "all_correctness_passed": true,
+    "max_forward_relative_error": 1.1244299187071152e-16,
+    "max_directional_fd_relative_error": 5.282836782833102e-08,
+    "min_negative_control_relative_difference": 0.0006429693214811229,
+    "all_gates_passed": true
+  },
+  "workloads": [
+    {
+      "workload_id": "eager_mrt_periodic",
+      "implementation": "eager",
+      "collision": "mrt",
+      "geometry": "periodic",
+      "rate_key": "s_e",
+      "cells": 512,
+      "samples_ms": {
+        "forward": [
+          4.47174,
+          4.39844,
+          4.40248,
+          4.39426,
+          4.40532
+        ],
+        "backward": [
+          7.66176,
+          7.58226,
+          7.60445,
+          7.61099,
+          7.56717
+        ],
+        "total": [
+          12.1335,
+          11.9807,
+          12.00693,
+          12.00525,
+          11.97249
+        ]
+      },
+      "control": null,
+      "forward_ms": {
+        "median_ms": 4.40248,
+        "min_ms": 4.39426,
+        "max_ms": 4.47174
+      },
+      "forward_mlups": 0.11629808653304503,
+      "backward_ms": {
+        "median_ms": 7.60445,
+        "min_ms": 7.56717,
+        "max_ms": 7.66176
+      },
+      "backward_mlups": 0.06732899815239762,
+      "total_ms": {
+        "median_ms": 12.00525,
+        "min_ms": 11.97249,
+        "max_ms": 12.1335
+      },
+      "total_mlups": 0.042648008163095316,
+      "backward_forward_ratio": 1.7273105158910433
+    },
+    {
+      "workload_id": "eager_mrt_soft",
+      "implementation": "eager",
+      "collision": "mrt",
+      "geometry": "soft",
+      "rate_key": "s_e",
+      "cells": 512,
+      "samples_ms": {
+        "forward": [
+          4.82704,
+          4.78958,
+          4.76347,
+          4.75639,
+          4.79068
+        ],
+        "backward": [
+          8.33311,
+          8.29997,
+          8.35713,
+          8.28321,
+          8.29535
+        ],
+        "total": [
+          13.16015,
+          13.08955,
+          13.1206,
+          13.0396,
+          13.08603
+        ]
+      },
+      "control": null,
+      "forward_ms": {
+        "median_ms": 4.78958,
+        "min_ms": 4.75639,
+        "max_ms": 4.82704
+      },
+      "forward_mlups": 0.1068987259843243,
+      "backward_ms": {
+        "median_ms": 8.29997,
+        "min_ms": 8.28321,
+        "max_ms": 8.35713
+      },
+      "backward_mlups": 0.06168696995290344,
+      "total_ms": {
+        "median_ms": 13.08955,
+        "min_ms": 13.0396,
+        "max_ms": 13.16015
+      },
+      "total_mlups": 0.03911517202654026,
+      "backward_forward_ratio": 1.7329223021642817
+    },
+    {
+      "workload_id": "eager_cumulant_periodic",
+      "implementation": "eager",
+      "collision": "cumulant",
+      "geometry": "periodic",
+      "rate_key": "omega_even",
+      "cells": 512,
+      "samples_ms": {
+        "forward": [
+          6.16873,
+          6.17855,
+          6.13648,
+          6.13846,
+          6.09749
+        ],
+        "backward": [
+          9.67821,
+          9.78855,
+          9.69799,
+          9.68595,
+          9.65876
+        ],
+        "total": [
+          15.84694,
+          15.9671,
+          15.83447,
+          15.82441,
+          15.75625
+        ]
+      },
+      "control": null,
+      "forward_ms": {
+        "median_ms": 6.13846,
+        "min_ms": 6.09749,
+        "max_ms": 6.17855
+      },
+      "forward_mlups": 0.08340854220765469,
+      "backward_ms": {
+        "median_ms": 9.68595,
+        "min_ms": 9.65876,
+        "max_ms": 9.78855
+      },
+      "backward_mlups": 0.052860070514508126,
+      "total_ms": {
+        "median_ms": 15.83447,
+        "min_ms": 15.75625,
+        "max_ms": 15.9671
+      },
+      "total_mlups": 0.03233452082703116,
+      "backward_forward_ratio": 1.5779120496020174
+    },
+    {
+      "workload_id": "eager_cumulant_soft",
+      "implementation": "eager",
+      "collision": "cumulant",
+      "geometry": "soft",
+      "rate_key": "omega_even",
+      "cells": 512,
+      "samples_ms": {
+        "forward": [
+          6.51421,
+          6.54656,
+          6.78976,
+          6.73097,
+          6.68217
+        ],
+        "backward": [
+          10.4505,
+          10.37725,
+          11.48872,
+          10.47138,
+          10.4364
+        ],
+        "total": [
+          16.96471,
+          16.92381,
+          18.27848,
+          17.20235,
+          17.11857
+        ]
+      },
+      "control": null,
+      "forward_ms": {
+        "median_ms": 6.68217,
+        "min_ms": 6.51421,
+        "max_ms": 6.78976
+      },
+      "forward_mlups": 0.07662181596696882,
+      "backward_ms": {
+        "median_ms": 10.4505,
+        "min_ms": 10.37725,
+        "max_ms": 11.48872
+      },
+      "backward_mlups": 0.04899287115449022,
+      "total_ms": {
+        "median_ms": 17.11857,
+        "min_ms": 16.92381,
+        "max_ms": 18.27848
+      },
+      "total_mlups": 0.029909040299510997,
+      "backward_forward_ratio": 1.5639380620367336
+    },
+    {
+      "workload_id": "gemm_mrt_periodic",
+      "implementation": "gemm",
+      "collision": "mrt",
+      "geometry": "periodic",
+      "rate_key": "s_e",
+      "cells": 512,
+      "samples_ms": {
+        "forward": [
+          5.40134,
+          5.37373,
+          5.41892,
+          5.36126,
+          5.3969
+        ],
+        "backward": [
+          5.27311,
+          5.22997,
+          5.25196,
+          5.25557,
+          5.24268
+        ],
+        "total": [
+          10.67445,
+          10.6037,
+          10.67088,
+          10.61683,
+          10.63958
+        ]
+      },
+      "control": {
+        "control_workload_id": "eager_mrt_periodic",
+        "forward_latency_ratio": 1.2258772328324035,
+        "forward_speedup": 0.8157423706201709,
+        "backward_latency_ratio": 0.6906429787821605,
+        "backward_speedup": 1.4479261075865009,
+        "total_latency_ratio": 0.8862439349451282,
+        "total_speedup": 1.1283575103528523
+      },
+      "forward_ms": {
+        "median_ms": 5.3969,
+        "min_ms": 5.36126,
+        "max_ms": 5.41892
+      },
+      "forward_mlups": 0.09486927680705591,
+      "backward_ms": {
+        "median_ms": 5.25196,
+        "min_ms": 5.22997,
+        "max_ms": 5.27311
+      },
+      "backward_mlups": 0.09748741422249978,
+      "total_ms": {
+        "median_ms": 10.63958,
+        "min_ms": 10.6037,
+        "max_ms": 10.67445
+      },
+      "total_mlups": 0.048122200312418345,
+      "backward_forward_ratio": 0.9731438418351277
+    },
+    {
+      "workload_id": "gemm_mrt_soft",
+      "implementation": "gemm",
+      "collision": "mrt",
+      "geometry": "soft",
+      "rate_key": "s_e",
+      "cells": 512,
+      "samples_ms": {
+        "forward": [
+          6.35971,
+          6.31638,
+          6.2569,
+          6.26038,
+          6.22863
+        ],
+        "backward": [
+          6.2283,
+          6.43949,
+          6.2282,
+          6.41121,
+          6.22591
+        ],
+        "total": [
+          12.58801,
+          12.75587,
+          12.4851,
+          12.67159,
+          12.45454
+        ]
+      },
+      "control": {
+        "control_workload_id": "eager_mrt_soft",
+        "forward_latency_ratio": 1.3070832933159064,
+        "forward_speedup": 0.7650621847236111,
+        "backward_latency_ratio": 0.7504003026516963,
+        "backward_speedup": 1.3326220638055328,
+        "total_latency_ratio": 0.9616839387144708,
+        "total_speedup": 1.0398426756890087
+      },
+      "forward_ms": {
+        "median_ms": 6.26038,
+        "min_ms": 6.22863,
+        "max_ms": 6.35971
+      },
+      "forward_mlups": 0.0817841728457378,
+      "backward_ms": {
+        "median_ms": 6.2283,
+        "min_ms": 6.22591,
+        "max_ms": 6.43949
+      },
+      "backward_mlups": 0.08220541720854808,
+      "total_ms": {
+        "median_ms": 12.58801,
+        "min_ms": 12.45454,
+        "max_ms": 12.75587
+      },
+      "total_mlups": 0.04067362514011349,
+      "backward_forward_ratio": 0.9948757104201343
+    },
+    {
+      "workload_id": "gemm_cumulant_periodic",
+      "implementation": "gemm",
+      "collision": "cumulant",
+      "geometry": "periodic",
+      "rate_key": "omega_even",
+      "cells": 512,
+      "samples_ms": {
+        "forward": [
+          7.11827,
+          7.11214,
+          7.21123,
+          7.10613,
+          7.15211
+        ],
+        "backward": [
+          7.31261,
+          7.31803,
+          7.30742,
+          7.31315,
+          7.32175
+        ],
+        "total": [
+          14.43088,
+          14.43017,
+          14.51865,
+          14.41928,
+          14.47386
+        ]
+      },
+      "control": {
+        "control_workload_id": "eager_cumulant_periodic",
+        "forward_latency_ratio": 1.1596182104306292,
+        "forward_speedup": 0.8623527907764106,
+        "backward_latency_ratio": 0.7550266107093264,
+        "backward_speedup": 1.3244566294961815,
+        "total_latency_ratio": 0.9113585740476315,
+        "total_speedup": 1.0972629527790405
+      },
+      "forward_ms": {
+        "median_ms": 7.11827,
+        "min_ms": 7.10613,
+        "max_ms": 7.21123
+      },
+      "forward_mlups": 0.07192758914736307,
+      "backward_ms": {
+        "median_ms": 7.31315,
+        "min_ms": 7.30742,
+        "max_ms": 7.32175
+      },
+      "backward_mlups": 0.07001087082857592,
+      "total_ms": {
+        "median_ms": 14.43088,
+        "min_ms": 14.41928,
+        "max_ms": 14.51865
+      },
+      "total_mlups": 0.03547947179936359,
+      "backward_forward_ratio": 1.0273774386192152
+    },
+    {
+      "workload_id": "gemm_cumulant_soft",
+      "implementation": "gemm",
+      "collision": "cumulant",
+      "geometry": "soft",
+      "rate_key": "omega_even",
+      "cells": 512,
+      "samples_ms": {
+        "forward": [
+          8.02514,
+          8.13733,
+          7.93582,
+          7.96493,
+          7.96425
+        ],
+        "backward": [
+          8.45809,
+          8.31934,
+          8.30881,
+          8.28329,
+          8.3117
+        ],
+        "total": [
+          16.48323,
+          16.45667,
+          16.24463,
+          16.24822,
+          16.27595
+        ]
+      },
+      "control": {
+        "control_workload_id": "eager_cumulant_soft",
+        "forward_latency_ratio": 1.191967579394119,
+        "forward_speedup": 0.8389489926465142,
+        "backward_latency_ratio": 0.795339935888235,
+        "backward_speedup": 1.2573240131381065,
+        "total_latency_ratio": 0.9507774305914574,
+        "total_speedup": 1.051770864373508
+      },
+      "forward_ms": {
+        "median_ms": 7.96493,
+        "min_ms": 7.93582,
+        "max_ms": 8.13733
+      },
+      "forward_mlups": 0.06428179532023508,
+      "backward_ms": {
+        "median_ms": 8.3117,
+        "min_ms": 8.28329,
+        "max_ms": 8.45809
+      },
+      "backward_mlups": 0.061599913375121815,
+      "total_ms": {
+        "median_ms": 16.27595,
+        "min_ms": 16.24463,
+        "max_ms": 16.48323
+      },
+      "total_mlups": 0.03145745716839877,
+      "backward_forward_ratio": 1.043537105787496
+    }
+  ],
+  "correctness": [
+    {
+      "workload_id": "eager_mrt_periodic",
+      "rate_key": "s_e",
+      "negative_control_relative_difference": 0.003992334777501652,
+      "negative_control_tolerance": 1e-10,
+      "negative_control_pass": true,
+      "directions": [
+        {
+          "direction": "tau",
+          "ad": -0.052459753038183364,
+          "fd": -0.05245975032153183,
+          "relative_error": 5.178544271253284e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "rate",
+          "ad": 12.142453957770183,
+          "fd": 12.142453956975885,
+          "relative_error": 6.54149452409112e-11,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      ],
+      "reference_id": null,
+      "forward_relative_max_error": null,
+      "forward_tolerance": null,
+      "forward_pass": null
+    },
+    {
+      "workload_id": "eager_mrt_soft",
+      "rate_key": "s_e",
+      "negative_control_relative_difference": 0.003680008771853534,
+      "negative_control_tolerance": 1e-10,
+      "negative_control_pass": true,
+      "directions": [
+        {
+          "direction": "tau",
+          "ad": -0.19175703919710438,
+          "fd": -0.19175703958040913,
+          "relative_error": 1.998908357631822e-09,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "rate",
+          "ad": 5.838749764472604,
+          "fd": 5.838749762787643,
+          "relative_error": 2.8858258559201424e-10,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "weight",
+          "ad": -0.08793627624328486,
+          "fd": -0.08793627248593339,
+          "relative_error": 4.272811667880502e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      ],
+      "reference_id": null,
+      "forward_relative_max_error": null,
+      "forward_tolerance": null,
+      "forward_pass": null
+    },
+    {
+      "workload_id": "eager_cumulant_periodic",
+      "rate_key": "omega_even",
+      "negative_control_relative_difference": 0.0009139777404654302,
+      "negative_control_tolerance": 1e-10,
+      "negative_control_pass": true,
+      "directions": [
+        {
+          "direction": "tau",
+          "ad": -0.04923594996958641,
+          "fd": -0.049235952204185196,
+          "relative_error": 4.5385509647972825e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "rate",
+          "ad": 0.33801957926294335,
+          "fd": 0.3380195821023335,
+          "relative_error": 8.40007596533568e-09,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      ],
+      "reference_id": null,
+      "forward_relative_max_error": null,
+      "forward_tolerance": null,
+      "forward_pass": null
+    },
+    {
+      "workload_id": "eager_cumulant_soft",
+      "rate_key": "omega_even",
+      "negative_control_relative_difference": 0.0006429693214811229,
+      "negative_control_tolerance": 1e-10,
+      "negative_control_pass": true,
+      "directions": [
+        {
+          "direction": "tau",
+          "ad": -0.1609947130369767,
+          "fd": -0.16099471578101543,
+          "relative_error": 1.704427816254712e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "rate",
+          "ad": 0.06415065718600281,
+          "fd": 0.06415065678666565,
+          "relative_error": 6.22498939338443e-09,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "weight",
+          "ad": -0.06246878245540022,
+          "fd": -0.0624687843675531,
+          "relative_error": 3.0609734123016615e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      ],
+      "reference_id": null,
+      "forward_relative_max_error": null,
+      "forward_tolerance": null,
+      "forward_pass": null
+    },
+    {
+      "workload_id": "gemm_mrt_periodic",
+      "rate_key": "s_e",
+      "negative_control_relative_difference": 0.003992334777501652,
+      "negative_control_tolerance": 1e-10,
+      "negative_control_pass": true,
+      "directions": [
+        {
+          "direction": "tau",
+          "ad": -0.052459753038183364,
+          "fd": -0.05245975032153183,
+          "relative_error": 5.178544271253284e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "rate",
+          "ad": 12.142453957770183,
+          "fd": 12.142453956975885,
+          "relative_error": 6.54149452409112e-11,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      ],
+      "reference_id": "eager_mrt_periodic",
+      "forward_relative_max_error": 0.0,
+      "forward_tolerance": 1e-12,
+      "forward_pass": true
+    },
+    {
+      "workload_id": "gemm_mrt_soft",
+      "rate_key": "s_e",
+      "negative_control_relative_difference": 0.003680008771853534,
+      "negative_control_tolerance": 1e-10,
+      "negative_control_pass": true,
+      "directions": [
+        {
+          "direction": "tau",
+          "ad": -0.1917570391971044,
+          "fd": -0.19175703913631992,
+          "relative_error": 3.1698699984172606e-10,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "rate",
+          "ad": 5.838749764472603,
+          "fd": 5.838749762787643,
+          "relative_error": 2.885824334741028e-10,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "weight",
+          "ad": -0.08793627624328491,
+          "fd": -0.08793627159775497,
+          "relative_error": 5.282836782833102e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      ],
+      "reference_id": "eager_mrt_soft",
+      "forward_relative_max_error": 9.129886684637111e-17,
+      "forward_tolerance": 1e-12,
+      "forward_pass": true
+    },
+    {
+      "workload_id": "gemm_cumulant_periodic",
+      "rate_key": "omega_even",
+      "negative_control_relative_difference": 0.0009139777404654302,
+      "negative_control_tolerance": 1e-10,
+      "negative_control_pass": true,
+      "directions": [
+        {
+          "direction": "tau",
+          "ad": -0.04923594996958641,
+          "fd": -0.049235952204185196,
+          "relative_error": 4.5385509647972825e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "rate",
+          "ad": 0.33801957926294335,
+          "fd": 0.3380195821023335,
+          "relative_error": 8.40007596533568e-09,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      ],
+      "reference_id": "eager_cumulant_periodic",
+      "forward_relative_max_error": 0.0,
+      "forward_tolerance": 1e-12,
+      "forward_pass": true
+    },
+    {
+      "workload_id": "gemm_cumulant_soft",
+      "rate_key": "omega_even",
+      "negative_control_relative_difference": 0.0006429693214811229,
+      "negative_control_tolerance": 1e-10,
+      "negative_control_pass": true,
+      "directions": [
+        {
+          "direction": "tau",
+          "ad": -0.1609947130369767,
+          "fd": -0.1609947144487478,
+          "relative_error": 8.769052411165257e-09,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "rate",
+          "ad": 0.06415065718600282,
+          "fd": 0.0641506590071117,
+          "relative_error": 2.8387999484294157e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        },
+        {
+          "direction": "weight",
+          "ad": -0.06246878245540015,
+          "fd": -0.06246878081483942,
+          "relative_error": 2.6262089069912487e-08,
+          "step": 1e-06,
+          "tolerance": 1e-06,
+          "pass": true
+        }
+      ],
+      "reference_id": "eager_cumulant_soft",
+      "forward_relative_max_error": 1.1244299187071152e-16,
+      "forward_tolerance": 1e-12,
+      "forward_pass": true
+    }
+  ],
+  "regression": null
+}
