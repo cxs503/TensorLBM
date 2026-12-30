@@ -90,14 +90,27 @@ _TAU_EFF_HEADROOM = 0.5
 _TAU_EFF_FLOOR = 1.0
 
 
-def _tau_eff_max(tau: float) -> float:
+def _tau_eff_max(tau: float | torch.Tensor) -> float | torch.Tensor:
     """Upper clamp for tau_eff at molecular relaxation time *tau*.
 
     ``max(_TAU_EFF_FLOOR, tau + _TAU_EFF_HEADROOM)``: never below ``tau``
     (so the SGS model can never be clamped into a no-op) while still
-    bounding the maximum eddy viscosity.
+    bounding the maximum eddy viscosity.  A 0-dim tensor keeps its
+    autograd connection for differentiable WALE/Vreman paths.
     """
+    if isinstance(tau, torch.Tensor):
+        return torch.clamp(tau + _TAU_EFF_HEADROOM, min=_TAU_EFF_FLOOR)
     return max(_TAU_EFF_FLOOR, tau + _TAU_EFF_HEADROOM)
+
+
+def _clamp_tau_eff(
+    tau_eff: torch.Tensor, tau: float | torch.Tensor
+) -> torch.Tensor:
+    """Clamp effective relaxation time while preserving tensor-tau gradients."""
+    upper = _tau_eff_max(tau)
+    if isinstance(upper, torch.Tensor):
+        return torch.minimum(torch.clamp(tau_eff, min=_TAU_EFF_MIN), upper)
+    return torch.clamp(tau_eff, min=_TAU_EFF_MIN, max=upper)
 
 
 # ---------------------------------------------------------------------------
@@ -181,10 +194,10 @@ def _neq_stress_norm_3d(f_neq: torch.Tensor) -> torch.Tensor:
 
 
 def _smagorinsky_tau(
-    tau: float,
+    tau: float | torch.Tensor,
     pi_norm: torch.Tensor,
     rho: torch.Tensor,
-    C_s: float,
+    C_s: float | torch.Tensor,
 ) -> torch.Tensor:
     """Per-cell effective relaxation time via the Smagorinsky sub-grid model.
 
@@ -194,10 +207,12 @@ def _smagorinsky_tau(
             \\sqrt{\\tau_0^2 + 18 C_s^2 |\\Pi^{neq}|_F(x) / \\rho(x)}\\right)
 
     Args:
-        tau: Molecular (baseline) relaxation time :math:`\\tau_0`.
+        tau: Molecular (baseline) relaxation time :math:`\\tau_0`; a 0-dim
+            tensor keeps its autograd connection.
         pi_norm: Frobenius norm of the non-equilibrium stress, same shape as *rho*.
         rho: Density field.
-        C_s: Smagorinsky constant (lattice units; typically 0.1).
+        C_s: Smagorinsky constant (lattice units; typically 0.1); a positive
+            0-dim tensor keeps its autograd connection.
 
     Returns:
         Effective :math:`\\tau_{eff}` tensor with the same shape as *rho*.
@@ -205,7 +220,7 @@ def _smagorinsky_tau(
     rho_safe = torch.clamp(rho, min=1e-12)
     discriminant = tau**2 + 18.0 * C_s**2 * pi_norm / rho_safe
     tau_eff = 0.5 * (tau + torch.sqrt(torch.clamp(discriminant, min=0.0)))
-    return torch.clamp(tau_eff, min=_TAU_EFF_MIN, max=_tau_eff_max(tau))
+    return _clamp_tau_eff(tau_eff, tau)
 
 
 # ---------------------------------------------------------------------------
@@ -872,20 +887,21 @@ def _vreman_nu_t_3d(
     return C_V * torch.sqrt(torch.clamp(B_beta, min=0.0) / (A_alpha + eps))
 
 
-def _nu_t_to_tau_eff(tau: float, nu_t: torch.Tensor) -> torch.Tensor:
+def _nu_t_to_tau_eff(tau: float | torch.Tensor, nu_t: torch.Tensor) -> torch.Tensor:
     """Convert per-cell turbulent eddy viscosity to effective relaxation time.
 
     Uses the lattice relation :math:`\\nu = c_s^2(\\tau - 1/2) = (\\tau-1/2)/3`
     so :math:`\\tau_{\\rm eff} = \\tau_0 + 3\\,\\nu_t` (clamped to stay > 0.5).
 
     Args:
-        tau: Molecular (baseline) relaxation time :math:`\\tau_0`.
+        tau: Molecular (baseline) relaxation time :math:`\\tau_0`; a 0-dim
+            tensor keeps its autograd connection.
         nu_t: Per-cell turbulent eddy viscosity tensor.
 
     Returns:
         Effective per-cell :math:`\\tau_{\\rm eff}` tensor, same shape as *nu_t*.
     """
-    return torch.clamp(tau + 3.0 * nu_t, min=_TAU_EFF_MIN, max=_tau_eff_max(tau))
+    return _clamp_tau_eff(tau + 3.0 * nu_t, tau)
 
 
 # ---------------------------------------------------------------------------

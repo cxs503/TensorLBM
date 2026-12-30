@@ -1069,6 +1069,60 @@ def _collision_rates(rates, allowed: tuple[str, ...], collision: str) -> dict:
     return out
 
 
+def _cumulant_sgs_coefficients(
+    collision: str,
+    C_s: float | torch.Tensor,
+    C_w: float | torch.Tensor,
+    C_v: float | torch.Tensor,
+    *,
+    device: torch.device,
+    dtype: torch.dtype,
+) -> dict[str, float | torch.Tensor]:
+    """Validate optional cumulant SGS coefficients without detaching tensors."""
+    names = ("C_s", "C_w", "C_v")
+    values = (C_s, C_w, C_v)
+    out: dict[str, float | torch.Tensor] = {}
+    active_names: list[str] = []
+    for name, value in zip(names, values, strict=True):
+        if isinstance(value, torch.Tensor):
+            if value.ndim != 0:
+                raise ValueError(f"{name} must be a scalar or 0-dim tensor")
+            if value.dtype == torch.bool or value.is_complex():
+                raise ValueError(f"{name} must be real-valued")
+            if value.device.type == "meta" or value.layout != torch.strided:
+                raise ValueError(f"{name} must be a materialized dense tensor")
+            detached = value.detach()
+            if not bool(torch.isfinite(detached)):
+                raise ValueError(f"{name} must be finite")
+            if bool(detached < 0.0):
+                raise ValueError(f"{name} must be non-negative")
+            if bool(detached > 0.0):
+                active_names.append(name)
+            elif value.requires_grad:
+                raise ValueError(f"learnable {name} must be greater than 0")
+            out[name] = value.to(device=device, dtype=dtype)
+        else:
+            if isinstance(value, bool) or not isinstance(value, numbers.Real):
+                raise ValueError(f"{name} must be a real scalar or 0-dim tensor")
+            numeric = float(value)
+            if not math.isfinite(numeric):
+                raise ValueError(f"{name} must be finite")
+            if numeric < 0.0:
+                raise ValueError(f"{name} must be non-negative")
+            if numeric > 0.0:
+                active_names.append(name)
+            out[name] = numeric
+    if collision != "cumulant":
+        if active_names:
+            raise ValueError(
+                f"{active_names[0]} is only accepted for collision='cumulant'"
+            )
+        return {}
+    if len(active_names) > 1:
+        raise ValueError(f"only one cumulant SGS coefficient may be active; got {active_names}")
+    return out
+
+
 _FLUID_WEIGHT_RANGE_TOLERANCE = 1.0e-3
 
 
@@ -1154,6 +1208,9 @@ def differentiable_step_gemm(
     backward_precision: str = "float64",
     collision: str = "bgk",
     collision_rates: dict[str, float | torch.Tensor] | None = None,
+    C_s: float | torch.Tensor = 0.0,
+    C_w: float | torch.Tensor = 0.0,
+    C_v: float | torch.Tensor = 0.0,
     force: torch.Tensor | None = None,
 ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
     """One autograd-clean D3Q19 BGK step in GEMM form — drop-in for :func:`tensorlbm.autograd_path.differentiable_step`.
@@ -1182,9 +1239,12 @@ def differentiable_step_gemm(
     ``collision`` selects the collision operator: ``"bgk"`` (default, unchanged GEMM path),
     ``"mrt"`` (:func:`tensorlbm.solver3d.collide_mrt3d_fused`, the single-GEMM relaxation matrix
     ``R = M^-1 diag(s) M``) or ``"cumulant"`` (:func:`tensorlbm.cumulant.collide_cumulant_d3q19`).
-    The streaming, band / soft-solid and boundary phases are shared, so ``tau`` and any 0-dim tensor
-    rate in ``collision_rates`` (MRT: ``s_e``, ``s_eps``, ``s_q``, ``s_pi``; cumulant: ``omega_b``,
-    ``omega_odd``, ``omega_even``) stay graph-connected and receive gradients.  ``form`` applies to
+    The streaming, band / soft-solid and boundary phases are shared, so ``tau`` and any active 0-dim
+    tensor rate in ``collision_rates`` (MRT: ``s_e``, ``s_eps``, ``s_q``, ``s_pi``; cumulant:
+    ``omega_b``, ``omega_even``) stay graph-connected and receive gradients.  The cumulant
+    ``omega_odd`` option is accepted for API compatibility but is currently inert.  ``C_s``,
+    ``C_w`` and ``C_v`` enable the corresponding cumulant SGS closure; at most one may be active,
+    and a positive 0-dim tensor coefficient keeps its autograd connection.  ``form`` applies to
     the BGK collision only (``"packed"`` with a non-BGK collision raises).  ``backward_precision``
     selects the BGK mixed-precision VJP; MRT and cumulant currently implement only the float64
     backward, so any other value raises instead of being silently ignored.
@@ -1234,6 +1294,11 @@ def differentiable_step_gemm(
         rates = _collision_rates(collision_rates, _MRT_RATE_KEYS, "MRT")
     else:
         rates = _collision_rates(collision_rates, _CUMULANT_RATE_KEYS, "cumulant")
+    rates.update(
+        _cumulant_sgs_coefficients(
+            collision, C_s, C_w, C_v, device=f.device, dtype=f.dtype
+        )
+    )
     if collision != "bgk" and form == "packed":
         raise ValueError(
             "form='packed' selects the BGK GEMM form; use form='split' with collision="
