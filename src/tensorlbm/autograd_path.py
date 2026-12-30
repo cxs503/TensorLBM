@@ -589,6 +589,29 @@ def _validate_boundary_specs(
         walls._validate()
 
 
+def _validate_outlet_prev(f_str: torch.Tensor, outlet_prev: torch.Tensor) -> None:
+    """Validate the previous outlet face without detaching its autograd graph."""
+    if not isinstance(outlet_prev, torch.Tensor):
+        raise TypeError("outlet_prev must be a torch.Tensor")
+    expected_shape = tuple(f_str[..., -1:].shape)
+    if tuple(outlet_prev.shape) != expected_shape:
+        raise ValueError(
+            "outlet_prev must be the previous outlet face of shape "
+            f"{expected_shape}, got {tuple(outlet_prev.shape)}"
+        )
+    if outlet_prev.layout != torch.strided:
+        raise ValueError("outlet_prev must be a dense strided tensor")
+    if outlet_prev.device.type == "meta" or outlet_prev.device != f_str.device:
+        raise ValueError("outlet_prev must be on the same device as the state")
+    if not outlet_prev.is_floating_point():
+        raise ValueError(
+            "outlet_prev must contain real floating-point populations; "
+            f"got {outlet_prev.dtype}"
+        )
+    if not bool(torch.isfinite(outlet_prev.detach()).all()):
+        raise ValueError("outlet_prev must contain only finite values")
+
+
 def _collide_skip_solid(
     f: torch.Tensor,
     tau: float | torch.Tensor,
@@ -663,11 +686,7 @@ def _soft_differentiable_step(
         f_str = _apply_inlet(f_str, inlet)
     if outlet is not None:
         f_prev = f[..., -1:] if outlet_prev is None else outlet_prev
-        if f_prev.shape != f_str[..., -1:].shape:
-            raise ValueError(
-                "outlet_prev must be the previous outlet face of shape "
-                f"{tuple(f_str[..., -1:].shape)}, got {tuple(f_prev.shape)}"
-            )
+        _validate_outlet_prev(f_str, f_prev)
         f_str = _apply_outlet(f_str, outlet, inlet, f_prev)
     probe = f_str
     opp = OPPOSITE.to(probe.device)
@@ -915,9 +934,10 @@ def apply_boundaries(
         f_str: Post-stream state ``(19, nz, ny, nx)``.
         inlet, outlet, walls: As in :func:`differentiable_step`.
         outlet_prev: The previous post-boundary outlet face ``(19, nz, ny,
-            1)``, the time history of the convective outlet.  The eager step
-            seeds the first step from its own input state, which it has at
-            hand; here it must be given.
+            1)``, the time history of the convective outlet.  It must be a
+            finite, dense, real floating-point tensor on the state device.
+            The eager step seeds the first step from its own input state,
+            which it has at hand; here it must be given.
 
     With no spec the state is returned unchanged (same object).
     """
@@ -935,11 +955,7 @@ def apply_boundaries(
             )
         if outlet_prev is None:
             outlet_prev = f_str[..., -1:]
-        if outlet_prev.shape != f_str[..., -1:].shape:
-            raise ValueError(
-                "outlet_prev must be the previous outlet face of shape "
-                f"{tuple(f_str[..., -1:].shape)}, got {tuple(outlet_prev.shape)}"
-            )
+        _validate_outlet_prev(f_str, outlet_prev)
         f_str = _apply_outlet(f_str, outlet, inlet, outlet_prev)
     return f_str
 
@@ -1018,10 +1034,11 @@ def differentiable_step(
         outlet_prev: Previous step's post-boundary outlet face, shape
             ``(19, nz, ny, 1)`` — the time history the convective outlet
             recurses on (the faces stay in the autograd graph when chained
-            through :func:`rollout`).  ``None`` seeds the recursion from
-            this step's input state ``f[..., -1:]`` (the initial condition
-            on the first step of a rollout).  Unused by the zero-gradient
-            copy outlet.
+            through :func:`rollout`).  It must be a finite, dense, real
+            floating-point tensor on the state device.  ``None`` seeds the
+            recursion from this step's input state ``f[..., -1:]`` (the
+            initial condition on the first step of a rollout).  Unused by
+            the zero-gradient copy outlet.
         soft: :class:`tensorlbm.soft_geometry.SoftGeometry` soft solid
             (inverse design): replaces ``mask`` by the SDF-blurred weight
             field ``w = sigmoid(phi/epsilon)`` so the geometric parameters
@@ -1062,11 +1079,7 @@ def differentiable_step(
         f_str = _apply_inlet(f_str, inlet)
     if outlet is not None:
         f_prev = f[..., -1:] if outlet_prev is None else outlet_prev
-        if f_prev.shape != f_str[..., -1:].shape:
-            raise ValueError(
-                "outlet_prev must be the previous outlet face of shape "
-                f"{tuple(f_str[..., -1:].shape)}, got {tuple(f_prev.shape)}"
-            )
+        _validate_outlet_prev(f_str, f_prev)
         f_str = _apply_outlet(f_str, outlet, inlet, f_prev)
     probe = f_str
     if mask is None:

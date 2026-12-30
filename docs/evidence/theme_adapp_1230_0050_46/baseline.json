@@ -1,0 +1,854 @@
+{
+  "config": {
+    "dtypes": [
+      "torch.float64",
+      "torch.float32"
+    ],
+    "fd_limit": 1e-06,
+    "fd_step": 1e-05,
+    "history_variants": [
+      "clone",
+      "scaled",
+      "shifted"
+    ],
+    "invalid_cases": [
+      "complex",
+      "bool",
+      "integer",
+      "nan",
+      "positive_infinity",
+      "negative_infinity",
+      "meta",
+      "list",
+      "wrong_shape",
+      "sparse"
+    ],
+    "paths": [
+      "apply",
+      "eager",
+      "gemm"
+    ],
+    "shape": [
+      19,
+      3,
+      4,
+      5
+    ],
+    "tau": 0.8,
+    "u_conv": 0.05
+  },
+  "gradients": [
+    {
+      "ad_directional": -0.007048021042749356,
+      "direction": "uniform",
+      "fd_directional": -0.007048021042740866,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "apply",
+      "relative_error": 1.204556093114184e-12
+    },
+    {
+      "ad_directional": 0.0032223910696117524,
+      "direction": "wave",
+      "fd_directional": 0.00322239106960554,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "apply",
+      "relative_error": 1.927909528716024e-12
+    },
+    {
+      "ad_directional": -0.007048021042749356,
+      "direction": "uniform",
+      "fd_directional": -0.007048021042736655,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "eager",
+      "relative_error": 1.8020346211158084e-12
+    },
+    {
+      "ad_directional": 0.0032223910696117524,
+      "direction": "wave",
+      "fd_directional": 0.003222391069604135,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "eager",
+      "relative_error": 2.3638256867283075e-12
+    },
+    {
+      "ad_directional": -0.007048021042749356,
+      "direction": "uniform",
+      "fd_directional": -0.007048021042739822,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "gemm",
+      "relative_error": 1.3527258454753853e-12
+    },
+    {
+      "ad_directional": 0.0032223910696117524,
+      "direction": "wave",
+      "fd_directional": 0.003222391069602015,
+      "finite": true,
+      "nonzero": true,
+      "pass": true,
+      "path": "gemm",
+      "relative_error": 3.0218047223949904e-12
+    }
+  ],
+  "invalid": [
+    {
+      "accepted": true,
+      "case": "complex",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.complex128",
+      "output_sha256": "ba1c944fc891a9237512c7cb974e99beb77df74291bb4a2df8faf9781a138352",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "complex",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.complex128",
+      "output_sha256": "e9cbc000737a069f1e33e42b15a5280e5f95dabadf1fe3cef66635d3c40b8104",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "complex",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.complex128",
+      "output_sha256": "e54648c6176c102ac14be543f044e30e94635b0900c83f67e6c2433af72985a4",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "integer",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.float64",
+      "output_sha256": "04de7cb6a26d78fa2ac6f529ead044ecbbd0e8cba090311ebefd5a315ddb3298",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "integer",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.float64",
+      "output_sha256": "5718412a9af1d463a342e5974a9c38013b652822aeded02a3255a03a76b00346",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "integer",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.float64",
+      "output_sha256": "426d69ab24a59e1d2521c69ec8e4f4303f99155ab0684c3b09910eaec9eb6cdc",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "nan",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "40549e46bff7ce475b45de4b86bd260ad5b3ec78f2e711779237abda27a2fe99",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "nan",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "83f0e3d69f46527869e63a9b34d60a2b3473994df62a5d0ca7bfaa246d07107f",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "nan",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "b7d56373e90bb3298dd62048379f2d20b18801ae5d1551cad267b1482935425c",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "positive_infinity",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "40549e46bff7ce475b45de4b86bd260ad5b3ec78f2e711779237abda27a2fe99",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "positive_infinity",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "83f0e3d69f46527869e63a9b34d60a2b3473994df62a5d0ca7bfaa246d07107f",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "positive_infinity",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "b7d56373e90bb3298dd62048379f2d20b18801ae5d1551cad267b1482935425c",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "negative_infinity",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "40549e46bff7ce475b45de4b86bd260ad5b3ec78f2e711779237abda27a2fe99",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "negative_infinity",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "83f0e3d69f46527869e63a9b34d60a2b3473994df62a5d0ca7bfaa246d07107f",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "negative_infinity",
+      "dtype": "torch.float64",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float64",
+      "output_sha256": "b7d56373e90bb3298dd62048379f2d20b18801ae5d1551cad267b1482935425c",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "AttributeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "AttributeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "AttributeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float64",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float64",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "complex",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.complex128",
+      "output_sha256": "202e1a37230826d3bf289f8d4fba96a4a2a43034c8793e7c824cf62b78d87d55",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "complex",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.complex128",
+      "output_sha256": "8c2235fddd7a5014f5fab8c953722ed45dccfa1ec45f69dac7f74856d223120e",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "complex",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.complex128",
+      "output_sha256": "7e72369b88da783eb45ae64ec19e4c57d5b5eecce4f84ff96f1a32a4e295424b",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "bool",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "integer",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.float32",
+      "output_sha256": "e316309e3c142c4bb9206a7fd4de2b2603ed6c003d44bbd9dcc6e157f5223576",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "integer",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.float32",
+      "output_sha256": "418be19e0a6ec692a8ab3861bc4d8b5c67f901dfadc869eef239d7ceaebda070",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "integer",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": true,
+      "output_dtype": "torch.float32",
+      "output_sha256": "ca8a2e4d8520b78a2b499f07c7f152ea73fcd943367345942b45f68541be4e7d",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "nan",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "db5b5f74e8086fb03101eae0cf5b32ab9e111e3e7ba185b6d9fbd0345d97c3f6",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "nan",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "b03408c13ec5d35d261590e56ba4b3ef2c5052a140bf8a671fee7e6721075208",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "nan",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "bb50358783e52229546758c3acfe3d433050d725e3785a0b9791988f1e7df452",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "positive_infinity",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "db5b5f74e8086fb03101eae0cf5b32ab9e111e3e7ba185b6d9fbd0345d97c3f6",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "positive_infinity",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "b03408c13ec5d35d261590e56ba4b3ef2c5052a140bf8a671fee7e6721075208",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "positive_infinity",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "bb50358783e52229546758c3acfe3d433050d725e3785a0b9791988f1e7df452",
+      "path": "gemm"
+    },
+    {
+      "accepted": true,
+      "case": "negative_infinity",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "db5b5f74e8086fb03101eae0cf5b32ab9e111e3e7ba185b6d9fbd0345d97c3f6",
+      "path": "apply"
+    },
+    {
+      "accepted": true,
+      "case": "negative_infinity",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "b03408c13ec5d35d261590e56ba4b3ef2c5052a140bf8a671fee7e6721075208",
+      "path": "eager"
+    },
+    {
+      "accepted": true,
+      "case": "negative_infinity",
+      "dtype": "torch.float32",
+      "error_class": null,
+      "error_type": null,
+      "finite": false,
+      "output_dtype": "torch.float32",
+      "output_sha256": "bb50358783e52229546758c3acfe3d433050d725e3785a0b9791988f1e7df452",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "meta",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "AttributeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "AttributeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "list",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "AttributeError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_shape",
+      "dtype": "torch.float32",
+      "error_class": "contract",
+      "error_type": "ValueError",
+      "path": "gemm"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "apply"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "eager"
+    },
+    {
+      "accepted": false,
+      "case": "sparse",
+      "dtype": "torch.float32",
+      "error_class": "noncontract",
+      "error_type": "RuntimeError",
+      "path": "gemm"
+    }
+  ],
+  "mode": "baseline",
+  "schema": "tensorlbm.outlet-history-contract/v1",
+  "summary": {
+    "gradient_pass": 6,
+    "gradient_total": 6,
+    "invalid_accepted": 30,
+    "invalid_contract_rejected": 6,
+    "invalid_noncontract_errors": 24,
+    "invalid_rejected": 30,
+    "invalid_total": 60,
+    "max_gradient_relative_error": 3.0218047223949904e-12,
+    "pass": false,
+    "valid_bitwise_equal": 18,
+    "valid_total": 18
+  },
+  "valid": [
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "89f9219a07d9ab47f0953c6ff72c6668c04109c5a97dd30fc86a8fe7f76ff67c",
+      "path": "apply",
+      "reference_sha256": "89f9219a07d9ab47f0953c6ff72c6668c04109c5a97dd30fc86a8fe7f76ff67c"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "c0f629f861ca0390ece3c0b7d97098ca6366ec8b9ba2f9a4f22d0325c4b9cad9",
+      "path": "eager",
+      "reference_sha256": "c0f629f861ca0390ece3c0b7d97098ca6366ec8b9ba2f9a4f22d0325c4b9cad9"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "92e3980c20b09ed7b90db844a6d9abd30a4314d9d7031bca6d0b4853c71c67fa",
+      "path": "gemm",
+      "reference_sha256": "92e3980c20b09ed7b90db844a6d9abd30a4314d9d7031bca6d0b4853c71c67fa"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "3f32191823ba0749f1da2fc7f01a1a9463fe45bad6b3c14bfb463bd59638846d",
+      "path": "apply",
+      "reference_sha256": "3f32191823ba0749f1da2fc7f01a1a9463fe45bad6b3c14bfb463bd59638846d"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "09ea0dcd90c6347db9258a456ad9c36729a3fce699d852d1020d7268c53d22f9",
+      "path": "eager",
+      "reference_sha256": "09ea0dcd90c6347db9258a456ad9c36729a3fce699d852d1020d7268c53d22f9"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "32016e3f2037891f80cbdb397fa554eaa2db627793c4aa210c9a6660b6604412",
+      "path": "gemm",
+      "reference_sha256": "32016e3f2037891f80cbdb397fa554eaa2db627793c4aa210c9a6660b6604412"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "f41662e2ab0b366b16de64acd201068e8951cde72f8bfd34083d5fdd3c21ff2f",
+      "path": "apply",
+      "reference_sha256": "f41662e2ab0b366b16de64acd201068e8951cde72f8bfd34083d5fdd3c21ff2f"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "f2b4d45355557ea9e6fbdb37dec001a24e75650289606826a5fddbfc1a671c9b",
+      "path": "eager",
+      "reference_sha256": "f2b4d45355557ea9e6fbdb37dec001a24e75650289606826a5fddbfc1a671c9b"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float64",
+      "max_abs": 0.0,
+      "output_sha256": "a16cf20c3c75f6802686dc987af055f871d5fb74e22b4b0751b88da0c3a66b5a",
+      "path": "gemm",
+      "reference_sha256": "a16cf20c3c75f6802686dc987af055f871d5fb74e22b4b0751b88da0c3a66b5a"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "d9a407ac71c52231efe713a8486a4dda2fad0e92897299f6900c8c01b6016812",
+      "path": "apply",
+      "reference_sha256": "d9a407ac71c52231efe713a8486a4dda2fad0e92897299f6900c8c01b6016812"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "d2c5fa0144cefb03de662b45385f9e31c1e6f127e796c8db7c66c8f96d0ad434",
+      "path": "eager",
+      "reference_sha256": "d2c5fa0144cefb03de662b45385f9e31c1e6f127e796c8db7c66c8f96d0ad434"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "clone",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "fdaef8a3cfd788049a0ebeba31def17e1f02776e803361818ee8d4dbf1744b1b",
+      "path": "gemm",
+      "reference_sha256": "fdaef8a3cfd788049a0ebeba31def17e1f02776e803361818ee8d4dbf1744b1b"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "71f996389a479487c47460c015c848dd6b1a47c41f050fa00d249d711b3baf79",
+      "path": "apply",
+      "reference_sha256": "71f996389a479487c47460c015c848dd6b1a47c41f050fa00d249d711b3baf79"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "b47e20c466c1e99c5fd15765273ec731372058c3acb2a85e82e5e89558ccf01f",
+      "path": "eager",
+      "reference_sha256": "b47e20c466c1e99c5fd15765273ec731372058c3acb2a85e82e5e89558ccf01f"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "scaled",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "61e00a584a48c5a3aa337063078f407d349c1acf9a90330b9073aee5bf389ba5",
+      "path": "gemm",
+      "reference_sha256": "61e00a584a48c5a3aa337063078f407d349c1acf9a90330b9073aee5bf389ba5"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "bfbd1ac65228d2a87b75900651c08bf1d382fbc86512b498abb814f27d7a5c4a",
+      "path": "apply",
+      "reference_sha256": "bfbd1ac65228d2a87b75900651c08bf1d382fbc86512b498abb814f27d7a5c4a"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "29d81646bf01e8998073fc811acecb0c1246ea37774580a2b92923bd4e773615",
+      "path": "eager",
+      "reference_sha256": "29d81646bf01e8998073fc811acecb0c1246ea37774580a2b92923bd4e773615"
+    },
+    {
+      "bitwise_equal": true,
+      "case": "shifted",
+      "dtype": "torch.float32",
+      "max_abs": 0.0,
+      "output_sha256": "1005720f5d07b15e3989c23758da347ee701265f7f10f68135afc913917213ff",
+      "path": "gemm",
+      "reference_sha256": "1005720f5d07b15e3989c23758da347ee701265f7f10f68135afc913917213ff"
+    }
+  ],
+  "verification_problems": []
+}

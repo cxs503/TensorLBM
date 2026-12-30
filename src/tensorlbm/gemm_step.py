@@ -1058,7 +1058,9 @@ def differentiable_step_gemm(
     neither, the step is the plain periodic chain.  ``collide`` must be ``None``: select the
     built-in collision with ``collision``.
     ``band`` is a precomputed :class:`BandPlan` of the same solid weight and grid (``"auto"``
-    derives it; the plan must carry gradients itself if the weight does).  A precomputed plan is
+    derives it; the plan must carry gradients itself if the weight does).  A convective
+    ``outlet_prev`` must be a finite, dense, real floating-point tensor on the state device with
+    shape ``(19, nz, ny, 1)``.  A precomputed plan is
     checked for grid, box, shape, dtype, device and numerical-weight compatibility before use.
     ``form`` selects the collision GEMM form (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of
     a backward at the ten
