@@ -1,0 +1,23 @@
+{
+  "probe_command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m tensorlbm.theme_adapp_1230_0009_37_periodic_distributed --check --output docs/evidence/theme_adapp_1230_0009_37/periodic_ad_probe.json --work-dir /tmp/theme-adapp-1230-0009-37-final-work",
+  "probe_exit_code": 0,
+  "probe_passed": true,
+  "pytest_command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_adapp_1230_0009_37_periodic_distributed.py --disable-warnings --maxfail=1",
+  "pytest_exit_code": 0,
+  "pytest_failed": 0,
+  "pytest_log_sha256": "c544e2a7d6d571d0993432b76e10ff3cc3daf4a38a091799e0aab02aa789fab0",
+  "pytest_passed": 10,
+  "pytest_skipped": 0,
+  "pytest_warnings": 1,
+  "schema": "periodic-sharded-ad-checks/v1",
+  "sha256": {
+    "docs/evidence/theme_adapp_1230_0009_37/periodic_ad_probe.json": "179601a052535e172bfe53524c8e5b0502b24f1addd13a81d273345ff2e1263e",
+    "src/tensorlbm/theme_adapp_1230_0009_37_periodic_distributed.py": "2c75db4f20bee2a5a03455ba7c4a94e9f9e0c55285a0e433c15d47f64cbaff97",
+    "tests/test_theme_adapp_1230_0009_37_periodic_distributed.py": "443ea0a6248db797342a94a55bf3b76a858180b99a0b95de2f6e1788b6e8bcf6"
+  },
+  "site_gate": {
+    "docs/evidence/theme_adapp_1230_0009_37/periodic_ad_probe.json": [],
+    "src/tensorlbm/theme_adapp_1230_0009_37_periodic_distributed.py": [],
+    "tests/test_theme_adapp_1230_0009_37_periodic_distributed.py": []
+  }
+}

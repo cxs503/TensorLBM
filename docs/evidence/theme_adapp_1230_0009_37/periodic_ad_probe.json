@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "direction_rel_error": true,
+    "distributed_final_rel_error": true,
+    "distributed_grad_f0_rel_error": true,
+    "distributed_grad_tau_rel_error": true,
+    "distributed_loss_rel_error": true,
+    "distributed_loss_spread": true,
+    "halo_call_counts": true,
+    "naive_negative_control": true,
+    "tau_rel_error": true
+  },
+  "config": {
+    "backend": "gloo",
+    "boundary": "periodic-all-axes",
+    "collision": "bgk-split",
+    "dtype": "float64",
+    "fd_h": 1e-05,
+    "seed": 20261230,
+    "shape": [
+      6,
+      5,
+      7
+    ],
+    "steps": 3,
+    "world_size": 2
+  },
+  "environment": {
+    "gloo_available": true,
+    "torch": "2.7.1"
+  },
+  "halo_backward_calls": [
+    3,
+    3
+  ],
+  "halo_forward_calls": [
+    3,
+    3
+  ],
+  "metrics": {
+    "ad_direction": -0.10127404872709922,
+    "ad_tau": -0.08715562323003478,
+    "direction_rel_error": 1.1708749194508922e-08,
+    "distributed_final_rel_error": 2.073206525939099e-17,
+    "distributed_grad_f0_rel_error": 2.021789254646657e-16,
+    "distributed_grad_tau_rel_error": 4.8405912748057015e-14,
+    "distributed_loss_rel_error": 2.1892841268307017e-16,
+    "distributed_loss_spread": 0.0,
+    "fd_direction": -0.10127404991289167,
+    "fd_tau": -0.08715562316297108,
+    "naive_local_roll_rel_error": 0.004091778290760303,
+    "tau_rel_error": 7.694707395836489e-10
+  },
+  "passed": true,
+  "return_codes": [
+    0,
+    0
+  ],
+  "schema": "periodic-sharded-ad-probe/v1",
+  "thresholds": {
+    "direction_rel_error": 1e-06,
+    "distributed_final_rel_error": 1e-12,
+    "distributed_grad_f0_rel_error": 1e-12,
+    "distributed_grad_tau_rel_error": 1e-12,
+    "distributed_loss_rel_error": 1e-12,
+    "distributed_loss_spread": 1e-12,
+    "tau_rel_error": 1e-06
+  }
+}
