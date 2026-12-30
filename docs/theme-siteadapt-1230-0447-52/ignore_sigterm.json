@@ -1,10 +1,10 @@
 {
-  "internal_elapsed_s": 0.5623434595763683,
+  "internal_elapsed_s": 0.5654096715152264,
   "record": {
     "cleanup": {
       "surviving_pids": [],
       "terminated_pids": [
-        1219353
+        3094796
       ]
     },
     "enabled": false,
@@ -15,7 +15,7 @@
     "subreaper_enabled": true,
     "tag": "off",
     "timed_out": true,
-    "wall_s": 0.5536837689578533,
+    "wall_s": 0.5545655712485313,
     "workers": []
   }
 }

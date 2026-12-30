@@ -423,6 +423,22 @@ def run_micro(threads: int, repeats: int, warmup: int, smoke: bool = False) -> d
     }
 
 
+def _poison_app_outputs(cur: torch.Tensor, fpost: torch.Tensor) -> None:
+    """Make a missing GEMM write observable before every application step."""
+    cur[19:23].fill_(float("nan"))
+    fpost.fill_(float("nan"))
+
+
+def _require_finite_app_outputs(
+    cur: torch.Tensor, fpost: torch.Tensor, *, phase: str, step: int
+) -> None:
+    """Reject stale/no-write or non-finite application outputs outside timing."""
+    if not bool(torch.isfinite(cur[:19]).all()) or not bool(torch.isfinite(fpost).all()):
+        raise AssertionError(
+            f"non-finite application output after {phase} step {step}"
+        )
+
+
 def _app_worker(rank, cfg, barrier, q, names: dict, threads: int, enabled: bool) -> None:
     from multiprocessing import shared_memory
 
@@ -492,13 +508,17 @@ def _app_worker(rank, cfg, barrier, q, names: dict, threads: int, enabled: bool)
             barrier.wait()
             cur, oth = oth, cur
 
-        for _ in range(cfg.warm):
+        for index in range(cfg.warm):
+            _poison_app_outputs(cur, fpost)
             step()
+            _require_finite_app_outputs(cur, fpost, phase="warmup", step=index)
         samples = []
-        for _ in range(cfg.steps):
+        for index in range(cfg.steps):
+            _poison_app_outputs(cur, fpost)
             t0 = time.perf_counter()
             step()
             samples.append(time.perf_counter() - t0)
+            _require_finite_app_outputs(cur, fpost, phase="timed", step=index)
         q.put(
             {
                 "rank": rank,
@@ -617,6 +637,11 @@ def run_app_once(
                 shm.unlink()
     wall_s = time.perf_counter() - t0
     errors = [record for record in records if "error" in record]
+    nonfinite = [
+        record for record in records if "error" not in record and record.get("finite") is not True
+    ]
+    if nonfinite and not dead:
+        dead = f"rank {nonfinite[0].get('rank')} reported non-finite or missing finite flag"
     if dead or errors or len(records) != P:
         return {
             "kind": "app",
