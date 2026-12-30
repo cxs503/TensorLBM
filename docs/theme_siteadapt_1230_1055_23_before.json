@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "lattice": "D2Q9",
+      "message": "LAPACK disabled by regression test",
+      "outcome": "RuntimeError"
+    },
+    {
+      "lattice": "D3Q19",
+      "message": "LAPACK disabled by regression test",
+      "outcome": "RuntimeError"
+    },
+    {
+      "lattice": "D3Q27",
+      "message": "LAPACK disabled by regression test",
+      "outcome": "RuntimeError"
+    }
+  ],
+  "lapack_disabled": true,
+  "source_commit": "4a4516ed6",
+  "summary": {
+    "runtime_errors": 3,
+    "total": 3
+  }
+}
