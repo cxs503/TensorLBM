@@ -1,0 +1,54 @@
+{
+  "schema": "siteadapt-t14-retest-escape-verification/1",
+  "implementation_complete": true,
+  "independent_verification": "pending",
+  "disposition": "implementation complete, pending independent verification",
+  "reference_qualification": {
+    "kind": "operating-system process table and child exit status",
+    "physical_benchmark": false,
+    "uncertainty": "process lifecycle observations are deterministic for the declared probes; scheduling can affect elapsed time"
+  },
+  "baseline": {
+    "commit": "30d354e485b1481324438f760b14acaa9094e0e3",
+    "escaped": 4,
+    "total": 4
+  },
+  "current": {
+    "commit": "0706b0b41756caecb6ace22b1de90b84d4208ec1",
+    "escaped": 0,
+    "total": 4,
+    "checks_passed": 10,
+    "checks_total": 10
+  },
+  "pytest": {
+    "tests": 196,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sources": {
+    "results_sha256": "3324be9f24044cf1dc28c4ab7cc01ccba9bc45119cb3690d2a788715a8312ba0",
+    "pytest_sha256": "1fa5c382fd24f3d1fd7d5c8c1e5cf220599980c4766a7e9d16bf423f33604442",
+    "current_tool_sha256": "517e24fdfebd6d80d4cd645f29d6c7af2023ac7259cf2ee2788c7cef1f701263",
+    "baseline_tool_sha256": "67e91e625dae1c9e93210cc117c289793bf5ab34a991525ff3b7b928e17315cb"
+  },
+  "checks_performed": [
+    "four real escaped-descendant probes",
+    "normal-exit descendant probe",
+    "timeout status and bounded return",
+    "subreaper state restoration",
+    "unrelated pre-existing child protection",
+    "four historical metrics regressions",
+    "receipt cleanup metadata tamper rejection",
+    "evidence report mutation rejection",
+    "archived source-commit ancestor check"
+  ],
+  "checks_not_run": [
+    "non-Linux platform execution",
+    "remote CPU runner timing",
+    "full repository test suite",
+    "independent model-family review"
+  ],
+  "overstated_claims": [],
+  "physical_error_percent_3pct": "not applicable: no physical reference for this infrastructure check"
+}

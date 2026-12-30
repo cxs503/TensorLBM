@@ -1,0 +1,1018 @@
+{
+  "schema": "siteadapt-t14-retest-escape-pytest/1",
+  "exit_code": 0,
+  "commands": [
+    "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_0942_96_retest_escape_cleanup.py --junitxml=docs/theme-siteadapt-1230-0942-96/pytest_new.xml",
+    "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py tests/test_theme_siteadapt_1229_2112_09_node_selection.py tests/test_theme_siteadapt_1230_0345_30_benchmark_deadline.py tests/test_theme_siteadapt_1230_0431_43_escape_cleanup.py --junitxml=docs/theme-siteadapt-1230-0942-96/pytest_related.xml"
+  ],
+  "combined": {
+    "tests": 196,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "new",
+      "totals": {
+        "tests": 41,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_accepts_reproduced_evidence",
+          "time": 2.083
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_baseline_reproduces_four_escaped_descendants",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_each_current_variant_is_bounded_and_reaped[detached_hold]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_each_current_variant_is_bounded_and_reaped[doublefork_hold]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_each_current_variant_is_bounded_and_reaped[detached_close]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_each_current_variant_is_bounded_and_reaped[normal_exit]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_timeout_variants_preserve_timeout_contract[detached_hold]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_timeout_variants_preserve_timeout_contract[doublefork_hold]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_timeout_variants_preserve_timeout_contract[detached_close]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_normal_exit_variant_preserves_success_contract",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_positive_control_is_unchanged",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_unrelated_preexisting_child_is_not_killed",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_four_historical_metrics_files_remain_valid",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_run_command_receipt_records_complete_cleanup",
+          "time": 0.071
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_run_command_timeout_returns_124_and_records_cleanup",
+          "time": 0.055
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_invalid_timeout_is_rejected_before_launch[0]",
+          "time": 0.002
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_invalid_timeout_is_rejected_before_launch[-1.0]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_invalid_timeout_is_rejected_before_launch[nan]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_invalid_timeout_is_rejected_before_launch[inf]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_receipt_validator_rejects_cleanup_tampering[<lambda>0]",
+          "time": 0.067
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_receipt_validator_rejects_cleanup_tampering[<lambda>1]",
+          "time": 0.068
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_receipt_validator_rejects_cleanup_tampering[<lambda>2]",
+          "time": 0.067
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_receipt_validator_rejects_cleanup_tampering[<lambda>3]",
+          "time": 0.067
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>0]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>1]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>2]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>3]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>4]",
+          "time": 0.02
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>5]",
+          "time": 0.021
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>6]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>7]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>8]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>9]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>10]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>11]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>12]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>13]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>14]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_cli_check_accepts_fresh_evidence",
+          "time": 0.143
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_cli_check_accepts_archived_source_commit_ancestor",
+          "time": 0.156
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0942_96_retest_escape_cleanup",
+          "name": "test_cli_check_rejects_tampered_evidence",
+          "time": 0.076
+        }
+      ]
+    },
+    {
+      "suite": "related",
+      "totals": {
+        "tests": 155,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_historical_metrics_pass[full_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_historical_metrics_pass[medium_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_historical_metrics_pass[over_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_historical_metrics_pass[small_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_full_historical_file_is_valid_mutation_baseline",
+          "time": 0.018
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[nonzero_rc]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[negative_waited]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[zero_wall]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[unknown_batch]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[zero_memtotal]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[low_affinity]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[empty_counted_rounds]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[truncated_round]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[incomplete_done]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[ok_above_items]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[ledger_count_mismatch]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[utilisation_tamper]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[effective_efficiency_tamper]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[waste_tamper]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[closure_tamper]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[missing_batch]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[missing_waited]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[missing_rc]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[batch_mem_mismatch]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_predeclared_mutation_is_rejected[aggregate_mean_tamper]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_run_command_writes_valid_receipt",
+          "time": 0.041
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_run_rejects_node_selection_before_execution",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_receipt_tamper_is_rejected",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_receipt_node_class_tamper_is_rejected",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_cli_check_accepts_four_historical_files",
+          "time": 0.08
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_cli_check_rejects_mutated_file",
+          "time": 0.08
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_cli_audit_mutations_reports_all_detected",
+          "time": 0.097
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_template_has_no_result_data",
+          "time": 0.078
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_cli_run_smoke_receipt",
+          "time": 0.116
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_cli_run_rejects_node_flag",
+          "time": 0.078
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_ledger_definition_uses_correct_closure_sign",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme-siteadapt-1229-1820-70_retest_gate",
+          "name": "test_deepcopy_mutation_does_not_change_source",
+          "time": 0.002
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_real_history_still_passes[full_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_real_history_still_passes[medium_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_real_history_still_passes[over_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_real_history_still_passes[small_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[missing_rounds]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[rounds_not_list]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[missing_reproducibility]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[reproducibility_not_object]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[reproducibility_missing_metric]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[fractional_counts]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[fractional_n_ok]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[fractional_round_count]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[fractional_cores]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[fractional_slots]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[fractional_threads]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[unhashable_round_id]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[counted_round_mismatch]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[negative_idle]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[aggregate_fractional_n]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_predeclared_semantic_mutation_is_rejected[duplicate_round_id]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_baseline_and_current_audit_contract",
+          "time": 0.076
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_unhashable_round_id_returns_finding_instead_of_crashing",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_counted_round_must_exactly_match_rounds_entry",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_fractional_counts_are_not_integers",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_missing_reproducibility_evidence_is_rejected",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_audit_cli_writes_machine_checkable_report",
+          "time": 0.147
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_1846_92_retest_semantics",
+          "name": "test_audit_mutations_do_not_mutate_source_file",
+          "time": 0.015
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--node=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--nodes=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--nodelist=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--host=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--hostname=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--partition=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--exclude=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[-Nx]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[-N=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--nn=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_run_rejects_attached_node_selection_before_launch[--rpn=x]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--node=x]",
+          "time": 0.038
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--nodes=x]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--nodelist=x]",
+          "time": 0.037
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--host=x]",
+          "time": 0.037
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--hostname=x]",
+          "time": 0.037
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--partition=x]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--exclude=x]",
+          "time": 0.037
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[-Nx]",
+          "time": 0.037
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[-N=x]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--nn=x]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_receipt_validator_rejects_hash_consistent_forged_variant[--rpn=x]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_application_prefix_controls_are_not_rejected[node_count_prefix]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_application_prefix_controls_are_not_rejected[nodes_per_domain_prefix]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_application_prefix_controls_are_not_rejected[hostile_prefix]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_application_prefix_controls_are_not_rejected[partition_size_prefix]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_application_prefix_controls_are_not_rejected[exclude_ratio_prefix]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_application_prefix_controls_are_not_rejected[double_dash_ordinary]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_application_prefix_controls_are_not_rejected[lowercase_short_n]",
+          "time": 0.036
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_application_prefix_controls_are_not_rejected[underscore_node_count]",
+          "time": 0.037
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_historical_metrics_remain_valid[full_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_historical_metrics_remain_valid[medium_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_historical_metrics_remain_valid[over_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_historical_metrics_remain_valid[small_metrics]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_audit_reproduces_baseline_bypass_and_fixed_contract",
+          "time": 0.789
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_cli_rejects_attached_node_flag_without_receipt",
+          "time": 0.079
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_detector_distinguishes_flags_from_prefixes_and_code_strings",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--exclude]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--host]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--hostname]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--nl]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--nn]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--node]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--nodelist]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--nodes]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--partition]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[--rpn]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1229_2112_09_node_selection",
+          "name": "test_exact_node_selection_flags_remain_rejected[-N]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_legacy_unbounded_pattern_is_reproduced",
+          "time": 10.535
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_direct_hang_is_bounded_and_partial_output_survives",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_process_tree_hang_is_bounded_and_child_is_reaped",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_invalid_deadline_is_rejected_by_parser[0]",
+          "time": 0.004
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_invalid_deadline_is_rejected_by_parser[-1]",
+          "time": 0.002
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_invalid_deadline_is_rejected_by_parser[nan]",
+          "time": 0.002
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_invalid_deadline_is_rejected_by_parser[inf]",
+          "time": 0.002
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_invalid_deadline_is_rejected_before_solver_command",
+          "time": 0.002
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_main_records_timeout_as_failure",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_valid_micro_run_is_numerically_unchanged",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_report_validator_accepts_reproduced_evidence",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_report_validator_rejects_tampered_check",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_report_validator_rejects_raw_mutation_with_unchanged_checks",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_report_validator_rejects_tampered_source",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_report_validator_rejects_live_child",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_cli_check_accepts_evidence",
+          "time": 0.065
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0345_30_benchmark_deadline",
+          "name": "test_cli_check_rejects_tampered_evidence",
+          "time": 0.064
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_accepts_reproduced_evidence",
+          "time": 9.816
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_baseline_reproduces_three_escaped_descendants",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_each_escape_variant_is_bounded_and_reaped[detached_hold]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_each_escape_variant_is_bounded_and_reaped[doublefork_hold]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_each_escape_variant_is_bounded_and_reaped[detached_close]",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_normal_completion_is_unchanged",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_normal_exit_also_reaps_escaped_descendant",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_valid_micro_numerics_are_unchanged",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_no_new_children_remain",
+          "time": 0.0
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>0]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>1]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>2]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>3]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>4]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>5]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>6]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>7]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>8]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>9]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>10]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>11]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>12]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>13]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_report_validator_rejects_predeclared_mutations[<lambda>14]",
+          "time": 0.001
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_cli_check_accepts_evidence",
+          "time": 0.071
+        },
+        {
+          "classname": "tests.test_theme_siteadapt_1230_0431_43_escape_cleanup",
+          "name": "test_cli_check_rejects_tampered_evidence",
+          "time": 0.069
+        }
+      ]
+    }
+  ]
+}

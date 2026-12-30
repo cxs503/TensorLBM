@@ -1,0 +1,172 @@
+{
+  "schema": "siteadapt-t14-retest-escape-audit/1",
+  "generated_utc": "2026-12-30T09:50:53.705194+00:00",
+  "baseline_ref": "30d354e48",
+  "baseline_commit": "30d354e485b1481324438f760b14acaa9094e0e3",
+  "current_commit": "0706b0b41756caecb6ace22b1de90b84d4208ec1",
+  "sources": {
+    "baseline_tool_sha256": "67e91e625dae1c9e93210cc117c289793bf5ab34a991525ff3b7b928e17315cb",
+    "current_tool_sha256": "517e24fdfebd6d80d4cd645f29d6c7af2023ac7259cf2ee2788c7cef1f701263"
+  },
+  "design": {
+    "timeout_s": 0.25,
+    "max_elapsed_s": 2.0,
+    "variants": [
+      "detached_hold",
+      "doublefork_hold",
+      "detached_close",
+      "normal_exit"
+    ]
+  },
+  "n_variants": 4,
+  "baseline_escaped": 4,
+  "current_escaped": 0,
+  "variants": [
+    {
+      "variant": "detached_hold",
+      "baseline": {
+        "variant": "detached_hold",
+        "elapsed_s": 0.252295,
+        "returncode": -9,
+        "timed_out": true,
+        "descendant_pid": 1751769,
+        "descendant_alive_after_return": true,
+        "subreaper_before": 0,
+        "subreaper_after": 0,
+        "subreaper_restored": true
+      },
+      "current": {
+        "variant": "detached_hold",
+        "elapsed_s": 0.273641,
+        "returncode": 124,
+        "timed_out": true,
+        "descendant_pid": 1751777,
+        "descendant_alive_after_return": false,
+        "subreaper_before": 0,
+        "subreaper_after": 0,
+        "subreaper_restored": true
+      }
+    },
+    {
+      "variant": "doublefork_hold",
+      "baseline": {
+        "variant": "doublefork_hold",
+        "elapsed_s": 0.252153,
+        "returncode": -9,
+        "timed_out": true,
+        "descendant_pid": 1751783,
+        "descendant_alive_after_return": true,
+        "subreaper_before": 0,
+        "subreaper_after": 0,
+        "subreaper_restored": true
+      },
+      "current": {
+        "variant": "doublefork_hold",
+        "elapsed_s": 0.273964,
+        "returncode": 124,
+        "timed_out": true,
+        "descendant_pid": 1751792,
+        "descendant_alive_after_return": false,
+        "subreaper_before": 0,
+        "subreaper_after": 0,
+        "subreaper_restored": true
+      }
+    },
+    {
+      "variant": "detached_close",
+      "baseline": {
+        "variant": "detached_close",
+        "elapsed_s": 0.252809,
+        "returncode": -9,
+        "timed_out": true,
+        "descendant_pid": 1751801,
+        "descendant_alive_after_return": true,
+        "subreaper_before": 0,
+        "subreaper_after": 0,
+        "subreaper_restored": true
+      },
+      "current": {
+        "variant": "detached_close",
+        "elapsed_s": 0.27367,
+        "returncode": 124,
+        "timed_out": true,
+        "descendant_pid": 1751805,
+        "descendant_alive_after_return": false,
+        "subreaper_before": 0,
+        "subreaper_after": 0,
+        "subreaper_restored": true
+      }
+    },
+    {
+      "variant": "normal_exit",
+      "baseline": {
+        "variant": "normal_exit",
+        "elapsed_s": 0.064903,
+        "returncode": 0,
+        "timed_out": false,
+        "descendant_pid": 1751808,
+        "descendant_alive_after_return": true,
+        "subreaper_before": 0,
+        "subreaper_after": 0,
+        "subreaper_restored": true
+      },
+      "current": {
+        "variant": "normal_exit",
+        "elapsed_s": 0.085637,
+        "returncode": 0,
+        "timed_out": false,
+        "descendant_pid": 1751810,
+        "descendant_alive_after_return": false,
+        "subreaper_before": 0,
+        "subreaper_after": 0,
+        "subreaper_restored": true
+      }
+    }
+  ],
+  "positive_control": {
+    "returncode": 0,
+    "stdout": "retest-ok",
+    "receipt_passed": true
+  },
+  "protected_child_control": {
+    "returncode": 0,
+    "protected_child_alive": true,
+    "receipt_passed": true
+  },
+  "historical_metrics": [
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/full_metrics.json",
+      "passed": true
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/medium_metrics.json",
+      "passed": true
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/over_metrics.json",
+      "passed": true
+    },
+    {
+      "source": "docs/evidence/hyb_scale_fastbatch/small_metrics.json",
+      "passed": true
+    }
+  ],
+  "checks": {
+    "four_variants_present": true,
+    "baseline_reproduces_escape": true,
+    "all_current_descendants_reaped": true,
+    "all_current_elapsed_under_budget": true,
+    "timeout_semantics_preserved": true,
+    "normal_exit_semantics_preserved": true,
+    "subreaper_state_restored": true,
+    "positive_control_passed": true,
+    "unrelated_child_protected": true,
+    "historical_metrics_unchanged": true
+  },
+  "fixed_contract": true,
+  "summary": {
+    "checks_passed": 10,
+    "checks_total": 10,
+    "passed": true
+  }
+}
