@@ -69,6 +69,8 @@ from typing import Any, Sequence
 
 import numpy as np
 
+from ..linalg_safe import inverse_f64
+
 CS2 = 1.0 / 3.0
 
 #: D2Q9 direction order (Lallemand-Luo moment ordering).
@@ -208,7 +210,7 @@ _M = (
 )
 
 MOMENT_MATRIX = np.asarray(_M, dtype=DTYPE)
-MOMENT_MATRIX_INV = np.linalg.inv(MOMENT_MATRIX)
+MOMENT_MATRIX_INV = inverse_f64(MOMENT_MATRIX)
 
 
 def _mat_apply(mat: np.ndarray, fields: np.ndarray) -> np.ndarray:
