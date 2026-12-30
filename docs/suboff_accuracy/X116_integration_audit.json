@@ -1,0 +1,23 @@
+{
+  "schema": "suboff-accuracy/x116/integration-audit/v1",
+  "case_id": "LBM-SUBOFF-BENCH",
+  "checks": {
+    "all_solver_runs_have_stationarity": true,
+    "S1_gate_present": true,
+    "M1_per_anchor_has_stationary": true,
+    "overall_consistent": true
+  },
+  "metrics": {
+    "n_solver_runs": 4,
+    "n_primary_runs": 3,
+    "n_stationary": 0,
+    "n_not_stationary": 3
+  },
+  "payload_sha256": "6a1a8acebbc3890a32903f6284306c7b9e0eb9fae0dcc24c666c6a774961c022",
+  "source_files": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "benchmarks/LBM-SUBOFF-BENCH/results.json": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+    "benchmarks/LBM-SUBOFF-BENCH/verdict.json": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f",
+    "docs/suboff_accuracy/X46_bench_stationarity.json": "eef5037c9656dfc416002603683e824bba4541dd2ac6123751b983fe0c95889b"
+  }
+}

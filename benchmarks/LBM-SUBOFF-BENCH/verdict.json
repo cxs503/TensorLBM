@@ -53,7 +53,9 @@
      "err_pct_blockage_corrected": 2084.9814099166656,
      "pass_5pct": false,
      "within_15pct_hard_gate": false,
-     "strict_3pct": false
+     "strict_3pct": false,
+     "stationary": false,
+     "eligible_pass": false
     },
     {
      "run_id": "S0-A3",
@@ -64,7 +66,9 @@
      "err_pct_blockage_corrected": 2133.0991813057044,
      "pass_5pct": false,
      "within_15pct_hard_gate": false,
-     "strict_3pct": false
+     "strict_3pct": false,
+     "stationary": false,
+     "eligible_pass": false
     },
     {
      "run_id": "S0-A5",
@@ -75,7 +79,9 @@
      "err_pct_blockage_corrected": 1705.9864566921115,
      "pass_5pct": false,
      "within_15pct_hard_gate": false,
-     "strict_3pct": false
+     "strict_3pct": false,
+     "stationary": false,
+     "eligible_pass": false
     }
    ]
   },
@@ -137,6 +143,49 @@
      "err_pct": 2057.381204805374
     }
    ]
+  },
+  "S1_protocol_stationarity": {
+   "pass": false,
+   "rule": "all declared primary anchors must satisfy protocol stationarity",
+   "n_anchors": 3,
+   "n_stationary": 0,
+   "not_stationary_runs": [
+    "S0-A1",
+    "S0-A3",
+    "S0-A5"
+   ],
+   "per_anchor": [
+    {
+     "run_id": "S0-A1",
+     "stationary": false,
+     "warmup_ftt": 0.44999999999999996,
+     "window_fraction": 0.5,
+     "half_mean_drift_pct": 22.365572222092627,
+     "trend_pct": 15.392834359669902,
+     "ci95_pct_ftt_blocks": null,
+     "n_ftt_blocks": 0
+    },
+    {
+     "run_id": "S0-A3",
+     "stationary": false,
+     "warmup_ftt": 0.44999999999999996,
+     "window_fraction": 0.5,
+     "half_mean_drift_pct": 25.00690389063893,
+     "trend_pct": 183.18300627338363,
+     "ci95_pct_ftt_blocks": null,
+     "n_ftt_blocks": 0
+    },
+    {
+     "run_id": "S0-A5",
+     "stationary": false,
+     "warmup_ftt": 0.44999999999999996,
+     "window_fraction": 0.5,
+     "half_mean_drift_pct": 90.82258133524857,
+     "trend_pct": 261.4326310056628,
+     "ci95_pct_ftt_blocks": null,
+     "n_ftt_blocks": 0
+    }
+   ]
   }
  },
  "honest_flags": {
@@ -149,7 +198,7 @@
   "non_finite_runs": [],
   "n_solver_runs": 4,
   "anchor_grade": "TRANSCRIBED-SECONDARY (grade C) - the experimental table is an in-repo second-hand transcription; agreement may only be claimed against it",
-  "blocking_issue": "M1 primary metric not met (see per-anchor table)"
+  "blocking_issue": "S1 protocol stationarity gate failed: 3 of 3 primary anchors not stationary"
  },
  "explicit_answers": {
   "is_error_below_3pct": {
