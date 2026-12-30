@@ -119,12 +119,15 @@ def _sme_mm_out(A: torch.Tensor, X: torch.Tensor, out: torch.Tensor, threads: in
 
 def _measure(fn, repeats: int, warmup: int) -> dict[str, float]:
     for _ in range(warmup):
-        fn()
+        if fn() is False:
+            raise AssertionError("route became unavailable during warmup")
     samples = []
     for _ in range(repeats):
         t0 = time.perf_counter()
-        fn()
+        available = fn()
         samples.append(time.perf_counter() - t0)
+        if available is False:
+            raise AssertionError("route became unavailable during timing")
     return {
         "median_s": statistics.median(samples),
         "min_s": min(samples),

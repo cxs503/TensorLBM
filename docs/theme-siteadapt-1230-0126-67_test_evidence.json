@@ -1,0 +1,124 @@
+{
+  "schema": "theme-siteadapt-1230-0126-67-test-evidence/v1",
+  "commands": [
+    {
+      "name": "new_contract_tests",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_theme-siteadapt-1230-0126-67_sme_timing_contract.py"
+      ],
+      "returncode": 0,
+      "counts": {
+        "passed": 23
+      },
+      "tail": ".......................                                                  [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n23 passed, 1 warning in 14.43s\n"
+    },
+    {
+      "name": "existing_sme_tests",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_sme_f64_gemm.py",
+        "tests/test_sme_bf16_gemm.py"
+      ],
+      "returncode": 0,
+      "counts": {
+        "passed": 14,
+        "skipped": 29
+      },
+      "tail": "....ssssssss.......sssssssssssssssssssss...                              [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n14 passed, 29 skipped, 1 warning in 5.51s\n"
+    },
+    {
+      "name": "variant_and_t08_tests",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_theme-siteadapt-1229-2143-27_sme_f64_variants.py",
+        "tests/test_theme_siteadapt_t08_micro.py"
+      ],
+      "returncode": 0,
+      "counts": {
+        "passed": 75
+      },
+      "tail": "........................................................................ [ 96%]\n...                                                                      [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n75 passed, 1 warning in 20.31s\n"
+    },
+    {
+      "name": "contract_check",
+      "command": [
+        "/usr/bin/python3",
+        "benchmarks/theme-siteadapt-1230-0126-67_sme_timing_contract.py",
+        "--check",
+        "docs/theme-siteadapt-1230-0126-67_sme_timing_contract_evidence.json"
+      ],
+      "returncode": 0,
+      "counts": {},
+      "tail": "{\"expected_messages\": 8, \"failure_cases\": 8, \"failure_false_accepts\": 0, \"failure_rejected\": 8, \"legal_controls\": 4, \"legal_passed\": 4, \"ok\": true, \"status\": \"PASS\"}\n"
+    }
+  ],
+  "smoke": [
+    {
+      "benchmark": "fp64",
+      "returncode": 0,
+      "stderr_tail": "",
+      "rows": 12,
+      "available": 9,
+      "max_relative_error": 2.3025914980950304e-17,
+      "all_timings_finite": true
+    },
+    {
+      "benchmark": "bf16",
+      "returncode": 0,
+      "stderr_tail": "",
+      "rows": 12,
+      "available": 9,
+      "max_relative_error": 1.6722333384677768e-06,
+      "all_timings_finite": true
+    }
+  ],
+  "sha256": {
+    "benchmarks/sme_f64_gemm_benchmark.py": "bd9bf39a0a346af47a28091baeff3fbeb3973dcdb382e73f985f2e57efc7e05a",
+    "benchmarks/sme_bf16_gemm_benchmark.py": "deeaaacd4b6120bb65fd02f27dc9958dee0609d8df71db0b053af957bf181bdb",
+    "benchmarks/theme-siteadapt-1230-0126-67_sme_timing_contract.py": "2f9a4c54c24436bc411b5adfeef8b34360d3bbfe4ae4278ceb79027460e7aa84",
+    "docs/theme-siteadapt-1230-0126-67_sme_timing_contract_evidence.json": "bef54a4fc7d4d0fce6bf2028e373b7b360b5ab7dbb07d673b67e3e60c07031ec",
+    "docs/theme-siteadapt-1230-0126-67_sme_timing_contract_evidence.md": "9974cc1d62cc3c565f09382f5d3e57b38afc00cc54a1d94021724ce6ef484ca2",
+    "docs/theme-siteadapt-1230-0126-67_sme_timing_contract_prefix.json": "2298f67444133ec9a3056eec966af7e428e3b6428903b63b161fdbe6c268c2a0",
+    "tests/test_theme-siteadapt-1230-0126-67_sme_timing_contract.py": "d6365c37918119d20aee1c87386f8fa86b30aacdb21fb28442266975793e6eeb"
+  },
+  "site_gate": {
+    "benchmarks/sme_f64_gemm_benchmark.py": {
+      "returncode": 0,
+      "stdout": "[]"
+    },
+    "benchmarks/sme_bf16_gemm_benchmark.py": {
+      "returncode": 0,
+      "stdout": "[]"
+    },
+    "benchmarks/theme-siteadapt-1230-0126-67_sme_timing_contract.py": {
+      "returncode": 0,
+      "stdout": "[]"
+    },
+    "docs/theme-siteadapt-1230-0126-67_sme_timing_contract_evidence.json": {
+      "returncode": 0,
+      "stdout": "[]"
+    },
+    "docs/theme-siteadapt-1230-0126-67_sme_timing_contract_evidence.md": {
+      "returncode": 0,
+      "stdout": "[]"
+    },
+    "docs/theme-siteadapt-1230-0126-67_sme_timing_contract_prefix.json": {
+      "returncode": 0,
+      "stdout": "[]"
+    },
+    "tests/test_theme-siteadapt-1230-0126-67_sme_timing_contract.py": {
+      "returncode": 0,
+      "stdout": "[]"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "theme-siteadapt-1230-0126-67-sme-timing-prefix/v1",
+  "kind": "pre_fix_counterexample",
+  "is_performance_measurement": false,
+  "source_commit": "23577e7b874a5f52894eb018d69ba828849f7a45",
+  "reproduction": "Loaded benchmark source from source_commit with git show; scripted SME route returned True for availability/equivalence and False thereafter; run_micro still emitted available=true with finite GFLOPS.",
+  "rows": [
+    {
+      "benchmark": "fp64",
+      "phase": "warmup",
+      "raised": false,
+      "calls": 7,
+      "available": true,
+      "gflops": 170.57970069391783,
+      "samples_s": [
+        1.3671815395355225e-06,
+        8.083879947662354e-07
+      ],
+      "finite_gflops": true
+    },
+    {
+      "benchmark": "bf16",
+      "phase": "warmup",
+      "raised": false,
+      "calls": 7,
+      "available": true,
+      "gflops": 2074.852543489865,
+      "samples_s": [
+        2.9206275939941406e-06,
+        1.169741153717041e-06
+      ],
+      "finite_gflops": true
+    },
+    {
+      "benchmark": "fp64",
+      "phase": "timed",
+      "raised": false,
+      "calls": 7,
+      "available": true,
+      "gflops": 178.52785879076703,
+      "samples_s": [
+        1.4603137969970703e-06,
+        6.183981895446777e-07
+      ],
+      "finite_gflops": true
+    },
+    {
+      "benchmark": "bf16",
+      "phase": "timed",
+      "raised": false,
+      "calls": 7,
+      "available": true,
+      "gflops": 1070.0742568115886,
+      "samples_s": [
+        6.590038537979126e-06,
+        1.341104507446289e-06
+      ],
+      "finite_gflops": true
+    }
+  ]
+}
