@@ -1,0 +1,22 @@
+{
+  "counterexamples": 3,
+  "defect": "Sequential division by column scale and row scale can overflow an intermediate even when the final float64 inverse is finite.",
+  "family": {
+    "generator": "fixed deterministic powers-of-two row/column scales and near-singular balanced matrices",
+    "size": 100
+  },
+  "hypothesis": "The pure-torch inverse fallback rejects finite representable inverses when sequential diagonal rescaling overflows; exponent-combined rescaling removes these false rejections without weakening the residual gate.",
+  "reference": {
+    "precision_digits": 80,
+    "qualification": "independent 80-digit decimal equilibrated Gauss-Jordan inverse of each stored float64 matrix"
+  },
+  "scenario": "infra-for:suboff",
+  "schema": "extreme-scale-no-lapack-inverse-case-v1",
+  "serves": "pending-card: no-LAPACK MRT/moment inverse reliability for the SUBOFF production evidence chain",
+  "stop_rule": "Any counterexample or family case above the predeclared error or residual threshold is a failure; no tolerance relaxation.",
+  "task_key": "theme-siteadapt-1230-1003-05",
+  "thresholds": {
+    "equilibrated_two_sided_residual_max_exclusive": 1e-10,
+    "relative_frobenius_error_max": 1e-12
+  }
+}
