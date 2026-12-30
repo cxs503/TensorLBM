@@ -565,20 +565,28 @@ def run_app_once(
     nz, ny, nx = cfg.shape
     ctx = multiprocessing.get_context("spawn")
     barrier, q = ctx.Barrier(P), ctx.Queue()
-    shm_lo = [shared_memory.SharedMemory(create=True, size=19 * ny * nx * 8) for _ in range(P)]
-    shm_hi = [shared_memory.SharedMemory(create=True, size=19 * ny * nx * 8) for _ in range(P)]
-    names = {"lo": [shm.name for shm in shm_lo], "hi": [shm.name for shm in shm_hi]}
-    procs = [
-        ctx.Process(target=target, args=(rank, cfg, barrier, q, names, threads, enabled))
-        for rank in range(P)
-    ]
+    shm_lo = []
+    shm_hi = []
+    procs = []
     records = []
     dead = ""
     timed_out = False
-    subreaper_enabled = _enable_child_subreaper()
-    t0 = time.perf_counter()
-    deadline = t0 + max_wall_s if max_wall_s > 0.0 else None
+    subreaper_enabled = False
     try:
+        # Append incrementally so a partial allocation failure still leaves every
+        # created segment reachable by the unconditional cleanup below.
+        for _ in range(P):
+            shm_lo.append(shared_memory.SharedMemory(create=True, size=19 * ny * nx * 8))
+        for _ in range(P):
+            shm_hi.append(shared_memory.SharedMemory(create=True, size=19 * ny * nx * 8))
+        names = {"lo": [shm.name for shm in shm_lo], "hi": [shm.name for shm in shm_hi]}
+        procs = [
+            ctx.Process(target=target, args=(rank, cfg, barrier, q, names, threads, enabled))
+            for rank in range(P)
+        ]
+        subreaper_enabled = _enable_child_subreaper()
+        t0 = time.perf_counter()
+        deadline = t0 + max_wall_s if max_wall_s > 0.0 else None
         for proc in procs:
             proc.start()
         while len(records) < P and not dead:
@@ -601,10 +609,12 @@ def run_app_once(
             except queue.Empty:
                 continue
     finally:
-        cleanup = _terminate_workers(procs)
-        for shm in shm_lo + shm_hi:
-            shm.close()
-            shm.unlink()
+        try:
+            cleanup = _terminate_workers(procs)
+        finally:
+            for shm in shm_lo + shm_hi:
+                shm.close()
+                shm.unlink()
     wall_s = time.perf_counter() - t0
     errors = [record for record in records if "error" in record]
     if dead or errors or len(records) != P:
