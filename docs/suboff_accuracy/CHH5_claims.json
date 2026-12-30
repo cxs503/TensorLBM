@@ -1,0 +1,719 @@
+{
+  "schema": "suboff-chh5-claims/v1",
+  "lane": "CH-H5",
+  "target_lane": "H5-r2",
+  "target_commit": "9a605ed6b",
+  "status": "recompute_complete_queue_blocked",
+  "independence": "Independent raw-sample implementation; no import of H5-r2 analysis modules. Same merged runner is used only for the separate queue reproduction. Independent approval remains pending.",
+  "claims": {
+    "K1": {
+      "verdict": "CONFIRMED",
+      "summary": "All six primary runs satisfy the frozen stationarity triple and sampling contract; independent values reproduce the reported metrics to floating-point roundoff.",
+      "runs": [
+        {
+          "run": "sah5r2_re1e3_L060_stair.json",
+          "L": 60,
+          "wall": "stair",
+          "C_T": {
+            "original": 0.07784144524314614,
+            "independent": 0.07784144524314614,
+            "relative_difference": 0.0
+          },
+          "half_window_pct": {
+            "original": 0.000241073601551428,
+            "independent": 0.00024107360153359967,
+            "relative_difference": -7.395385581009335e-11
+          },
+          "linear_trend_pct": {
+            "original": 0.0004397927609784153,
+            "independent": 0.00043979276095167276,
+            "relative_difference": -6.080716575750911e-11
+          },
+          "ci95_pct": {
+            "original": 0.0005524265435163438,
+            "independent": 0.0005524265435040308,
+            "relative_difference": -2.2288861671799526e-11
+          },
+          "stationary": true,
+          "sampling_contract": {
+            "warmup_flowthroughs": 2.0001979325925037,
+            "warmup_at_least_2": true,
+            "sample_steps": 24962.0,
+            "requested_steps": 31198.0,
+            "sample_fraction": 0.8001153920123085,
+            "sample_at_least_20pct": true
+          },
+          "evidence": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_stair.json"
+        },
+        {
+          "run": "sah5r2_re1e3_L060_bfl.json",
+          "L": 60,
+          "wall": "bfl",
+          "C_T": {
+            "original": 0.0776920045093384,
+            "independent": 0.0776920045093384,
+            "relative_difference": 0.0
+          },
+          "half_window_pct": {
+            "original": 0.00015619564386634696,
+            "independent": 0.00015619564388420955,
+            "relative_difference": 1.1436031578889196e-10
+          },
+          "linear_trend_pct": {
+            "original": 0.000264415742961313,
+            "independent": 0.0002644157429538703,
+            "relative_difference": -2.81478045524324e-11
+          },
+          "ci95_pct": {
+            "original": 0.0005011780878191431,
+            "independent": 0.0005011780878079503,
+            "relative_difference": -2.233311834636803e-11
+          },
+          "stationary": true,
+          "sampling_contract": {
+            "warmup_flowthroughs": 2.0001979325925037,
+            "warmup_at_least_2": true,
+            "sample_steps": 24962.0,
+            "requested_steps": 31198.0,
+            "sample_fraction": 0.8001153920123085,
+            "sample_at_least_20pct": true
+          },
+          "evidence": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_bfl.json"
+        },
+        {
+          "run": "sah5r2_re1e3_L090_stair.json",
+          "L": 90,
+          "wall": "stair",
+          "C_T": {
+            "original": 0.07757542016876977,
+            "independent": 0.07757542016876977,
+            "relative_difference": 0.0
+          },
+          "half_window_pct": {
+            "original": 0.0004336815403390036,
+            "independent": 0.0004336815403390036,
+            "relative_difference": 0.0
+          },
+          "linear_trend_pct": {
+            "original": 0.0005544922806777768,
+            "independent": 0.0005544922806747952,
+            "relative_difference": -5.377091942002635e-12
+          },
+          "ci95_pct": {
+            "original": 0.0005801524801323991,
+            "independent": 0.0005801524801404169,
+            "relative_difference": 1.3820131362564856e-11
+          },
+          "stationary": true,
+          "sampling_contract": {
+            "warmup_flowthroughs": 2.0001979325925037,
+            "warmup_at_least_2": true,
+            "sample_steps": 37453.0,
+            "requested_steps": 46807.0,
+            "sample_fraction": 0.8001580960112804,
+            "sample_at_least_20pct": true
+          },
+          "evidence": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L090_stair.json"
+        },
+        {
+          "run": "sah5r2_re1e3_L090_bfl.json",
+          "L": 90,
+          "wall": "bfl",
+          "C_T": {
+            "original": 0.07608975224287677,
+            "independent": 0.07608975224287677,
+            "relative_difference": 0.0
+          },
+          "half_window_pct": {
+            "original": 0.00011833379046732976,
+            "independent": 0.00011833379043085236,
+            "relative_difference": -3.082585218520315e-10
+          },
+          "linear_trend_pct": {
+            "original": 4.25081197655126e-05,
+            "independent": 4.2508119801990025e-05,
+            "relative_difference": 8.581284385402532e-10
+          },
+          "ci95_pct": {
+            "original": 0.0002496718950290808,
+            "independent": 0.00024967189504213587,
+            "relative_difference": 5.2288788803013774e-11
+          },
+          "stationary": true,
+          "sampling_contract": {
+            "warmup_flowthroughs": 2.0001979325925037,
+            "warmup_at_least_2": true,
+            "sample_steps": 37453.0,
+            "requested_steps": 46807.0,
+            "sample_fraction": 0.8001580960112804,
+            "sample_at_least_20pct": true
+          },
+          "evidence": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L090_bfl.json"
+        },
+        {
+          "run": "sah5r2_re1e3_L120_stair.json",
+          "L": 120,
+          "wall": "stair",
+          "C_T": {
+            "original": 0.07498113994550824,
+            "independent": 0.07498113994550824,
+            "relative_difference": 0.0
+          },
+          "half_window_pct": {
+            "original": 0.00020179784150734764,
+            "independent": 0.00020179784145182248,
+            "relative_difference": -2.751524205094903e-10
+          },
+          "linear_trend_pct": {
+            "original": 0.0006253888798008458,
+            "independent": 0.0006253888797067616,
+            "relative_difference": -1.5044118730189863e-10
+          },
+          "ci95_pct": {
+            "original": 0.0003550918487686764,
+            "independent": 0.00035509184874723144,
+            "relative_difference": -6.039276019722802e-11
+          },
+          "stationary": true,
+          "sampling_contract": {
+            "warmup_flowthroughs": 2.0000375575177287,
+            "warmup_at_least_2": true,
+            "sample_steps": 49924.0,
+            "requested_steps": 62395.0,
+            "sample_fraction": 0.8001282154018752,
+            "sample_at_least_20pct": true
+          },
+          "evidence": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L120_stair.json"
+        },
+        {
+          "run": "sah5r2_re1e3_L120_bfl.json",
+          "L": 120,
+          "wall": "bfl",
+          "C_T": {
+            "original": 0.07553427701923685,
+            "independent": 0.07553427701923685,
+            "relative_difference": 0.0
+          },
+          "half_window_pct": {
+            "original": 0.00024716546385990566,
+            "independent": 0.0002471654638415328,
+            "relative_difference": -7.433415461006529e-11
+          },
+          "linear_trend_pct": {
+            "original": 0.00036008659636817025,
+            "independent": 0.0003600865963222382,
+            "relative_difference": -1.2755837865194881e-10
+          },
+          "ci95_pct": {
+            "original": 0.00024816677689188825,
+            "independent": 0.000248166776875725,
+            "relative_difference": -6.513052222274962e-11
+          },
+          "stationary": true,
+          "sampling_contract": {
+            "warmup_flowthroughs": 2.0000375575177287,
+            "warmup_at_least_2": true,
+            "sample_steps": 49924.0,
+            "requested_steps": 62395.0,
+            "sample_fraction": 0.8001282154018752,
+            "sample_at_least_20pct": true
+          },
+          "evidence": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L120_bfl.json"
+        }
+      ],
+      "method": "Complete non-overlapping flow-through block means; half-window drift; block-mean linear trend; Student-t 95% half-width; warmup and sample-fraction contract checks.",
+      "evidence": [
+        "docs/suboff_accuracy/CHH5_recompute.json",
+        "docs/suboff_accuracy/H5R2_results/*.json"
+      ]
+    },
+    "K2": {
+      "verdict": "CONFIRMED",
+      "summary": "Independent Delta(L) and signed differences reproduce 0.192350%, 1.952520%, and +0.732299%/-0.732299%, including the L=120 sign flip.",
+      "points": [
+        {
+          "L": 60,
+          "C_T_stair": {
+            "original": 0.07784144524314614,
+            "independent": 0.07784144524314614,
+            "relative_difference": 0.0
+          },
+          "C_T_BFL": {
+            "original": 0.0776920045093384,
+            "independent": 0.0776920045093384,
+            "relative_difference": 0.0
+          },
+          "delta_pct": {
+            "original": 0.1923502099753071,
+            "independent": 0.1923502099753071,
+            "relative_difference": 0.0
+          },
+          "signed_delta_pct": {
+            "original": 0.1923502099753071,
+            "independent": 0.1923502099753071,
+            "relative_difference": 0.0
+          }
+        },
+        {
+          "L": 90,
+          "C_T_stair": {
+            "original": 0.07757542016876977,
+            "independent": 0.07757542016876977,
+            "relative_difference": 0.0
+          },
+          "C_T_BFL": {
+            "original": 0.07608975224287677,
+            "independent": 0.07608975224287677,
+            "relative_difference": 0.0
+          },
+          "delta_pct": {
+            "original": 1.952520388226234,
+            "independent": 1.952520388226234,
+            "relative_difference": 0.0
+          },
+          "signed_delta_pct": {
+            "original": 1.952520388226234,
+            "independent": 1.952520388226234,
+            "relative_difference": 0.0
+          }
+        },
+        {
+          "L": 120,
+          "C_T_stair": {
+            "original": 0.07498113994550824,
+            "independent": 0.07498113994550824,
+            "relative_difference": 0.0
+          },
+          "C_T_BFL": {
+            "original": 0.07553427701923685,
+            "independent": 0.07553427701923685,
+            "relative_difference": 0.0
+          },
+          "delta_pct": {
+            "original": 0.7322994216092522,
+            "independent": 0.7322994216092522,
+            "relative_difference": 0.0
+          },
+          "signed_delta_pct": {
+            "original": -0.7322994216092522,
+            "independent": -0.7322994216092522,
+            "relative_difference": -0.0
+          }
+        }
+      ],
+      "method": "Direct arithmetic on independently recomputed raw-force means.",
+      "evidence": [
+        "docs/suboff_accuracy/CHH5_recompute.json"
+      ]
+    },
+    "K3": {
+      "verdict": "REFUTED",
+      "verdict_scope": "The numerical slope and R-squared are confirmed, but the inference 'therefore no finite critical L' is not supported and is refuted as stated. The separate statement that the measured 2% gate is already satisfied is confirmed.",
+      "original": {
+        "slope": 2.1772640207548917,
+        "r_squared": 0.4247815636300939,
+        "slope_ci95": [
+          -30.01514788378391,
+          34.36967592529369
+        ],
+        "critical_L_at_2pct": null
+      },
+      "independent": {
+        "slope": 2.1772640207548917,
+        "r_squared": 0.4247815636300941,
+        "slope_ci95": [
+          -30.015147883784053,
+          34.36967592529383
+        ],
+        "residuals_relative_pct": [
+          -34.34920330526604,
+          175.64222747277455,
+          -44.73957147051104
+        ],
+        "critical_L_at_2pct": null,
+        "leave_one_out": [
+          {
+            "omitted_L": 60.0,
+            "slope": -3.408925829738273,
+            "intercept": 11.403468272897305,
+            "r_squared": 1.0,
+            "critical_L_at_2pct": 89.36790940607008
+          },
+          {
+            "omitted_L": 90.0,
+            "slope": 1.9286982518344853,
+            "intercept": -14.150362943706872,
+            "r_squared": 1.0,
+            "critical_L_at_2pct": null
+          },
+          {
+            "omitted_L": 120.0,
+            "slope": 5.715802806699787,
+            "intercept": -29.656073884486155,
+            "r_squared": 1.0,
+            "critical_L_at_2pct": null
+          }
+        ],
+        "leave_one_out_slope_interval": [
+          -3.408925829738273,
+          5.715802806699787
+        ],
+        "leave_one_out_critical_L_interval": [
+          89.36790940607008,
+          89.36790940607008
+        ]
+      },
+      "relative_difference": {
+        "slope": 0.0,
+        "r_squared": 5.227265586281213e-16
+      },
+      "alternative_models": {
+        "linear_delta": {
+          "model": "delta = intercept + slope * L",
+          "n": 3,
+          "intercept": 0.0014913285581934677,
+          "slope": 8.999153527232423e-05,
+          "r_squared": 0.0896384720063611,
+          "residuals": [
+            -0.0049673185747798505,
+            0.009934637149559694,
+            -0.004967318574779851
+          ],
+          "critical_L_at_2pct": null
+        },
+        "intercept_power": {
+          "model": "delta = a + b * (L/L0)^p",
+          "n": 3,
+          "L0": 86.53497421844449,
+          "a": 0.01347759543814551,
+          "b": -0.00029301763657901207,
+          "p": -10.01,
+          "r_squared": 0.5279998670646862,
+          "sse": 7.675797401304699e-05,
+          "critical_L_at_2pct": null,
+          "critical_reason": "asymptote already below 2 percent",
+          "search_range_p": [
+            -10.0,
+            10.0
+          ]
+        }
+      },
+      "method": "Independent natural-log OLS, residual reconstruction, Student-t slope interval, leave-one-out refits, linear Delta(L), and profiled Delta=a+b(L/L0)^p.",
+      "evidence": [
+        "docs/suboff_accuracy/CHH5_recompute.json",
+        "docs/suboff_accuracy/H5R2_fit.json"
+      ]
+    },
+    "K4": {
+      "verdict": "CONFIRMED",
+      "rows": [
+        {
+          "L": 60,
+          "voxel_cb": 0.7727806370593907,
+          "analytic_cb": 0.7919,
+          "difference_pct": {
+            "original": 2.414365821519048,
+            "independent": 2.414365821519048,
+            "relative_difference": 0.0
+          },
+          "within_3pct": true,
+          "delta_pct": 0.1923502099753071,
+          "delta_over_cb_error": 0.07966904114567279
+        },
+        {
+          "L": 90,
+          "voxel_cb": 0.8090345434893375,
+          "analytic_cb": 0.7919,
+          "difference_pct": {
+            "original": 2.163725658459074,
+            "independent": 2.163725658459074,
+            "relative_difference": 0.0
+          },
+          "within_3pct": true,
+          "delta_pct": 1.952520388226234,
+          "delta_over_cb_error": 0.9023881473110356
+        },
+        {
+          "L": 120,
+          "voxel_cb": 0.7721853578571741,
+          "analytic_cb": 0.7919,
+          "difference_pct": {
+            "original": 2.489536828239162,
+            "independent": 2.489536828239162,
+            "relative_difference": 0.0
+          },
+          "within_3pct": true,
+          "delta_pct": 0.7322994216092522,
+          "delta_over_cb_error": 0.2941508690703742
+        }
+      ],
+      "caveat": "The 3% Cb check passes arithmetically, but common-mask Cb error cannot by itself explain the paired stair/BFL drag difference.",
+      "method": "Recompute |Cb_voxel-Cb_analytic|/Cb_analytic directly from committed geometry metadata; compare with paired Delta(L).",
+      "evidence": [
+        "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_stair.json",
+        "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L090_stair.json",
+        "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L120_stair.json"
+      ]
+    },
+    "K5": {
+      "verdict": "UNVERIFIABLE",
+      "status": "identity_and_micro_supported_production_L_unverified",
+      "claim": "L=120 z=0 half-domain with 2 F_upper - F_center equals full-domain force.",
+      "identity_argument": "If the initial field, geometry, boundary conditions, and collision/streaming operators are exactly mirror-symmetric in z, the lower half mirrors the upper half. The upper control-volume sum U includes the centre layer C once; the full sum is U+U-C=2U-C. The implemented reconstruction is therefore algebraically exact under those assumptions.",
+      "limitations": [
+        "The identity assumes exact z-mirror symmetry of the discrete state and operators.",
+        "Floating-point reduction order and half-domain boundary updates can break bitwise equality.",
+        "BFL link filtering and interpolation must also be mirror-symmetric.",
+        "A short smoke checks implementation consistency but does not establish production-L stationarity or absolute-force accuracy.",
+        "Both L=120 arms use the same reconstruction, so a common bias may cancel in Delta but not in absolute C_T."
+      ],
+      "micro_check": {
+        "schema": "suboff-chh5-k5-micro/v1",
+        "purpose": "Independent short full-versus-half implementation check for the z=0 force reconstruction; not a production-L stationarity test.",
+        "runner_sha256": "ee8f0716f255aff58ecc0c323c88f30d2448b85b95709b1262432741b88d5ab2",
+        "settings": {
+          "Re": 1000.0,
+          "Ma": 0.1,
+          "L": 20.0,
+          "backend": "c",
+          "threads": 2,
+          "smoke_steps": 40,
+          "sample_interval": 1,
+          "source_commit": "9a605ed6b"
+        },
+        "results": {
+          "stair": {
+            "full_CT": 0.1992497969030637,
+            "half_CT": 0.1992491748707683,
+            "absolute_relative_difference_pct": 0.00031218716659313936,
+            "full_sample_count": 30,
+            "half_sample_count": 30,
+            "full_completed_steps": 40,
+            "half_completed_steps": 40
+          },
+          "bfl": {
+            "full_CT": 0.1513305645375171,
+            "half_CT": 0.15132820323331736,
+            "absolute_relative_difference_pct": 0.0015603617200158142,
+            "full_sample_count": 30,
+            "half_sample_count": 30,
+            "full_completed_steps": 40,
+            "half_completed_steps": 40
+          }
+        },
+        "interpretation": {
+          "stair": "Full/half agreement is within 0.0004%.",
+          "bfl": "Full/half agreement is within 0.0016%.",
+          "limitation": "The check uses L=20 and 40 steps, has no stationarity confidence interval, and cannot establish production-L=120 absolute-force equivalence."
+        }
+      },
+      "evidence": [
+        "tools/suboff_accuracy/h5r2_cbackend.py",
+        "tools/suboff_accuracy/h5r2_runner.py",
+        "docs/suboff_accuracy/H5R2_plan.md",
+        "docs/suboff_accuracy/CHH5_k5_micro.json"
+      ]
+    },
+    "K6": {
+      "verdict": "CONFIRMED",
+      "rows": [
+        {
+          "artifact": "sah5r2_re1e3_L060_bfl_prewall_invalid.json",
+          "reported_conclusion": "Pre-wall BFL observation omitted momentum transfer and produced a spurious negative C_T; artifact excluded.",
+          "independent": {
+            "C_T": -0.19025878091922266,
+            "statistical_stationary": true,
+            "physically_valid": false
+          },
+          "assessment": "Confirmed: statistical stationarity does not make a negative drag artifact physically valid."
+        },
+        {
+          "artifact": "sah5r2_re1e3_L060_stair_even.json",
+          "reported_conclusion": "Even-grid C result was canonical before the odd-grid refinement.",
+          "independent": {
+            "C_T": 0.07807833988393147,
+            "relative_difference_to_final_odd_python": 0.0030432970514018983
+          },
+          "assessment": "Confirmed as historical evidence only; it is not the final-grid canonical point."
+        },
+        {
+          "artifact": "sah5r2_re1e3_L060_stair_python.json",
+          "reported_conclusion": "Python and C implementations agreed by about 0.085% on the even grid.",
+          "independent": {
+            "C_T": 0.07814467128010708,
+            "relative_difference_to_even_c": 0.0008495492639087224
+          },
+          "assessment": "Confirmed for the even-grid pair. It does not isolate backend error for the final odd grid because grid parity changed at the same time."
+        },
+        {
+          "artifact": "sah5r2_re1e3_L120_stair_partial_invalid.json",
+          "reported_conclusion": "Wall-budget partial run had only five blocks and was excluded.",
+          "independent": {
+            "C_T": 0.07498129594998774,
+            "block_count": 5,
+            "stationary": false,
+            "relative_difference_to_final": 2.080582925448106e-06
+          },
+          "assessment": "Confirmed: low drift and CI do not override the eight-block requirement."
+        },
+        {
+          "artifact": "sah5r2_re1e5_L090_stair_diverged_invalid.json",
+          "reported_conclusion": "High-Re stair arm diverged; no high-Re Delta or extrapolation was reported.",
+          "independent": {
+            "C_T": null,
+            "finite": false,
+            "stationary": false
+          },
+          "assessment": "Confirmed: nonfinite raw forces fail closed."
+        }
+      ],
+      "method": "Independent raw-sample stationarity recomputation and direct artifact comparisons; no H5-r2 analysis import.",
+      "evidence": [
+        "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_bfl_prewall_invalid.json",
+        "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_stair_even.json",
+        "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_stair_python.json",
+        "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L120_stair_partial_invalid.json",
+        "docs/suboff_accuracy/H5R2_results/sah5r2_re1e5_L090_stair_diverged_invalid.json"
+      ]
+    }
+  },
+  "reproduction": {
+    "schema": "suboff-chh5-queue/v1",
+    "status": "blocked_staging_missing_runner",
+    "acceptance": "absolute relative C_T difference <= 3x reported CI95 half-width",
+    "stop_rule_applied": "No retry after repeated staging failures; reproduction remains UNVERIFIABLE.",
+    "jobs": [
+      {
+        "job_id": "cj18011",
+        "run_id": "chh5_re1e3_L060_stair",
+        "cores": 32,
+        "submitted_at": "2026-12-30T20:44:21.877551+00:00",
+        "started_at": "2026-12-30T20:44:54.378744+00:00",
+        "finished_at": "2026-12-30T20:45:37.534615+00:00",
+        "waited_s": 32.501193,
+        "wall_s": 43.155871,
+        "rc": 2,
+        "valid": false,
+        "invalid_reason": "staging_missing_runner",
+        "log_evidence": "python3: can't open file 'tools/suboff_accuracy/h5r2_runner.py': [Errno 2] No such file or directory"
+      },
+      {
+        "job_id": "cj18012",
+        "run_id": "chh5_re1e3_L060_bfl",
+        "cores": 32,
+        "submitted_at": "2026-12-30T20:44:27.401080+00:00",
+        "started_at": "2026-12-30T20:44:54.456163+00:00",
+        "finished_at": "2026-12-30T20:45:37.551050+00:00",
+        "waited_s": 27.055083,
+        "wall_s": 43.094887,
+        "rc": 2,
+        "valid": false,
+        "invalid_reason": "staging_missing_runner",
+        "log_evidence": "python3: can't open file 'tools/suboff_accuracy/h5r2_runner.py': [Errno 2] No such file or directory"
+      },
+      {
+        "job_id": "cj18013",
+        "run_id": "chh5_re1e3_L090_stair",
+        "cores": 32,
+        "submitted_at": "2026-12-30T20:44:33.464565+00:00",
+        "started_at": "2026-12-30T20:44:54.531684+00:00",
+        "finished_at": "2026-12-30T20:45:37.565181+00:00",
+        "waited_s": 21.067119,
+        "wall_s": 43.033497,
+        "rc": 2,
+        "valid": false,
+        "invalid_reason": "staging_missing_runner",
+        "log_evidence": "python3: can't open file 'tools/suboff_accuracy/h5r2_runner.py': [Errno 2] No such file or directory"
+      },
+      {
+        "job_id": "cj18014",
+        "run_id": "chh5_re1e3_L090_bfl",
+        "cores": 32,
+        "submitted_at": "2026-12-30T20:44:38.639863+00:00",
+        "started_at": "2026-12-30T20:44:54.614403+00:00",
+        "finished_at": "2026-12-30T20:45:37.578791+00:00",
+        "waited_s": 15.97454,
+        "wall_s": 42.964388,
+        "rc": 2,
+        "valid": false,
+        "invalid_reason": "staging_missing_runner",
+        "log_evidence": "python3: can't open file 'tools/suboff_accuracy/h5r2_runner.py': [Errno 2] No such file or directory"
+      }
+    ],
+    "reproduction_verdict": "UNVERIFIABLE",
+    "note": "The staged local tree contained only the job script, so the unchanged merged runner was absent. No simulation steps or force samples were produced. Existing H5-r2 artifacts were independently recomputed but do not replace queue reproduction."
+  },
+  "refutation_attempts": [
+    {
+      "id": "R-K5",
+      "target": "K5",
+      "result": "Identity is algebraically valid only under exact mirror symmetry. Independent L=20/40-step full/half checks agree within 0.000312% (stair) and 0.001560% (BFL), but production-L=120 equivalence remains UNVERIFIABLE without a full-domain production check.",
+      "status": "partial"
+    },
+    {
+      "id": "R-K3",
+      "target": "K3",
+      "result": "Free log-log residuals reach -44.7% to +175.6%; leave-one-out slopes span [-3.409, +5.716], and omitting L=60 gives a finite critical L=89.37. Linear and intercept-power models give no positive crossing. The no-finite-critical-L inference is model-dependent and not established.",
+      "status": "complete"
+    },
+    {
+      "id": "R-gates-windows",
+      "target": "K1/K2",
+      "result": "All six runs remain stationary when half-window and CI95 gates are relaxed to 5%. Full, half, and 75% force windows change Delta by less than 0.0005 percentage points. K1/K2 are stable to these checks.",
+      "status": "complete"
+    },
+    {
+      "id": "R-K4",
+      "target": "K4",
+      "result": "Cb errors do not track Delta: L=90 has the smallest Cb error (2.164%) but the largest Delta (1.953%); L=60 has 2.414% Cb error but only 0.192% Delta. Both arms share the same voxel mask, so common volume error cannot explain the paired wall-treatment difference.",
+      "status": "complete"
+    }
+  ],
+  "sp1_inputs": [
+    {
+      "item": "Re=1e3 stair/BFL sensitivity at L=60/90/120",
+      "evidence_grade": "A",
+      "value_pct": [
+        0.1923502099753071,
+        1.952520388226234,
+        0.7322994216092522
+      ],
+      "use": "Local same-configuration paired sensitivity only; do not treat as experimental error."
+    },
+    {
+      "item": "Re=1e3 stationarity of six primary runs",
+      "evidence_grade": "A",
+      "value": "6/6 stationary",
+      "use": "Supports internal reproducibility of the paired comparison."
+    },
+    {
+      "item": "Geometry term at Re=1.1647e7",
+      "evidence_grade": "B",
+      "value": null,
+      "use": "WITHHELD/unknown. Cross-Re extrapolation is not supported: the Re=1e5 spot check diverged, and boundary-layer resolution, effective viscosity, and wall-model sensitivity change with Re."
+    },
+    {
+      "item": "Critical-L inference",
+      "evidence_grade": "B",
+      "value": null,
+      "use": "Do not put a critical L in the error budget. Add L=180/240 and repeated seeds or longer windows, then fit predeclared monotone/constrained models."
+    },
+    {
+      "item": "Half-domain absolute force at L=120",
+      "evidence_grade": "B",
+      "value": null,
+      "use": "Carry as a systematic unknown until a production-L full-domain force check is available."
+    },
+    {
+      "item": "Cb within 3% as drag validation",
+      "evidence_grade": "C",
+      "value": null,
+      "use": "Insufficient alone. Add wetted-area, boundary-layer resolution, and paired force sensitivity checks."
+    }
+  ],
+  "notes": [
+    "Verdicts are challenge conclusions, not independent approval.",
+    "K3 is REFUTED as an inference while its slope/R-squared arithmetic is confirmed.",
+    "Queue reproduction results will be appended without altering the preregistration."
+  ]
+}

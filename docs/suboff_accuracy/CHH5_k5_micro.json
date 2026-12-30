@@ -1,0 +1,40 @@
+{
+  "schema": "suboff-chh5-k5-micro/v1",
+  "purpose": "Independent short full-versus-half implementation check for the z=0 force reconstruction; not a production-L stationarity test.",
+  "runner_sha256": "ee8f0716f255aff58ecc0c323c88f30d2448b85b95709b1262432741b88d5ab2",
+  "settings": {
+    "Re": 1000.0,
+    "Ma": 0.1,
+    "L": 20.0,
+    "backend": "c",
+    "threads": 2,
+    "smoke_steps": 40,
+    "sample_interval": 1,
+    "source_commit": "9a605ed6b"
+  },
+  "results": {
+    "stair": {
+      "full_CT": 0.1992497969030637,
+      "half_CT": 0.1992491748707683,
+      "absolute_relative_difference_pct": 0.00031218716659313936,
+      "full_sample_count": 30,
+      "half_sample_count": 30,
+      "full_completed_steps": 40,
+      "half_completed_steps": 40
+    },
+    "bfl": {
+      "full_CT": 0.1513305645375171,
+      "half_CT": 0.15132820323331736,
+      "absolute_relative_difference_pct": 0.0015603617200158142,
+      "full_sample_count": 30,
+      "half_sample_count": 30,
+      "full_completed_steps": 40,
+      "half_completed_steps": 40
+    }
+  },
+  "interpretation": {
+    "stair": "Full/half agreement is within 0.0004%.",
+    "bfl": "Full/half agreement is within 0.0016%.",
+    "limitation": "The check uses L=20 and 40 steps, has no stationarity confidence interval, and cannot establish production-L=120 absolute-force equivalence."
+  }
+}
