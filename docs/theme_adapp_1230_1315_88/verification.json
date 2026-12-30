@@ -1,0 +1,74 @@
+{
+  "base_commit": "73745be10",
+  "checks": [
+    {
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 45,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py tests/test_diff3d_checkpoint_gradient.py tests/test_theme_adapp_1229_1748_49_checkpoint_accounting.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 70,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1229_2219_60_peak_memory.py::test_fresh_child_measurement_is_covered_by_model",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 1,
+      "skipped": 0
+    },
+    {
+      "command": "python3 -m ruff check src/tensorlbm/diff3d.py benchmarks/theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py tests/test_theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=src python3 benchmarks/theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py --output-dir docs/theme_adapp_1230_1315_88 --check",
+      "exit_code": 0,
+      "verdict": {
+        "cases": 6,
+        "max_gradient_relative_error": 0.0,
+        "model_covers": 6,
+        "payload_exact": 6,
+        "status": "PASS",
+        "trace_closed": 6
+      }
+    }
+  ],
+  "independent_review": "pending",
+  "known_preexisting_failure": {
+    "baseline_main_snapshot": {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": 24,
+      "reason": "memory trace did not close at zero: 19456"
+    },
+    "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1229_2219_60_peak_memory.py",
+    "current_branch": {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": 24,
+      "reason": "memory trace did not close at zero: 19456"
+    },
+    "disposition": "pre-existing test-order/allocator-state issue; isolated test passes; not modified"
+  },
+  "resources": {
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "tool_calls_approx": 60,
+    "wall_seconds_approx": 1200
+  },
+  "schema": "tensorlbm-non-cubic-checkpoint-verification-v1",
+  "site_gate": {
+    "benchmarks/theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py": [],
+    "docs/theme_adapp_1230_1315_88/REPORT.md": [],
+    "docs/theme_adapp_1230_1315_88/baseline.json": [],
+    "docs/theme_adapp_1230_1315_88/results.json": [],
+    "src/tensorlbm/diff3d.py": [],
+    "tests/test_theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py": []
+  }
+}

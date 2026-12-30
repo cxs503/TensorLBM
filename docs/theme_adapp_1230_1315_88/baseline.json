@@ -1,0 +1,24 @@
+{
+  "checkpoint_count": 3,
+  "dtype": "float64",
+  "legacy_state_bytes": 1216,
+  "memory_events": 1926,
+  "model_bytes": 38320.0,
+  "model_covers": false,
+  "model_underestimate_factor": 2.59874739039666,
+  "payload_bytes": 14592,
+  "payload_underestimate_factor": 4.0,
+  "peak_bytes": 99584,
+  "recorded_payload_bytes": 3648,
+  "segment": 2,
+  "shape": [
+    19,
+    4,
+    4,
+    2
+  ],
+  "source": "baseline main snapshot",
+  "state_bytes": 4864,
+  "steps": 6,
+  "trace_current_bytes": 0
+}
