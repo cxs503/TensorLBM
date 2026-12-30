@@ -1,0 +1,756 @@
+{
+  "schema": "suboff-accuracy/x148/x144-adversarial-audit/v1",
+  "generated_at": "2026-12-30T05:18:15.696733+00:00",
+  "reviewed_artifacts": {
+    "baseline": "docs/suboff_accuracy/X144_suboff_checkpoint_audit.json",
+    "baseline_commit": "46a4c4e6ddcb5eb9fa44c2754a540751dca770e8",
+    "reproduction": "docs/suboff_accuracy/X148_x144_reproduction.json",
+    "reproduction_commit": "c0a623028e2b63bcfd6d437dffa6893a45d29f12",
+    "target_tool": "tools/suboff_accuracy/x144_suboff_checkpoint_audit.py"
+  },
+  "scope": {
+    "purpose": "adversarial evidence-gate and bitwise-comparator audit",
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "mutation_count": 24,
+    "legal_control_count": 5
+  },
+  "source_files": {
+    "tools/suboff_accuracy/x144_suboff_checkpoint_audit.py": "b71abbfc02c715b499ce9528fd53bc02edc81932fbdf9e0e685e32fb6926daca",
+    "docs/suboff_accuracy/X144_suboff_checkpoint_audit.json": "a9b38c13bf1f46bd45954cb1724b8f8373992cb46507105050f59e5b0eed6df7",
+    "docs/suboff_accuracy/X148_x144_reproduction.json": "f0c98177b97d4bb9d94fd29d22ebcf76e90b9846d0f52bf5bdc41615e053f42f",
+    "docs/suboff_accuracy/X148_step_accounting_probe.json": "a557ccada4b6fa2ef43d8d180cbb2e805626bf74ca89b791363475d56f5d0c7f",
+    "docs/suboff_accuracy/X148_prereg.json": "e66594d9c50dd7dd077964be59ade2f03f02a3d4a9d54e95c0a814bc17c07f55",
+    "tools/suboff_accuracy/x148_x144_adversarial_audit.py": "5153bbcaa5f1a6ae1072af6651252e0beb316e63e021a97c3808b829b15e21ea"
+  },
+  "baseline_checks": {
+    "x144": {
+      "passed": true,
+      "checks": {
+        "source_hashes_match": true,
+        "three_continuity_cases": true,
+        "three_bitwise_equal": true,
+        "zero_checkpoint_difference": true,
+        "zero_output_difference": true,
+        "one_equivalent_false_rejection": true,
+        "zero_mismatch_false_accepts": true,
+        "strict_guard_accepts_equivalent": true,
+        "strict_guard_rejects_mismatch": true,
+        "equivalent_masks_equal": true,
+        "mismatch_masks_differ": true,
+        "all_run_return_codes_expected": true,
+        "markdown_present": true
+      }
+    },
+    "strict": {
+      "passed": false,
+      "checks": {
+        "schema": true,
+        "utc_timestamp": true,
+        "known_git_commit": true,
+        "scope": true,
+        "disposition": true,
+        "source_manifest_shape": true,
+        "trusted_source_hashes": true,
+        "continuity_records": true,
+        "run_records": true,
+        "configuration_probe": true,
+        "recomputed_summary": false,
+        "resource_accounting_180_steps": false,
+        "markdown_semantics": true,
+        "no_physical_claim": true
+      },
+      "errors": [
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "recomputed_summary": {
+        "n_continuity_cases": 3,
+        "n_bitwise_equal": 3,
+        "max_checkpoint_abs_diff": 0.0,
+        "max_output_abs_diff": 0.0,
+        "n_equivalent_false_rejections": 1,
+        "n_true_mismatch_false_accepts": 0,
+        "strict_guard_equivalent_accept": true,
+        "strict_guard_mismatch_reject": true,
+        "equivalent_sponge_masks_bitwise_equal": true,
+        "mismatch_sponge_masks_bitwise_equal": false,
+        "local_processes": 10,
+        "local_solver_steps": 180,
+        "remote_jobs": 0,
+        "node_hours": 0.0,
+        "sum_process_wall_s": 59.703368823975325
+      },
+      "recomputed_run_steps": {
+        "continuous_40": 40,
+        "split_7_first": 7,
+        "split_7_resume": 33,
+        "split_13_first": 13,
+        "split_13_resume": 27,
+        "split_20_first": 20,
+        "split_20_resume": 20,
+        "equivalent_first_20": 20,
+        "equivalent_0_to_2_resume_attempt": 0,
+        "mismatch_0_to_4_resume_attempt": 0
+      }
+    },
+    "reproduction_x144": {
+      "passed": true,
+      "checks": {
+        "source_hashes_match": true,
+        "three_continuity_cases": true,
+        "three_bitwise_equal": true,
+        "zero_checkpoint_difference": true,
+        "zero_output_difference": true,
+        "one_equivalent_false_rejection": true,
+        "zero_mismatch_false_accepts": true,
+        "strict_guard_accepts_equivalent": true,
+        "strict_guard_rejects_mismatch": true,
+        "equivalent_masks_equal": true,
+        "mismatch_masks_differ": true,
+        "all_run_return_codes_expected": true,
+        "markdown_present": true
+      }
+    },
+    "reproduction_strict": {
+      "passed": false,
+      "checks": {
+        "schema": true,
+        "utc_timestamp": true,
+        "known_git_commit": true,
+        "scope": true,
+        "disposition": true,
+        "source_manifest_shape": true,
+        "trusted_source_hashes": true,
+        "continuity_records": true,
+        "run_records": true,
+        "configuration_probe": true,
+        "recomputed_summary": false,
+        "resource_accounting_180_steps": false,
+        "markdown_semantics": true,
+        "no_physical_claim": true
+      },
+      "errors": [
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "recomputed_summary": {
+        "n_continuity_cases": 3,
+        "n_bitwise_equal": 3,
+        "max_checkpoint_abs_diff": 0.0,
+        "max_output_abs_diff": 0.0,
+        "n_equivalent_false_rejections": 1,
+        "n_true_mismatch_false_accepts": 0,
+        "strict_guard_equivalent_accept": true,
+        "strict_guard_mismatch_reject": true,
+        "equivalent_sponge_masks_bitwise_equal": true,
+        "mismatch_sponge_masks_bitwise_equal": false,
+        "local_processes": 10,
+        "local_solver_steps": 180,
+        "remote_jobs": 0,
+        "node_hours": 0.0,
+        "sum_process_wall_s": 58.301653444767
+      },
+      "recomputed_run_steps": {
+        "continuous_40": 40,
+        "split_7_first": 7,
+        "split_7_resume": 33,
+        "split_13_first": 13,
+        "split_13_resume": 27,
+        "split_20_first": 20,
+        "split_20_resume": 20,
+        "equivalent_first_20": 20,
+        "equivalent_0_to_2_resume_attempt": 0,
+        "mismatch_0_to_4_resume_attempt": 0
+      }
+    },
+    "corrected_baseline_strict": {
+      "passed": true,
+      "checks": {
+        "schema": true,
+        "utc_timestamp": true,
+        "known_git_commit": true,
+        "scope": true,
+        "disposition": true,
+        "source_manifest_shape": true,
+        "trusted_source_hashes": true,
+        "continuity_records": true,
+        "run_records": true,
+        "configuration_probe": true,
+        "recomputed_summary": true,
+        "resource_accounting_180_steps": true,
+        "markdown_semantics": true,
+        "no_physical_claim": true
+      },
+      "errors": [],
+      "recomputed_summary": {
+        "n_continuity_cases": 3,
+        "n_bitwise_equal": 3,
+        "max_checkpoint_abs_diff": 0.0,
+        "max_output_abs_diff": 0.0,
+        "n_equivalent_false_rejections": 1,
+        "n_true_mismatch_false_accepts": 0,
+        "strict_guard_equivalent_accept": true,
+        "strict_guard_mismatch_reject": true,
+        "equivalent_sponge_masks_bitwise_equal": true,
+        "mismatch_sponge_masks_bitwise_equal": false,
+        "local_processes": 10,
+        "local_solver_steps": 180,
+        "remote_jobs": 0,
+        "node_hours": 0.0,
+        "sum_process_wall_s": 59.703368823975325
+      },
+      "recomputed_run_steps": {
+        "continuous_40": 40,
+        "split_7_first": 7,
+        "split_7_resume": 33,
+        "split_13_first": 13,
+        "split_13_resume": 27,
+        "split_20_first": 20,
+        "split_20_resume": 20,
+        "equivalent_first_20": 20,
+        "equivalent_0_to_2_resume_attempt": 0,
+        "mismatch_0_to_4_resume_attempt": 0
+      }
+    },
+    "reproduction_semantics_match": true
+  },
+  "mutations": [
+    {
+      "id": "M01",
+      "description": "delete continuity list",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "continuity_records",
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M02",
+      "description": "set continuity bitwise_equal false",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "continuity_records",
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M03",
+      "description": "set checkpoint_bitwise_equal false",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "continuity_records",
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M04",
+      "description": "set output_bitwise_equal false",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "continuity_records",
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M05",
+      "description": "float n_continuity_cases",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "recomputed_summary"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M06",
+      "description": "float n_bitwise_equal",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "recomputed_summary"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M07",
+      "description": "boolean max_checkpoint_abs_diff",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "recomputed_summary"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M08",
+      "description": "boolean max_output_abs_diff",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "recomputed_summary"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M09",
+      "description": "boolean equivalent false-rejection count",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "recomputed_summary"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M10",
+      "description": "integer strict-guard flags",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "recomputed_summary"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M11",
+      "description": "physical C_T claim true",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "scope",
+        "no_physical_claim"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M12",
+      "description": "remote_jobs one",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "scope",
+        "recomputed_summary"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M13",
+      "description": "forged git commit",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "known_git_commit"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M14",
+      "description": "run rc one with self-report true",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "run_records",
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M15",
+      "description": "delete runs",
+      "x144_check_passed": false,
+      "x144_check_error": "'runs'",
+      "x144_check_error_type": "KeyError",
+      "strict_check_passed": false,
+      "strict_errors": [
+        "run_records",
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "false_accept": false,
+      "crash": true
+    },
+    {
+      "id": "M16",
+      "description": "timed_out true",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "run_records",
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M17",
+      "description": "empty source manifest",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "source_manifest_shape",
+        "trusted_source_hashes"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M18",
+      "description": "missing source entry",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "source_manifest_shape",
+        "trusted_source_hashes"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M19",
+      "description": "absolute source path",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "source_manifest_shape",
+        "trusted_source_hashes"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M20",
+      "description": "parent-traversal source path",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "source_manifest_shape",
+        "trusted_source_hashes"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M21",
+      "description": "empty markdown",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "markdown_semantics"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M22",
+      "description": "delete configuration probe",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "configuration_probe_not_mapping",
+        "configuration_probe",
+        "recomputed_summary",
+        "resource_accounting_180_steps"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M23",
+      "description": "wrong schema",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "schema"
+      ],
+      "false_accept": true,
+      "crash": false
+    },
+    {
+      "id": "M24",
+      "description": "invalid generated_at",
+      "x144_check_passed": true,
+      "x144_check_error": null,
+      "x144_check_error_type": null,
+      "strict_check_passed": false,
+      "strict_errors": [
+        "utc_timestamp"
+      ],
+      "false_accept": true,
+      "crash": false
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "C01",
+      "description": "corrected resource-accounting baseline",
+      "x144_check_passed": true,
+      "strict_check_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "C02",
+      "description": "reordered continuity",
+      "x144_check_passed": true,
+      "strict_check_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "C03",
+      "description": "reordered runs",
+      "x144_check_passed": true,
+      "strict_check_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "C04",
+      "description": "reordered source manifest",
+      "x144_check_passed": true,
+      "strict_check_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "C05",
+      "description": "nonempty markdown with same semantic sections",
+      "x144_check_passed": true,
+      "strict_check_passed": true,
+      "accepted_by_both": true
+    }
+  ],
+  "comparator_probes": [
+    {
+      "id": "P01",
+      "description": "float32 +0 versus -0",
+      "x144_equal": true,
+      "strict_bitwise_equal": false,
+      "false_accept": true,
+      "false_reject": false
+    },
+    {
+      "id": "P02",
+      "description": "same values/dtype/shape with different stride",
+      "x144_equal": true,
+      "strict_bitwise_equal": false,
+      "false_accept": true,
+      "false_reject": false
+    },
+    {
+      "id": "P03",
+      "description": "identical float32 NaN payload",
+      "x144_equal": false,
+      "strict_bitwise_equal": true,
+      "false_accept": false,
+      "false_reject": true
+    },
+    {
+      "id": "P04",
+      "description": "float scalar +0 versus -0 positive control",
+      "x144_equal": false,
+      "strict_bitwise_equal": false,
+      "false_accept": false,
+      "false_reject": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "X148-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X144 check_evidence is summary-driven: it falsely accepts 23/24 predeclared evidence mutations and crashes on the missing-runs mutation.",
+      "evidence": [
+        "23/24 false accepts",
+        "1/24 unhandled crashes",
+        "tools/suboff_accuracy/x144_suboff_checkpoint_audit.py:752-776"
+      ],
+      "remediation": "Recompute continuity, process, configuration, and summary invariants from raw records; do not trust self-reported summary booleans."
+    },
+    {
+      "id": "X148-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Empty, incomplete, absolute-path, and parent-traversal source manifests are accepted.",
+      "evidence": [
+        "M17-M20 accepted by X144",
+        "X144 uses all(source_files.items()) without a nonempty or safe-path contract"
+      ],
+      "remediation": "Pin the trusted source set and hashes; reject empty manifests, absolute paths, traversal, symlinks, and hash drift."
+    },
+    {
+      "id": "X148-F3",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Process return-code and timeout mutations are accepted when expected_rc_observed remains true.",
+      "evidence": [
+        "M14 and M16 accepted by X144",
+        "M15 raises KeyError",
+        "X144 checks only expected_rc_observed, not rc/timed_out consistency"
+      ],
+      "remediation": "Recompute rc == expected_rc, require timed_out is false, and bind expected failures to their diagnostic."
+    },
+    {
+      "id": "X148-F4",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "Boolean, integer, and float type confusion is accepted in summary counts and guard flags.",
+      "evidence": [
+        "M05-M10 accepted by X144"
+      ],
+      "remediation": "Use type-exact schema validation before comparing numeric or boolean fields."
+    },
+    {
+      "id": "X148-F5",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "X144 overcounts local solver steps because resume targets are absolute steps, not additional steps.",
+      "evidence": [
+        "recorded=220",
+        "recomputed=180",
+        "overcount=40 (22.222222%)",
+        "docs/suboff_accuracy/X148_step_accounting_probe.json: 7+3=10 executed steps",
+        "examples/suboff_experimental_resistance.py:519-521,590"
+      ],
+      "remediation": "Account each successful process as target minus checkpoint start step; failed configuration guards execute zero steps."
+    },
+    {
+      "id": "X148-F6",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "The X144 tensor comparator is value-based rather than bitwise for signed zero and tensor layout.",
+      "evidence": [
+        "comparator false accepts=2",
+        "comparator false rejections=1"
+      ],
+      "remediation": "Compare dtype, shape, device, stride, storage offset, and contiguous raw bytes; handle non-finite state separately."
+    },
+    {
+      "id": "X148-F7",
+      "severity": "low",
+      "blocking": false,
+      "finding": "Schema, timestamp, commit identity, physical-claim scope, and Markdown content are not validated.",
+      "evidence": [
+        "M11-M13 and M21-M24 accepted by X144"
+      ],
+      "remediation": "Validate schema, UTC timestamp, known commit identity, scope, and required report sections."
+    }
+  ],
+  "summary": {
+    "baseline_x144_check_passed": true,
+    "reproduction_x144_check_passed": true,
+    "reproduction_semantics_match": true,
+    "strict_baseline_passed": false,
+    "strict_baseline_errors": [
+      "recomputed_summary",
+      "resource_accounting_180_steps"
+    ],
+    "strict_reproduction_passed": false,
+    "corrected_baseline_strict_passed": true,
+    "n_mutations": 24,
+    "n_x144_false_accepts": 23,
+    "n_x144_crashes": 1,
+    "n_strict_rejections": 24,
+    "n_legal_controls": 5,
+    "n_legal_controls_accepted_by_both": 5,
+    "n_comparator_false_accepts": 2,
+    "n_comparator_false_rejections": 1,
+    "recorded_local_solver_steps": 220,
+    "recomputed_local_solver_steps": 180,
+    "solver_step_overcount": 40,
+    "solver_step_overcount_pct": 22.222222222222232,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "audit_solver_steps": 0,
+    "reproduction_processes": 10,
+    "reproduction_actual_solver_steps": 180,
+    "step_accounting_probe_total": 10
+  },
+  "independence_limitations": [
+    "The audit was authored and executed in the same model session; no different-model or human review has been performed.",
+    "The 24 mutations are constructed counterexamples, not an estimate of natural corruption frequency.",
+    "The strict gate is pinned to the reviewed X144 v1 source hashes and must be updated deliberately for legitimate source changes."
+  ],
+  "checks_not_run": [
+    "BFL wall-model, GPU, or remote-node checkpoint continuity",
+    "physical C_T accuracy, stationarity, or engineering acceptance",
+    "full repository test suite",
+    "concurrency, permissions, rollback, and large-allocation exhaustion",
+    "independent different-model verification"
+  ],
+  "overstated_claims": [
+    "No physical resistance or engineering-acceptance claim is made.",
+    "Reproduction of the projected-wall micro-case does not establish production restart correctness for untested boundaries or hardware."
+  ],
+  "disposition": "request_changes_to_x144_evidence_gate_comparator_and_resource_accounting"
+}

@@ -1,0 +1,160 @@
+{
+  "lane": "X148",
+  "kind": "audit",
+  "target": "X144",
+  "hypothesis": "X144 check_evidence 是摘要驱动门，将假接受全部 24 个预声明语义/类型/来源变异；独立严格门 24/24 拒绝且接受 5/5 合法控件。X144 张量比较器还将假接受 signed-zero 与 stride-layout 变化各 1 个，并假拒绝相同 NaN 位模式 1 个。",
+  "predicted_sign": "x144_false_accepts=24；strict_rejections=24；legal_controls=5；comparator_false_accepts=2；comparator_false_rejections=1",
+  "predicted_magnitude": {
+    "x144_false_accepts": 24,
+    "strict_rejections": 24,
+    "legal_controls_accepted_by_both": 5,
+    "comparator_false_accepts": 2,
+    "comparator_false_rejections": 1
+  },
+  "distinguishing_experiment": "先复现 X144 已提交证据与 18 项测试，再对证据副本施加预声明 24 个单变量变异并分别调用 X144.check_evidence 与 X148 严格门；严格门从 continuity/runs/configuration_probe 重算摘要、钉住可信源哈希并验证类型/ schema/ UTC/ Markdown 内容。另用真实 torch 张量探测位模式与布局。",
+  "falsification_condition": [
+    "任一预声明变异被 X144 拒绝",
+    "任一预声明变异被严格门接受",
+    "任一合法控件被严格门拒绝",
+    "signed-zero 或 stride-layout 未被 X144 假接受",
+    "相同 NaN 位模式被 X144 判为逐位相等"
+  ],
+  "planned_runs": [
+    "x144_baseline_reproduction",
+    "x148_static_mutations_v1"
+  ],
+  "mutations": [
+    {
+      "id": "M01",
+      "mutation": "delete continuity list"
+    },
+    {
+      "id": "M02",
+      "mutation": "set continuity bitwise_equal false"
+    },
+    {
+      "id": "M03",
+      "mutation": "set checkpoint_bitwise_equal false"
+    },
+    {
+      "id": "M04",
+      "mutation": "set output_bitwise_equal false"
+    },
+    {
+      "id": "M05",
+      "mutation": "float n_continuity_cases"
+    },
+    {
+      "id": "M06",
+      "mutation": "float n_bitwise_equal"
+    },
+    {
+      "id": "M07",
+      "mutation": "boolean max_checkpoint_abs_diff"
+    },
+    {
+      "id": "M08",
+      "mutation": "boolean max_output_abs_diff"
+    },
+    {
+      "id": "M09",
+      "mutation": "boolean equivalent false-rejection count"
+    },
+    {
+      "id": "M10",
+      "mutation": "integer strict-guard flags"
+    },
+    {
+      "id": "M11",
+      "mutation": "physical C_T claim true"
+    },
+    {
+      "id": "M12",
+      "mutation": "remote_jobs one"
+    },
+    {
+      "id": "M13",
+      "mutation": "forged git commit"
+    },
+    {
+      "id": "M14",
+      "mutation": "run rc one with self-report true"
+    },
+    {
+      "id": "M15",
+      "mutation": "delete runs"
+    },
+    {
+      "id": "M16",
+      "mutation": "timed_out true"
+    },
+    {
+      "id": "M17",
+      "mutation": "empty source manifest"
+    },
+    {
+      "id": "M18",
+      "mutation": "missing source entry"
+    },
+    {
+      "id": "M19",
+      "mutation": "absolute source path"
+    },
+    {
+      "id": "M20",
+      "mutation": "parent-traversal source path"
+    },
+    {
+      "id": "M21",
+      "mutation": "empty markdown"
+    },
+    {
+      "id": "M22",
+      "mutation": "delete configuration probe"
+    },
+    {
+      "id": "M23",
+      "mutation": "wrong schema"
+    },
+    {
+      "id": "M24",
+      "mutation": "invalid generated_at"
+    }
+  ],
+  "legal_controls": [
+    "clean baseline",
+    "reordered continuity",
+    "reordered runs",
+    "reordered source manifest",
+    "nonempty markdown with same semantic sections"
+  ],
+  "comparator_probes": [
+    "float32 +0 versus -0",
+    "same values/dtype/shape with different stride",
+    "identical float32 NaN payload",
+    "float scalar +0 versus -0 positive control"
+  ],
+  "resource_plan": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0,
+    "local_reproduction_processes": 10,
+    "local_reproduction_solver_steps": 220,
+    "max_grid_cells": 4608
+  },
+  "created_at": "2026-12-30T05:07:41.912723+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T05:09:52.193950+00:00",
+      "note": "Independent source reconstruction found an additional X144 resource-accounting defect before mutation runs: resume executes range(start_step+1, target+1), so the 10 processes execute 180 solver steps, not the recorded 220. The strict gate will therefore reject the uncorrected baseline on accounting; the five legal controls are defined as corrected-baseline variants (local_solver_steps=180) with ordering/content-only changes. The 24 mutation predictions and comparator predictions are unchanged."
+    },
+    {
+      "created_at": "2026-12-30T05:13:40.187994+00:00",
+      "note": "First mutation replay exposed an unplanned fail-closed crash: M15 (delete runs) makes X144.check_evidence raise KeyError instead of returning a verdict. The original 24/24 false-accept prediction is retained as preregistered, but the final report will classify M15 separately as 1 crash and expect 23/24 false accepts. No mutation definitions or strict-gate thresholds are changed."
+    },
+    {
+      "created_at": "2026-12-30T05:16:48.784101+00:00",
+      "note": "Before finalizing the resource-accounting finding, run one additional L=12 projected-wall 7+10 split probe (10 actual solver steps) and archive steps_completed/resumed_from_step. This is a direct reproduction of the resume semantics; no mutation definition, threshold, or predicted gate count changes."
+    }
+  ]
+}

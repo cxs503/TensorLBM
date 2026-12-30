@@ -1,0 +1,75 @@
+{
+  "schema": "suboff-accuracy/x148/verification/v1",
+  "generated_at": "2026-12-30T05:19:14.771554+00:00",
+  "commands": [
+    {
+      "command": "py_compile",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "command": "combined_suboff_pytest",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": 70
+    },
+    {
+      "command": "checkpoint_pytest",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": 41,
+      "skipped": 1
+    },
+    {
+      "command": "x148_verify",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "command": "x148_check_expected_target_defect_rc1",
+      "exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "command": "git_diff_check",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "command": "POST /tensor/reports",
+      "exit_code": 200,
+      "report_id": 40068,
+      "status": "published",
+      "figures": 1,
+      "readback_ok": true
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x148_x144_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x148_test_x144_adversarial_audit.py": [],
+    "docs/suboff_accuracy/X148_prereg.json": [],
+    "docs/suboff_accuracy/X148_x144_reproduction.json": [],
+    "docs/suboff_accuracy/X148_x144_reproduction.md": [],
+    "docs/suboff_accuracy/X148_step_accounting_probe.json": [],
+    "docs/suboff_accuracy/X148_x144_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X148_x144_adversarial_audit.md": [],
+    "docs/suboff_accuracy/X148_report_receipt.json": []
+  },
+  "trailing_whitespace_lines": {
+    "tools/suboff_accuracy/x148_x144_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x148_test_x144_adversarial_audit.py": [],
+    "docs/suboff_accuracy/X148_prereg.json": [],
+    "docs/suboff_accuracy/X148_x144_reproduction.json": [],
+    "docs/suboff_accuracy/X148_x144_reproduction.md": [],
+    "docs/suboff_accuracy/X148_step_accounting_probe.json": [],
+    "docs/suboff_accuracy/X148_x144_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X148_x144_adversarial_audit.md": []
+  },
+  "completion_level": "已实测（容器微型复现 + 静态对抗审计）",
+  "independent_review": "pending",
+  "notes": [
+    "No physical C_T or engineering-acceptance claim.",
+    "The target --check returns rc=1 because the X144 defect is reproduced; --verify returns rc=0.",
+    "M15 is an unhandled KeyError, so the final result is 23 false accepts plus 1 crash, not the originally predicted 24 false accepts."
+  ]
+}
