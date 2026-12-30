@@ -1,0 +1,103 @@
+...FFFF............................FF..............                      [100%]
+=================================== FAILURES ===================================
+___________ test_legal_controls_are_strictly_accepted[canonical_w2] ____________
+
+evidence = {'audited_module': 'tensorlbm.theme_adapp_1230_0009_37_periodic_distributed', 'controls': {'canonical_w2': {'command':...reasons': []}, 'singleton_w6': {'accepted': True, 'reasons': []}, 'uneven_w3': {'accepted': True, 'reasons': []}}, ...}
+name = 'canonical_w2'
+
+    @pytest.mark.parametrize("name", [item[0] for item in gate.LEGAL_CONTROLS])
+    def test_legal_controls_are_strictly_accepted(evidence: dict, name: str) -> None:
+        accepted, reasons = _strict(evidence, evidence["controls"][name])
+>       assert accepted, reasons
+E       AssertionError: ['subject_source_changed']
+E       assert False
+
+tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py:59: AssertionError
+_____________ test_legal_controls_are_strictly_accepted[uneven_w3] _____________
+
+evidence = {'audited_module': 'tensorlbm.theme_adapp_1230_0009_37_periodic_distributed', 'controls': {'canonical_w2': {'command':...reasons': []}, 'singleton_w6': {'accepted': True, 'reasons': []}, 'uneven_w3': {'accepted': True, 'reasons': []}}, ...}
+name = 'uneven_w3'
+
+    @pytest.mark.parametrize("name", [item[0] for item in gate.LEGAL_CONTROLS])
+    def test_legal_controls_are_strictly_accepted(evidence: dict, name: str) -> None:
+        accepted, reasons = _strict(evidence, evidence["controls"][name])
+>       assert accepted, reasons
+E       AssertionError: ['subject_source_changed']
+E       assert False
+
+tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py:59: AssertionError
+___________ test_legal_controls_are_strictly_accepted[singleton_w6] ____________
+
+evidence = {'audited_module': 'tensorlbm.theme_adapp_1230_0009_37_periodic_distributed', 'controls': {'canonical_w2': {'command':...reasons': []}, 'singleton_w6': {'accepted': True, 'reasons': []}, 'uneven_w3': {'accepted': True, 'reasons': []}}, ...}
+name = 'singleton_w6'
+
+    @pytest.mark.parametrize("name", [item[0] for item in gate.LEGAL_CONTROLS])
+    def test_legal_controls_are_strictly_accepted(evidence: dict, name: str) -> None:
+        accepted, reasons = _strict(evidence, evidence["controls"][name])
+>       assert accepted, reasons
+E       AssertionError: ['subject_source_changed']
+E       assert False
+
+tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py:59: AssertionError
+____________ test_legal_controls_are_strictly_accepted[one_step_w2] ____________
+
+evidence = {'audited_module': 'tensorlbm.theme_adapp_1230_0009_37_periodic_distributed', 'controls': {'canonical_w2': {'command':...reasons': []}, 'singleton_w6': {'accepted': True, 'reasons': []}, 'uneven_w3': {'accepted': True, 'reasons': []}}, ...}
+name = 'one_step_w2'
+
+    @pytest.mark.parametrize("name", [item[0] for item in gate.LEGAL_CONTROLS])
+    def test_legal_controls_are_strictly_accepted(evidence: dict, name: str) -> None:
+        accepted, reasons = _strict(evidence, evidence["controls"][name])
+>       assert accepted, reasons
+E       AssertionError: ['subject_source_changed']
+E       assert False
+
+tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py:59: AssertionError
+_______________ test_archived_findings_match_fresh_gate_results ________________
+
+evidence = {'audited_module': 'tensorlbm.theme_adapp_1230_0009_37_periodic_distributed', 'controls': {'canonical_w2': {'command':...reasons': []}, 'singleton_w6': {'accepted': True, 'reasons': []}, 'uneven_w3': {'accepted': True, 'reasons': []}}, ...}
+
+    def test_archived_findings_match_fresh_gate_results(evidence: dict) -> None:
+        for name in gate.MUTATIONS:
+            finding = evidence["findings"][name]
+            mutated = gate.apply_mutation(_canonical(evidence), name)
+            accepted, reasons = _strict(evidence, mutated)
+            assert finding["naive_accepted"] is True
+            assert finding["strict_accepted"] is False
+            assert accepted is False
+>           assert reasons == finding["reasons"]
+E           AssertionError: assert ['subject_source_changed'] == ['summary_metric_mismatch']
+E             
+E             At index 0 diff: 'subject_source_changed' != 'summary_metric_mismatch'
+E             Use -v to get more diff
+
+tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py:95: AssertionError
+_________________ test_bundle_gate_accepts_canonical_evidence __________________
+
+evidence = {'audited_module': 'tensorlbm.theme_adapp_1230_0009_37_periodic_distributed', 'controls': {'canonical_w2': {'command':...reasons': []}, 'singleton_w6': {'accepted': True, 'reasons': []}, 'uneven_w3': {'accepted': True, 'reasons': []}}, ...}
+
+    def test_bundle_gate_accepts_canonical_evidence(evidence: dict) -> None:
+        accepted, reasons = gate.strict_bundle_gate(evidence)
+>       assert accepted, reasons
+E       AssertionError: ['bundle_subject_manifest_mismatch', 'control_canonical_w2:subject_source_changed', 'control_one_step_w2:subject_source_changed', 'control_singleton_w6:subject_source_changed', 'control_uneven_w3:subject_source_changed']
+E       assert False
+
+tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py:100: AssertionError
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py::test_legal_controls_are_strictly_accepted[canonical_w2]
+FAILED tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py::test_legal_controls_are_strictly_accepted[uneven_w3]
+FAILED tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py::test_legal_controls_are_strictly_accepted[singleton_w6]
+FAILED tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py::test_legal_controls_are_strictly_accepted[one_step_w2]
+FAILED tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py::test_archived_findings_match_fresh_gate_results
+FAILED tests/test_theme_adapp_1230_1249_79_periodic_ad_evidence.py::test_bundle_gate_accepts_canonical_evidence
+6 failed, 45 passed, 1 warning in 3.39s
