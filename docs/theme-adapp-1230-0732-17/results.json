@@ -1,0 +1,228 @@
+{
+ "schema": "tensorlbm.t10-ad-evidence-audit/v1",
+ "task_key": "theme-adapp-1230-0732-17",
+ "evidence": {
+  "path": "docs/theme-adapp-1230-0019-40/results.json",
+  "sha256": "1fd17add19c8dba7c273dbf358ddc90a3a7880d6f3d267978a8b583f2650f71d",
+  "legacy_check_accepted": true,
+  "strict_check": {
+   "pass": true,
+   "max_metric_difference": 0.0,
+   "max_loss_difference": 0.0,
+   "recomputed_rows": [
+    {
+     "steps": 20,
+     "rel_fp32": 5.260367112984741e-08,
+     "rel_bf16": 0.002153089835309368,
+     "rel_fd": 4.815555699439622e-07
+    },
+    {
+     "steps": 40,
+     "rel_fp32": 1.1661905812483783e-07,
+     "rel_bf16": 0.004237442974362262,
+     "rel_fd": 6.685403543869132e-07
+    }
+   ],
+   "recomputed_gates": {
+    "fp32_20": true,
+    "fp32_40": true,
+    "bf16_20": true,
+    "bf16_40": true,
+    "stability_fp32": true,
+    "stability_bf16": true,
+    "fd_20": true,
+    "fd_40": true
+   },
+   "review_status": "pending_independent_review"
+  }
+ },
+ "source_sha256": {
+  "tools/theme-adapp-1230-0019-40_bf16_bound.py": "c0b82d30a0cc5cab661a98c5cc8ca389007b9087db2749cb6f3805f4c67101f8",
+  "tools/theme-adapp-1230-0732-17_t10_evidence_audit.py": "f42ce9356216cdbc35440fbe31ddbaac907ba900c2bc916cf04afefbe549a13e"
+ },
+ "predeclared": {
+  "mutation_count": 20,
+  "minimum_legacy_false_accepts": 16,
+  "required_strict_rejections": 20,
+  "legal_control_count": 4,
+  "metric_tolerance": 1e-12
+ },
+ "mutations": [
+  {
+   "name": "bf16_gradient_drift",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "fp32_gradient_drift",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "fp64_gradient_drift",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "fd_gradient_drift",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "rel_bf16_forged",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "rel_fp32_forged",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "rel_fd_forged",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "nonfinite_gradient",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "infinite_gradient",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "loss_mismatch",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "missing_row",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "duplicate_row",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "bool_steps",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "float_steps",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "wrong_params",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "relaxed_threshold",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "extra_gate_flag",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "extra_root_key",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "wrong_task_key",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  },
+  {
+   "name": "duplicate_pass_key",
+   "legacy_accepted": true,
+   "legacy_error": null,
+   "strict_rejected": true,
+   "strict_error": "EvidenceError"
+  }
+ ],
+ "controls": [
+  {
+   "name": "original",
+   "strict_accepted": true,
+   "error": null
+  },
+  {
+   "name": "compact",
+   "strict_accepted": true,
+   "error": null
+  },
+  {
+   "name": "sorted_keys",
+   "strict_accepted": true,
+   "error": null
+  },
+  {
+   "name": "reordered_grad_dicts",
+   "strict_accepted": true,
+   "error": null
+  }
+ ],
+ "summary": {
+  "legacy_false_accepts": 20,
+  "legacy_crashes": 0,
+  "strict_rejections": 20,
+  "strict_control_acceptances": 4
+ },
+ "limitations": [
+  "The original artifact does not embed a source hash; source provenance is not proven by this audit.",
+  "The artifact stores final FD gradients but not the plus/minus perturbed losses, so FD derivative provenance is not independently recomputed.",
+  "The audit independently recomputes evidence arithmetic but is not an independent-model engineering verification.",
+  "No new solver rollout was run; numerical values come from the archived real T10 artifact."
+ ],
+ "review_status": "pending_independent_review",
+ "pass": true
+}
