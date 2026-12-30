@@ -1,0 +1,22 @@
+{
+  "task_key": "theme-adapp-1230-1024-11",
+  "results": {
+    "tools/theme-adapp-1230-1024-11_bf16_long_horizon.py": [],
+    "tests/test_theme-adapp-1230-1024-11_bf16_long_horizon.py": [],
+    "docs/theme-adapp-1230-1024-11/PLAN.md": [],
+    "docs/theme-adapp-1230-1024-11/REPORT.md": [],
+    "docs/theme-adapp-1230-1024-11/bf16_long_horizon.png": [],
+    "docs/theme-adapp-1230-1024-11/check.log": [],
+    "docs/theme-adapp-1230-1024-11/diagnostics.json": [],
+    "docs/theme-adapp-1230-1024-11/independent_audit.json": [],
+    "docs/theme-adapp-1230-1024-11/local_check.txt": [],
+    "docs/theme-adapp-1230-1024-11/local_pytest.txt": [],
+    "docs/theme-adapp-1230-1024-11/pytest.txt": [],
+    "docs/theme-adapp-1230-1024-11/rc.txt": [],
+    "docs/theme-adapp-1230-1024-11/reproducibility.json": [],
+    "docs/theme-adapp-1230-1024-11/results.json": [],
+    "docs/theme-adapp-1230-1024-11/results.md": [],
+    "docs/theme-adapp-1230-1024-11/run.log": []
+  },
+  "all_empty": true
+}
