@@ -41,8 +41,8 @@ local workloads, not a performance benchmark). This supports choosing full
 FP64 for further strict closure development, not certifying external flow.
 
 Five original depth-8 trajectories were started as diagnostic controls
-despite the failed short gate, not as a release gate bypass. The four FP32
-runs are separate ongoing negative-control investigations. No cylinder or
+despite the failed short gate, not as a release gate bypass. All four FP32 runs also completed 64 root steps and failed their interface
+conservation diagnostics. These are separate negative-control investigations. No cylinder or
 SUBOFF acceptance is asserted. A future targeted FP64 interface-storage
 design must also validate precision across restriction, prolongation,
 collision and streaming; silently dropping residuals is prohibited.
@@ -58,3 +58,49 @@ are in completed-controls.json. Reproduce:
 
 Local independent unit tests: collision 5/5, reflux 4/4. Independent PR CI
 retains failure on the AMR gate and uploads raw evidence.
+
+## Independent additional regression
+
+After the initial PR submission, the public cost-consensus path was tested
+against all 48 D3Q19 signed coordinate permutations at tau 0.55/0.7/1.1:
+144/144 exact matches. An independent scalar enumeration of one- and two-move
+candidates on all 125 cells also matches the actual stored population
+selection. Local collision regression is now 7/7. Original root nearest,
+lexicographic and consensus 64-step histories were also rerun locally and
+each was exactly equal to the corresponding original CI history.
+
+
+## Completed five-way longitudinal matrix (original commit)
+
+All 5 x 64 root steps completed; 81,600 actual interface substep records.
+No nonfinite/negative population, no limiter activation, no missing trace.
+Unchanged gate: 18/25 checks true, 7 false, no missing evidence/errors;
+exit status 1. FP64 is the only case with all 16,320 diagnostic substeps
+passing. Root mass and momentum drifts are absolute lattice quantities.
+
+| Case | mass drift | max momentum drift | max legacy mass error | substeps passed |
+|---|---:|---:|---:|---:|
+| FP64 native | 5.229595e-12 | 2.131628e-13 | 1.525836e-8 | 16320/16320 |
+| FP32 native | 1.302914e-3 | 2.478289e-5 | 2.216428e-2 | 8/16320 |
+| FP64 nearest, FP32 state | 2.603446e-6 | 6.224299e-7 | 9.973046e-2 | 17/16320 |
+| original four-moment | 1.666001e-6 | 2.861999e-7 | 2.768835e-2 | 5/16320 |
+| original consensus | 3.442880e-6 | 9.608039e-7 | 1.002331e-1 | 16/16320 |
+
+The new cost candidate was not included in these five original trajectories;
+its verified scope remains root64/depth4 only. No promotion, no cylinder
+or SUBOFF validation. Reuse the FP64 baseline for strict closure development.
+
+Raw reports are archived losslessly as gzip/base64, to keep Git text blobs
+compact; SHA-256 of every original report and original JSONL trace, execution
+identity, and dependencies are in depth8-raw-manifest.json. The restore script
+recreates exact report and trace bytes, verifies hashes, then the unchanged
+upstream gate can be run again (expected exit 1):
+
+    python benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis-20261231/restore_depth8_evidence.py --out /tmp/tis-depth8-evidence
+    python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py --input /tmp/tis-depth8-evidence --out /tmp/tis-depth8-comparison.json
+
+Locally, the restored gate output was byte-identical to depth8-comparison.json.
+Additional regression suites (actual CPU): AMR 4, stored precision 5, joint
+reflux 3, balanced reflux 4, reflux accuracy 4, collision 7 = 27/27.
+Independent remote reproduction is tracked in TensorPlatform #1721, run
+52844351639; queued is not a passing result.
