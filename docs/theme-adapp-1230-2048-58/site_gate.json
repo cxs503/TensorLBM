@@ -1,0 +1,34 @@
+{
+  "all_clear": true,
+  "files": [
+    {
+      "findings": [],
+      "path": "tools/theme-adapp-1230-2048-58_t10_historical_source_gate.py"
+    },
+    {
+      "findings": [],
+      "path": "tests/test-theme-adapp-1230-2048-58_t10_historical_source_gate.py"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-adapp-1230-2048-58/REPORT.md"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-adapp-1230-2048-58/results.json"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-adapp-1230-2048-58/source_snapshot.json"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-adapp-1230-2048-58/verification.json"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-adapp-1230-2048-58/audit.png"
+    }
+  ],
+  "schema": "theme-adapp-1230-2048-58/site-gate/v1"
+}
