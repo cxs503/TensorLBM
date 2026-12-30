@@ -1,0 +1,39 @@
+{
+  "lane": "X123",
+  "kind": "audit",
+  "target": "X118",
+  "hypothesis": "X118 的动压公式在 24 个常规合法参数上正确，但其证据校验器只复算字段的子集，且有限正数的动态压力/面积乘积边界未 fail-closed；因此预声明的证据篡改与极端有限数输入会出现假通过或未类型化异常。",
+  "predicted_sign": "X118 对仅修改未校验字段的证据变异返回 accepted；对分母上溢返回 0，对分母下溢抛 ZeroDivisionError，对巨整数抛 OverflowError，对可表示的动压中间下溢误拒。X123 严格参考门全部拒绝或返回 typed error。",
+  "predicted_magnitude": "24/24 API 行复算最大相对差 <=1e-12；18/18 原非法输入被拒绝；12 类预声明证据变异中 X118 假接受 >=8 类；4/4 有限数边界缺陷复现。",
+  "distinguishing_experiment": "保持 X118 已校验字段不变，仅篡改未复算的 API 字段、piDL 序列、力史步号/尾均值或 Markdown；并用独立高精度代数构造 q 与面积各自有限但乘积上溢/下溢的输入。比较 X118.validate_evidence/API 与 X123 严格复算门。",
+  "falsification_condition": "若 X118 拒绝 >=11/12 证据变异，或 4 类边界均以 ValueError/TypeError 正确拒绝且无错误数值，则本假设证伪；若 24/24 常规 API 复算失败，则核心公式主张也证伪。",
+  "planned_runs": [
+    {
+      "run_id": "x123_static_snapshot_v1",
+      "kind": "exact commit snapshot and source-hash binding",
+      "remote": false
+    },
+    {
+      "run_id": "x123_api_replay_v1",
+      "kind": "24-case deterministic API replay",
+      "remote": false
+    },
+    {
+      "run_id": "x123_mutation_v1",
+      "kind": "12 predeclared evidence mutations",
+      "remote": false
+    },
+    {
+      "run_id": "x123_numeric_edges_v1",
+      "kind": "4 finite-number boundary probes",
+      "remote": false
+    },
+    {
+      "run_id": "x123_pytest_v1",
+      "kind": "targeted pytest minimum 30",
+      "remote": false
+    }
+  ],
+  "created_at": "2026-12-30T00:11:43.778324+00:00",
+  "updates": []
+}
