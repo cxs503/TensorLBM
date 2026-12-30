@@ -66,6 +66,27 @@ import numpy as np
 # common, device-independent module); the workers import it after torch.
 BASE_MULTS = {"l_over_d_mult": 1.0, "nose_len_mult": 1.0, "stern_len_mult": 1.0}
 
+# Keep the fast-path parent process torch-free while enforcing the same geometry
+# domain as ``SuboffConfig``.  The parity test in
+# ``test_theme_siteadapt_1230_1934_07_fast_mults_contract.py`` checks these constants
+# and predicates against the CAD implementation over deterministic combinations.
+_FAST_MULT_NAMES = (
+    "r_over_l",
+    "sail_scale",
+    "fin_scale",
+    "l_over_d_mult",
+    "nose_len_mult",
+    "stern_len_mult",
+    "sail_x_mult",
+)
+_FAST_SUBOFF_L_FT = 14.291667
+_FAST_BOW_END_FT = 3.333333
+_FAST_MID_END_FT = 10.645833
+_FAST_STERN_END_FT = 13.979167
+_FAST_SAIL_X1_START = 3.032986
+_FAST_SAIL_X3_END = 4.241319
+_FAST_SAIL_X_CENTER = 0.5 * (_FAST_SAIL_X1_START + _FAST_SAIL_X3_END)
+
 
 # --------------------------------------------------------------------------- #
 # case definition
@@ -137,6 +158,62 @@ def _require_integer(name: str, value: object, minimum: int) -> int:
     return int(value)
 
 
+def _validate_fast_mults(mults: dict) -> dict:
+    """Return a validated copy of the fast-path geometry overrides.
+
+    The AD entry point already rejects unknown keys, non-real or non-positive
+    scalars, collapsed hull segments and sail footprints outside the supported
+    deck window.  The fast path must make the same decision before shared
+    memory is allocated, but its parent process deliberately does not import
+    torch, so tensor values are not part of this non-differentiable contract.
+    """
+    if not isinstance(mults, dict):
+        raise ValueError("mults must be a dict")
+    unknown = sorted(repr(name) for name in mults if name not in _FAST_MULT_NAMES)
+    if unknown:
+        raise ValueError(f"unknown SUBOFF geometry multiplier(s): {', '.join(unknown)}")
+
+    validated: dict[str, float] = {}
+    for name, value in mults.items():
+        if isinstance(value, bool) or not isinstance(value, Real):
+            raise ValueError(f"mults.{name} must be a finite positive real scalar")
+        numeric = float(value)
+        if not math.isfinite(numeric) or numeric <= 0.0:
+            raise ValueError(f"mults.{name} must be finite and positive")
+        validated[name] = numeric
+
+    # Mirror SuboffConfig's combined-value physical-domain checks without
+    # importing the torch-dependent CAD module in the driver process.
+    l_over_d = validated.get("l_over_d_mult", 1.0)
+    nose_len = validated.get("nose_len_mult", 1.0)
+    stern_len = validated.get("stern_len_mult", 1.0)
+    sail_x = validated.get("sail_x_mult", 1.0)
+    total = _FAST_SUBOFF_L_FT * l_over_d
+    nodes = (
+        0.0,
+        _FAST_BOW_END_FT * nose_len,
+        total - (_FAST_SUBOFF_L_FT - _FAST_MID_END_FT) * stern_len,
+        total - (_FAST_SUBOFF_L_FT - _FAST_STERN_END_FT) * stern_len,
+        total,
+    )
+    if not (nodes[0] < nodes[1] < nodes[2] < nodes[3] < nodes[4]):
+        raise ValueError(
+            "invalid SUBOFF geometry multipliers: hull-form multipliers collapse "
+            f"the segment layout (nodes {nodes}); keep the midbody length positive"
+        )
+    shift = (sail_x - 1.0) * _FAST_SAIL_X_CENTER
+    x1 = _FAST_SAIL_X1_START + shift
+    x3 = _FAST_SAIL_X3_END + shift
+    if not (0.5 * _FAST_BOW_END_FT <= x1 and x3 <= _FAST_MID_END_FT):
+        raise ValueError(
+            "invalid SUBOFF geometry multipliers: "
+            f"sail_x_mult={sail_x!r} moves the sail footprint [{x1:.3f}, {x3:.3f}] ft "
+            f"outside the supported window [{0.5 * _FAST_BOW_END_FT:.3f}, "
+            f"{_FAST_MID_END_FT:.3f}] ft; the sail base would leave the hull deck"
+        )
+    return validated
+
+
 def _validate_fast_config(cfg, *, check_deadline: bool = True) -> SuboffGrid:
     """Fail-closed contract for the physical, count and placement fields shared by the CPU
     and distributed SUBOFF fast paths.  Returns the grid derived from ``L``.
@@ -155,8 +232,7 @@ def _validate_fast_config(cfg, *, check_deadline: bool = True) -> SuboffGrid:
     _require_integer("warm", cfg.warm, 0)
     _require_integer("log_every", cfg.log_every, 1)
     _require_integer("threads", cfg.threads, 0)
-    if not isinstance(cfg.mults, dict):
-        raise ValueError("mults must be a dict")
+    cfg.mults = _validate_fast_mults(cfg.mults)
     if cfg.init not in ("uniform", "rest"):
         raise ValueError(f"init must be 'uniform' or 'rest', got {cfg.init!r}")
     if cfg.stream not in ("slice", "roll"):
