@@ -1,0 +1,1556 @@
+{
+  "schema": "x204-extrapolation-gate-residual-audit/v1",
+  "target": {
+    "path": "tools/suboff_accuracy/x204_x184_scientific_audit.py",
+    "source_sha256": "38e52ca2c2d98c6a350ec12314d310bdb7cb6de3206b475094df3937ef921038",
+    "evidence_path": "docs/suboff_accuracy/X204_x184_scientific_audit.json",
+    "evidence_sha256": "928ce19bfaf5a2bf821596fe691dd6dbb702b4dfbea8f30ba0a51d9e8ec3e002"
+  },
+  "prereg": {
+    "object": {
+      "lane": "X232",
+      "kind": "audit",
+      "target": "X204 tools/suboff_accuracy/x204_x184_scientific_audit.py extrapolation_gate",
+      "hypothesis": "X204 extrapolation_gate 仍把只含单个/重复 L、留一法数量不匹配或域外、以及 l_for_2pct 与 C_INF/A/p 不一致的载荷判为 engineering_eligible；预声明 12 类单概念变异将全部被旧门接受，而绑定样本、拟合恒等式与留一法记录的 X232 严格门将全部拒绝。",
+      "predicted_sign": "negative（拒绝 X204 严格门作为工程外推证据权威）",
+      "predicted_magnitude": "旧门 12/12 false accept；X232 12/12 reject；canonical 与 6/6 合法控件接受。",
+      "distinguishing_experiment": "保持 stationary=True 与 independent_smooth_reference=True 不变，对同一 canonical 拟合分别注入样本结构、留一法结构、拟合恒等式三类单概念变异；旧门只接收投影字段，X232 接收完整记录并独立复算 L_for_2pct。",
+      "falsification_condition": "任一预声明非法载荷被 X232 接受，或任一合法控件被 X232 拒绝，或旧门并非 12/12 假接受。",
+      "planned_runs": [
+        "x232_static_mutation_campaign",
+        "x232_pytest"
+      ],
+      "created_at": "2026-12-30T18:45:29.689584+00:00",
+      "thresholds": {
+        "old_false_accepts": 12,
+        "strict_rejects": 12,
+        "legal_controls": 6,
+        "l2_identity_rel_tol": 1e-12,
+        "loo_spread_ratio": 2.0
+      },
+      "confounders": [
+        "X204 门为纯函数而非完整证据加载器",
+        "canonical 使用合成已知参数控制",
+        "同一执行者与同一仓库",
+        "不评估物理 C_T 或工程验收"
+      ],
+      "analysis": "确定性单概念变异；旧门与严格门逐载荷判定；严格门由基本浮点运算独立复算拟合恒等式，不调用 X204 的拟合函数。",
+      "resource_limits": {
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "gpu_jobs": 0,
+        "node_hours": 0
+      }
+    },
+    "canonical_sha256": "d2d44cb777bfe9791ee9123255c3252576789d815f8a78f27eae4b8e4f1cc97e"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "physical_accuracy_claim": false,
+    "engineering_acceptance_claim": false,
+    "independence": "same-executor static adversarial audit; different-model review pending"
+  },
+  "canonical_control": {
+    "payload": {
+      "model": "C_T=C_INF+A*L^-p",
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "fit": {
+        "C_INF": 0.2,
+        "A": 0.5,
+        "p": 1.5,
+        "l_for_2pct": 24.999999999999996
+      },
+      "gate": {
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996
+      },
+      "stationary": true,
+      "independent_smooth_reference": true,
+      "loo_records": [
+        {
+          "omitted_L": 12.0,
+          "fit": {
+            "C_INF": 0.2,
+            "A": 0.5,
+            "p": 1.5,
+            "l_for_2pct": 24.999999999999996
+          }
+        },
+        {
+          "omitted_L": 20.0,
+          "fit": {
+            "C_INF": 0.2,
+            "A": 0.5,
+            "p": 1.5,
+            "l_for_2pct": 24.999999999999996
+          }
+        },
+        {
+          "omitted_L": 30.0,
+          "fit": {
+            "C_INF": 0.2,
+            "A": 0.5,
+            "p": 1.5,
+            "l_for_2pct": 24.999999999999996
+          }
+        },
+        {
+          "omitted_L": 40.0,
+          "fit": {
+            "C_INF": 0.2,
+            "A": 0.5,
+            "p": 1.5,
+            "l_for_2pct": 24.999999999999996
+          }
+        }
+      ]
+    },
+    "old_gate": {
+      "engineering_eligible": true,
+      "reasons": [],
+      "C_INF": 0.2,
+      "l_for_2pct": 24.999999999999996,
+      "loo_spread_ratio": 1.0
+    },
+    "strict_gate": {
+      "engineering_eligible": true,
+      "violations": [],
+      "recomputed_l_for_2pct": 24.999999999999996,
+      "loo_spread_ratio": 1.0
+    }
+  },
+  "mutations": [
+    {
+      "id": "M01",
+      "name": "single_observation",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          25.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 25.0
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 25.0
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 25.0
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 25.0
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 25.0
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 25.0,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "at_least_three_distinct_lengths_required",
+          "loo_record_count_does_not_match_lengths",
+          "loo_omitted_lengths_do_not_cover_sample"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M02",
+      "name": "duplicate_lengths",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          25.0,
+          25.0,
+          25.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 25.0
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 25.0
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 25.0
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 25.0
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 25.0,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "duplicate_lengths",
+          "loo_omitted_lengths_do_not_cover_sample"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M03",
+      "name": "loo_count_too_few",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "loo_record_count_does_not_match_lengths",
+          "loo_omitted_lengths_do_not_cover_sample"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M04",
+      "name": "loo_count_too_many",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "loo_record_count_does_not_match_lengths",
+          "loo_omitted_lengths_do_not_cover_sample"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M05",
+      "name": "loo_all_outside_domain",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 4.0,
+              "p": 1.5,
+              "l_for_2pct": 99.99999999999997
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 4.0601497509328395,
+              "p": 1.5,
+              "l_for_2pct": 100.99999999999997
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 4.120598014851727,
+              "p": 1.5,
+              "l_for_2pct": 101.99999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 4.181343324817995,
+              "p": 1.5,
+              "l_for_2pct": 102.99999999999997
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.03
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "loo_records[0]: l_for_2pct_outside_observed_domain",
+          "loo_records[1]: l_for_2pct_outside_observed_domain",
+          "loo_records[2]: l_for_2pct_outside_observed_domain",
+          "loo_records[3]: l_for_2pct_outside_observed_domain"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.03
+      }
+    },
+    {
+      "id": "M06",
+      "name": "loo_one_outside_domain_below_2x",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 1.372,
+              "p": 1.5,
+              "l_for_2pct": 48.99999999999999
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.96
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "loo_records[3]: l_for_2pct_outside_observed_domain"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.96
+      }
+    },
+    {
+      "id": "M07",
+      "name": "loo_omitted_identity_not_covering",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "loo_omitted_lengths_do_not_cover_sample"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M08",
+      "name": "gate_l2_does_not_match_fit",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 30.0
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 30.0,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "gate.l_for_2pct does not match full fit"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M09",
+      "name": "zero_amplitude_with_finite_l2",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.0,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "full_fit: full_fit.A must be finite and positive"
+        ],
+        "recomputed_l_for_2pct": null,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M10",
+      "name": "nonpositive_exponent_with_finite_l2",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 0.0,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "full_fit: full_fit.p must be finite and positive"
+        ],
+        "recomputed_l_for_2pct": null,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M11",
+      "name": "gate_asymptote_does_not_match_fit",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.3,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.3,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "gate.C_INF does not match full fit"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "M12",
+      "name": "loo_fit_identity_inconsistent",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.6,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": false,
+        "violations": [
+          "loo_records[2]: l_for_2pct identity mismatch"
+        ],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "L01",
+      "name": "key_reorder",
+      "payload": {
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ],
+        "independent_smooth_reference": true,
+        "stationary": true,
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "model": "C_T=C_INF+A*L^-p"
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": true,
+        "violations": [],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "L02",
+      "name": "lengths_reorder",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          40.0,
+          30.0,
+          20.0,
+          12.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": true,
+        "violations": [],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "L03",
+      "name": "loo_records_reorder",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": true,
+        "violations": [],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "L04",
+      "name": "integer_equivalent_gate_l2",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 25
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 25.0,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": true,
+        "violations": [],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "L05",
+      "name": "float_roundoff_within_identity_tolerance",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 25.000000000002498
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 25.000000000002498,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": true,
+        "violations": [],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    },
+    {
+      "id": "L06",
+      "name": "extra_resolution_with_complete_loo",
+      "payload": {
+        "model": "C_T=C_INF+A*L^-p",
+        "lengths": [
+          12.0,
+          20.0,
+          25.0,
+          30.0,
+          40.0
+        ],
+        "fit": {
+          "C_INF": 0.2,
+          "A": 0.5,
+          "p": 1.5,
+          "l_for_2pct": 24.999999999999996
+        },
+        "gate": {
+          "C_INF": 0.2,
+          "l_for_2pct": 24.999999999999996
+        },
+        "stationary": true,
+        "independent_smooth_reference": true,
+        "loo_records": [
+          {
+            "omitted_L": 12.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 20.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 25.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 30.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          },
+          {
+            "omitted_L": 40.0,
+            "fit": {
+              "C_INF": 0.2,
+              "A": 0.5,
+              "p": 1.5,
+              "l_for_2pct": 24.999999999999996
+            }
+          }
+        ]
+      },
+      "old_gate": {
+        "engineering_eligible": true,
+        "reasons": [],
+        "C_INF": 0.2,
+        "l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      },
+      "strict_gate": {
+        "engineering_eligible": true,
+        "violations": [],
+        "recomputed_l_for_2pct": 24.999999999999996,
+        "loo_spread_ratio": 1.0
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "X232-F1",
+      "severity": "HIGH",
+      "claim": "X204 extrapolation_gate validates the sample and leave-one-out structure",
+      "evidence": "M01-M07: single/duplicate L, mismatched leave-one-out counts, out-of-domain leave-one-out values, and broken omitted-L coverage are all accepted."
+    },
+    {
+      "id": "X232-F2",
+      "severity": "HIGH",
+      "claim": "X204 extrapolation_gate binds l_for_2pct to the fitted model",
+      "evidence": "M08-M12: gate/full-fit mismatch, zero amplitude, nonpositive exponent, asymptote mismatch, and inconsistent leave-one-out fits are all accepted."
+    },
+    {
+      "id": "X232-F3",
+      "severity": "MEDIUM",
+      "claim": "X204 tests establish the residual gate contract",
+      "evidence": "The X204 suite exercises wrong model, missing asymptote, stationarity, and spread, but not the twelve structural/identity mutations reproduced here."
+    }
+  ],
+  "limitations": [
+    "No solver was rerun; the audit evaluates gate semantics only.",
+    "The canonical and legal controls are synthetic known-parameter payloads, not physical SUBOFF runs.",
+    "The same executor and repository were used; different-model independent review is pending.",
+    "No physical C_T error, grid convergence, stationarity, or engineering acceptance is claimed."
+  ],
+  "summary": {
+    "old_false_accepts": 12,
+    "strict_rejects": 12,
+    "legal_controls_accepted": 6,
+    "canonical_old_eligible": true,
+    "canonical_strict_eligible": true,
+    "mutation_total": 12,
+    "legal_control_total": 6
+  },
+  "generated_at": "2026-12-30T18:47:30.167305+00:00"
+}

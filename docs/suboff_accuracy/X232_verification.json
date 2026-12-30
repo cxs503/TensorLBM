@@ -1,0 +1,125 @@
+{
+  "schema": "x232-verification/v1",
+  "implementation_commit": "74a065540",
+  "generated_at": "2026-12-30T18:49:01.244956+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x232_x204_extrapolation_gate_audit.py --self-test (initial pilot)",
+      "exit_code": 1,
+      "status": "harness boundary artifact; old false accepts 9/12",
+      "note": "M01/M02 single-value domain and M06 2x spread exposed floating boundary construction; payloads corrected without changing target or thresholds."
+    },
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x232_x204_extrapolation_gate_audit.py --self-test",
+      "exit_code": 0,
+      "old_false_accepts": 12,
+      "strict_rejects": 12,
+      "legal_controls_accepted": 6
+    },
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x232_x204_extrapolation_gate_audit.py --write",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x232_x204_extrapolation_gate_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=. python3 -O tools/suboff_accuracy/x232_x204_extrapolation_gate_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x232_test_x204_extrapolation_gate_audit.py",
+      "exit_code": 0,
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x204_test_x184_scientific_audit.py",
+      "exit_code": 0,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x232_test_x204_extrapolation_gate_audit.py tools/suboff_accuracy/x204_test_x184_scientific_audit.py",
+      "exit_code": 0,
+      "passed": 106,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x232_x204_extrapolation_gate_audit.py tools/suboff_accuracy/x232_test_x204_extrapolation_gate_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "site_gate.scan_strict on every added file",
+      "exit_code": 0,
+      "all_empty": true
+    },
+    {
+      "command": "POST /tensor/reports and GET readback",
+      "exit_code": 0,
+      "post_http_status": 200,
+      "readback_http_status": 200,
+      "report_id": 40509
+    }
+  ],
+  "site_gate": {
+    "files_scanned": 7,
+    "all_empty": true,
+    "results": {
+      "docs/suboff_accuracy/X232_prereg.json": [],
+      "docs/suboff_accuracy/X232_x204_extrapolation_gate_audit.json": [],
+      "docs/suboff_accuracy/X232_x204_extrapolation_gate_audit.md": [],
+      "docs/suboff_accuracy/X232_report_receipt.json": [],
+      "tools/suboff_accuracy/x232_x204_extrapolation_gate_audit.py": [],
+      "tools/suboff_accuracy/x232_test_x204_extrapolation_gate_audit.py": [],
+      "docs/suboff_accuracy/X232_verification.json": []
+    }
+  },
+  "report": {
+    "schema": "suboff-acc/x232-report-receipt/v1",
+    "lane": "X232",
+    "report_id": 40509,
+    "title": "DONE — implementation complete, pending independent verification — X232 rejects 12/12 X204 gate false accepts",
+    "mission_id": 36961,
+    "payload_bytes": 53417,
+    "post_http_status": 200,
+    "readback_http_status": 200,
+    "readback_status": "published",
+    "id_matches": true,
+    "title_matches": true,
+    "mission_matches": true,
+    "markdown_sha256": "4c9a053bbd2cf3f515254a3c57d3af382894489a99f166099c90d6152b27ea6f",
+    "readback_markdown_sha256": "4c9a053bbd2cf3f515254a3c57d3af382894489a99f166099c90d6152b27ea6f",
+    "markdown_sha256_matches": true,
+    "figure_count": 1,
+    "readback_figure_count": 1,
+    "figure_count_matches": true,
+    "posted_at": "2026-12-30T18:48:38.120000+00:00"
+  },
+  "resource_accounting": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "remote_node_hours": 0,
+    "wall_since_claim_s": 209.0,
+    "tool_calls_approx": 42
+  },
+  "claims": {
+    "gate_contract_audit": true,
+    "physical_accuracy": "not_evaluated",
+    "engineering_acceptance": "not_claimed",
+    "independent_review": "pending"
+  },
+  "all_checks_pass": true
+}
