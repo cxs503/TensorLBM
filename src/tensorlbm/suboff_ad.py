@@ -430,7 +430,7 @@ def suboff_bare_hull_rollout(
         probe_start=cfg.probe_start if return_probes else 0,
     )
     if cfg.solver == "gemm":
-        f, probes = rollout(
+        result = rollout(
             f0,
             steps,
             cfg.tau,
@@ -445,7 +445,11 @@ def suboff_bare_hull_rollout(
         )
     else:
         soft = geom if cfg.weight_mode == "sdf" else WeightField(w)
-        f, probes = rollout(f0, steps, cfg.tau, None, soft=soft, **common)
+        result = rollout(f0, steps, cfg.tau, None, soft=soft, **common)
+    if return_probes:
+        f, probes = result
+    else:
+        f, probes = result, []
     return SuboffAdResult(f, probes, w, geom.params.r_over_l)
 
 

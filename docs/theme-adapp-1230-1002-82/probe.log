@@ -1,0 +1,7 @@
+AD full GEMM baseline
+AD full GEMM repeat
+AD full eager baseline
+AD bare-hull negative control
+FD full GEMM step 0.0001
+FD full GEMM step 3e-05
+{"overall_pass": false, "checks": {"all_seven_full_gradients_nonzero": true, "all_ad_fd_steps_pass": false, "gemm_eager_force_history_pass": true, "gemm_eager_gradients_pass": true, "bare_hull_appendage_zero_control_pass": true, "full_appendage_nonzero_control_pass": true, "repeat_bitwise": true, "full_solid_volume_exceeds_bare": true}, "output": "out/results.json", "wall_seconds": 562.4972574530402}
