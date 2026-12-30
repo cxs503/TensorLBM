@@ -1,0 +1,26 @@
+{
+  "schema": "suboff-accuracy-x148-report-receipt/v1",
+  "report_id": 40068,
+  "status": "published",
+  "title": "DONE — X148 audits X144: 23 false accepts, 1 crash, 180 actual steps",
+  "figures": 1,
+  "markdown_sections": 6,
+  "payload_bytes": 76413,
+  "figure_bytes": 53933,
+  "markdown_sha256": "428b1006446ed3d5b235b91b0f7416f03e889b354c651b95ab456a5b087350e2",
+  "physical_accuracy_claim": false,
+  "pending_independent_review": true,
+  "readback": {
+    "ok": true,
+    "checks": {
+      "id_match": true,
+      "title_match": true,
+      "mission_match": true,
+      "status_published": true,
+      "markdown_hash_match": true,
+      "figures_match": true
+    },
+    "status": "published",
+    "figures": 1
+  }
+}
