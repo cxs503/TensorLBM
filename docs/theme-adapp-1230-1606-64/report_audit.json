@@ -1,0 +1,225 @@
+{
+  "duplicate_main_keys": {
+    "boundaries/packed": 2,
+    "boundaries/split": 2,
+    "periodic/packed": 2,
+    "periodic/split": 2,
+    "soft-band/packed": 2,
+    "soft-band/split": 2
+  },
+  "duplicate_supplemental_forms": {
+    "packed": 2,
+    "split": 2
+  },
+  "expected_main_rows": 6,
+  "expected_supplemental_rows": 2,
+  "json_sha256": "d63b75a34a3f75860e6f7c29e5d137c28ca86070702b966f4929ff8f621fa9f3",
+  "ok": false,
+  "problems": [
+    {
+      "expected": 6,
+      "kind": "main_row_count",
+      "reported": 12
+    },
+    {
+      "expected": 2,
+      "kind": "supplemental_row_count",
+      "reported": 4
+    },
+    {
+      "counts": {
+        "boundaries/packed": 2,
+        "boundaries/split": 2,
+        "periodic/packed": 2,
+        "periodic/split": 2,
+        "soft-band/packed": 2,
+        "soft-band/split": 2
+      },
+      "kind": "duplicate_main_keys"
+    },
+    {
+      "counts": {
+        "packed": 2,
+        "split": 2
+      },
+      "kind": "duplicate_supplemental_forms"
+    },
+    {
+      "count": 28,
+      "kind": "value_mismatch"
+    }
+  ],
+  "report_sha256": "2f01c0966c0d7db4a19d9586bb4dcc6c5aea3b165eee16f7988ccf92a14f4320",
+  "reported_main_rows": 12,
+  "reported_supplemental_rows": 4,
+  "value_mismatches": [
+    {
+      "field": "forward_relative_error",
+      "key": "periodic/split",
+      "kind": "main_value",
+      "shown": "2.234e-16"
+    },
+    {
+      "field": "gradient_relative_error",
+      "key": "periodic/split",
+      "kind": "main_value",
+      "shown": "2.224e-11"
+    },
+    {
+      "field": "hvp_eager_relative_error",
+      "key": "periodic/split",
+      "kind": "main_value",
+      "shown": "7.673e-11"
+    },
+    {
+      "field": "hvp_fd_relative_error",
+      "key": "periodic/split",
+      "kind": "main_value",
+      "shown": "1.220e-09"
+    },
+    {
+      "field": "form_hvp_relative_error",
+      "key": "periodic/split",
+      "kind": "main_value",
+      "shown": "0.000e+00"
+    },
+    {
+      "field": "forward_relative_error",
+      "key": "periodic/packed",
+      "kind": "main_value",
+      "shown": "2.234e-16"
+    },
+    {
+      "field": "gradient_relative_error",
+      "key": "periodic/packed",
+      "kind": "main_value",
+      "shown": "9.002e-12"
+    },
+    {
+      "field": "hvp_eager_relative_error",
+      "key": "periodic/packed",
+      "kind": "main_value",
+      "shown": "7.673e-11"
+    },
+    {
+      "field": "hvp_fd_relative_error",
+      "key": "periodic/packed",
+      "kind": "main_value",
+      "shown": "1.220e-09"
+    },
+    {
+      "field": "form_hvp_relative_error",
+      "key": "periodic/packed",
+      "kind": "main_value",
+      "shown": "0.000e+00"
+    },
+    {
+      "field": "forward_relative_error",
+      "key": "soft-band/split",
+      "kind": "main_value",
+      "shown": "0.000e+00"
+    },
+    {
+      "field": "gradient_relative_error",
+      "key": "soft-band/split",
+      "kind": "main_value",
+      "shown": "1.698e-14"
+    },
+    {
+      "field": "hvp_eager_relative_error",
+      "key": "soft-band/split",
+      "kind": "main_value",
+      "shown": "2.301e-14"
+    },
+    {
+      "field": "hvp_fd_relative_error",
+      "key": "soft-band/split",
+      "kind": "main_value",
+      "shown": "3.793e-11"
+    },
+    {
+      "field": "form_hvp_relative_error",
+      "key": "soft-band/split",
+      "kind": "main_value",
+      "shown": "1.950e-16"
+    },
+    {
+      "field": "forward_relative_error",
+      "key": "soft-band/packed",
+      "kind": "main_value",
+      "shown": "2.235e-16"
+    },
+    {
+      "field": "gradient_relative_error",
+      "key": "soft-band/packed",
+      "kind": "main_value",
+      "shown": "1.772e-14"
+    },
+    {
+      "field": "hvp_eager_relative_error",
+      "key": "soft-band/packed",
+      "kind": "main_value",
+      "shown": "2.321e-14"
+    },
+    {
+      "field": "hvp_fd_relative_error",
+      "key": "soft-band/packed",
+      "kind": "main_value",
+      "shown": "3.794e-11"
+    },
+    {
+      "field": "form_hvp_relative_error",
+      "key": "soft-band/packed",
+      "kind": "main_value",
+      "shown": "1.950e-16"
+    },
+    {
+      "field": "forward_relative_error",
+      "key": "boundaries/split",
+      "kind": "main_value",
+      "shown": "1.134e-16"
+    },
+    {
+      "field": "forward_relative_error",
+      "key": "boundaries/packed",
+      "kind": "main_value",
+      "shown": "1.134e-16"
+    },
+    {
+      "field": "hvp",
+      "form": "split",
+      "kind": "supplemental_value",
+      "shown": "-3.181904440207e-01"
+    },
+    {
+      "field": "hvp_fd",
+      "form": "split",
+      "kind": "supplemental_value",
+      "shown": "-3.181904440276e-01"
+    },
+    {
+      "field": "hvp_fd_relative_error",
+      "form": "split",
+      "kind": "supplemental_value",
+      "shown": "2.148e-11"
+    },
+    {
+      "field": "hvp",
+      "form": "packed",
+      "kind": "supplemental_value",
+      "shown": "-3.181904440207e-01"
+    },
+    {
+      "field": "hvp_fd",
+      "form": "packed",
+      "kind": "supplemental_value",
+      "shown": "-3.181904440276e-01"
+    },
+    {
+      "field": "hvp_fd_relative_error",
+      "form": "packed",
+      "kind": "supplemental_value",
+      "shown": "2.148e-11"
+    }
+  ]
+}
