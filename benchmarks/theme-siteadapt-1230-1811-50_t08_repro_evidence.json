@@ -1,0 +1,126 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.baseline_reproducibility.v1",
+  "task_key": "theme-siteadapt-1230-1811-50",
+  "mission": "m36940",
+  "what": "Verification-debt re-measurement of the T08 GEMM micro-benchmark baseline (merged in m36890). Re-ran benchmarks/lbm_micro_gemm_bench.py 4 times on the same instruction-set family (loongarch64, the CPU runner, no accelerator), took the arithmetic mean per label (matching the provenance method runs=4 / arithmetic mean), and gated the mean against the committed benchmarks/baseline.json with the predeclared 40% tolerance.",
+  "method": {
+    "benchmark": "benchmarks/lbm_micro_gemm_bench.py",
+    "runs": 4,
+    "aggregation": "arithmetic mean of the per-run throughput_gflops for each label",
+    "gate_tolerance_percent": 40.0,
+    "gate_rule": "a label is a REGRESSION only if its mean throughput drops by more than the tolerance below the committed baseline; improvements are not flagged"
+  },
+  "hardware": {
+    "instruction_set_family": "loongarch64",
+    "runner": "the CPU runner (single node, no accelerator)"
+  },
+  "measured_utc": "2026-12-30T18:36:58Z",
+  "labels": [
+    {
+      "label": "FP64_64x64x64",
+      "runs_gflops": [
+        6.2633,
+        6.3348,
+        6.1469,
+        6.2881
+      ],
+      "mean_gflops": 6.2583,
+      "baseline_gflops": 6.3039,
+      "pct_change": -0.72,
+      "run_spread_pct": 3.0,
+      "within_gate": true
+    },
+    {
+      "label": "FP64_128x128x128",
+      "runs_gflops": [
+        2.8027,
+        3.0645,
+        3.0811,
+        2.9414
+      ],
+      "mean_gflops": 2.9724,
+      "baseline_gflops": 1.9825,
+      "pct_change": 49.93,
+      "run_spread_pct": 9.37,
+      "within_gate": true
+    },
+    {
+      "label": "FP64_256x256x256",
+      "runs_gflops": [
+        6.3825,
+        7.0914,
+        6.8787,
+        7.1263
+      ],
+      "mean_gflops": 6.8697,
+      "baseline_gflops": 5.2817,
+      "pct_change": 30.07,
+      "run_spread_pct": 10.83,
+      "within_gate": true
+    },
+    {
+      "label": "BF16_64x64x64",
+      "runs_gflops": [
+        1.8119,
+        1.8121,
+        1.4325,
+        1.7848
+      ],
+      "mean_gflops": 1.7103,
+      "baseline_gflops": 1.7094,
+      "pct_change": 0.05,
+      "run_spread_pct": 22.19,
+      "within_gate": true
+    },
+    {
+      "label": "BF16_128x128x128",
+      "runs_gflops": [
+        1.9544,
+        1.974,
+        1.9048,
+        1.9456
+      ],
+      "mean_gflops": 1.9447,
+      "baseline_gflops": 1.8751,
+      "pct_change": 3.71,
+      "run_spread_pct": 3.56,
+      "within_gate": true
+    },
+    {
+      "label": "FP16_64x64x64",
+      "runs_gflops": [
+        0.5815,
+        0.5863,
+        0.5794,
+        0.5859
+      ],
+      "mean_gflops": 0.5833,
+      "baseline_gflops": 0.5774,
+      "pct_change": 1.02,
+      "run_spread_pct": 1.18,
+      "within_gate": true
+    },
+    {
+      "label": "FP16_128x128x128",
+      "runs_gflops": [
+        0.602,
+        0.6005,
+        0.5978,
+        0.592
+      ],
+      "mean_gflops": 0.5981,
+      "baseline_gflops": 0.6013,
+      "pct_change": -0.54,
+      "run_spread_pct": 1.67,
+      "within_gate": true
+    }
+  ],
+  "verdict": {
+    "labels_total": 7,
+    "labels_within_gate": 7,
+    "max_regression_pct": -0.72,
+    "max_improvement_pct": 49.93,
+    "gate_pass": true
+  },
+  "notes": "Two FP64 labels (128/256) measured 30-50% faster than the committed baseline; the gate only flags drops beyond the tolerance, so these are not regressions. The committed baseline remains valid for regression gating on this instruction-set family."
+}
