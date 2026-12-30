@@ -35,7 +35,9 @@ import shutil
 import subprocess
 import sys
 import time
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
+from numbers import Real
 from typing import Any, Callable
 
 os.environ.setdefault("TORCH_DEVICE_BACKEND_AUTOLOAD", "0")
@@ -571,47 +573,178 @@ def project_volume(
     active box face.  Here the box projection is checked first; if it violates the band, the
     exact projection onto the violated boundary hyperplane is found by a monotone scalar solve.
     If that hyperplane does not intersect the box, the box projection is returned.
+
+    Inputs must be finite real mappings with identical keys, ordered bounds, and a non-negative
+    finite tolerance.  Booleans and strings are rejected rather than silently coerced.  The band
+    comparison uses the displacement ``gv . (point - 1)`` directly, so a small nonzero gradient
+    is not mistaken for zero when ``sum(gv**2)`` underflows.
     """
-    names = list(x)
-    out = {n: min(max(float(x[n]), lo[n]), hi[n]) for n in names}
-    g2 = sum(gv[n] * gv[n] for n in names)
-    if g2 <= 0.0 or tol <= 0.0:
+    maps = (x, gv, lo, hi)
+    if not all(isinstance(value, Mapping) for value in maps):
+        raise TypeError("x, gv, lo, and hi must be mappings")
+    if not x:
+        raise ValueError("x must contain at least one parameter")
+    names = tuple(x)
+    expected = set(names)
+    if any(set(value) != expected for value in maps[1:]):
+        raise ValueError("x, gv, lo, and hi must have identical keys")
+
+    def finite_real(value: Any, label: str) -> float:
+        if isinstance(value, bool) or not isinstance(value, Real):
+            raise TypeError(f"{label} must be a real number, not {type(value).__name__}")
+        try:
+            converted = float(value)
+        except (OverflowError, ValueError) as error:
+            raise ValueError(f"{label} must be representable as a finite float") from error
+        if not math.isfinite(converted):
+            raise ValueError(f"{label} must be finite")
+        return converted
+
+    xv = {n: finite_real(x[n], f"x[{n!r}]") for n in names}
+    g = {n: finite_real(gv[n], f"gv[{n!r}]") for n in names}
+    lower = {n: finite_real(lo[n], f"lo[{n!r}]") for n in names}
+    upper = {n: finite_real(hi[n], f"hi[{n!r}]") for n in names}
+    tolerance = finite_real(tol, "tol")
+    if tolerance < 0.0:
+        raise ValueError("tol must be non-negative")
+    for n in names:
+        if lower[n] > upper[n]:
+            raise ValueError(f"lo[{n!r}] must not exceed hi[{n!r}]")
+
+    def clip(value: float, n: str) -> float:
+        return min(max(value, lower[n]), upper[n])
+
+    out = {n: clip(xv[n], n) for n in names}
+    if tolerance == 0.0 or all(g[n] == 0.0 for n in names):
         return out
 
-    def volume(point: dict[str, float]) -> float:
-        return 1.0 + sum(gv[n] * (point[n] - 1.0) for n in names)
+    def displacement(point: Mapping[str, float]) -> float:
+        try:
+            value = math.fsum(g[n] * (point[n] - 1.0) for n in names)
+        except OverflowError as error:
+            raise ValueError("linearised volume displacement overflowed") from error
+        if not math.isfinite(value):
+            raise ValueError("linearised volume displacement must be finite")
+        return value
 
-    v_box = volume(out)
-    if 1.0 - tol <= v_box <= 1.0 + tol:
+    # Compare the displacement itself with [-tol, tol].  Forming 1 + displacement
+    # would round small but meaningful displacements back to exactly 1.
+    d_box = displacement(out)
+    if -tolerance <= d_box <= tolerance:
         return out
-    target = 1.0 + tol if v_box > 1.0 + tol else 1.0 - tol
+    target = tolerance if d_box > tolerance else -tolerance
 
-    # Extremal linearised volumes attainable in the box.  A boundary outside this
-    # interval means the band and box are disjoint, so the box projection is the
-    # closest admissible point under the historical "box wins" convention.
-    v_min = 1.0 + sum(gv[n] * ((lo[n] if gv[n] >= 0.0 else hi[n]) - 1.0) for n in names)
-    v_max = 1.0 + sum(gv[n] * ((hi[n] if gv[n] >= 0.0 else lo[n]) - 1.0) for n in names)
-    if target < v_min or target > v_max:
+    # Extremal linearised displacements attainable in the box.  A boundary outside
+    # this interval means the band and box are disjoint, so the box projection is
+    # the closest admissible point under the historical "box wins" convention.
+    d_min = displacement({n: lower[n] if g[n] >= 0.0 else upper[n] for n in names})
+    d_max = displacement({n: upper[n] if g[n] >= 0.0 else lower[n] for n in names})
+    if target < d_min or target > d_max:
         return out
 
     # For a multiplier lambda, the box-constrained hyperplane projection has the
-    # form clamp(x + lambda*gv).  Its volume is monotone in lambda.  The extreme
-    # breakpoints bracket the unique multiplier for an attainable target.
-    breakpoints = []
+    # form clamp(x + lambda*gv).  Its displacement is monotone and piecewise
+    # linear.  Solve the exact active set between sorted breakpoints instead of
+    # bisecting the global bracket: a tiny-gradient breakpoint can otherwise
+    # dominate the bracket and hide the root set by a large-gradient coordinate.
+    events: list[tuple[float, str, float | None]] = []
     for n in names:
-        if gv[n] != 0.0:
-            breakpoints.append((lo[n] - float(x[n])) / gv[n])
-            breakpoints.append((hi[n] - float(x[n])) / gv[n])
-    left, right = min(breakpoints), max(breakpoints)
-    for _ in range(100):
-        middle = 0.5 * (left + right)
-        trial = {n: min(max(float(x[n]) + middle * gv[n], lo[n]), hi[n]) for n in names}
-        if volume(trial) < target:
-            left = middle
+        if g[n] > 0.0:
+            events.append(((lower[n] - xv[n]) / g[n], n, None))
+            events.append(((upper[n] - xv[n]) / g[n], n, upper[n]))
+        elif g[n] < 0.0:
+            events.append(((upper[n] - xv[n]) / g[n], n, None))
+            events.append(((lower[n] - xv[n]) / g[n], n, lower[n]))
+    if any(not math.isfinite(event[0]) for event in events):
+        raise ValueError("projection multiplier breakpoint overflowed")
+    events.sort(key=lambda event: event[0])
+
+    # State as lambda -> -infinity: positive gradients sit at their lower bound,
+    # negative gradients at their upper bound, and zero gradients are irrelevant.
+    active: dict[str, float | None] = {
+        n: (lower[n] if g[n] > 0.0 else upper[n] if g[n] < 0.0 else None) for n in names
+    }
+
+    def point_at(multiplier: float) -> dict[str, float]:
+        return {
+            n: (active[n] if active[n] is not None else clip(xv[n] + multiplier * g[n], n))
+            for n in names
+        }
+
+    def interval_multiplier() -> float | None:
+        free = [n for n in names if active[n] is None and g[n] != 0.0]
+        if not free:
+            return None
+        try:
+            fixed = math.fsum(g[n] * (active[n] - 1.0) for n in names if active[n] is not None)
+            baseline = math.fsum(g[n] * (xv[n] - 1.0) for n in free)
+            delta = math.fsum((target, -fixed, -baseline))
+        except (OverflowError, ValueError) as error:
+            raise ValueError("projection active-set arithmetic overflowed") from error
+        if not math.isfinite(delta):
+            raise ValueError("projection active-set arithmetic must be finite")
+        scale = max(abs(g[n]) for n in free)
+        denominator = math.fsum((g[n] / scale) ** 2 for n in free)
+        scaled_delta = delta / scale
+        if not math.isfinite(scaled_delta):
+            return math.copysign(math.inf, scaled_delta)
+        multiplier = scaled_delta / scale / denominator
+        if not math.isfinite(multiplier):
+            return math.copysign(math.inf, multiplier)
+        return multiplier
+
+    def clamp_to_interval(multiplier: float, left: float, right: float) -> float | None:
+        slack_left = (
+            64.0 * sys.float_info.epsilon * max(1.0, abs(left)) if math.isfinite(left) else 0.0
+        )
+        slack_right = (
+            64.0 * sys.float_info.epsilon * max(1.0, abs(right)) if math.isfinite(right) else 0.0
+        )
+        if math.isfinite(left) and multiplier < left:
+            if multiplier < left - slack_left:
+                return None
+            multiplier = left
+        if math.isfinite(right) and multiplier > right:
+            if multiplier > right + slack_right:
+                return None
+            multiplier = right
+        return multiplier
+
+    left = -math.inf
+    index = 0
+    solved: float | None = None
+    while index < len(events):
+        right = events[index][0]
+        candidate = interval_multiplier()
+        if candidate is not None:
+            candidate = clamp_to_interval(candidate, left, right)
+            if candidate is not None:
+                solved = candidate
+                break
+        while index < len(events) and events[index][0] == right:
+            _breakpoint, name, bound = events[index]
+            active[name] = bound
+            index += 1
+        left = right
+
+    if solved is None:
+        candidate = interval_multiplier()
+        if candidate is None:
+            solved = left
         else:
-            right = middle
-    multiplier = 0.5 * (left + right)
-    return {n: min(max(float(x[n]) + multiplier * gv[n], lo[n]), hi[n]) for n in names}
+            solved = clamp_to_interval(candidate, left, math.inf)
+            if solved is None or not math.isfinite(solved):
+                raise ValueError("projection active set did not bracket the target")
+    projected = point_at(solved)
+    if not all(math.isfinite(projected[n]) for n in names):
+        raise ValueError("projection produced a non-finite coordinate")
+
+    # A finite box can still have no float64 point inside an extremely narrow
+    # band.  Fail closed rather than returning a silently infeasible candidate.
+    final_displacement = displacement(projected)
+    if abs(final_displacement) > tolerance + 1.0e-12:
+        raise ValueError("projection residual exceeds the absolute feasibility tolerance")
+    return projected
 
 
 def _directions(
