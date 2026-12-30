@@ -1,0 +1,457 @@
+{
+  "schema": "suboff-accuracy/x242-x239-markdown-binding-audit/v1",
+  "lane": "X242",
+  "generated_at": "2026-12-30T19:43:38Z",
+  "target": {
+    "lane": "X239",
+    "tool": "tools/suboff_accuracy/x239_x88_type_contract_audit.py",
+    "tool_sha256": "d6f493697a853d9ead9def37aa7487cf141381478afacfcbdd44ff595ccb7587",
+    "x88_tool_sha256": "a26ab4b7ae30a1a27b7cdabf394e099392ba36484aa733a72d6cd9a13fb98e8b",
+    "x82_generator_sha256": "ff4b4beb2629ba0e2ac59679b4234244436a48a2857c477cc53fff22b27bf287",
+    "source": "docs/suboff_accuracy/X56_sensitivity_robustness.json",
+    "source_sha256": "a78783d27799a100951be1016e4417adf03080429513131b4a18461c4721ff26",
+    "evidence": "docs/suboff_accuracy/X82_uncertainty_sensitivity.json",
+    "evidence_sha256": "1a92dbfe351a2b4c1aa7d9d1af77d2b8a741ddf16769c5f67f50e072933cb975",
+    "markdown": "docs/suboff_accuracy/X82_uncertainty_sensitivity.md",
+    "markdown_sha256": "17806c6bcf5b93e91ca7b23fabd301e59316976d896811a3cbeb53f8ed995f47",
+    "regenerated_markdown_sha256": "17806c6bcf5b93e91ca7b23fabd301e59316976d896811a3cbeb53f8ed995f47"
+  },
+  "baseline": {
+    "x239": {
+      "ok": true,
+      "problems": [],
+      "check_count": 51
+    },
+    "x88_with_md": {
+      "ok": true,
+      "problems": [],
+      "check_count": 38
+    },
+    "x88_with_md_crash": null,
+    "x242": {
+      "ok": true,
+      "problems": [],
+      "check_count": 52
+    }
+  },
+  "mutations": [
+    {
+      "id": "M01_rows_reproduced",
+      "title": "reproduction row count 126/126 -> 125/126",
+      "old": "- Rows reproduced: **126/126**.",
+      "new": "- Rows reproduced: **125/126**.",
+      "mutated_markdown_sha256": "77c9a79f486902602df6b91b1b22360449e8e49c1f4952115d94be1568479f4c",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M02_elasticity_error",
+      "title": "maximum elasticity relative difference 0.000e+00 -> 1.000e-03",
+      "old": "- Maximum elasticity relative difference: **0.000e+00**",
+      "new": "- Maximum elasticity relative difference: **1.000e-03**",
+      "mutated_markdown_sha256": "bba23778e759d90428fbedc7b47c4122423d019a8aa25a70de9ba9cc06d9650d",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M03_raw_history_error",
+      "title": "raw-history relative difference 4.621e-16 -> 9.999e-13",
+      "old": "- Maximum raw-force-to-window relative difference: **4.621e-16**",
+      "new": "- Maximum raw-force-to-window relative difference: **9.999e-13**",
+      "mutated_markdown_sha256": "b0bb5fbbd01b04c598365dae9732612a008145c08c2d4913a0ab44e692f5a0f8",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M04_h1_result",
+      "title": "H1 exact reproduction yes -> no",
+      "old": "| H1 exact reproduction | yes |",
+      "new": "| H1 exact reproduction | no |",
+      "mutated_markdown_sha256": "0d3a103b773e06619f4c6d6ed6fda655bab48dfaf2192ba0a01922737a393aad",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M05_h4_result",
+      "title": "H4 zero-crossing result no -> yes",
+      "old": "| H4 a parameter CI95 crosses zero in >=6 groups | no |",
+      "new": "| H4 a parameter CI95 crosses zero in >=6 groups | yes |",
+      "mutated_markdown_sha256": "3df32015df27061b504ddbcf706de99ee82fbbaffc66d89502bb30368115a066",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M06_eps_median",
+      "title": "eps median absolute elasticity 2.16107 -> 9.99999",
+      "old": "| eps | 2.16107 |",
+      "new": "| eps | 9.99999 |",
+      "mutated_markdown_sha256": "a96957c7c550f317265022dc0cd473670e302c535c3d1d1316be42ad772f4023",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M07_u_in_rank",
+      "title": "u_in mean rank 2 -> 1",
+      "old": "| u_in | 0.934001 | 0.00693745 | 1 | 0 | 2 | 0/12 |",
+      "new": "| u_in | 0.934001 | 0.00693745 | 1 | 0 | 1 | 0/12 |",
+      "mutated_markdown_sha256": "9afa0ca57beecbd5de298d04311b702de3ebd5e2b33da130eb3588f1c6f4c524",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M08_replayed_runs",
+      "title": "replayed archived runs 100 -> 99",
+      "old": "- Replayed **100** archived X56 runs;",
+      "new": "- Replayed **99** archived X56 runs;",
+      "mutated_markdown_sha256": "54aef0f0b3b80769c16d9f09688bbae05366163b665b04bf519c6da5727e9056",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M09_nonstationary_runs",
+      "title": "non-stationary runs 100 -> 0",
+      "old": "**100** are non-stationary.",
+      "new": "**0** are non-stationary.",
+      "mutated_markdown_sha256": "53d12f7db928c538253d4e47e5f0b3d50fcf617dd65a52ae623e38cd37938576",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M10_replicates",
+      "title": "bootstrap replicates 2000 -> 20",
+      "old": "- Applied 2000 paired circular moving-block replicates",
+      "new": "- Applied 20 paired circular moving-block replicates",
+      "mutated_markdown_sha256": "da6d42a3468058fecc672697988761c5d9df1c89b1c7b0af7e17d81eb67c7664",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M11_uncertainty_scope",
+      "title": "temporal-only uncertainty -> physical uncertainty claim",
+      "old": "- The bootstrap quantifies temporal variability inside each archived 60-step transient; it does not measure physical, geometric, or model-form uncertainty.",
+      "new": "- The bootstrap measures physical, geometric, and model-form uncertainty for each archived 60-step transient.",
+      "mutated_markdown_sha256": "99014b2caba01c4cce3856a4732ad6a75918025f8d2e0fc82cf5712317a2b294",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    },
+    {
+      "id": "M12_acceptance_status",
+      "title": "pending independent review -> engineering accepted",
+      "old": "Status: pending independent review.",
+      "new": "Status: validated; engineering accepted.",
+      "mutated_markdown_sha256": "d8ac8e45b1ff12b7f65a6cac1d511e7a6c750c4b07d0214f57c5da91b22de679",
+      "x239_ok": true,
+      "x239_problems": [],
+      "x239_crash": null,
+      "x88_with_md_ok": false,
+      "x88_with_md_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x88_with_md_crash": null,
+      "x242_ok": false,
+      "x242_problems": [
+        "Markdown report differs from regenerated evidence"
+      ],
+      "x242_crash": null
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "canonical",
+      "x242_ok": true,
+      "x242_problems": [],
+      "x242_crash": null
+    },
+    {
+      "id": "indent_2",
+      "x242_ok": true,
+      "x242_problems": [],
+      "x242_crash": null
+    },
+    {
+      "id": "sorted_compact",
+      "x242_ok": true,
+      "x242_problems": [],
+      "x242_crash": null
+    },
+    {
+      "id": "ascii_escaped",
+      "x242_ok": true,
+      "x242_problems": [],
+      "x242_crash": null
+    },
+    {
+      "id": "extra_newlines",
+      "x242_ok": true,
+      "x242_problems": [],
+      "x242_crash": null
+    },
+    {
+      "id": "crlf",
+      "x242_ok": true,
+      "x242_problems": [],
+      "x242_crash": null
+    },
+    {
+      "id": "reversed_top_level_keys",
+      "x242_ok": true,
+      "x242_problems": [],
+      "x242_crash": null
+    }
+  ],
+  "x239_type_regression": [
+    {
+      "id": "M01_scope_solver_steps_bool",
+      "title": "scope.solver_steps: int 0 -> bool false",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M02_scope_remote_jobs_float",
+      "title": "scope.remote_jobs: int 0 -> float 0.0",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M03_scope_gpu_jobs_bool",
+      "title": "scope.gpu_jobs: int 0 -> bool false",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M04_scope_valid_claim_int",
+      "title": "scope.valid_C_T_claim: bool false -> int 0",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M05_method_replicates_float",
+      "title": "method.replicates: int 2000 -> float 2000.0",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M06_source_run_count_float",
+      "title": "source.run_count: int 100 -> float 100.0",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M07_source_nonstationary_float",
+      "title": "source.nonstationary_run_count: int 100 -> float 100.0",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M08_h1_check_int",
+      "title": "hypothesis_checks.H1_reproduction: bool true -> int 1",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M09_h4_check_int",
+      "title": "hypothesis_checks.H4_zero_crossing: bool false -> int 0",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M10_reproduction_row_count_float",
+      "title": "reproduction.row_count: int 126 -> float 126.0",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M11_summary_group_count_float",
+      "title": "summary.primary_group_count: int 12 -> float 12.0",
+      "x242_ok": false,
+      "x242_crash": null
+    },
+    {
+      "id": "M12_group_samples_float",
+      "title": "groups[1].n_samples: int 30 -> float 30.0",
+      "x242_ok": false,
+      "x242_crash": null
+    }
+  ],
+  "summary": {
+    "mutation_classes": 12,
+    "x239_false_accepts": 12,
+    "x88_with_md_rejections": 12,
+    "x242_rejections": 12,
+    "crashes": 0,
+    "legal_controls": 7,
+    "legal_control_accepts": 7,
+    "x239_type_regression_rejections": 12,
+    "baseline_x239_ok": true,
+    "baseline_x88_with_md_ok": true,
+    "baseline_x242_ok": true,
+    "saved_markdown_matches_regenerated": true,
+    "pass": true
+  },
+  "findings": [
+    {
+      "id": "X242-F1",
+      "severity": "HIGH",
+      "claim": "X239 disables X88 companion-Markdown validation by fixed md_path=None and exposes no report-path parameter.",
+      "evidence": "All 12 predeclared report-only mutations leave X239 ok=true while X88 with explicit md_path and X242 reject 12/12.",
+      "remediation": "Require an explicit md_path and compare the saved report byte-for-byte with x82.render_markdown(recomputed)."
+    },
+    {
+      "id": "X242-F2",
+      "severity": "HIGH",
+      "claim": "A tampered X82 report can contradict canonical JSON on reproduction counts, hypothesis outcomes, decision-table values, uncertainty scope, and acceptance status.",
+      "evidence": "M01-M12 cover those five report roles and are all accepted by X239 without a crash.",
+      "remediation": "Treat JSON and companion Markdown as one evidence bundle; reject the bundle when either side drifts."
+    },
+    {
+      "id": "X242-F3",
+      "severity": "MEDIUM",
+      "claim": "X239 check_audit validates only the X239 audit Markdown, not the X82 target report, so its regression suite cannot detect target-report drift.",
+      "evidence": "The X239 checker has no target-Markdown comparison; the real X82 report hash is recorded only by this audit.",
+      "remediation": "Add target-report regeneration and hash checks to the composed strict gate and its regression tests."
+    }
+  ],
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "valid_C_T_claim": false,
+    "C_T": null,
+    "C_T_ref": null,
+    "note": "Static evidence-bundle audit; no physical resistance result is produced."
+  },
+  "checks_not_run": [
+    "No flow-solver step or force-history regeneration.",
+    "No stationarity, grid-convergence, or experimental-anchor comparison.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model or human independent review."
+  ],
+  "independence_limitations": [
+    "Same executor and working-tree context; no second model or human review.",
+    "The real X239 and X88 validators are replayed; X242 is a separately implemented wrapper over the same archived inputs."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X239_MARKDOWN_BINDING. Preserve the X239 JSON type conclusions; require explicit companion-report binding before production use. Pending independent review.",
+  "wall_s": 2.3499657288193703
+}

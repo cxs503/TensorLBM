@@ -1,0 +1,21 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x242-report-receipt/v1",
+  "report_id": 40560,
+  "status": "published",
+  "title": "DONE — implementation complete, pending independent verification — X242: 12/12 X239 Markdown false accepts",
+  "mission_id": 37001,
+  "scenario_key": "suboff",
+  "commit": "76beec508a591645d6da4ce12a83a64f03b8056e",
+  "created_at": "2026-12-30T19:46:51.119429+00:00",
+  "markdown_chars": 2109,
+  "markdown_sha256": "c3f1352186c76e934db8ac9f999805336ae479592936c22d0cdc857a829c3cd1",
+  "figures": [
+    {
+      "name": "X242_gate_behavior.png",
+      "caption": "Report-only mutation acceptance by X239, X88 with explicit Markdown, and X242; legal-control acceptance for X242."
+    }
+  ],
+  "payload_bytes": 72344,
+  "readback_ok": true,
+  "note": "Paper-level report published and read back; implementation remains pending independent verification."
+}

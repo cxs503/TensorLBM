@@ -1,0 +1,27 @@
+{
+  "lane": "X242",
+  "kind": "audit",
+  "target": "X239 tools/suboff_accuracy/x239_x88_type_contract_audit.py validate_typed_evidence companion Markdown binding",
+  "hypothesis": "X239 在调用 X88 时固定传入 md_path=None，且公共 API 无报告路径参数，因此 12 类保持 JSON canonical 的 X82 伴随 Markdown 语义篡改会被 X239 全部假接受；显式绑定 md_path 并逐字比较 x82.render_markdown(recomputed) 可拒绝 12/12，同时接受 canonical 与 6/6 合法 JSON 序列化控件。",
+  "predicted_sign": "X239 false-accept rate positive for all report-only mutations; X242 rejection rate positive for the same mutations.",
+  "predicted_magnitude": {
+    "x239_false_accepts": "12/12",
+    "x88_with_md_rejections": "12/12",
+    "x242_rejections": "12/12",
+    "legal_control_accepts": "7/7",
+    "crashes": 0
+  },
+  "distinguishing_experiment": "Keep X82 evidence JSON byte-canonical; mutate only the companion Markdown in 12 predeclared single-concept ways. Replay X239 (no report path), X88 with explicit md_path, and X242 with explicit md_path. The report-path-sensitive controls distinguish omitted binding from JSON type correctness.",
+  "falsification_condition": "Any predeclared report mutation is rejected by X239, any mutation is accepted by X88 with explicit md_path or X242, any legal control is rejected, or any unexpected crash occurs.",
+  "planned_runs": [
+    {
+      "run_id": "x242_static_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "scope": "container static audit and pytest only"
+    }
+  ],
+  "created_at": "2026-12-30T19:42:35.444263+00:00",
+  "updates": []
+}
