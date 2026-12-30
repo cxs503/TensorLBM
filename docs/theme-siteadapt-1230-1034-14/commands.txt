@@ -1,0 +1,21 @@
+1. Reproduce audit and emit guard patch
+Command:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme_siteadapt_1230_1034_14_inverse_scale_audit.py --output docs/theme-siteadapt-1230-1034-14/theme-siteadapt-1230-1034-14-results.json --emit-patch docs/theme-siteadapt-1230-1034-14/candidate_guard.patch.txt
+Exit code: 0
+Key output:
+{"audit_passed": true, "guard_new_false_accepts": 0, "guard_new_rejections": 12, "new_false_accepts": 12, "new_max_key_relative_error": 1.0, "new_max_original_left_residual": 1.0, "old_validator_false_accepts": 12, "original_family_accepted": 100, "original_fixed_accepted": 3, "original_legacy_failures": 3, "strict_validator_rejections": 12}
+
+2. Validate archived audit evidence
+Command:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme_siteadapt_1230_1034_14_inverse_scale_audit.py --check docs/theme-siteadapt-1230-1034-14/theme-siteadapt-1230-1034-14-results.json
+Exit code: 0
+
+3. Focused regression suite
+Command:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_1034_14_inverse_scale_audit.py tests/test_theme_siteadapt_1229_2009_64_inverse_residual.py tests/test_theme_siteadapt_1229_2337_17_tolerance_contract.py tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py --disable-warnings --maxfail=1
+Exit code: 0
+Result: 167 passed, 1 warning in 64.10s
+
+4. Guard patch applicability to the candidate source
+Command: git apply --check candidate_guard.patch.txt in a temporary tree containing the candidate src/tensorlbm/linalg_safe.py
+Exit code: 0
