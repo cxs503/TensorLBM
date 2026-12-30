@@ -1,0 +1,42 @@
+{
+  "command": "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x256_test_x252_meta_schema_audit.py tools/suboff_accuracy/x252_test_x235_coherent_schema_audit.py tools/suboff_accuracy/x235_test_x231_output_binding_audit.py",
+  "evidence_sha256": "f094e1e2a580b8d0a0604a24983cdd77bc18184ebeb8f4a7a5f674c0b6df26f3",
+  "evidence_summary": {
+    "gpu_jobs": 0,
+    "legal_control_total": 6,
+    "mutation_total": 4,
+    "node_hours": 0.0,
+    "persisted_output_mutations": 4,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "x235_false_accepts": 4,
+    "x235_legal_accepts": 6,
+    "x252_false_accepts": 4,
+    "x252_legal_accepts": 6,
+    "x256_strict_legal_accepts": 6,
+    "x256_strict_rejections": 4
+  },
+  "exit_code": 0,
+  "failed": 0,
+  "markdown_sha256": "76a7acbfb398bd8b840e4b9370c19901b6fc3e67e860e5b4ac762d50a5267385",
+  "passed": 112,
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy/x256/verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X256_prereg.json": [],
+    "docs/suboff_accuracy/X256_x252_meta_schema_audit.json": [],
+    "docs/suboff_accuracy/X256_x252_meta_schema_audit.md": [],
+    "tools/suboff_accuracy/x256_test_x252_meta_schema_audit.py": [],
+    "tools/suboff_accuracy/x256_x252_meta_schema_audit.py": []
+  },
+  "skipped": 0,
+  "status": "implementation-complete-pending-independent-verification",
+  "stderr_tail": "",
+  "stdout_tail": "    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n112 passed, 1 warning in 5.01s",
+  "wall_seconds": 6.677
+}

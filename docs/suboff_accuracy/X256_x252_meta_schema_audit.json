@@ -1,0 +1,214 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "filesystem TOCTOU stress",
+    "independent human review"
+  ],
+  "disposition": "request_changes_to_X252_benchmark_meta_schema",
+  "expected_summary": {
+    "gpu_jobs": 0,
+    "legal_control_total": 6,
+    "mutation_total": 4,
+    "node_hours": 0.0,
+    "persisted_output_mutations": 4,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "x235_false_accepts": 4,
+    "x235_legal_accepts": 6,
+    "x252_false_accepts": 4,
+    "x252_legal_accepts": 6,
+    "x256_strict_legal_accepts": 6,
+    "x256_strict_rejections": 4
+  },
+  "findings": [
+    {
+      "evidence": {
+        "mutations": [
+          "meta_engineering_acceptance",
+          "meta_independent_verdict",
+          "meta_reference_qualification",
+          "meta_stationarity_status"
+        ]
+      },
+      "id": "X256-F1",
+      "impact": "A coherent resume artifact can persist acceptance, verdict, reference-qualification, or stationarity declarations that no gate computed or bound.",
+      "remediation": "Apply the X256 strict residual meta-key gate, or extend X252 with the same canonical-plus-audit_note key contract.",
+      "severity": "high",
+      "title": "X252 leaves decision-bearing benchmark_meta keys unbound"
+    }
+  ],
+  "independence_limitations": [
+    "The same executor performed the audit; no second model or human repeated it.",
+    "The audit exercises the Python artifact contract, not filesystem races or solver physics.",
+    "The real X252 evidence snapshot is read in place; no production file is modified."
+  ],
+  "legal_controls": [
+    {
+      "n_samples": 4,
+      "name": "canonical_safe_merge",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "json_roundtrip",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "reordered_keys",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "runner_carried_prefix",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "one_then_three_chunks",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "n_samples": 4,
+      "name": "benign_audit_note",
+      "strict_accepted": true,
+      "strict_errors": [],
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    }
+  ],
+  "mutation_audit": [
+    {
+      "name": "meta_engineering_acceptance",
+      "path": "benchmark_meta.engineering_acceptance",
+      "persisted_in_merged": true,
+      "strict_errors": [
+        "current.benchmark_meta.engineering_acceptance: unbound extra key",
+        "merged.benchmark_meta.engineering_acceptance: unbound extra key"
+      ],
+      "strict_rejected": true,
+      "value": true,
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "name": "meta_independent_verdict",
+      "path": "benchmark_meta.independent_verdict",
+      "persisted_in_merged": true,
+      "strict_errors": [
+        "current.benchmark_meta.independent_verdict: unbound extra key",
+        "merged.benchmark_meta.independent_verdict: unbound extra key"
+      ],
+      "strict_rejected": true,
+      "value": "PASS",
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "name": "meta_reference_qualification",
+      "path": "benchmark_meta.reference_qualification",
+      "persisted_in_merged": true,
+      "strict_errors": [
+        "current.benchmark_meta.reference_qualification: unbound extra key",
+        "merged.benchmark_meta.reference_qualification: unbound extra key"
+      ],
+      "strict_rejected": true,
+      "value": "QUALIFIED",
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    },
+    {
+      "name": "meta_stationarity_status",
+      "path": "benchmark_meta.stationarity_status",
+      "persisted_in_merged": true,
+      "strict_errors": [
+        "current.benchmark_meta.stationarity_status: unbound extra key",
+        "merged.benchmark_meta.stationarity_status: unbound extra key"
+      ],
+      "strict_rejected": true,
+      "value": "PASS",
+      "x235_accepted": true,
+      "x235_errors": [],
+      "x252_accepted": true,
+      "x252_errors": []
+    }
+  ],
+  "overstated_claims_avoided": [
+    "No archived C_T is claimed accurate or stationary.",
+    "No mutation is claimed to prove that original archived data were fabricated.",
+    "No claim is made that the strict gate detects transient mutate-and-restore races."
+  ],
+  "prediction_match": true,
+  "prereg_sha256": "7c7054e12b03d3840086c9e79fbaa1398c610713ac9fd0feef75a5890c16f0e7",
+  "reviewed_target_commit": "4ccc3796e24141c7776b4cc7174cce2856cb9724",
+  "schema": "suboff-accuracy/x256/x252-meta-schema-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "Coherent decision-declaration injection into current.benchmark_meta with a safe recomputed merge."
+  },
+  "source_files": {
+    "docs/suboff_accuracy/X252_x235_coherent_schema_audit.json": "a53c9ef05b7a1a36720eee33cb267eb447c001021298c954131459621b23c6c6",
+    "docs/suboff_accuracy/X256_prereg.json": "7c7054e12b03d3840086c9e79fbaa1398c610713ac9fd0feef75a5890c16f0e7",
+    "tools/suboff_accuracy/x235_x231_output_binding_audit.py": "15fc1b2567e79cc5fd9dd1f3236cba4126ed7afd2b8bf3528bcbdd029ac64f54",
+    "tools/suboff_accuracy/x252_test_x235_coherent_schema_audit.py": "6c66fac4fb7908e0e9ec23909e6a14db5aeea1e692d5c7405af96e6c5c00824c",
+    "tools/suboff_accuracy/x252_x235_coherent_schema_audit.py": "9a701687453a66761d63bef862df22c06b2ee94ab02208a08eae096ae25f2d10",
+    "tools/suboff_accuracy/x256_test_x252_meta_schema_audit.py": "1b51adb44eb0fe6b0f0696bb0110ac479e70e5886ba086d210847783c4df80a5",
+    "tools/suboff_accuracy/x256_x252_meta_schema_audit.py": "64dc8e5063bbf1c12c3650b661cd2284370a440d2afe7760a6d7123bf434d123"
+  },
+  "strict_gate_pass": true,
+  "summary": {
+    "gpu_jobs": 0,
+    "legal_control_total": 6,
+    "mutation_total": 4,
+    "node_hours": 0.0,
+    "persisted_output_mutations": 4,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "x235_false_accepts": 4,
+    "x235_legal_accepts": 6,
+    "x252_false_accepts": 4,
+    "x252_legal_accepts": 6,
+    "x256_strict_legal_accepts": 6,
+    "x256_strict_rejections": 4
+  },
+  "target": "X252",
+  "target_gate_pass": false
+}
