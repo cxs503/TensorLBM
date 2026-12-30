@@ -1,0 +1,109 @@
+{
+  "lane": "X259",
+  "kind": "audit",
+  "target": "X253 strict_result_errors/strict_validate delegate-result key-set handling",
+  "hypothesis": "X253 仅测试字段值类型而未测试对象键类型；当额外键集合含混合 Python 类型时，sorted(set(result) - RESULT_KEYS) 抛出 TypeError，且 strict_validate 不捕获该合同校验异常。8 类预声明键变异中至少 4 类崩溃、0 类假接受；X259 键集硬化校验无异常拒绝 8/8 并接受 6/6 合法控件。",
+  "predicted_sign": "X253 mixed-type extra keys -> unhandled TypeError; X259 hardened key contract -> structured rejection",
+  "predicted_magnitude": {
+    "mutation_total": 8,
+    "x253_crashes": ">=4/8",
+    "x253_false_accepts": "0/8",
+    "x259_rejections": "8/8",
+    "x259_unhandled_exceptions": 0,
+    "legal_control_total": 6,
+    "x259_legal_accepts": "6/6",
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "distinguishing_experiment": "在 canonical delegate 结果上只改变 object-key 集合：加入至少两种不可排序类型的额外键，或同时缺少必需键并加入混合类型额外键；分别调用 X253.strict_result_errors 与 X253.strict_validate，记录拒绝/假接受/崩溃。X259 对同一原始对象执行先检查精确 dict 与字符串键、再以类型名安全格式化额外键的严格合同。合法控件保持精确三键集合，仅改变值、插入顺序或 JSON 往返。",
+  "falsification_condition": "若 X253 崩溃数 <4/8、出现任一假接受、X259 任一变异未被结构化拒绝或抛出异常、或 X259 拒绝任一合法控件，则相应预测证伪；不得事后调整变异集合或阈值。",
+  "planned_runs": [
+    {
+      "run_id": "x259_static_key_contract_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "purpose": "container-only static mutation audit of X253 result-key handling"
+    }
+  ],
+  "mutations": [
+    "extra_str_int",
+    "extra_int_none",
+    "extra_str_none",
+    "extra_bytes_str",
+    "extra_tuple_str",
+    "missing_plus_str_int",
+    "extra_bool_str",
+    "extra_float_str"
+  ],
+  "controls": [
+    "canonical_accept",
+    "canonical_reject",
+    "unicode_reject",
+    "zero_checks_reject",
+    "reordered_keys",
+    "json_roundtrip"
+  ],
+  "mutation_definitions": {
+    "extra_str_int": "canonical + string extra key and integer extra key",
+    "extra_int_none": "canonical + integer extra key and None extra key",
+    "extra_str_none": "canonical + string extra key and None extra key",
+    "extra_bytes_str": "canonical + bytes extra key and string extra key",
+    "extra_tuple_str": "canonical + tuple extra key and string extra key",
+    "missing_plus_str_int": "remove n_independent_checks; add string and integer extra keys",
+    "extra_bool_str": "canonical + boolean extra key and string extra key",
+    "extra_float_str": "canonical + float extra key and string extra key"
+  },
+  "analysis": {
+    "unit_of_analysis": "one predeclared mutation or legal-control result object",
+    "primary_metrics": [
+      "x253_crashed",
+      "x253_false_accept",
+      "x259_rejected",
+      "x259_crashed",
+      "x259_accepted"
+    ],
+    "comparison": "exact counts against 8 mutations and 6 controls; no statistical inference",
+    "exclusions": "no solver run, no physical C_T accuracy claim, no production integration claim",
+    "stopping_rule": "stop after one deterministic static campaign and focused tests; do not add mutations after inspecting outcomes"
+  },
+  "resource_limits": {
+    "wall_seconds": 1800,
+    "tool_calls": 200,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "target_sha256": {
+    "tools/suboff_accuracy/x253_x249_delegate_result_audit.py": "b7208ac4068b2e33dfe98e5bc142dcb5044e3a0cac6fbd710ee521f8d8ee3f66",
+    "tools/suboff_accuracy/x253_test_x249_delegate_result_audit.py": "e3425bc40f5819eb41498a4b376673c6671d78efab70675055d18173d78631ad",
+    "docs/suboff_accuracy/X253_x249_delegate_result_audit.json": "a063793c4ab83bcb1d9a686ecaac2444164793129601332287f5dd9e07c1b352",
+    "docs/suboff_accuracy/X253_prereg.json": "bc57a4b0cc3c334dff1850868769593218b73410bd066645a74e5c1a0270045c"
+  },
+  "created_at": "2026-12-30T21:21:52.690772+00:00",
+  "updates": [
+    {
+      "at": "2026-12-30T21:23:54.372141+00:00",
+      "observed": {
+        "x253_contract_crashes": 8,
+        "x253_validate_crashes": 8,
+        "x253_crashes": 8,
+        "x253_false_accepts": 0,
+        "x259_rejections": 8,
+        "x259_crashes": 0,
+        "x253_legal_accepts": 6,
+        "x259_legal_accepts": 6,
+        "focused_pytest_passed": 61,
+        "combined_pytest_passed": 121,
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "gpu_jobs": 0,
+        "node_hours": 0.0
+      },
+      "prediction_match": true,
+      "note": "All predeclared thresholds confirmed; no mutation or control was added or changed after the campaign."
+    }
+  ]
+}

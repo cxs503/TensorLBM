@@ -1,0 +1,12 @@
+{
+  "figures": 1,
+  "mission_id": 37080,
+  "payload_bytes": 60944,
+  "post_status": 200,
+  "readback_ok": true,
+  "readback_status": 200,
+  "report_id": 40632,
+  "schema": "tensorlbm.suboff_accuracy.x259-report-receipt/v1",
+  "status": "published-pending-independent-review",
+  "title": "DONE — X259 finds 8/8 mixed-key crashes in X253; strict gate rejects 8/8"
+}
