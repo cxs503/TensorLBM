@@ -1,0 +1,551 @@
+{
+  "schema": "suboff-acc/x229-x223-numeric-lexical-audit/v1",
+  "lane": "X229",
+  "target": "X223 stationarity evidence numeric parser and float comparator",
+  "target_commit": "8573987b63b50a7c53684666f4d6282edeb7e6f3",
+  "prereg_created_at": "2026-12-30T18:28:23.198407+00:00",
+  "target_sha256": {
+    "tools/suboff_accuracy/x223_x219_numeric_representation_audit.py": "26705f5ac21678fda03068cc7c0efca5f7dd6ab40155950c6657299efe0eaf55"
+  },
+  "dependency_sha256": {
+    "tools/suboff_accuracy/x219_x213_scale_invariance_audit.py": "b7bdc9f1b4e1f17f62192d0d4b43a1abc0b79325db00a19e9a44e5532f429736"
+  },
+  "target_hashes_ok": {
+    "x223": true,
+    "x219": true
+  },
+  "target_artifacts_match": {
+    "json": true,
+    "markdown": true
+  },
+  "source_sha256": {
+    "tools/suboff_accuracy/x229_x223_numeric_lexical_audit.py": "26940b677a64860af2ee3cc464712ec36697f41fcb9635f3d0dd41dbe894d8ac",
+    "tools/suboff_accuracy/x229_test_x223_numeric_lexical_audit.py": "8690185181d97a73f1c200977b226f56f58c890b5143f87aa60eca2e97509246",
+    "docs/suboff_accuracy/X229_prereg.json": "d81315eb55ef39fff69bbd555a2417dfc550602f15b07f69617bd24d488e9f95"
+  },
+  "base_case": {
+    "description": "canonical X219 result serialized by X223 deterministic renderers",
+    "json_sha256": "d8477ddb0eef89bed03d5a00e9ac846a1cc4ed00c2f68cef8e4679c8f8ff7c83",
+    "markdown_sha256": "0287419de5019e8774b8e20b510db86cd9048729ab0d0415d7191e893f119026"
+  },
+  "summary": {
+    "n_mutations": 12,
+    "x223_false_accepts": 12,
+    "x229_mutation_rejections": 12,
+    "n_legal_controls": 6,
+    "x223_legal_control_accepts": 6,
+    "x229_legal_control_accepts": 6,
+    "n_exact_equality_controls": 4,
+    "x229_exact_equality_accepts": 4,
+    "n_loader_negatives": 7,
+    "x223_loader_false_accepts": 0,
+    "x229_loader_rejections": 7,
+    "n_signed_zero_controls": 1,
+    "x223_signed_zero_rejections": 1,
+    "x229_signed_zero_rejections": 1,
+    "canonical_x223_accepted": true,
+    "canonical_x229_accepted": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "canonical_control": {
+    "x223": {
+      "status": "accepted",
+      "error_type": null,
+      "message": null
+    },
+    "x229": {
+      "status": "accepted",
+      "error_type": null,
+      "message": null
+    }
+  },
+  "mutations": [
+    {
+      "name": "protocol.dt:0.5000000000000000000000000000000000000001",
+      "field": "protocol.dt",
+      "canonical_token": "0.5",
+      "token": "0.5000000000000000000000000000000000000001",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "protocol.dt:0.5000000000000000000000000000000000000002",
+      "field": "protocol.dt",
+      "canonical_token": "0.5",
+      "token": "0.5000000000000000000000000000000000000002",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "protocol.dt:0.5000000000000000000000000000000000000003",
+      "field": "protocol.dt",
+      "canonical_token": "0.5",
+      "token": "0.5000000000000000000000000000000000000003",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "protocol.dt:0.5000000000000000000000000000000000000004",
+      "field": "protocol.dt",
+      "canonical_token": "0.5",
+      "token": "0.5000000000000000000000000000000000000004",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "protocol.flow_through_time:100.0000000000000000000000000000000000000001",
+      "field": "protocol.flow_through_time",
+      "canonical_token": "100.0",
+      "token": "100.0000000000000000000000000000000000000001",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "protocol.flow_through_time:100.0000000000000000000000000000000000000002",
+      "field": "protocol.flow_through_time",
+      "canonical_token": "100.0",
+      "token": "100.0000000000000000000000000000000000000002",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "protocol.flow_through_time:100.0000000000000000000000000000000000000003",
+      "field": "protocol.flow_through_time",
+      "canonical_token": "100.0",
+      "token": "100.0000000000000000000000000000000000000003",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "protocol.flow_through_time:100.0000000000000000000000000000000000000004",
+      "field": "protocol.flow_through_time",
+      "canonical_token": "100.0",
+      "token": "100.0000000000000000000000000000000000000004",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "mutations[0].x219.ci95_pct:10.8369000000000000000000000000000000000001",
+      "field": "mutations[0].x219.ci95_pct",
+      "canonical_token": "10.8369",
+      "token": "10.8369000000000000000000000000000000000001",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "mutations[0].x219.ci95_pct:10.8369000000000000000000000000000000000002",
+      "field": "mutations[0].x219.ci95_pct",
+      "canonical_token": "10.8369",
+      "token": "10.8369000000000000000000000000000000000002",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "mutations[0].x219.ci95_pct:10.8369000000000000000000000000000000000003",
+      "field": "mutations[0].x219.ci95_pct",
+      "canonical_token": "10.8369",
+      "token": "10.8369000000000000000000000000000000000003",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    },
+    {
+      "name": "mutations[0].x219.ci95_pct:10.8369000000000000000000000000000000000004",
+      "field": "mutations[0].x219.ci95_pct",
+      "canonical_token": "10.8369",
+      "token": "10.8369000000000000000000000000000000000004",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "canonical",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "sorted_keys",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "compact_json",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "indent_four",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "ascii_escapes",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "extra_trailing_newline",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    }
+  ],
+  "exact_equality_controls": [
+    {
+      "name": "protocol.dt:exponent",
+      "field": "protocol.dt",
+      "canonical_token": "0.5",
+      "token": "5e-1",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "protocol.dt:trailing_zeros",
+      "field": "protocol.dt",
+      "canonical_token": "0.5",
+      "token": "0.5000000000000000000000000000000000000000",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "protocol.flow_through_time:exponent",
+      "field": "protocol.flow_through_time",
+      "canonical_token": "100.0",
+      "token": "1e2",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "mutations[0].x219.ci95_pct:exponent",
+      "field": "mutations[0].x219.ci95_pct",
+      "canonical_token": "10.8369",
+      "token": "1.083690000000000000000000000000000000000e1",
+      "x223": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x229": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    }
+  ],
+  "loader_negatives": [
+    {
+      "name": "duplicate_key",
+      "x223": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: a"
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: a"
+      }
+    },
+    {
+      "name": "nan",
+      "x223": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: NaN"
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: NaN"
+      }
+    },
+    {
+      "name": "infinity",
+      "x223": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: Infinity"
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: Infinity"
+      }
+    },
+    {
+      "name": "negative_infinity",
+      "x223": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: -Infinity"
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: -Infinity"
+      }
+    },
+    {
+      "name": "overflow_float",
+      "x223": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON number is not allowed: 1e999"
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON number is not allowed: 1e999"
+      }
+    },
+    {
+      "name": "positive_underflow",
+      "x223": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: 1e-9999"
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: 1e-9999"
+      }
+    },
+    {
+      "name": "negative_underflow",
+      "x223": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: -1e-9999"
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: -1e-9999"
+      }
+    }
+  ],
+  "signed_zero_controls": [
+    {
+      "name": "summary.node_hours:negative_zero",
+      "field": "summary.node_hours",
+      "canonical_token": "0.0",
+      "token": "-0.0",
+      "x223": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      },
+      "x229": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed decimal result"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "X229-F1",
+      "severity": "HIGH",
+      "title": "Mathematically distinct nonzero tokens round to the canonical float",
+      "evidence": "X223 accepted 12/12 precision-loss mutations across protocol.dt, protocol.flow_through_time, and mutations[0].x219.ci95_pct.",
+      "affected_scope": "Stationarity evidence can be numerically altered without changing the binary64 value seen by the target comparator.",
+      "remediation": "Retain each float token as Decimal and compare exact decimal values with the canonical recomputed representation."
+    },
+    {
+      "id": "X229-F2",
+      "severity": "MEDIUM",
+      "title": "The target lossless-parser contract rejects range loss but not precision loss",
+      "evidence": "X223 _parse_float converts Decimal to float and returns only the float; all 12 distinct decimal tokens collapse to three canonical floats.",
+      "affected_scope": "Any caller that treats load_json_strict as lossless receives an ambiguous numeric representation.",
+      "remediation": "Return a token-preserving numeric wrapper and make exact comparison a separate validation step."
+    },
+    {
+      "id": "X229-F3",
+      "severity": "MEDIUM",
+      "title": "Existing numeric tests cover zero underflow and signed zero but not nonzero precision loss",
+      "evidence": "The X223 suite passes while 12/12 predeclared nonzero precision-loss mutations are accepted.",
+      "affected_scope": "Regression coverage can remain green while scientific evidence tokens are silently changed.",
+      "remediation": "Add nonzero precision-loss mutations plus exact-equality lexical controls for each audited field."
+    }
+  ],
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "grid or time-step convergence replay",
+    "experimental C_T accuracy and engineering acceptance",
+    "filesystem, concurrency, retry, permission, and rollback tests",
+    "full-repository test suite"
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X223_NUMERIC_CHECKER_BEFORE_REUSE; X229 companion gate pending independent review"
+}
