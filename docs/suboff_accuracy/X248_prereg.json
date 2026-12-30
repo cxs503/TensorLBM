@@ -1,0 +1,12 @@
+{
+  "lane": "X248",
+  "kind": "audit",
+  "target": "X238 / src/tensorlbm/suboff_fast_cpu.py drag_coefficient and _load_weight_sidecar at commit b882168521306ee1f43cb5d4ad58c2ada277c220",
+  "hypothesis": "X238 对常见非法输入 fail-closed，但有限正实数仍可触发浮点分母溢出/下溢与系数溢出；默认 json.load 仍接受重复键和未用字段中的非标准非有限常量。Decimal 严格参考可区分可表示结果与不可表示结果，严格 JSON 可拒绝全部歧义 sidecar。",
+  "predicted_sign": "X238 数值边界 5/5 出现静默 0/Inf 或 ZeroDivisionError/OverflowError；sidecar 4/4 假接受。X248 严格门对可表示数值案例返回有限参考、对不可表示案例返回 ValueError，并 4/4 拒绝 sidecar 变异。",
+  "predicted_magnitude": "分母溢出案例 X238 返回 0.0 而 Decimal 参考非零；分母下溢与动态压力中间下溢逃逸 ZeroDivisionError；巨大整数逃逸 OverflowError；系数溢出返回 Inf。4 个 sidecar 变异均被 X238 接受。12 个普通合法控件严格参考相对误差≤2e-15。",
+  "distinguishing_experiment": "同一输入分别调用 X238 生产函数与 X248 Decimal 参考；sidecar 同一字节分别交给 X238 默认 json.load 路径与带 object_pairs_hook/parse_constant 的严格解析器。记录精确返回类型与数值。",
+  "falsification_condition": "若 X238 任预声明数值案例已类型化 ValueError 或给出与 Decimal 参考相对误差≤2e-15 的有限值，或任 sidecar 变异已拒绝，则对应预测被证伪；若 12 个普通合法控件有任一相对误差>2e-15，则严格门假设被证伪。",
+  "planned_runs": "仅容器内函数级审计：1 次 --run 生成 JSON/Markdown，1 次 --check 复算，pytest；0 求解器步、0 远端作业、0 GPU、0 节点小时。",
+  "created_at": "2026-12-30T20:19:25.895665+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "http_status": 200,
+  "lane": "X248",
+  "note": "Readback markdown hash is recorded for the returned document; exact payload-to-readback byte identity was not asserted.",
+  "payload_bytes": 109690,
+  "payload_sha256": "517ff7aa76c5f3198f338898434d3b7a7dd85a97de73b29095c26c32ce0e9426",
+  "published_at": "2026-12-30T20:22:52.591105+00:00",
+  "readback": {
+    "figures": 1,
+    "markdown_key_results_match": true,
+    "markdown_length": 2331,
+    "markdown_present": true,
+    "markdown_sha256": "5ebc717da1cc215b79a18b9b720ab5c246cfed4d934ec947c2b53948576192ef",
+    "mission_match": true,
+    "status": "published",
+    "title_match": true
+  },
+  "report_id": 40585
+}

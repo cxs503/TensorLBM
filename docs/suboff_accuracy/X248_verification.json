@@ -1,0 +1,42 @@
+{
+  "all_checks_pass": true,
+  "audit_base_commit": "b882168521306ee1f43cb5d4ad58c2ada277c220",
+  "audited_source": "src/tensorlbm/suboff_fast_cpu.py",
+  "audited_source_sha256": "ef5e70c3f60728373cae7214116f3cc79bb099f015f9c81c38901349b27c5010",
+  "campaign": {
+    "check_rc": 0,
+    "max_ordinary_relative_error": 2.0228995465486987e-16,
+    "numeric_cases": 5,
+    "ordinary_controls": 12,
+    "ordinary_within_tolerance": 12,
+    "prediction_matched": true,
+    "reference_gate_pass": true,
+    "sidecar_mutations": 4,
+    "strict_numeric_handled": 5,
+    "strict_sidecar_rejections": 4,
+    "target_gate_pass": false,
+    "valid_sidecar_controls": 2,
+    "x238_numeric_defects": 5,
+    "x238_sidecar_false_accepts": 4
+  },
+  "generated_at": "2026-12-30T20:22:52.591105+00:00",
+  "implementation_commit": "f5f245a1f",
+  "lane": "X248",
+  "limitations": [
+    "single-executor adversarial audit; independent verification pending",
+    "function-level numerical and JSON audit only; no solver run",
+    "physical C_T accuracy not evaluated",
+    "strict reference is a repair proposal; existing production files unchanged"
+  ],
+  "node_hours": 0.0,
+  "remote_jobs": 0,
+  "report_id": 40585,
+  "report_readback": "published; title and mission match; markdown present with key result strings; 1 embedded figure",
+  "site_scan": "5/5 []",
+  "solver_steps": 0,
+  "tests": {
+    "combined": "116 passed, 0 failed, 0 skipped, 1 third-party deprecation warning",
+    "x238": "86 passed, 0 failed, 0 skipped, 1 third-party deprecation warning",
+    "x248": "30 passed, 0 failed, 0 skipped, 1 third-party deprecation warning"
+  }
+}
