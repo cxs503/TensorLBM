@@ -1,0 +1,23 @@
+{
+  "lane": "X203",
+  "kind": "audit",
+  "target": "X06 (tools/suboff_accuracy/x06_stationarity.py) — 3 fail-open stationarity defects documented by X53",
+  "hypothesis": "X06 的三处 fail-open（0-FTT 块等长块回退、缺 20% 采样窗口前置、步数÷秒数分块混叠）可由一个最小三区域修复收敛：CI95 分块单位改为 steps/FTT、删除等长块回退（不足 8 完整 FTT 块即判未定常）、新增采样窗口≥20% 前置；修复后 3/3 反例由 stationary=True 翻为 False，正控件保持 True，ramp/osc 负控件保持 False，且与 X53 fail-closed 参考门在 6 个合成序列上 0 分歧。",
+  "predicted_sign": "修复门对 3 个 X06 fail-open 反例全部 stationary=False（旧门 stationary=True）；正控件 stationary=True；ramp/osc 负控件 stationary=False。",
+  "predicted_magnitude": "3/3 反例 True→False；1/1 正控件 True；2/2 负控件 False；修复门 vs X53 参考门 6/6 一致；最小 diff 只触及 3 个代码区域（CI95 分块、等长块回退、窗口前置）。",
+  "distinguishing_experiment": "容器内对 6 个确定性合成序列（3 个 X06 反例 + 正控件 + ramp + 大振幅振荡）双跑旧 X06 门与修复门，并把修复门判定与 X53 assess_stationarity 参考门逐序列比对；0 求解器步、0 远端作业。",
+  "falsification_condition": "任一：(a) 修复门对 3 个反例中任一个仍 stationary=True（fail-open 未除）；(b) 正控件被修复门判 stationary=False（过度拒绝伤真阳）；(c) 修复门与 X53 参考门在 6 序列上任一判定分歧；(d) 最小 diff 触及 3 个区域之外的既有逻辑。",
+  "planned_runs": "X201 容器合成回放（无求解器步、无远端作业）；作业前缀 X201。",
+  "created_at": "2026-12-30T15:00:36.692234+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T15:19:29.979316+00:00",
+      "update": "Lane relabeled X201 -> X203 after a concurrent X201 claim was discovered; hypothesis, predictions, and acceptance criteria are unchanged. Original prediction predates all executions.",
+      "observed": {
+        "original_lane": "X201",
+        "corrected_lane": "X203",
+        "original_created_at": "2026-12-30T15:00:36.692234+00:00"
+      }
+    }
+  ]
+}

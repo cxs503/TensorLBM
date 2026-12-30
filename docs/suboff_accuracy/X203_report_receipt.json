@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-12-30T15:25:41.895476+00:00",
+  "figures": [
+    {
+      "caption": "X197/X203 mutation dispositions and legal-control acceptance, injected from X203 audit JSON.",
+      "name": "x203_disposition.png",
+      "png_bytes": 38704
+    }
+  ],
+  "http_status": 200,
+  "markdown_sha256": "6fa6fdbdcc9f5cf30b4be7d09b3eec03df1553939f07f9b649387c584734db49",
+  "mission_id": 36821,
+  "payload_bytes": 57205,
+  "readback": {
+    "figures_count": 1,
+    "http_status": 200,
+    "markdown_match": true,
+    "mission_id_match": true,
+    "status": "published",
+    "title_match": true
+  },
+  "report_id": 40372,
+  "scenario_key": "suboff",
+  "schema": "tensorlbm.suboff_accuracy.x203.report_receipt.v1",
+  "site_gate": [],
+  "status": "published",
+  "title": "DONE — implementation complete, pending independent verification — X203: 12 semantic + 4 type-alias false accepts"
+}
