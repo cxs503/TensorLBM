@@ -1,0 +1,824 @@
+{
+  "baseline": null,
+  "invalid": [
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "AttributeError",
+      "expected_fragment": "torch.Tensor",
+      "expected_type": "TypeError",
+      "message": "'list' object has no attribute 'detach'",
+      "name": "non_tensor"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "ValueError",
+      "expected_fragment": "shape",
+      "expected_type": "ValueError",
+      "message": "not enough values to unpack (expected 3, got 2)",
+      "name": "ndim_2"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "ValueError",
+      "expected_fragment": "shape",
+      "expected_type": "ValueError",
+      "message": "too many values to unpack (expected 3)",
+      "name": "ndim_4"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "positive",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "zero_z"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "positive",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "zero_y"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "positive",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "zero_x"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "floating",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "bool_dtype"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "floating",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "int_dtype"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "RuntimeError",
+      "expected_fragment": "floating",
+      "expected_type": "ValueError",
+      "message": "\"gt_cpu\" not implemented for 'ComplexDouble'",
+      "name": "complex_dtype"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "finite",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "nan"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "finite",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "posinf"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "finite",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "neginf"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "[0, 1]",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "below_range"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "[0, 1]",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "above_range"
+    },
+    {
+      "accepted": false,
+      "contract_pass": false,
+      "error_type": "NotImplementedError",
+      "expected_fragment": "dense strided",
+      "expected_type": "ValueError",
+      "message": "Could not run 'aten::gt.Scalar' with arguments from the 'SparseCPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom build process (if using custom build). If you are a Facebook employee using PyTorch on mobile, please visit https://fburl.com/ptmfixes for possible resolutions. 'aten::gt.Scalar' is only available for these backends: [CPU, CUDA, HIP, MPS, IPU, XPU, HPU, VE, MTIA, PrivateUse1, PrivateUse2, PrivateUse3, Meta, FPGA, MAIA, Vulkan, Metal, QuantizedCPU, QuantizedCUDA, QuantizedHIP, QuantizedMPS, QuantizedIPU, QuantizedXPU, QuantizedHPU, QuantizedVE, QuantizedMTIA, QuantizedPrivateUse1, QuantizedPrivateUse2, QuantizedPrivateUse3, QuantizedMeta, CustomRNGKeyId, MkldnnCPU, SparsePrivateUse1, SparseCsrCPU, SparseCsrCUDA, SparseCsrHIP, SparseCsrMPS, SparseCsrIPU, SparseCsrXPU, SparseCsrHPU, SparseCsrVE, SparseCsrMTIA, SparseCsrPrivateUse1, SparseCsrPrivateUse2, SparseCsrPrivateUse3, SparseCsrMeta, NestedTensorCPU, BackendSelect, Python, FuncTorchDynamicLayerBackMode, Functionalize, Named, Conjugate, Negative, ZeroTensor, ADInplaceOrView, AutogradOther, AutogradCPU, AutogradCUDA, AutogradHIP, AutogradXLA, AutogradMPS, AutogradIPU, AutogradXPU, AutogradHPU, AutogradVE, AutogradLazy, AutogradMTIA, AutogradPrivateUse1, AutogradPrivateUse2, AutogradPrivateUse3, AutogradMeta, AutogradNestedTensor, Tracer, AutocastCPU, AutocastMTIA, AutocastXPU, AutocastMPS, AutocastCUDA, AutocastPrivateUse1, FuncTorchBatched, BatchedNestedTensor, FuncTorchVmapMode, Batched, VmapMode, FuncTorchGradWrapper, PythonTLSSnapshot, FuncTorchDynamicLayerFrontMode, PreDispatch, PythonDispatcher].",
+      "name": "sparse_coo"
+    },
+    {
+      "accepted": true,
+      "contract_pass": false,
+      "error_type": null,
+      "expected_fragment": "floating",
+      "expected_type": "ValueError",
+      "message": null,
+      "name": "quantized"
+    }
+  ],
+  "phase": "pre-fix",
+  "schema": "tensorlbm.band_plan_input_contract.v1",
+  "source": {
+    "path": "src/tensorlbm/gemm_step.py",
+    "sha256": "5a5b8f3c0b042e13463e955096861f13ee8580057d1b07f096f40375f777bde5"
+  },
+  "summary": {
+    "baseline_match": null,
+    "invalid_accepted": 11,
+    "invalid_accepted_or_backend": 14,
+    "invalid_contract_pass": 0,
+    "invalid_total": 16,
+    "max_ad_fd_relative_error": 3.0891111474036193e-09,
+    "pass": false,
+    "valid_finite": 9,
+    "valid_total": 9
+  },
+  "task_key": "theme-adapp-1230-1837-63",
+  "thresholds": {
+    "ad_fd_rtol": 1e-06,
+    "invalid_total": 16
+  },
+  "valid": {
+    "empty_fp32": {
+      "ad": null,
+      "ad_fd_relative_error": null,
+      "dtype": "torch.float32",
+      "fd": null,
+      "finite": true,
+      "forward_sha256": "0a503c8c3e2a6a210db139337ba6984561330a5f71398458b630d7aea736fc9c",
+      "gradient_sha256": null,
+      "kind": "empty",
+      "name": "empty_fp32",
+      "noncontiguous": false,
+      "objective_sha256": "f580f02bca59a699a2ee3c8da579a3cd198c04865e3a52be0b63db0d6b4d43c7",
+      "plan": {
+        "bb": null,
+        "empty": true,
+        "full": false,
+        "s_bb": null,
+        "s_shift": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": null
+      },
+      "plan_sha256": "981263f848704a265fa57ef4ae446d786ae0862e5ad0dd26f3439e841a88244a",
+      "requires_grad": false,
+      "sampled_sha256": "0a503c8c3e2a6a210db139337ba6984561330a5f71398458b630d7aea736fc9c"
+    },
+    "empty_fp64": {
+      "ad": null,
+      "ad_fd_relative_error": null,
+      "dtype": "torch.float64",
+      "fd": null,
+      "finite": true,
+      "forward_sha256": "b1689194dfbd07120964c16ac1a4e2d66d1ecd26c5eb478ed8f3d2e1a61f8600",
+      "gradient_sha256": null,
+      "kind": "empty",
+      "name": "empty_fp64",
+      "noncontiguous": false,
+      "objective_sha256": "acfa2c40123355e8828b20d03ccc84ec2822d29c451d308cc9f47f9559034cd3",
+      "plan": {
+        "bb": null,
+        "empty": true,
+        "full": false,
+        "s_bb": null,
+        "s_shift": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": null
+      },
+      "plan_sha256": "981263f848704a265fa57ef4ae446d786ae0862e5ad0dd26f3439e841a88244a",
+      "requires_grad": false,
+      "sampled_sha256": "b1689194dfbd07120964c16ac1a4e2d66d1ecd26c5eb478ed8f3d2e1a61f8600"
+    },
+    "full_fp32": {
+      "ad": null,
+      "ad_fd_relative_error": null,
+      "dtype": "torch.float32",
+      "fd": null,
+      "finite": true,
+      "forward_sha256": "5f0c1f5e018de0ff70d47ff7b977e2c91a31c68e286d8dd41c4713ea4978311e",
+      "gradient_sha256": null,
+      "kind": "full",
+      "name": "full_fp32",
+      "noncontiguous": false,
+      "objective_sha256": "07d109c2c223c1346e5f5e83675e5fe4efedceea27add976742bbfe09dfb6f24",
+      "plan": {
+        "bb": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "empty": false,
+        "full": true,
+        "s_bb": {
+          "dtype": "float32",
+          "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+          "shape": [
+            1,
+            1,
+            1
+          ]
+        },
+        "s_shift": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": {
+          "dtype": "float32",
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "shape": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "plan_sha256": "815074a396db661c40899127d5bc242a0187033f35851657bb4a4e5dbad40472",
+      "requires_grad": false,
+      "sampled_sha256": "414afe8a9ed1ca73474a6eea8b40d7b271150164c49463016a12347faa2bf50c"
+    },
+    "full_fp64": {
+      "ad": null,
+      "ad_fd_relative_error": null,
+      "dtype": "torch.float64",
+      "fd": null,
+      "finite": true,
+      "forward_sha256": "ccf2883c005cc4572688d3e2d8808086f780dc22423b06f0bc2ed5d72011c00d",
+      "gradient_sha256": null,
+      "kind": "full",
+      "name": "full_fp64",
+      "noncontiguous": false,
+      "objective_sha256": "43a3b78f993216629b15fab50425917e6d562224c62447d6da79c26f7741bff5",
+      "plan": {
+        "bb": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "empty": false,
+        "full": true,
+        "s_bb": {
+          "dtype": "float64",
+          "sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712",
+          "shape": [
+            1,
+            1,
+            1
+          ]
+        },
+        "s_shift": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": {
+          "dtype": "float64",
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+          "shape": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "plan_sha256": "ae666dc5cfba5ec91e10f3753c6eb7c53971f468853a2556af7d15430c3b905c",
+      "requires_grad": false,
+      "sampled_sha256": "9b57af530b7f89dfa6d2f9d097e27efba94e62d56e55c68e608d5de9c9b22e99"
+    },
+    "full_fp64_requires_grad": {
+      "ad": 0.15388897249655273,
+      "ad_fd_relative_error": 1.165993200936977e-09,
+      "dtype": "torch.float64",
+      "fd": 0.15388897267598622,
+      "finite": true,
+      "forward_sha256": "ccf2883c005cc4572688d3e2d8808086f780dc22423b06f0bc2ed5d72011c00d",
+      "gradient_sha256": "698c10aa023f5113fbc019cfb3f028672f43fcc1544cf523e6a25ac693f515c4",
+      "kind": "full",
+      "name": "full_fp64_requires_grad",
+      "noncontiguous": false,
+      "objective_sha256": "43a3b78f993216629b15fab50425917e6d562224c62447d6da79c26f7741bff5",
+      "plan": {
+        "bb": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "empty": false,
+        "full": true,
+        "s_bb": {
+          "dtype": "float64",
+          "sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712",
+          "shape": [
+            1,
+            1,
+            1
+          ]
+        },
+        "s_shift": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": {
+          "dtype": "float64",
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+          "shape": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "plan_sha256": "ae666dc5cfba5ec91e10f3753c6eb7c53971f468853a2556af7d15430c3b905c",
+      "requires_grad": true,
+      "sampled_sha256": "9b57af530b7f89dfa6d2f9d097e27efba94e62d56e55c68e608d5de9c9b22e99"
+    },
+    "mix_fp32": {
+      "ad": null,
+      "ad_fd_relative_error": null,
+      "dtype": "torch.float32",
+      "fd": null,
+      "finite": true,
+      "forward_sha256": "6b5d670422f1aa99f58999e155a7cee874608cb7f88ea90bf6d8cb73dfd92676",
+      "gradient_sha256": null,
+      "kind": "mix",
+      "name": "mix_fp32",
+      "noncontiguous": false,
+      "objective_sha256": "1ba9490f3a844f64b3de05d2855b50a1cfd522ae8adc247a04a3ddbb5a9e24d8",
+      "plan": {
+        "bb": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "empty": false,
+        "full": false,
+        "s_bb": {
+          "dtype": "float32",
+          "sha256": "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "shape": [
+            2,
+            2,
+            2
+          ]
+        },
+        "s_shift": [
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c",
+          "a66c4f439d7631d48e134a0f9fee35c9c88b243743f8c5c0776f32617d08496c"
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": {
+          "dtype": "float32",
+          "sha256": "01b7e9b90a83454cc00df9425e908e6a8982998067620d9177fb1e4bd5fded0e",
+          "shape": [
+            1,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "plan_sha256": "f91ea5f5ecec160278f2e33ba894ed84cf9c38f7ae7466c502fa6cc7ff2f4cba",
+      "requires_grad": false,
+      "sampled_sha256": "0a2352bfe349e056424d77ddbc3839c51e35ec98a57b83a6876e6e910c0785f5"
+    },
+    "mix_fp64": {
+      "ad": null,
+      "ad_fd_relative_error": null,
+      "dtype": "torch.float64",
+      "fd": null,
+      "finite": true,
+      "forward_sha256": "8afa412d5260d7bdc1575756b4f5290c699597154b860366373b6d0a672b167f",
+      "gradient_sha256": null,
+      "kind": "mix",
+      "name": "mix_fp64",
+      "noncontiguous": false,
+      "objective_sha256": "fe576593cc79ddcb516a22c0927cb32f8cae97c4d3c67b10df18f30a05d6ca14",
+      "plan": {
+        "bb": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "empty": false,
+        "full": false,
+        "s_bb": {
+          "dtype": "float64",
+          "sha256": "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "shape": [
+            2,
+            2,
+            2
+          ]
+        },
+        "s_shift": [
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75"
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": {
+          "dtype": "float64",
+          "sha256": "00d674dcb37fbf917c6caa845b6e407e73441728a735a9f782b761c3eac0a369",
+          "shape": [
+            1,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "plan_sha256": "0fc5519afd8a60b343068a52374bdf95582ae9dcd97005fda9c75402fc9b5f9a",
+      "requires_grad": false,
+      "sampled_sha256": "dff020224dfd81ea9125ff84acfd21b3c53c0e748acca0a7545335e8d483cfe1"
+    },
+    "mix_fp64_noncontiguous": {
+      "ad": null,
+      "ad_fd_relative_error": null,
+      "dtype": "torch.float64",
+      "fd": null,
+      "finite": true,
+      "forward_sha256": "8afa412d5260d7bdc1575756b4f5290c699597154b860366373b6d0a672b167f",
+      "gradient_sha256": null,
+      "kind": "mix",
+      "name": "mix_fp64_noncontiguous",
+      "noncontiguous": true,
+      "objective_sha256": "fe576593cc79ddcb516a22c0927cb32f8cae97c4d3c67b10df18f30a05d6ca14",
+      "plan": {
+        "bb": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "empty": false,
+        "full": false,
+        "s_bb": {
+          "dtype": "float64",
+          "sha256": "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "shape": [
+            2,
+            2,
+            2
+          ]
+        },
+        "s_shift": [
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75"
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": {
+          "dtype": "float64",
+          "sha256": "00d674dcb37fbf917c6caa845b6e407e73441728a735a9f782b761c3eac0a369",
+          "shape": [
+            1,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "plan_sha256": "0fc5519afd8a60b343068a52374bdf95582ae9dcd97005fda9c75402fc9b5f9a",
+      "requires_grad": false,
+      "sampled_sha256": "dff020224dfd81ea9125ff84acfd21b3c53c0e748acca0a7545335e8d483cfe1"
+    },
+    "mix_fp64_requires_grad": {
+      "ad": 0.3327644943217266,
+      "ad_fd_relative_error": 3.0891111474036193e-09,
+      "dtype": "torch.float64",
+      "fd": 0.3327644932937801,
+      "finite": true,
+      "forward_sha256": "8afa412d5260d7bdc1575756b4f5290c699597154b860366373b6d0a672b167f",
+      "gradient_sha256": "e1f598dc174822f9ce50f33fe794d9698487aa229509b0cc51a2ecaa5b07ff9a",
+      "kind": "mix",
+      "name": "mix_fp64_requires_grad",
+      "noncontiguous": false,
+      "objective_sha256": "fe576593cc79ddcb516a22c0927cb32f8cae97c4d3c67b10df18f30a05d6ca14",
+      "plan": {
+        "bb": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "empty": false,
+        "full": false,
+        "s_bb": {
+          "dtype": "float64",
+          "sha256": "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "shape": [
+            2,
+            2,
+            2
+          ]
+        },
+        "s_shift": [
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75",
+          "176af305fd8b07ab26a3cc40c18223e986cbf7fb26531cc70fd0995f12785d75"
+        ],
+        "shape": [
+          4,
+          4,
+          4
+        ],
+        "w_bb": {
+          "dtype": "float64",
+          "sha256": "00d674dcb37fbf917c6caa845b6e407e73441728a735a9f782b761c3eac0a369",
+          "shape": [
+            1,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "plan_sha256": "0fc5519afd8a60b343068a52374bdf95582ae9dcd97005fda9c75402fc9b5f9a",
+      "requires_grad": true,
+      "sampled_sha256": "dff020224dfd81ea9125ff84acfd21b3c53c0e748acca0a7545335e8d483cfe1"
+    }
+  }
+}
