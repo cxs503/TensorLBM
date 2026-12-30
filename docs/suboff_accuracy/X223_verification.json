@@ -1,0 +1,46 @@
+{
+  "schema": "suboff-acc/x223-verification/v1",
+  "lane": "X223",
+  "verified_commit": "0736c629c0d0817c54b2e687f3982f2a420b8ce1",
+  "commands": [
+    {
+      "command": "python3 tools/suboff_accuracy/x223_x219_numeric_representation_audit.py --check",
+      "exit_code": 0,
+      "stdout_tail": "{\"canonical_x219_accepted\": true, \"canonical_x223_accepted\": true, \"gpu_jobs\": 0, \"n_legal_controls\": 6, \"n_loader_negatives\": 7, \"n_mutations\": 12, \"n_signed_zero_mutations\": 6, \"n_underflow_mutations\": 6, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x219_false_accepts\": 12, \"x219_legal_control_accepts\": 6, \"x219_loader_false_accepts\": 2, \"x219_signed_zero_false_accepts\": 6, \"x219_underflow_false_accepts\": 6, \"x223_legal_control_accepts\": 6, \"x223_loader_rejections\": 7, \"x223_mutation_rejections\": 12}",
+      "stderr_tail": ""
+    },
+    {
+      "command": "python3 -O tools/suboff_accuracy/x223_x219_numeric_representation_audit.py --check",
+      "exit_code": 0,
+      "stdout_tail": "{\"canonical_x219_accepted\": true, \"canonical_x223_accepted\": true, \"gpu_jobs\": 0, \"n_legal_controls\": 6, \"n_loader_negatives\": 7, \"n_mutations\": 12, \"n_signed_zero_mutations\": 6, \"n_underflow_mutations\": 6, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x219_false_accepts\": 12, \"x219_legal_control_accepts\": 6, \"x219_loader_false_accepts\": 2, \"x219_signed_zero_false_accepts\": 6, \"x219_underflow_false_accepts\": 6, \"x223_legal_control_accepts\": 6, \"x223_loader_rejections\": 7, \"x223_mutation_rejections\": 12}",
+      "stderr_tail": ""
+    },
+    {
+      "command": "pytest -q tools/suboff_accuracy/x219_test_x213_scale_invariance_audit.py tools/suboff_accuracy/x223_test_x219_numeric_representation_audit.py",
+      "exit_code": 0,
+      "stdout_tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n103 passed, 1 warning in 11.82s",
+      "stderr_tail": ""
+    }
+  ],
+  "pytest_passed": 103,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "strict_site_scans": {
+    "tools/suboff_accuracy/x223_x219_numeric_representation_audit.py": [],
+    "tools/suboff_accuracy/x223_test_x219_numeric_representation_audit.py": [],
+    "docs/suboff_accuracy/X223_prereg.json": [],
+    "docs/suboff_accuracy/X223_x219_numeric_representation_audit.json": [],
+    "docs/suboff_accuracy/X223_x219_numeric_representation_audit.md": []
+  },
+  "all_site_scans_empty": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "notes": [
+    "Static evidence audit only; no physical resistance coefficient or engineering acceptance is claimed.",
+    "The verified commit is the code/evidence commit; this verification file is added afterward.",
+    "Rebased onto the updated mainline; the X219 target and X223 source/evidence hashes are unchanged. Final checks were rerun after rebase."
+  ],
+  "pre_rebase_verified_commit": "be05f921ca1f63e33a7fa9dc103a2dae206831b8"
+}
