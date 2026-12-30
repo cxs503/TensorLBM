@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "actual_sha256": "9d7ffa76f62ada02ee983eb8b09445628722d5e5c32906d904ecfc30aef761bb",
+      "expected_sha256": "9d7ffa76f62ada02ee983eb8b09445628722d5e5c32906d904ecfc30aef761bb",
+      "ok": true,
+      "path": "tools/suboff_accuracy/h5r2_analyze.py"
+    },
+    {
+      "actual_sha256": "beec1542e04dbf169b7012df4e6e79a69b78ed7257383b367389f73dd497d453",
+      "expected_sha256": "beec1542e04dbf169b7012df4e6e79a69b78ed7257383b367389f73dd497d453",
+      "ok": true,
+      "path": "docs/suboff_accuracy/H5R2_fit.json"
+    },
+    {
+      "actual_sha256": "593d321680079409de813ae8f7439064877754a6269c0390bcd404837f889363",
+      "expected_sha256": "593d321680079409de813ae8f7439064877754a6269c0390bcd404837f889363",
+      "ok": true,
+      "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_bfl.json"
+    },
+    {
+      "actual_sha256": "ff1bfb2266513f823a0b4eb4e5311eb8b1f843cc8e8d8d0900553a8c715de158",
+      "expected_sha256": "ff1bfb2266513f823a0b4eb4e5311eb8b1f843cc8e8d8d0900553a8c715de158",
+      "ok": true,
+      "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L060_stair.json"
+    },
+    {
+      "actual_sha256": "571645686f831ded92a44a2375fa2a0f7e03ba5e9739516e5ded5ac813992a70",
+      "expected_sha256": "571645686f831ded92a44a2375fa2a0f7e03ba5e9739516e5ded5ac813992a70",
+      "ok": true,
+      "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L090_bfl.json"
+    },
+    {
+      "actual_sha256": "3e1be42410cb8476f7b86179fe65695373e11e641e20d31ebe2701357dbfcbb1",
+      "expected_sha256": "3e1be42410cb8476f7b86179fe65695373e11e641e20d31ebe2701357dbfcbb1",
+      "ok": true,
+      "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L090_stair.json"
+    },
+    {
+      "actual_sha256": "cecadef88b46d2092fad5e9498dafc945341a86315d3097701ad0e356975792c",
+      "expected_sha256": "cecadef88b46d2092fad5e9498dafc945341a86315d3097701ad0e356975792c",
+      "ok": true,
+      "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L120_bfl.json"
+    },
+    {
+      "actual_sha256": "1543638bd85bbab9660dd78859944129450a562bad344c3abb8c306cba61d733",
+      "expected_sha256": "1543638bd85bbab9660dd78859944129450a562bad344c3abb8c306cba61d733",
+      "ok": true,
+      "path": "docs/suboff_accuracy/H5R2_results/sah5r2_re1e3_L120_stair.json"
+    }
+  ],
+  "commit": "0739176febaee985fd10dab7b8564eac796d4ead",
+  "generated_utc": "2026-12-30T16:18:58.108514+00:00",
+  "method": "git show raw bytes and SHA256 at audit time",
+  "note": "Frozen receipt permits self-contained --check when the unmerged source commit object is unavailable; it does not claim a fresh raw-source replay in that mode.",
+  "ok": true,
+  "schema": "suboff-x206-source-binding-receipt/v1"
+}
