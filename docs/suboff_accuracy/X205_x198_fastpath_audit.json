@@ -1,0 +1,351 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x205.x198_fastpath_audit.v1",
+  "target": {
+    "commit": "de86feee2ebd5a177c480f875c618834db75183a",
+    "path": "tools/suboff_accuracy/x198_fastpath_gemm.py",
+    "source_sha256": "f1d4b2d01e9260c53ea615e41cea50ef3a5ddf2ba3ada584f0e4cb65643fa936",
+    "snapshot_sha256": "74a59aa5906f66a18c6caed0ad55a57d7e42a594d70ff9bafb621669852058aa",
+    "snapshot_captured_at": "2026-12-30T15:49:08.289187+00:00"
+  },
+  "prereg": {
+    "path": "docs/suboff_accuracy/X205_prereg.json",
+    "sha256": "e51bbc4d53e8d79e6234390e39770e157dd6512428bb62330959f39c078e6977"
+  },
+  "scope": {
+    "question": "Does X198 exercise the production fast-path GEMM route, or only a periodic collision kernel?",
+    "changed_variable": "only the two collision matrix products: _mm_out versus _mm",
+    "controlled_variables": [
+      "production geometry",
+      "uniform initial field",
+      "boundary order",
+      "force observer",
+      "dtype",
+      "tau",
+      "steps"
+    ],
+    "threshold": 1e-06,
+    "remote_compute": false,
+    "physical_C_T_claim": false
+  },
+  "static": {
+    "direct_call_counts": {
+      "_mm": 0,
+      "_mm_out": 0,
+      "run_suboff_fast": 0,
+      "fluid_weight_slab": 0,
+      "band_plan": 0,
+      "soft_mix_into": 0,
+      "soft_bounce_into": 0,
+      "band_momentum": 0,
+      "soft_force": 0,
+      "apply_boundaries_": 0,
+      "differentiable_step_gemm": 0,
+      "drag_coefficient": 0,
+      "torch.mm": 2
+    },
+    "test_functions": [
+      "test_equivalence_50_steps",
+      "test_equivalence_200_steps",
+      "test_timing_positive",
+      "test_field_shape_preserved",
+      "test_fastpath_shape_preserved",
+      "test_micro_benchmark_pass"
+    ],
+    "test_count": 6,
+    "timing_assertion_tautological": true,
+    "timing_assertions": [
+      {
+        "test": "test_timing_positive",
+        "assertion": "dt > 0.0"
+      }
+    ],
+    "timing_assertion_reason": "only checks elapsed time is positive; no fast/reference ratio or threshold",
+    "uses_suboff_grid_only_for_shape": true,
+    "force_history_populated": false,
+    "production_executor_reached": false
+  },
+  "dynamic_target_probe": {
+    "L": 12.0,
+    "steps": 3,
+    "target_result": {
+      "L": 12.0,
+      "steps": 3,
+      "tau": 0.50216,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "wall_s": 0.11412066966295242,
+      "pass": true
+    },
+    "runtime_call_counts": {
+      "_mm": 16,
+      "_mm_out": 0,
+      "band_plan": 0,
+      "soft_mix_into": 0,
+      "soft_bounce_into": 0,
+      "band_momentum": 0,
+      "apply_boundaries_": 0,
+      "differentiable_step_gemm": 0
+    },
+    "target_warmup_steps": 5,
+    "expected_canonical_mm_calls": 16,
+    "interpretation": "canonical collide_gemm reaches _mm indirectly; the target fast-path arm calls torch.mm directly"
+  },
+  "target_pytest_replay": {
+    "command": "python3 -m pytest -q -c /dev/null --rootdir=<temporary> <temporary>/x198_fastpath_gemm.py",
+    "rc": 0,
+    "counts": {
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "wall_s": 111.16933907940984,
+    "output_tail": "......                                                                   [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 1 warning in 106.06s (0:01:46)\n",
+    "target_source_sha256": "f1d4b2d01e9260c53ea615e41cea50ef3a5ddf2ba3ada584f0e4cb65643fa936",
+    "note": "Full target pytest replay; -c /dev/null avoids the repository testpaths restriction for an external temporary module."
+  },
+  "controlled": [
+    {
+      "L": 12.0,
+      "Re": 1000.0,
+      "u_in": 0.06,
+      "eps": 0.5,
+      "rho0": 1.0,
+      "steps": 50,
+      "shape": [
+        25,
+        25,
+        72
+      ],
+      "tau": 0.50216,
+      "stream": "slice",
+      "init": "uniform",
+      "gemm_backend": "torch",
+      "force_observer": "production band momentum post-stream/post-BC/pre-bounce-back",
+      "ct_normalization": null,
+      "stationary": false,
+      "stationarity_reason": "micro equivalence probe: warmup=0, flow-through < 5, no CI95 assessment",
+      "physical_C_T_claim": false,
+      "band_cells": 9396,
+      "r_over_l": 0.058343056589365005,
+      "production_vs_mm_out": {
+        "field_max_rel": 0.0,
+        "field_max_abs": 0.0,
+        "force_max_rel": 3.457010945125769e-08,
+        "force_max_abs": 4.8904418958883866e-08,
+        "weight_max_rel": 0.0
+      },
+      "mm_vs_mm_out": {
+        "field_max_rel": 0.0,
+        "field_max_abs": 0.0,
+        "force_max_rel": 0.0,
+        "force_max_abs": 0.0,
+        "weight_max_rel": 0.0
+      },
+      "production_mm_out_calls_in_reference": 0,
+      "routed_mm_calls": 100,
+      "production_wall_s": 4.86961367726326,
+      "reference_mm_out_wall_s": 0.8489799685776234,
+      "reference_mm_wall_s": 0.904024999588728,
+      "production_final_sha256": "a65b10f4615a1bf438541cfb95d3ede610e09f5cf04aef43836ab2f72cc93376",
+      "reference_final_sha256": "a65b10f4615a1bf438541cfb95d3ede610e09f5cf04aef43836ab2f72cc93376",
+      "routed_final_sha256": "a65b10f4615a1bf438541cfb95d3ede610e09f5cf04aef43836ab2f72cc93376",
+      "production_weight_sha256": "0240d1956c6f727895bca72625b47218d19f38c0c74de1d02cb63f47f1b25cc3",
+      "reference_weight_sha256": "0240d1956c6f727895bca72625b47218d19f38c0c74de1d02cb63f47f1b25cc3",
+      "production_force_sha256": "759bcf4338e04ca7875a3bb3f0fa8d937edfcb9dc5304d46eb4123cf825a153c",
+      "reference_force_sha256": "945c0b5d0a0dc5c56da117cdfb1734ba234561d07d562488800fd2965d9c5c74",
+      "routed_force_sha256": "945c0b5d0a0dc5c56da117cdfb1734ba234561d07d562488800fd2965d9c5c74",
+      "production_force_steps": 50,
+      "reference_force_steps": 50,
+      "routed_force_steps": 50,
+      "production_captured_tail": ""
+    },
+    {
+      "L": 20.0,
+      "Re": 1000.0,
+      "u_in": 0.06,
+      "eps": 0.5,
+      "rho0": 1.0,
+      "steps": 50,
+      "shape": [
+        42,
+        42,
+        120
+      ],
+      "tau": 0.5036,
+      "stream": "slice",
+      "init": "uniform",
+      "gemm_backend": "torch",
+      "force_observer": "production band momentum post-stream/post-BC/pre-bounce-back",
+      "ct_normalization": null,
+      "stationary": false,
+      "stationarity_reason": "micro equivalence probe: warmup=0, flow-through < 5, no CI95 assessment",
+      "physical_C_T_claim": false,
+      "band_cells": 13357,
+      "r_over_l": 0.058343056589365005,
+      "production_vs_mm_out": {
+        "field_max_rel": 0.0,
+        "field_max_abs": 0.0,
+        "force_max_rel": 4.02993548495869e-08,
+        "force_max_abs": 2.423706053633623e-07,
+        "weight_max_rel": 0.0
+      },
+      "mm_vs_mm_out": {
+        "field_max_rel": 0.0,
+        "field_max_abs": 0.0,
+        "force_max_rel": 0.0,
+        "force_max_abs": 0.0,
+        "weight_max_rel": 0.0
+      },
+      "production_mm_out_calls_in_reference": 0,
+      "routed_mm_calls": 100,
+      "production_wall_s": 8.155212327837944,
+      "reference_mm_out_wall_s": 3.5336186215281487,
+      "reference_mm_wall_s": 3.7629376724362373,
+      "production_final_sha256": "65069c943650afe9bff8b15d63feb00d61648115867f4d15ee7dc389992d411d",
+      "reference_final_sha256": "65069c943650afe9bff8b15d63feb00d61648115867f4d15ee7dc389992d411d",
+      "routed_final_sha256": "65069c943650afe9bff8b15d63feb00d61648115867f4d15ee7dc389992d411d",
+      "production_weight_sha256": "49d930e04baa85a68e9f610d851e53127e888e3af99c4a1ac586b222d4bb666b",
+      "reference_weight_sha256": "49d930e04baa85a68e9f610d851e53127e888e3af99c4a1ac586b222d4bb666b",
+      "production_force_sha256": "42c58b5300f0b0ad0bfe62fa7bf2a53dbcd94e51f400e8999d45ff33e1f18c19",
+      "reference_force_sha256": "a6849bfdd9dcffc403ec224bfcb13d33db38cbf4286712346dc591f195586219",
+      "routed_force_sha256": "a6849bfdd9dcffc403ec224bfcb13d33db38cbf4286712346dc591f195586219",
+      "production_force_steps": 50,
+      "reference_force_steps": 50,
+      "routed_force_steps": 50,
+      "production_captured_tail": ""
+    }
+  ],
+  "mutation_campaign": {
+    "total": 17,
+    "rejected": 17,
+    "results": [
+      {
+        "id": "target_commit_rebind",
+        "rejected": true,
+        "reason": "target identity drift"
+      },
+      {
+        "id": "target_snapshot_hash_rebind",
+        "rejected": true,
+        "reason": "target snapshot file hash drift"
+      },
+      {
+        "id": "prereg_hash_rebind",
+        "rejected": true,
+        "reason": "prereg hash drift"
+      },
+      {
+        "id": "static_mm_count_rebind",
+        "rejected": true,
+        "reason": "static coverage deficit not reproduced: _mm"
+      },
+      {
+        "id": "dynamic_geometry_count_rebind",
+        "rejected": true,
+        "reason": "dynamic production semantic unexpectedly reached: band_plan"
+      },
+      {
+        "id": "timing_flag_rebind",
+        "rejected": true,
+        "reason": "timing assertion must be identified as tautological"
+      },
+      {
+        "id": "target_pytest_rc_rebind",
+        "rejected": true,
+        "reason": "target pytest replay does not show 6/6 passing"
+      },
+      {
+        "id": "l12_production_field_breach",
+        "rejected": true,
+        "reason": "production_vs_mm_out.field_max_rel exceeds 1e-06"
+      },
+      {
+        "id": "l12_production_force_breach",
+        "rejected": true,
+        "reason": "production_vs_mm_out.force_max_rel exceeds 1e-06"
+      },
+      {
+        "id": "l20_routed_field_breach",
+        "rejected": true,
+        "reason": "mm_vs_mm_out.field_max_rel exceeds 1e-06"
+      },
+      {
+        "id": "final_field_hash_rebind",
+        "rejected": true,
+        "reason": "routed_final_sha256 is not bound to the frozen run identity"
+      },
+      {
+        "id": "force_history_hash_rebind",
+        "rejected": true,
+        "reason": "routed_force_sha256 is not bound to the frozen run identity"
+      },
+      {
+        "id": "physical_claim_injection",
+        "rejected": true,
+        "reason": "verdict must not claim physical or engineering acceptance"
+      },
+      {
+        "id": "steps_bool_alias",
+        "rejected": true,
+        "reason": "steps: expected integer >= 1"
+      },
+      {
+        "id": "force_history_steps_mismatch",
+        "rejected": true,
+        "reason": "production_force_steps must equal steps"
+      },
+      {
+        "id": "routed_mm_calls_mismatch",
+        "rejected": true,
+        "reason": "routed _mm call count must be two per step"
+      },
+      {
+        "id": "stationary_claim_injection",
+        "rejected": true,
+        "reason": "micro probe must not claim stationarity or physical C_T"
+      }
+    ]
+  },
+  "legal_controls": {
+    "total": 4,
+    "accepted": 4,
+    "results": [
+      {
+        "id": "target_pytest_wall_time_variation",
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "id": "production_wall_time_variation",
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "id": "routed_wall_time_variation",
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "id": "tool_call_count_variation",
+        "accepted": true,
+        "reason": null
+      }
+    ]
+  },
+  "verdict": {
+    "disposition": "REQUEST_CHANGES_TO_X198",
+    "physical_C_T_claim": false,
+    "engineering_acceptance": false,
+    "independent_review": "pending",
+    "summary": "X198 passes six periodic-kernel tests but does not exercise soft geometry, boundaries, force observation, or the production executor."
+  },
+  "resource_usage": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "tool_calls": 1,
+    "container_max_L": 20,
+    "container_steps_per_case": 50
+  }
+}

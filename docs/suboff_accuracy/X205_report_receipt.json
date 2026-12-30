@@ -1,0 +1,16 @@
+{
+  "report_id": 40395,
+  "status": "published",
+  "readback_ok": true,
+  "title_match": true,
+  "markdown_sha256": "26064dd96ef68fdde8eba06b686936fbe1e081b2aa19b9fc33849a168b8dbc79",
+  "payload_bytes": 105193,
+  "figure_sha256": "f56f17b135aa623a4a13e0af9d405daecb5612b641c891904759c65ea4487727",
+  "published_at": "2026-12-30T16:10:08.180339+00:00",
+  "mutations_rejected": 17,
+  "legal_controls_accepted": 4,
+  "pytest_passed": 38,
+  "physical_C_T_claim": false,
+  "engineering_acceptance": false,
+  "independent_review": "pending"
+}

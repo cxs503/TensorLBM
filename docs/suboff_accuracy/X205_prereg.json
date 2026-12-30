@@ -1,0 +1,13 @@
+{
+  "lane": "X205",
+  "kind": "audit",
+  "target": "X181/X188 OF12 reference-band chain (docs/suboff_accuracy/X188_of12_band_corrected.json) — SP1 error-budget wiring",
+  "hypothesis": "X188 修正工件与冻结实验参考正确绑定，SP1 预算接线表可完全从源工件重算（零手抄）；matched-Re 下 OF12 湿面积带位于实验值下方约 0.5%~1.5%，ITTC-1957 Re 平移后带位于冻结锚点上方约 0%~1.5%，两条路一致地表明参考与独立 RANS 解一致、LBM 主锚缺口（+2700%）归因 LBM 专属误差源；严格门拒绝全部预声明变异。",
+  "predicted_sign": "OF12 带 vs 内插实验：negative（带在实验下方）；ITTC 平移带 vs 冻结锚点：positive（带在锚点上方）",
+  "predicted_magnitude": "内插实验 C_T(Re=1.3218e7) ∈ [0.00310, 0.00314]；OF12 带均值偏差 ∈ [-1.5%, -0.3%]；ITTC 平移带偏差 ∈ [+0.0%, +1.5%]；LBM S0-A1 偏差 ≈ +2700%（引用值）",
+  "distinguishing_experiment": "双路 Re 对齐（实验阶梯内插 vs ITTC 摩擦线平移）互相独立：若两路给出的带-实验偏差同号且量级一致（均 <3%），则参考一致性结论稳健；若两路符号相反或任一路 >3%，则参考资格存疑，预算表降级为探索性。",
+  "falsification_condition": "内插实验 C_T 落在 [0.0030, 0.0032] 之外；或任一路带-实验偏差 >3%；或严格门接受任何一条预声明变异；或源工件 sha256 与绑定不符。",
+  "planned_runs": "无远端运行（远端门关闭：q_hpcapp PENDING 624 > 200，2026-12-30T15:3xZ 读数）；仅容器内重算 + pytest，作业前缀 x205_，0 节点·小时",
+  "created_at": "2026-12-30T15:45:33Z",
+  "schema": "tensorlbm.suboff_accuracy.x205.prereg.v1"
+}

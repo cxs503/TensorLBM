@@ -1,0 +1,14 @@
+{
+  "command": "python3 -m pytest -q -c /dev/null --rootdir=<temporary> <temporary>/x198_fastpath_gemm.py",
+  "rc": 0,
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "wall_s": 111.16933907940984,
+  "output_tail": "......                                                                   [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 1 warning in 106.06s (0:01:46)\n",
+  "target_source_sha256": "f1d4b2d01e9260c53ea615e41cea50ef3a5ddf2ba3ada584f0e4cb65643fa936",
+  "note": "Full target pytest replay; -c /dev/null avoids the repository testpaths restriction for an external temporary module."
+}
