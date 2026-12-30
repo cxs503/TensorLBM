@@ -1,0 +1,105 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____ test_face_local_interface_remains_finite_over_repeated_pulse_crossing _____
+
+    def test_face_local_interface_remains_finite_over_repeated_pulse_crossing() -> None:
+        """A smooth convected perturbation may cross the interface repeatedly."""
+        shape = (12, 14, 18)
+        z, y, x = torch.meshgrid(
+            torch.arange(shape[0]),
+            torch.arange(shape[1]),
+            torch.arange(shape[2]),
+            indexing="ij",
+        )
+        rho = 1.0 + 1e-3 * torch.exp(
+            -((x - 5.0) ** 2 + (y - 7.0) ** 2 + (z - 6.0) ** 2) / 8.0,
+        )
+        ux = torch.full(shape, 0.03)
+        zero = torch.zeros(shape)
+        coarse = equilibrium3d(rho, ux, zero, zero)
+        solver = StaticBlockAMR3D(
+            coarse,
+            StaticBlockAMRConfig(
+                BoxRegion(x0=6, x1=13, y0=3, y1=11, z0=3, z1=9),
+                tau_coarse=0.56,
+            ),
+        )
+        initial_mass = float(solver.coarse_f.sum())
+        maximum_residual = 0.0
+    
+        def advance(
+            state: torch.Tensor,
+            tau: float,
+            level: int,
+            substep: int,
+        ) -> AMRAdvanceResult:
+            del level, substep
+            post = collide_mrt3d(state, tau=tau)
+            return AMRAdvanceResult(stream3d(post), post)
+    
+        for _ in range(50):
+            ledger = solver.step(advance)
+            maximum_residual = max(maximum_residual, abs(ledger.mass_residual))
+        final_mass = float(solver.coarse_f.sum())
+        assert bool(torch.isfinite(solver.coarse_f).all())
+        assert float(solver.coarse_f.min()) > 0.0
+        assert abs(final_mass - initial_mass) / initial_mass < 3e-7
+>       assert maximum_residual < 2e-10
+E       assert 8.173286914825417e-06 < 2e-10
+
+tests/test_static_block_amr.py:565: AssertionError
+__________ test_three_level_mrt_step_remains_finite_and_conservative ___________
+
+    def test_three_level_mrt_step_remains_finite_and_conservative() -> None:
+        torch.manual_seed(23)
+        coarse = _equilibrium((12, 12, 14)).float()
+        coarse += 1.0e-6 * torch.randn_like(coarse)
+        hierarchy = NestedStaticBlockAMR3D(coarse, _configs())
+        initial_mass = float(hierarchy.coarse_f.sum())
+    
+        def advance(
+            state: torch.Tensor,
+            tau: float,
+            level: int,
+            substep: int,
+        ) -> AMRAdvanceResult:
+            del level, substep
+            post = collide_mrt3d(state, tau=tau)
+            return AMRAdvanceResult(stream3d(post), post)
+    
+        maximum_residual = 0.0
+        for _ in range(50):
+            ledgers = hierarchy.step(advance)
+            maximum_residual = max(
+                maximum_residual,
+                *(float(ledger.residual.abs().max()) for ledger in ledgers),
+            )
+    
+        final_mass = float(hierarchy.coarse_f.sum())
+        assert all(bool(torch.isfinite(level).all()) for level in hierarchy.level_populations)
+        assert min(float(level.min()) for level in hierarchy.level_populations) > 0.0
+        assert abs(final_mass - initial_mass) / initial_mass < 1.0e-7
+>       assert maximum_residual < 2.0e-11
+E       assert 6.4887572079896935e-06 < 2e-11
+
+tests/test_nested_static_block_amr.py:161: AssertionError
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+../../../../home/agent/.local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /home/agent/.local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+(triton absent): 22 files: test_backend_dispatch.py, test_backend_family_parity.py, test_capability_registry.py, test_checkpoint.py, test_codegen_pin.py, test_free_energy_soy_cupy_dropin.py, test_gpu_core_path.py, test_hardware_portability.py, test_hetero_equivalence.py, test_precision_policy.py, test_reporters.py, test_selective_halo_exchange.py, test_torch_fallback.py, test_triton_autograd_path.py, test_triton_backend_guards.py, test_triton_fused.py, test_triton_fused_asymmetric.py, test_triton_fused_diff.py, test_triton_kernel_smag_closure.py, test_triton_obstacle_wall_parity.py, test_triton_suboff_mass_reduce.py, test_voxel_accel.py
+=========================== short test summary info ============================
+FAILED tests/test_static_block_amr.py::test_face_local_interface_remains_finite_over_repeated_pulse_crossing
+FAILED tests/test_nested_static_block_amr.py::test_three_level_mrt_step_remains_finite_and_conservative
+2 failed, 2 warnings in 4.77s

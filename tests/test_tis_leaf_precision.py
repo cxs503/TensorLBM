@@ -9,10 +9,10 @@ from tensorlbm.amr_checkpoint import save_amr_checkpoint, resume_amr_checkpoint
 from tensorlbm.amr_composite_inventory import measure_composite_inventory
 from tensorlbm.amr_shell_contract import ShellAMRConservationLedger
 from tensorlbm.d3q19 import C, equilibrium3d
-from tensorlbm.solver3d import collide_bgk3d, stream3d
+from tensorlbm.solver3d import collide_bgk3d, collide_mrt3d, stream3d
 from tensorlbm.collision_precision import collide_bgk3d_mixed
 from tensorlbm.static_block_amr import (
-    AMRAdvanceResult, BoxRegion, NestedStaticBlockAMR3D, StaticBlockAMRConfig,
+    AMRAdvanceResult, BoxRegion, NestedStaticBlockAMR3D, StaticBlockAMRConfig, StaticBlockAMR3D,
 )
 
 
@@ -98,6 +98,56 @@ class LeafPrecisionTests(unittest.TestCase):
             return AMRAdvanceResult(stream3d(post),post)
         with self.assertRaisesRegex(ValueError,"preserve dtype"):
             amr.step(bad)
+
+    def test_mrt_pulse_mixed_storage_original_residual_budget(self):
+        # Same physical pulse and residual bound as the historical FP32
+        # static-block regression, now with actual FP64 parent storage.
+        shape=(12,14,18)
+        z,y,x=torch.meshgrid(*(torch.arange(n) for n in shape),indexing="ij")
+        rho=1.+1e-3*torch.exp(-((x-5.)**2+(y-7.)**2+(z-6.)**2)/8.)
+        ux=torch.full(shape,.03)
+        zero=torch.zeros(shape)
+        coarse=equilibrium3d(rho,ux,zero,zero).double()
+        cfg=StaticBlockAMRConfig(BoxRegion(6,13,3,11,3,9),tau_coarse=.56)
+        amr=StaticBlockAMR3D(coarse,cfg,fine_dtype=torch.float32)
+        initial=measure_composite_inventory((amr.coarse_f,amr.fine_f),(cfg,))
+        def mrt(f,tau,level,substep):
+            post=collide_mrt3d(f,tau=tau)
+            return AMRAdvanceResult(stream3d(post),post)
+        maximum=0.
+        for _ in range(50):
+            maximum=max(maximum,abs(amr.step(mrt).mass_residual))
+        final=measure_composite_inventory((amr.coarse_f,amr.fine_f),(cfg,))
+        self.assertTrue(final.finite)
+        self.assertGreater(final.minimum_population,0)
+        self.assertLess(abs(final.mass-initial.mass)/initial.mass,3e-7)
+        self.assertLess(maximum,2e-10)
+
+    def test_mrt_nested_mixed_storage_original_residual_budget(self):
+        torch.manual_seed(23)
+        shape=(12,12,14)
+        rho=torch.full(shape,1.01,dtype=torch.float64)
+        ux=torch.full(shape,.025,dtype=torch.float64)
+        uy=torch.full(shape,-.006,dtype=torch.float64)
+        uz=torch.full(shape,.003,dtype=torch.float64)
+        coarse=equilibrium3d(rho,ux,uy,uz).float()
+        coarse+=1e-6*torch.randn_like(coarse)
+        outer=StaticBlockAMRConfig(BoxRegion(3,11,3,9,3,9),tau_coarse=.56)
+        inner=StaticBlockAMRConfig(BoxRegion(4,14,4,10,4,10),tau_coarse=outer.tau_fine)
+        configs=(outer,inner)
+        amr=NestedStaticBlockAMR3D(coarse.double(),configs,precision_policy="fp64_parents_fp32_leaf")
+        initial=measure_composite_inventory(amr.level_populations,configs)
+        def mrt(f,tau,level,substep):
+            post=collide_mrt3d(f,tau=tau)
+            return AMRAdvanceResult(stream3d(post),post)
+        maximum=0.
+        for _ in range(50):
+            maximum=max(maximum,*(float(l.residual.abs().max()) for l in amr.step(mrt)))
+        final=measure_composite_inventory(amr.level_populations,configs)
+        self.assertTrue(final.finite)
+        self.assertGreater(final.minimum_population,0)
+        self.assertLess(abs(final.mass-initial.mass)/initial.mass,1e-7)
+        self.assertLess(maximum,2e-11)
 
     def test_uniform_default_unchanged(self):
         a,configs=make(2,policy="uniform")
