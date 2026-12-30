@@ -1,0 +1,21 @@
+{
+  "schema": "suboff-accuracy-x192-report-receipt/v1",
+  "generated_at": "2026-12-30T13:09:02.612935+00:00",
+  "report_id": 40307,
+  "status": "published",
+  "title": "DONE — X192 audits X184 report gate: 12/12 false accepts, 12/12 strict rejections",
+  "mission_id": 36762,
+  "scenario_key": "suboff",
+  "readback_title_matches": true,
+  "readback_mission_matches": true,
+  "markdown_sha256": "3802e0e496c7bcc4ec083fd4f7fb345e9b6c8afb36e49aecebc73ba3566654c5",
+  "payload_sha256": "5ee7bd037c33fc97aa130124f25f8c0e09cbb45f7b1b1a2df945f5aec51a957a",
+  "figures": [
+    {
+      "name": "X192_mutation_dispositions",
+      "caption": "Old X184 report-gate acceptance versus X192 strict rejection for 12 predeclared semantic mutations. No solver field was produced.",
+      "png_sha256": "7d4a5ee61c21a6adbcf08230c1ccb8b817be179e6528c04aed7a532f8db53ef3"
+    }
+  ],
+  "note": "Published with HTTP 200 and read back from the report API; pending independent review."
+}

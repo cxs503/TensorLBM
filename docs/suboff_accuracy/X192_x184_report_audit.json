@@ -1,0 +1,201 @@
+{
+  "schema": "suboff-accuracy-x192-x184-report-audit/v1",
+  "generated_at": "2026-12-30T13:04:46.251373+00:00",
+  "target": {
+    "report": "docs/suboff_accuracy/X184_x114_evidence_audit.json",
+    "report_sha256": "89d9f8eb2a961946dfe954cd4830471491c77a566e732346e156d62de43df76d",
+    "tool": "tools/suboff_accuracy/x184_x114_evidence_audit.py",
+    "tool_sha256": "9c9b6b766859b4babc069cb15b83190df7bb2acd4bafcc7fca69ad09d57152c1",
+    "semantic_sha256": "c045684f4b7ed07e020d8b60578fc52eb35ed18959ea90d4c32ce3849f677207",
+    "old_check_keys": [
+      "mutation_campaign",
+      "legal_controls",
+      "summary"
+    ]
+  },
+  "scope": {
+    "solver_runs": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "physical_accuracy_claim": false,
+    "valid_ct_claim": false,
+    "independence": "independent report-gate reimplementation; target solver not rerun"
+  },
+  "independent_checks": {
+    "errors": [],
+    "passed": true
+  },
+  "replay_max_absolute_difference": 0.0,
+  "mutation_campaign": [
+    {
+      "name": "target_commit_rebound",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.target.target_commit: value mismatch"
+      ]
+    },
+    {
+      "name": "target_evidence_sha_zeroed",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.target.target_evidence_sha256: value mismatch"
+      ]
+    },
+    {
+      "name": "identity_errors_added",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.target.identity_errors: length mismatch"
+      ]
+    },
+    {
+      "name": "independent_max_error_zeroed",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.independent_recomputation.max_relative_or_scaled_error: numeric mismatch"
+      ]
+    },
+    {
+      "name": "per_run_stationarity_flipped",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.independent_recomputation.per_run.L40_Re1e3.stationarity_exact: boolean mismatch"
+      ]
+    },
+    {
+      "name": "finding_severity_downgraded",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.findings[0].severity: value mismatch"
+      ]
+    },
+    {
+      "name": "finding_removed",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.findings: length mismatch"
+      ]
+    },
+    {
+      "name": "limitation_removed",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.limitations: length mismatch"
+      ]
+    },
+    {
+      "name": "scope_solver_runs_overclaim",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.scope.solver_runs: numeric mismatch"
+      ]
+    },
+    {
+      "name": "status_validated_overclaim",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "semantic digest mismatch: report.status: value mismatch"
+      ]
+    },
+    {
+      "name": "extra_top_level_validated_flag",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "report: top-level key set mismatch",
+        "semantic digest mismatch: report: key set mismatch"
+      ]
+    },
+    {
+      "name": "generated_at_removed",
+      "old_accepted": true,
+      "old_errors": [],
+      "strict_rejected": true,
+      "strict_errors": [
+        "report: top-level key set mismatch",
+        "generated_at: valid UTC timestamp required"
+      ]
+    }
+  ],
+  "legal_controls": {
+    "canonical": {
+      "accepted": true,
+      "errors": []
+    },
+    "mapping_order_only": {
+      "accepted": true,
+      "errors": []
+    },
+    "integral_number_format_only": {
+      "accepted": true,
+      "errors": []
+    },
+    "generated_at_refresh": {
+      "accepted": true,
+      "errors": []
+    }
+  },
+  "summary": {
+    "n_mutations": 12,
+    "old_false_accepts": 12,
+    "strict_rejects": 12,
+    "n_legal_controls": 4,
+    "legal_accepts": 4,
+    "replay_max_absolute_difference": 0.0,
+    "verdict": "X184_REPORT_GATE_FAIL_OPEN_CONFIRMED"
+  },
+  "findings": [
+    {
+      "id": "X192-F1",
+      "severity": "high",
+      "title": "Target identity and independent recomputation are not checked",
+      "evidence": "X184 --check ignores target and independent_recomputation; commit/hash/identity-error/error-metric mutations are accepted."
+    },
+    {
+      "id": "X192-F2",
+      "severity": "high",
+      "title": "Findings, limitations, scope and status are not checked",
+      "evidence": "Defect severity/removal, limitation removal, solver-run overclaim and validated-status mutations are accepted."
+    },
+    {
+      "id": "X192-F3",
+      "severity": "medium",
+      "title": "Report timestamp is neither required nor validated",
+      "evidence": "Removing generated_at is accepted because the old predicate never reads it."
+    },
+    {
+      "id": "X192-F4",
+      "severity": "medium",
+      "title": "Top-level schema is open to arbitrary claim metadata",
+      "evidence": "An extra engineering_acceptance=PASS field is accepted; the strict gate enforces the exact key set."
+    }
+  ],
+  "limitations": [
+    "No solver or remote job was run; this audit challenges report integrity only.",
+    "The old predicate is replayed exactly from the X184 --check implementation; the strict gate is a new independent proposal.",
+    "Physical C_T accuracy against the experimental anchor is not evaluated.",
+    "Engineering acceptance remains pending independent review by a different model family."
+  ],
+  "status": "pending_independent_review"
+}

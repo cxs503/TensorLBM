@@ -1,0 +1,215 @@
+{
+  "schema": "suboff-accuracy-x192-old-gate-cli-replay/v1",
+  "generated_at": "2026-12-30T13:04:19.538519+00:00",
+  "target_tool": "tools/suboff_accuracy/x184_x114_evidence_audit.py",
+  "target_tool_sha256": "9c9b6b766859b4babc069cb15b83190df7bb2acd4bafcc7fca69ad09d57152c1",
+  "target_report_sha256": "89d9f8eb2a961946dfe954cd4830471491c77a566e732346e156d62de43df76d",
+  "command_template": "python3 tools/suboff_accuracy/x184_x114_evidence_audit.py --check --output <mutated-report>",
+  "hardware": "generic CPU runner",
+  "solver_runs": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "results": [
+    {
+      "name": "target_commit_rebound",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "target_evidence_sha_zeroed",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "identity_errors_added",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "independent_max_error_zeroed",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "per_run_stationarity_flipped",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "finding_severity_downgraded",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "finding_removed",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "limitation_removed",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "scope_solver_runs_overclaim",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "status_validated_overclaim",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "extra_top_level_validated_flag",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "generated_at_removed",
+      "exit_code": 0,
+      "accepted": true,
+      "stdout_summary": {
+        "n_mutations": 16,
+        "old_false_accepts": 12,
+        "old_expected_pattern_matched": true,
+        "strict_rejects": 16,
+        "n_legal_controls": 4,
+        "legal_accepts": 4,
+        "max_independent_error": 1.4823838978506815e-16,
+        "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+      },
+      "stderr_tail": ""
+    }
+  ],
+  "summary": {
+    "n_mutations": 12,
+    "accepted": 12,
+    "rejected": 0
+  },
+  "limitations": [
+    "Temporary mutated reports were outside the repository and are not retained; mutation definitions are frozen in tools/suboff_accuracy/x192_x184_report_audit.py.",
+    "No solver or remote job was run."
+  ]
+}

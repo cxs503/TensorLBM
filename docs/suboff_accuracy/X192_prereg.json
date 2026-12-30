@@ -1,0 +1,12 @@
+{
+  "lane": "X192",
+  "kind": "audit",
+  "target": "X184 report evidence gate (tools/suboff_accuracy/x184_x114_evidence_audit.py --check)",
+  "hypothesis": "X184 --check only binds mutation_campaign, legal_controls and summary, so 12/12 predeclared single-field semantic mutations to target identity, independent recomputation, findings, limitations, scope or status remain accepted; a strict whole-report semantic gate rejects 12/12 while accepting canonical and 4/4 legal controls.",
+  "predicted_sign": "positive (old gate false accepts; strict gate rejects)",
+  "predicted_magnitude": "old false accepts = 12/12; strict rejections = 12/12; legal controls accepted = 4/4; independent leaf replay max absolute difference = 0",
+  "distinguishing_experiment": "Apply one predeclared semantic mutation at a time to the committed X184 report, evaluate the exact X184 --check comparison predicate without rewriting files, then evaluate an independent strict validator that compares every semantic field except generated_at and enforces the exact top-level schema.",
+  "falsification_condition": "Any of the 12 mutations is rejected by the X184 predicate, any mutation is accepted by the strict validator, or any legal control is rejected by the strict validator.",
+  "planned_runs": "x192-static-audit (single-process container, 0 solver steps, 0 remote jobs)",
+  "created_at": "2026-12-30T12:54:18.251259+00:00"
+}
