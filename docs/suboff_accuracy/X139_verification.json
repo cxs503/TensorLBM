@@ -1,0 +1,123 @@
+{
+  "schema": "suboff-accuracy-x139-verification/v1",
+  "checks": {
+    "selftest": {
+      "command": [
+        "python3",
+        "tools/suboff_accuracy/x139_x136_adversarial_audit.py",
+        "--selftest"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "wall_s": 0.5129838697612286,
+      "stdout_tail": "{\"ok\": true, \"summary\": {\"baseline_pass\": true, \"clean_control_pass\": true, \"max_baseline_independent_relative_error\": 3.68660124718245e-15, \"max_baseline_relative_error\": 0.0, \"n_baseline_hash_matches\": 89, \"n_baseline_independent_row_matches\": 94, \"n_baseline_row_matches\": 94, \"n_baseline_rows\": 94, \"n_baseline_source_files\": 89, \"n_mutations\": 31, \"n_x136_false_accepts\": 31, \"n_x139_strict_rejections\": 31, \"strict_reference_pass\": true, \"target_gate_pass\": false}}\n",
+      "stderr_tail": ""
+    },
+    "expected_fail_closed_check": {
+      "command": [
+        "python3",
+        "tools/suboff_accuracy/x139_x136_adversarial_audit.py",
+        "--check"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "wall_s": 0.5127902291715145,
+      "stdout_tail": "{\"errors\": [], \"gate_pass\": false, \"ok\": true, \"strict_reference_pass\": true, \"summary\": {\"baseline_pass\": true, \"clean_control_pass\": true, \"max_baseline_independent_relative_error\": 3.68660124718245e-15, \"max_baseline_relative_error\": 0.0, \"n_baseline_hash_matches\": 89, \"n_baseline_independent_row_matches\": 94, \"n_baseline_row_matches\": 94, \"n_baseline_rows\": 94, \"n_baseline_source_files\": 89, \"n_mutations\": 31, \"n_x136_false_accepts\": 31, \"n_x139_strict_rejections\": 31, \"strict_reference_pass\": true, \"target_gate_pass\": false}}\n",
+      "stderr_tail": ""
+    },
+    "pytest": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x139_test_x136_adversarial_audit.py",
+        "tools/suboff_accuracy/x136_test_x132_adversarial_audit.py",
+        "tools/suboff_accuracy/x132_test_x21_adversarial_audit.py",
+        "tools/suboff_accuracy/x21_test_implied_re_audit.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "wall_s": 7.16865373775363,
+      "stdout_tail": "........................................................................ [ 27%]\n........................................................................ [ 54%]\n........................................................................ [ 82%]\n...............................................                          [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n263 passed, 1 warning in 6.59s\n",
+      "stderr_tail": "",
+      "passed": 263,
+      "failed": 0,
+      "skipped": 0
+    },
+    "py_compile": {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/suboff_accuracy/x139_x136_adversarial_audit.py",
+        "tools/suboff_accuracy/x139_test_x136_adversarial_audit.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "wall_s": 0.06184577941894531,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "git_diff_check": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "wall_s": 0.06978346034884453,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "site_gate": [
+      {
+        "path": "tools/suboff_accuracy/x139_x136_adversarial_audit.py",
+        "exit_code": 0,
+        "result": "[]",
+        "wall_s": 0.13309674710035324
+      },
+      {
+        "path": "tools/suboff_accuracy/x139_test_x136_adversarial_audit.py",
+        "exit_code": 0,
+        "result": "[]",
+        "wall_s": 0.12365008145570755
+      },
+      {
+        "path": "docs/suboff_accuracy/X139_prereg.json",
+        "exit_code": 0,
+        "result": "[]",
+        "wall_s": 0.1267884001135826
+      },
+      {
+        "path": "docs/suboff_accuracy/X139_x136_adversarial_audit.json",
+        "exit_code": 0,
+        "result": "[]",
+        "wall_s": 0.1295260302722454
+      },
+      {
+        "path": "docs/suboff_accuracy/X139_x136_adversarial_audit.md",
+        "exit_code": 0,
+        "result": "[]",
+        "wall_s": 0.1268988698720932
+      },
+      {
+        "path": "docs/suboff_accuracy/X139_verification.json",
+        "exit_code": 0,
+        "result": "[]"
+      }
+    ]
+  },
+  "prereg_sha256": "07c52476ac3fb3ce90da0376b64a7ad31c8dffd5d94994e5e9ce2799384a6ca9",
+  "summary": {
+    "selftest_exit_code": 0,
+    "check_exit_code": 1,
+    "check_exit_code_expected": 1,
+    "pytest_passed": 263,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "site_gate_all_empty": true,
+    "git_diff_check_exit_code": 0
+  }
+}
