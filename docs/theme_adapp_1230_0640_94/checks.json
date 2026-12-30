@@ -1,0 +1,68 @@
+{
+  "task_key": "theme-adapp-1230-0640-94",
+  "audited_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+  "summary": {
+    "controls_total": 4,
+    "controls_accepted": 4,
+    "invalid_variants_total": 12,
+    "invalid_variants_rejected": 12,
+    "runtime_findings_total": 4,
+    "runtime_findings_strictly_rejected": 4,
+    "runtime_findings_with_naive_false_accept": 4
+  },
+  "commands": [
+    {
+      "name": "collector",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m tensorlbm.theme_adapp_1230_0640_94_dist_audit --check --output docs/theme_adapp_1230_0640_94/evidence.json --report docs/theme_adapp_1230_0640_94/REPORT.md --work-dir work/theme_adapp_1230_0640_94_run",
+      "returncode": 0,
+      "audit_verdict": "FINDINGS_CONFIRMED",
+      "strict_gate_verdict": "PASS"
+    },
+    {
+      "name": "pytest",
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_adapp_1230_0640_94_dist_audit.py",
+      "returncode": 0,
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "artifacts": {
+    "evidence.json": {
+      "sha256": "cefa57360d8d33e238194f258bd4bb7bc4dbf4bf92ad61957c72d2e94330b5ef",
+      "size_bytes": 57499,
+      "site_gate": []
+    },
+    "REPORT.md": {
+      "sha256": "b6150cd032f223c28462b4d48c0465cb911875e9aeb0b8a6976dcd310b9ad3df",
+      "size_bytes": 6290,
+      "site_gate": []
+    },
+    "collector.txt": {
+      "sha256": "847ea37db833609fa0bbb48862461277d59ca82b3c3d7d0d67e36b55612c865e",
+      "size_bytes": 419,
+      "site_gate": []
+    },
+    "pytest.txt": {
+      "sha256": "635b9e549ecf31a449b92b99904d4109e65b5f31cec193999a725e76da5fbeba",
+      "size_bytes": 825,
+      "site_gate": []
+    },
+    "pytest_final.txt": {
+      "sha256": "886e363dead7391a4391c2aaacf35fa74c89fee934edeee5355aeab7c8589c9c",
+      "size_bytes": 825,
+      "site_gate": []
+    }
+  },
+  "independence_limitations": "The executor implemented and ran the audit; no separate reviewer or cross-model reproduction was available.",
+  "not_run": [
+    "real multi-node halo exchange",
+    "fullnode mode",
+    "SIGKILL/node loss",
+    "large grids",
+    "long rollouts",
+    "checkpointing",
+    "performance scaling",
+    "physical drag accuracy"
+  ]
+}

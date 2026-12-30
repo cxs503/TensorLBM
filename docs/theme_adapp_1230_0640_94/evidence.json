@@ -1,0 +1,2207 @@
+{
+  "schema": "tensorlbm.distributed-failure-audit/1",
+  "task_key": "theme-adapp-1230-0640-94",
+  "audited_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+  "subject_sha256": {
+    "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+    "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+  },
+  "config": {
+    "L": 4,
+    "shape": [
+      8,
+      8,
+      24
+    ],
+    "p_local": 1,
+    "n_nodes_controls": 1,
+    "threads": 1,
+    "init": "uniform",
+    "control_steps": [
+      0,
+      1
+    ],
+    "rendezvous_timeout_s": 12.0
+  },
+  "controls": {
+    "legal_zero_no_dump": {
+      "case": "legal_zero_no_dump",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_no_dump_3132995_631896980",
+        "--out-dir",
+        "<work>"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.672218,
+      "started_ns": 1798614398631905460,
+      "finished_ns": 1798614408304123140,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.8785,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.012279953807592392,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.638142869924195,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [],
+      "preexisting_artifact_sha256": {},
+      "artifacts": [],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "legal_zero_dump": {
+      "case": "legal_zero_dump",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "legal_one_no_dump": {
+      "case": "legal_one_no_dump",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "1",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_one_no_dump_3132995_437170610",
+        "--out-dir",
+        "<work>"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.166562,
+      "started_ns": 1798614417437182190,
+      "finished_ns": 1798614426603744630,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0016,
+        "t_total": 5.3315,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            9.185150032863021,
+            9.058550000190735,
+            1,
+            128,
+            8,
+            0,
+            3.178648230037652,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [
+              [
+                1,
+                1.422602891921997,
+                0.0,
+                0.0
+              ]
+            ],
+            0.006,
+            0.0002,
+            0.0024,
+            0.0287
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [],
+      "preexisting_artifact_sha256": {},
+      "artifacts": [],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "legal_one_dump": {
+      "case": "legal_one_dump",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "1",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_one_dump_3132995_605495970",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.390123,
+      "started_ns": 1798614426605728770,
+      "finished_ns": 1798614435995851360,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0018,
+        "t_total": 5.1513,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            8.612349978648126,
+            8.524760021828115,
+            1,
+            128,
+            8,
+            0,
+            2.834846750018187,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [
+              [
+                1,
+                1.422602891921997,
+                0.0,
+                0.0
+              ]
+            ],
+            0.0052,
+            0.0002,
+            0.0027,
+            0.0265
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "cb4d91f5d0d308f75609069ef8cc47efd17c6d03d39e7c0bf764dd42edc29722",
+          "expected_sha256": "cb4d91f5d0d308f75609069ef8cc47efd17c6d03d39e7c0bf764dd42edc29722",
+          "mtime_ns": 1798614433916000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614433916000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    }
+  },
+  "control_results": {
+    "legal_zero_no_dump": {
+      "accepted": true,
+      "reasons": []
+    },
+    "legal_zero_dump": {
+      "accepted": true,
+      "reasons": []
+    },
+    "legal_one_no_dump": {
+      "accepted": true,
+      "reasons": []
+    },
+    "legal_one_dump": {
+      "accepted": true,
+      "reasons": []
+    }
+  },
+  "findings": {
+    "stale_dump_survives_failure": {
+      "case": "stale_dump",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "1",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_stale_dump_3132995_912489080",
+        "--out-dir",
+        "<work>",
+        "--wfile",
+        "<work>/missing.npy",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 1,
+      "timed_out": false,
+      "elapsed_s": 8.015332,
+      "started_ns": 1798614442912517340,
+      "finished_ns": 1798614450927848990,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 4.1893,
+        "halo_mb": 0.01,
+        "error": "worker barrier aborted: FileNotFoundError: [Errno 2] No such file or directory: '<work>/stale_dump/missing.npy'",
+        "worker_errors": [
+          {
+            "rank": 0,
+            "error": "Traceback (most recent call last):\n  File \"<repo>/src/tensorlbm/suboff_fast_dist.py\", line 327, in _worker\n    wmap = np.load(cfg.wfile, mmap_mode=\"r\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<path>\", line 455, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<work>/stale_dump/missing.npy'\n"
+          }
+        ],
+        "workers": [],
+        "dead": "barrier aborted"
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+        "w": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a"
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614441636000000,
+          "fresh": false
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614441636000000,
+          "fresh": false
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "partial_dump_without_sres": {
+      "case": "partial_dump",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_partial_dump_3132995_930016900",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/missing_parent/w.npy"
+      ],
+      "returncode": 1,
+      "timed_out": false,
+      "elapsed_s": 9.523646,
+      "started_ns": 1798614450930107540,
+      "finished_ns": 1798614460453753110,
+      "sres_count": 0,
+      "sres": null,
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614458828000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": false,
+          "size_bytes": 0,
+          "sha256": null,
+          "expected_sha256": null,
+          "mtime_ns": null,
+          "fresh": false
+        }
+      ],
+      "stderr_tail": "[rank0]: FileNotFoundError: [Errno 2] No such file or directory: '<work>/partial_dump/missing_parent/w.npy'",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "nonfinite_state_returns_zero": {
+      "case": "nonfinite_success",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_nonfinite_success_3132995_455451390",
+        "--out-dir",
+        "<work>",
+        "--u-in",
+        "1e30"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 8.153754,
+      "started_ns": 1798614460455470910,
+      "finished_ns": 1798614468609224540,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 4.6128,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.008279923349618912,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.475211560027674,
+            1216,
+            false,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [],
+      "preexisting_artifact_sha256": {},
+      "artifacts": [],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "rendezvous_timeout_without_sres": {
+      "case": "rendezvous_timeout",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "2",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_rendezvous_timeout_3132995_609988550",
+        "--out-dir",
+        "<work>",
+        "--master-addr",
+        "localhost",
+        "--master-port",
+        "36425"
+      ],
+      "returncode": null,
+      "timed_out": true,
+      "elapsed_s": 12.043949,
+      "started_ns": 1798614468610012540,
+      "finished_ns": 1798614480653962000,
+      "sres_count": 0,
+      "sres": null,
+      "requested_artifacts": [],
+      "preexisting_artifact_sha256": {},
+      "artifacts": [],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    }
+  },
+  "finding_results": {
+    "stale_dump_survives_failure": {
+      "strict_accepted": false,
+      "strict_reasons": [
+        "nonzero_returncode",
+        "error_key_present",
+        "dead_nonempty",
+        "worker_count_mismatch",
+        "artifact_final_stale",
+        "artifact_final_not_fresh",
+        "artifact_w_stale",
+        "artifact_w_not_fresh"
+      ],
+      "baseline_gates": {
+        "returncode_only": false,
+        "sres_present_only": true,
+        "error_key_absent": false,
+        "final_artifact_exists": true,
+        "all_artifacts_exist": true
+      },
+      "baseline_false_accepts": [
+        "sres_present_only",
+        "final_artifact_exists",
+        "all_artifacts_exist"
+      ]
+    },
+    "partial_dump_without_sres": {
+      "strict_accepted": false,
+      "strict_reasons": [
+        "nonzero_returncode",
+        "sres_count_not_one",
+        "missing_or_invalid_sres",
+        "artifact_w_missing"
+      ],
+      "baseline_gates": {
+        "returncode_only": false,
+        "sres_present_only": false,
+        "error_key_absent": true,
+        "final_artifact_exists": true,
+        "all_artifacts_exist": false
+      },
+      "baseline_false_accepts": [
+        "error_key_absent",
+        "final_artifact_exists"
+      ]
+    },
+    "nonfinite_state_returns_zero": {
+      "strict_accepted": false,
+      "strict_reasons": [
+        "worker_0_nonfinite_state"
+      ],
+      "baseline_gates": {
+        "returncode_only": true,
+        "sres_present_only": true,
+        "error_key_absent": true,
+        "final_artifact_exists": false,
+        "all_artifacts_exist": false
+      },
+      "baseline_false_accepts": [
+        "returncode_only",
+        "sres_present_only",
+        "error_key_absent"
+      ]
+    },
+    "rendezvous_timeout_without_sres": {
+      "strict_accepted": false,
+      "strict_reasons": [
+        "timeout",
+        "nonzero_returncode",
+        "sres_count_not_one",
+        "missing_or_invalid_sres"
+      ],
+      "baseline_gates": {
+        "returncode_only": false,
+        "sres_present_only": false,
+        "error_key_absent": true,
+        "final_artifact_exists": false,
+        "all_artifacts_exist": false
+      },
+      "baseline_false_accepts": [
+        "error_key_absent"
+      ]
+    }
+  },
+  "invalid_variants": {
+    "missing_sres": {
+      "case": "variant_missing_sres",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 0,
+      "sres": null,
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "nonzero_returncode": {
+      "case": "variant_nonzero_returncode",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 1,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "timeout": {
+      "case": "variant_timeout",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": true,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "error_key_present": {
+      "case": "variant_error_key_present",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": "",
+        "error": "injected failure"
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "dead_nonempty": {
+      "case": "variant_dead_nonempty",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": "rank exited"
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "worker_count_mismatch": {
+      "case": "variant_worker_count_mismatch",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "worker_nonfinite_state": {
+      "case": "variant_worker_nonfinite_state",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            false,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "worker_short_tuple": {
+      "case": "variant_worker_short_tuple",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "artifact_missing": {
+      "case": "variant_artifact_missing",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": false,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": false
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "artifact_stale_mtime": {
+      "case": "variant_artifact_stale_mtime",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614403305595700,
+          "fresh": false
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "artifact_hash_mismatch": {
+      "case": "variant_artifact_hash_mismatch",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "648a5c18d3b17f3996b7a764825232c29a0f3252",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    },
+    "bad_source_commit": {
+      "case": "variant_bad_source_commit",
+      "command": [
+        "python3",
+        "-m",
+        "tensorlbm.suboff_fast_dist",
+        "--L",
+        "4",
+        "--p-local",
+        "1",
+        "--n-nodes",
+        "1",
+        "--node",
+        "0",
+        "--threads",
+        "1",
+        "--pin",
+        "none",
+        "--steps",
+        "0",
+        "--warm",
+        "0",
+        "--init",
+        "uniform",
+        "--tag",
+        "adapp94_legal_zero_dump_3132995_305519930",
+        "--out-dir",
+        "<work>",
+        "--dump-final",
+        "<work>/final.npy",
+        "--dump-w",
+        "<work>/w.npy"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_s": 9.129554,
+      "started_ns": 1798614408305595700,
+      "finished_ns": 1798614417435149980,
+      "sres_count": 1,
+      "sres": {
+        "node": 0,
+        "n_nodes": 1,
+        "p_local": 1,
+        "nstrip": 16,
+        "t_exch": 0.0,
+        "t_red": 0.0,
+        "t_total": 5.3593,
+        "halo_mb": 0.01,
+        "workers": [
+          [
+            0,
+            0.0048798974603414536,
+            0.0,
+            1,
+            128,
+            8,
+            0,
+            3.9969072400126606,
+            1216,
+            true,
+            "2.13.0",
+            0.058343056589365005,
+            [],
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "dead": ""
+      },
+      "requested_artifacts": [
+        "final",
+        "w"
+      ],
+      "preexisting_artifact_sha256": {
+        "final": null,
+        "w": null
+      },
+      "artifacts": [
+        {
+          "role": "final",
+          "name": "final.npy",
+          "exists": true,
+          "size_bytes": 116864,
+          "sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "expected_sha256": "7897613e3433748a7a46a26cc0831a584373e1490352dedd549e571bb36a2a95",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        },
+        {
+          "role": "w",
+          "name": "w.npy",
+          "exists": true,
+          "size_bytes": 6272,
+          "sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "expected_sha256": "78a798dbc49228b04c5e166f02dafb47ab75c268958a49a45f1e1fe448c4f22a",
+          "mtime_ns": 1798614415984000000,
+          "fresh": true
+        }
+      ],
+      "stderr_tail": "",
+      "schema": "tensorlbm.distributed-failure-audit/1",
+      "task_key": "theme-adapp-1230-0640-94",
+      "source_commit": "000000000000000000000000000000000000000",
+      "subject_sha256": {
+        "suboff_fast_cpu.py": "bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335",
+        "suboff_fast_dist.py": "6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8"
+      },
+      "p_local": 1
+    }
+  },
+  "invalid_variant_results": {
+    "missing_sres": {
+      "accepted": false,
+      "reasons": [
+        "sres_count_not_one",
+        "missing_or_invalid_sres"
+      ]
+    },
+    "nonzero_returncode": {
+      "accepted": false,
+      "reasons": [
+        "nonzero_returncode"
+      ]
+    },
+    "timeout": {
+      "accepted": false,
+      "reasons": [
+        "timeout"
+      ]
+    },
+    "error_key_present": {
+      "accepted": false,
+      "reasons": [
+        "error_key_present"
+      ]
+    },
+    "dead_nonempty": {
+      "accepted": false,
+      "reasons": [
+        "dead_nonempty"
+      ]
+    },
+    "worker_count_mismatch": {
+      "accepted": false,
+      "reasons": [
+        "worker_count_mismatch"
+      ]
+    },
+    "worker_nonfinite_state": {
+      "accepted": false,
+      "reasons": [
+        "worker_0_nonfinite_state"
+      ]
+    },
+    "worker_short_tuple": {
+      "accepted": false,
+      "reasons": [
+        "worker_0_bad_tuple"
+      ]
+    },
+    "artifact_missing": {
+      "accepted": false,
+      "reasons": [
+        "artifact_final_missing"
+      ]
+    },
+    "artifact_stale_mtime": {
+      "accepted": false,
+      "reasons": [
+        "artifact_final_stale",
+        "artifact_final_not_fresh"
+      ]
+    },
+    "artifact_hash_mismatch": {
+      "accepted": false,
+      "reasons": [
+        "artifact_final_hash_mismatch"
+      ]
+    },
+    "bad_source_commit": {
+      "accepted": false,
+      "reasons": [
+        "bad_source_commit"
+      ]
+    }
+  },
+  "summary": {
+    "controls_total": 4,
+    "controls_accepted": 4,
+    "invalid_variants_total": 12,
+    "invalid_variants_rejected": 12,
+    "runtime_findings_total": 4,
+    "runtime_findings_strictly_rejected": 4,
+    "runtime_findings_with_naive_false_accept": 4
+  },
+  "strict_gate_verdict": "PASS",
+  "audit_verdict": "FINDINGS_CONFIRMED"
+}
