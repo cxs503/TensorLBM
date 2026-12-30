@@ -132,17 +132,43 @@ def _torch_mm_out(a: torch.Tensor, x: torch.Tensor, out: torch.Tensor) -> bool:
     return True
 
 
-def _measure_ns(fn: Callable[[], bool], repeats: int, warmup: int) -> list[int]:
+def _measure_ns(
+    fn: Callable[[], bool],
+    repeats: int,
+    warmup: int,
+    *,
+    output: torch.Tensor,
+    reference: torch.Tensor,
+    tolerance: float,
+) -> list[int]:
+    """Time calls only after proving that each call rewrites the full output.
+
+    A boolean success value is not a write witness: a broken route can return
+    ``True`` while leaving the previous result in place.  Poisoning the output
+    before each call and comparing it with the reference under the row's
+    existing tolerance closes that false-performance path.  Both operations
+    stay outside the timed region and are applied identically to every route.
+    """
     for _ in range(warmup):
+        output.fill_(float("nan"))
         if not fn():
             raise AssertionError("route became unavailable after the availability probe")
+        if not _relative_max_error(output, reference) <= tolerance:
+            raise AssertionError(
+                "route did not reproduce the verified output within tolerance during warmup"
+            )
     samples: list[int] = []
     for _ in range(repeats):
+        output.fill_(float("nan"))
         start = time.perf_counter_ns()
         ok = fn()
         samples.append(time.perf_counter_ns() - start)
         if not ok:
             raise AssertionError("route became unavailable during timing")
+        if not _relative_max_error(output, reference) <= tolerance:
+            raise AssertionError(
+                "route did not reproduce the verified output within tolerance during timing"
+            )
     return samples
 
 
@@ -192,12 +218,15 @@ def _run_fp64_shape(
             "order_index": order_index,
             "available": False,
         }
+        out.fill_(float("nan"))
         if not routes[route]():
             row["reason"] = reasons.get(route, "route unavailable")
             rows.append(row)
             continue
         error = _relative_max_error(out, ref)
-        samples = _measure_ns(routes[route], repeats, warmup)
+        samples = _measure_ns(
+            routes[route], repeats, warmup, output=out, reference=ref, tolerance=FP64_TOLERANCE
+        )
         row.update(
             {
                 "available": True,
@@ -243,12 +272,21 @@ def _run_bf16_shape(
             "order_index": order_index,
             "available": False,
         }
+        output = outputs[route]
+        output.fill_(float("nan"))
         if not routes[route]():
             row["reason"] = "SME BF16 kernel unavailable or shape unsupported"
             rows.append(row)
             continue
-        error = _relative_max_error(outputs[route].float(), ref)
-        samples = _measure_ns(routes[route], repeats, warmup)
+        error = _relative_max_error(output.float(), ref)
+        samples = _measure_ns(
+            routes[route],
+            repeats,
+            warmup,
+            output=output,
+            reference=ref,
+            tolerance=BF16_TOLERANCE,
+        )
         row.update(
             {
                 "available": True,

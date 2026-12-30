@@ -1,0 +1,60 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.write-witness-prereg.v1",
+  "task_key": "theme-siteadapt-1230-1346-04",
+  "decision": "Should the T08 CPU GEMM microbenchmark accept timed samples from a route that returns success but stops writing its output after the availability probe?",
+  "alternatives": [
+    "current return-code-only timing acceptance",
+    "per-call NaN-sentinel plus exact output-reproduction verification outside the timed region"
+  ],
+  "hypothesis": "The current runner falsely accepts all 18 predeclared no-write fault injections; the fixed runner rejects all 18 before emitting a report while retaining all 6 legal controls and the real canonical numerical gates.",
+  "metrics": [
+    "no_write_false_accept_count",
+    "no_write_reject_count",
+    "legal_control_accept_count",
+    "canonical_row_count",
+    "canonical_numerical_gates_passed",
+    "canonical_duration_within_budget"
+  ],
+  "baseline_control": "Committed T08 runner at the starting worktree commit; real canonical run plus deterministic fault-injection writers that perform torch.mm before the predeclared stop call.",
+  "predeclared_thresholds": {
+    "no_write_false_accept_count_before": 18,
+    "no_write_reject_count_after": 18,
+    "no_write_false_accept_count_after": 0,
+    "legal_control_accept_count": 6,
+    "canonical_row_count": 18,
+    "canonical_numerical_gates_passed": true,
+    "canonical_duration_within_budget": true,
+    "existing_fp64_tolerance": 1e-12,
+    "existing_bf16_tolerance": 0.01
+  },
+  "stopping_rule": "Stop after the 18 no-write cases and 6 legal controls are recorded; do not tune thresholds after observing results.",
+  "variables": {
+    "controlled": [
+      "benchmark source except the write-witness check",
+      "shapes",
+      "seed",
+      "threads",
+      "repeats",
+      "warmup",
+      "route order"
+    ],
+    "changed": [
+      "whether the target route writes on calls 2, 3, or 4"
+    ]
+  },
+  "confounders": [
+    "native kernel availability",
+    "timer noise",
+    "output-cache state",
+    "thread scheduling"
+  ],
+  "repetition_rationale": "Three failure positions cover warmup and two timed calls for each of six route families; this is a correctness fault-injection matrix, not a statistical performance sample.",
+  "environment": {
+    "runner": "CPU-only container",
+    "torch": "recorded in canonical report",
+    "source_identity": "git HEAD plus SHA-256 of benchmark and probe"
+  },
+  "analysis": "Count exact rejections and legal-control acceptances; compare canonical numerical fields before/after without using timing differences as evidence of improvement.",
+  "safety_resource_limits": "Micro shapes only; one process; no remote jobs; each command under two minutes.",
+  "interpretation_limits": "Fault injection demonstrates runner behavior, not native kernel performance. Exact per-call output equality assumes deterministic CPU GEMM; no claim is made about GPU or distributed kernels."
+}

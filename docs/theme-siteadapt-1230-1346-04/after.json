@@ -1,0 +1,288 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.write-witness-probe.v1",
+  "task_key": "theme-siteadapt-1230-1346-04",
+  "created_utc": "2026-12-30T14:12:46.775094+00:00",
+  "benchmark": {
+    "path": "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
+    "sha256": "ee70be701b775ef042f427053240625af115957b30ea12aa7a3e28cab1c2f4bc"
+  },
+  "probe": {
+    "path": "tools/theme-siteadapt-1230-1346-04_t08_write_witness_probe.py",
+    "sha256": "828ae16e4b38dc1f1fe2bd2bdbf75c0fbc26427c71dd0731d33e8323ea7dcb15"
+  },
+  "config": {
+    "threads": 1,
+    "repeats": 3,
+    "warmup": 1,
+    "seed": 20261230,
+    "fail_positions": [
+      2,
+      3,
+      4
+    ]
+  },
+  "no_write_cases": [
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2
+    },
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 3
+    },
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 4
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 3
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 4
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 3
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 4
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 3
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 4
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 3
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 4
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during warmup",
+      "route_calls": 2
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 3
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": false,
+      "rejected": true,
+      "error": "route did not reproduce the verified output within tolerance during timing",
+      "route_calls": 4
+    }
+  ],
+  "legal_controls": [
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 11780
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 10820
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 10480
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 12510
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.002178850816562772,
+      "median_ns": 12730
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 31620
+    }
+  ],
+  "summary": {
+    "no_write_count": 18,
+    "no_write_rejected": 18,
+    "no_write_false_accepts": 0,
+    "legal_control_count": 6,
+    "legal_control_passed": 6,
+    "status": "PASS"
+  }
+}
