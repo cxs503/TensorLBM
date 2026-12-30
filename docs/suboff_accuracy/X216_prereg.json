@@ -1,0 +1,12 @@
+{
+  "hypothesis": "X208 严格证据门仍存在四类残余失效：Python 相等语义导致 bool/int/float 类型混淆被接受；未校验身份类型导致不可哈希 run_id/source path 使验证器崩溃；--check 使用非严格 json.loads 且不绑定 Markdown，导致重复键、隐藏非有限常量和报告篡改假接受；_load_archive 在无哈希调用路径接受重复 ct_cv 键。",
+  "predicted_sign": "X208 对语义变异呈假接受或未捕获异常；X216 严格门全部拒绝。",
+  "predicted_magnitude": "8/8 类型混淆假接受；2/2 不可哈希身份触发 TypeError；3/3 --check 序列化/文档变异假接受；1/1 归档重复键接受；X216 14/14 拒绝。",
+  "distinguishing_experiment": "在 canonical bundle 上逐项施加预声明单概念变异，分别调用 X208._validate_evidence、X208.main(--check) 与 X208._load_archive；X216 以严格 JSON 解析、递归类型敏感比较、身份类型预校验和 Markdown SHA-256 绑定重放同一组变异。",
+  "falsification_condition": "若任一预声明 X208 假接受/崩溃未复现，或 X216 拒绝任一合法 canonical/排序控件，则相应假设证伪并如实记录。",
+  "planned_runs": [
+    "PYTHONPATH=$PWD:$PWD/src python3 tools/suboff_accuracy/x216_x208_residual_audit.py --check",
+    "PYTHONPATH=$PWD:$PWD/src pytest -q tools/suboff_accuracy/x216_test_x208_residual_audit.py"
+  ],
+  "created_at": "2026-12-30T17:11:54.953186+00:00"
+}
