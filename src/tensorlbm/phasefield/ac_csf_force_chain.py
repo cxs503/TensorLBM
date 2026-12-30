@@ -76,7 +76,7 @@ from typing import Iterable, Literal, Sequence
 import torch
 
 from ..d3q19 import C as _C3D
-from ..d3q19 import W as _W3D
+from ..d3q19 import W_EXACT64 as _W3D
 from .isotropic_fd import isotropic_gradient_3d, isotropic_laplacian_3d
 
 __all__ = [
