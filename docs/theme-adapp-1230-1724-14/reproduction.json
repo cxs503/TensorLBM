@@ -1,0 +1,11 @@
+{
+  "cases": 72,
+  "checkpoint_plain_pairs": 36,
+  "engineering_acceptance": "pending-independent-review",
+  "gradient_bitwise_matches": 36,
+  "loss_bitwise_matches": 36,
+  "new_model_covers": 72,
+  "old_checkpoint_covers": 0,
+  "reproduced_cases": 72,
+  "status": "evidence-consistent"
+}
