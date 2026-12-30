@@ -231,14 +231,27 @@ def _validate_tau(tau: float | torch.Tensor) -> None:
 
     Validation reads a detached value only; the original tensor is returned to the
     caller unchanged so a valid 0-dim ``tau`` keeps its autograd connection.
+    Non-materialized layouts and unsupported tensor dtypes fail at this contract
+    boundary instead of leaking backend-specific exceptions from collision code.
     """
     if isinstance(tau, torch.Tensor):
+        if tau.layout != torch.strided or tau.is_nested:
+            raise ValueError("tau must be a dense strided tensor")
+        if tau.device.type == "meta":
+            raise ValueError("tau must be on a concrete device")
+        if tau.is_quantized:
+            raise ValueError("tau must be an unquantized real scalar or 0-dim tensor")
         if tau.ndim != 0:
             raise ValueError("tau must be a scalar or 0-dim tensor")
         if tau.dtype == torch.bool or tau.is_complex():
             raise ValueError("tau must be real-valued")
         value = tau.detach()
-        if not bool(torch.isfinite(value)) or not bool(value > 0.5):
+        try:
+            finite = bool(torch.isfinite(value))
+            above = bool(value > 0.5)
+        except (RuntimeError, TypeError, NotImplementedError) as error:
+            raise ValueError("tau must be a finite real scalar") from error
+        if not finite or not above:
             raise ValueError("tau must be finite and greater than 0.5")
         return
     if isinstance(tau, bool) or not isinstance(tau, numbers.Real):
@@ -1218,8 +1231,9 @@ def differentiable_step_gemm(
     Same phase order and the same three soft operators as the production chain (collide → soft
     NoDynamics mix → periodic streaming → walls → inlet → outlet → probe → soft bounce-back).
     ``f`` must be a real floating-point tensor with direction-first shape
-    ``(19, nz, ny, nx)`` and positive spatial dimensions.  ``tau`` must be a finite real
-    scalar strictly greater than 0.5; a 0-dim tensor keeps its autograd connection.
+    ``(19, nz, ny, nx)`` and positive spatial dimensions.  ``tau`` must be a finite,
+    materialized dense real scalar strictly greater than 0.5; a valid 0-dim tensor keeps
+    its autograd connection.
     The solid is given either as a boolean *mask* (hard, ``s = mask``) or by its fluid weight
     ``w(x)``: ``weight`` directly (evaluate the SDF once per window and let the steps share it; a
     weight that requires grad keeps its gradient) or as a :class:`SoftGeometry` whose
