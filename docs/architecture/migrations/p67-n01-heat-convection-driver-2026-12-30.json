@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "batch": "P67-N01 heat-convection verification driver",
+  "observed_main": "69a25162838940c80c4f0659f347e1a861b211f6",
+  "observed_main_tree": "69a25162838940c80c4f0659f347e1a861b211f6",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 92,
+  "tracked_scripts_after": 91,
+  "entries": [
+    {
+      "old_path": "scripts/run_p67n01_benchmark.py",
+      "new_path": "development/verification/p67_n01_heat_convection/run_p67n01_benchmark.py",
+      "git_mode": "100644",
+      "original_git_blob": "bc180454cbd77e45b04798d0d25906120917dd1d",
+      "original_size_bytes": 5078,
+      "original_sha256": "498ace0320277beef3159c7799eb4d036eaef9c3e0eaf9be78153c6dde7129ee",
+      "candidate_sha256": "498ace0320277beef3159c7799eb4d036eaef9c3e0eaf9be78153c6dde7129ee",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/69a25162838940c80c4f0659f347e1a861b211f6/scripts/run_p67n01_benchmark.py"
+    }
+  ],
+  "compatibility": {
+    "working_directory": "repository root",
+    "historical_command": "python scripts/run_p67n01_benchmark.py",
+    "archive_command": "python development/verification/p67_n01_heat_convection/run_p67n01_benchmark.py",
+    "prerequisite_command": "mkdir -p runs",
+    "dependencies": [
+      "Python",
+      "PyTorch",
+      "src/tensorlbm/heat_convection_benchmarks.py"
+    ],
+    "unchanged_tracked_dependencies": [
+      {
+        "path": "src/tensorlbm/heat_convection_benchmarks.py",
+        "git_blob": "a2815a46f7c4b81ced45ed563d46b5615503b78d",
+        "size_bytes": 18625,
+        "sha256": "6a03c54b883ba92adb13d5be4216f7b29975953e7255093ccdc1d26604d67394"
+      },
+      {
+        "path": "tests/test_heat_convection_benchmarks.py",
+        "git_blob": "002785526b5dc80b82bcdc7ff43a4960175eeeae",
+        "size_bytes": 4486,
+        "sha256": "a55d8f716a0167c6918f4b645fa0a6704f2f88f36420136f7cb297ce195196a1"
+      }
+    ],
+    "relative_output": "runs/p67n01_benchmark_results.json",
+    "original_output_status": "not tracked at observed_main",
+    "published_report": {
+      "path": "docs/P67N01_HEAT_CONVECTION_BENCHMARKS.md",
+      "original_git_blob": "dc9afde815a43adf56cfb235bb5fb865c7edee9b",
+      "original_sha256": "6a568cdb26fc1d5eb0d8c1c8d47f0bf73927457dcc7c8ba4d1a4471946623b9c"
+    },
+    "static_checks": [
+      "Original Git blob and mode are used at the archive path.",
+      "The script resolves src and runs relative to its working directory and does not derive paths from its own file location.",
+      "The report retains its published path, physics text and historical verdicts."
+    ],
+    "runtime_import_and_governance_tests": "pending execution at candidate head"
+  },
+  "scientific_acceptance": "not_evaluated"
+}
