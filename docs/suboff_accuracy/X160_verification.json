@@ -1,0 +1,94 @@
+{
+  "base_commit": "504fa4a698a8e647be175c88001d25a715bcd06f",
+  "commands": {
+    "audit_evidence_check": {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x160_x157_strict_gate_audit.py --check",
+      "expected_rc": 0,
+      "passed": null,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "CHECK PASS\n",
+      "wall_s": 6.4886839389801025
+    },
+    "combined_regression": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py tools/suboff_accuracy/x160_test_x157_strict_gate_audit.py --disable-warnings",
+      "expected_rc": 0,
+      "passed": 133,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "........................................................................ [ 54%]\n.............................................................            [100%]\n133 passed, 1 warning in 5.01s\n",
+      "wall_s": 6.500603761523962
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "expected_rc": 0,
+      "passed": null,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "wall_s": 0.036589089781045914
+    },
+    "representative_mutation_rejection": {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x160_x157_strict_gate_audit.py --check-mutation evidence_n_mutations_int_to_float",
+      "expected_rc": 1,
+      "passed": null,
+      "rc": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"group\": \"evidence_type_coercion\", \"name\": \"evidence_n_mutations_int_to_float\", \"x157_errors\": [], \"x157_outcome\": \"false_accept\", \"x160_errors\": [\"$.summary.n_mutations: type float != int\"], \"x160_outcome\": \"correct_rejection\"}\n",
+      "wall_s": 5.7847452275455
+    },
+    "x160_pytest": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x160_test_x157_strict_gate_audit.py --disable-warnings",
+      "expected_rc": 0,
+      "passed": 68,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "....................................................................     [100%]\n68 passed, 1 warning in 5.13s\n",
+      "wall_s": 6.6993648782372475
+    }
+  },
+  "expected": {
+    "audit_evidence_check": 0,
+    "combined_regression": 0,
+    "git_diff_check": 0,
+    "representative_mutation_rejection": 1,
+    "x160_pytest": 0
+  },
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "remote_jobs": 0,
+  "report": {
+    "created_at": "2026-12-30T08:01:52.546044+00:00",
+    "figure_bytes": 10565,
+    "figure_count": 1,
+    "figure_ok": true,
+    "markdown_match": true,
+    "mission_id": 36602,
+    "mission_match": true,
+    "payload_bytes": 19730,
+    "readback_ok": true,
+    "report_id": 40143,
+    "scenario_key": "suboff",
+    "scenario_match": true,
+    "schema": "suboff-accuracy/x160-report-receipt/v1",
+    "six_sections_ok": true,
+    "status": "published",
+    "submission_id": "76772c88b30342e3a706741df74286f7",
+    "title": "DONE — X160 finds 15/15 false accepts in X157; strict gate rejects 15/15",
+    "title_match": true
+  },
+  "schema": "suboff-accuracy/x160-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X160_claim.md": [],
+    "docs/suboff_accuracy/X160_findings.md": [],
+    "docs/suboff_accuracy/X160_prereg.json": [],
+    "docs/suboff_accuracy/X160_report_receipt.json": [],
+    "docs/suboff_accuracy/X160_verification.json": [],
+    "docs/suboff_accuracy/X160_x157_strict_gate_audit.json": [],
+    "docs/suboff_accuracy/X160_x157_strict_gate_audit.md": [],
+    "tools/suboff_accuracy/x160_test_x157_strict_gate_audit.py": [],
+    "tools/suboff_accuracy/x160_x157_strict_gate_audit.py": []
+  },
+  "solver_steps": 0,
+  "status": "pending_independent_review"
+}

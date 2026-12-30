@@ -1,0 +1,408 @@
+{
+  "checks_not_run": [
+    "No flow-solver step or new force history was produced.",
+    "Stationarity and the frozen three-part statistical gate were not assessed.",
+    "No physical C_T error against the SUBOFF experiment was evaluated.",
+    "No different-model or human review was performed; the reviewer shares the author's model family.",
+    "No concurrency, permissions, rollback, or resource-exhaustion test was performed.",
+    "The original text force files are not present in this repository snapshot; source hashes are compared between archived transcriptions."
+  ],
+  "disposition": "request_changes",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": {
+        "mutations": [
+          "canonical_injection_summary_ct_over_cd_scaled_error",
+          "canonical_injection_fabricated_passing_check",
+          "canonical_injection_grid_cell_count_coherent_wrong",
+          "canonical_injection_ratio_detail_claims_wsa",
+          "canonical_injection_summary_fx_last_scaled_error"
+        ],
+        "n_false_accept": 5,
+        "normal_path_rejections": 5
+      },
+      "finding": "X157 accepts a caller-supplied canonical_case and compares the mutated case against itself, disabling canonical summary/check authentication for all five predeclared injections.",
+      "id": "X160-F1",
+      "likelihood": "certain",
+      "remediation": "Remove the public canonical_case escape hatch or ignore caller values and always derive the canonical case from the pinned target commit and archived source.",
+      "scope": "X157 public strict_validate_case canonical-reference authentication",
+      "severity": "major"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "mutations": [
+          "evidence_n_mutations_int_to_float",
+          "evidence_solver_steps_zero_to_false",
+          "evidence_physical_claim_false_to_zero",
+          "evidence_node_hours_zero_to_false",
+          "evidence_remote_jobs_zero_to_false"
+        ],
+        "n_false_accept": 5
+      },
+      "finding": "X157 check_evidence uses ordinary Python equality, so int-to-float and bool/int coercions preserve acceptance even though the archived evidence type changed.",
+      "id": "X160-F2",
+      "likelihood": "certain",
+      "remediation": "Compare parsed evidence with a recursive type-strict comparator that rejects bool/int and int/float changes while remaining insensitive to object key order.",
+      "scope": "X157 check_evidence JSON equality",
+      "severity": "major"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "mutations": [
+          "prereg_wrong_lane",
+          "prereg_wrong_kind_target",
+          "prereg_empty_hypothesis",
+          "prereg_missing_prediction_fields",
+          "prereg_non_utc_created_at"
+        ],
+        "n_false_accept": 5
+      },
+      "finding": "X157 hashes the current preregistration file without pinning or validating the registered prediction; five semantically invalid preregistrations pass after evidence regeneration.",
+      "id": "X160-F3",
+      "likelihood": "certain",
+      "remediation": "Pin the committed preregistration hash and validate lane, kind, target, hypothesis, prediction fields, planned runs, and UTC timestamp before accepting evidence.",
+      "scope": "X157 preregistration binding",
+      "severity": "major"
+    },
+    {
+      "blocking": false,
+      "evidence": {
+        "n_legal_controls_accepted": 9,
+        "n_original_evidence_accepted": 1
+      },
+      "finding": "The original X157 evidence and all nine legal case controls remain accepted by the X160 strict wrapper; no physical coefficient migration was changed.",
+      "id": "X160-F4",
+      "likelihood": "certain",
+      "remediation": "Retain the original evidence and legal controls as regression fixtures for the stricter gate.",
+      "scope": "X157 legal-case and original-evidence regression",
+      "severity": "info"
+    }
+  ],
+  "legal_controls": {
+    "controls": [
+      {
+        "name": "fully_repaired_base",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      },
+      {
+        "name": "reordered_coefficient_keys",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      },
+      {
+        "name": "extra_top_level_metadata",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      },
+      {
+        "name": "extra_coefficient_metadata",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      },
+      {
+        "name": "explicit_dual_reference_fields",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      },
+      {
+        "name": "reordered_checks",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      },
+      {
+        "name": "extra_check_metadata",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      },
+      {
+        "name": "extra_raw_fx_metadata",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      },
+      {
+        "name": "extra_summary_metadata",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [],
+        "x160_outcome": "false_accept",
+        "x160_strict_accepted": true
+      }
+    ],
+    "n_controls": 9,
+    "n_x160_accepted": 9
+  },
+  "mutation_suite": {
+    "mutations": [
+      {
+        "group": "canonical_case_injection",
+        "name": "canonical_injection_summary_ct_over_cd_scaled_error",
+        "x157_errors": [],
+        "x157_normal_path_error_count": 1,
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "caller-supplied canonical_case is forbidden",
+          "summary.ct_over_cd_scaled_error does not match the canonical repaired value"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "canonical_case_injection",
+        "name": "canonical_injection_fabricated_passing_check",
+        "x157_errors": [],
+        "x157_normal_path_error_count": 3,
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "caller-supplied canonical_case is forbidden",
+          "summary.n_checks does not match the canonical repaired value",
+          "summary.n_pass does not match the canonical repaired value",
+          "unexpected non-canonical checks: fabricated_audit_check"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "canonical_case_injection",
+        "name": "canonical_injection_grid_cell_count_coherent_wrong",
+        "x157_errors": [],
+        "x157_normal_path_error_count": 2,
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "caller-supplied canonical_case is forbidden",
+          "checks[grid_cell_count].actual does not match the canonical repaired value",
+          "checks[grid_cell_count].expected does not match the canonical repaired value"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "canonical_case_injection",
+        "name": "canonical_injection_ratio_detail_claims_wsa",
+        "x157_errors": [],
+        "x157_normal_path_error_count": 1,
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "caller-supplied canonical_case is forbidden",
+          "checks[ct_over_cd_equals_area_ratio].detail does not match the canonical repaired value"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "canonical_case_injection",
+        "name": "canonical_injection_summary_fx_last_scaled_error",
+        "x157_errors": [],
+        "x157_normal_path_error_count": 1,
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "caller-supplied canonical_case is forbidden",
+          "summary.fx_last_scaled_error does not match the canonical repaired value"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "evidence_type_coercion",
+        "name": "evidence_n_mutations_int_to_float",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "$.summary.n_mutations: type float != int"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "evidence_type_coercion",
+        "name": "evidence_solver_steps_zero_to_false",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "$.scope.solver_steps: type bool != int"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "evidence_type_coercion",
+        "name": "evidence_physical_claim_false_to_zero",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "$.scope.physical_accuracy_claim: type int != bool"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "evidence_type_coercion",
+        "name": "evidence_node_hours_zero_to_false",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "$.scope.node_hours: type bool != float"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "evidence_type_coercion",
+        "name": "evidence_remote_jobs_zero_to_false",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "$.scope.remote_jobs: type bool != int"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "prereg_semantic_drift",
+        "name": "prereg_wrong_lane",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "preregistration hash does not match the pinned X157 prediction",
+          "preregistration lane must be X157"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "prereg_semantic_drift",
+        "name": "prereg_wrong_kind_target",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "preregistration hash does not match the pinned X157 prediction",
+          "preregistration kind must be audit",
+          "preregistration target must be X153"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "prereg_semantic_drift",
+        "name": "prereg_empty_hypothesis",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "preregistration hash does not match the pinned X157 prediction",
+          "preregistration hypothesis must be a non-empty string",
+          "preregistration hypothesis is not bound to the X153 14-mutation audit"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "prereg_semantic_drift",
+        "name": "prereg_missing_prediction_fields",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "preregistration hash does not match the pinned X157 prediction",
+          "preregistration predicted_sign must be a non-empty string",
+          "preregistration predicted_magnitude must be a non-empty string",
+          "preregistration distinguishing_experiment must be a non-empty string",
+          "preregistration falsification_condition must be a non-empty string",
+          "preregistration planned_runs must be a non-empty string list"
+        ],
+        "x160_outcome": "correct_rejection"
+      },
+      {
+        "group": "prereg_semantic_drift",
+        "name": "prereg_non_utc_created_at",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x160_errors": [
+          "preregistration hash does not match the pinned X157 prediction",
+          "preregistration created_at must be UTC"
+        ],
+        "x160_outcome": "correct_rejection"
+      }
+    ],
+    "n_mutations": 15,
+    "n_x157_correct_rejection": 0,
+    "n_x157_false_accept": 15,
+    "n_x157_uncaught_crash": 0,
+    "n_x160_false_accept": 0,
+    "n_x160_strict_rejected": 15
+  },
+  "original_evidence": {
+    "x157_strict_accepted": true,
+    "x157_strict_errors": []
+  },
+  "overstated_claims": [
+    "X157's 14/14 rejection of the X153 mutation list and 9/9 legal controls do not establish strictness outside those paths.",
+    "The X160 wrapper is an audit implementation and remains pending independent review; it is not proof of engineering usability.",
+    "No physical C_T accuracy, stationarity, or experimental-error claim is made by this static gate audit."
+  ],
+  "prereg": {
+    "path": "docs/suboff_accuracy/X160_prereg.json",
+    "sha256": "0fada597035a334d47535a94c261d44a63f0e92924ec1f720a9f5e3f1f2915bd",
+    "valid": true
+  },
+  "reference": {
+    "analytic_area_m2": 5.991554691192238,
+    "ct_ref_analytic": 0.003145446292654411,
+    "ct_ref_wsa": 0.0031420662705313055,
+    "reference_conversion_factor": 1.0010757322831814
+  },
+  "schema": "suboff-accuracy/x160-x157-strict-gate-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "stationarity_assessed": false
+  },
+  "source_files": {
+    "docs/suboff_accuracy/X157_prereg.json": "d3d7757511a29106efafb43157fb9106661fadfc62415206bae269c584395983",
+    "docs/suboff_accuracy/X157_x153_strict_gate_audit.json": "fab7778f0233ec4721e443b70c09f99c46794878369e250d701602ac7e40f4da",
+    "docs/suboff_accuracy/X157_x153_strict_gate_audit.md": "7d518d4c10a81fb2a08ad799a68f0427a8e88fcbef4b4262411e8bd592e56848",
+    "docs/suboff_accuracy/X160_claim.md": "349591fdadcbad7ee334890224ebbd7b732503b6e44f5a727abab982025ae46c",
+    "docs/suboff_accuracy/X160_prereg.json": "0fada597035a334d47535a94c261d44a63f0e92924ec1f720a9f5e3f1f2915bd",
+    "tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py": "6a4349a9f5941138697c784227dfe58ab9511b2bc56f3ff382f76c77d838a7ad",
+    "tools/suboff_accuracy/x157_x153_strict_gate_audit.py": "e0d771c229d971619a3d454a7ed9ddb68dba6cbb32f7cd7e1e235f1ced9d1b18",
+    "tools/suboff_accuracy/x160_test_x157_strict_gate_audit.py": "49fa14fb9c0283453dc4008aa7409cb6e622e3b506a68ad19fe29d8872754595",
+    "tools/suboff_accuracy/x160_x157_strict_gate_audit.py": "3600cf97ed3ee927202a4f3263332649eae88de61a0df1f65dcfc75628bb7fe9"
+  },
+  "summary": {
+    "n_legal_controls": 9,
+    "n_mutations": 15,
+    "n_original_evidence_accepted": 1,
+    "n_x157_correct_rejection": 0,
+    "n_x157_false_accept": 15,
+    "n_x157_uncaught_crash": 0,
+    "n_x160_false_accept": 0,
+    "n_x160_legal_controls_accepted": 9,
+    "n_x160_strict_rejected": 15
+  },
+  "target": {
+    "artifact_sha256": {
+      "docs/suboff_accuracy/X157_prereg.json": "d3d7757511a29106efafb43157fb9106661fadfc62415206bae269c584395983",
+      "docs/suboff_accuracy/X157_x153_strict_gate_audit.json": "fab7778f0233ec4721e443b70c09f99c46794878369e250d701602ac7e40f4da",
+      "docs/suboff_accuracy/X157_x153_strict_gate_audit.md": "7d518d4c10a81fb2a08ad799a68f0427a8e88fcbef4b4262411e8bd592e56848",
+      "tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py": "6a4349a9f5941138697c784227dfe58ab9511b2bc56f3ff382f76c77d838a7ad",
+      "tools/suboff_accuracy/x157_x153_strict_gate_audit.py": "e0d771c229d971619a3d454a7ed9ddb68dba6cbb32f7cd7e1e235f1ced9d1b18"
+    },
+    "commit": "9bc1e908241c74c92b37922878724eec919afad9",
+    "prereg_sha256": "d3d7757511a29106efafb43157fb9106661fadfc62415206bae269c584395983"
+  }
+}
