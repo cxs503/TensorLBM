@@ -1,0 +1,84 @@
+{
+  "task_key": "theme-siteadapt-1230-0141-76",
+  "source_commit": "9d455549f",
+  "pre_fix_failure": {
+    "command": [
+      "<python>",
+      "-m",
+      "tensorlbm.suboff_fast_dist",
+      "--L",
+      "4",
+      "--p-local",
+      "1",
+      "--n-nodes",
+      "1",
+      "--node",
+      "0",
+      "--threads",
+      "1",
+      "--pin",
+      "none",
+      "--steps",
+      "1",
+      "--warm",
+      "0",
+      "--wfile",
+      "<missing-input>",
+      "--tag",
+      "prefail",
+      "--out-dir",
+      "<tmp>"
+    ],
+    "elapsed_s": 12.03,
+    "timed_out": true,
+    "returncode": -15,
+    "stdout_tail": "DRIVER: starting 1 steps, p_local=1, n_nodes=1\nWORKER[0]: starting (node=0)\nWORKER[0]: shm attached (lo=prefail_n0_lo0)",
+    "stderr_tail": "<python-runtime>/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 19 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n<python-runtime>/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 8 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '",
+    "sres_present": false
+  },
+  "pre_fix_legal_control": {
+    "elapsed_s": 10.682,
+    "returncode": 0,
+    "sres": {
+      "node": 0,
+      "n_nodes": 1,
+      "p_local": 1,
+      "nstrip": 16,
+      "t_exch": 0.0,
+      "t_red": 0.0004,
+      "t_total": 6.3825,
+      "halo_mb": 0.01,
+      "workers": [
+        [
+          0,
+          6.022647023200989,
+          5.988512188196182,
+          1,
+          128,
+          8,
+          0,
+          5.032331880182028,
+          1216,
+          true,
+          "2.7.1",
+          0.058343056589365005,
+          [
+            [
+              1,
+              1.422602891921997,
+              0.0,
+              0.0
+            ]
+          ],
+          0.0051,
+          0.0001,
+          0.0007,
+          0.0169
+        ]
+      ],
+      "dead": ""
+    },
+    "stderr_tail": ""
+  },
+  "note": "Captured before source changes. The legal control supplies the force-history baseline; timings are not performance claims."
+}

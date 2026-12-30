@@ -218,7 +218,7 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             w = torch.from_numpy(w_np)
         s = 1.0 - w
         if shm_w is not None:
-            np.ndarray((nz, ny, nx), dtype=torch.float32, buffer=shm_w.buf)[z0 : z0 + nzl] = (
+            np.ndarray((nz, ny, nx), dtype=np.float32, buffer=shm_w.buf)[z0 : z0 + nzl] = (
                 w.numpy()
             )
 
@@ -319,7 +319,7 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             (
                 rank,
                 ms,
-                tmin * 1000.0,
+                (0.0 if tmin == float("inf") else tmin * 1000.0),
                 torch.get_num_threads(),
                 ncpu,
                 nzl,
