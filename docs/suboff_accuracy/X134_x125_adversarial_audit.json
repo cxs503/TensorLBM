@@ -1,0 +1,797 @@
+{
+  "baseline": {
+    "current_zero_eligible_reproduced": true,
+    "max_budget_rel_diff": 0.0,
+    "n_budget_matches": 4,
+    "n_budget_rows": 4,
+    "n_rows": 5,
+    "n_source_hash_matches": 5,
+    "rows": [
+      {
+        "budget_reproduced": true,
+        "id": "l240_single_node_six_repeats",
+        "max_budget_rel_diff": 0.0,
+        "source_hashes_match": true
+      },
+      {
+        "budget_reproduced": true,
+        "id": "l240_two_node_carried_over",
+        "max_budget_rel_diff": 0.0,
+        "source_hashes_match": true
+      },
+      {
+        "budget_reproduced": true,
+        "id": "l240_fast_reference_failed_probe",
+        "max_budget_rel_diff": 0.0,
+        "source_hashes_match": true
+      },
+      {
+        "budget_reproduced": true,
+        "id": "l120_ad_timed_loop",
+        "max_budget_rel_diff": 0.0,
+        "source_hashes_match": true
+      },
+      {
+        "budget_reproduced": true,
+        "id": "l90_mixed_precision_pilot",
+        "max_budget_rel_diff": 0.0,
+        "source_hashes_match": true
+      }
+    ],
+    "target_artifact_reproduced": true
+  },
+  "baseline_pass": true,
+  "checks_not_run": [
+    "Remote solver execution",
+    "Independent run-length wall-clock validation",
+    "Main-anchor C_T accuracy or stationarity",
+    "Same-batch Ma/lattice/GEMM/checkpoint factorial sweep",
+    "Full repository test suite",
+    "Independent second-model review",
+    "Concurrency, permissions, rollback, and large-allocation exhaustion"
+  ],
+  "disposition": "REQUEST_CHANGES",
+  "disposition_reason": "X125's strict reference still fails open on physical-FTT, budget-schema, coverage-type, and row-binding counterexamples; do not use it to promote future confirmation candidates until repaired.",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": "9/9 plan probes were accepted or raised untyped overflow: P01, P02, P03, P04, P05, P06, P07, P08, P09.",
+      "id": "F1",
+      "remediation": "Recompute FTT from L, nx_over_l, and u_in with exact decimal arithmetic and require steps_per_flow_through to equal it before checking step-count algebra.",
+      "severity": "HIGH",
+      "title": "Strict plan validator never recomputes physical flow-through steps"
+    },
+    {
+      "blocking": true,
+      "evidence": "S01-S11: empty/list budgets and negative, zero, NaN, boolean, or string cost fields all returned ELIGIBLE.",
+      "id": "F2",
+      "remediation": "Require a budget object with positive finite wall_h; validate optional node_hours, rank_hours, steps, s_per_step, and wall_s when present.",
+      "severity": "HIGH",
+      "title": "Selection gate ignores the budget object's schema and numeric values"
+    },
+    {
+      "blocking": true,
+      "evidence": "S12-S19: NaN/Inf/bool/string Mach and object/list/empty/NaN categorical values all returned ELIGIBLE.",
+      "id": "F3",
+      "remediation": "Require finite numeric Mach and either a non-empty string or finite real categorical value; reject booleans and containers explicitly.",
+      "severity": "HIGH",
+      "title": "REAL coverage values are not type-checked"
+    },
+    {
+      "blocking": true,
+      "evidence": "S20-S24: mismatched, boolean, or NaN row identifiers returned ELIGIBLE.",
+      "id": "F4",
+      "remediation": "Require positive finite row L/Re, equality between row and coverage values, and coverage Re equal to the frozen target Re.",
+      "severity": "HIGH",
+      "title": "Row L and Re are not bound to coverage L and Re"
+    },
+    {
+      "blocking": true,
+      "evidence": "P08-P09 raised OverflowError; S25 raised TypeError; S26 raised AttributeError instead of a typed rejection/status.",
+      "id": "F5",
+      "remediation": "Normalize all invalid plan inputs to ValueError and all invalid selection inputs to WITHHELD/NOT_SUPPORTED; add boundary tests for huge integers and unhashable containers.",
+      "severity": "MEDIUM",
+      "title": "Malformed numeric and container inputs escape as untyped exceptions"
+    },
+    {
+      "blocking": false,
+      "evidence": "The 66-test X125 suite passes while all predeclared X134 probes expose defects; its synthetic coverage helper uses numeric placeholders for every dimension.",
+      "id": "F6",
+      "remediation": "Add invariant tests for physical FTT, budget schema, coverage value types, row/coverage binding, and typed failure behavior rather than only replaying the original nine probes.",
+      "severity": "MEDIUM",
+      "title": "Existing X125 tests do not assert the missing strict-gate invariants"
+    }
+  ],
+  "hypothesis_supported": true,
+  "independence_limitations": [
+    "Same executor and working-tree context; no second model or human reviewer repeated this audit",
+    "The independent reference shares the frozen protocol thresholds and checked-in evidence files",
+    "No solver run, remote job, GPU job, or physical C_T accuracy evaluation"
+  ],
+  "overstated_claims_avoided": [
+    "No archived or new C_T is claimed accurate or stationary",
+    "No engineering acceptance or independent verification is claimed",
+    "The current X119 zero-eligible snapshot is preserved"
+  ],
+  "probes": {
+    "controls": [
+      {
+        "description": "valid L=240 minimum plan",
+        "id": "C01",
+        "kind": "plan",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "valid L=120 minimum plan",
+        "id": "C02",
+        "kind": "plan",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "valid L=240 twenty-flow plan",
+        "id": "C03",
+        "kind": "plan",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "valid numeric coverage row",
+        "id": "C04",
+        "kind": "selection",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "valid string coverage row",
+        "id": "C05",
+        "kind": "selection",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "valid row with optional costs null",
+        "id": "C06",
+        "kind": "selection",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "valid row with zero Mach",
+        "id": "C07",
+        "kind": "selection",
+        "reference_accepted": true,
+        "target_accepted": true
+      }
+    ],
+    "n_controls": 7,
+    "n_probes": 35,
+    "n_reference_control_accepts": 7,
+    "n_reference_rejections": 35,
+    "n_target_control_accepts": 7,
+    "n_target_defects": 35,
+    "n_target_false_accepts": 31,
+    "n_target_untyped_exceptions": 4,
+    "probes": [
+      {
+        "description": "FTT=1 instead of physical 24000",
+        "id": "P01",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:steps_per_flow_through is inconsistent with L, u_in, and nx_over_l"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ACCEPT"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "FTT=23999 instead of physical 24000",
+        "id": "P02",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:steps_per_flow_through is inconsistent with L, u_in, and nx_over_l"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ACCEPT"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "FTT=24001 instead of physical 24000",
+        "id": "P03",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:steps_per_flow_through is inconsistent with L, u_in, and nx_over_l"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ACCEPT"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "L changed to 120 while FTT remains 24000",
+        "id": "P04",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:steps_per_flow_through is inconsistent with L, u_in, and nx_over_l"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ACCEPT"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "u_in changed to 0.03 while FTT remains 24000",
+        "id": "P05",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:steps_per_flow_through is inconsistent with L, u_in, and nx_over_l"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ACCEPT"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "nx_over_l changed to 3 while FTT remains 24000",
+        "id": "P06",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:steps_per_flow_through is inconsistent with L, u_in, and nx_over_l"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ACCEPT"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "huge finite geometry with FTT=1",
+        "id": "P07",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:steps_per_flow_through is inconsistent with L, u_in, and nx_over_l"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ACCEPT"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "huge integer FTT causes float overflow",
+        "id": "P08",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:steps_per_flow_through is inconsistent with L, u_in, and nx_over_l"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": false,
+          "defect": true,
+          "exception": "OverflowError",
+          "result": "EXCEPTION:OverflowError"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "huge warm-up flow count causes ceil overflow",
+        "id": "P09",
+        "kind": "plan",
+        "reference": {
+          "accepted": false,
+          "result": "REJECT:warmup steps are inconsistent with flow-through counts"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": false,
+          "defect": true,
+          "exception": "OverflowError",
+          "result": "EXCEPTION:OverflowError"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "empty budget object",
+        "id": "S01",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "budget is a list",
+        "id": "S02",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "negative wall_h",
+        "id": "S03",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "NaN wall_h",
+        "id": "S04",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "boolean wall_h",
+        "id": "S05",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "string wall_h",
+        "id": "S06",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "zero wall_h",
+        "id": "S07",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "negative node_hours",
+        "id": "S08",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "zero budget steps",
+        "id": "S09",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "NaN s_per_step",
+        "id": "S10",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "negative wall_s",
+        "id": "S11",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "NaN Mach value",
+        "id": "S12",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "infinite Mach value",
+        "id": "S13",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "boolean Mach value",
+        "id": "S14",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "string Mach value",
+        "id": "S15",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "lattice value is an object",
+        "id": "S16",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "empty collision string",
+        "id": "S17",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "wall-treatment value is a list",
+        "id": "S18",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "NaN GEMM value",
+        "id": "S19",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "coverage L differs from row L",
+        "id": "S20",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "row Re differs from coverage Re",
+        "id": "S21",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "row L differs from coverage L",
+        "id": "S22",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "boolean row L",
+        "id": "S23",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "NaN row Re",
+        "id": "S24",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "defect": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "unhashable budget grade",
+        "id": "S25",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": false,
+          "defect": true,
+          "exception": "TypeError",
+          "result": "EXCEPTION:TypeError"
+        },
+        "target_defect": true
+      },
+      {
+        "description": "coverage is a list",
+        "id": "S26",
+        "kind": "selection",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": false,
+          "defect": true,
+          "exception": "AttributeError",
+          "result": "EXCEPTION:AttributeError"
+        },
+        "target_defect": true
+      }
+    ]
+  },
+  "reviewed_commit": "3ea686e9c9952999ab5340d4e6748b35c1973086",
+  "schema": "suboff-x125-strict-reference-adversarial-audit/v1",
+  "scope": [
+    "Read-only reproduction of five X119 evidence rows and four budget rows",
+    "Thirty-five predeclared strict-plan and strict-selection counterexamples",
+    "Seven legal controls spanning two resolutions, longer sampling, string coverage, and null optional costs",
+    "Independent Decimal physical-FTT and explicit type/schema reference"
+  ],
+  "source_sha256": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "docs/suboff_accuracy/X119_confirm_budget.json": "7ac2f45dd460a1d030ccc2d82f1424a953f2457f6ffc877e3a5040b996dd8041",
+    "docs/suboff_accuracy/X125_confirm_budget_audit.json": "eef1078e1fcb6a0fef806d86d2bed25a93ab12808656c18ffa6e6c41baf6dca8",
+    "docs/suboff_accuracy/X125_confirm_budget_audit.md": "0de93908bf711bd2a91107fe77e27474afa27ef993c05753ec50621f1b43aff9",
+    "docs/suboff_accuracy/X125_verification.json": "305131dd44c4e553f52507972c1b8f1f59869c72c4cfd092f9270387eeec3ae3",
+    "tools/suboff_accuracy/x119_confirm_budget.py": "1dfbac0ca7c50071fd6ab02fe86e81118f7dae8960ae9b8ff6c1359711379fbe",
+    "tools/suboff_accuracy/x125_confirm_budget_audit.py": "f76881862f02ae06bec2e29b304fa781887936db311ccba320bbbffa351a1eda",
+    "tools/suboff_accuracy/x125_test_confirm_budget_audit.py": "f5c4d1f43b58d578629539abf683d26450ce1ee4112902d3858d065afacde9cb"
+  },
+  "strict_reference_pass": true,
+  "target": "X125",
+  "target_gate_pass": false,
+  "target_last_commit": "3ea686e9c9952999ab5340d4e6748b35c1973086",
+  "tool": "X134"
+}
