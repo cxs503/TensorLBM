@@ -1,0 +1,28 @@
+{
+  "accepted_count": 4,
+  "control_count": 4,
+  "controls": {
+    "canonical": {
+      "errors": [],
+      "gate_pass": true,
+      "valid": true
+    },
+    "key_order": {
+      "errors": [],
+      "gate_pass": true,
+      "valid": true
+    },
+    "row_order": {
+      "errors": [],
+      "gate_pass": true,
+      "valid": true
+    },
+    "whitespace": {
+      "errors": [],
+      "gate_pass": true,
+      "valid": true
+    }
+  },
+  "mode": "legal-controls",
+  "schema": "theme-adapp-1230-1116-38-roll-benchmark-audit/v1"
+}

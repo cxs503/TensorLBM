@@ -1,0 +1,6 @@
+python3 tools/theme_adapp_1230_1116_38_roll_bench_audit.py --results docs/theme-adapp-1230-0850-71/theme_adapp_1230_0850_71_results.json --check --json-out docs/theme-adapp-1230-1116-38/canonical_audit.json
+python3 tools/theme_adapp_1230_1116_38_roll_bench_audit.py --results docs/theme-adapp-1230-0850-71/theme_adapp_1230_0850_71_results.json --mutation-suite --json-out docs/theme-adapp-1230-1116-38/mutation_audit.json
+python3 tools/theme_adapp_1230_1116_38_roll_bench_audit.py --results docs/theme-adapp-1230-1116-38/representative_mutation.json --check --json-out docs/theme-adapp-1230-1116-38/representative_mutation_audit.json
+python3 -m pytest -q tests/test_theme_adapp_1230_1116_38_roll_bench_audit.py
+python3 -m pytest -q tests/test_theme_adapp_1230_0850_71_roll_step.py
+python3 -m ruff check tools/theme_adapp_1230_1116_38_roll_bench_audit.py tests/test_theme_adapp_1230_1116_38_roll_bench_audit.py

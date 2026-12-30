@@ -1,0 +1,1 @@
+{"all_legacy_accepted": true, "all_strict_rejected": true, "legacy_report_accepted_count": 12, "mutation_count": 12, "strict_rejected_count": 12}

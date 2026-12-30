@@ -1,0 +1,1 @@
+{"error_count": 1, "first_error": "$.rows[0].total_reduction: derived value mismatch: stored=0.99, recomputed=0.3371680936425041, relative_difference=1.936e+00", "gate_pass": true, "max_relative_difference": 1.9362208900160254, "valid": false}
