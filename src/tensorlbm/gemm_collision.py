@@ -350,35 +350,21 @@ def collide_mrt_gemm(
     m = _matmul(M, f_flat)
     m_eq = _matmul(M, feq_flat)
 
-    # Relaxation rates.  ``torch.as_tensor`` keeps 0-dim tensor rates (e.g. ``s_nu``
-    # from a graph-connected ``tau``) on the autograd graph; ``torch.tensor`` on a
-    # list would materialise them as plain numbers and silently zero the gradient.
-    def _rate(x):
-        return torch.as_tensor(x, dtype=f.dtype, device=device)
+    # Keep the rate vector graph-connected and, critically, in the same moment
+    # order as the eager kernel: shear moments 9-13 use s_nu, third-order
+    # moments 14-15 use s_pi, and 16-18 use one.  Duplicating that ordering here
+    # previously put s_pi on 9-10 and s_nu on 14-18, silently changing both the
+    # forward collision and its derivatives whenever s_nu != s_pi.
+    from .solver3d import _mrt3d_s_vec
 
-    s_nu = 1.0 / tau
-    s_vec = torch.stack(
-        [
-            _rate(0.0),
-            _rate(s_e),
-            _rate(s_eps),
-            _rate(0.0),
-            _rate(s_q),
-            _rate(0.0),
-            _rate(s_q),
-            _rate(0.0),
-            _rate(s_q),
-            _rate(s_pi),
-            _rate(s_pi),
-            _rate(1.0),
-            _rate(1.0),
-            _rate(1.0),
-            _rate(s_nu),
-            _rate(s_nu),
-            _rate(s_nu),
-            _rate(s_nu),
-            _rate(s_nu),
-        ]
+    s_vec = _mrt3d_s_vec(
+        s_e,
+        s_eps,
+        s_q,
+        s_pi,
+        1.0 / tau,
+        dtype=f.dtype,
+        device=f.device,
     )
 
     # Relax
