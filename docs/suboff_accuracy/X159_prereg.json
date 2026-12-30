@@ -1,0 +1,16 @@
+{
+  "lane": "X159",
+  "kind": "audit",
+  "target": "X153 strict analytic-basis evidence gate and committed evidence reproducibility",
+  "hypothesis": "X153 的严格案例门仍接受检查集删改、非比例检查语义伪造、派生摘要伪造与原始步数类型 coercion；其新鲜证据检查使用 Python 宽松相等，接受 true→1 和 int→float；已提交 X153 工件还因 prereg 哈希失配而无法 --check。全字段严格门可拒绝这些变异并保留合法元数据控件。",
+  "predicted_sign": "X153 strict_validate_case 对预声明案例变异假接受；X153 check_evidence 对新鲜工件类型变异假接受；X153 已提交工件 --check 失败；X159 严格门全部拒绝。",
+  "predicted_magnitude": "14/14 预声明案例变异被 X153 假接受；2/2 新鲜证据类型 coercion 被 X153 check_evidence 假接受；已提交工件 prereg SHA-256 当前 01fd0caa206d91c31cb395e1e207e1c1e2c61bd98374c52e7ccfc9a63d57a630 与归档 08cbb73ba61afb68a560a871f3f8b75820a89bda9b3ed400e5c96cd0b2d48bcc 失配，--check rc=1；X159 拒绝 14/14 案例变异与 2/2 证据类型变异，接受 4/4 合法控件。",
+  "distinguishing_experiment": "从 X48 源案例和 X152 目标案例独立构造 X153 合法修复基；逐项改变检查集、检查语义、派生摘要和原始步数类型，分别调用 X153 与 X159；对刚生成的 X153 证据做 true→1/int→float 并比较两个证据门；最后调用 X153 默认 --check 核对归档 prereg 哈希。",
+  "falsification_condition": "若 X153 对任一预声明案例变异正确拒绝、对任一新鲜证据类型 coercion 正确拒绝、默认 --check rc=0，或 X159 拒绝任一合法控件，则本假设证伪。",
+  "planned_runs": [
+    "x159_static_audit_v1 (0 solver steps, deterministic)",
+    "x159_mutation_audit_v1 (14 predeclared case mutations + 4 legal controls + 2 evidence type mutations)",
+    "pytest tools/suboff_accuracy/x159_test_x153_strict_gate_audit.py"
+  ],
+  "created_at": "2026-12-30T07:35:56.603475+00:00"
+}
