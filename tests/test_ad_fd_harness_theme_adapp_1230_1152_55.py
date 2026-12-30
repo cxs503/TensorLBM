@@ -2,11 +2,12 @@
 
 Predeclared acceptance (see ``examples/theme-adapp-1230-1152-55_ad_fd_harness.py``):
 
-* state gradient ``grad_f`` (all components, centred FD): max relative error
-  <= 1e-6 (FP64, h=1e-6) and <= 1e-3 (FP32, h=1e-3);
-* scalar ``tau`` gradient: mixed criterion ``|AD - FD| <= atol + rtol*|FD|`` with
-  ``atol = 10*eps/h`` (FD rounding floor x10, first principles) and
-  ``rtol = 1e-6`` (FP64) / ``1e-3`` (FP32);
+* state gradient ``grad_f`` (all components) against the FP64 centred-FD
+  reference: max relative error <= 1e-6 (FP64) and <= 1e-3 (FP32);
+* scalar ``tau`` gradient: FP64 step-halved/Richardson reference with mixed
+  criterion ``|AD - FD64| <= atol + rtol*|FD64|``; ``atol`` combines the
+  measured FP64 loss roundoff and AD arithmetic floor, while ``rtol`` is
+  ``1e-6`` (FP64) / ``1e-3`` (FP32);
 * every path must keep ``tau`` graph-connected (no inert entries) — regression
   guard for the ``collide_mrt_gemm`` rate-vector materialisation defect.
 

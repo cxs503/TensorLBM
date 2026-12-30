@@ -1,0 +1,73 @@
+{
+  "schema": "hypothesis-register/v1",
+  "task_key": "theme-adapp-1230-1453-37",
+  "observation": "The legacy collision AD/FD harness reported all_gated_pass=true while its FP32 tau mixed bound could accept a 50% gradient corruption on all five paths, and run_all bypassed inert tau entries for four paths.",
+  "facts": [
+    "On the fixed 3x3x3 state, the legacy bound accepted a 50% tau-gradient corruption on 5/5 FP32 paths.",
+    "The legacy maximum accepted relative error ranged from 0.5415405405405406 to 1.2510000762939502.",
+    "FP32 centred/Richardson FD differed from the FP64 Richardson tau reference by up to 1.0490001709485801 in relative terms.",
+    "FP32 AD differed from the FP64 Richardson tau reference by at most 0.00013047446789944583 in relative terms.",
+    "A synthetic inert-tau case made the legacy run_all aggregate return true."
+  ],
+  "assumptions": [
+    "The same FP32 state values cast to FP64 define the intended discrete objective for the independent reference.",
+    "The five collision paths are expected to keep tau graph-connected."
+  ],
+  "unknowns": [
+    "Whether other AD paths outside these five collision operators exhibit the same FP32 FD noise pattern.",
+    "Whether full SUBOFF rollouts show identical error envelopes; this task does not claim that scope."
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "mechanism": "The legacy absolute floor 10*eps/h was not tied to the loss scale, so it dominated small tau gradients.",
+      "supporting_evidence": "The old bound was independent of the evaluated loss values and accepted 50% corruption on 5/5 paths.",
+      "disconfirming_evidence": "A loss-scaled FP32 roundoff estimate is also about 1e-3 on this state, so loss scaling alone does not remove the false accept.",
+      "prediction": "If H1 were the whole cause, a loss-scaled FP32 bound would tightly reject the corruption.",
+      "test": "Recompute FP32 loss values and compare loss-scaled roundoff with the old bound.",
+      "cost": "Five scalar loss evaluations per path; container micro-scale.",
+      "status": "partially_confirmed"
+    },
+    {
+      "id": "H2",
+      "mechanism": "FP32 subtraction in centred finite differences is the dominant error source for tau gradients of order 1e-3.",
+      "supporting_evidence": "FP32 FD/FD64 relative discrepancy reached 1.0490001709485801 while FP32 AD/FD64 stayed below 0.00013047446789944583.",
+      "disconfirming_evidence": "None observed in the declared scope.",
+      "prediction": "Step halving/Richardson in FP64 will stabilize the reference, and AD32 will agree with it under a tight mixed gate.",
+      "test": "Compare AD32, FD32 and FD64-Richardson on identical state values.",
+      "cost": "One FP64 full state sweep plus scalar tau evaluations per path; container micro-scale.",
+      "status": "confirmed"
+    },
+    {
+      "id": "H3",
+      "mechanism": "run_all treated tau_gated=false as a pass, so an inert AD gradient could be hidden from the aggregate.",
+      "supporting_evidence": "Monkeypatching run_case to return inert entries produced all_gated_pass=true in the legacy aggregate.",
+      "disconfirming_evidence": "None; the bypass was directly reproduced.",
+      "prediction": "A fail-closed aggregate will return false for the same synthetic inert entries.",
+      "test": "Inject inert tau entries and evaluate run_all.",
+      "cost": "No solver calls; pure control-flow test.",
+      "status": "confirmed"
+    },
+    {
+      "id": "H4",
+      "mechanism": "A single global max-relative normalization can hide localized gradient errors behind one large reference component.",
+      "supporting_evidence": "A constructed tensor with reference [1e6,1,1] and a 1e-4 error in the second component has global max-relative error below 1e-9.",
+      "disconfirming_evidence": "No canonical case showed a localized failure, but the metric itself permits one.",
+      "prediction": "A per-component scaled metric will reject the constructed localized error.",
+      "test": "Compare max_rel with max_scaled_error on the constructed tensor.",
+      "cost": "One tensor operation.",
+      "status": "confirmed_as_metric_risk"
+    }
+  ],
+  "provisional_ranking": [
+    {"id": "H2", "rank": 1, "rationale": "Directly measured FP32 FD noise explains the large false-accept envelope."},
+    {"id": "H3", "rank": 2, "rationale": "Independent control-flow bypass reproduced with a deterministic synthetic case."},
+    {"id": "H4", "rank": 3, "rationale": "Constructed counterexample confirms a metric risk, though no canonical localized failure was observed."},
+    {"id": "H1", "rank": 4, "rationale": "Contributes to the loose bound but is insufficient as a standalone explanation."}
+  ],
+  "next_observation": "Run the same FP64-reference comparison on a small multi-step SUBOFF rollout in a separate verification task; do not extrapolate this collision-level result to full C_T accuracy.",
+  "update_history": [
+    {"ts": "2026-12-30T14:57:13Z", "update": "Initial register created before code changes; H1-H3 proposed from source inspection."},
+    {"ts": "2026-12-30T15:20:00Z", "update": "H2 and H3 confirmed by raw loss recomputation and inert aggregate injection; H1 downgraded to partial; H4 added from metric counterexample."}
+  ]
+}
