@@ -1,0 +1,30 @@
+{
+  "lane": "X221",
+  "kind": "audit",
+  "target": "X217 tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py fractional-FTT stationarity gate",
+  "hypothesis": "X217 的绝对 1e-15 尺度守卫会使 3 类分块非定常波形在 4 个低尺度下共 12/12 被假接受；其绝对 1e-12 FTT 边界 epsilon 会使 4 个仅含 7 个完整 FTT 的近整数案例被假接受为 8 块。先按正最大值归一化并用 Fraction.from_float 精确核对块数/边界的 X221 门将 16/16 拒绝，同时接受 canonical 与 6/6 合法控件。",
+  "predicted_sign": "X217 false_accept_count=16; exact_reference_rejection_count=16; X221 rejection_count=16; legal_control_accept_count=6",
+  "predicted_magnitude": {
+    "n_scale_mutations": 12,
+    "x217_scale_false_accepts": 12,
+    "exact_scale_rejections": 12,
+    "n_boundary_mutations": 4,
+    "x217_boundary_false_accepts": 4,
+    "exact_boundary_rejections": 4,
+    "x221_rejections": 16,
+    "n_legal_controls": 6,
+    "legal_controls_accepted": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "distinguishing_experiment": "固定分数 FTT=7.5/9.5，按 X217 的离散块边界构造 12/8/16 块零半窗差、零趋势但高 CI95 的波形，仅改变正尺度；边界臂固定 n_sample=80、FTT=10+delta（delta=1e-14/5e-14/1e-13/1.2e-13），比较 X217 与精确有理块计数。合法控件覆盖整数/分数 FTT、正常/低尺度、float32、非连续视图与更严 min_blocks。",
+  "falsification_condition": "若 X217 假接受少于 16/16、精确参考未拒绝 16/16、X221 未拒绝 16/16，或 canonical/6 个合法控件任一判定改变，则假设证伪并如实报告。",
+  "planned_runs": [
+    "container static mutation campaign",
+    "targeted pytest",
+    "X221 --write/--check",
+    "strict site scans"
+  ],
+  "created_at": "2026-12-30T17:44:10.209356+00:00"
+}
