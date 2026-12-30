@@ -1,0 +1,107 @@
+{
+  "lane": "X171",
+  "target": "X144 X52 reference repair proposal",
+  "kind": "adversarial_audit",
+  "scope": "static AST plus isolated constructor execution; no solver steps",
+  "x144_patch": {
+    "compiles": true,
+    "repaired_ct_reference_binding_count": 0,
+    "execution_error": {
+      "type": "NameError",
+      "message": "name 'repaired_ct_reference' is not defined"
+    },
+    "string_only_test_would_pass": true,
+    "diff": "--- a/benchmarks/LBM-SUBOFF-BENCH/solver_run.py\n+++ b/benchmarks/LBM-SUBOFF-BENCH/solver_run.py\n@@ -180,6 +180,15 @@\n         hull_length=float(grid[\"hull_length_lu\"]),\n         hull_type=case[\"hull_configuration\"][\"solver_hull_type\"],\n         mesh_source=case[\"hull_configuration\"][\"solver_mesh_source\"],\n+        # X144/X52 repair: per-anchor Table 14 reference (zero hand-copy);\n+        # the dataclass default 0.003667 is the AFF-8 full-configuration anchor.\n+        ct_reference=repaired_ct_reference(\n+            case[\"hull_configuration\"][\"solver_hull_type\"],\n+            float(\n+                next(a for a in case[\"anchors\"] if a[\"id\"] == args.anchor)[\"speed_kn\"]\n+            ),\n+            refs,\n+        ),\n         reynolds=re_anchor,\n         resolved_reynolds=resolved_re,\n         lattice_speed=float(cfg_case[\"lattice_speed\"]),\n"
+  },
+  "artifacts": [
+    {
+      "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "run_id": "S0-A1-G0",
+      "ct_reference": 0.003667,
+      "Ct_cv": 0.11180782894106057,
+      "reference_error_pct": 2949.0272413706184
+    },
+    {
+      "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "run_id": "S0-A1",
+      "ct_reference": 0.003667,
+      "Ct_cv": 0.07815020425913304,
+      "reference_error_pct": 2031.1754638432787
+    },
+    {
+      "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "run_id": "S0-A3",
+      "ct_reference": 0.003667,
+      "Ct_cv": 0.07492496150260548,
+      "reference_error_pct": 1943.2222934989222
+    },
+    {
+      "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "run_id": "S0-A5",
+      "ct_reference": 0.003667,
+      "Ct_cv": 0.035875263147258175,
+      "reference_error_pct": 2506.030465213586
+    }
+  ],
+  "anchors": [
+    {
+      "anchor": "A1",
+      "run_id": "S0-A1",
+      "patched_ct_reference": 0.0031420662705313055,
+      "independent_ct_reference": 0.0031420662705313055,
+      "benchmark_CT_ref_S0": 0.0031420662705313055,
+      "rel_diff_vs_benchmark": 0.0,
+      "rel_diff_vs_independent": 0.0
+    },
+    {
+      "anchor": "A3",
+      "run_id": "S0-A3",
+      "patched_ct_reference": 0.002991973287928694,
+      "independent_ct_reference": 0.002991973287928694,
+      "benchmark_CT_ref_S0": 0.002991973287928694,
+      "rel_diff_vs_benchmark": 0.0,
+      "rel_diff_vs_independent": 0.0
+    },
+    {
+      "anchor": "A5",
+      "run_id": "S0-A5",
+      "patched_ct_reference": 0.002839277854784622,
+      "independent_ct_reference": 0.002839277854784622,
+      "benchmark_CT_ref_S0": 0.002839277854784622,
+      "rel_diff_vs_benchmark": 0.0,
+      "rel_diff_vs_independent": 0.0
+    }
+  ],
+  "aff8_default_ct_reference": 0.003667,
+  "a1_default_reference_bias_pct": 16.706640925811268,
+  "one_line_repair": {
+    "diff": "--- a/benchmarks/LBM-SUBOFF-BENCH/solver_run.py\n+++ b/benchmarks/LBM-SUBOFF-BENCH/solver_run.py\n@@ -180,6 +180,7 @@\n         hull_length=float(grid[\"hull_length_lu\"]),\n         hull_type=case[\"hull_configuration\"][\"solver_hull_type\"],\n         mesh_source=case[\"hull_configuration\"][\"solver_mesh_source\"],\n+        ct_reference=rt_n / (0.5 * rho * v_ms * v_ms * wsa),\n         reynolds=re_anchor,\n         resolved_reynolds=resolved_re,\n         lattice_speed=float(cfg_case[\"lattice_speed\"]),\n",
+    "added_lines": [
+      "+        ct_reference=rt_n / (0.5 * rho * v_ms * v_ms * wsa),"
+    ],
+    "uses_existing_driver_bindings": [
+      "v_ms",
+      "rt_n",
+      "rho",
+      "wsa"
+    ]
+  },
+  "checks": {
+    "x144_patch_compiles": true,
+    "x144_patch_raises_nameerror": true,
+    "x144_symbol_binding_count_zero": true,
+    "x144_string_test_blind_spot": true,
+    "four_artifacts_carry_aff8_default": true,
+    "one_line_patch_compiles": true,
+    "one_line_patch_executes_three_anchors": true,
+    "one_line_patch_matches_benchmark_1e_12": true,
+    "one_line_patch_matches_independent_1e_12": true,
+    "one_line_patch_is_one_inserted_line": true
+  },
+  "stationarity": "not_applicable_no_solver_C_T",
+  "limitations": [
+    "The constructor is executed in isolation with a capture config, not the full solver.",
+    "No physical C_T accuracy or stationarity claim is made.",
+    "The corrected patch is a proposal; existing benchmark files are not modified."
+  ]
+}
