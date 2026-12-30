@@ -21,7 +21,7 @@ from tensorlbm.static_block_amr import (
 )
 
 
-def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native"):
+def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native", *, progress=None):
     if collision_policy not in ("native", "fp64_nearest", "four_moment"):
         raise ValueError("unknown collision policy")
     if collision_policy != "native" and dtype != torch.float32:
@@ -56,6 +56,8 @@ def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native"):
             row["collision_momentum_change"]=[v-u for v,u in zip(collision.momentum,previous.momentum)]
             row["stream_momentum_change"]=[v-u for v,u in zip(snapshot.momentum,collision.momentum)]
             history.append(row)
+            if progress is not None:
+                progress(row)
             previous=snapshot
         return {"depth":0,"steps":steps,"dtype":str(dtype),"collision_policy":collision_policy,"initial":asdict(initial),
                 "history":history,"max_abs_mass_drift":max(abs(s["mass_drift"]) for s in history),
@@ -78,14 +80,22 @@ def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native"):
         post=collision_step(f,tau)
         return AMRAdvanceResult(stream3d(post),post)
     for step in range(1,steps+1):
+        checks=[]
         for i,entry in enumerate(amr.step(advance)):
-            ledger.record_from_reflux_ledger(i,step,entry)
+            check=ledger.record_from_reflux_ledger(i,step,entry)
+            samples=entry.accuracy_samples
+            checks.append({**check.to_dict(), "sample_count":len(samples),
+                           "candidate_passed_count":sum(s.candidate_passed for s in samples),
+                           "limited_sample_count":sum(s.limited_directions > 0 for s in samples)})
         snapshot=measure_composite_inventory(amr.level_populations,configs)
         row=asdict(snapshot)
         row["step"]=step
         row["mass_drift"]=snapshot.mass-initial.mass
         row["momentum_drift"]=[v-u for v,u in zip(snapshot.momentum,initial.momentum)]
+        row["interface_checks"]=checks
         history.append(row)
+        if progress is not None:
+            progress(row)
         if not snapshot.finite:
             raise FloatingPointError("nonfinite owned state")
     return {"depth":depth,"steps":steps,"dtype":str(dtype),"collision_policy":collision_policy,"rounding":rounding,
@@ -93,7 +103,8 @@ def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native"):
             "max_abs_mass_drift":max(abs(s["mass_drift"]) for s in history),
             "max_abs_momentum_drift":max(abs(v) for s in history for v in s["momentum_drift"]),
             "legacy_gate":ledger.all_passed(),"legacy_max_relative_error":ledger.max_relative_error(),
-            "diagnostic":ledger.accuracy_diagnostic(),"seconds":time.perf_counter()-started,
+            "diagnostic":ledger.accuracy_diagnostic(),"interface_checks_per_level":ledger.counts(),
+            "seconds":time.perf_counter()-started,
             "allocated_cells":amr.total_allocated_cells,
             "uniform_finest_equivalent_cells":amr.uniform_finest_equivalent_cells,
             "tau_chain":[configs[0].tau_coarse,*(c.tau_fine for c in configs)]}
@@ -108,11 +119,20 @@ def main():
     p.add_argument("--collision-policy",choices=("native","fp64_nearest","four_moment"),default="native")
     p.add_argument("--cap",type=float,default=.2)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--progress-jsonl",type=Path,help="append each completed root step immediately")
     a=p.parse_args()
     if not 0 <= a.depth <= 8 or a.steps<1:
         p.error("depth must be 0..8 and steps positive")
     torch.set_num_threads(2)
-    result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap,a.collision_policy)
+    if a.progress_jsonl is None:
+        result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap,a.collision_policy)
+    else:
+        with a.progress_jsonl.open("w") as trace:
+            def emit(row):
+                trace.write(json.dumps(row,allow_nan=False)+"\n")
+                trace.flush()
+                print(f"completed root step {row['step']}/{a.steps}",flush=True)
+            result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap,a.collision_policy,progress=emit)
     a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
 
 
