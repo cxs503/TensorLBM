@@ -1,0 +1,54 @@
+{
+  "created_at": "2026-12-30T14:19:27.485438+00:00",
+  "ledger_error": null,
+  "ledger_ok": true,
+  "mission_id": 36789,
+  "readback": {
+    "ledger_error": null,
+    "ledger_ok": true,
+    "ok": true,
+    "readback": {
+      "checked_fields": [
+        "markdown",
+        "figures",
+        "mission_id"
+      ],
+      "checks": [
+        {
+          "code": "",
+          "detail": "",
+          "expected_digest": "2672a064b657b6a86a2459992f8bc4c6f9a5a0d165bf697524c3465cc0656033",
+          "field": "markdown",
+          "observed_digest": "2672a064b657b6a86a2459992f8bc4c6f9a5a0d165bf697524c3465cc0656033",
+          "ok": true
+        },
+        {
+          "code": "",
+          "detail": "",
+          "expected_digest": "429f84c3ac9c2caebedfa4b32b84185000eab94f31e091494afb5a3ca2e0e963",
+          "field": "figures",
+          "observed_digest": "429f84c3ac9c2caebedfa4b32b84185000eab94f31e091494afb5a3ca2e0e963",
+          "ok": true
+        },
+        {
+          "code": "",
+          "detail": "",
+          "expected_digest": "cfcbe9e03cbf66c22163f0cef92d9b9ab2f415bedcae6d9e516509e5c78e0763",
+          "field": "mission_id",
+          "observed_digest": "cfcbe9e03cbf66c22163f0cef92d9b9ab2f415bedcae6d9e516509e5c78e0763",
+          "ok": true
+        }
+      ],
+      "codes": [],
+      "ok": true,
+      "record_missing": false
+    },
+    "report_id": 40343,
+    "submission_id": "155fac3ddabe488cb5e7a447cf58fbf0"
+  },
+  "report_id": 40343,
+  "scenario_key": "suboff",
+  "status": "published",
+  "title": "DONE — X197 finds 12/12 X195 claim-binding false accepts; strict gate rejects 12/12",
+  "verified_at": "2026-12-30T14:20:02.757865+00:00"
+}

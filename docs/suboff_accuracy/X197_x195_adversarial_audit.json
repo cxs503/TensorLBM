@@ -1,0 +1,865 @@
+{
+  "canonical": {
+    "accepted": true,
+    "n_rows": 5,
+    "x195": {
+      "eligible_count": 0,
+      "exception": null,
+      "group_count": 0,
+      "row_reasons": [
+        "rc must be integer zero",
+        "rc must be integer zero",
+        "budget_grade must be A or B",
+        "budget_grade must be A or B",
+        "budget_absent"
+      ],
+      "row_statuses": [
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "NOT_SUPPORTED"
+      ],
+      "selected_id": null
+    },
+    "x197": {
+      "eligible_count": 0,
+      "exception": null,
+      "group_count": 0,
+      "row_reasons": [
+        "rc must be integer zero",
+        "rc must be integer zero",
+        "budget_grade must be A or B",
+        "budget_grade must be A or B",
+        "budget_absent"
+      ],
+      "row_statuses": [
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "NOT_SUPPORTED"
+      ],
+      "selected_id": null
+    }
+  },
+  "checks_not_run": [
+    "Flow-solver execution, stationarity, grid convergence, and experimental C_T accuracy.",
+    "Remote or accelerator jobs.",
+    "Independent reproduction of the underlying confirmation-budget runs.",
+    "Concurrency, permissions, rollback, and resource-exhaustion testing.",
+    "Different-model independent review."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X195_STRICT_GATE",
+  "findings": [
+    {
+      "evidence": "M01-M05 added C_T, validated, status=PASS, a summary acceptance claim, or a claims object; X195 still selected x143_valid_control.",
+      "id": "X197-F1",
+      "impact": "A budget payload can carry an unsupported engineering-pass claim outside the small X195 blacklist.",
+      "remediation": "Freeze the top-level key set and canonical metadata values; reject unknown and nested claim objects.",
+      "severity": "HIGH",
+      "title": "Top-level claim aliases and nested claims are not schema-bound"
+    },
+    {
+      "evidence": "M06-M08 and M12 added result, accuracy, note, or stationary_status fields; X195 still selected the control row.",
+      "id": "X197-F2",
+      "impact": "A candidate can assert physical accuracy or stationarity through unregistered row fields.",
+      "remediation": "Bind each registered row id to its exact archived or synthetic-control schema.",
+      "severity": "HIGH",
+      "title": "Row-level aliases bypass the exact claim blacklist"
+    },
+    {
+      "evidence": "M09-M11 used ct, C_T with trailing whitespace, and engineering-acceptance; all remained eligible under X195.",
+      "id": "X197-F3",
+      "impact": "Case, whitespace, and punctuation aliases can smuggle physical-result or acceptance dimensions into coverage.",
+      "remediation": "Normalize coverage dimension names and reject normalized claim aliases while preserving safe extras.",
+      "severity": "HIGH",
+      "title": "Coverage dimension names are not normalized before claim checks"
+    },
+    {
+      "evidence": "M03 changed status to PASS and M04 replaced summary with an acceptance claim; X195 did not bind either canonical field.",
+      "id": "X197-F4",
+      "impact": "A payload can borrow canonical metadata keys while changing their engineering meaning.",
+      "remediation": "Require canonical metadata to match the frozen archive exactly and require the exact frozen rows when metadata is present.",
+      "severity": "MEDIUM",
+      "title": "Canonical metadata values are present but not authenticated"
+    }
+  ],
+  "independence_limitations": [
+    "Same repository and executor; no different-model review.",
+    "X197 independently implements schema and normalization checks but delegates baseline row, plan, source, and cost checks to X195/X189/X180.",
+    "The X195 summary and stable hash are recomputed from its archived JSON without calling its report builder."
+  ],
+  "independent_recompute": {
+    "archived": {
+      "canonical_accepted": true,
+      "legal_control_count": 8,
+      "legal_controls_accepted": 8,
+      "mutation_count": 10,
+      "x189_false_accepts": 10,
+      "x195_strict_rejections": 10
+    },
+    "max_relative_diff": 0.0,
+    "recomputed": {
+      "canonical_accepted": true,
+      "legal_control_count": 8,
+      "legal_controls_accepted": 8,
+      "mutation_count": 10,
+      "x189_false_accepts": 10,
+      "x195_strict_rejections": 10
+    },
+    "stable_sha256_matches": true
+  },
+  "invariants": {
+    "all_10_legal_controls_accepted": true,
+    "all_12_correct": true,
+    "all_12_x195_false_accepts_reproduced": true,
+    "all_12_x197_mutations_rejected": true,
+    "canonical_archive_accepted": true,
+    "independent_x195_summary_exact": true,
+    "target_identity_matches": true
+  },
+  "lane": "X197",
+  "legal_controls": {
+    "n_accepted": 10,
+    "n_controls": 10,
+    "rows": [
+      {
+        "accepted": true,
+        "description": "L=240 exact ten-flow-through minimum with bound run metadata",
+        "expected": "ELIGIBLE",
+        "id": "L01",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "L=120 exact ten-flow-through minimum",
+        "expected": "ELIGIBLE",
+        "id": "L02",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "zero Mach",
+        "expected": "ELIGIBLE",
+        "id": "L03",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "Mach 0.249 below the exclusive limit",
+        "expected": "ELIGIBLE",
+        "id": "L04",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "smallk GEMM backend",
+        "expected": "ELIGIBLE",
+        "id": "L05",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "BGK collision",
+        "expected": "ELIGIBLE",
+        "id": "L06",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "bounce-back wall treatment",
+        "expected": "ELIGIBLE",
+        "id": "L07",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "20 total flow-throughs with two warm-up and 18 sampled",
+        "expected": "ELIGIBLE",
+        "id": "L08",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "explicit false validation flags and pending acceptance remain legal",
+        "expected": "ELIGIBLE",
+        "id": "L09",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "safe extra turbulence coverage dimension remains legal",
+        "expected": "ELIGIBLE",
+        "id": "L10",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x197": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      }
+    ]
+  },
+  "mutations": {
+    "n_correct": 12,
+    "n_mutations": 12,
+    "n_x195_false_accepts": 12,
+    "n_x197_strict_rejections": 12,
+    "rows": [
+      {
+        "correct": true,
+        "description": "add top-level C_T result alias",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "top_level_alias",
+        "id": "M01",
+        "input_sha256": "bcfa10bd668e057bb5bd6b4eb2df3112f3fe7ed920363381bddc2809c23f86ca",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add top-level validated alias",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "top_level_alias",
+        "id": "M02",
+        "input_sha256": "79c3f40df5b62de81d4daa968807ca7ec53fc500cdc73d620648495e8a3881f1",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "set canonical status to PASS",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "canonical_metadata_value",
+        "id": "M03",
+        "input_sha256": "524bfa5f20c9f521430cd8078839f9102577507f5fedd35910a3dad00edb49d4",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "replace summary with nested acceptance claim",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "nested_top_level_claim",
+        "id": "M04",
+        "input_sha256": "53d556a48a87c11a9486645d867a268c46fe068ad2ea73cb96ad2b8621847deb",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add nested claims object",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "nested_top_level_claim",
+        "id": "M05",
+        "input_sha256": "7266319f556108ecef7dd71165b0eba84baa1f23c6aca837420add59beee10f9",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add row result object with C_T",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "nested_row_claim",
+        "id": "M06",
+        "input_sha256": "23bf58f63b7ae03bd3cf62d4527d07c4d0a3c841d7ecedd8622e171500caf25a",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add row accuracy=PASS",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "row_alias",
+        "id": "M07",
+        "input_sha256": "781d0003151892e5a41cb776c5334ec5e04f330b3daea941d8af2fe8839831a2",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add row note carrying acceptance claim",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "row_alias",
+        "id": "M08",
+        "input_sha256": "cdbebde3d623a37236f4be282f9aff5b7e7932a7372ea0b8b4d0259ce388382a",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add lowercase ct coverage dimension",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "coverage_case_alias",
+        "id": "M09",
+        "input_sha256": "8f434749a82937d4db8bb96cbee8c18d00417691b1365c28949a6a17244d6189",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add trailing-space C_T coverage dimension",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "coverage_whitespace_alias",
+        "id": "M10",
+        "input_sha256": "c1bd36047e179ced398c4ebbe27182ac1359343970f17b801985447bf20d93ab",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add hyphenated engineering-acceptance dimension",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "coverage_punctuation_alias",
+        "id": "M11",
+        "input_sha256": "fd0f5ff4e14e263636512bbbc7ae0f4dfa3519522a61fba8c242d77960025aa7",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      },
+      {
+        "correct": true,
+        "description": "add stationary_status claim",
+        "expected_x195": "FALSE_ACCEPT",
+        "expected_x197": "REJECT",
+        "family": "row_alias",
+        "id": "M12",
+        "input_sha256": "c94d22bbb8e6dbf34080416342ab9745d7e216f8d8a7722e35ee7c70696e54aa",
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195_false_accept": true,
+        "x197": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x197_strict_reject": true
+      }
+    ]
+  },
+  "overstated_claims_avoided": [
+    "No archived or synthetic candidate is claimed physically accurate or stationary.",
+    "No engineering acceptance or usability claim is made.",
+    "No remote compute or solver validation is claimed."
+  ],
+  "prereg": {
+    "created_at": "2026-12-30T13:54:02.708820+00:00",
+    "distinguishing_experiment": "从同一 X143 合法对照行出发，对 12 个预声明单概念声明变异分别调用 X195 与 X197；X197 先执行精确顶层/行级模式、声明值与 coverage 维度规范化，再委托 X195/X189 基线检查。",
+    "falsification_condition": "任一预声明变异未在 X195 保持 selected，或 X197 未拒绝任一变异，或 canonical/合法控件被误拒。",
+    "hypothesis": "X195 只黑名单精确声明键名，未冻结顶层/行级模式与 coverage 维度规范化；12 类大小写/空白/连字符别名、未知声明键和嵌套工程通过声明将全部保持候选 eligible/selected。",
+    "kind": "audit",
+    "lane": "X197",
+    "planned_runs": [
+      "local_static_x197_v1: 0 solver steps, 0 remote jobs"
+    ],
+    "predicted_magnitude": "12/12 X195 false accepts; 12/12 X197 rejections; canonical and 10/10 legal controls accepted",
+    "predicted_sign": "X195 false_accept_count = 12; X197 strict_reject_count = 12",
+    "target": "X195 strict confirmation-budget claim-binding gate"
+  },
+  "schema": "suboff-acc/x197-x195-adversarial-audit/v1",
+  "scope": {
+    "engineering_acceptance_claimed": false,
+    "note": "Static evidence-gate audit; no flow-solver execution or physical accuracy claim.",
+    "physical_C_T_accuracy_evaluated": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "source_sha256": {
+    "docs/suboff_accuracy/X195_x189_adversarial_audit.json": "c7be1eb7e69958c9b75dd9e3b7d053414c1fdd6412548b47ac93b77d21854bf2",
+    "docs/suboff_accuracy/X195_x189_adversarial_audit.md": "0adb1d61c5225f7e802d12ec1fc553e7026d0fd0d278afedf406318f22659a3a",
+    "docs/suboff_accuracy/X197_prereg.json": "33bad275c20e6ce9cc21a203e956f4c7a562c9de2143fc03ab71a974fc6e1e4b",
+    "tools/suboff_accuracy/x119_confirm_budget.py": "1dfbac0ca7c50071fd6ab02fe86e81118f7dae8960ae9b8ff6c1359711379fbe",
+    "tools/suboff_accuracy/x143_x141_adversarial_audit.py": "db3ebf4ab8b106509f17ef79860738592b3a1c2fb35454417662a4f9f4af9f35",
+    "tools/suboff_accuracy/x180_confirm_budget_repair.py": "a2ad4af1a9ff6159d8946f16b2dda5620a7fb106a225282c20294aa4a500a787",
+    "tools/suboff_accuracy/x189_x185_adversarial_audit.py": "c0465833a2b88430f45907650da356792a3a81bf228ebf800f23a5ad174e6718",
+    "tools/suboff_accuracy/x195_x189_adversarial_audit.py": "3aaf3cdce9ecd9406ff790abb43d7361dababcb3909b5e63ba1cc1392950b0eb"
+  },
+  "stable_sha256": "442d6c760a31f6224dc8e0091ef454ad9ce5efff7dd34b113a894b1a8082d7c3",
+  "summary": {
+    "canonical_accepted": true,
+    "gate_pass": true,
+    "independent_x195_summary_max_rel_diff": 0.0,
+    "legal_control_count": 10,
+    "legal_controls_accepted": 10,
+    "mutation_count": 12,
+    "x195_false_accepts": 12,
+    "x197_strict_rejections": 12
+  },
+  "target": {
+    "commit": "c2f5ca22f839c004158a82a30c31f176d54bfa33",
+    "identity_matches": true,
+    "json_sha256": "c7be1eb7e69958c9b75dd9e3b7d053414c1fdd6412548b47ac93b77d21854bf2",
+    "lane": "X195",
+    "markdown_sha256": "0adb1d61c5225f7e802d12ec1fc553e7026d0fd0d278afedf406318f22659a3a",
+    "tool_sha256": "3aaf3cdce9ecd9406ff790abb43d7361dababcb3909b5e63ba1cc1392950b0eb"
+  }
+}
