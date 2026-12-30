@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "lane": "X225",
+  "report_id": 40479,
+  "title": "DONE — X225 finds 12/12 nonzero precision-loss false accepts in X220; strict gate rejects 12/12",
+  "markdown_sha256": "da3cc2cb289ca3ca7e32faeae0a36be6479942b219dadc52b27fa8b3539e70d7",
+  "figure_count": 1,
+  "payload_bytes": 51436,
+  "posted_at": "2026-12-30T18:08:37.048236+00:00",
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "title_matches": true,
+    "mission_matches": true,
+    "markdown_sha256_matches": true,
+    "figure_count_matches": true
+  },
+  "readback_status": "published"
+}

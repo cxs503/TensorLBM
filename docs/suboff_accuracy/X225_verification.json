@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "lane": "X225",
+  "commit": "64ba61692005baf627c3cd8f4e44f1df168d75fb",
+  "created_at": "2026-12-30T18:07:37.705707+00:00",
+  "summary": {
+    "n_mutations": 12,
+    "x220_false_accepts": 12,
+    "x225_mutation_rejections": 12,
+    "n_legal_controls": 10,
+    "x220_legal_control_accepts": 10,
+    "x225_legal_control_accepts": 10,
+    "n_exact_value_controls": 4,
+    "n_loader_negatives": 7,
+    "x220_loader_false_accepts": 0,
+    "x225_loader_rejections": 7,
+    "canonical_x220_accepted": true,
+    "canonical_x225_accepted": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "checks": [
+    {
+      "name": "normal_check",
+      "command": "python3 tools/suboff_accuracy/x225_x220_numeric_lexical_audit.py --check",
+      "rc": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "tail": [
+        "{\"canonical_x220_accepted\": true, \"canonical_x225_accepted\": true, \"gpu_jobs\": 0, \"n_exact_value_controls\": 4, \"n_legal_controls\": 10, \"n_loader_negatives\": 7, \"n_mutations\": 12, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x220_false_accepts\": 12, \"x220_legal_control_accepts\": 10, \"x220_loader_false_accepts\": 0, \"x225_legal_control_accepts\": 10, \"x225_loader_rejections\": 7, \"x225_mutation_rejections\": 12}"
+      ]
+    },
+    {
+      "name": "optimized_check",
+      "command": "python3 -O tools/suboff_accuracy/x225_x220_numeric_lexical_audit.py --check",
+      "rc": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "tail": [
+        "{\"canonical_x220_accepted\": true, \"canonical_x225_accepted\": true, \"gpu_jobs\": 0, \"n_exact_value_controls\": 4, \"n_legal_controls\": 10, \"n_loader_negatives\": 7, \"n_mutations\": 12, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x220_false_accepts\": 12, \"x220_legal_control_accepts\": 10, \"x220_loader_false_accepts\": 0, \"x225_legal_control_accepts\": 10, \"x225_loader_rejections\": 7, \"x225_mutation_rejections\": 12}"
+      ]
+    },
+    {
+      "name": "x225_pytest",
+      "command": "pytest -q tools/suboff_accuracy/x225_test_x220_numeric_lexical_audit.py",
+      "rc": 0,
+      "passed": 65,
+      "failed": null,
+      "skipped": null,
+      "tail": [
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "65 passed, 1 warning in 2.59s"
+      ]
+    },
+    {
+      "name": "combined_pytest",
+      "command": "pytest -q tools/suboff_accuracy/x220_test_x215_numeric_audit.py tools/suboff_accuracy/x225_test_x220_numeric_lexical_audit.py",
+      "rc": 0,
+      "passed": 131,
+      "failed": null,
+      "skipped": null,
+      "tail": [
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "131 passed, 1 warning in 3.07s"
+      ]
+    },
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/suboff_accuracy/x225_x220_numeric_lexical_audit.py tools/suboff_accuracy/x225_test_x220_numeric_lexical_audit.py",
+      "rc": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "tail": []
+    },
+    {
+      "name": "diff_check",
+      "command": "git diff --check",
+      "rc": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "tail": []
+    }
+  ],
+  "site_gate": {
+    "docs/suboff_accuracy/X225_prereg.json": [],
+    "docs/suboff_accuracy/X225_x220_numeric_lexical_audit.json": [],
+    "docs/suboff_accuracy/X225_x220_numeric_lexical_audit.md": [],
+    "tools/suboff_accuracy/x225_x220_numeric_lexical_audit.py": [],
+    "tools/suboff_accuracy/x225_test_x220_numeric_lexical_audit.py": []
+  },
+  "all_checks_rc_zero": true,
+  "all_scanned_files_clean": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "note": "X225 verification after code/evidence commit; verification file itself is scanned separately before delivery."
+}
