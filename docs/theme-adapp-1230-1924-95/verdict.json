@@ -1,0 +1,26 @@
+{
+  "engineering_validation": "NOT_RUN",
+  "independent_review": "pending",
+  "metrics": {
+    "cases": 6,
+    "max_nonzero_ad_fd_relative_error": 8.353275062251085e-07,
+    "max_zero_ad_fd_absolute_error": 0.0,
+    "min_wall_force_objective": 1.42805212170069e-10,
+    "nonzero_gradients": 16,
+    "pytest_failed": 0,
+    "pytest_passed": 16,
+    "pytest_skipped": 0,
+    "regression_pytest_failed": 0,
+    "regression_pytest_passed": 102,
+    "regression_pytest_skipped": 0,
+    "regression_pytest_warnings": 2,
+    "zero_gradients": 8
+  },
+  "notes": [
+    "Numerical PASS is not an engineering acceptance verdict.",
+    "No experimental C_T reference was used; reference qualification is recorded in case.json."
+  ],
+  "numerical_gate": "PASS",
+  "schema": "tensorlbm-theme-adapp-1230-1924-95-verdict-v1",
+  "status": "implementation-complete-pending-independent-verification"
+}

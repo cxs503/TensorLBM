@@ -1,0 +1,340 @@
+{
+  "config": {
+    "fd_relative_step": 1e-06,
+    "field_shape": [
+      2,
+      3,
+      4
+    ],
+    "floor_cases": [
+      "active_floor",
+      "inactive_floor"
+    ],
+    "laws": [
+      "log",
+      "reichardt",
+      "spalding"
+    ],
+    "near_wall_cells": 8,
+    "objective": "0.5 * ||f_forced - f_equilibrium||_2^2",
+    "parameters": [
+      "nu",
+      "nu_floor",
+      "kappa",
+      "b"
+    ]
+  },
+  "rows": [
+    {
+      "all_finite": true,
+      "all_gradients_within_limit": true,
+      "floor_case": "active_floor",
+      "gradient_ranking": [
+        "nu_floor",
+        "kappa",
+        "b",
+        "nu"
+      ],
+      "gradients": {
+        "b": {
+          "absolute_error": 3.685105416441211e-18,
+          "ad": -4.186661245127393e-11,
+          "expected_zero": false,
+          "fd": -4.1866616136379347e-11,
+          "relative_error": 8.802014006666031e-08,
+          "within_limit": true
+        },
+        "kappa": {
+          "absolute_error": 1.381414575157603e-16,
+          "ad": 6.131726220193302e-10,
+          "expected_zero": false,
+          "fd": 6.131724838778727e-10,
+          "relative_error": 2.2528972050754047e-07,
+          "within_limit": true
+        },
+        "nu": {
+          "absolute_error": 0.0,
+          "ad": 0.0,
+          "expected_zero": true,
+          "fd": 0.0,
+          "relative_error": 0.0,
+          "within_limit": true
+        },
+        "nu_floor": {
+          "absolute_error": 3.926156666844146e-14,
+          "ad": 5.105684445277309e-07,
+          "expected_zero": false,
+          "fd": 5.105684837892975e-07,
+          "relative_error": 7.689774812783784e-08,
+          "within_limit": true
+        }
+      },
+      "law": "log",
+      "objective": 1.42805212170069e-10,
+      "objective_positive": true
+    },
+    {
+      "all_finite": true,
+      "all_gradients_within_limit": true,
+      "floor_case": "inactive_floor",
+      "gradient_ranking": [
+        "nu",
+        "kappa",
+        "b",
+        "nu_floor"
+      ],
+      "gradients": {
+        "b": {
+          "absolute_error": 3.685105416441211e-18,
+          "ad": -4.186661245127393e-11,
+          "expected_zero": false,
+          "fd": -4.1866616136379347e-11,
+          "relative_error": 8.802014006666031e-08,
+          "within_limit": true
+        },
+        "kappa": {
+          "absolute_error": 1.381414575157603e-16,
+          "ad": 6.131726220193302e-10,
+          "expected_zero": false,
+          "fd": 6.131724838778727e-10,
+          "relative_error": 2.2528972050754047e-07,
+          "within_limit": true
+        },
+        "nu": {
+          "absolute_error": 3.926156666844146e-14,
+          "ad": 5.105684445277309e-07,
+          "expected_zero": false,
+          "fd": 5.105684837892975e-07,
+          "relative_error": 7.689774812783784e-08,
+          "within_limit": true
+        },
+        "nu_floor": {
+          "absolute_error": 0.0,
+          "ad": 0.0,
+          "expected_zero": true,
+          "fd": 0.0,
+          "relative_error": 0.0,
+          "within_limit": true
+        }
+      },
+      "law": "log",
+      "objective": 1.42805212170069e-10,
+      "objective_positive": true
+    },
+    {
+      "all_finite": true,
+      "all_gradients_within_limit": true,
+      "floor_case": "active_floor",
+      "gradient_ranking": [
+        "nu_floor",
+        "kappa",
+        "nu",
+        "b"
+      ],
+      "gradients": {
+        "b": {
+          "absolute_error": 0.0,
+          "ad": 0.0,
+          "expected_zero": true,
+          "fd": 0.0,
+          "relative_error": 0.0,
+          "within_limit": true
+        },
+        "kappa": {
+          "absolute_error": 4.913769809005836e-17,
+          "ad": 3.793985083739249e-10,
+          "expected_zero": false,
+          "fd": 3.7939845923622683e-10,
+          "relative_error": 1.295147539317325e-07,
+          "within_limit": true
+        },
+        "nu": {
+          "absolute_error": 0.0,
+          "ad": 0.0,
+          "expected_zero": true,
+          "fd": 0.0,
+          "relative_error": 0.0,
+          "within_limit": true
+        },
+        "nu_floor": {
+          "absolute_error": 7.610951704061577e-13,
+          "ad": 1.6674000980866342e-06,
+          "expected_zero": false,
+          "fd": 1.6674008591818046e-06,
+          "relative_error": 4.564560262849018e-07,
+          "within_limit": true
+        }
+      },
+      "law": "reichardt",
+      "objective": 2.384785517431887e-10,
+      "objective_positive": true
+    },
+    {
+      "all_finite": true,
+      "all_gradients_within_limit": true,
+      "floor_case": "inactive_floor",
+      "gradient_ranking": [
+        "nu",
+        "kappa",
+        "nu_floor",
+        "b"
+      ],
+      "gradients": {
+        "b": {
+          "absolute_error": 0.0,
+          "ad": 0.0,
+          "expected_zero": true,
+          "fd": 0.0,
+          "relative_error": 0.0,
+          "within_limit": true
+        },
+        "kappa": {
+          "absolute_error": 4.913769809005836e-17,
+          "ad": 3.793985083739249e-10,
+          "expected_zero": false,
+          "fd": 3.7939845923622683e-10,
+          "relative_error": 1.295147539317325e-07,
+          "within_limit": true
+        },
+        "nu": {
+          "absolute_error": 7.610951704061577e-13,
+          "ad": 1.6674000980866342e-06,
+          "expected_zero": false,
+          "fd": 1.6674008591818046e-06,
+          "relative_error": 4.564560262849018e-07,
+          "within_limit": true
+        },
+        "nu_floor": {
+          "absolute_error": 0.0,
+          "ad": 0.0,
+          "expected_zero": true,
+          "fd": 0.0,
+          "relative_error": 0.0,
+          "within_limit": true
+        }
+      },
+      "law": "reichardt",
+      "objective": 2.384785517431887e-10,
+      "objective_positive": true
+    },
+    {
+      "all_finite": true,
+      "all_gradients_within_limit": true,
+      "floor_case": "active_floor",
+      "gradient_ranking": [
+        "nu_floor",
+        "kappa",
+        "b",
+        "nu"
+      ],
+      "gradients": {
+        "b": {
+          "absolute_error": 2.8839203065609756e-17,
+          "ad": -3.452439762908806e-11,
+          "expected_zero": false,
+          "fd": -3.4524426468291123e-11,
+          "relative_error": 8.353275062251085e-07,
+          "within_limit": true
+        },
+        "kappa": {
+          "absolute_error": 7.554021720630551e-17,
+          "ad": 6.694709021432432e-10,
+          "expected_zero": false,
+          "fd": 6.69470826603026e-10,
+          "relative_error": 1.1283571173609683e-07,
+          "within_limit": true
+        },
+        "nu": {
+          "absolute_error": 0.0,
+          "ad": 0.0,
+          "expected_zero": true,
+          "fd": 0.0,
+          "relative_error": 0.0,
+          "within_limit": true
+        },
+        "nu_floor": {
+          "absolute_error": 4.051243326709021e-14,
+          "ad": 1.5925147296229353e-06,
+          "expected_zero": false,
+          "fd": 1.592514689110502e-06,
+          "relative_error": 2.543928388485911e-08,
+          "within_limit": true
+        }
+      },
+      "law": "spalding",
+      "objective": 2.5170249538077214e-10,
+      "objective_positive": true
+    },
+    {
+      "all_finite": true,
+      "all_gradients_within_limit": true,
+      "floor_case": "inactive_floor",
+      "gradient_ranking": [
+        "nu",
+        "kappa",
+        "b",
+        "nu_floor"
+      ],
+      "gradients": {
+        "b": {
+          "absolute_error": 2.8839203065609756e-17,
+          "ad": -3.452439762908806e-11,
+          "expected_zero": false,
+          "fd": -3.4524426468291123e-11,
+          "relative_error": 8.353275062251085e-07,
+          "within_limit": true
+        },
+        "kappa": {
+          "absolute_error": 7.554021720630551e-17,
+          "ad": 6.694709021432432e-10,
+          "expected_zero": false,
+          "fd": 6.69470826603026e-10,
+          "relative_error": 1.1283571173609683e-07,
+          "within_limit": true
+        },
+        "nu": {
+          "absolute_error": 4.051243326709021e-14,
+          "ad": 1.5925147296229353e-06,
+          "expected_zero": false,
+          "fd": 1.592514689110502e-06,
+          "relative_error": 2.543928388485911e-08,
+          "within_limit": true
+        },
+        "nu_floor": {
+          "absolute_error": 0.0,
+          "ad": 0.0,
+          "expected_zero": true,
+          "fd": 0.0,
+          "relative_error": 0.0,
+          "within_limit": true
+        }
+      },
+      "law": "spalding",
+      "objective": 2.5170249538077214e-10,
+      "objective_positive": true
+    }
+  ],
+  "schema": "tensorlbm-theme-adapp-1230-1924-95-wall-force-v1",
+  "source_hashes": {
+    "guo_kernel": "b06e7a7f910dd1d4cde20a531b550344301fcf520158e48ff10db5cbba995fcd",
+    "wall_force": "7fd7eb6fec42d86ae963563a919d76eef671d17332647b0d13953f169a85b95d",
+    "wall_solver": "70237a2fb5a9eae8d470ad849c6607a2cc7615ece649e2d488e482a868f3d455"
+  },
+  "summary": {
+    "all_finite": true,
+    "all_gradients_within_limit": true,
+    "all_objectives_positive": true,
+    "case_count": 6,
+    "max_nonzero_relative_error": 8.353275062251085e-07,
+    "max_zero_absolute_error": 0.0,
+    "min_objective": 1.42805212170069e-10,
+    "nonzero_gradient_count": 16,
+    "pass": true,
+    "zero_gradient_count": 8
+  },
+  "thresholds": {
+    "minimum_objective": 0.0,
+    "nonzero_ad_fd_relative_error": 1e-06,
+    "zero_ad_fd_absolute_error": 1e-12
+  }
+}
