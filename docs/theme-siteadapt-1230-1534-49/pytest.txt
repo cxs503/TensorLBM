@@ -1,0 +1,14 @@
+New regression suite
+====================
+18 passed, 1 warning in 5.11s
+
+Related existing suites
+=======================
+41 passed, 1 warning in 24.79s
+
+Evidence replay
+===============
+--check exit=0
+status=PASS
+max_equivalence_metric=4.127148600920686e-15
+negative_controls_sensitive=true

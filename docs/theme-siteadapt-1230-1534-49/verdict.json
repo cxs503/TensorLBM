@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "negative_controls_sensitive": true,
+    "packed_vs_eager": true,
+    "split_vs_eager": true
+  },
+  "engineering_acceptance": "pending-independent-verification",
+  "reference": "eager discrete operator; not an experimental reference",
+  "schema_version": 1,
+  "scope": "numerical-equivalence-only",
+  "status": "PASS",
+  "tolerance": 1e-10
+}

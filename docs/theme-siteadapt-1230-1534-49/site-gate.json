@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "findings": [],
+      "path": "tools/theme-siteadapt-1230-1534-49_t10_hard_mask_equivalence.py"
+    },
+    {
+      "findings": [],
+      "path": "tests/test_theme-siteadapt-1230-1534-49_t10_hard_mask_equivalence.py"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-siteadapt-1230-1534-49/case.json"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-siteadapt-1230-1534-49/report.md"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-siteadapt-1230-1534-49/results.json"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-siteadapt-1230-1534-49/verdict.json"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-siteadapt-1230-1534-49/commands.txt"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-siteadapt-1230-1534-49/pytest.txt"
+    },
+    {
+      "findings": [],
+      "path": "docs/theme-siteadapt-1230-1534-49/site-gate.json"
+    }
+  ],
+  "scanner": "site_gate.scan_strict",
+  "schema_version": 1
+}
