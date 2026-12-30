@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "task_key": "theme-siteadapt-1230-1325-95",
+  "status": "implementation-complete-pending-independent-verification",
+  "engineering_acceptance": "not_run",
+  "summary": {
+    "legacy_runtime_failures": 3,
+    "lambda2_cases": 8,
+    "lambda2_max_rel": 4.7377434153569186e-07,
+    "added_mass_cases": 100,
+    "added_mass_max_rel": 1.2271529324440916e-06,
+    "all_passed": true,
+    "evidence_wall_s": 0.8119585923850536
+  },
+  "source_sha256": {
+    "src/tensorlbm/theme_siteadapt_1230_1325_95_linalg.py": "1ed1a92e7c1523a9cbe31d12c23dbff4c521719753fe50fcd1411da01f4950a6",
+    "src/tensorlbm/postprocess.py": "9c3a2f7be63c4e225ef6875a9f22ae564abe03be4ae0d1efe832465863682c4f",
+    "benchmarks/theme_siteadapt_1230_1325_95_postprocess_no_lapack.py": "6db6a5962a439014335a6f9026e6d7073760cc6a8cbac1990e5ba3f27e0b68de"
+  }
+}
