@@ -1,0 +1,227 @@
+{
+  "schema": "suboff-accuracy/x160-x158-strict-gate-audit/v1",
+  "target": {
+    "path": "tools/suboff_accuracy/x158_x156_repair_audit.py",
+    "commit": "36cef0380f6886be3e9cc5ceec9d889445ac4bd5",
+    "sha256": "b2ab34075484701352e0c157018618be755c189f26aad507a0423b7246a7d7b3"
+  },
+  "prereg": {
+    "path": "docs/suboff_accuracy/X160_prereg.json",
+    "sha256": "0bd504723657f5327b271455c07960f9d000f0053e0e65e9a7bee2d52db897ee"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "physical_validation": false,
+    "ct_normalization": "not_applicable_static_evidence_audit",
+    "threat_model": "One evidence-contract field is changed at a time; harmless metadata controls are retained."
+  },
+  "input": {
+    "artifact": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+    "artifact_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "results_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+    "case_sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "series_samples": 1200
+  },
+  "protocol_eligibility": {
+    "eligible": false,
+    "reason": "protocol_preconditions_or_stationarity_failed",
+    "flow_through_steps": 1333.3333333333335,
+    "effective_warmup_steps": 600,
+    "warmup_ftt": 0.44999999999999996,
+    "window_fraction": 0.5,
+    "n_ftt_blocks": 0,
+    "half_mean_drift_pct": 90.8225813352487,
+    "linear_trend_pct": 170.20365867718044,
+    "confidence95_half_width_pct": 62.05008688704472,
+    "total_flow_through": 0.8999999999999999,
+    "ct_normalization": "C_T = R_T / (0.5 rho V^2 S_wetted); total force only"
+  },
+  "mutations": [
+    {
+      "mutation": "window_start_negative",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.window_start_steps must be an integer within the series",
+        "benchmark_meta.warmup_steps conflicts with window_start_steps"
+      ]
+    },
+    {
+      "mutation": "window_start_bool",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.window_start_steps must be an integer within the series"
+      ]
+    },
+    {
+      "mutation": "window_start_float",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.window_start_steps must be an integer within the series"
+      ]
+    },
+    {
+      "mutation": "window_start_after_last",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.window_start_steps must be an integer within the series",
+        "benchmark_meta.warmup_steps conflicts with window_start_steps"
+      ]
+    },
+    {
+      "mutation": "missing_window_start",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.window_start_steps must be an integer within the series"
+      ]
+    },
+    {
+      "mutation": "warmup_window_conflict",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.warmup_steps conflicts with window_start_steps",
+        "configuration.warmup_steps conflicts with benchmark_meta.warmup_steps"
+      ]
+    },
+    {
+      "mutation": "missing_meta_total_steps",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.total_steps is required and must match the merged series"
+      ]
+    },
+    {
+      "mutation": "missing_meta_n_series_samples",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.n_series_samples is required and must match the merged series"
+      ]
+    },
+    {
+      "mutation": "wrong_re_anchor",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "benchmark_meta.re_anchor does not match the qualified results row"
+      ]
+    },
+    {
+      "mutation": "wrong_config_reynolds",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "configuration.reynolds does not match the qualified anchor Reynolds number"
+      ]
+    },
+    {
+      "mutation": "effective_sample_count_float_to_int",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "result.drag_stationarity.effective_sample_count must be the recomputed float"
+      ]
+    },
+    {
+      "mutation": "results_anchor_mismatch",
+      "x158_accepted": true,
+      "x158_errors": [],
+      "x160_rejected": true,
+      "x160_errors": [
+        "results.json S0-A5 anchor does not match case.json A5"
+      ]
+    },
+    {
+      "mutation": "no_git_source_commit",
+      "x158_accepted": true,
+      "artifact_source_commit": null,
+      "target_source_commit": null,
+      "x160_rejected": true
+    }
+  ],
+  "controls": [
+    {
+      "control": "normalized_reference_qualified_control",
+      "x160_accepted": true,
+      "x160_errors": []
+    },
+    {
+      "control": "harmless_top_level_metadata",
+      "x160_accepted": true,
+      "x160_errors": []
+    },
+    {
+      "control": "harmless_series_row_metadata",
+      "x160_accepted": true,
+      "x160_errors": []
+    },
+    {
+      "control": "harmless_configuration_metadata",
+      "x160_accepted": true,
+      "x160_errors": []
+    }
+  ],
+  "summary": {
+    "n_mutations": 13,
+    "n_x158_false_accept": 13,
+    "n_x160_strict_rejection": 13,
+    "n_controls": 4,
+    "n_x160_control_accept": 4,
+    "defect_reproduced": true
+  },
+  "findings": [
+    {
+      "id": "X160-F1",
+      "severity": "high",
+      "finding": "X158 does not validate window_start_steps type/range/presence or warmup consistency; five window mutations and one conflict mutation are false-accepted.",
+      "remediation": "Require strict integer window_start_steps within the series and require benchmark/configuration warmup metadata to agree."
+    },
+    {
+      "id": "X160-F2",
+      "severity": "high",
+      "finding": "X158 does not bind the results row anchor to case.json and does not bind meta/configuration Reynolds numbers to the qualified anchor; three coherent identity mutations are false-accepted.",
+      "remediation": "Cross-bind case anchor, results anchor/source/role, meta anchor fields, and configuration Reynolds numbers before accepting the summary."
+    },
+    {
+      "id": "X160-F3",
+      "severity": "medium",
+      "finding": "X158 treats optional count metadata as optional and accepts int/float coercion for effective_sample_count; three type/presence mutations are false-accepted.",
+      "remediation": "Require count metadata and enforce strict JSON types for every recomputed stationarity field."
+    },
+    {
+      "id": "X160-F4",
+      "severity": "high",
+      "finding": "X158 evidence reproduction accepts null source_commit values in a no-Git archive, so the evidence check can pass without commit provenance.",
+      "remediation": "Require 40-character hexadecimal source commits and 64-character SHA-256 digests before comparing evidence."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step, new force history, remote job, GPU job, concurrency, permission, rollback, or resource-exhaustion test was performed.",
+    "No physical C_T accuracy or engineering acceptance is claimed; protocol_eligibility is diagnostic only.",
+    "No different-model or human independent review was performed."
+  ],
+  "overstated_claims": [
+    "The 13 mutations are a predeclared adversarial sample, not a proof that all possible evidence attacks are covered.",
+    "A strict evidence gate does not establish physical accuracy or engineering acceptance."
+  ],
+  "disposition": "request_changes_to_x158_warmup_identity_type_and_provenance_contracts"
+}
