@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import ctypes
 import datetime as dt
 import hashlib
 import json
@@ -29,6 +30,7 @@ import signal
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 from typing import Any, Callable, Iterable
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -556,6 +558,23 @@ def validate_receipt(receipt: Any, receipt_dir: str | Path | None = None) -> dic
     if receipt.get("timed_out") is not False:
         findings.append(_finding("ERROR", "timed_out", "$.timed_out", "timed_out must be false"))
 
+    cleanup = receipt.get("descendant_cleanup")
+    if cleanup is not None:
+        if not isinstance(cleanup, dict):
+            findings.append(_finding("ERROR", "invalid_descendant_cleanup", "$.descendant_cleanup", "descendant cleanup metadata must be an object"))
+        else:
+            enabled = cleanup.get("subreaper_enabled")
+            if type(enabled) is not bool:
+                findings.append(_finding("ERROR", "invalid_subreaper_flag", "$.descendant_cleanup.subreaper_enabled", "subreaper_enabled must be boolean"))
+            remaining = cleanup.get("remaining_new_children")
+            if enabled is True:
+                if not isinstance(remaining, list) or any(type(pid) is not int or pid <= 0 for pid in remaining):
+                    findings.append(_finding("ERROR", "invalid_remaining_children", "$.descendant_cleanup.remaining_new_children", "remaining_new_children must be a list of positive integer pids"))
+                elif remaining:
+                    findings.append(_finding("ERROR", "descendant_cleanup_incomplete", "$.descendant_cleanup.remaining_new_children", "new descendant processes remain after cleanup"))
+            elif enabled is False and remaining is not None:
+                findings.append(_finding("ERROR", "unexpected_remaining_children", "$.descendant_cleanup.remaining_new_children", "disabled subreaper requires null remaining_new_children"))
+
     argv = receipt.get("argv")
     if not isinstance(argv, list) or not argv or not all(isinstance(x, str) and x for x in argv):
         findings.append(_finding("ERROR", "invalid_argv", "$.argv", "argv must be a non-empty string list"))
@@ -604,6 +623,79 @@ def validate_receipt(receipt: Any, receipt_dir: str | Path | None = None) -> dic
     return {"passed": not errors, "findings": findings}
 
 
+_PR_SET_CHILD_SUBREAPER = 36
+_PR_GET_CHILD_SUBREAPER = 37
+
+
+@contextmanager
+def _child_subreaper():
+    """Temporarily adopt orphaned descendants on Linux."""
+    if os.name != "posix" or not Path("/proc/self/task").is_dir():
+        yield False
+        return
+    libc = ctypes.CDLL(None, use_errno=True)
+    try:
+        prctl = libc.prctl
+    except AttributeError:
+        yield False
+        return
+    prctl.restype = ctypes.c_int
+    previous = ctypes.c_int()
+    if prctl(_PR_GET_CHILD_SUBREAPER, ctypes.byref(previous), 0, 0, 0) != 0:
+        yield False
+        return
+    if prctl(_PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) != 0:
+        yield False
+        return
+    try:
+        yield True
+    finally:
+        prctl(_PR_SET_CHILD_SUBREAPER, previous.value, 0, 0, 0)
+
+
+def _child_pids() -> set[int]:
+    """Return direct children of every thread in this process."""
+    root = Path("/proc/%d/task" % os.getpid())
+    try:
+        tasks = list(root.iterdir())
+    except OSError:
+        return set()
+    children: set[int] = set()
+    for task in tasks:
+        try:
+            values = (task / "children").read_text(encoding="utf-8").split()
+        except OSError:
+            continue
+        for value in values:
+            try:
+                children.add(int(value))
+            except ValueError:
+                continue
+    return children
+
+
+def _terminate_child_processes(protected_pids: set[int], timeout_s: float = 0.5) -> set[int]:
+    """Kill and reap newly adopted descendants without unbounded waiting."""
+    deadline = time.monotonic() + timeout_s
+    while True:
+        children = _child_pids() - protected_pids
+        if not children:
+            return set()
+        for pid in children:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+        for pid in children:
+            try:
+                os.waitpid(pid, os.WNOHANG)
+            except (ChildProcessError, OSError):
+                pass
+        if time.monotonic() >= deadline:
+            return _child_pids() - protected_pids
+        time.sleep(0.01)
+
+
 def run_command(argv: list[str], out_dir: str | Path, timeout: float | None = None) -> tuple[dict[str, Any], int]:
     """Execute ``argv`` locally/in-job and write a non-pinned receipt."""
     if not argv or not all(isinstance(x, str) and x for x in argv):
@@ -611,12 +703,16 @@ def run_command(argv: list[str], out_dir: str | Path, timeout: float | None = No
     bad = _node_selection_flags(argv)
     if bad:
         raise ValueError(f"node-selection flags are forbidden: {bad}")
-    if timeout is not None and timeout <= 0:
-        raise ValueError("timeout must be positive")
+    if timeout is not None:
+        timeout_value = _number(timeout)
+        if timeout_value is None or timeout_value <= 0:
+            raise ValueError("timeout must be a finite positive number")
 
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     node = node_class_record()
+    protected_children = _child_pids()
+    cleanup = {"subreaper_enabled": False, "remaining_new_children": None}
     started_utc = _utc_now()
     t0 = time.perf_counter()
     timed_out = False
@@ -624,29 +720,47 @@ def run_command(argv: list[str], out_dir: str | Path, timeout: float | None = No
     stdout_path = out / "stdout.txt"
     stderr_path = out / "stderr.txt"
 
-    with stdout_path.open("wb") as stdout_fh, stderr_path.open("wb") as stderr_fh:
-        try:
-            proc = subprocess.Popen(
-                argv,
-                stdin=subprocess.DEVNULL,
-                stdout=stdout_fh,
-                stderr=stderr_fh,
-                start_new_session=True,
-            )
+    with _child_subreaper() as subreaper_enabled:
+        cleanup["subreaper_enabled"] = subreaper_enabled
+        with stdout_path.open("wb") as stdout_fh, stderr_path.open("wb") as stderr_fh:
             try:
-                rc = proc.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                timed_out = True
+                proc = subprocess.Popen(
+                    argv,
+                    stdin=subprocess.DEVNULL,
+                    stdout=stdout_fh,
+                    stderr=stderr_fh,
+                    start_new_session=True,
+                )
                 try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                rc = proc.wait()
-        except OSError as exc:
-            launch_error = f"{type(exc).__name__}: {exc}"
-            stderr_fh.write((launch_error + "\n").encode("utf-8", errors="replace"))
-            stderr_fh.flush()
-            rc = 127
+                    rc = proc.wait(timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    try:
+                        proc.wait(timeout=1.0)
+                    except subprocess.TimeoutExpired:
+                        try:
+                            proc.kill()
+                        except OSError:
+                            pass
+                        try:
+                            proc.wait(timeout=1.0)
+                        except subprocess.TimeoutExpired:
+                            pass
+                    rc = 124
+            except OSError as exc:
+                launch_error = f"{type(exc).__name__}: {exc}"
+                stderr_fh.write((launch_error + "\n").encode("utf-8", errors="replace"))
+                stderr_fh.flush()
+                rc = 127
+        if subreaper_enabled:
+            remaining = _terminate_child_processes(protected_children)
+            cleanup["remaining_new_children"] = sorted(remaining)
+            if remaining and rc == 0:
+                rc = 125
 
     wall_s = time.perf_counter() - t0
     finished_utc = _utc_now()
@@ -667,6 +781,7 @@ def run_command(argv: list[str], out_dir: str | Path, timeout: float | None = No
         "wall_s": round(wall_s, 6),
         "rc": int(rc),
         "timed_out": timed_out,
+        "descendant_cleanup": cleanup,
         "stdout": {"file": stdout_path.name, "bytes": len(stdout_raw), "sha256": _sha256_bytes(stdout_raw)},
         "stderr": {"file": stderr_path.name, "bytes": len(stderr_raw), "sha256": _sha256_bytes(stderr_raw)},
     }
