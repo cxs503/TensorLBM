@@ -1,0 +1,16 @@
+{
+  "schema": "suboff-x211-report-receipt/v1",
+  "title": "DONE — X211 audits X209: 12/12 false accepts, strict gate rejects 12/12",
+  "report_id": 40409,
+  "http_status": 200,
+  "published_utc": "2026-12-30T16:39:17.928936+00:00",
+  "payload_bytes": 109695,
+  "figure_count": 1,
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "title_matches": true,
+    "mission_id_matches": true,
+    "status": "published"
+  }
+}
