@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "audit_schema": "theme-siteadapt-gemm-evidence-audit/1",
+  "case": {
+    "lattice": "D3Q19",
+    "grid_nz_ny_nx": [
+      8,
+      10,
+      20
+    ],
+    "steps": 20,
+    "tau": 0.8,
+    "rho0": 1.0,
+    "inlet_ux": 0.08,
+    "sphere_center_xyz": [
+      6.0,
+      5.0,
+      4.0
+    ],
+    "sphere_radius": 2.3,
+    "soft_epsilon": 0.02,
+    "seed": 23,
+    "dtype": "float64"
+  },
+  "threads": 1,
+  "valid_evidence_accepted": true,
+  "valid_evidence_error": null,
+  "mutation_count": 34,
+  "mutations": [
+    {
+      "name": "cd_history_perturbed",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split.cd.max_abs does not match the archived histories"
+    },
+    {
+      "name": "energy_history_perturbed",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split.kinetic_energy.max_abs does not match the archived histories"
+    },
+    {
+      "name": "cross_backend_cd_history_perturbed",
+      "accepted": false,
+      "error": "backends.smallk.comparisons_vs_eager.split.cd.max_abs does not match the archived histories"
+    },
+    {
+      "name": "smallk_probe_shape_changed",
+      "accepted": false,
+      "error": "smallk_probe.calls[0].shape does not match the frozen probe"
+    },
+    {
+      "name": "metric_definition_changed",
+      "accepted": false,
+      "error": "metric_definitions do not match the frozen contract"
+    },
+    {
+      "name": "extra_source_key",
+      "accepted": false,
+      "error": "source_sha256 keys do not match the contract"
+    },
+    {
+      "name": "argmax_step_changed",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split.cd.argmax_rel_step_1based does not match the archived histories"
+    },
+    {
+      "name": "history_max_abs_changed",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split.cd.max_abs does not match the archived histories"
+    },
+    {
+      "name": "cross_backend_hash_changed_with_zero_metric",
+      "accepted": false,
+      "error": "cross_backend.split.final_state must be nonzero when hashes differ"
+    },
+    {
+      "name": "equal_hash_with_nonzero_final_metric",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split.final_state must be zero when hashes match"
+    },
+    {
+      "name": "extra_backend_contract_key",
+      "accepted": false,
+      "error": "backend_contract is invalid"
+    },
+    {
+      "name": "extra_smallk_probe_call_key",
+      "accepted": false,
+      "error": "smallk_probe.calls[0] has invalid keys"
+    },
+    {
+      "name": "extra_path_key",
+      "accepted": false,
+      "error": "backends.torch.paths.split has invalid keys"
+    },
+    {
+      "name": "extra_comparison_key",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split has invalid keys"
+    },
+    {
+      "name": "nan_history",
+      "accepted": false,
+      "error": "$.backends.torch.paths.split.cd[0] must be finite"
+    },
+    {
+      "name": "zero_cd",
+      "accepted": false,
+      "error": "backends.torch.paths.split.cd[0] must be nonzero"
+    },
+    {
+      "name": "negative_energy",
+      "accepted": false,
+      "error": "backends.torch.paths.split.kinetic_energy[0] must be positive"
+    },
+    {
+      "name": "bad_final_state_hash",
+      "accepted": false,
+      "error": "backends.torch.paths.split.final_state_sha256 is invalid"
+    },
+    {
+      "name": "metric_over_threshold",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split.cd.max_rel exceeds threshold"
+    },
+    {
+      "name": "metric_check_false",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split.checks must all be true"
+    },
+    {
+      "name": "cross_pass_false",
+      "accepted": false,
+      "error": "cross_backend.split.pass must be true"
+    },
+    {
+      "name": "smallk_unavailable",
+      "accepted": false,
+      "error": "smallk_probe is unavailable"
+    },
+    {
+      "name": "smallk_dispatch_fallback",
+      "accepted": false,
+      "error": "backends.smallk.smallk_dispatch counters are inconsistent"
+    },
+    {
+      "name": "source_hash_mismatch",
+      "accepted": false,
+      "error": "source hash mismatch for src/tensorlbm/gemm_step.py"
+    },
+    {
+      "name": "short_history",
+      "accepted": false,
+      "error": "backends.torch.paths.split.cd must contain 20 samples"
+    },
+    {
+      "name": "nonfinite_metric",
+      "accepted": false,
+      "error": "$.comparisons_cross_backend.split.final_state.max_abs must be finite"
+    },
+    {
+      "name": "invalid_argmax",
+      "accepted": false,
+      "error": "backends.torch.comparisons_vs_eager.split.cd.argmax_rel_step_1based is invalid"
+    },
+    {
+      "name": "missing_backend",
+      "accepted": false,
+      "error": "backends must contain exactly torch and smallk"
+    },
+    {
+      "name": "threshold_changed",
+      "accepted": false,
+      "error": "threshold_max_rel does not match the frozen threshold"
+    },
+    {
+      "name": "schema_version_changed",
+      "accepted": false,
+      "error": "schema_version is unsupported"
+    },
+    {
+      "name": "physical_validation_claimed",
+      "accepted": false,
+      "error": "physical_validation must be false"
+    },
+    {
+      "name": "requested_backend_mismatch",
+      "accepted": false,
+      "error": "backends.torch request mismatch"
+    },
+    {
+      "name": "resolved_backend_mismatch",
+      "accepted": false,
+      "error": "backends.smallk resolution mismatch"
+    },
+    {
+      "name": "zero_threads",
+      "accepted": false,
+      "error": "threads must be a positive integer"
+    }
+  ],
+  "accepted_mutations": [],
+  "rejected_mutation_count": 34,
+  "all_mutations_rejected": true,
+  "source_sha256": {
+    "benchmarks/theme_siteadapt_1230_0003_31_gemm_backend_consistency.py": "e984ad5089ec4f634c3d225648136c287da85640fd56f70bc1bc22e959d475a2",
+    "benchmarks/theme_siteadapt_1229_1559_62_gemm_consistency.py": "edee239b7218387bda1557f2629ecf1b1e8477cddb8a3b3dd033aa82706e8494",
+    "src/tensorlbm/gemm_step.py": "fd8763830f4988ac32977605051014fd5ecd482b39ff3e084ae8e8c5ae683af6",
+    "src/tensorlbm/kernels/small_k_gemm.py": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53",
+    "benchmarks/theme_siteadapt_1230_0258_07_gemm_evidence_audit.py": "968059c16b5b0baacf9018afe7b41558203e90e239408a8e7fb5e100e3302328"
+  }
+}

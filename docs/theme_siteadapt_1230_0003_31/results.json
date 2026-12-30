@@ -83,9 +83,9 @@
     ]
   },
   "source_sha256": {
-    "benchmarks/theme_siteadapt_1230_0003_31_gemm_backend_consistency.py": "fa92dbccbdae1ceddda101b7920c0464db71e01b01fb7c3aaf3d35341b45288f",
+    "benchmarks/theme_siteadapt_1230_0003_31_gemm_backend_consistency.py": "e984ad5089ec4f634c3d225648136c287da85640fd56f70bc1bc22e959d475a2",
     "benchmarks/theme_siteadapt_1229_1559_62_gemm_consistency.py": "edee239b7218387bda1557f2629ecf1b1e8477cddb8a3b3dd033aa82706e8494",
-    "src/tensorlbm/gemm_step.py": "a12b74b851ff059f55913b2dbf9d9b802ff4e02e81fee5b6c1d2c2cbe949720b",
+    "src/tensorlbm/gemm_step.py": "fd8763830f4988ac32977605051014fd5ecd482b39ff3e084ae8e8c5ae683af6",
     "src/tensorlbm/kernels/small_k_gemm.py": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53"
   },
   "physical_validation": false,
