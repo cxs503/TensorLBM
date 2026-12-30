@@ -1,0 +1,183 @@
+{
+  "class_only_cases": [
+    {
+      "expected": "fast",
+      "name": "fast",
+      "passed": false,
+      "result": {
+        "rc": 2,
+        "stderr": "usage: siteadapt_node_class.py [-h] [--json] [--meminfo-file MEMINFO_FILE]\n                               [--threshold-kb THRESHOLD_KB]\nsiteadapt_node_class.py: error: unrecognized arguments: --class-only\n",
+        "stdout": ""
+      }
+    },
+    {
+      "expected": "slow",
+      "name": "slow",
+      "passed": false,
+      "result": {
+        "rc": 2,
+        "stderr": "usage: siteadapt_node_class.py [-h] [--json] [--meminfo-file MEMINFO_FILE]\n                               [--threshold-kb THRESHOLD_KB]\nsiteadapt_node_class.py: error: unrecognized arguments: --class-only\n",
+        "stdout": ""
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "clean_fail": false,
+      "name": "duplicate",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 100, in parse_mem_total_strict\n    raise ValueError(\"MemTotal must appear exactly once\")\nValueError: MemTotal must appear exactly once\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "zero",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 117, in parse_mem_total_strict\n    raise ValueError(\"MemTotal value must be positive\")\nValueError: MemTotal value must be positive\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "negative",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 114, in parse_mem_total_strict\n    raise ValueError(\"MemTotal value must be an unsigned decimal integer\")\nValueError: MemTotal value must be an unsigned decimal integer\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "float",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 114, in parse_mem_total_strict\n    raise ValueError(\"MemTotal value must be an unsigned decimal integer\")\nValueError: MemTotal value must be an unsigned decimal integer\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "wrong_unit",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 112, in parse_mem_total_strict\n    raise ValueError(\"MemTotal unit must be kB\")\nValueError: MemTotal unit must be kB\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "extra_token",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 107, in parse_mem_total_strict\n    raise ValueError(\"MemTotal line must contain exactly key, value, and unit\")\nValueError: MemTotal line must contain exactly key, value, and unit\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "leading_whitespace",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 104, in parse_mem_total_strict\n    raise ValueError(\"MemTotal line must start at column zero\")\nValueError: MemTotal line must start at column zero\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "missing_value",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 107, in parse_mem_total_strict\n    raise ValueError(\"MemTotal line must contain exactly key, value, and unit\")\nValueError: MemTotal line must contain exactly key, value, and unit\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "missing_key",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 98, in parse_mem_total_strict\n    raise ValueError(\"MemTotal is unavailable\")\nValueError: MemTotal is unavailable\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "non_numeric",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 114, in parse_mem_total_strict\n    raise ValueError(\"MemTotal value must be an unsigned decimal integer\")\nValueError: MemTotal value must be an unsigned decimal integer\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "nul_suffix",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 112, in parse_mem_total_strict\n    raise ValueError(\"MemTotal unit must be kB\")\nValueError: MemTotal unit must be kB\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": false,
+      "name": "empty",
+      "result": {
+        "rc": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 207, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 198, in main\n    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 160, in node_class_record\n    total = mem_total_kb(meminfo_text)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 123, in mem_total_kb\n    return parse_mem_total_strict(text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/tp-agent/work/m36957/tools/siteadapt_node_class.py\", line 98, in parse_mem_total_strict\n    raise ValueError(\"MemTotal is unavailable\")\nValueError: MemTotal is unavailable\n",
+        "stdout": ""
+      }
+    }
+  ],
+  "schema": "theme-siteadapt-1230-1842-66-node-cli-units-v1",
+  "subject": "tools/siteadapt_node_class.py",
+  "summary": {
+    "class_only_case_count": 2,
+    "class_only_pass_count": 0,
+    "clean_fail_count": 0,
+    "invalid_case_count": 12,
+    "traceback_count": 12,
+    "unit_case_count": 2,
+    "unit_pass_count": 0
+  },
+  "unit_cases": [
+    {
+      "expected": {
+        "mem_total_bytes": 537600000000,
+        "mem_total_gb": 537.6,
+        "mem_total_gib": 500.67901611328125
+      },
+      "mem_total_kb": 525000000,
+      "name": "fast",
+      "parse_error": null,
+      "parsed": null,
+      "passed": false,
+      "relative_errors": {},
+      "result": {
+        "rc": 2,
+        "stderr": "usage: siteadapt_node_class.py [-h] [--json] [--meminfo-file MEMINFO_FILE]\n                               [--threshold-kb THRESHOLD_KB]\nsiteadapt_node_class.py: error: unrecognized arguments: --units\n",
+        "stdout": ""
+      }
+    },
+    {
+      "expected": {
+        "mem_total_bytes": 606208000000,
+        "mem_total_gb": 606.208,
+        "mem_total_gib": 564.5751953125
+      },
+      "mem_total_kb": 592000000,
+      "name": "slow",
+      "parse_error": null,
+      "parsed": null,
+      "passed": false,
+      "relative_errors": {},
+      "result": {
+        "rc": 2,
+        "stderr": "usage: siteadapt_node_class.py [-h] [--json] [--meminfo-file MEMINFO_FILE]\n                               [--threshold-kb THRESHOLD_KB]\nsiteadapt_node_class.py: error: unrecognized arguments: --units\n",
+        "stdout": ""
+      }
+    }
+  ]
+}

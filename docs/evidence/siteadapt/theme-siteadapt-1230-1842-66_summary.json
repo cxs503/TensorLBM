@@ -1,0 +1,103 @@
+{
+  "after": {
+    "class_only_case_count": 2,
+    "class_only_pass_count": 2,
+    "clean_fail_count": 12,
+    "invalid_case_count": 12,
+    "traceback_count": 0,
+    "unit_case_count": 2,
+    "unit_pass_count": 2
+  },
+  "before": {
+    "class_only_case_count": 2,
+    "class_only_pass_count": 0,
+    "clean_fail_count": 0,
+    "invalid_case_count": 12,
+    "traceback_count": 12,
+    "unit_case_count": 2,
+    "unit_pass_count": 0
+  },
+  "conclusion": "implementation complete, pending independent verification",
+  "legacy_unit_audit": [
+    {
+      "canonical_mem_total_gb": 537.6,
+      "legacy_mem_total_gb_decimal": 525.0,
+      "mem_total_kb": 525000000,
+      "relative_error": 0.02343750000000004
+    },
+    {
+      "canonical_mem_total_gb": 606.208,
+      "legacy_mem_total_gb_decimal": 592.0,
+      "mem_total_kb": 592000000,
+      "relative_error": 0.02343749999999995
+    }
+  ],
+  "new_test_count": 27,
+  "new_test_failed_count": 0,
+  "pytest": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 268,
+    "time_s": 9.557
+  },
+  "pytest_exit_code": 0,
+  "remote_jobs": 0,
+  "schema": "theme-siteadapt-1230-1842-66-summary-v1",
+  "unit_cases": [
+    {
+      "expected": {
+        "mem_total_bytes": 537600000000,
+        "mem_total_gb": 537.6,
+        "mem_total_gib": 500.67901611328125
+      },
+      "mem_total_kb": 525000000,
+      "name": "fast",
+      "parse_error": null,
+      "parsed": {
+        "mem_total_bytes": 537600000000,
+        "mem_total_gb": 537.6,
+        "mem_total_gib": 500.67901611328125,
+        "mem_total_kb": 525000000
+      },
+      "passed": true,
+      "relative_errors": {
+        "mem_total_bytes": 0.0,
+        "mem_total_gb": 0.0,
+        "mem_total_gib": 0.0
+      },
+      "result": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "{\n  \"mem_total_bytes\": 537600000000,\n  \"mem_total_gb\": 537.6,\n  \"mem_total_gib\": 500.67901611328125,\n  \"mem_total_kb\": 525000000\n}\n"
+      }
+    },
+    {
+      "expected": {
+        "mem_total_bytes": 606208000000,
+        "mem_total_gb": 606.208,
+        "mem_total_gib": 564.5751953125
+      },
+      "mem_total_kb": 592000000,
+      "name": "slow",
+      "parse_error": null,
+      "parsed": {
+        "mem_total_bytes": 606208000000,
+        "mem_total_gb": 606.208,
+        "mem_total_gib": 564.5751953125,
+        "mem_total_kb": 592000000
+      },
+      "passed": true,
+      "relative_errors": {
+        "mem_total_bytes": 0.0,
+        "mem_total_gb": 0.0,
+        "mem_total_gib": 0.0
+      },
+      "result": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "{\n  \"mem_total_bytes\": 606208000000,\n  \"mem_total_gb\": 606.208,\n  \"mem_total_gib\": 564.5751953125,\n  \"mem_total_kb\": 592000000\n}\n"
+      }
+    }
+  ]
+}
