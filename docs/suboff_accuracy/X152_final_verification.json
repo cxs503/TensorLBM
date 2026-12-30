@@ -1,0 +1,119 @@
+{
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py"
+      ],
+      "exit_code": 0,
+      "name": "pytest_x152",
+      "parsed": {
+        "failed": 0,
+        "passed": 39,
+        "skipped": 0
+      },
+      "stderr": "",
+      "stdout": ".......................................                                  [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n39 passed, 1 warning in 3.77s\n",
+      "wall_s": 7.4290341809391975
+    },
+    {
+      "command": [
+        "python3",
+        "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "evidence_check",
+      "parsed": null,
+      "stderr": "",
+      "stdout": "CHECK PASS\n",
+      "wall_s": 4.095605626702309
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py",
+        "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py"
+      ],
+      "exit_code": 0,
+      "name": "py_compile",
+      "parsed": null,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.06363464891910553
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "git_diff_check",
+      "parsed": null,
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.03411957994103432
+    },
+    {
+      "command": [
+        "python3",
+        "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py",
+        "--target-commit",
+        "ec1555786bf75a95545671999a3b15d2e8aac149"
+      ],
+      "exit_code": 0,
+      "name": "target_code_reproduction",
+      "parsed": {
+        "matches_committed_artifact": true
+      },
+      "stderr": "",
+      "stdout": "{\"all_cases_reproduced\": true, \"max_relative_difference\": 0.0, \"n_cases\": 4}",
+      "wall_s": 5.632333058863878
+    }
+  ],
+  "disposition": "pending_independent_review",
+  "report_receipt": {
+    "figure_count": 1,
+    "markdown_hash_match": true,
+    "readback_ok": true,
+    "report_id": 40091
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "verification_wall_s": 17.254727095365524
+  },
+  "schema": "suboff-accuracy/x152-final-verification/v1",
+  "site_gate": {
+    "all_empty": true,
+    "results": {
+      "docs/suboff_accuracy/X152_claim.md": [],
+      "docs/suboff_accuracy/X152_prereg.json": [],
+      "docs/suboff_accuracy/X152_report_receipt.json": [],
+      "docs/suboff_accuracy/X152_target_X150_evidence.json": [],
+      "docs/suboff_accuracy/X152_target_code_reproduction.json": [],
+      "docs/suboff_accuracy/X152_verification.json": [],
+      "docs/suboff_accuracy/X152_x150_mixed_basis_audit.json": [],
+      "docs/suboff_accuracy/X152_x150_mixed_basis_audit.md": [],
+      "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py": [],
+      "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py": []
+    }
+  },
+  "summary": {
+    "all_commands_exit_zero": true,
+    "all_site_scans_empty": true,
+    "physical_accuracy_claimed": false,
+    "report_readback_ok": true,
+    "stationarity_claimed": false,
+    "target_code_matches_artifact": true
+  },
+  "verified_parent_commit": "effdfb46cd2fa995c0c8585be8a8b9256b8be784"
+}

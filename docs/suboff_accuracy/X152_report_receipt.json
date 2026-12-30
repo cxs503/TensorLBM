@@ -1,0 +1,16 @@
+{
+  "expected_figure_count": 1,
+  "figure_count": 1,
+  "http_status": 200,
+  "markdown_hash_match": true,
+  "markdown_sha256": "9664551db21abb324c6d85c60fe0b42ab4ab260c76bd7223c6efdf63ac9c0bfb",
+  "mission_id": 36556,
+  "note": "No field cloud was generated because the audit produced no solver field; one comparison figure was embedded.",
+  "readback_ok": true,
+  "report_id": 40091,
+  "returned_markdown_sha256": "9664551db21abb324c6d85c60fe0b42ab4ab260c76bd7223c6efdf63ac9c0bfb",
+  "scenario_key": "suboff",
+  "schema": "suboff-accuracy/x152-report-receipt/v1",
+  "status": "published",
+  "title": "DONE — X152 exposes 146.47 pp mixed-basis anchor drift in X150; 39 tests pass"
+}
