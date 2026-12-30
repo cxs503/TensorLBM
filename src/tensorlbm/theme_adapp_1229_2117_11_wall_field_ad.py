@@ -139,6 +139,59 @@ def _solve_forward(u, y, nu_eff, kappa, b, *, law: str, iterations: int) -> torc
     return root
 
 
+class _SpaldingUPlus(torch.autograd.Function):
+    """Spalding inverse with an analytic, double-backward-safe first derivative.
+
+    The production inverse is a vectorised bisection.  Differentiating the
+    Boolean branch selections in that iteration gives an incorrect second
+    derivative when this inverse is itself used inside another implicit
+    backward.  Keep the established forward values bit-for-bit, but expose the
+    analytic derivative of ``Y(u+) = y+`` instead.
+    """
+
+    @staticmethod
+    def forward(ctx, y_plus, kappa, a):
+        target = y_plus.clamp_min(0.0)
+        low = torch.zeros_like(target)
+        high = torch.full_like(target, 60.0)
+        for _ in range(60):
+            mid = 0.5 * (low + high)
+            below = spalding_y_plus(mid, kappa=kappa, a=a) < target
+            low = torch.where(below, mid, low)
+            high = torch.where(below, high, mid)
+        root = 0.5 * (low + high)
+        ctx.save_for_backward(y_plus, kappa, a, root)
+        return root
+
+    @staticmethod
+    def backward(ctx, grad_output):
+        y_plus, kappa, a, root = ctx.saved_tensors
+        ku = kappa * root
+        exp_ku = torch.exp(ku)
+        bracket = exp_ku - 1.0 - ku - 0.5 * ku.square() - ku.pow(3) / 6.0
+        y_u = 1.0 + a * (
+            kappa * exp_ku - kappa - kappa.square() * root
+            - 0.5 * kappa.pow(3) * root.square()
+        )
+        y_kappa = a * (
+            root * exp_ku - root - kappa * root.square()
+            - 0.5 * kappa.square() * root.pow(3)
+        )
+        if bool((~torch.isfinite(y_u) | (y_u == 0.0)).any()):
+            raise RuntimeError("Spalding inverse derivative is singular or non-finite")
+        grad = grad_output / y_u
+        # The forward clamps negative targets to zero.  Wall-law backward only
+        # evaluates positive targets, but preserve that convention for direct
+        # callers and keep the mask out of the derivative arithmetic.
+        active = y_plus >= 0.0
+        grad = torch.where(active, grad, torch.zeros_like(grad))
+        return (
+            grad,
+            torch.where(active, -grad * y_kappa, torch.zeros_like(grad)),
+            torch.where(active, -grad * bracket, torch.zeros_like(grad)),
+        )
+
+
 class _FieldWallLawUTau(torch.autograd.Function):
     @staticmethod
     def forward(ctx, u, y, nu, nu_floor, kappa, b, law, iterations):
@@ -175,7 +228,7 @@ class _FieldWallLawUTau(torch.autograd.Function):
             f_b = torch.zeros_like(z)
         else:
             a = torch.exp(-kappa * b)
-            u_plus = spalding_u_plus(z, kappa=kappa, a=a)
+            u_plus = _SpaldingUPlus.apply(z, kappa, a)
             ku = kappa * u_plus
             exp_ku = torch.exp(ku)
             bracket = exp_ku - 1.0 - ku - 0.5 * ku.square() - ku.pow(3) / 6.0
