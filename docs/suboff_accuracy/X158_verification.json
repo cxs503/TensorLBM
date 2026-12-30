@@ -1,0 +1,69 @@
+{
+  "schema": "tensorlbm.x158-verification/v1",
+  "generated_at": "2026-12-30T07:31:00Z",
+  "targeted_pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x158_test_x156_repair_audit.py tools/suboff_accuracy/x156_test_chunk_merge_audit.py",
+    "rc": 0,
+    "passed": 98,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1
+  },
+  "combined_regression": {
+    "command": "PYTHONPATH=$PWD/src:$PWD python3 -m pytest -q tools/suboff_accuracy/x158_test_x156_repair_audit.py tools/suboff_accuracy/x156_test_chunk_merge_audit.py tools/suboff_accuracy/x144_test_x52_reference_fix.py tools/suboff_accuracy/x47_test_bench_consistency.py tools/suboff_accuracy/x49_test_bench_update.py",
+    "rc": 0,
+    "passed": 174,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "note": "An initial pytest-entrypoint invocation without $PWD on PYTHONPATH failed during collection in the pre-existing x49 test (ModuleNotFoundError: tools); the corrected python -m pytest invocation above completed successfully. No test assertion was changed."
+  },
+  "defect_check": {
+    "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x158_x156_repair_audit.py --check",
+    "rc": 1,
+    "expected_rc": 1,
+    "defect_reproduced": true,
+    "x156_false_accepts": 18,
+    "x158_strict_rejections": 18,
+    "controls_accepted": true
+  },
+  "evidence_check": {
+    "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x158_x156_repair_audit.py --check-evidence",
+    "rc": 0,
+    "evidence_reproduces": true
+  },
+  "static_checks": {
+    "py_compile": {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x158_x156_repair_audit.py tools/suboff_accuracy/x158_test_x156_repair_audit.py",
+      "rc": 0
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "rc": 0
+    }
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x158_x156_repair_audit.py": [],
+    "tools/suboff_accuracy/x158_test_x156_repair_audit.py": [],
+    "docs/suboff_accuracy/X158_x156_repair_audit.json": [],
+    "docs/suboff_accuracy/X158_x156_repair_audit.md": [],
+    "docs/suboff_accuracy/X158_verification.json": []
+  },
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0,
+  "status": "pending_independent_review",
+  "report_receipt": {
+    "id": 40129,
+    "status": "published",
+    "mission_id": 36589,
+    "scenario_key": "suboff",
+    "title_match": true,
+    "markdown_match": true,
+    "markdown_sha256": "f5aaf657b0eb8fef2f5a67cdac8edb5172c31bc0577b9c86daf66dd7e4b4aa02",
+    "figure_count": 1,
+    "six_sections_ok": true,
+    "readback_ok": true
+  }
+}
