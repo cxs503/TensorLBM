@@ -1,0 +1,149 @@
+{
+ "all_bf16_midpoints": {
+  "mismatches": 0,
+  "samples": 65278
+ },
+ "all_finite_bf16": {
+  "mismatches": 0,
+  "samples": 65280
+ },
+ "known_probes": [
+  {
+   "expected_bits": 16257,
+   "fixed_bits": 16257,
+   "fixed_matches": true,
+   "legacy_bits": 16258,
+   "legacy_matches": false,
+   "name": "below_tie_normal",
+   "source": 1.0117187490686774
+  },
+  {
+   "expected_bits": 1,
+   "fixed_bits": 1,
+   "fixed_matches": true,
+   "legacy_bits": 2,
+   "legacy_matches": false,
+   "name": "below_tie_subnormal",
+   "source": 1.3775324355275905e-40
+  },
+  {
+   "expected_bits": 16258,
+   "fixed_bits": 16258,
+   "fixed_matches": true,
+   "legacy_bits": 16258,
+   "legacy_matches": true,
+   "name": "exact_tie_odd_lower",
+   "source": 1.01171875
+  },
+  {
+   "expected_bits": 16256,
+   "fixed_bits": 16256,
+   "fixed_matches": true,
+   "legacy_bits": 16256,
+   "legacy_matches": true,
+   "name": "exact_tie_even_lower",
+   "source": 1.00390625
+  },
+  {
+   "expected_bits": 16258,
+   "fixed_bits": 16258,
+   "fixed_matches": true,
+   "legacy_bits": 16258,
+   "legacy_matches": true,
+   "name": "above_tie_normal",
+   "source": 1.0117187509313226
+  },
+  {
+   "expected_bits": 0,
+   "fixed_bits": 0,
+   "fixed_matches": true,
+   "legacy_bits": 0,
+   "legacy_matches": true,
+   "name": "positive_zero",
+   "source": 0.0
+  },
+  {
+   "expected_bits": 32768,
+   "fixed_bits": 32768,
+   "fixed_matches": true,
+   "legacy_bits": 32768,
+   "legacy_matches": true,
+   "name": "negative_zero",
+   "source": -0.0
+  },
+  {
+   "expected_bits": 128,
+   "fixed_bits": 128,
+   "fixed_matches": true,
+   "legacy_bits": 128,
+   "legacy_matches": true,
+   "name": "minimum_normal",
+   "source": 1.1754943508222875e-38
+  },
+  {
+   "expected_bits": 32639,
+   "fixed_bits": 32639,
+   "fixed_matches": true,
+   "legacy_bits": 32639,
+   "legacy_matches": true,
+   "name": "maximum_finite",
+   "source": 3.3895313892515355e+38
+  },
+  {
+   "expected_bits": 32639,
+   "fixed_bits": 32639,
+   "fixed_matches": true,
+   "legacy_bits": 32640,
+   "legacy_matches": false,
+   "name": "below_overflow_midpoint",
+   "source": 3.3961775292304597e+38
+  },
+  {
+   "expected_bits": 32640,
+   "fixed_bits": 32640,
+   "fixed_matches": true,
+   "legacy_bits": 32640,
+   "legacy_matches": true,
+   "name": "overflow_midpoint",
+   "source": 3.39617752923046e+38
+  }
+ ],
+ "near_midpoint_band": {
+  "fixed_mismatches_vs_scalar": 0,
+  "fixed_nonfinite_outputs": 0,
+  "legacy_mismatches_vs_fixed": 50000,
+  "legacy_mismatches_vs_scalar": 50000,
+  "samples": 50000
+ },
+ "production_module_sha256": "59eec69a69916553b3636866ee7272abdf09dec3be981b090d445541d6b5303b",
+ "random_fp32": {
+  "fixed_mismatches_vs_scalar": 0,
+  "fixed_nonfinite_outputs": 1,
+  "legacy_mismatches_vs_fixed": 0,
+  "legacy_mismatches_vs_scalar": 0,
+  "samples": 100000
+ },
+ "random_fp64": {
+  "fixed_mismatches_vs_scalar": 0,
+  "fixed_nonfinite_outputs": 43935,
+  "legacy_mismatches_vs_fixed": 0,
+  "legacy_mismatches_vs_scalar": 0,
+  "samples": 100000
+ },
+ "schema": "tensorlbm.bf16-rne-audit/1",
+ "torch_version": "2.7.1",
+ "wrapper": {
+  "expected_exact_quantized_value": 1.0078125,
+  "grad_dtypes": [
+   "torch.float64",
+   "torch.float64"
+  ],
+  "grad_left": 1.0,
+  "grad_right": 1.0078125,
+  "grad_right_matches": true,
+  "known_source": 1.0117187490686774,
+  "output": 1.0078125,
+  "output_matches": true,
+  "overflow_rejected": true
+ }
+}

@@ -1,0 +1,1 @@
+{"all_finite_bf16_mismatches": 0, "all_midpoint_mismatches": 0, "near_midpoint_fixed_mismatches": 0, "overflow_rejected": true, "random_fp32_fixed_mismatches": 0, "random_fp64_fixed_mismatches": 0}
