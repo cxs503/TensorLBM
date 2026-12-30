@@ -1,0 +1,5 @@
+Command:
+PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_adapp_1230_2027_44_periodic_ad_nested_audit.py -k 'not preceding_default_gate and not cumulative_gate and not archived_findings'
+
+Exit code: 0
+Final pytest summary: 17 passed, 25 deselected, 1 warning in 96.43s (0:01:36)

@@ -1,0 +1,62 @@
+{
+  "source_commit": "323cc03ebcbb0f6aa5c9e461fee590da36bbf0ce",
+  "target_source_commit": "5ce9bb335f8f5b3031657b10355e97427836b96b",
+  "collector": {
+    "command": "python3 -m tensorlbm.theme_adapp_1230_2027_44_periodic_ad_nested_audit --check --target docs/theme-adapp-1230-2027-44/preceding_evidence.json --output docs/theme-adapp-1230-2027-44/evidence.json --report docs/theme-adapp-1230-2027-44/REPORT.md",
+    "exit_code": 0,
+    "summary": {
+      "max_recompute_abs_error": 0.0,
+      "n_controls": 4,
+      "n_controls_accepted": 4,
+      "n_mutations": 12,
+      "n_naive_false_accepts": 12,
+      "n_strict_rejections": 12
+    }
+  },
+  "pytest_contract": {
+    "exit_code": 0,
+    "passed": 17,
+    "deselected": 25,
+    "warnings": 1,
+    "seconds": 96.43
+  },
+  "pytest_mutations": {
+    "exit_code": 0,
+    "passed": 25,
+    "deselected": 17,
+    "warnings": 1,
+    "seconds": 36.87
+  },
+  "pytest_total_passed": 42,
+  "ruff": {
+    "command": "python3 -m ruff check src/tensorlbm/theme_adapp_1230_2027_44_periodic_ad_nested_audit.py tests/test_theme_adapp_1230_2027_44_periodic_ad_nested_audit.py",
+    "exit_code": 0
+  },
+  "site_gate": {
+    "src/tensorlbm/theme_adapp_1230_2027_44_periodic_ad_nested_audit.py": [],
+    "tests/test_theme_adapp_1230_2027_44_periodic_ad_nested_audit.py": [],
+    "docs/theme-adapp-1230-2027-44/PREREG.json": [],
+    "docs/theme-adapp-1230-2027-44/preceding_evidence.json": [],
+    "docs/theme-adapp-1230-2027-44/evidence.json": [],
+    "docs/theme-adapp-1230-2027-44/REPORT.md": [],
+    "docs/theme-adapp-1230-2027-44/pytest_contract.txt": [],
+    "docs/theme-adapp-1230-2027-44/pytest_mutations.txt": []
+  },
+  "remote_jobs": [
+    {
+      "job_id": "cj18006",
+      "cores": 8,
+      "rc": 1,
+      "waited_s": null,
+      "wall_s": null,
+      "outcome": "failed before evidence generation because the staged local tree had no git metadata; not used for final evidence"
+    }
+  ],
+  "limitations": [
+    "multi-node rendezvous not run",
+    "large grids not run",
+    "long rollouts not run",
+    "performance scaling not run",
+    "physical drag accuracy not evaluated"
+  ]
+}
