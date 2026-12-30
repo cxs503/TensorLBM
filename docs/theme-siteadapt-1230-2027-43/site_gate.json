@@ -1,0 +1,27 @@
+{
+  "schema_version": "tensorlbm.siteadapt.site_gate.v1",
+  "files": {
+    "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_witness.py": [],
+    "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py": [],
+    "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_audit.py": [],
+    "tests/test_theme-siteadapt-1230-2027-43_t08_strict_witness_gate.py": [],
+    "docs/theme-siteadapt-1230-2027-43/REPORT.md": [],
+    "docs/theme-siteadapt-1230-2027-43/audit_check.rc.txt": [],
+    "docs/theme-siteadapt-1230-2027-43/audit_check.txt": [],
+    "docs/theme-siteadapt-1230-2027-43/audit_check_optimized.rc.txt": [],
+    "docs/theme-siteadapt-1230-2027-43/audit_check_optimized.txt": [],
+    "docs/theme-siteadapt-1230-2027-43/cli_accept.json": [],
+    "docs/theme-siteadapt-1230-2027-43/cli_reject.json": [],
+    "docs/theme-siteadapt-1230-2027-43/commands.txt": [],
+    "docs/theme-siteadapt-1230-2027-43/evidence.json": [],
+    "docs/theme-siteadapt-1230-2027-43/figure_meta.json": [],
+    "docs/theme-siteadapt-1230-2027-43/micro_smoke.json": [],
+    "docs/theme-siteadapt-1230-2027-43/micro_smoke_baseline.json": [],
+    "docs/theme-siteadapt-1230-2027-43/micro_smoke_partial.json": [],
+    "docs/theme-siteadapt-1230-2027-43/pytest.json": [],
+    "docs/theme-siteadapt-1230-2027-43/pytest.txt": [],
+    "docs/theme-siteadapt-1230-2027-43/resource.json": [],
+    "docs/theme-siteadapt-1230-2027-43/verdict.json": []
+  },
+  "all_clear": true
+}

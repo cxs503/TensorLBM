@@ -1,0 +1,8 @@
+command: PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-1858-78_t08_witness_gate.py tests/test_theme-siteadapt-1230-2027-43_t08_strict_witness_gate.py --junitxml=docs/theme-siteadapt-1230-2027-43/pytest.xml
+exit_code: 0
+tests: 42
+passed: 42
+failures: 0
+errors: 0
+skipped: 0
+time_s: 4.597

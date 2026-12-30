@@ -1,0 +1,10 @@
+command | exit_code | result
+PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-1858-78_t08_witness_gate.py tests/test_theme-siteadapt-1230-2027-43_t08_strict_witness_gate.py --junitxml=docs/theme-siteadapt-1230-2027-43/pytest.xml | 0 | 42 passed, 0 failed, 0 skipped
+PYTHONPATH=$PWD/src python3 benchmarks/theme-siteadapt-1230-2027-43_t08_strict_audit.py | 0 | old 7/7 false accepts; strict 7/7 rejects; stateful 1/1 old accept and 1/1 strict reject; controls 14/14; 50% regressions 7/7
+PYTHONPATH=$PWD/src python3 benchmarks/theme-siteadapt-1230-2027-43_t08_strict_audit.py --check | 0 | predeclared counts satisfied
+PYTHONPATH=$PWD/src python3 -O benchmarks/theme-siteadapt-1230-2027-43_t08_strict_audit.py --check | 0 | predeclared counts satisfied with assertions disabled
+ruff check benchmarks/theme-siteadapt-1230-2027-43_t08_strict_witness.py benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py benchmarks/theme-siteadapt-1230-2027-43_t08_strict_audit.py tests/test_theme-siteadapt-1230-2027-43_t08_strict_witness_gate.py | 0 | all checks passed
+PYTHONPATH=$PWD/src python3 benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py --results docs/theme-siteadapt-1230-2027-43/micro_smoke.json --baseline docs/theme-siteadapt-1230-2027-43/micro_smoke_baseline.json --out docs/theme-siteadapt-1230-2027-43/cli_accept.json | 0 | 7 labels accepted
+PYTHONPATH=$PWD/src python3 benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py --results docs/theme-siteadapt-1230-2027-43/micro_smoke_partial.json --baseline docs/theme-siteadapt-1230-2027-43/micro_smoke_baseline.json --out docs/theme-siteadapt-1230-2027-43/cli_reject.json | 2 | expected fail-closed rejection for 6 missing labels
+python3 -m py_compile benchmarks/theme-siteadapt-1230-2027-43_t08_strict_witness.py benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py benchmarks/theme-siteadapt-1230-2027-43_t08_strict_audit.py tests/test_theme-siteadapt-1230-2027-43_t08_strict_witness_gate.py | 0 | syntax checks passed
+site_gate scan harness over every added text file | 0 | all findings []
