@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "accepted": true,
+      "case": "inlet_bool"
+    },
+    {
+      "accepted": true,
+      "case": "inlet_complex"
+    },
+    {
+      "accepted": true,
+      "case": "inlet_vec1"
+    },
+    {
+      "accepted": true,
+      "case": "inlet_nan"
+    },
+    {
+      "accepted": true,
+      "case": "inlet_rho0_zero"
+    },
+    {
+      "accepted": true,
+      "case": "inlet_rho0_neg"
+    },
+    {
+      "accepted": true,
+      "case": "inlet_zouhe_ux1"
+    },
+    {
+      "accepted": true,
+      "case": "inlet_zouhe_ux_gt1"
+    },
+    {
+      "accepted": true,
+      "case": "outlet_str"
+    },
+    {
+      "accepted": true,
+      "case": "outlet_complex"
+    },
+    {
+      "accepted": true,
+      "case": "outlet_vec1"
+    },
+    {
+      "accepted": true,
+      "case": "outlet_nan"
+    },
+    {
+      "accepted": true,
+      "case": "wall_rho0_zero"
+    },
+    {
+      "accepted": true,
+      "case": "wall_rho0_neg"
+    },
+    {
+      "accepted": true,
+      "case": "wall_rho0_nan"
+    },
+    {
+      "accepted": true,
+      "case": "wall_ux_complex"
+    },
+    {
+      "accepted": true,
+      "case": "wall_ux_vec1"
+    },
+    {
+      "accepted": true,
+      "case": "wall_uy_inf"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "accepted": 18,
+    "cases": 18
+  },
+  "task_key": "theme-adapp-1229-2353-28"
+}

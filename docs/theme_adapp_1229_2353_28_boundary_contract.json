@@ -1,0 +1,303 @@
+{
+  "bitwise_pairs": [
+    {
+      "case": "inlet.equilibrium",
+      "equal": true
+    },
+    {
+      "case": "inlet.zouhe",
+      "equal": true
+    },
+    {
+      "case": "outlet.convective",
+      "equal": true
+    },
+    {
+      "case": "wall.freestream",
+      "equal": true
+    },
+    {
+      "case": "wall.per-face",
+      "equal": true
+    },
+    {
+      "case": "combined",
+      "equal": true
+    }
+  ],
+  "gradients": [
+    {
+      "ad": -0.7144579327985883,
+      "case": "inlet.equilibrium.ux",
+      "finite": true,
+      "nonzero": true,
+      "relative_error": 2.373872730175822e-11
+    },
+    {
+      "ad": -7.400578912513258,
+      "case": "inlet.zouhe.ux",
+      "finite": true,
+      "nonzero": true,
+      "relative_error": 1.2239509382624532e-10
+    },
+    {
+      "ad": -0.2641496962592397,
+      "case": "inlet.equilibrium.rho0",
+      "finite": true,
+      "nonzero": true,
+      "relative_error": 2.9997575520626017e-10
+    },
+    {
+      "ad": 1.2093068620056502,
+      "case": "outlet.convective.u_conv",
+      "finite": true,
+      "nonzero": true,
+      "relative_error": 2.3773675820677763e-10
+    },
+    {
+      "ad": -0.4083728021874666,
+      "case": "wall.freestream.ux",
+      "finite": true,
+      "nonzero": true,
+      "relative_error": 7.627446541410133e-11
+    },
+    {
+      "ad": 1.0222955226574855,
+      "case": "wall.freestream.rho0",
+      "finite": true,
+      "nonzero": true,
+      "relative_error": 3.318368309297812e-11
+    }
+  ],
+  "invalid_cases": [
+    {
+      "case": "inlet.ux=True",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=False",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=complex",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=tensor[1]",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=tensor[1,1]",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=bool-tensor",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=complex-tensor",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=nan",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=inf",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=-inf",
+      "rejected": true
+    },
+    {
+      "case": "inlet.ux=str",
+      "rejected": true
+    },
+    {
+      "case": "inlet.rho0=True",
+      "rejected": true
+    },
+    {
+      "case": "inlet.rho0=0",
+      "rejected": true
+    },
+    {
+      "case": "inlet.rho0=-1",
+      "rejected": true
+    },
+    {
+      "case": "inlet.rho0=nan",
+      "rejected": true
+    },
+    {
+      "case": "inlet.rho0=inf",
+      "rejected": true
+    },
+    {
+      "case": "inlet.rho0=tensor[1]",
+      "rejected": true
+    },
+    {
+      "case": "inlet.uy=complex",
+      "rejected": true
+    },
+    {
+      "case": "inlet.uz=nan",
+      "rejected": true
+    },
+    {
+      "case": "inlet.zouhe.ux=1",
+      "rejected": true
+    },
+    {
+      "case": "inlet.zouhe.ux>1",
+      "rejected": true
+    },
+    {
+      "case": "inlet.zouhe.ux=tensor(1)",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=True",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=False",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=complex",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=tensor[1]",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=bool-tensor",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=nan",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=inf",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=str",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=0",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv<0",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=1",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv>1",
+      "rejected": true
+    },
+    {
+      "case": "outlet.u_conv=tensor(1)",
+      "rejected": true
+    },
+    {
+      "case": "wall.rho0=True",
+      "rejected": true
+    },
+    {
+      "case": "wall.rho0=0",
+      "rejected": true
+    },
+    {
+      "case": "wall.rho0=-1",
+      "rejected": true
+    },
+    {
+      "case": "wall.rho0=nan",
+      "rejected": true
+    },
+    {
+      "case": "wall.rho0=inf",
+      "rejected": true
+    },
+    {
+      "case": "wall.rho0=tensor[1]",
+      "rejected": true
+    },
+    {
+      "case": "wall.ux=True",
+      "rejected": true
+    },
+    {
+      "case": "wall.ux=complex",
+      "rejected": true
+    },
+    {
+      "case": "wall.ux=tensor[1]",
+      "rejected": true
+    },
+    {
+      "case": "wall.ux=nan",
+      "rejected": true
+    },
+    {
+      "case": "wall.uy=inf",
+      "rejected": true
+    },
+    {
+      "case": "wall.uz=-inf",
+      "rejected": true
+    },
+    {
+      "case": "wall.uz=str",
+      "rejected": true
+    }
+  ],
+  "mutations": [
+    {
+      "case": "mutated.inlet.zouhe.ux",
+      "rejected": true
+    },
+    {
+      "case": "mutated.outlet.u_conv",
+      "rejected": true
+    },
+    {
+      "case": "mutated.wall.rho0",
+      "rejected": true
+    },
+    {
+      "case": "mutated.wall.override.ux",
+      "rejected": true
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "bitwise_pairs": 6,
+    "bitwise_pairs_equal": 6,
+    "false_accepts": [],
+    "fd_step": 1e-05,
+    "gradient_cases": 6,
+    "gradient_cases_pass": 6,
+    "gradient_tolerance": 1e-06,
+    "invalid_rejected": 48,
+    "invalid_total": 48,
+    "mutation_cases": 4,
+    "mutation_cases_rejected": 4,
+    "pass": true,
+    "unexpected_errors": [],
+    "valid_specs": 15,
+    "warning_cases": []
+  },
+  "task_key": "theme-adapp-1229-2353-28"
+}

@@ -74,6 +74,8 @@ memory-format optimisations are out of scope for this module.
 
 from __future__ import annotations
 
+import math
+import numbers
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
@@ -167,6 +169,43 @@ __all__ = [
 ]
 
 
+def _real_scalar_value(name: str, value: float | torch.Tensor, *, positive: bool = False) -> float:
+    """Validate a finite real scalar and return its detached numeric value.
+
+    Boundary specifications accept Python real scalars or 0-dim real tensors.
+    Validation deliberately reads a detached value only: a valid tensor keeps
+    its autograd connection and is returned to the caller unchanged.
+    """
+    if isinstance(value, torch.Tensor):
+        if value.ndim != 0 or value.dtype == torch.bool or value.is_complex():
+            raise ValueError(f"{name} must be a real scalar or 0-dim real tensor")
+        try:
+            numeric = float(value.detach().item())
+        except (RuntimeError, TypeError, ValueError) as error:
+            raise ValueError(f"{name} must be a finite real scalar") from error
+    else:
+        if isinstance(value, bool) or not isinstance(value, numbers.Real):
+            raise ValueError(f"{name} must be a real scalar or 0-dim real tensor")
+        numeric = float(value)
+    if not math.isfinite(numeric):
+        raise ValueError(f"{name} must be finite")
+    if positive and numeric <= 0.0:
+        raise ValueError(f"{name} must be positive")
+    return numeric
+
+
+def _tensor_version(value: float | torch.Tensor) -> tuple[int, int | None] | None:
+    """Return a cheap mutation signature for a tensor field, if versioned."""
+    if not isinstance(value, torch.Tensor):
+        return None
+    try:
+        return (id(value), value._version)
+    except RuntimeError:
+        # Inference tensors do not expose a version counter.  They remain valid
+        # inputs, but must be revalidated on every use rather than cached.
+        return (id(value), None)
+
+
 @dataclass(frozen=True)
 class InletSpec:
     """Differentiable velocity inlet on the plane x = 0.
@@ -202,7 +241,9 @@ class InletSpec:
     where the tangential contamination at the inlet is negligible.
     ``u_x`` must stay below 1 in lattice units (division by ``1 - u_x``).
 
-    All components accept floats or 0-dim tensors; tensors with
+    All components accept finite real scalars or 0-dim real tensors;
+    ``rho0`` must be positive and Zou/He ``ux`` must be below 1.  Invalid
+    values raise :class:`ValueError` at construction.  Tensors with
     ``requires_grad=True`` keep the boundary condition in the autograd graph
     (e.g. calibrating the free-stream velocity against measured drag).
     """
@@ -214,8 +255,26 @@ class InletSpec:
     method: str = "equilibrium"
 
     def __post_init__(self) -> None:
+        self._validate()
+
+    def _version_signature(self) -> tuple[tuple, bool]:
+        versions = tuple(_tensor_version(value) for value in (self.ux, self.uy, self.uz, self.rho0))
+        cacheable = all(version is None or version[1] is not None for version in versions)
+        return (self.method, versions), cacheable
+
+    def _validate(self) -> None:
+        signature, cacheable = self._version_signature()
+        if cacheable and getattr(self, "_validated_signature", None) == signature:
+            return
         if self.method not in ("equilibrium", "zouhe"):
             raise ValueError(f"inlet method must be 'equilibrium' or 'zouhe', got {self.method!r}")
+        ux = _real_scalar_value("inlet.ux", self.ux)
+        _real_scalar_value("inlet.uy", self.uy)
+        _real_scalar_value("inlet.uz", self.uz)
+        _real_scalar_value("inlet.rho0", self.rho0, positive=True)
+        if self.method == "zouhe" and ux >= 1.0:
+            raise ValueError("Zou/He inlet.ux must be less than 1 in lattice units")
+        object.__setattr__(self, "_validated_signature", signature if cacheable else None)
 
 
 @dataclass(frozen=True)
@@ -264,8 +323,27 @@ class OutletSpec:
     u_conv: float | torch.Tensor | None = None
 
     def __post_init__(self) -> None:
+        self._validate()
+
+    def _version_signature(self) -> tuple[tuple, bool]:
+        version = _tensor_version(self.u_conv) if self.u_conv is not None else None
+        cacheable = version is None or version[1] is not None
+        return (self.method, version), cacheable
+
+    def _validate(self) -> None:
+        signature, cacheable = self._version_signature()
+        if cacheable and getattr(self, "_validated_signature", None) == signature:
+            return
         if self.method not in ("copy", "convective"):
             raise ValueError(f"outlet method must be 'copy' or 'convective', got {self.method!r}")
+        if self.u_conv is not None:
+            u_conv = _real_scalar_value("outlet.u_conv", self.u_conv)
+            if self.method == "convective" and not 0.0 < u_conv < 1.0:
+                raise ValueError(
+                    "convective outlet Courant number must satisfy 0 < U_c < 1 "
+                    "(upwind CFL bound)"
+                )
+        object.__setattr__(self, "_validated_signature", signature if cacheable else None)
 
 
 @dataclass(frozen=True)
@@ -330,8 +408,9 @@ class WallSpec:
     overridden to ``"periodic"`` is a no-op like the shared default.
 
     ``rho0``/``ux``/``uy``/``uz`` are read by ``"freestream"`` only; they
-    accept floats or 0-dim tensors (graph-connected, e.g. a learnable
-    free-stream speed shared with the inlet).
+    accept finite real scalars or 0-dim real tensors, with positive ``rho0``.
+    Invalid values raise :class:`ValueError` at construction.  Tensors remain
+    graph-connected (e.g. a learnable free-stream speed shared with the inlet).
 
     Serialisation (A6+++): :meth:`to_dict` emits a plain-Python payload
     (tensor fields flattened to their numeric value — the autograd graph is
@@ -347,22 +426,52 @@ class WallSpec:
     overrides: Mapping[str, WallSpec] | None = None
 
     def __post_init__(self) -> None:
+        self._validate()
+
+    def _version_signature(self) -> tuple[tuple, bool]:
+        versions = tuple(
+            _tensor_version(value) for value in (self.rho0, self.ux, self.uy, self.uz)
+        )
+        cacheable = all(version is None or version[1] is not None for version in versions)
+        if self.overrides is None:
+            overrides = None
+        elif isinstance(self.overrides, Mapping):
+            overrides = tuple((key, id(spec)) for key, spec in self.overrides.items())
+        else:
+            overrides = ("invalid-mapping", id(self.overrides))
+        return (self.method, versions, overrides), cacheable
+
+    def _validate(self) -> None:
+        signature, cacheable = self._version_signature()
+        if cacheable and getattr(self, "_validated_signature", None) == signature:
+            if self.overrides is not None:
+                for spec in self.overrides.values():
+                    spec._validate()
+            return
         if self.method not in ("periodic", "free-slip", "freestream"):
             raise ValueError(
                 f"wall method must be 'periodic', 'free-slip' or 'freestream', got {self.method!r}"
             )
-        if self.overrides is None:
-            return
-        bad_keys = sorted(set(self.overrides) - set(_FACE_KEYS))
-        if bad_keys:
-            raise ValueError(f"wall overrides keys must be among {_FACE_KEYS}, got {bad_keys!r}")
-        for key, spec in self.overrides.items():
-            if not isinstance(spec, WallSpec):
-                raise ValueError(
-                    f"wall override for face {key!r} must be a WallSpec, got {type(spec).__name__}"
-                )
-            if spec.overrides is not None:
-                raise ValueError(f"wall override for face {key!r} cannot carry nested overrides")
+        _real_scalar_value("wall.rho0", self.rho0, positive=True)
+        _real_scalar_value("wall.ux", self.ux)
+        _real_scalar_value("wall.uy", self.uy)
+        _real_scalar_value("wall.uz", self.uz)
+        if self.overrides is not None:
+            if not isinstance(self.overrides, Mapping):
+                raise ValueError("wall overrides must be a mapping of face keys to WallSpec")
+            bad_keys = sorted(set(self.overrides) - set(_FACE_KEYS))
+            if bad_keys:
+                raise ValueError(f"wall overrides keys must be among {_FACE_KEYS}, got {bad_keys!r}")
+            for key, spec in self.overrides.items():
+                if not isinstance(spec, WallSpec):
+                    raise ValueError(
+                        f"wall override for face {key!r} must be a WallSpec, "
+                        f"got {type(spec).__name__}"
+                    )
+                if spec.overrides is not None:
+                    raise ValueError(f"wall override for face {key!r} cannot carry nested overrides")
+                spec._validate()
+        object.__setattr__(self, "_validated_signature", signature if cacheable else None)
 
     def to_dict(self) -> dict[str, object]:
         """Plain-Python payload of this spec (JSON-compatible types).
@@ -400,6 +509,20 @@ class WallSpec:
         if overrides is not None:
             kwargs["overrides"] = {key: cls.from_dict(spec) for key, spec in overrides.items()}
         return cls(**kwargs)
+
+
+def _validate_boundary_specs(
+    inlet: InletSpec | None = None,
+    outlet: OutletSpec | None = None,
+    walls: WallSpec | None = None,
+) -> None:
+    """Revalidate boundary specs at use time, including mutable tensor fields."""
+    if inlet is not None:
+        inlet._validate()
+    if outlet is not None:
+        outlet._validate()
+    if walls is not None:
+        walls._validate()
 
 
 def _collide_skip_solid(
@@ -734,6 +857,7 @@ def apply_boundaries(
 
     With no spec the state is returned unchanged (same object).
     """
+    _validate_boundary_specs(inlet=inlet, outlet=outlet, walls=walls)
     if walls is not None:
         f_str = _apply_walls(f_str, walls)
     if inlet is not None:
@@ -852,6 +976,7 @@ def differentiable_step(
         ``f_probe[..., -1:]`` is the outlet face to feed into the next
         step's ``outlet_prev``.
     """
+    _validate_boundary_specs(inlet=inlet, outlet=outlet, walls=walls)
     if soft is not None:
         if mask is not None:
             raise ValueError("pass either mask (hard solid) or soft (SoftGeometry), not both")

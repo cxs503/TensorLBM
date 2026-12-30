@@ -45,7 +45,13 @@ from ._lattice3d_primitives import (
     stream_permute,
     stream_shift_pieces_cached,
 )
-from .autograd_path import InletSpec, OutletSpec, WallSpec, apply_boundaries
+from .autograd_path import (
+    InletSpec,
+    OutletSpec,
+    WallSpec,
+    _validate_boundary_specs,
+    apply_boundaries,
+)
 from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
 from .mixed_ad import mixed_mm
@@ -274,6 +280,7 @@ def equilibrium_plane(
 
 def inlet_plane(inlet: InletSpec, dtype: torch.dtype, device: torch.device) -> torch.Tensor:
     """Equilibrium inlet plane ``(19, 1, 1, 1)`` of *inlet* (graph-connected for tensor spec fields)."""
+    inlet._validate()
     return equilibrium_plane(inlet.rho0, inlet.ux, inlet.uy, inlet.uz, dtype, device)
 
 
@@ -470,6 +477,7 @@ def apply_boundaries_(
     overwrites of *f_str* (traffic ~ planes only).  Any other spec goes through
     :func:`tensorlbm.autograd_path.apply_boundaries` unchanged (functional, single process).
     ``close_z`` tells which global z faces this tensor owns (z-slab executor)."""
+    _validate_boundary_specs(inlet=inlet, outlet=outlet, walls=walls)
     if not _simple_closures(inlet, outlet, walls):
         if close_z != (True, True):
             raise ValueError(
@@ -1075,6 +1083,7 @@ def differentiable_step_gemm(
     the probe is the post-stream / post-boundary / pre-bounce-back state — the sampling point for
     :func:`soft_force` (or :func:`tensorlbm.autograd_path.obstacle_force` with ``1 - w``, same value).
     """
+    _validate_boundary_specs(inlet=inlet, outlet=outlet, walls=walls)
     _validate_population(f)
     if collide is not None:
         raise ValueError("pass collide=None; select the built-in operator with collision=")
