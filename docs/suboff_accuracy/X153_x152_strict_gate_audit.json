@@ -1,0 +1,587 @@
+{
+  "checks_not_run": [
+    "No flow-solver step or new force history was produced.",
+    "Stationarity and the frozen three-part statistical gate were not assessed.",
+    "No physical C_T error against the SUBOFF experiment was evaluated.",
+    "No different-model or human review was performed; the reviewer shares the author's model family.",
+    "No concurrency, permissions, rollback, or resource-exhaustion test was performed.",
+    "Archived source-file hashes were compared to the X48 transcription; the original text files are not present in this repository snapshot."
+  ],
+  "disposition": "request_changes",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": {
+        "n_mutations": 24,
+        "n_x152_correct_rejection": 0,
+        "n_x152_false_accept": 23,
+        "n_x153_strict_rejected": 24
+      },
+      "finding": "X152 falsely accepts 23/24 predeclared semantic, provenance, geometric, dynamic-pressure, summary, and label mutations.",
+      "id": "X153-F1",
+      "likelihood": "certain",
+      "remediation": "Replace the partial checker with a validator that recomputes every coefficient and derived field from archived raw force, rho0, u_in, hull length, canonical areas, frozen reference, and source metadata.",
+      "scope": "X152 validate_analytic_case and downstream analytic-basis evidence consumers",
+      "severity": "major"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "exception": "OverflowError",
+        "mutation": "ct_ref_giant_integer",
+        "n_x152_uncaught_crash": 1
+      },
+      "finding": "X152 raises an uncaught OverflowError for a giant JSON integer instead of returning a fail-closed verdict.",
+      "id": "X153-F2",
+      "likelihood": "certain",
+      "remediation": "Catch numeric overflow at the scalar boundary and return a validation error.",
+      "scope": "X152 numeric conversion and CLI evidence checking",
+      "severity": "major"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "expected_normalization_increase_pct": 0.10757322831811411,
+        "expected_ratio_check_actual": 1.1609279324398212,
+        "n_cases": 4,
+        "n_partial_repairs_rejected_by_x153": 4,
+        "recorded_normalization_increase_pct": 16.092793243982094,
+        "recorded_ratio_check_actual": 1.1596804267665748
+      },
+      "finding": "The X152 repaired legal control is still not fully repaired: all four cases retain the ambiguous normalization_increase_pct value and the stale WSA-basis C_T/C_D check.",
+      "id": "X153-F3",
+      "likelihood": "certain",
+      "remediation": "Recompute normalization_increase_pct as 100*(S_WSA/S_analytic-1), update the embedded C_T/C_D check to the analytic-area ratio, and validate both.",
+      "scope": "X152 repair_case_reference_basis legal control",
+      "severity": "major"
+    },
+    {
+      "blocking": false,
+      "evidence": {
+        "max_physical_coefficient_relative_difference": 5.516313696457572e-16,
+        "n_cases": 4
+      },
+      "finding": "The physical coefficient migration is independently reproduced within floating-point roundoff; the defects are in evidence validation and derived-field semantics.",
+      "id": "X153-F4",
+      "likelihood": "certain",
+      "remediation": "Retain the force-invariance regression tests and add the stricter X153 gate.",
+      "scope": "X150 force migration algebra",
+      "severity": "info"
+    }
+  ],
+  "independent_recompute": {
+    "cases": [
+      {
+        "correct_anchor_rel_err_pct": 135541.85160948115,
+        "ct_ref_analytic": 0.003145446292654411,
+        "ct_ref_wsa": 0.0031420662705313055,
+        "expected_normalization_increase_pct": 0.10757322831811411,
+        "expected_ratio_check_actual": 1.1609279324398212,
+        "max_physical_coefficient_relative_difference": 5.516313696457572e-16,
+        "name": "L12_rest",
+        "source_hash_match": true,
+        "strict_repaired_case_valid": true,
+        "strict_repaired_errors": [],
+        "x152_partial_normalization_increase_pct": 16.092793243982094,
+        "x152_partial_ratio_check_actual": 1.1596804267665748,
+        "x152_partial_repair_accepted_by_x152": true,
+        "x152_partial_repair_strict_error_count": 3,
+        "x152_partial_repair_strict_errors": [
+          "missing ct_ref_analytic",
+          "normalization_increase_pct does not match the independently recomputed value",
+          "ct_over_cd check is stale or mixed-basis"
+        ]
+      },
+      {
+        "correct_anchor_rel_err_pct": 136060.79273193606,
+        "ct_ref_analytic": 0.003145446292654411,
+        "ct_ref_wsa": 0.0031420662705313055,
+        "expected_normalization_increase_pct": 0.10757322831811411,
+        "expected_ratio_check_actual": 1.1609279324398212,
+        "max_physical_coefficient_relative_difference": 2.153960989011543e-16,
+        "name": "L12_uniform",
+        "source_hash_match": true,
+        "strict_repaired_case_valid": true,
+        "strict_repaired_errors": [],
+        "x152_partial_normalization_increase_pct": 16.092793243982094,
+        "x152_partial_ratio_check_actual": 1.159680426766575,
+        "x152_partial_repair_accepted_by_x152": true,
+        "x152_partial_repair_strict_error_count": 3,
+        "x152_partial_repair_strict_errors": [
+          "missing ct_ref_analytic",
+          "normalization_increase_pct does not match the independently recomputed value",
+          "ct_over_cd check is stale or mixed-basis"
+        ]
+      },
+      {
+        "correct_anchor_rel_err_pct": 72840.07081008372,
+        "ct_ref_analytic": 0.003145446292654411,
+        "ct_ref_wsa": 0.0031420662705313055,
+        "expected_normalization_increase_pct": 0.10757322831811411,
+        "expected_ratio_check_actual": 1.160927932439821,
+        "max_physical_coefficient_relative_difference": 2.0863176637116532e-16,
+        "name": "L20_rest",
+        "source_hash_match": true,
+        "strict_repaired_case_valid": true,
+        "strict_repaired_errors": [],
+        "x152_partial_normalization_increase_pct": 16.092793243982072,
+        "x152_partial_ratio_check_actual": 1.1596804267665748,
+        "x152_partial_repair_accepted_by_x152": true,
+        "x152_partial_repair_strict_error_count": 3,
+        "x152_partial_repair_strict_errors": [
+          "missing ct_ref_analytic",
+          "normalization_increase_pct does not match the independently recomputed value",
+          "ct_over_cd check is stale or mixed-basis"
+        ]
+      },
+      {
+        "correct_anchor_rel_err_pct": 73692.48336517753,
+        "ct_ref_analytic": 0.003145446292654411,
+        "ct_ref_wsa": 0.0031420662705313055,
+        "expected_normalization_increase_pct": 0.10757322831811411,
+        "expected_ratio_check_actual": 1.160927932439821,
+        "max_physical_coefficient_relative_difference": 1.9132680575100996e-16,
+        "name": "L20_uniform",
+        "source_hash_match": true,
+        "strict_repaired_case_valid": true,
+        "strict_repaired_errors": [],
+        "x152_partial_normalization_increase_pct": 16.092793243982072,
+        "x152_partial_ratio_check_actual": 1.1596804267665746,
+        "x152_partial_repair_accepted_by_x152": true,
+        "x152_partial_repair_strict_error_count": 3,
+        "x152_partial_repair_strict_errors": [
+          "missing ct_ref_analytic",
+          "normalization_increase_pct does not match the independently recomputed value",
+          "ct_over_cd check is stale or mixed-basis"
+        ]
+      }
+    ],
+    "max_physical_coefficient_relative_difference": 5.516313696457572e-16,
+    "n_cases": 4,
+    "n_source_hash_matches": 4,
+    "n_strict_repaired_valid": 4,
+    "n_x152_partial_repairs_rejected_by_x153": 4
+  },
+  "legal_controls": {
+    "controls": [
+      {
+        "name": "fully_repaired_base",
+        "x152_outcome": "false_accept",
+        "x153_strict_accepted": true,
+        "x153_strict_errors": []
+      },
+      {
+        "name": "reordered_coefficient_keys",
+        "x152_outcome": "false_accept",
+        "x153_strict_accepted": true,
+        "x153_strict_errors": []
+      },
+      {
+        "name": "extra_top_level_metadata",
+        "x152_outcome": "false_accept",
+        "x153_strict_accepted": true,
+        "x153_strict_errors": []
+      },
+      {
+        "name": "extra_coefficient_metadata",
+        "x152_outcome": "false_accept",
+        "x153_strict_accepted": true,
+        "x153_strict_errors": []
+      },
+      {
+        "name": "explicit_dual_reference_fields",
+        "x152_outcome": "false_accept",
+        "x153_strict_accepted": true,
+        "x153_strict_errors": []
+      },
+      {
+        "name": "reordered_checks",
+        "x152_outcome": "false_accept",
+        "x153_strict_accepted": true,
+        "x153_strict_errors": []
+      },
+      {
+        "name": "extra_check_metadata",
+        "x152_outcome": "false_accept",
+        "x153_strict_accepted": true,
+        "x153_strict_errors": []
+      },
+      {
+        "name": "extra_raw_fx_metadata",
+        "x152_outcome": "false_accept",
+        "x153_strict_accepted": true,
+        "x153_strict_errors": []
+      }
+    ],
+    "n_controls": 8,
+    "n_x153_accepted": 8
+  },
+  "mutation_suite": {
+    "base_x152_outcome": "false_accept",
+    "mutations": [
+      {
+        "name": "ct_ref_wsa_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "ct_ref_wsa does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "ct_ref_wsa_missing",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "missing ct_ref_wsa"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "ct_ref_analytic_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "ct_ref_analytic does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "ct_series_mean_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "ct_series_mean does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "cd_series_mean_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "cd_series_mean does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "cd_tail_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "cd_tail does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "pi_dl_area_coherent_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "area_pi_dl_lu2 does not match the independently recomputed value",
+          "area_ratio_pi_dl_over_analytic does not match the independently recomputed value",
+          "area_ratio_pi_dl_over_wsa does not match the independently recomputed value",
+          "cd_series_mean does not match the independently recomputed value",
+          "cd_tail does not match the independently recomputed value",
+          "ct_over_cd_measured does not match the independently recomputed value",
+          "pi_dl_mislabel_bias_pct does not match the independently recomputed value",
+          "cd_series[0] does not reproduce raw force on pi*D*L"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "dynamic_pressure_coherent_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "dynamic_pressure does not match the independently recomputed value",
+          "ct_series_mean does not match the independently recomputed value",
+          "cd_series_mean does not match the independently recomputed value",
+          "ct_tail does not match the independently recomputed value",
+          "cd_tail does not match the independently recomputed value",
+          "ct_tail_anchor_rel_err_pct does not match the independently recomputed value",
+          "ct_series[0] does not reproduce raw force on S_analytic",
+          "cd_series[0] does not reproduce raw force on pi*D*L"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "rho0_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "inputs.rho0 does not match the archived source",
+          "dynamic_pressure does not match the independently recomputed value",
+          "ct_series_mean does not match the independently recomputed value",
+          "cd_series_mean does not match the independently recomputed value",
+          "ct_tail does not match the independently recomputed value",
+          "cd_tail does not match the independently recomputed value",
+          "ct_tail_anchor_rel_err_pct does not match the independently recomputed value",
+          "ct_series[0] does not reproduce raw force on S_analytic"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "u_in_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "inputs.sres does not match the archived source",
+          "dynamic_pressure does not match the independently recomputed value",
+          "ct_series_mean does not match the independently recomputed value",
+          "cd_series_mean does not match the independently recomputed value",
+          "ct_tail does not match the independently recomputed value",
+          "cd_tail does not match the independently recomputed value",
+          "ct_tail_anchor_rel_err_pct does not match the independently recomputed value",
+          "ct_series[0] does not reproduce raw force on S_analytic"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "source_fx_sha256_mutated",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "inputs.files does not match the archived source"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "source_sres_sha256_mutated",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "inputs.files does not match the archived source"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "raw_fx_step_mutated",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "raw_fx[0].step does not match the archived source"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "tail_rows_coherent_change",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "inputs.tail_rows does not match the archived source"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "normalization_increase_pct_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "normalization_increase_pct does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "pi_dl_mislabel_bias_pct_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "pi_dl_mislabel_bias_pct does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "area_ratio_pi_dl_over_analytic_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "area_ratio_pi_dl_over_analytic does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "area_ratio_pi_dl_over_wsa_plus_1pct",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "area_ratio_pi_dl_over_wsa does not match the independently recomputed value"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "anchor_error_is_diagnostic_only_false",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "anchor_error_is_diagnostic_only must be true"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "ct_normalization_contradictory_label",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "ct_normalization must unambiguously use S_analytic"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "ct_ref_normalization_contradictory_label",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "ct_ref_normalization must unambiguously use S_analytic"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "checks_ct_over_cd_stale",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "ct_over_cd check is stale or mixed-basis"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "summary_n_pass_increment",
+        "x152_detail": null,
+        "x152_errors": [],
+        "x152_exception": null,
+        "x152_outcome": "false_accept",
+        "x153_strict_errors": [
+          "summary.n_pass is inconsistent"
+        ],
+        "x153_strict_rejected": true
+      },
+      {
+        "name": "ct_ref_giant_integer",
+        "x152_detail": "int too large to convert to float",
+        "x152_errors": [],
+        "x152_exception": "OverflowError",
+        "x152_outcome": "uncaught_crash",
+        "x153_strict_errors": [
+          "ct_ref is outside the finite float range"
+        ],
+        "x153_strict_rejected": true
+      }
+    ],
+    "n_mutations": 24,
+    "n_x152_correct_rejection": 0,
+    "n_x152_false_accept": 23,
+    "n_x152_uncaught_crash": 1,
+    "n_x153_strict_rejected": 24
+  },
+  "overstated_claims": [
+    "X152's 16/16 mutation result is reproducible but does not establish strictness outside its own mutation list.",
+    "X152's repaired legal control is accepted by X152 but still contains stale and ambiguous derived fields.",
+    "No physical C_T accuracy or stationarity claim is made by this audit."
+  ],
+  "reference": {
+    "analytic_area_m2": 5.991554691192238,
+    "analytic_richardson_m2": 5.991554691192238,
+    "ct_ref_analytic": 0.003145446292654411,
+    "ct_ref_wsa": 0.0031420662705313055,
+    "frustum_coarse_m2": 5.991554674715083,
+    "frustum_fine_m2": 5.9915546870729495,
+    "length_m": 4.356,
+    "pi_dl_area_m2": 6.955763269708958,
+    "r_over_l": 0.058343057176196034,
+    "reference_conversion_factor": 1.0010757322831814,
+    "samples_coarse": 100001.0,
+    "samples_fine": 200001.0,
+    "wsa_m2": 5.998
+  },
+  "schema": "suboff-accuracy/x153-x152-strict-gate-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "stationarity_assessed": false
+  },
+  "source_files": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "docs/suboff_accuracy/X152_target_X150_evidence.json": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8",
+    "docs/suboff_accuracy/X152_target_code_reproduction.json": "b1427b7f5f8d4ca709cd2c900e539b721b878f4bc928b7ea42acb5d568daa58b",
+    "docs/suboff_accuracy/X152_x150_mixed_basis_audit.json": "f1f9aedaaa7dfab9bccc68b3ee7deb8572020c77e2e1ff92f0fbcdfde33bddfd",
+    "docs/suboff_accuracy/X153_prereg.json": "08cbb73ba61afb68a560a871f3f8b75820a89bda9b3ed400e5c96cd0b2d48bcc",
+    "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+    "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py": "7abee008153d2b5685dd6bc9da575e8fc9ed89c27d64e30ef109a58c26fee991",
+    "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py": "e958b31858675df2afafa9315cad4253736d52206a7bb855cc5c82ddb83d6bf7",
+    "tools/suboff_accuracy/x153_audit_x152.py": "23915d7f7a57a93318162d520746800f33425c89ffc2ab6af7fb4fe32340a72b",
+    "tools/suboff_accuracy/x153_test_audit_x152.py": "8e4d1a4d4f98b6c4f75f194c147631d78436003b6fdd82e60365db230dd5ad36"
+  },
+  "summary": {
+    "max_physical_coefficient_relative_difference": 5.516313696457572e-16,
+    "n_cases": 4,
+    "n_legal_controls": 8,
+    "n_mutations": 24,
+    "n_source_hash_matches": 4,
+    "n_strict_repaired_valid": 4,
+    "n_x152_correct_rejection": 0,
+    "n_x152_false_accept": 23,
+    "n_x152_partial_repairs_rejected_by_x153": 4,
+    "n_x152_uncaught_crash": 1,
+    "n_x153_legal_controls_accepted": 8,
+    "n_x153_strict_rejected": 24
+  },
+  "target": {
+    "artifact_sha256": {
+      "docs/suboff_accuracy/X152_target_X150_evidence.json": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8",
+      "docs/suboff_accuracy/X152_target_code_reproduction.json": "b1427b7f5f8d4ca709cd2c900e539b721b878f4bc928b7ea42acb5d568daa58b",
+      "docs/suboff_accuracy/X152_x150_mixed_basis_audit.json": "f1f9aedaaa7dfab9bccc68b3ee7deb8572020c77e2e1ff92f0fbcdfde33bddfd",
+      "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py": "7abee008153d2b5685dd6bc9da575e8fc9ed89c27d64e30ef109a58c26fee991",
+      "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py": "e958b31858675df2afafa9315cad4253736d52206a7bb855cc5c82ddb83d6bf7"
+    },
+    "commit": "2282cba46c3a72da9d70ce3df7553ac4d74c3064",
+    "prereg_sha256": "08cbb73ba61afb68a560a871f3f8b75820a89bda9b3ed400e5c96cd0b2d48bcc"
+  }
+}
