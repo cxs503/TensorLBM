@@ -1,0 +1,88 @@
+{
+  "case": {
+    "L": 20,
+    "steps": 50,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "eps": 0.5,
+    "P": 1
+  },
+  "tol": 1e-06,
+  "torch": {
+    "ms_per_step": 44.32,
+    "wall_s": 7.025,
+    "finite": true,
+    "fx_last": 0.43587303,
+    "ct_last": 1.6514234783659107
+  },
+  "smallk": {
+    "ms_per_step": 32.245,
+    "wall_s": 5.668,
+    "finite": true,
+    "fx_last": 0.43587303,
+    "ct_last": 1.6514234783659107
+  },
+  "equivalence": {
+    "fx_max_rel_diff": 0.0,
+    "final_pop_max_rel_diff": 0.0,
+    "ct_last_rel_diff": 0.0,
+    "n_force_samples": 11
+  },
+  "timing": {
+    "ms_per_step_torch": 44.32,
+    "ms_per_step_smallk": 32.245,
+    "timing_rel_diff": 0.27245036101083037
+  },
+  "smallk_kernel": {
+    "P_at_f_supported": true,
+    "M_at_packed_supported": true,
+    "both_supported": true,
+    "build_info": {
+      "available": true,
+      "sve": false,
+      "nt_store": false,
+      "prefetch": false,
+      "sme": false,
+      "axpy": false,
+      "grouped_axpy": false
+    },
+    "last_error": null
+  },
+  "gate": {
+    "pass": true,
+    "reasons": []
+  },
+  "pass": true,
+  "gate_test": {
+    "n_counterexamples": 3,
+    "n_rejected": 3,
+    "all_rejected": true,
+    "legal_pass": true,
+    "pass": true,
+    "details": {
+      "ce1_no_geometry": {
+        "pass": false,
+        "reasons": [
+          "no soft geometry (eps=1e-06)",
+          "zero force (no hull/boundaries)"
+        ]
+      },
+      "ce2_tautological": {
+        "pass": false,
+        "reasons": [
+          "tautological timing (ms_a=0.0, ms_b=0.0)"
+        ]
+      },
+      "ce3_no_force": {
+        "pass": false,
+        "reasons": [
+          "missing force observer (hist_a=0, hist_b=0)"
+        ]
+      },
+      "legal": {
+        "pass": true,
+        "reasons": []
+      }
+    }
+  }
+}
