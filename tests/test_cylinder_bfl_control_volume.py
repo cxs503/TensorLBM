@@ -218,3 +218,78 @@ def test_cylinder_checkpoint_can_resume(tmp_path) -> None:
                 resume=True,
             )
         )
+
+
+def test_cylinder_restart_rejects_incompatible_or_corrupt_state(tmp_path) -> None:
+    """A resumed run cannot silently mix old BFL semantics or lose force samples."""
+    checkpoint = tmp_path / "restart.pt"
+    common = dict(
+        nx=48, ny=36, nz=1, radius=4, reynolds=20, lattice_speed=0.04,
+        warmup_steps=2, ramp_steps=2, sponge_width=3, cv_margin=2,
+        report_interval=0, checkpoint_interval=2, checkpoint_path=str(checkpoint),
+        device="cpu", collision_model="planar_cumulant_d2q9",
+    )
+    run_cylinder_bfl_control_volume(CylinderBFLControlVolumeConfig(**common, steps=4))
+    pristine = torch.load(checkpoint, weights_only=True)
+    assert pristine["configuration"]["bfl_moving_wall_correction"] == "far_branch_scaled_v1"
+
+    import copy
+
+    for reason in ("old_wall", "schema", "step", "shape", "dtype", "nan", "history", "history_nan"):
+        state = copy.deepcopy(pristine)
+        if reason == "old_wall":
+            del state["configuration"]["bfl_moving_wall_correction"]
+        elif reason == "schema":
+            state["schema"] = "unknown"
+        elif reason == "step":
+            state["step"] = 0
+        elif reason == "shape":
+            state["populations"] = state["populations"][..., :-1]
+        elif reason == "dtype":
+            state["populations"] = state["populations"].double()
+        elif reason == "nan":
+            state["populations"][0, 0, 0, 0] = torch.nan
+        elif reason == "history":
+            state["drag_force_history"] = state["drag_force_history"][:-1]
+        else:
+            state["lift_force_history"][0] = torch.nan
+        torch.save(state, checkpoint)
+        with pytest.raises(ValueError, match="checkpoint"):
+            run_cylinder_bfl_control_volume(
+                CylinderBFLControlVolumeConfig(**common, steps=6, resume=True)
+            )
+
+    torch.save(pristine, checkpoint)
+    resumed = run_cylinder_bfl_control_volume(
+        CylinderBFLControlVolumeConfig(**common, steps=6, resume=True)
+    )
+    from_restart = torch.load(checkpoint, weights_only=True)
+    uninterrupted_path = tmp_path / "uninterrupted.pt"
+    uninterrupted = run_cylinder_bfl_control_volume(
+        CylinderBFLControlVolumeConfig(
+            **(common | {"checkpoint_path": str(uninterrupted_path)}), steps=6
+        )
+    )
+    direct = torch.load(uninterrupted_path, weights_only=True)
+    for field in ("populations", "drag_force_history", "bfl_drag_history", "lift_force_history"):
+        assert torch.equal(from_restart[field], direct[field]), field
+    assert resumed["result"]["cd_control_volume"] == uninterrupted["result"]["cd_control_volume"]
+
+
+@pytest.mark.parametrize("nz", [1, 3])
+def test_sparse_stationary_cylinder_matches_dense_trajectory(tmp_path, nz):
+    common = dict(
+        nx=48, ny=40, nz=nz, radius=4, reynolds=30, lattice_speed=0.04,
+        warmup_steps=2, ramp_steps=4, sponge_width=3, cv_margin=2,
+        report_interval=0, steps=24, device="cpu",
+        collision_model="planar_cumulant_d2q9",
+    )
+    states = []
+    for backend in ("dense", "sparse_stationary"):
+        path = tmp_path / f"{backend}.pt"
+        run_cylinder_bfl_control_volume(CylinderBFLControlVolumeConfig(
+            **common, bfl_backend=backend, checkpoint_path=str(path)
+        ))
+        states.append(torch.load(path, weights_only=True))
+    for field in ("populations", "drag_force_history", "bfl_drag_history", "lift_force_history"):
+        assert torch.equal(states[0][field], states[1][field]), field

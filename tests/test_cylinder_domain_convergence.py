@@ -16,6 +16,8 @@ def _record(width_diameters: float) -> dict[str, object]:
         "schema": "tensorlbm-cylinder-bfl-control-volume-v4",
         "configuration": {
             "schema_version": 4,
+            "bfl_moving_wall_correction": "far_branch_scaled_v1",
+            "bfl_backend": "dense",
             "shape_zyx": [3, width_diameters * 2.0 * radius, 360],
             "radius": radius,
             "center_x_fraction": 0.3,
@@ -148,3 +150,15 @@ def test_streamwise_pair_rejects_unexpanded_downstream() -> None:
 
     assert result["acceptance"]["recorded_clearances_match_shape"] is False
     assert result["acceptance"]["causal_pair_admitted"] is False
+
+
+@pytest.mark.parametrize("version", [None, "legacy_unscaled"])
+def test_old_moving_wall_evidence_cannot_be_promoted(records, version):
+    for record in records:
+        if version is None:
+            record["configuration"].pop("bfl_moving_wall_correction")
+        else:
+            record["configuration"]["bfl_moving_wall_correction"] = version
+    result = assess_cylinder_domain_convergence(records)
+    assert not result["configuration_identity"]["current_moving_wall_contract"]
+    assert not result["admitted"]

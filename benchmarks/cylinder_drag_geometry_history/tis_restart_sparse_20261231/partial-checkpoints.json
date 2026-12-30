@@ -1,0 +1,125 @@
+[
+  {
+    "diameter": 10.0,
+    "step": 6000,
+    "configuration": {
+      "schema_version": 4,
+      "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+      "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+      "shape_zyx": [
+        1,
+        200,
+        200
+      ],
+      "radius": 5.0,
+      "center_x_fraction": 0.3,
+      "reynolds": 100.0,
+      "lattice_speed": 0.08,
+      "collision_model": "planar_cumulant_d2q9",
+      "collision_chunk_cells": 0,
+      "compile_natural_kbc": false,
+      "warmup_steps": 4000,
+      "ramp_steps": 2000,
+      "sponge_width": 20,
+      "sponge_strength": 0.2,
+      "sponge_inlet": false,
+      "cv_margin": 8,
+      "far_field_mode": "non_equilibrium_extrapolation",
+      "periodic_axes": [
+        "z"
+      ],
+      "link_force_frame": "laboratory_after_wall_activation"
+    },
+    "source_commit": "ccffe199cf396990273720e42467b08d5123ee84",
+    "bfl_blob": "fa96caa8f9efea2d1cc8f788608f8e88e536a76c",
+    "checkpoint_sha256": "0c64a5681f3287b39803a243a7bd3d8e11f990cf6cca095dfe1fac6593330d16",
+    "finite_populations": true,
+    "rho_min_max": [
+      0.9807564616203308,
+      1.0128709077835083
+    ],
+    "sample_count": 2000,
+    "expected_sample_count": 2000,
+    "admitted": false,
+    "scope": "partial old-format checkpoint from corrected BFL local process, not a final report",
+    "cd_mean": 1.2569215680705383,
+    "link_cd_mean": 1.256920832209289,
+    "observer_difference_pct": 5.8544722913590617e-05,
+    "lift_rms": 0.0011342409308515381,
+    "partial_strouhal": 0.12009906526181234,
+    "partial_cycles": 1.9215850441889974,
+    "stationarity": {
+      "sample_count": 2000,
+      "block_size": 250,
+      "block_count": 8,
+      "mean": 1.2569215680705383,
+      "block_means": [
+        1.2612075540237129,
+        1.2592456268612295,
+        1.2577592458110303,
+        1.2566488024313003,
+        1.2558308795560151,
+        1.2552428303752095,
+        1.2548404680565,
+        1.2545971374493092
+      ],
+      "relative_range_pct": 0.5259211666286459,
+      "half_mean_drift_pct": 0.2854178425839908,
+      "linear_trend_pct": 0.5082913231206916,
+      "standard_error_pct": 0.06578598518312155,
+      "confidence95_half_width_pct": 0.15558385495808247,
+      "autocorrelation_zero_crossing_lag": 708,
+      "integrated_autocorrelation_time_steps": 640.5990148700216,
+      "effective_sample_count": 3.122077857715411,
+      "autocorrelation_standard_error_pct": 0.09970752032851125,
+      "dominant_period_steps": 1000.0,
+      "dominant_period_power_fraction": 0.3849865325808968,
+      "finite": true,
+      "sufficiently_sampled": true
+    }
+  },
+  {
+    "diameter": 12.0,
+    "step": 4000,
+    "configuration": {
+      "schema_version": 4,
+      "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+      "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+      "shape_zyx": [
+        1,
+        240,
+        240
+      ],
+      "radius": 6.0,
+      "center_x_fraction": 0.3,
+      "reynolds": 100.0,
+      "lattice_speed": 0.08,
+      "collision_model": "planar_cumulant_d2q9",
+      "collision_chunk_cells": 0,
+      "compile_natural_kbc": false,
+      "warmup_steps": 5000,
+      "ramp_steps": 2000,
+      "sponge_width": 20,
+      "sponge_strength": 0.2,
+      "sponge_inlet": false,
+      "cv_margin": 8,
+      "far_field_mode": "non_equilibrium_extrapolation",
+      "periodic_axes": [
+        "z"
+      ],
+      "link_force_frame": "laboratory_after_wall_activation"
+    },
+    "source_commit": "ccffe199cf396990273720e42467b08d5123ee84",
+    "bfl_blob": "fa96caa8f9efea2d1cc8f788608f8e88e536a76c",
+    "checkpoint_sha256": "3875b8d47a1bb8835d007c20eadfa823cf66aa619094ec192aa87e22a54fcd62",
+    "finite_populations": true,
+    "rho_min_max": [
+      0.9863508939743042,
+      1.012654423713684
+    ],
+    "sample_count": 0,
+    "expected_sample_count": 0,
+    "admitted": false,
+    "scope": "partial old-format checkpoint from corrected BFL local process, not a final report"
+  }
+]

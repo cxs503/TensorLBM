@@ -5,6 +5,8 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING
 
+from .cylinder_contract import BFL_MOVING_WALL_CORRECTION
+
 from .spatial_convergence import assess_spatial_convergence
 
 if TYPE_CHECKING:
@@ -13,6 +15,8 @@ if TYPE_CHECKING:
 
 _IDENTITY_FIELDS = (
     "schema_version",
+    "bfl_moving_wall_correction",
+    "bfl_backend",
     "center_x_fraction",
     "reynolds",
     "lattice_speed",
@@ -97,6 +101,10 @@ def assess_cylinder_grid_convergence(
     required_present = all(
         field in configuration for *_, configuration, _ in parsed for field in required_fields
     )
+    wall_contract_current = all(
+        configuration.get("bfl_moving_wall_correction") == BFL_MOVING_WALL_CORRECTION
+        for *_, configuration, _ in parsed
+    )
     identity_equal = required_present and all(
         configuration.get(field) == baseline.get(field)
         for *_, configuration, _ in parsed[1:]
@@ -167,6 +175,7 @@ def assess_cylinder_grid_convergence(
     provenance_admitted = (
         schema_valid
         and required_present
+        and wall_contract_current
         and identity_equal
         and scaled_invariant
         and references_invariant
@@ -201,6 +210,7 @@ def assess_cylinder_grid_convergence(
             "required_fields_present": required_present,
             "legacy_execution_defaults_normalized": (legacy_execution_defaults_normalized),
             "identity_fields_equal": identity_equal,
+            "current_moving_wall_contract": wall_contract_current,
             "spanwise_cells_invariant": spanwise_invariant,
             "domain_over_radius": domain_ratios,
             "scaled_spatial_parameters": spatial_ratios,
