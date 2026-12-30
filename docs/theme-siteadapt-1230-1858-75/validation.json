@@ -1,0 +1,65 @@
+{
+  "base_reproduction": {
+    "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_siteadapt_1229_1943_42_route_audit.py::test_audit_tool_micro_run",
+    "failed": 1,
+    "failed_tests": [
+      "tests/test_theme_siteadapt_1229_1943_42_route_audit.py::test_audit_tool_micro_run"
+    ],
+    "failure_codes": [
+      "executed_kernel_missing"
+    ],
+    "passed": 0,
+    "returncode": 1,
+    "source": "origin/main version of src/tensorlbm/gemm_step.py (temporarily restored in a finally block)"
+  },
+  "schema": "theme-siteadapt-mm-out-storage-alias-validation/v1",
+  "source_sha256": {
+    "src/tensorlbm/gemm_step.py": "5ab6f24758800b172932a0dade0533b4495c5217b762dcc0df2b057f36160d6c",
+    "tests/test-theme-siteadapt-1230-1858-75_mm_out_alias.py": "4a0f7782ff282b6679abffb79d8c32b0dec0eca66dd547e92f5534ae5c586cd0",
+    "tools/theme-siteadapt-1230-1858-75_mm_out_alias_audit.py": "82e7e9e598a0f8762f43700e4e4ce0494c6e68c6bdef64f165392e9c9f933ae3"
+  },
+  "suites": {
+    "gemm_step_regression": {
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_gemm_step.py",
+      "failed": 0,
+      "failed_tests": [],
+      "failure_codes": [],
+      "passed": 37,
+      "returncode": 0,
+      "skipped": 0
+    },
+    "new_alias_tests": {
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test-theme-siteadapt-1230-1858-75_mm_out_alias.py",
+      "failed": 0,
+      "failed_tests": [],
+      "failure_codes": [],
+      "passed": 24,
+      "returncode": 0,
+      "skipped": 0
+    },
+    "route_audit_related": {
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_siteadapt_1229_1943_42_route_audit.py",
+      "failed": 2,
+      "failed_tests": [
+        "tests/test_theme_siteadapt_1229_1943_42_route_audit.py::test_committed_evidence_passes_contract",
+        "tests/test_theme_siteadapt_1229_1943_42_route_audit.py::test_audit_tool_micro_run"
+      ],
+      "failure_codes": [
+        "executed_kernel_missing",
+        "source_digest_mismatch"
+      ],
+      "passed": 24,
+      "returncode": 1,
+      "skipped": 0
+    },
+    "smallk_out_contract": {
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_siteadapt_1229_1959_55_out_contract.py",
+      "failed": 0,
+      "failed_tests": [],
+      "failure_codes": [],
+      "passed": 18,
+      "returncode": 0,
+      "skipped": 0
+    }
+  }
+}
