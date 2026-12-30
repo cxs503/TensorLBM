@@ -1,0 +1,77 @@
+{
+  "schema": "x204-verification/v1",
+  "code_commit": "29e0c1f0e508037e608e10fe7967a09147aabeb2",
+  "generated_at": "2026-12-30T15:27:17.647278+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x204_test_x184_scientific_audit.py",
+      "exit_code": 0,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x184_test_x114_evidence_audit.py",
+      "exit_code": 0,
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x204_x184_scientific_audit.py --check",
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x204_x184_scientific_audit.py tools/suboff_accuracy/x204_test_x184_scientific_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "files_scanned": 8,
+    "all_empty": true,
+    "results": {
+      "docs/suboff_accuracy/X204_prereg.json": [],
+      "docs/suboff_accuracy/X204_x184_scientific_audit.json": [],
+      "docs/suboff_accuracy/X204_x184_scientific_audit.md": [],
+      "docs/suboff_accuracy/X204_review.md": [],
+      "docs/suboff_accuracy/X204_report_receipt.json": [],
+      "tools/suboff_accuracy/x204_x184_scientific_audit.py": [],
+      "tools/suboff_accuracy/x204_test_x184_scientific_audit.py": [],
+      "docs/suboff_accuracy/X204_verification.json": []
+    }
+  },
+  "report": {
+    "report_id": 40373,
+    "http_status": 200,
+    "readback_ok": true,
+    "title": "DONE — X204 rejects X184 stair extrapolation: 0.984 is 12.19x out of domain",
+    "payload_bytes": 119427,
+    "payload_sha256": "4fbdecb2d69133e4dc142bdbf3cca5ca5631d496911a891dab082f9fa0c47969",
+    "markdown_sha256": "b758954b84bd94c7d4e56f7a367a37bc3fff673727d97fcc0c903c8f9b0c448c",
+    "figure_sha256": "bc5d4f11085fcdb38705e98601562863756d15e6f1d2cde8e30538c5c9736d76",
+    "matched_title": true
+  },
+  "resource_accounting": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "remote_node_hours": 0,
+    "wall_since_claim_s": 258.915326,
+    "tool_calls_approx": 66
+  },
+  "claims": {
+    "arithmetic_identity": true,
+    "synthetic_recovery": true,
+    "physical_accuracy": "not_evaluated",
+    "engineering_acceptance": "not_claimed",
+    "independent_review": "pending"
+  },
+  "all_checks_pass": true
+}

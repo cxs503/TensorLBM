@@ -1,0 +1,697 @@
+{
+  "schema": "x184-scientific-claim-audit/v1",
+  "target": {
+    "commit": "41374212886700eebb3110ecbaf7b117be8fde30",
+    "sha256": {
+      "source": "6038c118e915c502f209363f37e5b4d261c6095706976b716dbf6aa6408945e1",
+      "results": "c8bf1e062724803cc6afe998ab0c36b85fa78df16b21fd49edad0eb4510fcdcc"
+    }
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "physical_accuracy_claim": false,
+    "engineering_acceptance_claim": false,
+    "independence": "same-executor static adversarial audit; different-model review pending"
+  },
+  "prereg": {
+    "object": {
+      "lane": "X204",
+      "kind": "audit",
+      "target": "X184 stair-step scientific inference (tools/suboff_accuracy/x184_stair_step_estimation.py; docs/suboff_accuracy/X184_stair_step_results.json)",
+      "hypothesis": "X184 的 fit_stair_step 实际拟合 C_T=exp(a)L^-p，其 L→∞ 极限为 0；ct_smooth=exp(a) 是 L=1 尺度而非光滑极限。对 p>0，l_for_2pct=(1.02)^(-1/p) 恒小于 1.02，因此在 L=12/20/30/40 上必然外推超域。改用 C_INF+A L^-p 的模型依赖估计与留一法不能支持“很粗网格即 <2%”的工程结论。",
+      "predicted_sign": "negative（拒绝 X184 的阶梯误差外推声明）",
+      "predicted_magnitude": "旧 L_for_2pct/min(L) < 1/12；修正三参数拟合的 L_for_2pct 高于最大观测 L=40，留一法范围跨至少 2 倍；合成非零渐近值控制中旧模型不得作为几何误差门。",
+      "distinguishing_experiment": "对同一归档四点分别复算旧纯幂律与 C_INF+A L^-p 三参数模型，做留一法与预生成合成控制；若修正模型也在观测域内稳定给出 <2%，则本假设证伪。",
+      "falsification_condition": "旧 l_for_2pct 落在观测 L 范围内且模型语义检查通过；或修正模型全留一法 L_for_2pct 均 ≤40 且合成控制恢复误差≤1e-8。",
+      "planned_runs": [
+        "x204_static_replay",
+        "x204_synthetic_controls"
+      ],
+      "created_at": "2026-12-30T15:22:46.668583+00:00",
+      "blind_status": "archived values inspected during task selection; not blind for archived numerical outcomes; synthetic controls predeclared before implementation",
+      "thresholds": {
+        "identity_rel_tol": 1e-12,
+        "synthetic_parameter_rel_tol": 1e-08,
+        "min_synthetic_controls": 8,
+        "loo_spread_ratio": 2.0
+      },
+      "confounders": [
+        "four transient non-stationary points",
+        "soft wall and resolved-Re effects",
+        "piDL versus wetted-area normalization",
+        "no smooth-geometry reference",
+        "three-parameter model with only four points"
+      ],
+      "analysis": "deterministic profiled least squares for C_INF and A at fixed p; bounded p search; leave-one-out refits; exact old-formula algebra; synthetic known-parameter recovery; no physical accuracy claim."
+    },
+    "canonical_sha256": "92827f1fe32d60bcbb07d29b19c1913e814adbe6dd18aa9464c118ca5e1854dc"
+  },
+  "archived_input": {
+    "lengths": [
+      12.0,
+      20.0,
+      30.0,
+      40.0
+    ],
+    "C_T": [
+      1.2786102883154125,
+      0.6005301068347726,
+      0.36431560817358843,
+      0.2930891301903863
+    ],
+    "stored_fit": {
+      "p": 1.2424622917132355,
+      "R2": 0.9865164619554193,
+      "ct_smooth": 26.558891384301912,
+      "l_for_2pct": 0.9841881292808011,
+      "a": 3.2793645836882193,
+      "b": -1.2424622917132355
+    }
+  },
+  "old_model_replay": {
+    "fit": {
+      "model": "C_T=exp(a)*L^-p",
+      "a": 3.2793645836882503,
+      "b": -1.2424622917132453,
+      "p": 1.2424622917132453,
+      "R2": 0.9865164619554193,
+      "scale_at_L1": 26.55889138430274,
+      "limit_at_infinite_L": 0.0,
+      "l_for_2pct_relative_to_L1": 0.9841881292808012,
+      "l_for_2pct_upper_bound_for_positive_p": 1.02
+    },
+    "stored_identity_relative_errors": {
+      "a": 9.479350007049982e-15,
+      "b": 7.863387631047975e-15,
+      "p": 7.863387631047975e-15,
+      "R2": 0.0,
+      "scale_at_L1": 3.1167802721230736e-14,
+      "l_for_2pct": 1.1280597597092092e-16
+    },
+    "max_stored_identity_relative_error": 3.1167802721230736e-14,
+    "min_observed_L": 12.0,
+    "max_observed_L": 40.0,
+    "extrapolation_factor_min_L_over_l2": 12.192790832347308,
+    "gate": {
+      "engineering_eligible": false,
+      "reasons": [
+        "l_for_2pct_outside_observed_domain"
+      ]
+    }
+  },
+  "asymptotic_model": {
+    "full_fit": {
+      "model": "C_T=C_INF+A*L^-p",
+      "C_INF": 0.1731977530364655,
+      "A": 116.98241687628732,
+      "p": 1.8759031600375293,
+      "SSE": 7.974962274448553e-05,
+      "RMSE": 0.004465132213733585,
+      "l_for_2pct": 259.455548677816,
+      "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+    },
+    "leave_one_out": [
+      {
+        "omitted_index": 0,
+        "omitted_L": 12.0,
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.22199123504288784,
+        "A": 521.1070219408799,
+        "p": 2.412562702164617,
+        "SSE": 2.1262266586035084e-31,
+        "RMSE": 2.6622212897024595e-16,
+        "l_for_2pct": 126.2751413306282,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      {
+        "omitted_index": 1,
+        "omitted_L": 20.0,
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.20686481620364683,
+        "A": 194.52539215359988,
+        "p": 2.0931466798457135,
+        "SSE": 2.2186712959340957e-31,
+        "RMSE": 2.7194799110210365e-16,
+        "l_for_2pct": 170.67511885148602,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      {
+        "omitted_index": 2,
+        "omitted_L": 30.0,
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.17765424837480678,
+        "A": 115.67611204715206,
+        "p": 1.8731549610288805,
+        "SSE": 6.162975822039155e-32,
+        "RMSE": 1.4332917616497527e-16,
+        "l_for_2pct": 256.51391550099373,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      {
+        "omitted_index": 3,
+        "omitted_L": 40.0,
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.13933285822145405,
+        "A": 92.70928722212675,
+        "p": 1.7703177805548715,
+        "SSE": 1.639351568662415e-30,
+        "RMSE": 7.39222918264492e-16,
+        "l_for_2pct": 358.3984197518512,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      }
+    ],
+    "l2_min": 126.2751413306282,
+    "l2_max": 358.3984197518512,
+    "l2_spread_ratio": 2.8382341605419463,
+    "gate": {
+      "engineering_eligible": false,
+      "reasons": [
+        "l_for_2pct_outside_observed_domain",
+        "not_stationary",
+        "no_independent_smooth_reference",
+        "leave_one_out_spread_exceeds_2x"
+      ],
+      "C_INF": 0.1731977530364655,
+      "l_for_2pct": 259.455548677816,
+      "loo_spread_ratio": 2.8382341605419463
+    }
+  },
+  "synthetic_controls": [
+    {
+      "id": "synthetic_01",
+      "truth": {
+        "C_INF": 0.2,
+        "A": 0.5,
+        "p": 1.5,
+        "l_for_2pct": 24.999999999999996
+      },
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "values": [
+        0.2120281306081172,
+        0.20559016994374948,
+        0.20304290309725093,
+        0.20197642353760525
+      ],
+      "old_fit": {
+        "model": "C_T=exp(a)*L^-p",
+        "a": -1.4544167150236418,
+        "b": -0.04050543420489305,
+        "p": 0.04050543420489305,
+        "R2": 0.9463945094762728,
+        "scale_at_L1": 0.23353654253850714,
+        "limit_at_infinite_L": 0.0,
+        "l_for_2pct_relative_to_L1": 0.6133079140356105,
+        "l_for_2pct_upper_bound_for_positive_p": 1.02
+      },
+      "old_gate": {
+        "engineering_eligible": false,
+        "reasons": [
+          "l_for_2pct_outside_observed_domain"
+        ]
+      },
+      "corrected_fit": {
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.19999999999999998,
+        "A": 0.49999999999998734,
+        "p": 1.4999999999999902,
+        "SSE": 7.703719777548943e-34,
+        "RMSE": 1.3877787807814457e-17,
+        "l_for_2pct": 25.000000000000096,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      "relative_errors": {
+        "C_INF": 1.3877787807814457e-16,
+        "A": 2.531308496145357e-14,
+        "p": 6.5133084111342514e-15,
+        "l_for_2pct": 3.9790393202565614e-15
+      },
+      "recovered": true
+    },
+    {
+      "id": "synthetic_02",
+      "truth": {
+        "C_INF": 0.1,
+        "A": 2.0,
+        "p": 1.0,
+        "l_for_2pct": 1000.0
+      },
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "values": [
+        0.26666666666666666,
+        0.2,
+        0.16666666666666669,
+        0.15000000000000002
+      ],
+      "old_fit": {
+        "model": "C_T=exp(a)*L^-p",
+        "a": -0.14587613117095377,
+        "b": -0.4802088280031276,
+        "p": 0.4802088280031276,
+        "R2": 0.9921602690978449,
+        "scale_at_L1": 0.8642647520173175,
+        "limit_at_infinite_L": 0.0,
+        "l_for_2pct_relative_to_L1": 0.9596011661214541,
+        "l_for_2pct_upper_bound_for_positive_p": 1.02
+      },
+      "old_gate": {
+        "engineering_eligible": false,
+        "reasons": [
+          "l_for_2pct_outside_observed_domain"
+        ]
+      },
+      "corrected_fit": {
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.10000000000000157,
+        "A": 2.000000000000059,
+        "p": 1.0000000000000155,
+        "SSE": 5.007417855406813e-32,
+        "RMSE": 1.1188630228279524e-16,
+        "l_for_2pct": 999.9999999999063,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      "relative_errors": {
+        "C_INF": 1.5681900222830336e-14,
+        "A": 2.9531932455029164e-14,
+        "p": 1.554312234475219e-14,
+        "l_for_2pct": 9.36779542826116e-14
+      },
+      "recovered": true
+    },
+    {
+      "id": "synthetic_03",
+      "truth": {
+        "C_INF": 0.3,
+        "A": 8.0,
+        "p": 2.0,
+        "l_for_2pct": 36.51483716701107
+      },
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "values": [
+        0.3555555555555555,
+        0.32,
+        0.3088888888888889,
+        0.305
+      ],
+      "old_fit": {
+        "model": "C_T=exp(a)*L^-p",
+        "a": -0.7325296714694435,
+        "b": -0.12772594238994808,
+        "p": 0.12772594238994808,
+        "R2": 0.9198098708922446,
+        "scale_at_L1": 0.4806914592928359,
+        "limit_at_infinite_L": 0.0,
+        "l_for_2pct_relative_to_L1": 0.8563809404153407,
+        "l_for_2pct_upper_bound_for_positive_p": 1.02
+      },
+      "old_gate": {
+        "engineering_eligible": false,
+        "reasons": [
+          "l_for_2pct_outside_observed_domain"
+        ]
+      },
+      "corrected_fit": {
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.3,
+        "A": 7.999999999999922,
+        "p": 1.9999999999999964,
+        "SSE": 0.0,
+        "RMSE": 0.0,
+        "l_for_2pct": 36.51483716701113,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      "relative_errors": {
+        "C_INF": 0.0,
+        "A": 9.769962616701378e-15,
+        "p": 1.7763568394002505e-15,
+        "l_for_2pct": 1.5567211377889581e-15
+      },
+      "recovered": true
+    },
+    {
+      "id": "synthetic_04",
+      "truth": {
+        "C_INF": 0.05,
+        "A": 0.2,
+        "p": 0.8,
+        "l_for_2pct": 752.1206186172786
+      },
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "values": [
+        0.0773958638252871,
+        0.0682056420302608,
+        0.06316233657223214,
+        0.06045639552591273
+      ],
+      "old_fit": {
+        "model": "C_T=exp(a)*L^-p",
+        "a": -2.0552892643625578,
+        "b": -0.20609589187206803,
+        "p": 0.20609589187206803,
+        "R2": 0.9897952148267478,
+        "scale_at_L1": 0.1280557882435955,
+        "limit_at_infinite_L": 0.0,
+        "l_for_2pct_relative_to_L1": 0.9083872251288289,
+        "l_for_2pct_upper_bound_for_positive_p": 1.02
+      },
+      "old_gate": {
+        "engineering_eligible": false,
+        "reasons": [
+          "l_for_2pct_outside_observed_domain"
+        ]
+      },
+      "corrected_fit": {
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.0500000000000001,
+        "A": 0.20000000000000134,
+        "p": 0.8000000000000043,
+        "SSE": 4.333342374871281e-34,
+        "RMSE": 1.0408340855860843e-17,
+        "l_for_2pct": 752.1206186172566,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      "relative_errors": {
+        "C_INF": 1.942890293094024e-15,
+        "A": 6.661338147750939e-15,
+        "p": 5.2735593669694936e-15,
+        "l_for_2pct": 2.9324081765688784e-14
+      },
+      "recovered": true
+    },
+    {
+      "id": "synthetic_05",
+      "truth": {
+        "C_INF": 0.4,
+        "A": 20.0,
+        "p": 2.5,
+        "l_for_2pct": 22.86525259636632
+      },
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "values": [
+        0.440093768693724,
+        0.41118033988749897,
+        0.40405720412966795,
+        0.40197642353760527
+      ],
+      "old_fit": {
+        "model": "C_T=exp(a)*L^-p",
+        "a": -0.6455804688983008,
+        "b": -0.07515320852227825,
+        "p": 0.07515320852227825,
+        "R2": 0.8828734741836891,
+        "scale_at_L1": 0.5243580801926814,
+        "limit_at_infinite_L": 0.0,
+        "l_for_2pct_relative_to_L1": 0.768360108374719,
+        "l_for_2pct_upper_bound_for_positive_p": 1.02
+      },
+      "old_gate": {
+        "engineering_eligible": false,
+        "reasons": [
+          "l_for_2pct_outside_observed_domain"
+        ]
+      },
+      "corrected_fit": {
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.39999999999999986,
+        "A": 19.99999999999816,
+        "p": 2.499999999999961,
+        "SSE": 1.8488927466117464e-32,
+        "RMSE": 6.798699777552591e-17,
+        "l_for_2pct": 22.865252596366595,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      "relative_errors": {
+        "C_INF": 4.163336342344337e-16,
+        "A": 9.201528428093297e-14,
+        "p": 1.5631940186722205e-14,
+        "l_for_2pct": 1.19639593796183e-14
+      },
+      "recovered": true
+    },
+    {
+      "id": "synthetic_06",
+      "truth": {
+        "C_INF": 0.15,
+        "A": 1.5,
+        "p": 1.2,
+        "l_for_2pct": 177.47683298777855
+      },
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "values": [
+        0.22604554273665073,
+        0.19119602037397943,
+        0.1753247842056059,
+        0.1679316093710632
+      ],
+      "old_fit": {
+        "model": "C_T=exp(a)*L^-p",
+        "a": -0.8865968696527683,
+        "b": -0.2482277892610539,
+        "p": 0.2482277892610539,
+        "R2": 0.9751202102989562,
+        "scale_at_L1": 0.41205564846955106,
+        "limit_at_infinite_L": 0.0,
+        "l_for_2pct_relative_to_L1": 0.923323120901601,
+        "l_for_2pct_upper_bound_for_positive_p": 1.02
+      },
+      "old_gate": {
+        "engineering_eligible": false,
+        "reasons": [
+          "l_for_2pct_outside_observed_domain"
+        ]
+      },
+      "corrected_fit": {
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.1499999999999995,
+        "A": 1.4999999999999503,
+        "p": 1.1999999999999842,
+        "SSE": 1.0014835710813626e-32,
+        "RMSE": 5.003707553108401e-17,
+        "l_for_2pct": 177.47683298778625,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      "relative_errors": {
+        "C_INF": 3.3306690738754696e-15,
+        "A": 3.315866100213801e-14,
+        "p": 1.313763912473102e-14,
+        "l_for_2pct": 4.3398809444441025e-14
+      },
+      "recovered": true
+    },
+    {
+      "id": "synthetic_07",
+      "truth": {
+        "C_INF": 0.25,
+        "A": 5.0,
+        "p": 1.8,
+        "l_for_2pct": 46.41588833612779
+      },
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "values": [
+        0.30707471630268146,
+        0.272757052537826,
+        0.26096861381019343,
+        0.25653524720369547
+      ],
+      "old_fit": {
+        "model": "C_T=exp(a)*L^-p",
+        "a": -0.8247071904925753,
+        "b": -0.14994003502520356,
+        "p": 0.14994003502520356,
+        "R2": 0.9344898667427182,
+        "scale_at_L1": 0.438363330625629,
+        "limit_at_infinite_L": 0.0,
+        "l_for_2pct_relative_to_L1": 0.8762793794367163,
+        "l_for_2pct_upper_bound_for_positive_p": 1.02
+      },
+      "old_gate": {
+        "engineering_eligible": false,
+        "reasons": [
+          "l_for_2pct_outside_observed_domain"
+        ]
+      },
+      "corrected_fit": {
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.24999999999999975,
+        "A": 4.999999999999851,
+        "p": 1.7999999999999856,
+        "SSE": 1.8488927466117464e-32,
+        "RMSE": 6.798699777552591e-17,
+        "l_for_2pct": 46.415888336128475,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      "relative_errors": {
+        "C_INF": 9.992007221626409e-16,
+        "A": 2.984279490192421e-14,
+        "p": 8.018277400070574e-15,
+        "l_for_2pct": 1.4695852019248492e-14
+      },
+      "recovered": true
+    },
+    {
+      "id": "synthetic_08",
+      "truth": {
+        "C_INF": 0.12,
+        "A": 0.8,
+        "p": 1.6,
+        "l_for_2pct": 37.739767107399864
+      },
+      "lengths": [
+        12.0,
+        20.0,
+        30.0,
+        40.0
+      ],
+      "values": [
+        0.13501066709467346,
+        0.12662890803467997,
+        0.12346494208081439,
+        0.12218672414788655
+      ],
+      "old_fit": {
+        "model": "C_T=exp(a)*L^-p",
+        "a": -1.8041427841621587,
+        "b": -0.08323533336473758,
+        "p": 0.08323533336473758,
+        "R2": 0.9428717033197018,
+        "scale_at_L1": 0.16461550713300116,
+        "limit_at_infinite_L": 0.0,
+        "l_for_2pct_relative_to_L1": 0.7882725989710374,
+        "l_for_2pct_upper_bound_for_positive_p": 1.02
+      },
+      "old_gate": {
+        "engineering_eligible": false,
+        "reasons": [
+          "l_for_2pct_outside_observed_domain"
+        ]
+      },
+      "corrected_fit": {
+        "model": "C_T=C_INF+A*L^-p",
+        "C_INF": 0.11999999999999998,
+        "A": 0.8000000000000164,
+        "p": 1.600000000000007,
+        "SSE": 4.044452883213195e-33,
+        "RMSE": 3.179800655392251e-17,
+        "l_for_2pct": 37.739767107399736,
+        "l_for_2pct_formula": "(0.02*C_INF/A)^(-1/p)"
+      },
+      "relative_errors": {
+        "C_INF": 1.1564823173178715e-16,
+        "A": 2.040034807748725e-14,
+        "p": 4.3021142204224816e-15,
+        "l_for_2pct": 3.388936981853827e-15
+      },
+      "recovered": true
+    }
+  ],
+  "gate_controls": {
+    "canonical_old": {
+      "engineering_eligible": false,
+      "reasons": [
+        "l_for_2pct_outside_observed_domain"
+      ]
+    },
+    "canonical_corrected": {
+      "engineering_eligible": false,
+      "reasons": [
+        "l_for_2pct_outside_observed_domain",
+        "not_stationary",
+        "no_independent_smooth_reference",
+        "leave_one_out_spread_exceeds_2x"
+      ],
+      "C_INF": 0.1731977530364655,
+      "l_for_2pct": 259.455548677816,
+      "loo_spread_ratio": 2.8382341605419463
+    },
+    "legal_in_domain_stationary": {
+      "engineering_eligible": true,
+      "reasons": [],
+      "C_INF": 0.19999999999999998,
+      "l_for_2pct": 25.000000000000096,
+      "loo_spread_ratio": 1.0000000000000628
+    }
+  },
+  "findings": [
+    {
+      "id": "X204-F1",
+      "severity": "HIGH",
+      "claim": "ct_smooth is the smooth-geometry asymptote",
+      "evidence": "The implemented model is C_T=exp(a)L^-p, so its limit at infinite L is zero and exp(a)=C_T(1)."
+    },
+    {
+      "id": "X204-F2",
+      "severity": "HIGH",
+      "claim": "L_for_2pct=0.984 supports sub-2% stair error on the studied grids",
+      "evidence": "For every p>0, (1.02)^(-1/p)<1.02, while the smallest observed L is 12; the extrapolation factor is greater than 12."
+    },
+    {
+      "id": "X204-F3",
+      "severity": "HIGH",
+      "claim": "the four transient points identify a geometry-only error law",
+      "evidence": "No independent smooth geometry or stationarity triple is present; the non-zero-asymptote fit is model-dependent and leave-one-out L_for_2pct spans more than 2x."
+    }
+  ],
+  "limitations": [
+    "No solver was rerun; the audit replays the archived four C_T values only.",
+    "The archived runs are not stationary and have no independent smooth-geometry reference.",
+    "The corrected three-parameter fit has four observations and is a diagnostic, not an identified engineering error law.",
+    "The archived numerical values were inspected during task selection; blind status is limited to the predeclared synthetic controls.",
+    "Different-model independent review and main-anchor accuracy evaluation were not performed."
+  ],
+  "summary": {
+    "old_model_limit": 0.0,
+    "ct_smooth_equals_C_at_L1": 0.0,
+    "old_l_for_2pct": 0.9841881292808012,
+    "old_extrapolation_factor": 12.192790832347308,
+    "corrected_C_INF": 0.1731977530364655,
+    "corrected_A": 116.98241687628732,
+    "corrected_p": 1.8759031600375293,
+    "corrected_l_for_2pct": 259.455548677816,
+    "loo_l2_min": 126.2751413306282,
+    "loo_l2_max": 358.3984197518512,
+    "loo_spread_ratio": 2.8382341605419463,
+    "synthetic_recovered": 8,
+    "synthetic_total": 8,
+    "old_gate_false_accepts": 0,
+    "canonical_old_engineering_eligible": false,
+    "canonical_corrected_engineering_eligible": false,
+    "legal_control_engineering_eligible": true
+  },
+  "generated_at": "2026-12-30T15:24:42.620973+00:00"
+}
