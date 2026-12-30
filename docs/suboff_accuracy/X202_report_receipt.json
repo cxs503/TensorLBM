@@ -1,0 +1,15 @@
+{
+  "schema": "suboff-x202-report-receipt/v1",
+  "created_utc": "2026-12-30T15:24:37.134582+00:00",
+  "title": "DONE — X202 finds X195 boundary variant inert; real C_T delta 0.01495 vs false 0",
+  "mission_id": 36824,
+  "post_status": 200,
+  "report_id": 40371,
+  "readback_status": 200,
+  "payload_bytes": 63222,
+  "figures": 1,
+  "markdown_sha256": "f97d6821203dcd85bfbd9dbb8a85a8ccef67ed577b32753e84d8cccbe7b3d33d",
+  "readback_title_match": true,
+  "readback_mission_match": true,
+  "status": "published"
+}

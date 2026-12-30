@@ -1,0 +1,122 @@
+{
+  "schema": "suboff-accuracy/x202-verification/v1",
+  "lane": "X202",
+  "status": "pending_independent_review",
+  "created_at": "2026-12-30T15:24:06.793697+00:00",
+  "target": {
+    "lane": "X195",
+    "commit": "8bff68eac83683b174d4386232c6029381a9c400",
+    "tool": "tools/suboff_accuracy/x195_h4_sensitivity.py",
+    "tool_sha256": "0ef9cc33f2fa7625d6fed9dce84a483dade613c6963c8fb707c3c0e3720f6e3d",
+    "result": "docs/suboff_accuracy/X195_h4_sensitivity.json",
+    "result_sha256": "13a712f2c29c17307a5f4dfae9e10a13578ca4bb3f111216caf2dca306c62603"
+  },
+  "key_numbers": {
+    "x195_variant_load_count": 1,
+    "x195_variant_only_in_tag": true,
+    "x195_archived_max_abs_ct_delta": 0.0,
+    "x195_reduced_max_abs_ct_delta": 0.0,
+    "x120_real_max_abs_ct_delta": 0.014946102615833845,
+    "x120_equilibrium_mean_ct_delta_pct": 3.028310591418074,
+    "x120_zero_gradient_mean_ct_delta_pct": 0.15111784141757267,
+    "predeclared_mutations": 12,
+    "strict_rejections": 12,
+    "legal_controls": 4,
+    "legal_controls_accepted": 4,
+    "additional_type_and_schema_tests": 6,
+    "x202_pytest_passed": 41,
+    "related_x120_pytest_passed": 85,
+    "combined_pytest_passed": 126,
+    "h4_confirmed_by_x195": false
+  },
+  "commands": [
+    {
+      "command": "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 PYTHONPATH=$PWD/src:$PWD/tools/suboff_accuracy python3 tools/suboff_accuracy/x202_x195_h4_audit.py --run",
+      "exit_code": 1,
+      "result": "Initial evidence validation failed because setup_s_max is timing metadata and was not yet excluded from the archived config fingerprint; no evidence file was written."
+    },
+    {
+      "command": "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 PYTHONPATH=$PWD/src:$PWD/tools/suboff_accuracy python3 tools/suboff_accuracy/x202_x195_h4_audit.py --run",
+      "exit_code": 0,
+      "result": "X202 run PASS: real_max_abs_ct_delta=0.014946102615833845"
+    },
+    {
+      "command": "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 PYTHONPATH=$PWD/src:$PWD/tools/suboff_accuracy python3 tools/suboff_accuracy/x202_x195_h4_audit.py --check",
+      "exit_code": 0,
+      "result": "X202 --check PASS"
+    },
+    {
+      "command": "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 PYTHONPATH=$PWD/src:$PWD/tools/suboff_accuracy python3 -m pytest -q tools/suboff_accuracy/x202_test_x195_h4_audit.py",
+      "exit_code": 0,
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 PYTHONPATH=$PWD/src:$PWD/tools/suboff_accuracy python3 -m pytest -q tools/suboff_accuracy/x202_test_x195_h4_audit.py tools/suboff_accuracy/x120_test_boundary_variants.py",
+      "exit_code": 0,
+      "passed": 126,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x195_h4_sensitivity.py --check",
+      "exit_code": 0,
+      "result": "X195 archived artifact still loads; this is not a validity endorsement."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "clean"
+    }
+  ],
+  "resources": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "solver_steps": 360,
+    "affinity_cpus": 4,
+    "wall_seconds_since_prereg": 1085.718387,
+    "tool_calls": null,
+    "tool_calls_note": "Not instrumented; no remote job accounting applies."
+  },
+  "checks_not_run": [
+    "Different-model independent review.",
+    "Long-run, grid-convergence, remote, accelerator, concurrency, permission, rollback, and resource-exhaustion campaigns.",
+    "Stationary physical C_T or experimental-anchor error assessment.",
+    "Field-cloud comparison; this audit archives force histories and harness evidence, not a field dataset."
+  ],
+  "overstated_claims_avoided": [
+    "No H4 confirmation is claimed.",
+    "No stationary physical C_T is claimed.",
+    "No engineering acceptance or maturity-level upgrade is claimed."
+  ],
+  "file_sha256": {
+    "docs/suboff_accuracy/X202_prereg.json": "4c0de7a85c25510426356fa71d720026157b68c68635a1073d53e3ea1b6515b7",
+    "docs/suboff_accuracy/X202_x195_h4_audit.json": "b3b5aa95e41a66cf76e0f46b15b2641e1ad9477050e73ffd0fdd4011ff7a29fc",
+    "docs/suboff_accuracy/X202_x195_h4_audit.md": "625366f4953cdcd08e733a201753a5ae7550edc7d3b16bb5009eee7ca9dc4bd0",
+    "tools/suboff_accuracy/x202_x195_h4_audit.py": "330fb354b1dc002ca53b26fea39f643ce57744c3ed1f9125a513b18697ff0a82",
+    "tools/suboff_accuracy/x202_test_x195_h4_audit.py": "4d6007e754c6962a0817da8f229b5e6ad426fb88f9f888197ae92b98abcdacec",
+    "docs/suboff_accuracy/X202_report_receipt.json": "5cca1ebd2f7811589be7f0c7dc76cbe9155e2245206c8a8c5c14712d57e47608"
+  },
+  "site_gate": {
+    "docs/suboff_accuracy/X202_prereg.json": [],
+    "docs/suboff_accuracy/X202_x195_h4_audit.json": [],
+    "docs/suboff_accuracy/X202_x195_h4_audit.md": [],
+    "tools/suboff_accuracy/x202_x195_h4_audit.py": [],
+    "tools/suboff_accuracy/x202_test_x195_h4_audit.py": [],
+    "docs/suboff_accuracy/X202_report_receipt.json": []
+  },
+  "report": {
+    "report_id": 40371,
+    "status": "published",
+    "post_status": 200,
+    "readback_status": 200,
+    "title_match": true,
+    "mission_match": true,
+    "payload_bytes": 63222,
+    "figures": 1
+  }
+}
