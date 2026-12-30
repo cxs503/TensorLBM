@@ -447,7 +447,35 @@
    "one_plus_k_ref": 1.0752831648415304,
    "CT_hybrid_M4": 0.08361526008795404,
    "err_pct_M4_hybrid": 2561.1552045277253,
-   "fric_over_ITTC_anchor": 1.0523190363691977
+   "fric_over_ITTC_anchor": 1.0523190363691977,
+   "protocol_stationarity": {
+    "flow_through_steps": 1333.3333333333335,
+    "warmup_steps": 600,
+    "warmup_ftt": 0.44999999999999996,
+    "window_fraction": 0.5,
+    "n_post_warmup_samples": 600,
+    "n_ftt_blocks": 0,
+    "half_mean_drift_pct": 22.365572222092627,
+    "trend_pct": 15.392834359669902,
+    "ci95_pct_ftt_blocks": null,
+    "ci95_pct_equal_blocks": 32.600038588372186,
+    "post_warmup_mean": 0.08798992992151564,
+    "stationary": false,
+    "stationarity_verdict": "not_stationary",
+    "precondition_warmup_ge_2ftt": false,
+    "precondition_window_ge_20pct": true,
+    "item2_split_half_le_2pct": false,
+    "item3_ci95_ftt_le_1pct": false
+   },
+   "valid_for_M1": false,
+   "eligible_M1_pass": false,
+   "warmup_metadata": {
+    "declared_warmup_steps": 0,
+    "window_start_steps": 600,
+    "effective_warmup_steps": 600,
+    "conflict": true,
+    "resolution": "window_start_steps is the effective post-warmup boundary"
+   }
   },
   {
    "run_id": "S0-A3",
@@ -538,7 +566,35 @@
    "one_plus_k_ref": 1.1492135500165703,
    "CT_hybrid_M4": 0.08080539679810025,
    "err_pct_M4_hybrid": 2600.7392453707644,
-   "fric_over_ITTC_anchor": 1.0597300313122087
+   "fric_over_ITTC_anchor": 1.0597300313122087,
+   "protocol_stationarity": {
+    "flow_through_steps": 1333.3333333333335,
+    "warmup_steps": 600,
+    "warmup_ftt": 0.44999999999999996,
+    "window_fraction": 0.5,
+    "n_post_warmup_samples": 600,
+    "n_ftt_blocks": 0,
+    "half_mean_drift_pct": 25.00690389063893,
+    "trend_pct": 183.18300627338363,
+    "ci95_pct_ftt_blocks": null,
+    "ci95_pct_equal_blocks": 37.51353103573921,
+    "post_warmup_mean": 0.08563190567904623,
+    "stationary": false,
+    "stationarity_verdict": "not_stationary",
+    "precondition_warmup_ge_2ftt": false,
+    "precondition_window_ge_20pct": true,
+    "item2_split_half_le_2pct": false,
+    "item3_ci95_ftt_le_1pct": false
+   },
+   "valid_for_M1": false,
+   "eligible_M1_pass": false,
+   "warmup_metadata": {
+    "declared_warmup_steps": 0,
+    "window_start_steps": 600,
+    "effective_warmup_steps": 600,
+    "conflict": true,
+    "resolution": "window_start_steps is the effective post-warmup boundary"
+   }
   },
   {
    "run_id": "S0-A5",
@@ -629,7 +685,35 @@
    "one_plus_k_ref": 1.1443519543682632,
    "CT_hybrid_M4": 0.05956357161262067,
    "err_pct_M4_hybrid": 1997.8422915618087,
-   "fric_over_ITTC_anchor": 1.1033455243539363
+   "fric_over_ITTC_anchor": 1.1033455243539363,
+   "protocol_stationarity": {
+    "flow_through_steps": 1333.3333333333335,
+    "warmup_steps": 600,
+    "warmup_ftt": 0.44999999999999996,
+    "window_fraction": 0.5,
+    "n_post_warmup_samples": 600,
+    "n_ftt_blocks": 0,
+    "half_mean_drift_pct": 90.82258133524857,
+    "trend_pct": 261.4326310056628,
+    "ci95_pct_ftt_blocks": null,
+    "ci95_pct_equal_blocks": 62.05008688704472,
+    "post_warmup_mean": 0.0657192001533202,
+    "stationary": false,
+    "stationarity_verdict": "not_stationary",
+    "precondition_warmup_ge_2ftt": false,
+    "precondition_window_ge_20pct": true,
+    "item2_split_half_le_2pct": false,
+    "item3_ci95_ftt_le_1pct": false
+   },
+   "valid_for_M1": false,
+   "eligible_M1_pass": false,
+   "warmup_metadata": {
+    "declared_warmup_steps": 0,
+    "window_start_steps": 600,
+    "effective_warmup_steps": 600,
+    "conflict": true,
+    "resolution": "window_start_steps is the effective post-warmup boundary"
+   }
   },
   {
    "run_id": "S0-A1-G0",
@@ -720,7 +804,35 @@
    "one_plus_k_ref": 1.0752831648415304,
    "CT_hybrid_M4": 0.06778634716297156,
    "err_pct_M4_hybrid": 2057.381204805374,
-   "fric_over_ITTC_anchor": 1.3723986428476895
+   "fric_over_ITTC_anchor": 1.3723986428476895,
+   "protocol_stationarity": {
+    "flow_through_steps": 1000.0,
+    "warmup_steps": 600,
+    "warmup_ftt": 0.6,
+    "window_fraction": 0.5,
+    "n_post_warmup_samples": 600,
+    "n_ftt_blocks": 0,
+    "half_mean_drift_pct": 18.5359875122834,
+    "trend_pct": 80.69394971060922,
+    "ci95_pct_ftt_blocks": null,
+    "ci95_pct_equal_blocks": 58.18318335215942,
+    "post_warmup_mean": 0.09302989085006451,
+    "stationary": false,
+    "stationarity_verdict": "not_stationary",
+    "precondition_warmup_ge_2ftt": false,
+    "precondition_window_ge_20pct": true,
+    "item2_split_half_le_2pct": false,
+    "item3_ci95_ftt_le_1pct": false
+   },
+   "valid_for_M1": false,
+   "eligible_M1_pass": false,
+   "warmup_metadata": {
+    "declared_warmup_steps": 0,
+    "window_start_steps": 600,
+    "effective_warmup_steps": 600,
+    "conflict": true,
+    "resolution": "window_start_steps is the effective post-warmup boundary"
+   }
   }
  ],
  "affordability": {
@@ -823,7 +935,9 @@
    "one_plus_k_ref": 1.0752831648415304,
    "CT_hybrid_M4": 0.08361526008795404,
    "err_pct_M4_hybrid": 2561.1552045277253,
-   "fric_over_ITTC_anchor": 1.0523190363691977
+   "fric_over_ITTC_anchor": 1.0523190363691977,
+   "valid_for_M1": false,
+   "eligible_M1_pass": false
   },
   {
    "run_id": "S0-A3",
@@ -914,7 +1028,9 @@
    "one_plus_k_ref": 1.1492135500165703,
    "CT_hybrid_M4": 0.08080539679810025,
    "err_pct_M4_hybrid": 2600.7392453707644,
-   "fric_over_ITTC_anchor": 1.0597300313122087
+   "fric_over_ITTC_anchor": 1.0597300313122087,
+   "valid_for_M1": false,
+   "eligible_M1_pass": false
   },
   {
    "run_id": "S0-A5",
@@ -1005,7 +1121,9 @@
    "one_plus_k_ref": 1.1443519543682632,
    "CT_hybrid_M4": 0.05956357161262067,
    "err_pct_M4_hybrid": 1997.8422915618087,
-   "fric_over_ITTC_anchor": 1.1033455243539363
+   "fric_over_ITTC_anchor": 1.1033455243539363,
+   "valid_for_M1": false,
+   "eligible_M1_pass": false
   }
  ],
  "diagnostic_runs": [
@@ -1098,7 +1216,9 @@
    "one_plus_k_ref": 1.0752831648415304,
    "CT_hybrid_M4": 0.06778634716297156,
    "err_pct_M4_hybrid": 2057.381204805374,
-   "fric_over_ITTC_anchor": 1.3723986428476895
+   "fric_over_ITTC_anchor": 1.3723986428476895,
+   "valid_for_M1": false,
+   "eligible_M1_pass": false
   }
  ],
  "n_solver_runs": 4,
