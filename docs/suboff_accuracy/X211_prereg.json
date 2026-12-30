@@ -1,0 +1,64 @@
+{
+  "lane": "X211",
+  "kind": "audit",
+  "target": "X209 H5-r2 strict evidence gate at commit 9e86e24def1388bfa8e6aae01afcfa5f6a0b97cc",
+  "hypothesis": "X209 附加严格门仍未绑定定常分块到物理流经时间、未从域长与入口速度重算 FTT、未要求原始 Cb 和合法实心格数；在仅对齐已知 L60 backend 与 L120 source_commit 的身份归一化控件上，至少 10/12 类预声明单概念证据变异仍会被接受。X211 严格包装门将 12/12 拒绝，并保持 canonical 与至少 6/6 合法控件可接受。",
+  "predicted_sign": "defect live: X209 false-accepts FTT/block/geometry primitive inconsistencies; X211 additional strict gate rejects them",
+  "predicted_magnitude": "X209 false accepts >=10/12; X211 false accepts 0/12; legal controls accepted >=6/6; 0 solver steps and 0 remote jobs",
+  "distinguishing_experiment": "冻结加载 X209、X206 与六工件快照；构造身份归一化控件，对 12 个每次只改变一个证据概念的变异分别执行 X209 与 X211 门。合法控件区分过严与漏检。",
+  "falsification_condition": "若 X209 拒绝超过 2/12 变异，或 X211 接受任一变异，或 canonical/合法控件被 X211 拒绝，则假设证伪并如实记录。",
+  "planned_runs": [
+    "x211_static_target_load",
+    "x211_12_mutation_campaign",
+    "x211_legal_controls",
+    "x211_pytest_and_check"
+  ],
+  "created_at": "2026-12-30T16:34:44.399365+00:00",
+  "thresholds": {
+    "mutation_count": 12,
+    "min_x209_false_accepts": 10,
+    "x211_false_accepts": 0,
+    "min_legal_controls": 6,
+    "min_pytest_passed": 24
+  },
+  "confounders": [
+    "X209 当前未在 main，结论只针对冻结提交",
+    "身份归一化控件只用于隔离门行为，不是物理证据修复",
+    "same executor/repository; different-model review remains required",
+    "no solver steps, no remote jobs, no experimental accuracy claim"
+  ],
+  "analysis": "deterministic artifact replay; independent FTT/block/geometry identity recomputation; mutation/control matrix; no physical C_T accuracy claim.",
+  "updates": [
+    {
+      "at": "2026-12-30T16:38:13.698903+00:00",
+      "status": "hypothesis_supported",
+      "observed": {
+        "x209_false_accepts": 12,
+        "mutation_total": 12,
+        "x211_false_accepts": 0,
+        "x211_legal_control_accepts": 7,
+        "legal_control_total": 7,
+        "canonical_numeric_accepted": true,
+        "identity_normalized_full_accepted": true,
+        "pytest_passed": 45,
+        "pytest_failed": 0,
+        "pytest_skipped": 0,
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "node_hours": 0.0
+      },
+      "interpretation": "X209 accepts 12/12 predeclared FTT/block/geometry/conservation/type inconsistencies on the identity-normalized control; X211 rejects 12/12 and accepts 7/7 legal controls. No physical C_T or engineering-acceptance claim."
+    },
+    {
+      "at": "2026-12-30T16:39:39.987147+00:00",
+      "status": "report_published",
+      "observed": {
+        "report_id": 40409,
+        "http_status": 200,
+        "readback_status": "published",
+        "figure_count": 1
+      },
+      "interpretation": "Progress report published and read back; no physical accuracy or engineering-acceptance claim."
+    }
+  ]
+}

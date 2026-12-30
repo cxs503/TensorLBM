@@ -1,0 +1,462 @@
+{
+  "canonical_numeric_control": {
+    "x209_accepted": true,
+    "x209_additional_reasons": [],
+    "x209_reasons": [],
+    "x211_accepted": true,
+    "x211_additional_reasons": [],
+    "x211_reasons": []
+  },
+  "checks_not_run": [
+    "different-model independent review",
+    "physical solver replay",
+    "field/grid-convergence replay",
+    "high-Re stair/BFL pair",
+    "experimental C_T accuracy and engineering acceptance"
+  ],
+  "disposition": "REQUEST_CHANGES to X209 before its strict gate is reused in SP1; X211 companion gate is pending independent review",
+  "findings": [
+    {
+      "evidence": "M01 is accepted with block_size=1 sample: block duration=20 steps versus flow-through=3117.69145 steps and 1249 claimed blocks.",
+      "id": "X211-F1",
+      "likelihood": "confirmed",
+      "remediation": "Require stationarity_block_samples * sample_interval to round to the physical flow-through step count and retain the >=8 complete-block lower bound.",
+      "scope": "X209 stationarity block semantics",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M02 is accepted with stored flow-through=2338.26859 steps versus domain-length/u_in=4676.53718 steps.",
+      "id": "X211-F2",
+      "likelihood": "confirmed",
+      "remediation": "Recompute physical flow-through steps from domain_lengths_lat[0] / u_in_lat and bind all warmup/sample ratios to that value.",
+      "scope": "X209 physical flow-through identity",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M03 is accepted after both primitive Cb fields are removed; X209 skips its Cb identity check when either field is absent.",
+      "id": "X211-F3",
+      "likelihood": "confirmed",
+      "remediation": "Require finite primitive voxel and analytic Cb values in [0,1] before recomputing the relative difference and validation flag.",
+      "scope": "X209 primitive geometry evidence",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M04-M06 are accepted with voxel_solid_cells=-1, cells_total+1, and 1.5 respectively.",
+      "id": "X211-F4",
+      "likelihood": "confirmed",
+      "remediation": "Require a positive integer voxel_solid_cells no greater than cells_total.",
+      "scope": "X209 voxel solid-cell contract",
+      "severity": "HIGH"
+    },
+    {
+      "evidence": "M07 and M08 are accepted after nested analytic Cb and wetted-area values diverge from their top-level counterparts.",
+      "id": "X211-F5",
+      "likelihood": "confirmed",
+      "remediation": "Bind nested analytic prismatic coefficient exactly and nested wetted area to the top-level value within a 0.001% relative rounding tolerance.",
+      "scope": "X209 nested analytic geometry aliases",
+      "severity": "MEDIUM"
+    },
+    {
+      "evidence": "M09 is accepted with stored mass drift=999% versus recomputed=0.00355754572%.",
+      "id": "X211-F6",
+      "likelihood": "confirmed",
+      "remediation": "Recompute mass_drift_pct from initial/final mass and require agreement.",
+      "scope": "X209 conservation summary binding",
+      "severity": "MEDIUM"
+    },
+    {
+      "evidence": "M10-M12 are accepted with sample_interval=20.5, fractional step counts, and expected_stationarity_blocks=8.0.",
+      "id": "X211-F7",
+      "likelihood": "confirmed",
+      "remediation": "Require integer, non-boolean step counts, sample interval, expected block count, and stationarity block size.",
+      "scope": "X209 numeric type contracts",
+      "severity": "MEDIUM"
+    }
+  ],
+  "generated_utc": "2026-12-30T16:37:42.881185+00:00",
+  "identity_normalized_control": {
+    "description": "Synthetic in-memory gate control only: known L60 backend and L120 source-commit pair defects are aligned; archived evidence is not modified.",
+    "x209_accepted": true,
+    "x209_additional_reasons": [],
+    "x209_reasons": [],
+    "x211_accepted": true,
+    "x211_additional_reasons": [],
+    "x211_reasons": []
+  },
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The identity-normalized control isolates gate behavior and is not a physical evidence repair.",
+    "No solver steps, field replay, remote jobs, high-Re pair, or experimental reference were used."
+  ],
+  "legal_controls": [
+    {
+      "description": "canonical numeric control",
+      "id": "C01",
+      "require_pair_identity": false,
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_reasons": []
+    },
+    {
+      "description": "identity-normalized canonical full control",
+      "id": "C02",
+      "require_pair_identity": true,
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_reasons": []
+    },
+    {
+      "description": "reversed run order",
+      "id": "C03",
+      "require_pair_identity": true,
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_reasons": []
+    },
+    {
+      "description": "harmless top-level metadata",
+      "id": "C04",
+      "require_pair_identity": true,
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_reasons": []
+    },
+    {
+      "description": "timestamp metadata changed",
+      "id": "C05",
+      "require_pair_identity": true,
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_reasons": []
+    },
+    {
+      "description": "wall-time metadata changed",
+      "id": "C06",
+      "require_pair_identity": true,
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_reasons": []
+    },
+    {
+      "description": "extra smoke run ignored",
+      "id": "C07",
+      "require_pair_identity": true,
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": true,
+      "x211_additional_reasons": [],
+      "x211_reasons": []
+    }
+  ],
+  "mutations": [
+    {
+      "description": "both L60 stationarity block sizes set to one sample and summaries recomputed",
+      "id": "M01",
+      "probe": {
+        "block_duration_steps": 20,
+        "block_size_samples": 1,
+        "expected_blocks": 1249,
+        "flow_through_steps": 3117.6914536239788,
+        "sample_interval": 20
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L060_stair:flowthrough_block_duration"
+      ]
+    },
+    {
+      "description": "both L90 physical flow-through step counts halved with ratios recomputed",
+      "id": "M02",
+      "probe": {
+        "derived_flow_through_steps": 4676.537180435968,
+        "stored_flow_through_steps": 2338.268590217984
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_bfl:physical_ftt_identity",
+        "sah5r2_re1e3_L090_stair:flowthrough_block_duration",
+        "sah5r2_re1e3_L090_stair:physical_ftt_identity"
+      ]
+    },
+    {
+      "description": "both L60 primitive voxel/analytic Cb fields removed",
+      "id": "M03",
+      "probe": {
+        "has_analytic_cb": false,
+        "has_voxel_cb": false
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L060_bfl:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_bfl:voxel_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:analytic_cb_alias",
+        "sah5r2_re1e3_L060_stair:analytic_cb_not_finite",
+        "sah5r2_re1e3_L060_stair:voxel_cb_not_finite"
+      ]
+    },
+    {
+      "description": "both L90 voxel solid-cell counts set to -1",
+      "id": "M04",
+      "probe": {
+        "cells_total": 1438830,
+        "voxel_solid_cells": -1
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L090_stair:voxel_solid_cells_range"
+      ]
+    },
+    {
+      "description": "both L120 voxel solid-cell counts set above cells_total",
+      "id": "M05",
+      "probe": {
+        "cells_total": 1711080,
+        "voxel_solid_cells": 1711081
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:voxel_solid_cells_range",
+        "sah5r2_re1e3_L120_stair:voxel_solid_cells_range"
+      ]
+    },
+    {
+      "description": "both L60 voxel solid-cell counts set to non-integer 1.5",
+      "id": "M06",
+      "probe": {
+        "cells_total": 432180,
+        "voxel_solid_cells": 1.5
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:voxel_solid_cells_not_int",
+        "sah5r2_re1e3_L060_stair:voxel_solid_cells_not_int"
+      ]
+    },
+    {
+      "description": "both L90 nested analytic Cb values incremented by 0.01",
+      "id": "M07",
+      "probe": {
+        "nested_cb": 0.8019000000000001,
+        "top_level_cb": 0.7919
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:analytic_cb_alias",
+        "sah5r2_re1e3_L090_stair:analytic_cb_alias"
+      ]
+    },
+    {
+      "description": "both L120 nested analytic wetted areas incremented by 1 lu^2",
+      "id": "M08",
+      "probe": {
+        "nested_area": 4547.98,
+        "top_level_area": 4547.01385274294
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:analytic_area_alias",
+        "sah5r2_re1e3_L120_stair:analytic_area_alias"
+      ]
+    },
+    {
+      "description": "both L60 mass-drift summaries set to 999 percent",
+      "id": "M09",
+      "probe": {
+        "computed_mass_drift_pct": 0.003557545724404887,
+        "stored_mass_drift_pct": 999.0
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:mass_drift_identity",
+        "sah5r2_re1e3_L060_stair:mass_drift_identity"
+      ]
+    },
+    {
+      "description": "both L90 sample intervals set to fractional 20.5",
+      "id": "M10",
+      "probe": {
+        "sample_interval": 20.5
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L090_bfl:sample_interval_not_int",
+        "sah5r2_re1e3_L090_stair:sample_interval_not_int"
+      ]
+    },
+    {
+      "description": "both L120 warmup/completed/requested steps made fractional with ratios recomputed",
+      "id": "M11",
+      "probe": {
+        "completed_steps": 62395.5,
+        "requested_steps": 62395.5,
+        "warmup_steps": 12471.5
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L120_bfl:completed_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:requested_steps_not_int",
+        "sah5r2_re1e3_L120_bfl:warmup_steps_not_int",
+        "sah5r2_re1e3_L120_stair:completed_steps_not_int",
+        "sah5r2_re1e3_L120_stair:requested_steps_not_int",
+        "sah5r2_re1e3_L120_stair:warmup_steps_not_int"
+      ]
+    },
+    {
+      "description": "both L60 expected stationarity block counts made float 8.0",
+      "id": "M12",
+      "probe": {
+        "expected_stationarity_blocks": 8.0
+      },
+      "x209_accepted": true,
+      "x209_additional_reasons": [],
+      "x209_reasons": [],
+      "x211_accepted": false,
+      "x211_additional_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ],
+      "x211_reasons": [
+        "sah5r2_re1e3_L060_bfl:expected_stationarity_blocks_not_int",
+        "sah5r2_re1e3_L060_stair:expected_stationarity_blocks_not_int"
+      ]
+    }
+  ],
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-x211-x209-gate-audit/v1",
+  "summary": {
+    "canonical_numeric_accepted": true,
+    "identity_normalized_full_accepted": true,
+    "legal_control_total": 7,
+    "mutation_total": 12,
+    "x209_false_accepts": 12,
+    "x211_false_accepts": 0,
+    "x211_legal_control_accepts": 7
+  },
+  "target": {
+    "all_hashes_ok": true,
+    "snapshot_hash_ok": true,
+    "snapshot_sha256": "3e4bf331d304c39f3fff6c04f0ed6c56c70cc2f0ff2a87c1cf87bebe90712e3a",
+    "x206_commit": "5f24d0f4d4ec7c7ca621c110d53a6822436d2e60",
+    "x206_gate_hash_ok": true,
+    "x206_gate_sha256": "50943e3770376e1ded58d9c8dd4c8954c9481d0f55f4f59fa0a0311ebe81f57e",
+    "x209_commit": "9e86e24def1388bfa8e6aae01afcfa5f6a0b97cc",
+    "x209_hash_ok": true,
+    "x209_path": "tools/suboff_accuracy/x209_x206_gate_audit.py",
+    "x209_sha256": "a4d90251c9bf82bb9f134a35fc2c7c430ed86fba4cf0898e7da9edcb238b6ffc"
+  }
+}
