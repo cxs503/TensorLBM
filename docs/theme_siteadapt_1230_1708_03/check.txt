@@ -1,0 +1,11 @@
+{
+  "guarded": true,
+  "new_cases": 12,
+  "new_false_accepts": 0,
+  "new_finite_returns": 0,
+  "new_runtime_error_rejections": 12,
+  "original_counterexamples_accepted": 3,
+  "original_family_accepted": 100,
+  "original_max_equilibrated_two_sided_residual": 2.000888343900442e-11,
+  "original_max_relative_frobenius_error": 5.684237806060323e-13
+}

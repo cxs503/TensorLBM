@@ -1,0 +1,33 @@
+......................F
+=================================== FAILURES ===================================
+__________________ test_case_and_verdict_match_after_evidence __________________
+
+report = {'schema': 'tensorlbm.inverse_scale_audit/v1', 'source_sha256': '9df17cbd6152cec5427e6c424325f5a0d8f2c6d5bc25a26ee62fb...20fceb6ff3326444359970', 'environment': {'python': '3.11.6', 'numpy': '2.4.6', 'torch': '2.7.1', 'device': 'cpu'}, ...}
+
+    def test_case_and_verdict_match_after_evidence(report: dict[str, object]) -> None:
+        evidence = ROOT / "docs" / "evidence" / "theme-siteadapt-1229-2159-45"
+        case = json.loads(
+            (evidence / "theme-siteadapt-1229-2159-45_case.json").read_text(encoding="utf-8")
+        )
+        verdict = json.loads(
+            (evidence / "theme-siteadapt-1229-2159-45_verdict.json").read_text(encoding="utf-8")
+        )
+        assert case["thresholds"]["relative_frobenius_error_max"] == (audit.RELATIVE_TOLERANCE)
+        assert case["thresholds"]["equilibrated_residual_max"] == (audit.RESIDUAL_TOLERANCE)
+        assert verdict["verdict"] == "PASS"
+        assert verdict["metrics"]["lapack_accepted"] == audit.SCALED_CASES
+        assert verdict["metrics"]["fallback_accepted"] == audit.SCALED_CASES
+        assert verdict["metrics"]["singular_public_rejected"] == audit.SINGULAR_CASES
+>       assert verdict["source_sha256"] == report["source_sha256"]
+E       AssertionError: assert '95da974203b7...fe033f526fdc6' == '9df17cbd6152...fb71dda4542a3'
+E         
+E         - 9df17cbd6152cec5427e6c424325f5a0d8f2c6d5bc25a26ee62fb71dda4542a3
+E         + 95da974203b7cba1af1c3625d71ba0274ada677884b0c3cbda2fe033f526fdc6
+
+tests/test_theme-siteadapt-1229-2159-45_inverse_scale.py:258: AssertionError
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme-siteadapt-1229-2159-45_inverse_scale.py::test_case_and_verdict_match_after_evidence
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 22 passed, 2 warnings in 11.16s

@@ -120,6 +120,8 @@ def _residual(matrix: np.ndarray, inverse: np.ndarray) -> float:
     row_scale, column_scale = _equilibration_scales(matrix)
     with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
         balanced = matrix / row_scale[:, None] / column_scale[None, :]
+    if np.any((matrix != 0.0) & (balanced == 0.0)):
+        return float("inf")
     balanced_inverse = _rescale_matrix(
         inverse, column_scale, row_scale, divide=False
     )
@@ -142,6 +144,8 @@ def _inverse_f64_pure_torch(matrix: np.ndarray) -> np.ndarray:
 
     row_scale, column_scale = _equilibration_scales(matrix)
     balanced = matrix / row_scale[:, None] / column_scale[None, :]
+    if np.any((matrix != 0.0) & (balanced == 0.0)):
+        raise RuntimeError("equilibration underflow lost nonzero matrix entries")
     augmented = torch.tensor(balanced, dtype=torch.float64, device="cpu")
     augmented = torch.cat((augmented, torch.eye(n, dtype=torch.float64, device="cpu")), dim=1)
 
