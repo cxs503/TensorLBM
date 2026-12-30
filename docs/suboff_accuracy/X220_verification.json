@@ -1,0 +1,64 @@
+{
+  "schema": "suboff-x220-verification/v1",
+  "lane": "X220",
+  "checks": [
+    {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x220_test_x215_numeric_audit.py tools/suboff_accuracy/x215_test_x210_evidence_audit.py",
+      "exit_code": 0,
+      "wall_s": 9.27288506925106,
+      "stdout_tail": "........................................................................ [ 66%]\n....................................                                     [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n108 passed, 1 warning in 8.20s\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x220_x215_numeric_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 1.4275189600884914,
+      "stdout_tail": "{\"canonical_x215_accepted\": true, \"canonical_x220_accepted\": true, \"gpu_jobs\": 0, \"n_legal_controls\": 6, \"n_loader_negatives\": 7, \"n_mutations\": 12, \"n_signed_zero_mutations\": 6, \"n_underflow_mutations\": 6, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x215_false_accepts\": 12, \"x215_loader_false_accepts\": 2, \"x215_signed_zero_false_accepts\": 6, \"x215_underflow_false_accepts\": 6, \"x220_legal_control_accepts\": 6, \"x220_loader_rejections\": 7, \"x220_mutation_rejections\": 12}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "python3 -O tools/suboff_accuracy/x220_x215_numeric_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 1.2474428787827492,
+      "stdout_tail": "{\"canonical_x215_accepted\": true, \"canonical_x220_accepted\": true, \"gpu_jobs\": 0, \"n_legal_controls\": 6, \"n_loader_negatives\": 7, \"n_mutations\": 12, \"n_signed_zero_mutations\": 6, \"n_underflow_mutations\": 6, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x215_false_accepts\": 12, \"x215_loader_false_accepts\": 2, \"x215_signed_zero_false_accepts\": 6, \"x215_underflow_false_accepts\": 6, \"x220_legal_control_accepts\": 6, \"x220_loader_rejections\": 7, \"x220_mutation_rejections\": 12}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x220_x215_numeric_audit.py tools/suboff_accuracy/x220_test_x215_numeric_audit.py",
+      "exit_code": 0,
+      "wall_s": 0.06987766921520233,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "wall_s": 0.03920314088463783,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  ],
+  "site_gate": [
+    {
+      "path": "tools/suboff_accuracy/x220_x215_numeric_audit.py",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x220_test_x215_numeric_audit.py",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X220_x215_numeric_audit.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X220_x215_numeric_audit.md",
+      "findings": []
+    }
+  ],
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "all_checks_pass": true
+}
