@@ -1,0 +1,79 @@
+{
+  "task_key": "theme-siteadapt-1230-1627-76",
+  "baseline_ref": "ea45115d9",
+  "current_commit": "f923264cb935",
+  "commands": [
+    {
+      "command": "python3 tools/theme-siteadapt-1230-1627-76_strict_json_audit.py --baseline-ref ea45115d9 --out docs/theme-siteadapt-1230-1627-76/audit.json --md docs/theme-siteadapt-1230-1627-76/audit.md",
+      "exit_code": 0,
+      "ok": true
+    },
+    {
+      "command": "python3 -m pytest -q tests/test_theme-siteadapt-1230-1627-76_strict_json_evidence.py --json-report --json-report-file=docs/theme-siteadapt-1230-1627-76/pytest_new.json",
+      "exit_code": 0,
+      "passed": 27
+    },
+    {
+      "command": "python3 -m pytest -q tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py --json-report --json-report-file=docs/theme-siteadapt-1230-1627-76/pytest_retest_semantics.json",
+      "exit_code": 0,
+      "passed": 27
+    },
+    {
+      "command": "python3 -m pytest -q tests/test_theme_siteadapt_1229_2112_09_node_selection.py --json-report --json-report-file=docs/theme-siteadapt-1230-1627-76/pytest_node_selection.json",
+      "exit_code": 0,
+      "passed": 48
+    },
+    {
+      "command": "python3 -m pytest -q tests/test_theme_siteadapt_1230_1254_82_ledger_contract.py --json-report --json-report-file=docs/theme-siteadapt-1230-1627-76/pytest_ledger_contract.json",
+      "exit_code": 0,
+      "passed": 34
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m py_compile tools/theme-siteadapt-1229-1820-70_retest_gate.py tools/theme-siteadapt-1230-0416-37_three_col_ledger.py tools/theme-siteadapt-1230-1627-76_strict_json_audit.py tests/test_theme-siteadapt-1230-1627-76_strict_json_evidence.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m pytest -q tests/test_theme_siteadapt_1230_0640_93_waste_closure.py",
+      "exit_code": 2,
+      "collection_errors": 1,
+      "note": "pre-existing pytest 9 parametrization id lambda incompatibility; not modified and not counted as passed"
+    }
+  ],
+  "totals": {
+    "passed": 136,
+    "failed": 0,
+    "skipped": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "gpu_jobs": 0
+  },
+  "audit": {
+    "baseline_ambiguous_accepted": 9,
+    "n_ambiguous": 9,
+    "baseline_malformed_crashed": 4,
+    "n_malformed": 4,
+    "current_rejected": 13,
+    "n_reject_cases": 13,
+    "canonical_accepted": 4,
+    "n_canonical": 4,
+    "ok": true
+  },
+  "site_gate": {
+    "tools/theme-siteadapt-1229-1820-70_retest_gate.py": [],
+    "tools/theme-siteadapt-1230-0416-37_three_col_ledger.py": [],
+    "tools/theme-siteadapt-1230-1627-76_strict_json_audit.py": [],
+    "tests/test_theme-siteadapt-1230-1627-76_strict_json_evidence.py": [],
+    "docs/theme-siteadapt-1230-1627-76/REPORT.md": [],
+    "docs/theme-siteadapt-1230-1627-76/audit.json": [],
+    "docs/theme-siteadapt-1230-1627-76/audit.md": [],
+    "docs/theme-siteadapt-1230-1627-76/pytest_ledger_contract.json": [],
+    "docs/theme-siteadapt-1230-1627-76/pytest_new.json": [],
+    "docs/theme-siteadapt-1230-1627-76/pytest_node_selection.json": [],
+    "docs/theme-siteadapt-1230-1627-76/pytest_retest_semantics.json": []
+  },
+  "disposition": "pending independent review"
+}

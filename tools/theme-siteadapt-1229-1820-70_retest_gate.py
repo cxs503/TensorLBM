@@ -109,6 +109,45 @@ def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject ambiguous JSON objects instead of applying last-key-wins."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_json_constant(value: str) -> None:
+    """Reject NaN and infinities, which are not JSON numbers."""
+    raise ValueError(f"non-finite JSON constant: {value}")
+
+
+def _load_json_strict(path: str | Path) -> Any:
+    return json.loads(
+        Path(path).read_text(encoding="utf-8"),
+        object_pairs_hook=_reject_duplicate_keys,
+        parse_constant=_reject_json_constant,
+    )
+
+
+def _invalid_json_result(source: str, exc: Exception) -> dict[str, Any]:
+    return {
+        "source": source,
+        "passed": False,
+        "findings": [
+            _finding(
+                "ERROR",
+                "invalid_json",
+                "$",
+                f"strict JSON parse failed: {type(exc).__name__}: {exc}",
+            )
+        ],
+        "max_errors": {},
+    }
+
+
 def _command_hash(argv: list[str]) -> str:
     payload = json.dumps(argv, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return _sha256_bytes(payload)
@@ -923,8 +962,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "audit-mutations":
-        data = json.loads(Path(args.metrics).read_text(encoding="utf-8"))
-        report = audit_mutations(data, _display_path(args.metrics))
+        source = _display_path(args.metrics)
+        try:
+            data = _load_json_strict(args.metrics)
+        except (OSError, UnicodeError, ValueError) as exc:
+            report = {
+                "source": source,
+                "baseline_passed": False,
+                "n_mutations": len(MUTATIONS),
+                "n_detected": 0,
+                "all_detected": False,
+                "parse_error": f"{type(exc).__name__}: {exc}",
+                "mutations": [],
+            }
+        else:
+            report = audit_mutations(data, source)
         report["generated_utc"] = _utc_now()
         _atomic_write_json(args.out, report)
         lines = [
@@ -952,8 +1004,13 @@ def main(argv: list[str] | None = None) -> int:
         "ledger_definition": LEDGER_DEFINITION,
     }
     for path in args.metrics:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-        result = validate_metrics(data, _display_path(path))
+        source = _display_path(path)
+        try:
+            data = _load_json_strict(path)
+        except (OSError, UnicodeError, ValueError) as exc:
+            result = _invalid_json_result(source, exc)
+        else:
+            result = validate_metrics(data, source)
         report["files"].append(result)
         for f in result["findings"]:
             f = dict(f)
@@ -961,9 +1018,14 @@ def main(argv: list[str] | None = None) -> int:
             report["findings"].append(f)
     for path in args.receipt:
         receipt_path = Path(path)
-        data = json.loads(receipt_path.read_text(encoding="utf-8"))
-        result = validate_receipt(data, receipt_path.parent)
-        result["source"] = _display_path(path)
+        source = _display_path(path)
+        try:
+            data = _load_json_strict(receipt_path)
+        except (OSError, UnicodeError, ValueError) as exc:
+            result = _invalid_json_result(source, exc)
+        else:
+            result = validate_receipt(data, receipt_path.parent)
+            result["source"] = source
         report["files"].append(result)
         for f in result["findings"]:
             f = dict(f)
