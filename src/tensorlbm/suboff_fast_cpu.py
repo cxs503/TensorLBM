@@ -108,6 +108,28 @@ def _require_positive_real(name: str, value: object) -> float:
     return numeric
 
 
+def _require_finite_real(name: str, value: object) -> float:
+    """Reject non-numeric, boolean and non-finite physical scalars (either sign is allowed)."""
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise ValueError(f"{name} must be a finite real scalar")
+    numeric = float(value)
+    if not math.isfinite(numeric):
+        raise ValueError(f"{name} must be a finite real scalar")
+    return numeric
+
+
+def _require_optional_positive_real(name: str, value: object) -> float:
+    """``nan`` is the "not provided" sentinel; every other value must be a finite positive real."""
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise ValueError(f"{name} must be a finite positive real scalar (or nan when not provided)")
+    numeric = float(value)
+    if math.isnan(numeric):
+        return numeric
+    if not math.isfinite(numeric) or numeric <= 0.0:
+        raise ValueError(f"{name} must be a finite positive real scalar (or nan when not provided)")
+    return numeric
+
+
 def _require_integer(name: str, value: object, minimum: int) -> int:
     """Reject booleans, non-integral numbers and values below ``minimum``."""
     if isinstance(value, bool) or not isinstance(value, Integral) or int(value) < minimum:
@@ -126,6 +148,7 @@ def _validate_fast_config(cfg, *, check_deadline: bool = True) -> SuboffGrid:
     length = _require_positive_real("L", cfg.L)
     for name in ("re", "u_in", "eps", "rho0"):
         _require_positive_real(name, getattr(cfg, name))
+    cfg.r_over_l = _require_optional_positive_real("r_over_l", cfg.r_over_l)
     if check_deadline:
         cfg.max_wall = _coerce_max_wall(cfg.max_wall)
     _require_integer("steps", cfg.steps, 0)  # 0 = legal zero-step dump run
@@ -495,6 +518,24 @@ def _release_shared_memory(shms: list) -> None:
         shm.unlink()
 
 
+def _load_weight_sidecar(meta_path: str) -> float:
+    """Read ``r_over_l`` from a weight sidecar; fail-closed on any malformed document.
+
+    The sidecar must be a JSON object carrying a finite positive real ``r_over_l``: JSON
+    booleans, null, strings (including ``"nan"``/``"inf"``), zero, negative and non-finite
+    numbers are rejected, as are unparsable documents and non-object roots."""
+    try:
+        with open(meta_path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"weight sidecar {meta_path!r} is not valid JSON: {exc}") from exc
+    if not isinstance(doc, dict):
+        raise ValueError("weight sidecar must be a JSON object carrying r_over_l")
+    if "r_over_l" not in doc:
+        raise ValueError("weight sidecar must carry r_over_l")
+    return _require_positive_real("r_over_l", doc["r_over_l"])
+
+
 def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
     """Run the case; returns the summary record (``error`` key set if a worker failed).
 
@@ -514,10 +555,12 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
     cfg.tau = 0.5 + 3.0 * float(cfg.u_in) * float(cfg.L) / float(cfg.re)
     if not cfg.mults:
         cfg.mults = dict(BASE_MULTS)
+    r_over_l_source = "cfg" if math.isfinite(float(cfg.r_over_l)) else "none"
     if cfg.wfile:
         meta = os.path.splitext(cfg.wfile)[0] + ".json"
         if os.path.exists(meta):
-            cfg.r_over_l = float(json.load(open(meta)).get("r_over_l", "nan"))
+            cfg.r_over_l = _load_weight_sidecar(meta)
+            r_over_l_source = "sidecar"
     thread_budget = _resolve_thread_budget(cfg)
     cfg.threads = int(thread_budget["effective"])
     os.environ["OMP_NUM_THREADS"] = str(cfg.threads)
@@ -629,6 +672,8 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
         "finite": all(r[9] for r in res),
         "torch": res[0][10],
         "r_over_l": res[0][11],
+        "r_over_l_source": r_over_l_source,
+        "drag_normalization_ready": bool(math.isfinite(float(cfg.r_over_l))),
         "fx_last": hist[-1][1] if hist else None,
         "fx_mean_tail": (sum(tail) / len(tail)) if tail else None,
         "fx_min_tail": min(tail) if tail else None,
@@ -640,8 +685,18 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
 
 
 def drag_coefficient(fx: float, r_over_l: float, L: float, u_in: float, rho0: float = 1.0) -> float:
-    """``Cd = fx / (0.5 rho u_in^2 S_wetted)``, ``S_wetted = pi D L`` with ``D = 2 r_over_l L`` (bare hull)."""
-    return fx / (0.5 * rho0 * u_in * u_in * math.pi * 2.0 * r_over_l * L * L)
+    """``Cd = fx / (0.5 rho u_in^2 S_wetted)``, ``S_wetted = pi D L`` with ``D = 2 r_over_l L`` (bare hull).
+
+    Fail-closed normalisation contract: ``fx`` must be a finite real (either sign is legal), and
+    ``r_over_l``, ``L``, ``u_in`` and ``rho0`` must be finite positive reals.  Non-finite values,
+    zero, negative numbers, booleans and non-numeric objects raise ``ValueError`` instead of
+    silently returning ``nan``/``inf`` or a finite coefficient with the wrong sign."""
+    num = _require_finite_real("fx", fx)
+    r = _require_positive_real("r_over_l", r_over_l)
+    length = _require_positive_real("L", L)
+    u = _require_positive_real("u_in", u_in)
+    rho = _require_positive_real("rho0", rho0)
+    return num / (0.5 * rho * u * u * math.pi * 2.0 * r * length * length)
 
 
 def main(argv: list[str] | None = None) -> int:
