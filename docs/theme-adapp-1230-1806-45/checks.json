@@ -1,0 +1,76 @@
+{
+ "schema": "suboff-ad-runtime-request-checks/1",
+ "commit": "78bbf754d45b9fed177eb1aa35066f0a115a168a",
+ "subject_sha256": "33d4c40a8d845c378b6293f2b1b75b320bba6c1322778c4f8d905f52efb4b41f",
+ "commands": [
+  {
+   "command": "PYTHONPATH=src python3 benchmarks/theme-adapp-1230-1806-45_runtime_request_audit.py --output docs/theme-adapp-1230-1806-45/before.json",
+   "rc": 0,
+   "stage": "before"
+  },
+  {
+   "command": "PYTHONPATH=src python3 benchmarks/theme-adapp-1230-1806-45_runtime_request_audit.py --output docs/theme-adapp-1230-1806-45/after.json",
+   "rc": 0,
+   "stage": "after"
+  },
+  {
+   "command": "PYTHONPATH=src pytest -q tests/test_theme-adapp-1230-1806-45_runtime_request_contract.py",
+   "rc": 0,
+   "passed": 59,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 6.17
+  },
+  {
+   "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1229_1820_71_launcher_fail_closed.py",
+   "rc": 0,
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 32.92
+  },
+  {
+   "command": "PYTHONPATH=src pytest -q tests/test_suboff_ad_shard.py::test_single_rank_matches_single_process[float64] tests/test_suboff_ad_shard.py::test_fp64_gradient_matches_central_difference tests/test_suboff_ad_shard.py::test_checkpointed_sharded_rollout_matches_plain tests/test_suboff_ad_shard.py::test_halo_pad_gathers_neighbour_planes_and_routes_gradients",
+   "rc": 0,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 64.58
+  },
+  {
+   "command": "PYTHONPATH=src timeout 115s pytest -q tests/test_suboff_ad_shard.py",
+   "rc": 124,
+   "note": "timed out after 9 passing dots; no failure reported; remaining tests were run in the targeted command above"
+  },
+  {
+   "command": "PYTHONPATH=src pytest -q tests/test_suboff_ad_shard_tcp.py::test_environment_rank_mismatch_fails_before_initialization",
+   "rc": 0,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": 5.48
+  }
+ ],
+ "before_summary": {
+  "invalid_cases": 18,
+  "unguarded_returned": 5,
+  "unguarded_raised": 13,
+  "guarded_pre_startup_value_errors": 0,
+  "guarded_startup_sentinels": 18,
+  "legal_controls": 5,
+  "legal_all_finite": true
+ },
+ "after_summary": {
+  "invalid_cases": 18,
+  "unguarded_returned": 0,
+  "unguarded_raised": 18,
+  "guarded_pre_startup_value_errors": 18,
+  "guarded_startup_sentinels": 0,
+  "legal_controls": 5,
+  "legal_all_finite": true
+ },
+ "legal_controls_bitwise_equal": true,
+ "remote_jobs": 0,
+ "gpu_jobs": 0,
+ "independent_verification": "pending"
+}

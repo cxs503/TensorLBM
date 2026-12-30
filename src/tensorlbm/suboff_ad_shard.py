@@ -37,6 +37,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import numbers
 import os
 import resource
 import shutil
@@ -273,6 +275,57 @@ class _MeanNormalization(torch.autograd.Function):
 # --------------------------------------------------------------------------- #
 # sharded differentiable rollout
 # --------------------------------------------------------------------------- #
+def _validate_integer(name: str, value: Any, *, minimum: int) -> int:
+    """Return a plain integer after rejecting bools and non-integral runtime values."""
+    if isinstance(value, bool) or not isinstance(value, numbers.Integral) or value < minimum:
+        raise ValueError(f"{name} must be an integer >= {minimum}")
+    return int(value)
+
+
+def _validate_fd_params(fd_params: Any) -> tuple[str, ...]:
+    """Validate finite-difference parameter names before any rollout is built."""
+    if fd_params is None or isinstance(fd_params, (str, bytes)):
+        raise ValueError("fd_params must be an iterable of parameter names")
+    try:
+        params = tuple(fd_params)
+    except TypeError as exc:
+        raise ValueError("fd_params must be an iterable of parameter names") from exc
+    if any(not isinstance(name, str) or name not in DIFF_PARAM_NAMES for name in params):
+        raise ValueError(f"fd_params must contain only {DIFF_PARAM_NAMES}")
+    if len(set(params)) != len(params):
+        raise ValueError("fd_params must not contain duplicates")
+    return params
+
+
+def _validate_fd_rel(fd_rel: Any) -> tuple[float, ...]:
+    """Parse one or more finite, strictly positive relative FD steps."""
+    if isinstance(fd_rel, bool) or not isinstance(fd_rel, (numbers.Real, str)):
+        raise ValueError("fd_rel must be a positive finite number or comma-separated string")
+    tokens = str(fd_rel).split(",") if isinstance(fd_rel, str) else [str(fd_rel)]
+    if not tokens or any(token.strip() == "" for token in tokens):
+        raise ValueError("fd_rel must not contain empty entries")
+    try:
+        values = tuple(float(token) for token in tokens)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("fd_rel must contain only numbers") from exc
+    if any(not math.isfinite(value) or value <= 0.0 for value in values):
+        raise ValueError("fd_rel entries must be finite and strictly positive")
+    return values
+
+
+def _validate_runtime_request(
+    steps: int | None,
+    fwd_steps: int,
+    fd_params: Any,
+    fd_rel: Any,
+) -> tuple[int | None, int, tuple[str, ...], tuple[float, ...]]:
+    checked_steps = None if steps is None else _validate_integer("steps", steps, minimum=1)
+    checked_fwd_steps = _validate_integer("fwd_steps", fwd_steps, minimum=0)
+    checked_fd_params = _validate_fd_params(fd_params)
+    checked_fd_rel = _validate_fd_rel(fd_rel)
+    return checked_steps, checked_fwd_steps, checked_fd_params, checked_fd_rel
+
+
 @dataclass
 class ShardRollout:
     """Local result of a sharded rollout."""
@@ -304,7 +357,7 @@ def sharded_rollout(
     The step itself is :func:`tensorlbm.gemm_step.differentiable_step_gemm` on the padded slab; the
     weight and its band plan are evaluated once per window, as the single-process rollout does.
     """
-    steps = cfg.n_steps if n_steps is None else n_steps
+    steps = cfg.n_steps if n_steps is None else _validate_integer("n_steps", n_steps, minimum=1)
     ckpt = cfg.checkpoint if checkpoint is None else checkpoint
     if cfg.solver != "gemm":
         raise ValueError(
@@ -489,6 +542,9 @@ def run_rank(
         raise ValueError(
             f"the sharded rollout supports only solver='gemm'; got solver={cfg.solver!r}"
         )
+    steps, fwd_steps, fd_params, fd_rel_values = _validate_runtime_request(
+        steps, fwd_steps, fd_params, fd_rel
+    )
     if threads:
         torch.set_num_threads(int(threads))
     env_names = ("RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT")
@@ -578,7 +634,7 @@ def run_rank(
             fd: dict[str, dict[str, Any]] = {}
             base = {n: float(getattr(run.geom.params, n)) for n in DIFF_PARAM_NAMES}
             cfg_fields = {f.name: getattr(cfg, f.name) for f in fields(cfg)}
-            for rel_step in [float(x) for x in str(fd_rel).split(",")]:
+            for rel_step in fd_rel_values:
                 for name in fd_params:
                     vals = []
                     for sgn in (+1.0, -1.0):
@@ -672,9 +728,19 @@ def spawn_sharded(
     """Run *world_size* ranks with ``torch.multiprocessing.spawn`` and return the merged record."""
     if world_size < 1:
         raise ValueError("world_size must be positive")
+    opts = dict(opts)
+    checked_steps, checked_fwd_steps, checked_fd_params, _ = _validate_runtime_request(
+        opts.get("steps"),
+        opts.get("fwd_steps", 0),
+        opts.get("fd_params", ()),
+        opts.get("fd_rel", 1e-2),
+    )
+    if "steps" in opts:
+        opts["steps"] = checked_steps
+    opts["fwd_steps"] = checked_fwd_steps
+    opts["fd_params"] = checked_fd_params
     os.makedirs(out_dir, exist_ok=True)
     _clear_rank_outputs(out_dir, world_size)
-    opts = dict(opts)
     if world_size == 1:
         _spawn_worker(0, 1, cfg_dict, opts, out_dir)
     else:
@@ -694,6 +760,41 @@ def spawn_sharded(
     if missing:
         raise RuntimeError(f"ranks {missing} did not produce a result record")
     return merge_results(results)
+
+
+def _validate_launcher_extra_args(extra_args: tuple[str, ...]) -> None:
+    """Reject invalid runtime overrides before ``launch_sharded`` starts child processes."""
+    flags = ("--steps", "--fwd-steps", "--fd", "--fd-rel")
+    values: dict[str, str] = {}
+    index = 0
+    while index < len(extra_args):
+        token = extra_args[index]
+        if token in flags:
+            if index + 1 >= len(extra_args):
+                raise ValueError(f"{token} requires a value")
+            values[token] = extra_args[index + 1]
+            index += 2
+            continue
+        matched = next((flag for flag in flags if token.startswith(flag + "=")), None)
+        if matched is not None:
+            values[matched] = token.split("=", 1)[1]
+        index += 1
+    if "--steps" in values:
+        try:
+            steps = int(values["--steps"])
+        except ValueError as exc:
+            raise ValueError("steps must be an integer >= 1") from exc
+        _validate_integer("steps", steps, minimum=1)
+    if "--fwd-steps" in values:
+        try:
+            fwd_steps = int(values["--fwd-steps"])
+        except ValueError as exc:
+            raise ValueError("fwd_steps must be an integer >= 0") from exc
+        _validate_integer("fwd_steps", fwd_steps, minimum=0)
+    if "--fd" in values:
+        _validate_fd_params(tuple(value for value in values["--fd"].split(",") if value))
+    if "--fd-rel" in values:
+        _validate_fd_rel(values["--fd-rel"])
 
 
 def launch_sharded(
@@ -718,6 +819,7 @@ def launch_sharded(
     """
     if world_size < 1:
         raise ValueError("world_size must be positive")
+    _validate_launcher_extra_args(extra_args)
     os.makedirs(out_dir, exist_ok=True)
     _clear_rank_outputs(out_dir, world_size)
     port = port or free_port()

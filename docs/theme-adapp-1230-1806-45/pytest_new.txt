@@ -1,0 +1,3 @@
+command: PYTHONPATH=src pytest -q tests/test_theme-adapp-1230-1806-45_runtime_request_contract.py
+rc: 0
+59 passed, 1 warning in 6.17s

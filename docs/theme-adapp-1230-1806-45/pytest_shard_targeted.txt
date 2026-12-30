@@ -1,0 +1,3 @@
+command: PYTHONPATH=src pytest -q <four targeted FP64/checkpoint/halo tests>
+rc: 0
+4 passed, 1 warning in 64.58s
