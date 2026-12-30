@@ -46,14 +46,16 @@ PARAMS = ("l_over_d_mult", "nose_len_mult", "stern_len_mult")
 
 
 def saved_per_cell(solver: str, form: str, checkpoint: bool) -> int:
-    """Bytes saved for the backward per cell per step of the SUBOFF step, measured on CPU fp32.
+    """Conservative FP32 bytes saved per cell per step for the AD window precheck.
 
-    The pre-check of a window: with checkpointing only the probe (19 floats) is saved per step; without it
-    the eager step keeps the whole intermediate chain, the GEMM step the packed states and the band terms.
+    Checkpointing saves one 19-float population per step.  The plain eager and GEMM
+    chains keep larger intermediate sets; the GEMM value is rounded above the
+    measured 392.27--396.16 B/cell/step range so both split and packed forms fit.
+    ``fit_window`` scales these FP32 values by the population element size.
     """
     if checkpoint:
         return 76
-    return 756 if solver == "eager" else 259
+    return 768 if solver == "eager" else 400
 
 
 def backend(device: torch.device):

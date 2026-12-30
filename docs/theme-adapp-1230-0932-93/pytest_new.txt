@@ -1,0 +1,4 @@
+$ PYTHONPATH=src python3 -m pytest tests/test_theme-adapp-1230-0932-93_saved_bytes.py -q --disable-warnings
+exit_code: 0
+tests: 18; failures: 0; errors: 0; skipped: 0
+duration_s: 5.090000

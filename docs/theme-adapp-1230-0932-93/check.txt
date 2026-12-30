@@ -1,0 +1,1 @@
+{"cases": 72, "checkpoint_gradient_bitwise_matches": 36, "independent_verification": "pending", "min_measured_excess_over_old_gemm_fp32": 0.5145388839160465, "min_old_gemm_fp32_shortfall_fraction": 0.33973302988803844, "new_model_covers": 72, "old_gemm_fp32_underestimates": 12, "raw_measurements_equal": true, "reproduced_cases": 72, "status": "evidence-consistent"}

@@ -1,0 +1,4 @@
+$ PYTHONPATH=src python3 -m pytest tests/test_suboff_ad.py tests/test_gemm_step.py -q --disable-warnings
+exit_code: 0
+tests: 45; failures: 0; errors: 0; skipped: 0
+duration_s: 53.145000
