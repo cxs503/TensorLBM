@@ -1,0 +1,30 @@
+{
+  "schema": "suboff-acc/x260-x231-target-snapshot/v1",
+  "source_commit": "6f812c74d",
+  "source_files": [
+    {
+      "path": "tools/suboff_accuracy/x231_force_observer_consistency.py",
+      "sha256": "bf58aab1a3ff0b4154237872a13490ca2760f7de528e75dd0ff93f1266ba3eca",
+      "bytes": 10126
+    },
+    {
+      "path": "docs/suboff_accuracy/X231_force_observer_consistency.json",
+      "sha256": "3994d45dd997550a693caeb812959963cd93c90c66be80528be1b998ab2fc2da",
+      "bytes": 953
+    }
+  ],
+  "cv_bounds": {
+    "x0": 56,
+    "x1": 105,
+    "y0": 35,
+    "y1": 50,
+    "z0": 35,
+    "z1": 50
+  },
+  "f_band_tail_mean": 0.5286691665649415,
+  "f_cv_tail_mean": 0.06488260170444846,
+  "tail_rel_diff": 7.148088280632171,
+  "steps": 100,
+  "warm": 20,
+  "note": "Snapshot transcribed programmatically from the reviewed commit; no numerical value is hand-entered."
+}
