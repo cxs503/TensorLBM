@@ -1,0 +1,33 @@
+{
+  "lane": "X169",
+  "kind": "audit",
+  "target": "X155 (and X137) soft-band eps C_T sensitivity",
+  "hypothesis": "X155 的 C_T(eps) 阶梯（L=20/Re=1000 微型算例，eps 0.3->1.0 时 C_T +994%，拟合 C_T ~ eps^1.98）在很大程度上是软带把有效艇体加粗的几何效应：由生产 SDF->sigmoid 权重映射本身（零求解器步）算出的有效迎流遮挡面积 A_front(eps)=sum_{y,z}[1-prod_x w] 随 eps 单调增长，且 X155 的 C_T 阶梯可用 C_T ~ A_front^a 定量解释；有效排水体积 V_eff=sum(1-w) 因对称涂抹近似不变；几何膨胀随分辨率 L 衰减。",
+  "predicted_sign": "A_front 随 eps 单调不减 (4/4); C_T 与 A_front 正相关; V_eff 近似不随 eps 变 (比值 ~1); eps=1.0/0.3 的 A_front 比值随 L 增大而下降",
+  "predicted_magnitude": {
+    "A_front_ratio_eps1p0_vs_0p3_at_L20": "in [2.0, 9.0] (comparison object: X155 C_T ratio 10.941)",
+    "V_eff_ratio_eps1p0_vs_0p3_at_L20": "in [0.95, 1.20] (symmetric smearing leaves displaced volume ~invariant)",
+    "S_eff_ratio_eps1p0_vs_0p3_at_L20": "in [0.90, 1.15] (coarea: sum|grad w| ~ wetted area)",
+    "ct_vs_afront_exponent_a": "in [0.8, 3.0] with R^2 >= 0.90",
+    "L60_ratio_over_L20_ratio": "<= 0.6 (inflation shrinks with resolution)",
+    "deltaA_over_A_at_L120_eps0p5": "in [0.10, 0.60] (predeclared scale-estimate range)",
+    "replication_C_T_rel_diff_vs_X155": "<= 1e-12 on all 4 arms"
+  },
+  "distinguishing_experiment": "只改几何（不跑求解器）：从 tensorlbm.suboff_fast_cpu.fluid_weight_slab 的生产 SDF->sigmoid 映射在 L=20, eps=0.3/0.5/0.7/1.0 上算 V_eff / A_front / S_eff，与 X155 的 C_T 阶梯做同一 eps 排序与幂律拟合；再把同口径推到 L=60/120/240。若几何膨胀能定量解释 C_T 阶梯（拟合 a 在区间且 R^2>=0.90），则机理=几何加粗；若几何量与 C_T 不相关或比值过小，则机理必是数值壁面（软壁面滑移/动量抽取），几何假设被证伪。",
+  "falsification_condition": "以下任一条成立即证伪本假设：(1) A_front(1.0)/A_front(0.3) < 1.5；(2) 拟合指数 a 不在 [0.5, 3.5] 或 R^2 < 0.90；(3) A_front 随 eps 非单调（>=1 档逆序）；(4) L=60 的 A_front(1.0)/A_front(0.3) 不小于 L=20 的比值（不随分辨率衰减）；(5) X155 4 臂 C_T 相对差 > 1e-12（不可复现）。",
+  "planned_runs": [
+    "x169_replicate_eps0.3: L=20 P=1 Re=1000 u=0.06 eps=0.3 steps=100 warm=20 (container micro)",
+    "x169_replicate_eps0.5: same, eps=0.5",
+    "x169_replicate_eps0.7: same, eps=0.7",
+    "x169_replicate_eps1.0: same, eps=1.0",
+    "geometry-only (0 solver steps): L in {20,30,40,60,120,240}, eps in {0.3,0.5,0.7,1.0} via production SDF->sigmoid mapping"
+  ],
+  "created_at": "2026-12-30T09:06:37Z",
+  "note": "Blind prediction registered before any X169 solver run; original predictions are immutable and updates may only be appended.",
+  "updates": [
+    {
+      "update": "Geometry terminology clarification before the final rerun: X01 nominal 0.8 is the axisymmetric prismatic coefficient, not the rectangular B*T block coefficient. X169 will report both and apply the 2% gate only to the X01-comparable prismatic coefficient. Normalization and mutation predictions are unchanged.",
+      "created_at": "2026-12-30T09:09:30.076342+00:00"
+    }
+  ]
+}

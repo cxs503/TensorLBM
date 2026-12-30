@@ -1,0 +1,122 @@
+{
+  "schema": "suboff-accuracy-x169-verification/v1",
+  "generated_utc": "2026-12-30T09:19:04.613970+00:00",
+  "summary": {
+    "n_arms": 5,
+    "n_finite": 5,
+    "n_not_stationary": 5,
+    "max_fx_relative_difference": 2.976027468903908e-08,
+    "X155_over_canonical_min": 0.7199999999999999,
+    "X155_over_canonical_max": 0.72,
+    "canonical_relative_bias_pct": -28.000000000000004,
+    "n_tail_samples_per_arm": [
+      1
+    ],
+    "n_mutations": 12,
+    "n_target_false_accepts": 11,
+    "n_strict_rejections": 12,
+    "n_canonical_controls_accepted": 1,
+    "relative_conclusion_unchanged": true
+  },
+  "commands": [
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x169_x155_normalization_audit.py tools/suboff_accuracy/x169_test_x155_normalization_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x169_x155_normalization_audit.py --run",
+      "exit_code": 0,
+      "note": "Final five-arm batch; 500 solver steps; raw histories and field hashes written."
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x169_x155_normalization_audit.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x169_x155_normalization_audit.py --gate",
+      "exit_code": 1,
+      "expected": true,
+      "note": "Original X155 bundle is rejected; five C_T normalization mismatches."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "pytest": {
+    "final": {
+      "job_id": "cj17669",
+      "cores": 1,
+      "rc": 0,
+      "passed": 75,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "test_duration_s": 2.19,
+      "waited_s": null,
+      "wall_s": null,
+      "scheduler_age_s": 204,
+      "note": "67 X169 tests plus 8 existing X155 tests; warning: unknown config option timeout_func_only."
+    },
+    "initial": {
+      "job_id": "cj17667",
+      "cores": 8,
+      "rc": 1,
+      "passed": 66,
+      "failed": 1,
+      "skipped": 0,
+      "test_duration_s": 6.96,
+      "waited_s": null,
+      "wall_s": null,
+      "scheduler_age_s": 222,
+      "note": "Failure was the audit test expecting a square midplane; production grid is 42 x 120. Test corrected, no acceptance threshold changed."
+    }
+  },
+  "resources": {
+    "local_micro_runs_total": 10,
+    "local_solver_steps_total": 1000,
+    "final_evidence_runs": 5,
+    "final_evidence_steps": 500,
+    "remote_test_jobs": 2,
+    "gpu_jobs": 0,
+    "node_hours_upper_bound_from_scheduler_age": 0.55,
+    "note": "No remote production solver job was submitted. Two queued test jobs used 8 and 1 cores; scheduler age is an upper bound, not measured exclusive wall time."
+  },
+  "site_gate": {
+    "invocation": "site_gate.scan_strict(file_text)",
+    "results": {
+      "tools/suboff_accuracy/x169_x155_normalization_audit.py": [],
+      "tools/suboff_accuracy/x169_test_x155_normalization_audit.py": [],
+      "docs/suboff_accuracy/X169_prereg.json": [],
+      "docs/suboff_accuracy/X169_x155_normalization_audit.json": [],
+      "docs/suboff_accuracy/X169_x155_normalization_audit.md": []
+    }
+  },
+  "independence_limitations": [
+    "Same executor and same production solver; independence is in execution, raw-force retention, and arithmetic.",
+    "Force files retain seven significant decimal digits, so reproduction tolerance is 1e-6 relative.",
+    "No independent solver or experimental reference at Re=1000 is used."
+  ],
+  "checks_not_run": [
+    "remote computation",
+    "main-anchor experimental comparison",
+    "grid refinement",
+    "long-run stationarity",
+    "different-model verification"
+  ],
+  "disposition": "audit artifacts complete; pending independent review",
+  "report": {
+    "id": 40178,
+    "post_status": 200,
+    "readback_status": 200,
+    "readback_checks": {
+      "title_match": true,
+      "scenario_match": true,
+      "mission_match": true,
+      "markdown_match": true,
+      "markdown_sha256_match": true,
+      "figure_count_match": true
+    },
+    "figures": 3
+  }
+}
