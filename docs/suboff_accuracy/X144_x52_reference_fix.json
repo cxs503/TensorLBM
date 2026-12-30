@@ -1,0 +1,121 @@
+{
+ "lane": "X144",
+ "target": "X52",
+ "kind": "audit",
+ "defect": "LBM-SUBOFF-BENCH bare-hull artifacts inherit the AFF-8 default ct_reference=0.003667 because solver_run.py never passes ct_reference",
+ "aff8_default_ct_reference": 0.003667,
+ "anchors": {
+  "A1": {
+   "speed_kn": 5.92,
+   "repaired_ct_reference": 0.0031420662705313055
+  },
+  "A3": {
+   "speed_kn": 11.84,
+   "repaired_ct_reference": 0.002991973287928694
+  },
+  "A5": {
+   "speed_kn": 16.0,
+   "repaired_ct_reference": 0.002839277854784622
+  }
+ },
+ "artifacts": [
+  {
+   "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+   "run_id": "S0-A1-G0",
+   "anchor": "A1",
+   "hull_type": "BARE_HULL",
+   "anchor_speed_kn": 5.92,
+   "artifact_ct_reference": 0.003667,
+   "artifact_Ct_cv": 0.11180782894106057,
+   "artifact_reference_error_pct": 2949.0272413706184,
+   "repaired_ct_reference": 0.0031420662705313055,
+   "defective": true,
+   "defect_kind": "aff8_default_inherited",
+   "repaired_reference_error_pct": 3458.417274316576
+  },
+  {
+   "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+   "run_id": "S0-A1",
+   "anchor": "A1",
+   "hull_type": "BARE_HULL",
+   "anchor_speed_kn": 5.92,
+   "artifact_ct_reference": 0.003667,
+   "artifact_Ct_cv": 0.07815020425913304,
+   "artifact_reference_error_pct": 2031.1754638432787,
+   "repaired_ct_reference": 0.0031420662705313055,
+   "defective": true,
+   "defect_kind": "aff8_default_inherited",
+   "repaired_reference_error_pct": 2387.223296086568
+  },
+  {
+   "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+   "run_id": "S0-A3",
+   "anchor": "A3",
+   "hull_type": "BARE_HULL",
+   "anchor_speed_kn": 11.84,
+   "artifact_ct_reference": 0.003667,
+   "artifact_Ct_cv": 0.07492496150260548,
+   "artifact_reference_error_pct": 1943.2222934989222,
+   "repaired_ct_reference": 0.002991973287928694,
+   "defective": true,
+   "defect_kind": "aff8_default_inherited",
+   "repaired_reference_error_pct": 2404.1988778741775
+  },
+  {
+   "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+   "run_id": "S0-A5",
+   "anchor": "A5",
+   "hull_type": "BARE_HULL",
+   "anchor_speed_kn": 16.0,
+   "artifact_ct_reference": 0.003667,
+   "artifact_Ct_cv": 0.035875263147258175,
+   "artifact_reference_error_pct": 2506.030465213586,
+   "repaired_ct_reference": 0.002839277854784622,
+   "defective": true,
+   "defect_kind": "aff8_default_inherited",
+   "repaired_reference_error_pct": 1163.5347782818374
+  }
+ ],
+ "n_artifacts": 4,
+ "n_defective": 4,
+ "cross_check_vs_benchmark_own_reference": [
+  {
+   "run_id": "S0-A1-G0",
+   "anchor": "A1",
+   "repaired": 0.0031420662705313055,
+   "benchmark_own_CT_ref_S0": 0.0031420662705313055,
+   "rel_diff": 0.0
+  },
+  {
+   "run_id": "S0-A1",
+   "anchor": "A1",
+   "repaired": 0.0031420662705313055,
+   "benchmark_own_CT_ref_S0": 0.0031420662705313055,
+   "rel_diff": 0.0
+  },
+  {
+   "run_id": "S0-A3",
+   "anchor": "A3",
+   "repaired": 0.002991973287928694,
+   "benchmark_own_CT_ref_S0": 0.002991973287928694,
+   "rel_diff": 0.0
+  },
+  {
+   "run_id": "S0-A5",
+   "anchor": "A5",
+   "repaired": 0.002839277854784622,
+   "benchmark_own_CT_ref_S0": 0.002839277854784622,
+   "rel_diff": 0.0
+  }
+ ],
+ "max_rel_diff_vs_benchmark_own_reference": 0.0,
+ "source_level_defect_present": true,
+ "patched_source_carries_repair": true,
+ "minimal_diff": "--- a/benchmarks/LBM-SUBOFF-BENCH/solver_run.py\n+++ b/benchmarks/LBM-SUBOFF-BENCH/solver_run.py\n@@ SuboffWallModelLesConfig constructor call @@\n     cfg = SuboffWallModelLesConfig(\n         nx=int(grid[\"nx\"]),\n         ny=int(grid[\"ny\"]),\n         nz=int(grid[\"nz\"]),\n         hull_length=float(grid[\"hull_length_lu\"]),\n         hull_type=case[\"hull_configuration\"][\"solver_hull_type\"],\n         mesh_source=case[\"hull_configuration\"][\"solver_mesh_source\"],\n+        # X144/X52 repair: the dataclass default ct_reference=0.003667 is the\n+        # AFF-8 full-configuration anchor; the bare-hull benchmark must use the\n+        # per-anchor Table 14 configuration-1 reference (zero hand-copy, same\n+        # derivation as run.py path P1).\n+        ct_reference=repaired_ct_reference(\n+            case[\"hull_configuration\"][\"solver_hull_type\"],\n+            float(\n+                next(a for a in case[\"anchors\"] if a[\"id\"] == args.anchor)[\"speed_kn\"]\n+            ),\n+            refs,\n+        ),\n         reynolds=re_anchor,\n         resolved_reynolds=resolved_re,\n",
+ "checks": {
+  "all_artifacts_defective": true,
+  "repair_matches_benchmark_own_reference_1e-12": true,
+  "source_defect_present": true,
+  "patch_applies_and_carries_repair": true
+ }
+}
