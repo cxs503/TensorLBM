@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "lane": "X225",
+  "target": "X220 strict JSON evidence checker nonzero float lexical representation",
+  "target_commit": "7794a22cf1461b2a4cbda150159d441191941cec",
+  "prereg_created_at": "2026-12-30T18:04:19.124004+00:00",
+  "source_sha256": {
+    "tools/suboff_accuracy/x220_x215_numeric_audit.py": "ae9be01f41af472ed01d637f6035852a767331ddd5874c71df742fa0c81035ce"
+  },
+  "target_hashes_ok": {
+    "x220": true
+  },
+  "reviewed_artifacts": [
+    "tools/suboff_accuracy/x220_x215_numeric_audit.py",
+    "tools/suboff_accuracy/x220_test_x215_numeric_audit.py",
+    "docs/suboff_accuracy/X220_x215_numeric_audit.json",
+    "docs/suboff_accuracy/X220_x215_numeric_audit.md"
+  ],
+  "scope_checks_performed": [
+    "Read X220 parser, comparator, validator, tests, and committed evidence.",
+    "Recomputed the canonical X215/X210 result through X220.",
+    "Executed the frozen 12-token mutation matrix against X220 and X225.",
+    "Executed 10 positive controls and 7 strict-loader negatives.",
+    "Ran deterministic pytest assertions and normal/optimized CLI checks."
+  ],
+  "base_case": {
+    "description": "canonical X210 result serialized by X215 deterministic renderers",
+    "json_sha256": "0a8022ea3610b58b88b90cba9f168a6945dc4300d38714cb924d3570b35f0f72",
+    "markdown_sha256": "c24e317123e66ecf64a3ee7f8309318b9f943e9545208a49e426434d6d5d12ca"
+  },
+  "summary": {
+    "n_mutations": 12,
+    "x220_false_accepts": 12,
+    "x225_mutation_rejections": 12,
+    "n_legal_controls": 10,
+    "x220_legal_control_accepts": 10,
+    "x225_legal_control_accepts": 10,
+    "n_exact_value_controls": 4,
+    "n_loader_negatives": 7,
+    "x220_loader_false_accepts": 0,
+    "x225_loader_rejections": 7,
+    "canonical_x220_accepted": true,
+    "canonical_x225_accepted": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "canonical_control": {
+    "x220": {
+      "status": "accepted",
+      "error_type": null,
+      "message": null
+    },
+    "x225": {
+      "status": "accepted",
+      "error_type": null,
+      "message": null
+    }
+  },
+  "mutations": [
+    {
+      "name": "base_case.dt:0.50000000000000001",
+      "field": "base_case.dt",
+      "token": "0.50000000000000001",
+      "decimal_value": "0.50000000000000001",
+      "float_value": "0.5",
+      "float_bits": "3fe0000000000000",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "base_case.dt:5.0000000000000001e-1",
+      "field": "base_case.dt",
+      "token": "5.0000000000000001e-1",
+      "decimal_value": "0.50000000000000001",
+      "float_value": "0.5",
+      "float_bits": "3fe0000000000000",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "base_case.dt:0.500000000000000011",
+      "field": "base_case.dt",
+      "token": "0.500000000000000011",
+      "decimal_value": "0.500000000000000011",
+      "float_value": "0.5",
+      "float_bits": "3fe0000000000000",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "base_case.dt:0.5000000000000000100",
+      "field": "base_case.dt",
+      "token": "0.5000000000000000100",
+      "decimal_value": "0.5000000000000000100",
+      "float_value": "0.5",
+      "float_bits": "3fe0000000000000",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "mutations[0].x201.flow_through:15.0000000000000001",
+      "field": "mutations[0].x201.flow_through",
+      "token": "15.0000000000000001",
+      "decimal_value": "15.0000000000000001",
+      "float_value": "15.0",
+      "float_bits": "402e000000000000",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "mutations[0].x201.flow_through:15.00000000000000001",
+      "field": "mutations[0].x201.flow_through",
+      "token": "15.00000000000000001",
+      "decimal_value": "15.00000000000000001",
+      "float_value": "15.0",
+      "float_bits": "402e000000000000",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "mutations[0].x201.flow_through:1.50000000000000001e1",
+      "field": "mutations[0].x201.flow_through",
+      "token": "1.50000000000000001e1",
+      "decimal_value": "15.0000000000000001",
+      "float_value": "15.0",
+      "float_bits": "402e000000000000",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "mutations[0].x201.flow_through:150000000000000001e-16",
+      "field": "mutations[0].x201.flow_through",
+      "token": "150000000000000001e-16",
+      "decimal_value": "15.0000000000000001",
+      "float_value": "15.0",
+      "float_bits": "402e000000000000",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "canonical_regression[2].x210_ci95_pct:2.7517000000000001",
+      "field": "canonical_regression[2].x210_ci95_pct",
+      "token": "2.7517000000000001",
+      "decimal_value": "2.7517000000000001",
+      "float_value": "2.7517",
+      "float_bits": "4006037b4a2339c1",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "canonical_regression[2].x210_ci95_pct:2.75170000000000001",
+      "field": "canonical_regression[2].x210_ci95_pct",
+      "token": "2.75170000000000001",
+      "decimal_value": "2.75170000000000001",
+      "float_value": "2.7517",
+      "float_bits": "4006037b4a2339c1",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "canonical_regression[2].x210_ci95_pct:2.751700000000000001",
+      "field": "canonical_regression[2].x210_ci95_pct",
+      "token": "2.751700000000000001",
+      "decimal_value": "2.751700000000000001",
+      "float_value": "2.7517",
+      "float_bits": "4006037b4a2339c1",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    },
+    {
+      "name": "canonical_regression[2].x210_ci95_pct:27517000000000001e-16",
+      "field": "canonical_regression[2].x210_ci95_pct",
+      "token": "27517000000000001e-16",
+      "decimal_value": "2.7517000000000001",
+      "float_value": "2.7517",
+      "float_bits": "4006037b4a2339c1",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "ValueError",
+        "message": "JSON evidence does not exactly match the recomputed result"
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "canonical",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "sorted_keys",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "compact_json",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "indent_four",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "ascii_escapes",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "extra_trailing_newline",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "exact_dt_scientific",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "exact_flow_through_scientific",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "exact_ci95_trailing_zero",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    },
+    {
+      "name": "exact_zero_exponent",
+      "x220": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      },
+      "x225": {
+        "status": "accepted",
+        "error_type": null,
+        "message": null
+      }
+    }
+  ],
+  "loader_negatives": [
+    {
+      "name": "duplicate_key",
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: a"
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "duplicate JSON key is not allowed: a"
+      }
+    },
+    {
+      "name": "nan",
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: NaN"
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: NaN"
+      }
+    },
+    {
+      "name": "infinity",
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: Infinity"
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: Infinity"
+      }
+    },
+    {
+      "name": "negative_infinity",
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: -Infinity"
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON constant is not allowed: -Infinity"
+      }
+    },
+    {
+      "name": "overflow_float",
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON number is not allowed: 1e999"
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-finite JSON number is not allowed: 1e999"
+      }
+    },
+    {
+      "name": "positive_underflow",
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: 1e-9999"
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: 1e-9999"
+      }
+    },
+    {
+      "name": "negative_underflow",
+      "x220": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: -1e-9999"
+      },
+      "x225": {
+        "status": "rejected",
+        "error_type": "StrictJSONError",
+        "message": "non-zero JSON number underflows to zero: -1e-9999"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "title": "Mathematically distinct decimals are accepted after float rounding",
+      "evidence": "X220 accepted 12/12 predeclared tokens whose exact Decimal value differs from the canonical token while their float bits are identical.",
+      "affected_scope": "dt, flow-through time, and CI95 evidence can be changed without detection before entering SUBOFF stationarity and error-budget decisions.",
+      "remediation": "Preserve Decimal tokens and require exact decimal equality to the canonical float repr in addition to float-bit equality."
+    },
+    {
+      "id": "F2",
+      "severity": "MEDIUM",
+      "title": "The lossless-parser contract only rejects range loss, not precision loss",
+      "evidence": "X220 load_json_strict rejects underflow and overflow but returns the same float for all 12 mathematically distinct nonzero tokens.",
+      "affected_scope": "Callers cannot rely on X220 load_json_strict for lossless numeric evidence parsing.",
+      "remediation": "Return Decimal from parse_float and defer exact-value comparison to the evidence comparator; retain overflow/underflow rejection."
+    },
+    {
+      "id": "F3",
+      "severity": "MEDIUM",
+      "title": "Existing numeric tests do not cover nonzero precision-loss mutations",
+      "evidence": "The X220 suite covers zero underflow and signed zero but passes while 12/12 nonzero precision-loss mutations are accepted.",
+      "affected_scope": "Regression protection is incomplete for all nonzero float fields in the evidence schema.",
+      "remediation": "Add exact-decimal positive controls and same-float/different-decimal negative controls for representative nonzero fields."
+    }
+  ],
+  "experimental_design": {
+    "decision": "Whether X220 can be reused as a lossless numeric evidence gate for SUBOFF evidence.",
+    "alternatives": [
+      "H0: X220 float parsing preserves canonical numeric evidence.",
+      "H1: X220 silently accepts mathematically distinct decimals that round to the same float."
+    ],
+    "metrics": [
+      "x220_false_accepts",
+      "x225_mutation_rejections",
+      "x225_legal_control_accepts",
+      "x225_loader_rejections",
+      "pytest_pass_count"
+    ],
+    "baseline_control": "Canonical X220 JSON/Markdown plus exact-value lexical variants.",
+    "predeclared_thresholds": {
+      "x220_false_accepts": 12,
+      "x225_mutation_rejections": 12,
+      "x225_legal_control_accepts": 10,
+      "pytest_min_pass": 30,
+      "remote_jobs": 0
+    },
+    "stopping_rule": "One deterministic execution of the frozen matrix; any mismatch is reported without retuning.",
+    "variables_confounders": [
+      "Only one JSON numeric token changes per case; result object and Markdown are fixed.",
+      "Canonical field inspection and float-equivalence pilot checks occurred before preregistration; validator outcomes were not used to select tokens."
+    ],
+    "repetition_rationale": "Exhaustive deterministic parser matrix, not statistical sampling; one replay plus independent pytest assertions.",
+    "environment": {
+      "python": "3.11.6",
+      "hardware": "generic CPU",
+      "solver_steps": 0,
+      "remote_jobs": 0
+    },
+    "analysis": "Exact outcome counts and per-case Decimal value, float value, float bits, and validator error; no mutation tolerance.",
+    "safety_resource_limits": "Local static files only; evidence <5 MB; no remote submission or production service access.",
+    "interpretation_limits": "Same executor/repository; no different-model review, physical C_T computation, full-repository suite, filesystem/concurrency/rollback test, or engineering acceptance claim."
+  },
+  "checks_not_run": [
+    "No solver step or physical C_T computation.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model independent review.",
+    "No filesystem permission, symlink, concurrent-writer, retry, or rollback testing."
+  ],
+  "independence_limitations": [
+    "Same executor and repository; different-model independent review remains required.",
+    "The canonical result is recomputed from X210 through X220 rather than from an external reference.",
+    "Canonical field inspection and float-equivalence pilot checks preceded preregistration; the validator outcome matrix was not used to choose tokens."
+  ],
+  "overstated_claims": [
+    "X220 strict validation does not establish lossless nonzero numeric representation because precision-loss rounding is accepted.",
+    "No engineering-acceptance or experimental-accuracy claim is made by this audit."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X220_NUMERIC_CHECKER_BEFORE_REUSE"
+}
