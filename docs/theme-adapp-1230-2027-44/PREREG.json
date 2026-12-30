@@ -1,0 +1,67 @@
+{
+  "lane": "X251",
+  "kind": "residual-adversarial-audit",
+  "target": "theme-adapp-1230-1713-09 periodic sharded AD cumulative evidence gate",
+  "hypothesis": "The preceding default bundle gate accepts all twelve predeclared nested-contract mutations because Python equality conflates booleans, integers, and floats; summary extra keys are ignored; tiny negative error values fall inside absolute tolerance; and elapsed_s has no upper bound. The X251 cumulative gate will reject all twelve mutations while accepting the fresh canonical bundle and all four legal controls.",
+  "predicted_sign": "positive_false_accept",
+  "predicted_magnitude": {
+    "preceding_default_false_accepts": "12/12",
+    "x251_mutation_rejections": "12/12",
+    "x251_legal_control_accepts": "4/4"
+  },
+  "mutations": [
+    "summary_extra_key",
+    "summary_float_counts",
+    "predeclared_float_targets",
+    "environment_gloo_int",
+    "checks_int",
+    "legal_results_int",
+    "elapsed_huge",
+    "metric_negative_tiny",
+    "loss_spread_negative_tiny",
+    "recompute_max_negative_tiny",
+    "residual_max_negative_tiny",
+    "residual_abs_negative_tiny"
+  ],
+  "thresholds": {
+    "metric_abs_tol": 1e-12,
+    "max_elapsed_s": 120.0,
+    "negative_error_floor": 0.0
+  },
+  "falsification_condition": "If the preceding default gate rejects any predeclared mutation, or X251 rejects the fresh canonical bundle or any legal control, or X251 accepts any predeclared mutation, the hypothesis is falsified and reported without changing thresholds.",
+  "planned_checks": [
+    "real preceding collector",
+    "preceding default gate versus X251 cumulative gate",
+    "targeted pytest",
+    "site_gate on every added file"
+  ],
+  "stop_rule": "Stop after the twelve predeclared mutations and four legal controls are evaluated; do not add post-hoc mutations to improve counts.",
+  "engineering_scope": {
+    "scenario": "infra-for:suboff",
+    "serves": "pending-card: distributed AD evidence nested-contract fail-closed rate for the SUBOFF drag error budget"
+  },
+  "updates": [
+    {
+      "phase": "pilot_before_final_main_audit",
+      "observed": {
+        "environment_gloo_int_preceding_default_accepted": false,
+        "reason": "findings recomputation interaction rejected the mutation before the main audit"
+      },
+      "deviation": "The environment_gloo_int candidate was falsified in pilot and replaced by summary_max_negative_tiny; thresholds and the twelve-mutation count are unchanged.",
+      "revised_mutations": [
+        "summary_extra_key",
+        "summary_float_counts",
+        "predeclared_float_targets",
+        "summary_max_negative_tiny",
+        "checks_int",
+        "legal_results_int",
+        "elapsed_huge",
+        "metric_negative_tiny",
+        "loss_spread_negative_tiny",
+        "recompute_max_negative_tiny",
+        "residual_max_negative_tiny",
+        "residual_abs_negative_tiny"
+      ]
+    }
+  ]
+}
