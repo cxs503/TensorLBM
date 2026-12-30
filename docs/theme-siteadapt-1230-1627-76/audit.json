@@ -1,0 +1,340 @@
+{
+  "schema": "siteadapt-strict-json-audit/1",
+  "generated_utc": "2026-12-30T16:32:47.355325+00:00",
+  "baseline_ref": "ea45115d9",
+  "current_commit": "f923264cb935",
+  "baseline_source_sha256": {
+    "tools/theme-siteadapt-1229-1820-70_retest_gate.py": "b3d7b1895434e580160ca2fd364532bec62b599e0c72465b1e14bc5512839b52",
+    "tools/theme-siteadapt-1230-0416-37_three_col_ledger.py": "170fd164816fb8b0662472fe4d1b7d1f473c41a40328e1b5e46b02365d338b5d"
+  },
+  "current_source_sha256": {
+    "tools/theme-siteadapt-1229-1820-70_retest_gate.py": "4a6a39e02a464da345076ed97dce6b92c90c74acc424518f9b01735512292c68",
+    "tools/theme-siteadapt-1230-0416-37_three_col_ledger.py": "8821474f3436d3b54efb54ec3db27716f5abd4dc2f92510dacd9db7ee7609e1c"
+  },
+  "n_ambiguous": 9,
+  "n_malformed": 4,
+  "n_reject_cases": 13,
+  "n_canonical": 4,
+  "baseline_ambiguous_accepted": 9,
+  "baseline_malformed_crashed": 4,
+  "current_rejected": 13,
+  "canonical_accepted": 4,
+  "expectations_ok": true,
+  "ok": true,
+  "remote_jobs": 0,
+  "cases": [
+    {
+      "name": "metrics_duplicate_job",
+      "category": "duplicate",
+      "target": "metrics",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "metrics_duplicate_nested_cores",
+      "category": "duplicate",
+      "target": "metrics",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "receipt_duplicate_schema",
+      "category": "duplicate",
+      "target": "receipt",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "receipt_duplicate_argv",
+      "category": "duplicate",
+      "target": "receipt",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "ledger_duplicate_requested_cores",
+      "category": "duplicate",
+      "target": "ledger",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": null,
+      "current_error_codes": [],
+      "current_parse_error": null,
+      "current_payload": {
+        "ok": false,
+        "reasons": [
+          "INVALID_JSON: ValueError: duplicate JSON key: requested_cores"
+        ]
+      }
+    },
+    {
+      "name": "ledger_duplicate_wall_s",
+      "category": "duplicate",
+      "target": "ledger",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": null,
+      "current_error_codes": [],
+      "current_parse_error": null,
+      "current_payload": {
+        "ok": false,
+        "reasons": [
+          "INVALID_JSON: ValueError: duplicate JSON key: wall_s"
+        ]
+      }
+    },
+    {
+      "name": "metrics_nan_extra",
+      "category": "nonfinite",
+      "target": "metrics",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "receipt_infinity_extra",
+      "category": "nonfinite",
+      "target": "receipt",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "ledger_negative_infinity_extra",
+      "category": "nonfinite",
+      "target": "ledger",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": null,
+      "current_error_codes": [],
+      "current_parse_error": null,
+      "current_payload": {
+        "ok": false,
+        "reasons": [
+          "INVALID_JSON: ValueError: non-finite JSON constant: -Infinity"
+        ]
+      }
+    },
+    {
+      "name": "metrics_truncated",
+      "category": "malformed",
+      "target": "metrics",
+      "expected_baseline": "crash",
+      "baseline_outcome": "crash",
+      "baseline_rc": null,
+      "baseline_exception": "JSONDecodeError: Expecting ',' delimiter: line 1399 column 1 (char 23518)",
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "receipt_truncated",
+      "category": "malformed",
+      "target": "receipt",
+      "expected_baseline": "crash",
+      "baseline_outcome": "crash",
+      "baseline_rc": null,
+      "baseline_exception": "JSONDecodeError: Expecting ',' delimiter: line 48 column 1 (char 1049)",
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "ledger_truncated",
+      "category": "malformed",
+      "target": "ledger",
+      "expected_baseline": "crash",
+      "baseline_outcome": "crash",
+      "baseline_rc": null,
+      "baseline_exception": "JSONDecodeError: Expecting ',' delimiter: line 14 column 1 (char 324)",
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": null,
+      "current_error_codes": [],
+      "current_parse_error": null,
+      "current_payload": {
+        "ok": false,
+        "reasons": [
+          "INVALID_JSON: JSONDecodeError: Expecting ',' delimiter: line 14 column 1 (char 324)"
+        ]
+      }
+    },
+    {
+      "name": "metrics_invalid_utf8",
+      "category": "malformed",
+      "target": "metrics",
+      "expected_baseline": "crash",
+      "baseline_outcome": "crash",
+      "baseline_rc": null,
+      "baseline_exception": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 11: invalid start byte",
+      "expected_current": "rejected",
+      "current_outcome": "rejected",
+      "current_rc": 1,
+      "current_report_written": true,
+      "current_error_codes": [
+        "invalid_json"
+      ],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "canonical_metrics",
+      "category": "canonical",
+      "target": "metrics",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "accepted",
+      "current_outcome": "accepted",
+      "current_rc": 0,
+      "current_report_written": true,
+      "current_error_codes": [],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "canonical_receipt",
+      "category": "canonical",
+      "target": "receipt",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "accepted",
+      "current_outcome": "accepted",
+      "current_rc": 0,
+      "current_report_written": true,
+      "current_error_codes": [],
+      "current_parse_error": null,
+      "current_payload": null
+    },
+    {
+      "name": "canonical_ledger",
+      "category": "canonical",
+      "target": "ledger",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "accepted",
+      "current_outcome": "accepted",
+      "current_rc": 0,
+      "current_report_written": null,
+      "current_error_codes": [],
+      "current_parse_error": null,
+      "current_payload": {
+        "ok": true,
+        "schema": "tensorlbm.three-col-ledger/v1"
+      }
+    },
+    {
+      "name": "canonical_mutation_audit",
+      "category": "canonical",
+      "target": "audit",
+      "expected_baseline": "accepted",
+      "baseline_outcome": "accepted",
+      "baseline_rc": 0,
+      "baseline_exception": null,
+      "expected_current": "accepted",
+      "current_outcome": "accepted",
+      "current_rc": 0,
+      "current_report_written": true,
+      "current_error_codes": [],
+      "current_parse_error": null,
+      "current_payload": null
+    }
+  ]
+}

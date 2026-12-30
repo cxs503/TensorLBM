@@ -40,6 +40,7 @@ import argparse
 import json
 import math
 import sys
+from pathlib import Path
 from typing import Any
 
 SCHEMA = "tensorlbm.three-col-ledger/v1"
@@ -79,6 +80,29 @@ def _is_number(x: Any) -> bool:
 
 def _rel_close(a: float, b: float) -> bool:
     return abs(a - b) <= _EPS * max(1.0, abs(a), abs(b))
+
+
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject ambiguous JSON objects instead of applying last-key-wins."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_json_constant(value: str) -> None:
+    """Reject NaN and infinities, which are not JSON numbers."""
+    raise ValueError(f"non-finite JSON constant: {value}")
+
+
+def _load_json_strict(path: str) -> Any:
+    return json.loads(
+        Path(path).read_text(encoding="utf-8"),
+        object_pairs_hook=_reject_duplicate_keys,
+        parse_constant=_reject_json_constant,
+    )
 
 
 def compute_three_col_ledger(
@@ -329,8 +353,14 @@ def _main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.check:
-        with open(args.check, "r", encoding="utf-8") as handle:
-            record = json.load(handle)
+        try:
+            record = _load_json_strict(args.check)
+        except (OSError, UnicodeError, ValueError) as exc:
+            print(json.dumps({
+                "ok": False,
+                "reasons": [f"{CODE_INVALID}_JSON: {type(exc).__name__}: {exc}"],
+            }, ensure_ascii=False))
+            return 1
         ok, reasons = validate_ledger_record(record)
         if ok:
             print(json.dumps({"ok": True, "schema": SCHEMA}, ensure_ascii=False))
