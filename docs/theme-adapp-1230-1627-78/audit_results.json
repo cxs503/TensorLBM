@@ -1,0 +1,293 @@
+{
+  "schema": "suboff-ckpt-first-order-ad-fd-audit/v1",
+  "task_key": "theme-adapp-1230-1627-78",
+  "target_task_key": "theme-adapp-1230-1259-83",
+  "target_results_sha256": "322c0a65a026b767fa37d407977b56250794b24c26aaa493854f101c1ebe1545",
+  "source_probe_sha256": "35b488a982468655d324e40457e545350ec7add264ab38f819d28cf4bcc93393",
+  "raw_reproduction_sha256": "794cb70eceb3d332c37dd9a9669eccc4214132475e0cb24e91ab212e6131859d",
+  "reproduction": {
+    "ad_rows": 4,
+    "fd_rows": 8,
+    "fd_raw_samples": 16,
+    "max_relative_difference": 0.0,
+    "problems": [],
+    "pass": true
+  },
+  "canonical_strict": {
+    "accepted": true,
+    "problems": []
+  },
+  "suite": {
+    "mutations": [
+      {
+        "id": "M01",
+        "description": "fd_h changed",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:config"
+        ]
+      },
+      {
+        "id": "M02",
+        "description": "AD/FD tolerance inflated",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:config"
+        ]
+      },
+      {
+        "id": "M03",
+        "description": "bitwise tolerance inflated",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:config"
+        ]
+      },
+      {
+        "id": "M04",
+        "description": "parameter removed from config",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:config"
+        ]
+      },
+      {
+        "id": "M05",
+        "description": "solver removed from config",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:config"
+        ]
+      },
+      {
+        "id": "M06",
+        "description": "dtype relabelled",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:config"
+        ]
+      },
+      {
+        "id": "M07",
+        "description": "step count relabelled",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:config"
+        ]
+      },
+      {
+        "id": "M08",
+        "description": "base parameter changed",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:base:r_over_l"
+        ]
+      },
+      {
+        "id": "M09",
+        "description": "AD loss changed",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad:gemm_ckpt1:loss",
+          "payload:bitwise:gemm:loss_bitwise",
+          "payload:bitwise:gemm:loss_rel"
+        ]
+      },
+      {
+        "id": "M10",
+        "description": "AD gradient changed",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad:gemm_ckpt1:gradient:r_over_l",
+          "payload:bitwise:gemm:grad_bitwise",
+          "payload:bitwise:gemm:grad_max_rel",
+          "payload:bitwise:gemm:grad-rel:r_over_l",
+          "payload:bitwise:gemm:pass",
+          "payload:ad-fd:gemm:r_over_l:ad",
+          "payload:ad-fd:gemm:r_over_l:rel_err",
+          "payload:ad-fd:gemm:worst-rel"
+        ]
+      },
+      {
+        "id": "M11",
+        "description": "state hash replaced",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad:gemm_ckpt1:state_sha256",
+          "payload:bitwise:gemm:state_bitwise",
+          "payload:bitwise:gemm:pass"
+        ]
+      },
+      {
+        "id": "M12",
+        "description": "probe hash replaced",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad:gemm_ckpt1:probes_sha256",
+          "payload:bitwise:gemm:probes_bitwise",
+          "payload:bitwise:gemm:pass"
+        ]
+      },
+      {
+        "id": "M13",
+        "description": "probe count changed",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad:gemm_ckpt1:n_probes"
+        ]
+      },
+      {
+        "id": "M14",
+        "description": "loss bitwise flag falsified",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:bitwise:gemm:loss_bitwise"
+        ]
+      },
+      {
+        "id": "M15",
+        "description": "loss relative difference inflated",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:bitwise:gemm:loss_rel"
+        ]
+      },
+      {
+        "id": "M16",
+        "description": "gradient max relative difference inflated",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:bitwise:gemm:grad_max_rel"
+        ]
+      },
+      {
+        "id": "M17",
+        "description": "per-parameter gradient difference inflated",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:bitwise:gemm:grad-rel:r_over_l"
+        ]
+      },
+      {
+        "id": "M18",
+        "description": "bitwise pass flag falsified",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:bitwise:gemm:pass",
+          "payload:all-pass"
+        ]
+      },
+      {
+        "id": "M19",
+        "description": "worst AD/FD error inflated",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad-fd:gemm:worst-rel"
+        ]
+      },
+      {
+        "id": "M20",
+        "description": "AD/FD case pass flag falsified",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad-fd:gemm:pass",
+          "payload:all-pass"
+        ]
+      },
+      {
+        "id": "M21",
+        "description": "row pass flag falsified",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad-fd:gemm:r_over_l:pass"
+        ]
+      },
+      {
+        "id": "M22",
+        "description": "AD row changed with consistent rel_err",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad-fd:gemm:r_over_l:ad",
+          "payload:ad-fd:gemm:r_over_l:rel_err"
+        ]
+      },
+      {
+        "id": "M23",
+        "description": "FD row changed with consistent rel_err",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:ad-fd:gemm:r_over_l:fd",
+          "payload:ad-fd:gemm:r_over_l:rel_err"
+        ]
+      },
+      {
+        "id": "M24",
+        "description": "source probe hash replaced",
+        "old_gate_accept": true,
+        "strict_gate_accept": false,
+        "strict_problems": [
+          "payload:source-probe-hash"
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "id": "C01",
+        "description": "extra top-level audit note",
+        "old_gate_accept": true,
+        "strict_gate_accept": true,
+        "strict_problems": []
+      },
+      {
+        "id": "C02",
+        "description": "wall time changed",
+        "old_gate_accept": true,
+        "strict_gate_accept": true,
+        "strict_problems": []
+      },
+      {
+        "id": "C03",
+        "description": "platform metadata generalized",
+        "old_gate_accept": true,
+        "strict_gate_accept": true,
+        "strict_problems": []
+      },
+      {
+        "id": "C04",
+        "description": "torch metadata generalized",
+        "old_gate_accept": true,
+        "strict_gate_accept": true,
+        "strict_problems": []
+      }
+    ],
+    "mutation_count": 24,
+    "old_false_accepts": 24,
+    "strict_rejections": 24,
+    "control_count": 4,
+    "controls_accepted": 4
+  },
+  "all_expectations_met": true
+}
