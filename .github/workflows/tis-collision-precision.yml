@@ -1,0 +1,83 @@
+name: TIS CPU collision precision
+on:
+  pull_request:
+    paths:
+      - 'src/tensorlbm/collision_precision.py'
+      - 'tests/test_tis_collision_precision.py'
+      - 'benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py'
+      - '.github/workflows/tis-collision-precision.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collision-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+      - name: Record environment
+        run: |
+          mkdir -p reports/tis-collision
+          git rev-parse HEAD > reports/tis-collision/commit.txt
+          python -c 'import torch, platform; print(platform.platform(), torch.__version__, torch.get_num_threads())' > reports/tis-collision/environment.txt
+          python -m pip freeze > reports/tis-collision/dependencies.txt
+      - name: Independent local moment regression
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p test_tis_collision_precision.py -v 2>&1 | tee reports/tis-collision/unit.log
+      - name: Real uniform and nested CPU comparisons
+        run: |
+          set -eu
+          for policy in native fp64_nearest four_moment; do
+            python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py --depth 0 --steps 12 --collision-policy "$policy" --out "reports/tis-collision/root-$policy.json"
+            python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py --depth 4 --steps 4 --collision-policy "$policy" --out "reports/tis-collision/amr-$policy.json"
+          done
+      - name: Report measured drift and apply experimental promotion gate
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          directory = Path("reports/tis-collision")
+          report = {}
+          for scope in ("root", "amr"):
+              report[scope] = {}
+              for policy in ("native", "fp64_nearest", "four_moment"):
+                  result = json.loads((directory / f"{scope}-{policy}.json").read_text())
+                  report[scope][policy] = {key: result[key] for key in (
+                      "max_abs_mass_drift", "max_abs_momentum_drift", "seconds"
+                  )}
+                  if "legacy_gate" in result:
+                      report[scope][policy]["legacy_gate"] = result["legacy_gate"]
+          checks = {}
+          for scope in report:
+              for metric in ("max_abs_mass_drift", "max_abs_momentum_drift"):
+                  checks[f"{scope}_{metric}_vs_nearest"] = (
+                      report[scope]["four_moment"][metric] <= report[scope]["fp64_nearest"][metric]
+                  )
+          checks["root_mass_strict_improvement_vs_native"] = (
+              report["root"]["four_moment"]["max_abs_mass_drift"] < report["root"]["native"]["max_abs_mass_drift"]
+          )
+          checks["amr_legacy_gate"] = report["amr"]["four_moment"]["legacy_gate"]
+          result = {"scope": "experimental periodic CPU only", "measurements": report, "checks": checks}
+          (directory / "comparison.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+          print(json.dumps(result, indent=2, allow_nan=False))
+          if not all(checks.values()):
+              raise SystemExit("Experimental promotion gate failed; retain native default")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-collision-cpu-evidence
+          path: reports/tis-collision
+          if-no-files-found: warn

@@ -14,13 +14,23 @@ import torch
 from tensorlbm.amr_composite_inventory import measure_composite_inventory
 from tensorlbm.amr_shell_contract import ShellAMRConservationLedger
 from tensorlbm.d3q19 import equilibrium3d
+from tensorlbm.collision_precision import collide_bgk3d_mixed
 from tensorlbm.solver3d import collide_bgk3d, stream3d
 from tensorlbm.static_block_amr import (
     AMRAdvanceResult, BoxRegion, NestedStaticBlockAMR3D, StaticBlockAMRConfig,
 )
 
 
-def run(depth, steps, dtype, rounding, cap=.2):
+def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native"):
+    if collision_policy not in ("native", "fp64_nearest", "four_moment"):
+        raise ValueError("unknown collision policy")
+    if collision_policy != "native" and dtype != torch.float32:
+        raise ValueError("mixed collision policies require float32")
+    def collision_step(state, tau):
+        if collision_policy == "native":
+            return collide_bgk3d(state, tau)
+        return collide_bgk3d_mixed(state, tau, policy=collision_policy)
+
     n=10
     z,y,x=torch.meshgrid(*(torch.arange(n,dtype=dtype) for _ in range(3)),indexing="ij")
     rho=1+.03*torch.sin(2*torch.pi*x/n)*torch.cos(2*torch.pi*y/n)
@@ -33,7 +43,7 @@ def run(depth, steps, dtype, rounding, cap=.2):
         started=time.perf_counter()
         previous=initial
         for step in range(1,steps+1):
-            post=collide_bgk3d(f,.7)
+            post=collision_step(f,.7)
             collision=measure_composite_inventory((post,),())
             f=stream3d(post)
             snapshot=measure_composite_inventory((f,),())
@@ -47,7 +57,7 @@ def run(depth, steps, dtype, rounding, cap=.2):
             row["stream_momentum_change"]=[v-u for v,u in zip(snapshot.momentum,collision.momentum)]
             history.append(row)
             previous=snapshot
-        return {"depth":0,"steps":steps,"dtype":str(dtype),"initial":asdict(initial),
+        return {"depth":0,"steps":steps,"dtype":str(dtype),"collision_policy":collision_policy,"initial":asdict(initial),
                 "history":history,"max_abs_mass_drift":max(abs(s["mass_drift"]) for s in history),
                 "max_abs_momentum_drift":max(abs(v) for s in history for v in s["momentum_drift"]),
                 "seconds":time.perf_counter()-started,"scope":"uniform root-only periodic control"}
@@ -65,7 +75,7 @@ def run(depth, steps, dtype, rounding, cap=.2):
     history=[]
     started=time.perf_counter()
     def advance(f,tau,level,substep):
-        post=collide_bgk3d(f,tau)
+        post=collision_step(f,tau)
         return AMRAdvanceResult(stream3d(post),post)
     for step in range(1,steps+1):
         for i,entry in enumerate(amr.step(advance)):
@@ -78,7 +88,7 @@ def run(depth, steps, dtype, rounding, cap=.2):
         history.append(row)
         if not snapshot.finite:
             raise FloatingPointError("nonfinite owned state")
-    return {"depth":depth,"steps":steps,"dtype":str(dtype),"rounding":rounding,
+    return {"depth":depth,"steps":steps,"dtype":str(dtype),"collision_policy":collision_policy,"rounding":rounding,
             "correction_cap":cap,"initial":asdict(initial),"history":history,
             "max_abs_mass_drift":max(abs(s["mass_drift"]) for s in history),
             "max_abs_momentum_drift":max(abs(v) for s in history for v in s["momentum_drift"]),
@@ -95,13 +105,14 @@ def main():
     p.add_argument("--steps",type=int,required=True)
     p.add_argument("--dtype",choices=("float32","float64"),default="float32")
     p.add_argument("--rounding",choices=("nearest","balanced","joint"),default="joint")
+    p.add_argument("--collision-policy",choices=("native","fp64_nearest","four_moment"),default="native")
     p.add_argument("--cap",type=float,default=.2)
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
     if not 0 <= a.depth <= 8 or a.steps<1:
         p.error("depth must be 0..8 and steps positive")
     torch.set_num_threads(2)
-    result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap)
+    result=run(a.depth,a.steps,getattr(torch,a.dtype),a.rounding,a.cap,a.collision_policy)
     a.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
 
 

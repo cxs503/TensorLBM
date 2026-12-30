@@ -194,3 +194,31 @@ PYTHONPATH=src python benchmarks/TP-AMR-SPHERE-RE100-CD/run.py \
 withheld metadata refused (fail-closed), every interface carries ≥1
 conservation check, and a small-case segmented twin is bit-identical to the
 uninterrupted run.
+
+
+## Experimental mixed-precision collision comparison (TIS)
+
+The independent phase budget motivates testing FP64 evaluation of the existing
+unforced D3Q19 BGK with FP32 population storage. The native collision remains
+the default. The optional `fp64_nearest` policy isolates evaluation precision;
+`four_moment` tests bounded adjacent-FP32 rounding moves relative to the
+pre-collision mass and Cartesian momentum. An accepted per-cell result must
+reduce the sum of absolute residuals without worsening any component. This
+restriction applies to the *same input*, not to trajectories with different
+rounding histories. The search is heuristic and has bounded tile memory; no
+GPU, AD, forced-flow, negative-population or performance claim is made.
+
+```bash
+PYTHONPATH=src python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py \
+    --depth 4 --steps 4 --dtype float32 --rounding joint \
+    --collision-policy four_moment --out depth4-mixed.json
+```
+
+The TIS CPU workflow compares all three policies in root-only and nested AMR
+runs, archives actual JSON and wall times, and applies a conservative
+experimental gate: no increase of either trajectory maximum drift relative
+to nearest FP64 evaluation in both scopes, strict root mass improvement
+relative to native, and nested legacy interface checks passing. A failed gate
+must not be treated as a production-ready result. Passing still does not
+certify high-Re drag, geometry-dependent conservation, or industrial maturity.
+No result is asserted here before executing the workflow.
