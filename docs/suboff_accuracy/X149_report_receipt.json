@@ -1,0 +1,14 @@
+{
+  "schema": "suboff-accuracy/x149/report-receipt/v1",
+  "generated_at": "2026-12-30T05:45:03.105462+00:00",
+  "report_id": 40080,
+  "http_status": 200,
+  "readback_status": 200,
+  "status": "published",
+  "title": "DONE — X149 audits X148: 24/24 false accepts, 24/24 strict rejections, 36 tests pass",
+  "mission_id": 36540,
+  "markdown_sha256": "44d8194f59cf28ac76f8073bbd508ab7183674325d56f0d79117afde6d76ba3e",
+  "figures": 1,
+  "physical_C_T_claim": false,
+  "independent_review": "pending"
+}

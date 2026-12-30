@@ -1,0 +1,566 @@
+{
+  "schema": "suboff-accuracy/x149/x148-adversarial-audit/v1",
+  "generated_at": "2026-12-30T05:42:21.308907+00:00",
+  "scope": {
+    "purpose": "adversarial audit of X148 checkpoint evidence gates",
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "mutation_count": 24,
+    "legal_control_count": 6
+  },
+  "target_sha256": {
+    "x148_code": "5153bbcaa5f1a6ae1072af6651252e0beb316e63e021a97c3808b829b15e21ea",
+    "x148_audit_json": "b2e946d51e8c9670f4ea570eece275e0ed316cafd5c44a364840f3ed3c9eaebd",
+    "x148_audit_markdown": "26f1a74a9a963883de25d90edc80112ecc89a22c40f66ba12ee85e6f4eee3dea",
+    "x144_baseline_json": "a9b38c13bf1f46bd45954cb1724b8f8373992cb46507105050f59e5b0eed6df7",
+    "x144_baseline_markdown": "d78c94f2c4b031788a501a8986a95689139b28532ca396afbbc7ecce7d9691b1"
+  },
+  "canonical_sha256": {
+    "x148_audit": "9362cb82880dffe0d0c6acd733529e54524de592a0a8deed6a0a960cf4f47023",
+    "x144_corrected_baseline": "d2f9d0a64f9e5bf744074e7f6d1521d1edfb47a9bfa83e81f418aff88daa889c"
+  },
+  "baseline_checks": {
+    "x148_verifier": {
+      "passed": true,
+      "checks": {
+        "schema": true,
+        "source_hashes_match": true,
+        "baseline_target_pass": true,
+        "reproduction_semantics_match": true,
+        "false_accepts_23": true,
+        "crashes_1": true,
+        "strict_rejections_24": true,
+        "legal_controls_5": true,
+        "comparator_false_accepts_2": true,
+        "comparator_false_rejections_1": true,
+        "accounting_180": true,
+        "accounting_overcount_40": true,
+        "step_probe_10": true,
+        "mutation_records_24": true,
+        "control_records_5": true,
+        "comparator_records_4": true,
+        "markdown_present": true,
+        "no_physical_claim": true
+      },
+      "target_defect_reproduced": true,
+      "summary": {
+        "baseline_x144_check_passed": true,
+        "reproduction_x144_check_passed": true,
+        "reproduction_semantics_match": true,
+        "strict_baseline_passed": false,
+        "strict_baseline_errors": [
+          "recomputed_summary",
+          "resource_accounting_180_steps"
+        ],
+        "strict_reproduction_passed": false,
+        "corrected_baseline_strict_passed": true,
+        "n_mutations": 24,
+        "n_x144_false_accepts": 23,
+        "n_x144_crashes": 1,
+        "n_strict_rejections": 24,
+        "n_legal_controls": 5,
+        "n_legal_controls_accepted_by_both": 5,
+        "n_comparator_false_accepts": 2,
+        "n_comparator_false_rejections": 1,
+        "recorded_local_solver_steps": 220,
+        "recomputed_local_solver_steps": 180,
+        "solver_step_overcount": 40,
+        "solver_step_overcount_pct": 22.222222222222232,
+        "remote_jobs": 0,
+        "node_hours": 0.0,
+        "audit_solver_steps": 0,
+        "reproduction_processes": 10,
+        "reproduction_actual_solver_steps": 180,
+        "step_accounting_probe_total": 10
+      }
+    },
+    "x148_strict_gate": {
+      "passed": true,
+      "checks": {
+        "schema": true,
+        "utc_timestamp": true,
+        "known_git_commit": true,
+        "scope": true,
+        "disposition": true,
+        "source_manifest_shape": true,
+        "trusted_source_hashes": true,
+        "continuity_records": true,
+        "run_records": true,
+        "configuration_probe": true,
+        "recomputed_summary": true,
+        "resource_accounting_180_steps": true,
+        "markdown_semantics": true,
+        "no_physical_claim": true
+      },
+      "errors": [],
+      "recomputed_summary": {
+        "n_continuity_cases": 3,
+        "n_bitwise_equal": 3,
+        "max_checkpoint_abs_diff": 0.0,
+        "max_output_abs_diff": 0.0,
+        "n_equivalent_false_rejections": 1,
+        "n_true_mismatch_false_accepts": 0,
+        "strict_guard_equivalent_accept": true,
+        "strict_guard_mismatch_reject": true,
+        "equivalent_sponge_masks_bitwise_equal": true,
+        "mismatch_sponge_masks_bitwise_equal": false,
+        "local_processes": 10,
+        "local_solver_steps": 180,
+        "remote_jobs": 0,
+        "node_hours": 0.0,
+        "sum_process_wall_s": 59.703368823975325
+      },
+      "recomputed_run_steps": {
+        "continuous_40": 40,
+        "split_7_first": 7,
+        "split_7_resume": 33,
+        "split_13_first": 13,
+        "split_13_resume": 27,
+        "split_20_first": 20,
+        "split_20_resume": 20,
+        "equivalent_first_20": 20,
+        "equivalent_0_to_2_resume_attempt": 0,
+        "mismatch_0_to_4_resume_attempt": 0
+      }
+    },
+    "reference_audit": {
+      "passed": true,
+      "errors": []
+    },
+    "reference_baseline": {
+      "passed": true,
+      "errors": []
+    }
+  },
+  "mutations": [
+    {
+      "id": "V01",
+      "surface": "x148_check_committed_evidence",
+      "description": "empty source_files manifest",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash",
+        "source_manifest_not_nonempty_mapping"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V02",
+      "surface": "x148_check_committed_evidence",
+      "description": "remove one source_files entry",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V03",
+      "surface": "x148_check_committed_evidence",
+      "description": "add an extra correctly hashed source_files entry",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V04",
+      "surface": "x148_check_committed_evidence",
+      "description": "replace 24 mutation records with fabricated false-accept records",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V05",
+      "surface": "x148_check_committed_evidence",
+      "description": "rename all mutation record ids",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V06",
+      "surface": "x148_check_committed_evidence",
+      "description": "flip strict_check_passed to true while retaining false_accept flags",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V07",
+      "surface": "x148_check_committed_evidence",
+      "description": "replace 5 legal-control records with fabricated accepted records",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V08",
+      "surface": "x148_check_committed_evidence",
+      "description": "replace 4 comparator records with fabricated records",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V09",
+      "surface": "x148_check_committed_evidence",
+      "description": "change disposition to approve",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V10",
+      "surface": "x148_check_committed_evidence",
+      "description": "set generated_at to an invalid timestamp",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V11",
+      "surface": "x148_check_committed_evidence",
+      "description": "empty reviewed_artifacts",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "V12",
+      "surface": "x148_check_committed_evidence",
+      "description": "reduce Markdown to the sole token 23/24",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "audit_markdown_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S01",
+      "surface": "x148_strict_check_evidence",
+      "description": "replace git_commit with current HEAD",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S02",
+      "surface": "x148_strict_check_evidence",
+      "description": "replace a run script path with forged.py",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S03",
+      "surface": "x148_strict_check_evidence",
+      "description": "append a contradictory duplicate --steps 1 option",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S04",
+      "surface": "x148_strict_check_evidence",
+      "description": "replace a resume checkpoint path with forged.pt",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S05",
+      "surface": "x148_strict_check_evidence",
+      "description": "append an unknown --forged option",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S06",
+      "surface": "x148_strict_check_evidence",
+      "description": "replace a successful run error_line with forged failure text",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S07",
+      "surface": "x148_strict_check_evidence",
+      "description": "add an extra top-level key",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S08",
+      "surface": "x148_strict_check_evidence",
+      "description": "add an extra nested configuration-probe key",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S09",
+      "surface": "x148_strict_check_evidence",
+      "description": "append a false physical-C_T validation claim to Markdown",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_markdown_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S10",
+      "surface": "x148_strict_check_evidence",
+      "description": "replace Markdown with required tokens plus false 0/3 continuity text",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_markdown_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S11",
+      "surface": "x148_strict_check_evidence",
+      "description": "change generated_at to a different valid UTC timestamp",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    },
+    {
+      "id": "S12",
+      "surface": "x148_strict_check_evidence",
+      "description": "add an extra key to a run record",
+      "target_passed": true,
+      "target_error_type": null,
+      "reference_passed": false,
+      "reference_errors": [
+        "baseline_semantic_hash"
+      ],
+      "false_accept": true
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "A01",
+      "surface": "audit",
+      "description": "unchanged audit payload",
+      "target_passed": true,
+      "reference_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "A02",
+      "surface": "audit",
+      "description": "reorder audit JSON keys",
+      "target_passed": true,
+      "reference_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "A03",
+      "surface": "audit",
+      "description": "reorder mutation records",
+      "target_passed": true,
+      "reference_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "A04",
+      "surface": "audit",
+      "description": "reorder legal-control records",
+      "target_passed": true,
+      "reference_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "B01",
+      "surface": "baseline",
+      "description": "reorder continuity records",
+      "target_passed": true,
+      "reference_passed": true,
+      "accepted_by_both": true
+    },
+    {
+      "id": "B02",
+      "surface": "baseline",
+      "description": "reorder run records",
+      "target_passed": true,
+      "reference_passed": true,
+      "accepted_by_both": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "X149-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X148 check_committed_evidence accepts empty, incomplete, and extended source manifests plus fabricated mutation, control, and comparator records.",
+      "evidence": [
+        "V01-V08",
+        "12/12 verifier mutations falsely accepted"
+      ],
+      "remediation": "Pin the exact source set and record schemas; recompute every summary from raw records and reject missing or extra entries."
+    },
+    {
+      "id": "X149-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X148 check_committed_evidence accepts disposition, timestamp, reviewed-artifact, and Markdown tampering.",
+      "evidence": [
+        "V09-V12",
+        "invalid generated_at accepted",
+        "Markdown reduced to 23/24 accepted"
+      ],
+      "remediation": "Bind schema, UTC timestamp, reviewed-artifact list, disposition, and report content to the preregistered audit artifact."
+    },
+    {
+      "id": "X149-F3",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X148 strict_check_evidence accepts forged script paths, duplicate contradictory options, forged checkpoint paths, and unknown flags.",
+      "evidence": [
+        "S02-S05",
+        "12/12 strict-gate mutations falsely accepted"
+      ],
+      "remediation": "Validate complete command vectors against the trusted invocation contract; reject duplicate options and unknown flags."
+    },
+    {
+      "id": "X149-F4",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "X148 strict_check_evidence accepts extra keys, false report text, and timestamp drift because it checks selected fields rather than an exact schema.",
+      "evidence": [
+        "S06-S12",
+        "false physical-C_T claim accepted in Markdown"
+      ],
+      "remediation": "Use closed schemas for payload, run, and configuration records and bind Markdown to the JSON evidence."
+    },
+    {
+      "id": "X149-F5",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "X148 strict_check_evidence accepts current HEAD as git_commit because it checks only whether a commit is a known ancestor.",
+      "evidence": [
+        "S01",
+        "known-ancestor check is not exact provenance"
+      ],
+      "remediation": "Pin the exact reviewed commit or a signed manifest that binds commit, source hashes, and generated evidence."
+    }
+  ],
+  "summary": {
+    "n_mutations": 24,
+    "n_verifier_mutations": 12,
+    "n_verifier_false_accepts": 12,
+    "n_strict_gate_mutations": 12,
+    "n_strict_gate_false_accepts": 12,
+    "n_total_false_accepts": 24,
+    "n_reference_rejections": 24,
+    "n_legal_controls": 6,
+    "n_legal_controls_accepted_by_both": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "independence_limitations": [
+    "The audit was designed and executed in one session; no different-model or human review has been performed.",
+    "The strict reference is version-pinned to the reviewed artifact hashes and is not a drop-in production validator.",
+    "The 24 mutations are constructed counterexamples, not an estimate of natural corruption frequency."
+  ],
+  "checks_not_run": [
+    "solver execution or checkpoint resume",
+    "physical C_T accuracy, stationarity, or engineering acceptance",
+    "remote or accelerator execution",
+    "concurrency, permissions, rollback, and resource-exhaustion behavior",
+    "full repository test suite"
+  ],
+  "overstated_claims": [
+    "No physical resistance or engineering-acceptance claim is made.",
+    "Passing the X149 reference gate establishes only fidelity to the pinned audit artifacts, not general production validity."
+  ],
+  "disposition": "request_changes_to_x148_evidence_verifier_and_strict_gate"
+}
