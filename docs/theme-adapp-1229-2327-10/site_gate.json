@@ -1,0 +1,16 @@
+{
+  "docs/theme-adapp-1229-2327-10/REPORT.md": [],
+  "docs/theme-adapp-1229-2327-10/check.txt": [],
+  "docs/theme-adapp-1229-2327-10/pre_fix_results.json": [],
+  "docs/theme-adapp-1229-2327-10/pre_fix_results.table.md": [],
+  "docs/theme-adapp-1229-2327-10/pytest_new.txt": [],
+  "docs/theme-adapp-1229-2327-10/pytest_related_ad.txt": [],
+  "docs/theme-adapp-1229-2327-10/pytest_related_core.txt": [],
+  "docs/theme-adapp-1229-2327-10/pytest_related_suboff.txt": [],
+  "docs/theme-adapp-1229-2327-10/results.json": [],
+  "docs/theme-adapp-1229-2327-10/results.table.md": [],
+  "docs/theme-adapp-1229-2327-10/verification.json": [],
+  "src/tensorlbm/gemm_step.py": [],
+  "tests/test_theme_adapp_1229_2327_10_band_plan_payload.py": [],
+  "tools/theme_adapp_1229_2327_10_band_plan_payload.py": []
+}
