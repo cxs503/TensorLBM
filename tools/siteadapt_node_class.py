@@ -31,6 +31,7 @@ As a CLI (job scripts)::
     python3 tools/siteadapt_node_class.py --json > work/node_class.json
     python3 tools/siteadapt_node_class.py --class-only
     python3 tools/siteadapt_node_class.py --meminfo-file probe.txt --json
+    python3 tools/siteadapt_node_class.py --units
 """
 
 from __future__ import annotations
@@ -142,6 +143,25 @@ def classify_node(
     return "slow" if mem_total_kb >= threshold_kb else "fast"
 
 
+def memory_units(mem_total_kb: int) -> dict[str, int | float]:
+    """Convert a kernel ``MemTotal`` value to explicit binary and decimal units.
+
+    ``/proc/meminfo`` labels its 1024-byte unit as ``kB``.  The canonical
+    conversion therefore treats the input as KiB: bytes = kB * 1024,
+    GiB = kB / 1024**2, and decimal GB = kB * 1024 / 1e9.
+    """
+    if type(mem_total_kb) is not int:
+        raise TypeError("mem_total_kb must be an integer")
+    if mem_total_kb < 0:
+        raise ValueError("mem_total_kb must be non-negative")
+    return {
+        "mem_total_kb": mem_total_kb,
+        "mem_total_bytes": mem_total_kb * 1024,
+        "mem_total_gib": mem_total_kb / (1024.0 * 1024.0),
+        "mem_total_gb": mem_total_kb * 1024.0 / 1_000_000_000.0,
+    }
+
+
 def node_class_record(
     meminfo_text: Optional[str] = None,
     threshold_kb: int = DEFAULT_THRESHOLD_KB,
@@ -151,9 +171,11 @@ def node_class_record(
     """Build the node-class record for a job's result JSON.
 
     The record always contains ``node_class`` (one of
-    :data:`GENERIC_CLASSES`), the measured ``mem_total_kb``, the decimal
-    GB convenience value, the threshold and the human-readable rule.
-    No site, node, vendor or path information is ever included.
+    :data:`GENERIC_CLASSES`), the measured ``mem_total_kb``, the legacy
+    ``mem_total_gb_decimal`` convenience value, the threshold and the
+    human-readable rule.  No site, node, vendor or path information is ever
+    included.  New callers that need unit-correct values should use
+    :func:`memory_units`, because the kernel's ``kB`` unit is KiB.
     """
     if meminfo_text is None:
         meminfo_text = Path(meminfo_path).read_text(encoding="utf-8", errors="replace")
@@ -161,6 +183,8 @@ def node_class_record(
     record = {
         "node_class": classify_node(total, threshold_kb),
         "mem_total_kb": total,
+        # Legacy schema retained for compatibility.  The kernel's kB is KiB;
+        # use memory_units() for explicit bytes/GiB/decimal-GB output.
         "mem_total_gb_decimal": total / 1_000_000.0,
         "threshold_kb": threshold_kb,
         "rule": f"MemTotal_kb >= {threshold_kb} -> slow; otherwise fast",
@@ -174,10 +198,21 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description="Classify the current node from total memory (generic labels)."
     )
-    parser.add_argument(
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument(
         "--json",
         action="store_true",
-        help="print the full record as JSON (default: class label only)",
+        help="print the full legacy-compatible record as JSON",
+    )
+    output.add_argument(
+        "--class-only",
+        action="store_true",
+        help="print only the class label (the default)",
+    )
+    output.add_argument(
+        "--units",
+        action="store_true",
+        help="print explicit bytes, GiB, and decimal GB as JSON",
     )
     parser.add_argument(
         "--meminfo-file",
@@ -192,11 +227,19 @@ def main(argv: Optional[list[str]] = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    text: Optional[str] = None
-    if args.meminfo_file is not None:
-        text = Path(args.meminfo_file).read_text(encoding="utf-8", errors="replace")
-    record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)
-    if args.json:
+    try:
+        text: Optional[str] = None
+        if args.meminfo_file is not None:
+            text = Path(args.meminfo_file).read_text(encoding="utf-8", errors="replace")
+        record = node_class_record(meminfo_text=text, threshold_kb=args.threshold_kb)
+    except (OSError, ValueError) as exc:
+        message = " ".join(str(exc).splitlines())
+        print(f"error: {type(exc).__name__}: {message}", file=sys.stderr)
+        return 2
+
+    if args.units:
+        print(json.dumps(memory_units(record["mem_total_kb"]), indent=2, sort_keys=True))
+    elif args.json:
         print(json.dumps(record, indent=2, sort_keys=True))
     else:
         print(record["node_class"])

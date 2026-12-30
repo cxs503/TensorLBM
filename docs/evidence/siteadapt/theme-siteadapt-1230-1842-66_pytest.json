@@ -1,0 +1,1623 @@
+{
+  "cases": [
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[duplicate]",
+      "status": "passed",
+      "time_s": 0.138
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[zero]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[negative]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[float]",
+      "status": "passed",
+      "time_s": 0.069
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[wrong_unit]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[extra_token]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[leading_whitespace]",
+      "status": "passed",
+      "time_s": 0.07
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[missing_value]",
+      "status": "passed",
+      "time_s": 0.071
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[missing_key]",
+      "status": "passed",
+      "time_s": 0.074
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[non_numeric]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[nul_suffix]",
+      "status": "passed",
+      "time_s": 0.068
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_meminfo_fails_cleanly[empty]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_class_only_outputs_label[MemTotal: 525000000 kB\\n-fast]",
+      "status": "passed",
+      "time_s": 0.07
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_class_only_outputs_label[MemTotal: 592000000 kB\\n-slow]",
+      "status": "passed",
+      "time_s": 0.071
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_units_outputs_exact_conversion[525000000]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_units_outputs_exact_conversion[592000000]",
+      "status": "passed",
+      "time_s": 0.072
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_memory_units_rejects_non_integer[True]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_memory_units_rejects_non_integer[1.0]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_memory_units_rejects_non_integer[1]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_memory_units_rejects_negative",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_memory_units_accepts_zero",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_default_output_is_class_label",
+      "status": "passed",
+      "time_s": 0.068
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_json_output_preserves_legacy_schema",
+      "status": "passed",
+      "time_s": 0.069
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_output_modes_are_mutually_exclusive",
+      "status": "passed",
+      "time_s": 0.07
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_missing_file_fails_cleanly",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_missing_file_with_newline_path_fails_on_one_line",
+      "status": "passed",
+      "time_s": 0.07
+    },
+    {
+      "classname": "tests.test_theme-siteadapt-1230-1842-66_node_cli_units",
+      "name": "test_invalid_threshold_fails_cleanly",
+      "status": "passed",
+      "time_s": 0.063
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestParseMeminfo",
+      "name": "test_parses_all_known_keys",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestParseMeminfo",
+      "name": "test_partial_document_yields_usable_fields",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestParseMeminfo",
+      "name": "test_malformed_value_is_skipped_not_raised",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestParseMeminfo",
+      "name": "test_empty_document",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestParseMeminfo",
+      "name": "test_unknown_keys_ignored",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestMemTotalKb",
+      "name": "test_returns_mem_total",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestMemTotalKb",
+      "name": "test_missing_mem_total_raises",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestClassifyNode",
+      "name": "test_slow_batch",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestClassifyNode",
+      "name": "test_fast_batch",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestClassifyNode",
+      "name": "test_boundary_at_threshold_is_slow",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestClassifyNode",
+      "name": "test_boundary_below_threshold_is_fast",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestClassifyNode",
+      "name": "test_custom_threshold",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestClassifyNode",
+      "name": "test_invalid_inputs_raise",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestNodeClassRecord",
+      "name": "test_slow_batch_record",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestNodeClassRecord",
+      "name": "test_fast_batch_record",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestNodeClassRecord",
+      "name": "test_record_always_has_node_class_with_generic_label",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestNodeClassRecord",
+      "name": "test_record_is_site_free",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestNodeClassRecord",
+      "name": "test_custom_threshold_flips_class",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestNodeClassRecord",
+      "name": "test_missing_mem_total_raises",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestNodeClassRecord",
+      "name": "test_reads_meminfo_file_when_text_not_given",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestCli",
+      "name": "test_json_output_with_injected_meminfo",
+      "status": "passed",
+      "time_s": 0.069
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestCli",
+      "name": "test_default_output_is_class_label_only",
+      "status": "passed",
+      "time_s": 0.069
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestCli",
+      "name": "test_cli_threshold_flag",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_siteadapt_node_class.TestCli",
+      "name": "test_cli_on_real_proc_meminfo_is_valid",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_t05_node_batch_detect.TestDetectNodeBatch",
+      "name": "test_slow_batch_detection",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_t05_node_batch_detect.TestDetectNodeBatch",
+      "name": "test_fast_batch_detection",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_t05_node_batch_detect.TestDetectNodeBatch",
+      "name": "test_other_batch_detection",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_t05_node_batch_detect.TestDetectNodeBatch",
+      "name": "test_unknown_batch_detection",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_t05_node_batch_detect.TestDetectNodeBatch",
+      "name": "test_boundary_values",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_t05_node_batch_detect.TestDetectNodeBatch",
+      "name": "test_output_json_structure",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[duplicate]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[zero]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[negative]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[non_integer]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[unit_missing]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[wrong_unit]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[extra_token]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[plus_sign]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[leading_whitespace]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[missing_value]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[missing_key]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[non_numeric]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[indented_duplicate]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_is_rejected_by_all_api_entry_points[nul_suffix]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[duplicate]",
+      "status": "passed",
+      "time_s": 0.068
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[zero]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[negative]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[non_integer]",
+      "status": "passed",
+      "time_s": 0.071
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[unit_missing]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[wrong_unit]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[extra_token]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[plus_sign]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[leading_whitespace]",
+      "status": "passed",
+      "time_s": 0.062
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[missing_value]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[missing_key]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[non_numeric]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[indented_duplicate]",
+      "status": "passed",
+      "time_s": 0.068
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_invalid_memtotal_cli_fails_closed[nul_suffix]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_is_accepted_by_all_api_entry_points[fast]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_is_accepted_by_all_api_entry_points[slow]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_is_accepted_by_all_api_entry_points[threshold]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_is_accepted_by_all_api_entry_points[below_threshold]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_is_accepted_by_all_api_entry_points[tab_separated]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_is_accepted_by_all_api_entry_points[crlf]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_cli_emits_expected_record[fast]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_cli_emits_expected_record[slow]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_cli_emits_expected_record[threshold]",
+      "status": "passed",
+      "time_s": 0.061
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_cli_emits_expected_record[below_threshold]",
+      "status": "passed",
+      "time_s": 0.07
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_cli_emits_expected_record[tab_separated]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_valid_memtotal_cli_emits_expected_record[crlf]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_lenient_parse_meminfo_api_remains_compatible",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2204_50_node_class_strict",
+      "name": "test_strict_parser_rejects_non_text_input",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_before_evidence_reproduces_real_vulnerability",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_after_evidence_shows_complete_remediation",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_subject_identity_binds_before_and_after",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_bool_true]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_bool_false]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_float_integral]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_float_fraction]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_nan]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_pos_inf]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_neg_inf]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_decimal]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_fraction]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_string]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_none]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[mem_negative_int]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_bool_true]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_bool_false]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_float_integral]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_float_fraction]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_nan]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_pos_inf]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_neg_inf]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_decimal]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_fraction]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_string]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_none]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_zero]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_classify_node_rejects_predeclared_invalid_types[threshold_negative]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_bool_true]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_bool_false]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_float_integral]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_float_fraction]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_nan]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_pos_inf]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_neg_inf]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_decimal]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_fraction]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_string]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_none]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_zero]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_node_class_record_rejects_invalid_threshold_types[threshold_negative]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_valid_integer_controls_are_unchanged[mem_zero]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_valid_integer_controls_are_unchanged[mem_below]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_valid_integer_controls_are_unchanged[mem_boundary]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_valid_integer_controls_are_unchanged[mem_above]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_valid_integer_controls_are_unchanged[custom_low]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_valid_integer_controls_are_unchanged[custom_high]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_valid_integer_controls_are_unchanged[large_integer]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_cli_invalid_thresholds_fail_closed[0]",
+      "status": "passed",
+      "time_s": 0.071
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_cli_invalid_thresholds_fail_closed[-1]",
+      "status": "passed",
+      "time_s": 0.071
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_cli_invalid_thresholds_fail_closed[1.5]",
+      "status": "passed",
+      "time_s": 0.069
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_cli_invalid_thresholds_fail_closed[nan]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_cli_invalid_thresholds_fail_closed[inf]",
+      "status": "passed",
+      "time_s": 0.068
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_cli_invalid_thresholds_fail_closed[true]",
+      "status": "passed",
+      "time_s": 0.069
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_valid_custom_threshold_record_is_unchanged",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_check_mode_accepts_evidence_and_writes_markdown",
+      "status": "passed",
+      "time_s": 0.087
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_committed_markdown_matches_check_output",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_summary_drift",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_after_false_accept",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_wrong_error_type",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_valid_control_regression",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_unchanged_subject",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_case_metadata_tamper",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_valid_control_metadata_tamper",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_cli_token_tamper",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2316_99_node_class_type",
+      "name": "test_validate_evidence_rejects_malformed_summary_with_value_error",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-duplicate]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-duplicate_indented]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-zero]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-negative]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-non_integer_float]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-comma_value]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-unit_missing]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-wrong_unit_case]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-extra_token]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-plus_sign]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-leading_whitespace]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-missing_value]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-missing_key]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-non_numeric]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-nul_suffix]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-empty]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-wrong_case_key]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[t05-unicode_digit]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-duplicate]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-duplicate_indented]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-zero]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-negative]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-non_integer_float]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-comma_value]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-unit_missing]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-wrong_unit_case]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-extra_token]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-plus_sign]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-leading_whitespace]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-missing_value]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-missing_key]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-non_numeric]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-nul_suffix]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-empty]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-wrong_case_key]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_invalid_memtotal[theme-unicode_digit]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-duplicate]",
+      "status": "passed",
+      "time_s": 0.063
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-duplicate_indented]",
+      "status": "passed",
+      "time_s": 0.063
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-zero]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-negative]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-non_integer_float]",
+      "status": "passed",
+      "time_s": 0.071
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-comma_value]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-unit_missing]",
+      "status": "passed",
+      "time_s": 0.06
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-wrong_unit_case]",
+      "status": "passed",
+      "time_s": 0.074
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-extra_token]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-plus_sign]",
+      "status": "passed",
+      "time_s": 0.07
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-leading_whitespace]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-missing_value]",
+      "status": "passed",
+      "time_s": 0.069
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-missing_key]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-non_numeric]",
+      "status": "passed",
+      "time_s": 0.07
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-nul_suffix]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-empty]",
+      "status": "passed",
+      "time_s": 0.084
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-wrong_case_key]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[t05-unicode_digit]",
+      "status": "passed",
+      "time_s": 0.063
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-duplicate]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-duplicate_indented]",
+      "status": "passed",
+      "time_s": 0.069
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-zero]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-negative]",
+      "status": "passed",
+      "time_s": 0.061
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-non_integer_float]",
+      "status": "passed",
+      "time_s": 0.063
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-comma_value]",
+      "status": "passed",
+      "time_s": 0.061
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-unit_missing]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-wrong_unit_case]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-extra_token]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-plus_sign]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-leading_whitespace]",
+      "status": "passed",
+      "time_s": 0.063
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-missing_value]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-missing_key]",
+      "status": "passed",
+      "time_s": 0.074
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-non_numeric]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-nul_suffix]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-empty]",
+      "status": "passed",
+      "time_s": 0.068
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-wrong_case_key]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_fails_closed[theme-unicode_digit]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[t05-fast]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[t05-slow]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[t05-t05_slow_boundary]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[t05-t05_fast_boundary]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[t05-tab_separated]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[t05-crlf]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[theme-fast]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[theme-slow]",
+      "status": "passed",
+      "time_s": 0.005
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[theme-t05_slow_boundary]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[theme-t05_fast_boundary]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[theme-tab_separated]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_preserves_legacy_record[theme-crlf]",
+      "status": "passed",
+      "time_s": 0.001
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[t05-fast]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[t05-slow]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[t05-t05_slow_boundary]",
+      "status": "passed",
+      "time_s": 0.071
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[t05-t05_fast_boundary]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[t05-tab_separated]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[t05-crlf]",
+      "status": "passed",
+      "time_s": 0.066
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[theme-fast]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[theme-slow]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[theme-t05_slow_boundary]",
+      "status": "passed",
+      "time_s": 0.067
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[theme-t05_fast_boundary]",
+      "status": "passed",
+      "time_s": 0.064
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[theme-tab_separated]",
+      "status": "passed",
+      "time_s": 0.063
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_cli_preserves_legacy_record[theme-crlf]",
+      "status": "passed",
+      "time_s": 0.065
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_t05_legacy_default_still_uses_first_duplicate",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_theme_legacy_default_still_uses_first_duplicate",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_t05_legacy_default_still_raises_on_non_numeric_value",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_t05_legacy_default_still_raises_on_missing_value",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_file_apis_match_text_apis",
+      "status": "passed",
+      "time_s": 0.002
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_non_text_input[t05]",
+      "status": "passed",
+      "time_s": 0.0
+    },
+    {
+      "classname": "tests.test_theme_siteadapt_1229_2327_13_legacy_node_strict",
+      "name": "test_strict_api_rejects_non_text_input[theme]",
+      "status": "passed",
+      "time_s": 0.001
+    }
+  ],
+  "command": "PYTHONPATH=$PWD/src:$PWD python3 -m pytest -q --disable-warnings --junitxml=/tmp/theme-siteadapt-1230-1842-66_pytest.xml tests/test_theme-siteadapt-1230-1842-66_node_cli_units.py tests/test_siteadapt_node_class.py tests/test_t05_node_batch_detect.py tests/test_theme_siteadapt_1229_2204_50_node_class_strict.py tests/test_theme_siteadapt_1229_2316_99_node_class_type.py tests/test_theme_siteadapt_1229_2327_13_legacy_node_strict.py",
+  "exit_code": 0,
+  "junit_sha256": "534ccf5ae1488500160fc045ef72359190f884a543f7becc4041ad6cc190f161",
+  "schema": "theme-siteadapt-1230-1842-66-pytest-v1",
+  "summary": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 268,
+    "time_s": 9.557
+  }
+}

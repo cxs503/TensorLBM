@@ -1,0 +1,201 @@
+{
+  "class_only_cases": [
+    {
+      "expected": "fast",
+      "name": "fast",
+      "passed": true,
+      "result": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "fast\n"
+      }
+    },
+    {
+      "expected": "slow",
+      "name": "slow",
+      "passed": true,
+      "result": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "slow\n"
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "clean_fail": true,
+      "name": "duplicate",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal must appear exactly once\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "zero",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal value must be positive\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "negative",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal value must be an unsigned decimal integer\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "float",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal value must be an unsigned decimal integer\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "wrong_unit",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal unit must be kB\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "extra_token",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal line must contain exactly key, value, and unit\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "leading_whitespace",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal line must start at column zero\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "missing_value",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal line must contain exactly key, value, and unit\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "missing_key",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal is unavailable\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "non_numeric",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal value must be an unsigned decimal integer\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "nul_suffix",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal unit must be kB\n",
+        "stdout": ""
+      }
+    },
+    {
+      "clean_fail": true,
+      "name": "empty",
+      "result": {
+        "rc": 2,
+        "stderr": "error: ValueError: MemTotal is unavailable\n",
+        "stdout": ""
+      }
+    }
+  ],
+  "schema": "theme-siteadapt-1230-1842-66-node-cli-units-v1",
+  "subject": "tools/siteadapt_node_class.py",
+  "summary": {
+    "class_only_case_count": 2,
+    "class_only_pass_count": 2,
+    "clean_fail_count": 12,
+    "invalid_case_count": 12,
+    "traceback_count": 0,
+    "unit_case_count": 2,
+    "unit_pass_count": 2
+  },
+  "unit_cases": [
+    {
+      "expected": {
+        "mem_total_bytes": 537600000000,
+        "mem_total_gb": 537.6,
+        "mem_total_gib": 500.67901611328125
+      },
+      "mem_total_kb": 525000000,
+      "name": "fast",
+      "parse_error": null,
+      "parsed": {
+        "mem_total_bytes": 537600000000,
+        "mem_total_gb": 537.6,
+        "mem_total_gib": 500.67901611328125,
+        "mem_total_kb": 525000000
+      },
+      "passed": true,
+      "relative_errors": {
+        "mem_total_bytes": 0.0,
+        "mem_total_gb": 0.0,
+        "mem_total_gib": 0.0
+      },
+      "result": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "{\n  \"mem_total_bytes\": 537600000000,\n  \"mem_total_gb\": 537.6,\n  \"mem_total_gib\": 500.67901611328125,\n  \"mem_total_kb\": 525000000\n}\n"
+      }
+    },
+    {
+      "expected": {
+        "mem_total_bytes": 606208000000,
+        "mem_total_gb": 606.208,
+        "mem_total_gib": 564.5751953125
+      },
+      "mem_total_kb": 592000000,
+      "name": "slow",
+      "parse_error": null,
+      "parsed": {
+        "mem_total_bytes": 606208000000,
+        "mem_total_gb": 606.208,
+        "mem_total_gib": 564.5751953125,
+        "mem_total_kb": 592000000
+      },
+      "passed": true,
+      "relative_errors": {
+        "mem_total_bytes": 0.0,
+        "mem_total_gb": 0.0,
+        "mem_total_gib": 0.0
+      },
+      "result": {
+        "rc": 0,
+        "stderr": "",
+        "stdout": "{\n  \"mem_total_bytes\": 606208000000,\n  \"mem_total_gb\": 606.208,\n  \"mem_total_gib\": 564.5751953125,\n  \"mem_total_kb\": 592000000\n}\n"
+      }
+    }
+  ]
+}
