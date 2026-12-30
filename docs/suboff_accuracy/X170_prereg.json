@@ -1,0 +1,40 @@
+{
+  "lane": "X170",
+  "kind": "audit",
+  "target": "H3 / existing low-Re u_in sensitivity evidence",
+  "hypothesis": "在固定 Re=1000、L=20/30 的生产 SUBOFF 软几何壁面模型微运行中，仅改变 u_in（Ma=0.03/0.06/0.09 对应 0.05196/0.10392/0.15588）并按相同 0.06 FTT 采样窗口对齐，C_T 的 Ma 最大相对跨度 <1%；因此既有 u_in 敏感性不能直接解释为压缩性误差。若跨度 >5%，则固定 Re 下仍存在强 Ma/黏度耦合响应，H3 的低 Re 证据只能作为探索性提示。",
+  "predicted_sign": "none within micro numerical scatter; if present, positive C_T with Ma",
+  "predicted_magnitude": "max(C_T)-min(C_T) divided by mean(C_T) <1% for each L; 1-5% inconclusive; >5% detected",
+  "distinguishing_experiment": "2 个 L×3 个 u_in×2 次重复；Re=1000 固定，几何/碰撞/壁面模型/采样 FTT 固定，仅 u_in 及其物理决定的黏度/tau 改变；每臂采样 0.06 FTT，比较 C_T(Ma) 斜率、R² 与相对跨度。",
+  "falsification_condition": "任一 L 的固定 Re C_T 最大相对跨度 >5% 则证伪“<1% 不敏感”预测；两 L 均 <1% 才判 NOT_DETECTED_MICRO；其余为 INCONCLUSIVE_MICRO。任何臂非有限、几何门失败或重复不逐位一致则实验无效。",
+  "planned_runs": "12 local production micro runs: L in {20,30}, u_in in {0.03,0.06,0.09}, repeat in {false,true}; warmup about 0.01 FTT, sample 0.06 FTT; no remote jobs",
+  "created_at": "2026-12-30T09:22:37.648941+00:00",
+  "thresholds": {
+    "not_detected_max_rel_span_pct": 1.0,
+    "detected_max_rel_span_pct": 5.0,
+    "repeat_requirement": "bitwise identical C_T series",
+    "stationarity": "all micro runs expected non-stationary; no main-anchor accuracy claim"
+  },
+  "confounders": [
+    "fixed Re still couples Ma to collision and wall viscosity through nu=u*L/Re",
+    "short transient window cannot establish stationary C_T",
+    "wall-model discretization and soft-band geometry may interact with tau",
+    "single CPU micro environment; timing not a performance metric"
+  ],
+  "analysis": {
+    "primary": "per-L linear fit C_T=a+b*Ma over three repeat-averaged arms; report b, R^2, max relative span",
+    "secondary": "signed differences relative to u_in=0.06 arm and monotonicity",
+    "uncertainty": "repeat bitwise check only; no statistical CI claimed for 3 Ma levels",
+    "stopping_rule": "stop after 12 predeclared runs; do not add arms or tune thresholds after inspecting results"
+  },
+  "updates": [
+    {
+      "created_at": "2026-12-30T09:23:09.088224+00:00",
+      "update": "Before any run, set ramp_steps equal to the predeclared warmup step count so wall-model activation spans approximately 0.01 FTT in every arm; this removes a step-count-dependent ramp confound. Thresholds, arms, sample window, and analysis are unchanged."
+    },
+    {
+      "created_at": "2026-12-30T09:25:59.455778+00:00",
+      "update": "Integer-step clarification before any run: the 0.01 FTT warm-up and 0.06 FTT sample targets are rounded upward to the next integer step. The actual per-arm FTT values are recorded and differ from target by less than one step; no threshold or arm is changed."
+    }
+  ]
+}

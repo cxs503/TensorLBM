@@ -1,0 +1,32 @@
+{
+  "comparisons": [
+    {
+      "L": 20,
+      "classification": "DETECTED_MICRO",
+      "intercept": 0.6715289383796159,
+      "max_rel_span_pct": 90.0225902881891,
+      "r2": 0.9152005160652191,
+      "slope_dCT_dMa": -3.061252311287114
+    },
+    {
+      "L": 30,
+      "classification": "DETECTED_MICRO",
+      "intercept": 0.14043197279445077,
+      "max_rel_span_pct": 109.16587621570496,
+      "r2": 0.9434494208552487,
+      "slope_dCT_dMa": -0.7052615217581486
+    }
+  ],
+  "evidence_path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+  "evidence_sha256": "e58b964dac960bb09916ff9f88ef65679291ca8cf2a66fc23244ba69a726cc76",
+  "hash_mismatches": 0,
+  "max_ct_mean_delta": 0.0,
+  "max_force_delta": 0.0,
+  "max_slope_delta": 0.0,
+  "max_span_delta_pct": 0.0,
+  "passed": true,
+  "recomputed_adjudication": "DETECTED_MICRO",
+  "repeat_mismatches": 0,
+  "schema": "tensorlbm.suboff-accuracy/x170-independent-check/v1",
+  "tolerance": 1e-12
+}
