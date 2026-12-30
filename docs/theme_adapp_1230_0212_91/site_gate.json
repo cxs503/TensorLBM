@@ -1,0 +1,92 @@
+{
+  "src/tensorlbm/gemm_step.py": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "tools/theme_adapp_1230_0212_91_precision_regression.py": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "tests/test_theme_adapp_1230_0212_91_precision_regression.py": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/REPORT.md": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pre_fix_precision_contract.json": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pre_fix_precision_contract.md": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pre_fix_pytest.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pytest_combined.rc.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pytest_combined.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pytest_force.rc.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pytest_force.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pytest_new.rc.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pytest_new.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pytest_related.rc.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/pytest_related.txt": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/results.json": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/results.md": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  },
+  "docs/theme_adapp_1230_0212_91/summary.json": {
+    "rc": 0,
+    "stdout": "[]",
+    "stderr": ""
+  }
+}

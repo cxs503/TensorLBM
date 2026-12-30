@@ -1,0 +1,19 @@
+.F
+=================================== FAILURES ===================================
+_____________ test_non_bgk_rejects_ignored_precision[mrt-float32] ______________
+
+collision = 'mrt', mode = 'float32'
+
+    @pytest.mark.parametrize(("collision", "mode"), CONTRACT.INVALID_CASES)
+    def test_non_bgk_rejects_ignored_precision(collision: str, mode: str) -> None:
+        f0 = CONTRACT.initial_field()
+>       with pytest.raises(ValueError, match="backward_precision must be 'float64'"):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_theme_adapp_1229_1846_94_precision_contract.py:43: Failed
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme_adapp_1229_1846_94_precision_contract.py::test_non_bgk_rejects_ignored_precision[mrt-float32]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 passed, 1 warning in 4.47s
