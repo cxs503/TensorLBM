@@ -1,0 +1,122 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x236-verification/v1",
+  "generated_at": "2026-12-30T19:16:34.083208+00:00",
+  "target_commit": "b827dec925cc23a922a25af88eb24608c01a4a82",
+  "base_commit": "e3036cf9ffd6b8646b7fb5551965aba459e900ac",
+  "checks": [
+    {
+      "name": "check_normal",
+      "command": "PYTHONPATH=. python3 tools/suboff_accuracy/x236_x231_resume_input_audit.py --check docs/suboff_accuracy/X236_resume_input_audit.json",
+      "rc": 0,
+      "passed": null,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "check_optimized",
+      "command": "PYTHONPATH=. python3 -O tools/suboff_accuracy/x236_x231_resume_input_audit.py --check docs/suboff_accuracy/X236_resume_input_audit.json",
+      "rc": 0,
+      "passed": null,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/suboff_accuracy/x236_x231_resume_input_audit.py tools/suboff_accuracy/x236_test_x231_resume_input_audit.py",
+      "rc": 0,
+      "passed": null,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pytest_targeted",
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x236_test_x231_resume_input_audit.py",
+      "rc": 0,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "pytest_combined",
+      "command": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x231_test_resume_merge_guard.py tools/suboff_accuracy/x236_test_x231_resume_input_audit.py",
+      "rc": 0,
+      "passed": 105,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check",
+      "rc": 0,
+      "passed": null,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "git_diff_origin_main_check",
+      "command": "git diff --check origin/main...HEAD",
+      "rc": 0,
+      "passed": null,
+      "failed": null,
+      "skipped": null
+    }
+  ],
+  "site_gate": [
+    {
+      "path": "docs/suboff_accuracy/X236_prereg.json",
+      "site_gate": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X236_resume_input_audit.json",
+      "site_gate": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X236_resume_input_audit.md",
+      "site_gate": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x236_test_x231_resume_input_audit.py",
+      "site_gate": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x236_x231_resume_input_audit.py",
+      "site_gate": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X236_report_receipt.json",
+      "site_gate": []
+    }
+  ],
+  "files_sha256": {
+    "docs/suboff_accuracy/X236_prereg.json": "0bd6ce1e861c9e21278da8ec32bf866c318da6cc2cc4b2da799caac35c7ce295",
+    "docs/suboff_accuracy/X236_resume_input_audit.json": "f1781a5223cc78006c62c2e788f08d30093576b39c1d20c8faaba68b8cb5e91b",
+    "docs/suboff_accuracy/X236_resume_input_audit.md": "45f9868b6e29b051729475fc409e80119434579e957282ae18e260d2531f5935",
+    "tools/suboff_accuracy/x236_test_x231_resume_input_audit.py": "1d713772811705ba4313ff3033dbcfc909a3878fadd90374f29806c747a114de",
+    "tools/suboff_accuracy/x236_x231_resume_input_audit.py": "ab8aff61094c166d3a7bcdd6ff17e9e669f69c4525726419f62a4c44ba12d70a",
+    "docs/suboff_accuracy/X236_report_receipt.json": "ab356583fe84fe6d14ff8fe48560460273d6c13152b39dfb2e69a24039e4c789"
+  },
+  "summary": {
+    "targeted_pytest_passed": 63,
+    "combined_pytest_passed": 105,
+    "all_command_rc_zero": true,
+    "site_gate_all_empty": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "independent_review": "pending",
+  "report": {
+    "report_id": 40536,
+    "post_http_status": 200,
+    "readback_http_status": 200,
+    "title_matches": true,
+    "mission_matches": true,
+    "markdown_sha256_matches": true,
+    "figure_count_matches": true,
+    "figure_name_matches": true,
+    "figure_caption_matches": true,
+    "readback_png_payload_available": false
+  },
+  "self_site_gate": []
+}
