@@ -37,7 +37,7 @@ import sys
 import time
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
-from numbers import Real
+from numbers import Integral, Real
 from typing import Any, Callable
 
 os.environ.setdefault("TORCH_DEVICE_BACKEND_AUTOLOAD", "0")
@@ -771,6 +771,83 @@ def _directions(
     return out
 
 
+def _validate_loop_real(
+    name: str,
+    value: Any,
+    *,
+    lower: float | None = None,
+    upper: float | None = None,
+    strict_lower: bool = False,
+    strict_upper: bool = False,
+) -> float:
+    """Validate one finite real optimisation control without coercing strings or booleans."""
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise ValueError(f"{name} must be a finite real number")
+    try:
+        numeric = float(value)
+    except (OverflowError, TypeError, ValueError) as exc:
+        raise ValueError(f"{name} must be a finite real number") from exc
+    if not math.isfinite(numeric):
+        raise ValueError(f"{name} must be finite")
+    if lower is not None and (numeric < lower or (strict_lower and numeric == lower)):
+        op = ">" if strict_lower else ">="
+        raise ValueError(f"{name} must be {op} {lower}")
+    if upper is not None and (numeric > upper or (strict_upper and numeric == upper)):
+        op = "<" if strict_upper else "<="
+        raise ValueError(f"{name} must be {op} {upper}")
+    return numeric
+
+
+def _validate_loop_integer(name: str, value: Any, *, minimum: int) -> None:
+    if isinstance(value, bool) or not isinstance(value, Integral) or value < minimum:
+        raise ValueError(f"{name} must be an integer >= {minimum}")
+
+
+def _validate_loop_options(opts: LoopOptions) -> None:
+    """Fail closed before a loop can evaluate an empty, non-finite or unsafe request."""
+    _validate_loop_integer("iters", opts.iters, minimum=0)
+    _validate_loop_integer("window", opts.window, minimum=1)
+    _validate_loop_integer("backtracks", opts.backtracks, minimum=0)
+    _validate_loop_real("alpha0", opts.alpha0, lower=0.0, strict_lower=True)
+    _validate_loop_real("tol_volume", opts.tol_volume, lower=0.0, strict_lower=True)
+    _validate_loop_real(
+        "bound", opts.bound, lower=0.0, upper=1.0, strict_lower=True, strict_upper=True
+    )
+    _validate_loop_real(
+        "c1", opts.c1, lower=0.0, upper=1.0, strict_lower=True, strict_upper=True
+    )
+    _validate_loop_real(
+        "margin", opts.margin, lower=0.0, upper=1.0, strict_lower=True, strict_upper=True
+    )
+    _validate_loop_real("lam_rel", opts.lam_rel, lower=0.0)
+    if opts.lam is not None:
+        _validate_loop_real("lam", opts.lam, lower=0.0)
+
+    if not isinstance(opts.active, (tuple, list)) or not opts.active:
+        raise ValueError("active must be a non-empty tuple or list of hull parameter names")
+    if any(not isinstance(name, str) for name in opts.active):
+        raise ValueError("active must contain only hull parameter names")
+    if len(set(opts.active)) != len(opts.active):
+        raise ValueError("active must not contain duplicate parameter names")
+    unknown = sorted(set(opts.active) - set(HULL_PARAMS))
+    if unknown:
+        raise ValueError(f"active contains unknown hull parameter(s): {', '.join(unknown)}")
+    opts.active = tuple(opts.active)
+
+    if opts.x_start is not None:
+        if not isinstance(opts.x_start, Mapping):
+            raise ValueError("x_start must be a mapping of scaled parameter names to finite values")
+        lo = 1.0 - float(opts.bound)
+        hi = 1.0 + float(opts.bound)
+        validated: dict[str, float] = {}
+        for name, value in opts.x_start.items():
+            if not isinstance(name, str):
+                raise ValueError("x_start must contain only parameter names")
+            numeric = _validate_loop_real(f"x_start.{name}", value, lower=lo, upper=hi)
+            validated[name] = numeric
+        opts.x_start = validated
+
+
 @dataclass
 class LoopOptions:
     iters: int = 6
@@ -786,6 +863,9 @@ class LoopOptions:
     x_start: dict[str, float] | None = None  # resume from scaled variables
     lam: float | None = None  # fixed penalty weight (resume: the weight of the first run)
 
+    def __post_init__(self) -> None:
+        _validate_loop_options(self)
+
 
 def run_loop(
     evaluate: Callable[..., dict[str, Any]],
@@ -798,9 +878,30 @@ def run_loop(
     """Projected gradient with backtracking on the window objective.
 
     ``evaluate(mode, ...)`` is an :class:`Evaluator`.  One gradient evaluation and one batch of
-    forward-only trial evaluations per iteration; the trial with the largest step that satisfies
-    the Armijo condition and the volume tolerance is accepted.
+    forward-only trial evaluations per iteration; the feasible Armijo trial with the lowest
+    objective is accepted.
     """
+    if not isinstance(opts, LoopOptions):
+        raise ValueError("opts must be a LoopOptions instance")
+    if not callable(evaluate):
+        raise ValueError("evaluate must be callable")
+    # Revalidate mutable dataclass fields at the public entry point as well as at construction.
+    _validate_loop_options(opts)
+    if not isinstance(theta0, Mapping) or set(theta0) != set(DIFF_PARAM_NAMES):
+        raise ValueError("theta0 must contain exactly the differentiable SUBOFF parameter names")
+    for name in DIFF_PARAM_NAMES:
+        _validate_loop_real(f"theta0.{name}", theta0[name], lower=0.0, strict_lower=True)
+    if not isinstance(ref0, Mapping):
+        raise ValueError("ref0 must be a mapping")
+    for name in ("V0", "S_ref"):
+        if name not in ref0:
+            raise ValueError(f"ref0 is missing required key {name!r}")
+        _validate_loop_real(f"ref0.{name}", ref0[name], lower=0.0, strict_lower=True)
+    if "lam" in ref0:
+        _validate_loop_real("ref0.lam", ref0["lam"], lower=0.0)
+    if opts.x_start is not None and set(opts.x_start) != set(theta0):
+        raise ValueError("x_start must contain exactly the same parameter names as theta0")
+
     names = list(theta0)
     lo = {n: 1.0 - opts.bound for n in names}
     hi = {n: 1.0 + opts.bound for n in names}

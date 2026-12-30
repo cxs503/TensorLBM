@@ -1,0 +1,35 @@
+{
+  "task_key": "theme-adapp-1230-1903-81",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: SUBOFF 主锚 C_T 相对实验偏差——优化循环输入拒却率与有效迭代证据完整率",
+  "base_commit": "b827dec925cc23a922a25af88eb24608c01a4a82",
+  "objective": "Reject invalid SUBOFF shape-optimisation loop controls before the first evaluator call while preserving valid numerical outputs.",
+  "micro_case": {
+    "L": 12.0,
+    "n_steps": 1,
+    "init": "rest",
+    "checkpoint": true,
+    "dtypes": ["float32", "float64"],
+    "differentiable_parameters": 7,
+    "active_hull_parameters": 4
+  },
+  "acceptance": {
+    "invalid_cases": 28,
+    "before_not_contract_rejected_minimum": 20,
+    "after_contract_rejected": 28,
+    "after_invalid_evaluator_calls": 0,
+    "valid_numerical_controls": 12,
+    "valid_numerical_controls_unchanged": 12,
+    "new_pytest_minimum": 30,
+    "remote_jobs": 0
+  },
+  "evidence": {
+    "before": "docs/theme-adapp-1230-1903-81/before.json",
+    "after": "docs/theme-adapp-1230-1903-81/after.json",
+    "check": "docs/theme-adapp-1230-1903-81/check.json",
+    "pytest": "docs/theme-adapp-1230-1903-81/pytest.txt",
+    "related_pytest": "docs/theme-adapp-1230-1903-81/related_pytest.txt",
+    "report": "docs/theme-adapp-1230-1903-81/REPORT.md"
+  },
+  "status": "implementation-complete-pending-independent-verification"
+}
