@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "task_key": "theme-adapp-1230-1950-17",
+  "source_sha256": {
+    "src/tensorlbm/gemm_step.py": "dee9ed9d95b0e682d0ee3fe005e0f6b70365a030319d5db32ccf40f735ae65af",
+    "src/tensorlbm/turbulence/turbulence.py": "e10286d637f2c7f261b6e88888e2a50181ba0628c66f09232028b1ccebe097c1"
+  },
+  "config": {
+    "dtype": "torch.float64",
+    "device_type": "cpu",
+    "grid": [
+      3,
+      3,
+      4
+    ],
+    "tau": 0.8,
+    "fd_step": 3e-05,
+    "fd_stencil": "centered five-point",
+    "ad_fd_rtol": 1e-06,
+    "loss": "sum(fixed_probe * post_step_populations)",
+    "closures": {
+      "C_s": 0.1,
+      "C_w": 0.5,
+      "C_v": 0.025
+    }
+  },
+  "forward": [
+    {
+      "closure": "C_s",
+      "scalar_reference_bitwise_equal": true,
+      "tensor_reference_bitwise_equal": true,
+      "scalar_tensor_bitwise_equal": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "closure": "C_w",
+      "scalar_reference_bitwise_equal": true,
+      "tensor_reference_bitwise_equal": true,
+      "scalar_tensor_bitwise_equal": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "closure": "C_v",
+      "scalar_reference_bitwise_equal": true,
+      "tensor_reference_bitwise_equal": true,
+      "scalar_tensor_bitwise_equal": true,
+      "max_abs_diff": 0.0
+    }
+  ],
+  "ad_fd": [
+    {
+      "closure": "C_s",
+      "tau": {
+        "ad": 0.00014599328150869198,
+        "fd": 0.00014599327425991583,
+        "relative_error": 4.965143899586763e-08
+      },
+      "coefficient": {
+        "ad": -1.7068939949156666e-05,
+        "fd": -1.706894378925325e-05,
+        "relative_error": 2.2497564191802628e-07
+      },
+      "directional_f": {
+        "ad": 10.706604970522278,
+        "fd": 10.706604952172139,
+        "relative_error": 1.7139083087415132e-09
+      },
+      "gradients_finite": true
+    },
+    {
+      "closure": "C_w",
+      "tau": {
+        "ad": -0.00032461921992507636,
+        "fd": -0.00032461921422526844,
+        "relative_error": 1.755844285204796e-08
+      },
+      "coefficient": {
+        "ad": 0.0007406174386439041,
+        "fd": 0.0007406174291130834,
+        "relative_error": 1.2868750195402293e-08
+      },
+      "directional_f": {
+        "ad": 10.476509495340027,
+        "fd": 10.476509380477308,
+        "relative_error": 1.0963834830500192e-08
+      },
+      "gradients_finite": true
+    },
+    {
+      "closure": "C_v",
+      "tau": {
+        "ad": 9.533028876189138e-05,
+        "fd": 9.533029180867439e-05,
+        "relative_error": 3.196028204460513e-08
+      },
+      "coefficient": {
+        "ad": 0.0007576111147659069,
+        "fd": 0.0007576110849782935,
+        "relative_error": 3.931781614442301e-08
+      },
+      "directional_f": {
+        "ad": 10.668734330897454,
+        "fd": 10.668734325269824,
+        "relative_error": 5.274880549135598e-10
+      },
+      "gradients_finite": true
+    }
+  ],
+  "invalid": [
+    {
+      "case": "negative",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_s must be non-negative"
+    },
+    {
+      "case": "nan",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_w must be finite"
+    },
+    {
+      "case": "inf",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_v must be finite"
+    },
+    {
+      "case": "bool",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_s must be a real scalar or 0-dim tensor"
+    },
+    {
+      "case": "complex",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_w must be a real scalar or 0-dim tensor"
+    },
+    {
+      "case": "list",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_v must be a real scalar or 0-dim tensor"
+    },
+    {
+      "case": "string",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_s must be a real scalar or 0-dim tensor"
+    },
+    {
+      "case": "vector-tensor",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_w must be a scalar or 0-dim tensor"
+    },
+    {
+      "case": "sparse-tensor",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_v must be a materialized dense tensor"
+    },
+    {
+      "case": "meta-tensor",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_s must be a materialized dense tensor"
+    },
+    {
+      "case": "learnable-zero",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "learnable C_s must be greater than 0"
+    },
+    {
+      "case": "bgk-active",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_s is only accepted for collision='cumulant'"
+    },
+    {
+      "case": "mrt-active",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_w is only accepted for collision='cumulant'"
+    },
+    {
+      "case": "bgk-vector",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_s must be a scalar or 0-dim tensor"
+    },
+    {
+      "case": "mrt-nan",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "C_v must be finite"
+    },
+    {
+      "case": "multiple-active",
+      "rejected": true,
+      "exception": "ValueError",
+      "message": "only one cumulant SGS coefficient may be active; got ['C_s', 'C_w']"
+    }
+  ],
+  "summary": {
+    "checks": 4,
+    "passed": 4,
+    "pass": true,
+    "max_ad_fd_relative_error": 2.2497564191802628e-07,
+    "forward_bitwise_equal": 3,
+    "invalid_rejected": 16,
+    "invalid_total": 16
+  }
+}

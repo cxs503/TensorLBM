@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task_key": "theme-adapp-1230-1950-17",
+  "commands": [
+    {
+      "name": "fast_related",
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme-adapp-1230-1950-17_cumulant_sgs_gemm.py tests/test_gemm_ad_seam_integration.py tests/test_cumulant_d3q19.py tests/test_theme-adapp-1230-1821-54_cumulant_sgs_ad.py tests/test_turbulence_extensions.py --disable-warnings --maxfail=1",
+      "exitcode": 0,
+      "passed": 181,
+      "xfailed": 0
+    },
+    {
+      "name": "gemm_ad_regression",
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_gemm_step.py tests/test_ad_mrt_cumulant_gemm_m35967.py tests/test_ad_fd_harness_theme_adapp_1230_1152_55.py --disable-warnings --maxfail=1",
+      "exitcode": 0,
+      "passed": 52,
+      "xfailed": 0
+    },
+    {
+      "name": "turbulence_regression",
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_turbulence_closure.py tests/test_rans_common.py tests/test_multiphase_turbulence_sgs.py --disable-warnings --maxfail=1",
+      "exitcode": 0,
+      "passed": 104,
+      "xfailed": 2
+    },
+    {
+      "name": "sgs_consumers",
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_d3q27_sc_sgs_coupling.py tests/test_suboff_trt_runner.py --disable-warnings --maxfail=1",
+      "exitcode": 0,
+      "passed": 64,
+      "xfailed": 0
+    }
+  ],
+  "probe": {
+    "command": "PYTHONPATH=src python3 tools/theme-adapp-1230-1950-17_cumulant_sgs_gemm_probe.py --output docs/theme-adapp-1230-1950-17/results.json --markdown docs/theme-adapp-1230-1950-17/results.md",
+    "exitcode": 0,
+    "summary": {
+      "checks": 4,
+      "passed": 4,
+      "pass": true,
+      "max_ad_fd_relative_error": 2.2497564191802628e-07,
+      "forward_bitwise_equal": 3,
+      "invalid_rejected": 16,
+      "invalid_total": 16
+    }
+  },
+  "remote_jobs": 0,
+  "completion": "measured",
+  "independent_review": "pending",
+  "total_passed": 401,
+  "total_xfailed": 2
+}
