@@ -1,0 +1,28 @@
+{
+  "all_pass": true,
+  "counts": {
+    "allowlist_drift": 0,
+    "allowlist_entries": 556,
+    "allowlist_stale": 0,
+    "heavy_gitlink_tracked": 0,
+    "heavy_tracked": 556,
+    "intent_to_add": 0,
+    "new_heavy_tracked": 0,
+    "oversize_snapshot_tracked": 0,
+    "oversize_tracked": 0,
+    "snapshot_inventory_drift": 0,
+    "snapshot_named_file": 0,
+    "total_findings": 0,
+    "tracked_entries": 25748,
+    "unsupported_mode": 0
+  },
+  "findings": [],
+  "policy": {
+    "allowlist_entries": 556,
+    "max_bytes": 20971520,
+    "snapshot_entry_count": 8,
+    "snapshot_max_bytes": 20971520
+  },
+  "schema_version": 1,
+  "task_key": "theme-siteadapt-1230-1929-06"
+}

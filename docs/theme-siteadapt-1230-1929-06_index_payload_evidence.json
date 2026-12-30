@@ -1,0 +1,447 @@
+{
+  "control_cases": [
+    {
+      "committed_payload_bytes": null,
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_accepted": true,
+      "name": "clean_index",
+      "strict": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": [],
+        "valid_report": true
+      },
+      "strict_accepted": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_accepted": true,
+      "name": "staged_small_source_json",
+      "strict": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": [],
+        "valid_report": true
+      },
+      "strict_accepted": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_accepted": true,
+      "name": "untracked_worktree_oversize",
+      "strict": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": [],
+        "valid_report": true
+      },
+      "strict_accepted": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_accepted": true,
+      "name": "allowlisted_heavy_unchanged",
+      "strict": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": [],
+        "valid_report": true
+      },
+      "strict_accepted": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_accepted": true,
+      "name": "staged_empty_file",
+      "strict": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": [],
+        "valid_report": true
+      },
+      "strict_accepted": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_accepted": true,
+      "name": "staged_small_docs",
+      "strict": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": [],
+        "valid_report": true
+      },
+      "strict_accepted": true
+    }
+  ],
+  "illegal_cases": [
+    {
+      "committed_payload_bytes": 22020096,
+      "expected_strict_kind": "intent_to_add_unbound",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "ita_oversize_json_21mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "intent_to_add_unbound"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": 22020096,
+      "expected_strict_kind": "intent_to_add_unbound",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "ita_oversize_csv_21mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "intent_to_add_unbound"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": 22020096,
+      "expected_strict_kind": "intent_to_add_unbound",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "ita_oversize_md_21mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "intent_to_add_unbound"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": 22020096,
+      "expected_strict_kind": "intent_to_add_unbound",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "ita_oversize_nested_txt_21mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "intent_to_add_unbound"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": 1048576,
+      "expected_strict_kind": "intent_to_add_unbound",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "ita_in_case_snapshot_dir_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "intent_to_add_unbound",
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "new_heavy_tracked",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "case_Snapshots_dir_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "new_heavy_tracked",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "case_RESTART_dir_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "new_heavy_tracked",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "case_Checkpoints_dir_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "new_heavy_tracked",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "case_State_Snapshots_dir_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "new_heavy_tracked",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "case_Field_Snapshots_dir_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "new_heavy_tracked",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "case_State_Dumps_dir_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "snapshot_named_file",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "snapshot_named_file_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "snapshot_named_file"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "snapshot_named_file",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "snapshot_named_file_singular_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "snapshot_named_file"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    },
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "new_heavy_tracked",
+      "legacy": {
+        "all_pass": true,
+        "error_types": [],
+        "finding_kinds": []
+      },
+      "legacy_false_accept": true,
+      "name": "case_nested_Checkpoints_dir_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "control_total": 6,
+    "illegal_total": 14,
+    "legacy_accept_controls": 6,
+    "legacy_false_accepts": 14,
+    "materialized": [
+      {
+        "case": "ita_oversize_json_21mb",
+        "committed_payload_bytes": 22020096
+      },
+      {
+        "case": "ita_oversize_csv_21mb",
+        "committed_payload_bytes": 22020096
+      },
+      {
+        "case": "ita_oversize_md_21mb",
+        "committed_payload_bytes": 22020096
+      },
+      {
+        "case": "ita_oversize_nested_txt_21mb",
+        "committed_payload_bytes": 22020096
+      },
+      {
+        "case": "ita_in_case_snapshot_dir_1mb",
+        "committed_payload_bytes": 1048576
+      }
+    ],
+    "payloads_materialized": 5,
+    "strict_accept_controls": 6,
+    "strict_rejects": 14
+  },
+  "supplementary_cases": [
+    {
+      "committed_payload_bytes": null,
+      "expected_strict_kind": "intent_to_add_unbound",
+      "legacy": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "new_heavy_tracked"
+        ]
+      },
+      "legacy_rejected": true,
+      "name": "ita_heavy_suffix_1mb",
+      "strict": {
+        "all_pass": false,
+        "error_types": [],
+        "finding_kinds": [
+          "intent_to_add_unbound",
+          "new_heavy_tracked"
+        ],
+        "valid_report": true
+      },
+      "strict_rejected": true
+    }
+  ],
+  "task_key": "theme-siteadapt-1230-1929-06"
+}
