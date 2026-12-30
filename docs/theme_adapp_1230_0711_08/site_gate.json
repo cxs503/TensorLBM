@@ -1,0 +1,16 @@
+{
+  "tools/theme_adapp_1230_0711_08_ad_fd_evidence_audit.py": [],
+  "tests/test_theme_adapp_1230_0711_08_ad_fd_evidence_audit.py": [],
+  "docs/theme_adapp_1230_0711_08/REPORT.md": [],
+  "docs/theme_adapp_1230_0711_08/check.rc": [],
+  "docs/theme_adapp_1230_0711_08/check.txt": [],
+  "docs/theme_adapp_1230_0711_08/collector.rc": [],
+  "docs/theme_adapp_1230_0711_08/collector.txt": [],
+  "docs/theme_adapp_1230_0711_08/evidence.json": [],
+  "docs/theme_adapp_1230_0711_08/pytest_new.rc": [],
+  "docs/theme_adapp_1230_0711_08/pytest_new.txt": [],
+  "docs/theme_adapp_1230_0711_08/pytest_related.rc": [],
+  "docs/theme_adapp_1230_0711_08/pytest_related.txt": [],
+  "docs/theme_adapp_1230_0711_08/ruff.rc": [],
+  "docs/theme_adapp_1230_0711_08/ruff.txt": []
+}
