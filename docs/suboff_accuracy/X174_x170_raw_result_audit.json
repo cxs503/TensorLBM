@@ -1,0 +1,197 @@
+{
+  "checks_not_run": [
+    "No solver run, remote job, GPU job, or new physical experiment.",
+    "No main-anchor experimental comparison or independent solver review.",
+    "No claim that the X170 micro-runs are stationary or physically accurate."
+  ],
+  "created_at": "2026-12-30T10:46:17.380757+00:00",
+  "disposition": "REQUEST_CHANGES_TO_EVIDENCE_GATE",
+  "findings": [
+    {
+      "affected_scope": "Any downstream use of X170 --check as a complete raw-artifact evidence gate.",
+      "evidence": "12/12 predeclared mutations returned rc=0 after artifact hash refresh.",
+      "remediation": "Use the X174 strict gate or bind every raw result and diagnostic field before evidence admission.",
+      "severity": "BLOCKING",
+      "title": "X170 --check accepts raw-result and auxiliary-diagnostic rebinding"
+    },
+    {
+      "affected_scope": "Evidence integrity and parser differentials between producers and reviewers.",
+      "evidence": "duplicate_json_key_injection returned rc=0; the strict loader rejects the duplicate schema key.",
+      "remediation": "Use object_pairs_hook duplicate rejection and reject non-finite constants at the JSON boundary.",
+      "severity": "HIGH",
+      "title": "JSON duplicate keys are accepted by the X170 parser path"
+    },
+    {
+      "affected_scope": "Force-observable provenance and momentum-balance audits.",
+      "evidence": "Independent ct_cv=ct_cv_import-ct_cv_change recomputation max delta=2.220e-16; X170 accepts channel rebinding.",
+      "remediation": "Validate the per-step momentum identity and bind auxiliary channels to the raw history.",
+      "severity": "HIGH",
+      "title": "Control-volume momentum channels are not bound to the reported force"
+    },
+    {
+      "affected_scope": "Wall-model applicability claims and schema evolution review.",
+      "evidence": "Wall applicability exact matches=12/12; X170 accepts y-plus, wall-scheme and extra-key mutations.",
+      "remediation": "Recompute wall diagnostics from y-plus history and enforce exact key sets for frozen artifacts.",
+      "severity": "MEDIUM",
+      "title": "Wall diagnostics and exact artifact key sets are unbound"
+    }
+  ],
+  "independence_limitations": [
+    "Same repository and embedded artifacts; independence is in reconstruction and acceptance logic only.",
+    "Exploratory code inspection preceded formal preregistration; no blind solver prediction is claimed."
+  ],
+  "independent_recompute": {
+    "all_raw_force_channels_finite": true,
+    "arms_recomputed": 12,
+    "max_momentum_identity_abs_delta": 2.220446049250313e-16,
+    "max_observer_difference_abs_delta_pct": 5.684341886080802e-14,
+    "max_result_mean_abs_delta": 2.220446049250313e-16,
+    "max_wall_applicability_abs_delta": 0.0,
+    "stationarity_exact_matches": 12,
+    "wall_applicability_exact_matches": 12
+  },
+  "lane": "X174",
+  "mutation_campaign": [
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_drag_stationarity_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: raw drag stationarity report is not reproducible",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_wall_stress_applicability_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: wall-stress applicability y_plus_mean is not reproducible",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_positivity_limiter_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: positivity-limiter diagnostic is not bound to the frozen artifact",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_reference_fields_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: raw reference fields are not bound to the zero-reference micro run",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_y_plus_history_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: inconsistent y-plus min/mean/max ordering",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "wall_traction_source_scheme_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: wall traction source scheme drift",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_cv_import_channel_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: control-volume momentum identity failed at step 1",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_cv_change_channel_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: control-volume momentum identity failed at step 1",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_force_step_sequence_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: raw force step sequence drift at index 1",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_configuration_extra_key_injection",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: raw configuration key set drift",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "raw_artifact_extra_key_injection",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "x170_L20_u0.03: raw artifact key set drift",
+      "x174_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x174_reject": true,
+      "mutation": "duplicate_json_key_injection",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x174_rejection_reason": "duplicate JSON key: schema",
+      "x174_strict_accepted": false
+    }
+  ],
+  "overstated_claims": [
+    "X170 --check should not be described as full raw-artifact semantic validation; it binds the main ct_cv series and hashes but accepts the twelve audited mutations.",
+    "No new physical accuracy, stationarity, or main-anchor claim is made by this archive audit."
+  ],
+  "prereg": "docs/suboff_accuracy/X174_prereg.json",
+  "prereg_sha256": "6aaa8b3cffbb370f5cb88f13df633c402989ee88998ae88dd37f2f14deb3f35d",
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "tensorlbm.suboff-accuracy/x174-raw-result-audit/v1",
+  "source_commit": "6ef063a716f596c90ac050d61208d356fdae23fa",
+  "summary": {
+    "all_raw_force_channels_finite": true,
+    "arms_recomputed": 12,
+    "max_momentum_identity_abs_delta": 2.220446049250313e-16,
+    "max_observer_difference_abs_delta_pct": 5.684341886080802e-14,
+    "max_result_mean_abs_delta": 2.220446049250313e-16,
+    "max_wall_applicability_abs_delta": 0.0,
+    "mutation_classes": 12,
+    "original_strict_accepted": true,
+    "prediction_confirmed": true,
+    "stationarity_exact_matches": 12,
+    "wall_applicability_exact_matches": 12,
+    "x170_mutations_accepted": 12,
+    "x174_mutations_rejected": 12
+  },
+  "target": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+  "target_sha256": "e58b964dac960bb09916ff9f88ef65679291ca8cf2a66fc23244ba69a726cc76",
+  "x170_tool": "tools/suboff_accuracy/x170_fixed_re_ma_sensitivity.py",
+  "x170_tool_sha256": "d30d7f6bc8f086ebf80fc7e58c9858172e35e7bc137a82e970d61357f0b49718"
+}

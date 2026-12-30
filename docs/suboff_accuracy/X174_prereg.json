@@ -1,0 +1,43 @@
+{
+  "lane": "X174",
+  "kind": "audit",
+  "target": "X170 fixed-Re Mach sensitivity raw artifact and evidence parser",
+  "hypothesis": "X170 --check 只绑定 ct_cv 主序列与工件哈希，不绑定原始结果摘要、控制体积辅助动量通道、壁面诊断和 JSON 键唯一性；12 类预声明语义变异在重算工件哈希后仍全部被接受。X174 严格门将拒绝 12/12 并接受原始件。",
+  "predicted_sign": "X170 对 12/12 变异假接受（rc=0）；X174 对 12/12 变异拒绝。",
+  "predicted_magnitude": "false_accepts=12/12；strict_rejections=12/12；原始件严格门接受=1/1；12 臂独立复算最大绝对差≤1e-12。",
+  "distinguishing_experiment": "对同一 X170 归档逐类修改原始工件字段并重算 artifact_sha256，调用 X170 --check；再由 X174 严格 JSON 加载器和语义门复判。原始件作为正控，12 类变异作为负控。",
+  "falsification_condition": "若 X170 拒绝任一类预声明变异，或 X174 接受任一类变异，或原始件被 X174 拒绝，则相应预测证伪；不得修改阈值。",
+  "planned_runs": "0 个求解器/远端作业；1 次 12 类归档变异 campaign；pytest 与 --check。",
+  "created_at": "2026-12-30T10:41:22.616369+00:00",
+  "thresholds": {
+    "mutation_classes": 12,
+    "expected_x170_accept": 12,
+    "expected_x174_reject": 12,
+    "recompute_abs_tolerance": 1e-12
+  },
+  "mutation_catalogue": [
+    "raw_drag_stationarity_rebind",
+    "raw_wall_stress_applicability_rebind",
+    "raw_positivity_limiter_rebind",
+    "raw_reference_fields_rebind",
+    "raw_y_plus_history_rebind",
+    "wall_traction_source_scheme_rebind",
+    "raw_cv_import_channel_rebind",
+    "raw_cv_change_channel_rebind",
+    "raw_force_step_sequence_rebind",
+    "raw_configuration_extra_key_injection",
+    "raw_artifact_extra_key_injection",
+    "duplicate_json_key_injection"
+  ],
+  "analysis": {
+    "primary": "X170 --check rc 与 X174 strict validator 的逐类判定",
+    "secondary": "原始结果均值、ct_cv=ct_cv_import-ct_cv_change、drag_stationarity、wall_stress_applicability 的独立复算",
+    "stopping_rule": "仅 12 类预声明变异；不新增求解器臂，不根据结果扩充变异集。"
+  },
+  "independence_limitations": [
+    "同一仓库与同一归档；不运行新求解器，不声称独立物理验证。",
+    "正式预注册前已做代码与字段结构检查，因此不声称盲预测；本单预测限于证据门行为。"
+  ],
+  "prior_exploratory_inspection": true,
+  "remote_or_solver_runs": 0
+}

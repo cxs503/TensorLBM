@@ -1,0 +1,74 @@
+{
+  "all_site_scans_empty": true,
+  "commands": [
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x174_x170_raw_result_audit.py --check",
+      "exit_code": 0,
+      "summary": "X174 check PASS: false_accepts=12/12, strict_rejects=12/12, momentum_delta=2.220e-16, stationarity=12/12, wall=12/12",
+      "wall_s": 69.06234128028154
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x170_fixed_re_ma_sensitivity.py --check",
+      "exit_code": 0,
+      "summary": "X170 check PASS: adjudication=DETECTED_MICRO, runs=12, spans=L=20:90.02259029%, L=30:109.16587622%",
+      "wall_s": 5.4810309410095215
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x170_independent_recompute.py",
+      "exit_code": 0,
+      "summary": "X170 independent check PASS: max_ct_delta=0.000e+00, max_force_delta=0.000e+00, hash_mismatches=0, repeat_mismatches=0",
+      "wall_s": 0.07347125932574272
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 -m pytest -q tools/suboff_accuracy/x174_test_x170_raw_result_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "note": "Observed targeted pytest run; one third-party deprecation warning.",
+      "passed": 36,
+      "skipped": 0,
+      "wall_s": 63.34,
+      "warnings": 1
+    }
+  ],
+  "generated_utc": "2026-12-30T10:51:28.380709+00:00",
+  "independent_review": "pending",
+  "key_results": {
+    "all_raw_force_channels_finite": true,
+    "arms_recomputed": 12,
+    "max_momentum_identity_abs_delta": 2.220446049250313e-16,
+    "max_observer_difference_abs_delta_pct": 5.684341886080802e-14,
+    "max_result_mean_abs_delta": 2.220446049250313e-16,
+    "max_wall_applicability_abs_delta": 0.0,
+    "mutation_classes": 12,
+    "original_strict_accepted": true,
+    "prediction_confirmed": true,
+    "stationarity_exact_matches": 12,
+    "wall_applicability_exact_matches": 12,
+    "x170_mutations_accepted": 12,
+    "x174_mutations_rejected": 12
+  },
+  "lane": "X174",
+  "report_receipt": {
+    "has_figure": true,
+    "report_id": 40228,
+    "status": "published",
+    "title_matches": true
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "verification_wall_s": 74.72062394022942
+  },
+  "schema": "tensorlbm.suboff-accuracy/x174-verification/v1",
+  "site_scans": {
+    "docs/suboff_accuracy/X174_prereg.json": [],
+    "docs/suboff_accuracy/X174_report_receipt.json": [],
+    "docs/suboff_accuracy/X174_verification.json": [],
+    "docs/suboff_accuracy/X174_x170_raw_result_audit.json": [],
+    "docs/suboff_accuracy/X174_x170_raw_result_audit.md": [],
+    "tools/suboff_accuracy/x174_test_x170_raw_result_audit.py": [],
+    "tools/suboff_accuracy/x174_x170_raw_result_audit.py": []
+  }
+}
