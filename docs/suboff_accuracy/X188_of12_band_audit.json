@@ -1,0 +1,443 @@
+{
+  "schema": "suboff-x188-of12-band-audit/v1",
+  "lane": "X188",
+  "target": {
+    "artifact": "docs/suboff_accuracy/X181_of12_band.json",
+    "artifact_sha256": "16120d40c2d2c4e1495435eec73ae9ca25ebafc4760b589f07c8269f99dd2cc7",
+    "tool": "tools/suboff_accuracy/x181_of12_band.py",
+    "tool_sha256": "0b630ccb293e3b2f73f5fac6c2eadd54f544981a2b1253c9ffd9d088975dd207",
+    "commit": "67126b518cfec3f5dbdea63289b47dfdd0ed6466",
+    "source_json_sha256": "3af0be88475b9e29fad62872c1f342848b51b6b4ea1940652b5fbabe3d286384"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "container_only": true,
+    "physical_validation_verdict": null
+  },
+  "independent_recompute": {
+    "blocks_max_rel_diff": {
+      "experimental_anchors": 0.0,
+      "openfoam12_band": 0.0,
+      "standalone_band": 0.0,
+      "comparison": 0.0,
+      "normalization": 0.0,
+      "lbm_archived_ct_excluding_D1_D2": 0.0
+    },
+    "max_rel_diff": 0.0,
+    "n_experimental_anchors": 6,
+    "n_openfoam12_records": 4,
+    "n_standalone_records": 4,
+    "n_lbm_rows": 29,
+    "n_x02_rows": 26,
+    "x02_pointer_bindings_checked": 26,
+    "x02_row_source_digest_mismatches": 8,
+    "x02_observations": [
+      "bench:S0-A1:primary: row source_sha256 253c14cd1d7e... != current file benchmarks/LBM-SUBOFF-BENCH/results.json digest 6bcd7fd92acb...",
+      "bench:S0-A1:runner_full_window: row source_sha256 253c14cd1d7e... != current file benchmarks/LBM-SUBOFF-BENCH/results.json digest 6bcd7fd92acb...",
+      "bench:S0-A3:primary: row source_sha256 253c14cd1d7e... != current file benchmarks/LBM-SUBOFF-BENCH/results.json digest 6bcd7fd92acb...",
+      "bench:S0-A3:runner_full_window: row source_sha256 253c14cd1d7e... != current file benchmarks/LBM-SUBOFF-BENCH/results.json digest 6bcd7fd92acb...",
+      "bench:S0-A5:primary: row source_sha256 253c14cd1d7e... != current file benchmarks/LBM-SUBOFF-BENCH/results.json digest 6bcd7fd92acb...",
+      "bench:S0-A5:runner_full_window: row source_sha256 253c14cd1d7e... != current file benchmarks/LBM-SUBOFF-BENCH/results.json digest 6bcd7fd92acb...",
+      "bench:S0-A1-G0:primary: row source_sha256 253c14cd1d7e... != current file benchmarks/LBM-SUBOFF-BENCH/results.json digest 6bcd7fd92acb...",
+      "bench:S0-A1-G0:runner_full_window: row source_sha256 253c14cd1d7e... != current file benchmarks/LBM-SUBOFF-BENCH/results.json digest 6bcd7fd92acb..."
+    ]
+  },
+  "defect_D1": {
+    "description": "H2 rows carry h2_analyze rel_err = |C_T - C_T_ref| / C_T_ref (unsigned ratio) in the rel_err_pct column shared with X02 rows (signed percent).",
+    "rows": [
+      {
+        "row_id": "H2:wm60_re12e6",
+        "C_T": 0.010824051070723387,
+        "C_T_ref": 0.003142,
+        "stored_rel_err_pct": 2.4449557831710336,
+        "h2_archive_rel_err": 2.4449557831710336,
+        "unsigned_ratio_recomputed": 2.4449557831710336,
+        "corrected_signed_rel_err_pct": 244.49557831710337,
+        "factor_corrected_over_stored": 100.0,
+        "sign_lost": false
+      },
+      {
+        "row_id": "H2:wm60_re12e6_nf5",
+        "C_T": 0.2013655896740099,
+        "C_T_ref": 0.003142,
+        "stored_rel_err_pct": 63.088348082116454,
+        "h2_archive_rel_err": 63.088348082116454,
+        "unsigned_ratio_recomputed": 63.088348082116454,
+        "corrected_signed_rel_err_pct": 6308.834808211645,
+        "factor_corrected_over_stored": 100.0,
+        "sign_lost": false
+      },
+      {
+        "row_id": "H2:wm120_re12e6_archived_partial",
+        "C_T": -0.02387290553434055,
+        "C_T_ref": 0.003142,
+        "stored_rel_err_pct": 8.597996669109023,
+        "h2_archive_rel_err": 8.597996669109023,
+        "unsigned_ratio_recomputed": 8.597996669109023,
+        "corrected_signed_rel_err_pct": -859.7996669109023,
+        "factor_corrected_over_stored": -100.0,
+        "sign_lost": true
+      }
+    ],
+    "n_rows": 3,
+    "n_factor_100": 3,
+    "n_sign_lost": 1
+  },
+  "defect_D2": {
+    "description": "X02 rows inherit a row-level source_sha256 that no longer matches the current on-disk source file; the audited tool never recomputes row source digests.",
+    "rows": [
+      {
+        "row_id": "bench:S0-A1:primary",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "stored_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3"
+      },
+      {
+        "row_id": "bench:S0-A1:runner_full_window",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "stored_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3"
+      },
+      {
+        "row_id": "bench:S0-A3:primary",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "stored_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3"
+      },
+      {
+        "row_id": "bench:S0-A3:runner_full_window",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "stored_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3"
+      },
+      {
+        "row_id": "bench:S0-A5:primary",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "stored_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3"
+      },
+      {
+        "row_id": "bench:S0-A5:runner_full_window",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "stored_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3"
+      },
+      {
+        "row_id": "bench:S0-A1-G0:primary",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "stored_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3"
+      },
+      {
+        "row_id": "bench:S0-A1-G0:runner_full_window",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "stored_sha256": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3"
+      }
+    ],
+    "n_rows": 8,
+    "n_rows_total": 26
+  },
+  "old_gate_replay": {
+    "aliasing": [
+      {
+        "id": "A1",
+        "mutation": "scope.solver_runs 0 (int) -> 0.0 (float)",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "TYPE_ALIASING"
+        ]
+      },
+      {
+        "id": "A2",
+        "mutation": "scope.remote_solver_jobs 0 (int) -> 0.0 (float)",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "TYPE_ALIASING"
+        ]
+      },
+      {
+        "id": "A3",
+        "mutation": "scope.source_root_checked_during_generation false (bool) -> 0.0 (float)",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "TYPE_ALIASING"
+        ]
+      },
+      {
+        "id": "A4",
+        "mutation": "comparison.Re_matches false (bool) -> 0 (int)",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "TYPE_ALIASING"
+        ]
+      },
+      {
+        "id": "A5",
+        "mutation": "openfoam12_band.records[0].cells 382279 (int) -> 382279.0 (float)",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "TYPE_ALIASING"
+        ]
+      },
+      {
+        "id": "A6",
+        "mutation": "openfoam12_band.records[0].final_iteration 800 (int) -> 800.0 (float)",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "TYPE_ALIASING"
+        ]
+      },
+      {
+        "id": "A7",
+        "mutation": "lbm_archived_ct[0].sp0_canonical true (bool) -> 1 (int)",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "TYPE_ALIASING"
+        ]
+      },
+      {
+        "id": "A8",
+        "mutation": "lbm_archived_ct[0].comparable_to_main_anchor true (bool) -> 1 (int)",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "TYPE_ALIASING"
+        ]
+      }
+    ],
+    "semantic": [
+      {
+        "id": "S1",
+        "mutation": "source: all 8 records Re_L -> 13000000 (breaks Re = rho*U*L/mu identity)",
+        "input_kind": "source",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "SOURCE_INVALID"
+        ]
+      },
+      {
+        "id": "S2",
+        "mutation": "source: record 0 Cd +1e-4 (breaks Cd = pressure_Cd + viscous_Cd)",
+        "input_kind": "source",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "SOURCE_INVALID"
+        ]
+      },
+      {
+        "id": "S3",
+        "mutation": "H2: record 0 rel_err -> 999.0 (inconsistent with C_T / C_T_ref)",
+        "input_kind": "h2",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "D1_H2_REL_ERR_PCT_UNIT",
+          "D2_ROW_SOURCE_SHA_STALE",
+          "VALUE_MISMATCH"
+        ]
+      },
+      {
+        "id": "S4",
+        "mutation": "X02: bench:S0-A3:primary comparable_to_main_anchor false -> string \"false\"",
+        "input_kind": "lbm",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "SOURCE_INVALID"
+        ]
+      },
+      {
+        "id": "S5",
+        "mutation": "X02: bench:S0-A1:primary stationarity.status -> \"stationary\" while triple violates thresholds",
+        "input_kind": "lbm",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "SOURCE_INVALID"
+        ]
+      },
+      {
+        "id": "S6",
+        "mutation": "source: record 1 operating_conditions.D_m -> 0.5588 (conditions differ inside band)",
+        "input_kind": "source",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "SOURCE_INVALID"
+        ]
+      },
+      {
+        "id": "S7",
+        "mutation": "source: standalone record 4 F_N +10% (raw+value; breaks Cd*q*A roundtrip)",
+        "input_kind": "source",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "SOURCE_INVALID"
+        ]
+      },
+      {
+        "id": "S8",
+        "mutation": "X02: bench:S0-A1:primary C_T_ref -> 0.003667 (mixes in AFF-8 reference)",
+        "input_kind": "lbm",
+        "old_gate_rc": 0,
+        "old_gate_accepted": true,
+        "strict_accepted": false,
+        "strict_violation_codes": [
+          "SOURCE_INVALID"
+        ]
+      }
+    ],
+    "n_mutations": 16,
+    "n_old_gate_accepted": 16,
+    "n_strict_rejected": 16
+  },
+  "strict_gate": {
+    "canonical_original": {
+      "accepted": false,
+      "n_violations": 11,
+      "code_counts": {
+        "D2_ROW_SOURCE_SHA_STALE": 8,
+        "D1_H2_REL_ERR_PCT_UNIT": 3
+      },
+      "violations": [
+        {
+          "code": "D2_ROW_SOURCE_SHA_STALE",
+          "path": "/lbm_archived_ct/0/source_sha256",
+          "detail": "bench:S0-A1:primary: stored=253c14cd1d7e..., current=6bcd7fd92acb..."
+        },
+        {
+          "code": "D2_ROW_SOURCE_SHA_STALE",
+          "path": "/lbm_archived_ct/1/source_sha256",
+          "detail": "bench:S0-A1:runner_full_window: stored=253c14cd1d7e..., current=6bcd7fd92acb..."
+        },
+        {
+          "code": "D2_ROW_SOURCE_SHA_STALE",
+          "path": "/lbm_archived_ct/2/source_sha256",
+          "detail": "bench:S0-A3:primary: stored=253c14cd1d7e..., current=6bcd7fd92acb..."
+        },
+        {
+          "code": "D2_ROW_SOURCE_SHA_STALE",
+          "path": "/lbm_archived_ct/3/source_sha256",
+          "detail": "bench:S0-A3:runner_full_window: stored=253c14cd1d7e..., current=6bcd7fd92acb..."
+        },
+        {
+          "code": "D2_ROW_SOURCE_SHA_STALE",
+          "path": "/lbm_archived_ct/4/source_sha256",
+          "detail": "bench:S0-A5:primary: stored=253c14cd1d7e..., current=6bcd7fd92acb..."
+        },
+        {
+          "code": "D2_ROW_SOURCE_SHA_STALE",
+          "path": "/lbm_archived_ct/5/source_sha256",
+          "detail": "bench:S0-A5:runner_full_window: stored=253c14cd1d7e..., current=6bcd7fd92acb..."
+        },
+        {
+          "code": "D2_ROW_SOURCE_SHA_STALE",
+          "path": "/lbm_archived_ct/6/source_sha256",
+          "detail": "bench:S0-A1-G0:primary: stored=253c14cd1d7e..., current=6bcd7fd92acb..."
+        },
+        {
+          "code": "D2_ROW_SOURCE_SHA_STALE",
+          "path": "/lbm_archived_ct/7/source_sha256",
+          "detail": "bench:S0-A1-G0:runner_full_window: stored=253c14cd1d7e..., current=6bcd7fd92acb..."
+        },
+        {
+          "code": "D1_H2_REL_ERR_PCT_UNIT",
+          "path": "/lbm_archived_ct/26/rel_err_pct",
+          "detail": "H2:wm60_re12e6: stored=2.4449557831710336, expected signed percent=244.49557831710337"
+        },
+        {
+          "code": "D1_H2_REL_ERR_PCT_UNIT",
+          "path": "/lbm_archived_ct/27/rel_err_pct",
+          "detail": "H2:wm60_re12e6_nf5: stored=63.088348082116454, expected signed percent=6308.834808211645"
+        },
+        {
+          "code": "D1_H2_REL_ERR_PCT_UNIT",
+          "path": "/lbm_archived_ct/28/rel_err_pct",
+          "detail": "H2:wm120_re12e6_archived_partial: stored=8.597996669109023, expected signed percent=-859.7996669109023"
+        }
+      ]
+    },
+    "corrected": {
+      "accepted": true,
+      "n_violations": 0,
+      "violations": []
+    },
+    "controls": [
+      {
+        "id": "C1",
+        "description": "key-sorted re-serialization of the corrected artifact",
+        "accepted": true,
+        "n_violations": 0
+      },
+      {
+        "id": "C2",
+        "description": "all non-zero floats perturbed by +1e-13 relative",
+        "accepted": true,
+        "n_violations": 0
+      },
+      {
+        "id": "C3",
+        "description": "deterministic regeneration from the frozen inputs",
+        "accepted": true,
+        "n_violations": 0
+      }
+    ]
+  },
+  "fix_proposal": {
+    "file": "tools/suboff_accuracy/x181_of12_band.py",
+    "line": 521,
+    "before": "                \"rel_err_pct\": record.get(\"rel_err\"),",
+    "after": "                \"rel_err_pct\": (ct - 0.003142) / 0.003142 * 100.0,  # signed percent, matches X02 rows",
+    "note": "Convert the H2 ratio to the signed percent convention and assert the value against (ct - C_T_ref) / C_T_ref * 100.0 before emitting the row."
+  },
+  "limitations": [
+    "Same repository and same executor; no second model has reviewed this audit.",
+    "The independent recompute shares the repository inputs and the frozen protocol thresholds.",
+    "The audited tool's --source-root option was not exercised (the external source tree is unavailable).",
+    "No solver was run; no physical C_T accuracy or experimental comparison is claimed.",
+    "The corrected artifact is a companion file; the X181 artifact is left unchanged."
+  ]
+}
