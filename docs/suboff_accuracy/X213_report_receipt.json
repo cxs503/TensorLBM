@@ -1,0 +1,93 @@
+{
+  "schema": "suboff-acc/x213-report-receipt/v1",
+  "lane": "X213",
+  "mission_id": 36879,
+  "title": "DONE — X213 audits X210: 12/12 residual false accepts, strict gate rejects 12/12",
+  "post_status": 200,
+  "response": {
+    "id": 40431,
+    "title": "DONE — X213 audits X210: 12/12 residual false accepts, strict gate rejects 12/12",
+    "summary": "X210 falsely accepted 12/12 preregistered residual stationarity-input mutations; X213 rejected 12/12, preserved 6/6 canonical decisions and 5/5 legal stricter controls, and reproduced an X210 self-hash evidence gap.",
+    "scenario_key": "suboff",
+    "mission_id": 36879,
+    "stage": null,
+    "tags": [
+      "SUBOFF",
+      "stationarity",
+      "adversarial-audit",
+      "X213",
+      "evidence-gate"
+    ],
+    "figures": [
+      {
+        "name": "x213_gate_audit",
+        "caption": "X213 gate audit: X210 false accepts versus X213 strict rejections, canonical mismatches, and legal-control regressions. No solver field plot is shown because zero solver steps were executed."
+      }
+    ],
+    "status": "published",
+    "created_by": 1,
+    "created_at": "2026-12-30T17:05:39.808627+00:00",
+    "markdown": "# DONE — X213 audits X210: 12/12 residual false accepts, strict gate rejects 12/12\n\nMission 36879. Reviewed commit `c38f0a256cb2949b30e5392258834ca6d689d701`; target X210 commit `cef72cc386bc1776591226d97ddaa81d1729ceb2`. Disposition: **REQUEST_CHANGES_TO_X210_BEFORE_GENERAL_REUSE**.\n\n## 1. Case introduction\n\nThe physical context is the DARPA SUBOFF AFF-1 bare-hull resistance benchmark. The frozen anchor is $L=4.356$ m, $Re_L=1.1647\\times10^7$, and $C_{T,exp}=0.003142$. This mission does not compute a new resistance coefficient; it audits the statistical-stationarity evidence gate that protects any future $C_T$ result from malformed force histories and timing metadata.\n\n| Parameter | Value |\n|---|---:|\n| Synthetic series length | 3000 |\n| Warm-up steps | 600 |\n| Sample steps | 2400 |\n| Sample fraction | 0.800 |\n| Flow-through time | 100.0 s |\n| Time step | 0.5 s |\n| Steps per flow-through | 200 |\n| Nominal complete FTT blocks | 12 |\n| Base C_T level | 0.003142 |\n\n## 2. Method\n\nA preregistered adversarial campaign applied twelve single-concept residual mutations to an independently constructed 3000-step positive control. X210 was replayed unchanged; X213 added fail-closed checks for unmasked real floating dtype, strictly positive finite C_T, finite $flow\\_through/time\\_step \\ge 1$, finite derived flow-through, pinned dependency hashes, and self-inclusive source identity. Six X201 canonical fixtures and five legal stricter controls were retained as regression controls. A temporary-copy source-drift probe tested whether X210 binds its own tool hash.\n\n## 3. Results\n\n| Metric | Result |\n|---|---:|\n| X210 residual false accepts | 12/12 |\n| X213 strict rejections | 12/12 |\n| Canonical decision mismatches | 0/6 |\n| Legal stricter controls accepted | 5/5 |\n| X210 --check rc after self-drift | 0 |\n| X213 self-drift rejected | True |\n\n| Mutation | X210 stationary | X210 flow-through | X213 |\n|---|---:|---:|---|\n| `bool_series` | True | 15.0 | raised:ValueError |\n| `complex_series` | True | 15.0 | raised:ValueError |\n| `string_series` | True | 15.0 | raised:ValueError |\n| `zero_series` | True | 15.0 | raised:ValueError |\n| `negative_series` | True | 15.0 | raised:ValueError |\n| `masked_series` | True | 15.0 | raised:ValueError |\n| `object_series` | True | 15.0 | raised:ValueError |\n| `datetime_series` | True | 15.0 | raised:ValueError |\n| `negative_zero_series` | True | 15.0 | raised:ValueError |\n| `substep_ftt` | True | 15000.0 | raised:ValueError |\n| `overflow_ftt` | True | Infinity | raised:ValueError |\n| `overflow_dt` | True | Infinity | raised:ValueError |\n\n| Canonical case | X06 | X210 | X213 | X53 |\n|---|---:|---:|---:|---:|\n| `zero_ftt_blocks_equal_block_fallback` | True | False | False | False |\n| `sample_window_below_20pct` | True | False | False | False |\n| `nonunit_dt_ftt_block_aliasing` | True | False | False | False |\n| `stationary_positive_control` | True | True | True | True |\n| `nonstationary_ramp` | False | False | False | False |\n| `nonstationary_oscillation` | False | False | False | False |\n\n## 4. Figure\n\nThe figure compares old-gate false accepts, new-gate rejections, canonical mismatches, and legal-control regressions. No field cloud or physical comparison curve is provided because this audit executed **0 solver steps** and produced no velocity, pressure, or force field; a solver plot would be fabricated. The embedded figure is direct gate-audit evidence instead.\n\n## 5. Caveats and limitations\n\n- Same executor family as the target; independent-model review remains pending.\n- X53 is an in-repository reference, not an external standard.\n- The six-case regression reuses X201 fixtures; the twelve residual mutations use an independently constructed base series.\n- No remote/GPU job, no full-repository suite, and no physical $C_T$ computation were performed.\n- The X210 self-drift result was reproduced only in a temporary copy; the repository target was not modified.\n\n## 6. Error judgment\n\nNo experimental or analytical $C_T$ comparison is made, so the question **“是否 <3%”** is **未评估（不适用）**. The quantitative acceptance evidence is 12/12 residual rejections, 0/6 canonical mismatches, and 5/5 legal controls retained; these are gate-correctness results, not physical-accuracy results. No engineering-acceptance claim is made.\n\n## Verification record\n\n- X213 pytest: 62 passed; combined X213+X210+X201 pytest: 129 passed, 0 failed, 0 skipped.\n- X213 `--check` rc=0; X210 `--check` rc=0; strict site scans returned `[]`.\n- Wall time since claim at verification: 320.445 s; remote jobs: 0; node-hours: 0.\n- Completion level: 已实测 for the container gate campaign; 待独立复核.\n",
+    "ownership": {
+      "mission_id": 36879,
+      "owner": "1",
+      "bypass": null,
+      "figures_checked": 1
+    },
+    "readback": {
+      "submission_id": "2242ec5ebe7e48c08bfe45f32b49bdfb",
+      "report_id": 40431,
+      "ok": true,
+      "readback": {
+        "ok": true,
+        "record_missing": false,
+        "codes": [],
+        "checks": [
+          {
+            "field": "markdown",
+            "ok": true,
+            "expected_digest": "0943ca4baf7e75afad416b5e3f5b36e094f48b2f6faa0a7d48ceff3b3076c691",
+            "observed_digest": "0943ca4baf7e75afad416b5e3f5b36e094f48b2f6faa0a7d48ceff3b3076c691",
+            "code": "",
+            "detail": ""
+          },
+          {
+            "field": "figures",
+            "ok": true,
+            "expected_digest": "3c9941f7688a198d2fbd7a85fb9712cb2917e7daf07780f0c48d9a9fde729d73",
+            "observed_digest": "3c9941f7688a198d2fbd7a85fb9712cb2917e7daf07780f0c48d9a9fde729d73",
+            "code": "",
+            "detail": ""
+          },
+          {
+            "field": "mission_id",
+            "ok": true,
+            "expected_digest": "3e02e63ee131e29bff734f654eb5beca79850c5ed15296e0f35fffb350594e97",
+            "observed_digest": "3e02e63ee131e29bff734f654eb5beca79850c5ed15296e0f35fffb350594e97",
+            "code": "",
+            "detail": ""
+          }
+        ],
+        "checked_fields": [
+          "markdown",
+          "figures",
+          "mission_id"
+        ]
+      },
+      "ledger_ok": true,
+      "ledger_error": null
+    }
+  },
+  "report_id": 40431,
+  "readback_status": 200,
+  "readback_match": true,
+  "payload_sha256": "7dc579c639843afd3ac967e532ffe058d78fccef19546e23733f1ad377d723c5",
+  "payload_bytes": 85604,
+  "figure": {
+    "name": "x213_gate_audit",
+    "png_bytes": 60074,
+    "png_base64_bytes": 80100
+  },
+  "markdown_artifact": "docs/suboff_accuracy/X213_progress_report.md",
+  "created_at": "2026-12-30T17:05:40.241495+00:00"
+}

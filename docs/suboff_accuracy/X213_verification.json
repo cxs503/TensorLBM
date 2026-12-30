@@ -1,0 +1,121 @@
+{
+  "schema": "suboff-acc/x213-verification/v1",
+  "lane": "X213",
+  "created_at": "2026-12-30T17:04:24.207020+00:00",
+  "branch": "agent/m36879",
+  "head_at_verification": "5535893307c6b271f316eb6cee9566fb6eb27ca7",
+  "commands": [
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/suboff_accuracy/x213_x210_residual_audit.py tools/suboff_accuracy/x213_test_x210_residual_audit.py",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "name": "x213_selftest",
+      "command": "python3 -m tools.suboff_accuracy.x213_x210_residual_audit --selftest",
+      "exit_code": 0,
+      "stdout_tail": "{\"source_integrity\": {\"new_2d_input_stationary_after_drift\": true, \"x210_check_accepts_self_drift\": true, \"x210_check_rc_after_self_drift\": 0, \"x210_report_binds_own_tool\": false, \"x213_check_rejects_self_drift\": true, \"x213_report_binds_own_tool\": true, \"x213_self_hash_changed\": true}, \"summary\": {\"canonical_mismatches\": 0, \"gpu_jobs\": 0, \"legal_controls_accepted\": 5, \"n_canonical_cases\": 6, \"n_legal_stricter_controls\": 5, \"n_mutations\": 12, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x210_false_accepts\": 12, \"x213_strict_rejections\": 12}}",
+      "stderr_tail": ""
+    },
+    {
+      "name": "x213_check",
+      "command": "python3 -m tools.suboff_accuracy.x213_x210_residual_audit --check",
+      "exit_code": 0,
+      "stdout_tail": "{\"source_integrity\": {\"new_2d_input_stationary_after_drift\": true, \"x210_check_accepts_self_drift\": true, \"x210_check_rc_after_self_drift\": 0, \"x210_report_binds_own_tool\": false, \"x213_check_rejects_self_drift\": true, \"x213_report_binds_own_tool\": true, \"x213_self_hash_changed\": true}, \"summary\": {\"canonical_mismatches\": 0, \"gpu_jobs\": 0, \"legal_controls_accepted\": 5, \"n_canonical_cases\": 6, \"n_legal_stricter_controls\": 5, \"n_mutations\": 12, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x210_false_accepts\": 12, \"x213_strict_rejections\": 12}}",
+      "stderr_tail": ""
+    },
+    {
+      "name": "x210_check",
+      "command": "python3 -m tools.suboff_accuracy.x210_stationarity_input_audit --check",
+      "exit_code": 0,
+      "stdout_tail": "{\"canonical_mismatches\": 0, \"gpu_jobs\": 0, \"n_canonical_cases\": 6, \"n_mutations\": 12, \"node_hours\": 0.0, \"remote_jobs\": 0, \"solver_steps\": 0, \"x201_false_accepts\": 12, \"x210_strict_rejections\": 12}",
+      "stderr_tail": ""
+    },
+    {
+      "name": "pytest_x213",
+      "command": "pytest -q tools/suboff_accuracy/x213_test_x210_residual_audit.py",
+      "exit_code": 0,
+      "stdout_tail": "    from _pytest.python import CallSpec2\n\ntools/suboff_accuracy/x213_test_x210_residual_audit.py::test_x210_false_accepts_predeclared_residual_mutation[complex_series]\n  /root/tp-agent/work/m36879/tools/suboff_accuracy/x210_stationarity_input_audit.py:104: ComplexWarning: Casting complex values to real discards the imaginary part\n    values = np.asarray(ct_series, dtype=np.float64)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n62 passed, 2 warnings in 2.99s",
+      "stderr_tail": ""
+    },
+    {
+      "name": "pytest_combined",
+      "command": "pytest -q tools/suboff_accuracy/x213_test_x210_residual_audit.py tools/suboff_accuracy/x210_test_stationarity_input_audit.py tools/suboff_accuracy/x201_test_x06_stationarity_fix.py",
+      "exit_code": 0,
+      "stdout_tail": "    from _pytest.python import CallSpec2\n\ntools/suboff_accuracy/x213_test_x210_residual_audit.py::test_x210_false_accepts_predeclared_residual_mutation[complex_series]\n  /root/tp-agent/work/m36879/tools/suboff_accuracy/x210_stationarity_input_audit.py:104: ComplexWarning: Casting complex values to real discards the imaginary part\n    values = np.asarray(ct_series, dtype=np.float64)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n129 passed, 2 warnings in 3.40s",
+      "stderr_tail": ""
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  ],
+  "site_gate_scans": [
+    {
+      "path": "tools/suboff_accuracy/x213_x210_residual_audit.py",
+      "exit_code": 0,
+      "result": "[]"
+    },
+    {
+      "path": "tools/suboff_accuracy/x213_test_x210_residual_audit.py",
+      "exit_code": 0,
+      "result": "[]"
+    },
+    {
+      "path": "docs/suboff_accuracy/X213_prereg.json",
+      "exit_code": 0,
+      "result": "[]"
+    },
+    {
+      "path": "docs/suboff_accuracy/X213_x210_residual_audit.json",
+      "exit_code": 0,
+      "result": "[]"
+    },
+    {
+      "path": "docs/suboff_accuracy/X213_x210_residual_audit.md",
+      "exit_code": 0,
+      "result": "[]"
+    }
+  ],
+  "resources": {
+    "wall_seconds_since_claim": 320.445,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "independent_review": "pending",
+  "report_artifacts_site_gate_scans": [
+    {
+      "path": "docs/suboff_accuracy/X213_progress_report.md",
+      "exit_code": 0,
+      "result": "[]"
+    },
+    {
+      "path": "docs/suboff_accuracy/X213_report_receipt.json",
+      "exit_code": 0,
+      "result": "[]"
+    }
+  ],
+  "report_receipt": {
+    "report_id": 40431,
+    "post_status": 200,
+    "readback_status": 200,
+    "readback_match": true
+  },
+  "updated_at": "2026-12-30T17:08:43.694372+00:00",
+  "remote_refresh": {
+    "command": "git fetch origin main",
+    "exit_code": -9,
+    "status": "timeout_after_120s",
+    "local_origin_main": "9086cc60851033cca293654346ee98becf603dc8",
+    "merge_base": "5535893307c6b271f316eb6cee9566fb6eb27ca7",
+    "remote_changed_paths_overlap_with_x213": [],
+    "note": "Fetch timed out; the already-present local origin/main ref was compared and contained only unrelated m36865/m36868 paths."
+  }
+}

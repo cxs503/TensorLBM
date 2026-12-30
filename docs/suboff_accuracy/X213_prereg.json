@@ -1,0 +1,23 @@
+{
+  "lane": "X213",
+  "kind": "audit",
+  "target": "X210 tools/suboff_accuracy/x210_stationarity_input_audit.py stationarity input contract",
+  "hypothesis": "X210 的 float64 强转与有限性检查仍允许非浮点/非正/掩码力史、亚步长 FTT 和派生溢出进入 X201；预声明 12 类单概念变异中至少 10 类会返回 stationary=True，而增加 dtype/正值/掩码/FTT 比值/派生有限性校验的 X213 可 12/12 拒绝且不改变合法控制判定。",
+  "predicted_sign": "X210 false_accept_count >=10; X213 rejection_count=12; canonical decision mismatches=0",
+  "predicted_magnitude": {
+    "x210_false_accepts_min": 10,
+    "x210_false_accepts_max": 12,
+    "x213_rejections": 12,
+    "canonical_cases": 6,
+    "legal_stricter_controls": 5
+  },
+  "distinguishing_experiment": "在同一 3000 步正控制力史上逐项施加 bool/complex/string/zero/negative/masked/object/datetime 系列与 substep/overflow FTT/dt 变异；旧门只记录返回/异常与 stationary，新门必须 ValueError；另跑 X201 六例和 X210 五个合法加严控制。",
+  "falsification_condition": "若 X210 假接受 <10/12，或 X213 不能 12/12 拒绝，或任一合法控制/六例判定改变，则本假设证伪并如实报告。",
+  "planned_runs": [
+    "container static mutation campaign",
+    "pytest targeted suite",
+    "X213 --write/--check",
+    "site_gate strict scans"
+  ],
+  "created_at": "2026-12-30T16:59:03.762440+00:00"
+}
