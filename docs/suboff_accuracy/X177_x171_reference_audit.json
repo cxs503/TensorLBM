@@ -1,0 +1,329 @@
+{
+  "lane": "X177",
+  "target": "X171 reference-repair executability and evidence gate",
+  "target_commit": "5ac82530a934be10f0bef79fb7ba4ce7056fb2ce",
+  "kind": "adversarial_audit",
+  "scope": "static dataflow, isolated constructor execution, and 18 controlled evidence mutations; no solver steps",
+  "reference_qualification": {
+    "grade": "C",
+    "status": "TRANSCRIBED",
+    "anchor_grade": "TRANSCRIBED-SECONDARY",
+    "primary_document": "WITHHELD",
+    "statement": "Agreement is only with the in-repo second-hand Table 14 transcription, not a primary-document verification."
+  },
+  "original_issues": [],
+  "independent_reference_rows": [
+    {
+      "anchor": "A1",
+      "speed_kn": 5.92,
+      "P1_CT": 0.0031420662705313055,
+      "P2_CT": 0.0031420662705313055,
+      "P3_CT": 0.0031420662705313055,
+      "tau_CT": 0.0031420662705313055,
+      "x171_CT": 0.0031420662705313055,
+      "benchmark_CT": 0.0031420662705313055,
+      "max_rel_diff": 0.0
+    },
+    {
+      "anchor": "A3",
+      "speed_kn": 11.84,
+      "P1_CT": 0.002991973287928694,
+      "P2_CT": 0.002991973287928694,
+      "P3_CT": 0.002991973287928694,
+      "tau_CT": 0.002991973287928694,
+      "x171_CT": 0.002991973287928694,
+      "benchmark_CT": 0.002991973287928694,
+      "max_rel_diff": 0.0
+    },
+    {
+      "anchor": "A5",
+      "speed_kn": 16.0,
+      "P1_CT": 0.002839277854784622,
+      "P2_CT": 0.002839277854784622,
+      "P3_CT": 0.002839277854784622,
+      "tau_CT": 0.002839277854784621,
+      "x171_CT": 0.002839277854784622,
+      "benchmark_CT": 0.002839277854784622,
+      "max_rel_diff": 3.054867407664118e-16
+    }
+  ],
+  "max_reference_rel_diff": 3.054867407664118e-16,
+  "mutations": [
+    {
+      "mutation": "rename_v_ms_binding",
+      "class": "source_binding",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "constructor_execution_failed",
+        "sha256_mismatch",
+        "source_binding_v_ms_missing"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "rename_rt_n_binding",
+      "class": "source_binding",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "constructor_execution_failed",
+        "sha256_mismatch",
+        "source_binding_rt_n_missing"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "rename_rho_binding",
+      "class": "source_binding",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "constructor_execution_failed",
+        "sha256_mismatch",
+        "source_binding_rho_missing"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "rename_wsa_binding",
+      "class": "source_binding",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "constructor_execution_failed",
+        "sha256_mismatch",
+        "source_binding_wsa_missing"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "case_M1_threshold_5_to_15",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "case_M1_threshold_mismatch",
+        "sha256_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "case_decision_rule_2of3_to_1of3",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "case_decision_rule_mismatch",
+        "sha256_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "case_hull_code_S0_to_AFF8",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "case_hull_configuration_mismatch",
+        "sha256_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "results_P1_RT_N_87.4_to_88.4",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "results_reference_mismatch",
+        "sha256_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "results_WSA_5.998_to_6.998",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "results_conventions_mismatch",
+        "results_reference_mismatch",
+        "sha256_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "results_CT_ref_source_citation",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "results_provenance_mismatch",
+        "sha256_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "refs_nu_1.139e-6_to_1.0",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "refs_constants_mismatch",
+        "sha256_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "artifact_Ct_cv_times_1.01",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": false,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "artifact_result_mismatch",
+        "sha256_mismatch",
+        "x171_evidence_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "artifact_reference_error_pct_plus_1",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": false,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "artifact_result_mismatch",
+        "sha256_mismatch",
+        "x171_evidence_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "artifact_run_id_changed",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": false,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "artifact_identity_mismatch",
+        "sha256_mismatch",
+        "x171_evidence_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "case_duplicate_schema_key",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "sha256_mismatch",
+        "strict_json_case"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "tau_anchor_grade_C_to_A",
+      "class": "primary_evidence",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "reference_qualification_mismatch",
+        "sha256_mismatch"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "artifact_duplicate_Ct_cv_key",
+      "class": "supplemental_parser",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "sha256_mismatch",
+        "strict_json_artifact"
+      ],
+      "expected_issue_present": true
+    },
+    {
+      "mutation": "x171_evidence_duplicate_lane_key",
+      "class": "supplemental_parser",
+      "x171_check_accept": true,
+      "x171_check_evidence_accept": true,
+      "x177_strict_reject": true,
+      "x177_issue_codes": [
+        "sha256_mismatch",
+        "strict_json_x171_evidence"
+      ],
+      "expected_issue_present": true
+    }
+  ],
+  "summary": {
+    "source_mutations": 4,
+    "x171_source_check_evidence_accepts": 4,
+    "x177_source_rejections": 4,
+    "primary_evidence_mutations": 12,
+    "x171_primary_check_accepts": 12,
+    "x177_primary_rejections": 12,
+    "supplemental_mutations": 2,
+    "x171_supplemental_check_accepts": 2,
+    "x177_supplemental_rejections": 2,
+    "total_mutations": 18
+  },
+  "checks": {
+    "original_bundle_accepted": true,
+    "x171_source_binding_false_accepts_4_of_4": true,
+    "x177_source_binding_rejections_4_of_4": true,
+    "x171_primary_evidence_false_accepts_at_least_10_of_12": true,
+    "x177_primary_evidence_rejections_12_of_12": true,
+    "x171_supplemental_parser_false_accepts_2_of_2": true,
+    "x177_supplemental_parser_rejections_2_of_2": true,
+    "independent_reference_max_rel_diff_le_1e_12": true,
+    "reference_qualification_is_grade_C": true
+  },
+  "findings": [
+    {
+      "severity": "high",
+      "title": "X171 isolated execution manually injects the very bindings it claims to verify",
+      "evidence": "4/4 same-line-count binding renames leave X171 --check-evidence at PASS while the real patched call raises NameError."
+    },
+    {
+      "severity": "high",
+      "title": "X171 --check accepts contract, raw-reference, result, identity, parser, and qualification mutations",
+      "evidence": "12/12 primary and 2/2 supplemental predeclared evidence mutations are accepted by X171 --check."
+    },
+    {
+      "severity": "medium",
+      "title": "X171 independent reference path shares the production registry and is not source-independent",
+      "evidence": "X171 imports get_tow_tank_resistance_points, the same registry used by solver_run.py; X177 instead recomputes from raw P1/P2/P3 and tau fields."
+    }
+  ],
+  "disposition": "request changes to X171 evidence gate; retain the one-line repair but require real dataflow binding and strict evidence validation",
+  "independence_limitations": [
+    "Same repository and same executor; no second model has reviewed this audit.",
+    "No full solver run was performed; constructor execution is isolated after executing the real binding statements.",
+    "The experimental reference remains a grade-C in-repo transcription because the primary report is withheld."
+  ],
+  "checks_not_run": [
+    "full benchmark solver execution",
+    "remote or accelerated computation",
+    "primary-document acquisition or re-reading",
+    "independent human review"
+  ]
+}
