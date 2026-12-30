@@ -1,0 +1,43 @@
+{
+  "audit": {
+    "command": "PYTHONPATH=$PWD/src python3 tools/theme_adapp_1230_1711_05_roll_mask_contract.py --require-fixed --output docs/theme-adapp-1230-1711-05/results.json",
+    "exit_code": 0
+  },
+  "combined": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1230_1711_05_roll_mask_contract.py tests/test_theme_adapp_1230_0850_71_roll_step.py tests/test_gemm_step.py",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "seconds": 6.917,
+    "skipped": 0,
+    "tests": 84
+  },
+  "gemm": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_gemm_step.py",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "seconds": 4.752,
+    "skipped": 0,
+    "tests": 37
+  },
+  "new": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1230_1711_05_roll_mask_contract.py",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "seconds": 4.031,
+    "skipped": 0,
+    "tests": 15
+  },
+  "related": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1230_0850_71_roll_step.py",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "seconds": 5.415,
+    "skipped": 0,
+    "tests": 32
+  },
+  "remote_jobs": 0
+}
