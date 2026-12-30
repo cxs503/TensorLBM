@@ -1,0 +1,22 @@
+{
+  "checked_fields": [
+    "markdown",
+    "figures",
+    "mission_id"
+  ],
+  "created_at": "2026-12-30T06:00:05Z",
+  "figure_bytes": 81272,
+  "figure_sha256": "8c50221953d1bfd860153af3a6966c5bd77e76303cfce034e1edf98edd7ba460",
+  "http_status": 200,
+  "ledger_ok": true,
+  "markdown_sha256": "c750d36e9b9bf1e11c20667829d2b92cf8b4f332e26f0a535ac60a6292b62169",
+  "mission_id": 36547,
+  "note": "Paper-level report published with six required sections and one embedded comparison/invariant figure; no field cloud because no solver field was produced. Pending independent review.",
+  "payload_bytes": 113074,
+  "payload_sha256": "5dca53fa067bb9225e38178d25d8a46dc9369f6a8ed1920fba20fed8a2b59d82",
+  "readback_ok": true,
+  "report_id": 40086,
+  "schema": "suboff-accuracy/x150-report-receipt/v1",
+  "status": "published",
+  "title": "DONE — implementation complete, pending independent verification — X150: 160 C_T samples, 3.29e-16 force error"
+}
