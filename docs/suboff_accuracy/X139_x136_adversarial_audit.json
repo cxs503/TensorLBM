@@ -1,0 +1,600 @@
+{
+  "schema": "suboff-accuracy-x139-x136-adversarial-audit/v1",
+  "target": {
+    "name": "X136 strict evidence gate for the X21 archived Reynolds-number report",
+    "commit": "efa0416a7816d8783c4547f4c19a855b936dc3b8",
+    "tool": "tools/suboff_accuracy/x136_x132_adversarial_audit.py",
+    "evidence": "docs/suboff_accuracy/X136_x132_adversarial_audit.json",
+    "tool_sha256": "efdba6f86e76fe9f29cebd4e5bc60d5273b68a181bf14be5ca2831d3fe9d1b01",
+    "evidence_json_sha256": "600ccef359d0ac1df4d5dc214864b57551f87836c917af503d776eb60b75bf3f",
+    "evidence_markdown_sha256": "5122687446794999237b1c6f9e1d62f1364713f791de7aae0b8ab031243a8d1b"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "independence_limitation": "One executor implemented and ran the audit; no second model or external reviewer has repeated it. The baseline replay calls the archived X136 reproduction routine, while all new mutations and strict checks are implemented in X139."
+  },
+  "summary": {
+    "n_baseline_source_files": 89,
+    "n_baseline_hash_matches": 89,
+    "n_baseline_rows": 94,
+    "n_baseline_row_matches": 94,
+    "n_baseline_independent_row_matches": 94,
+    "max_baseline_relative_error": 0.0,
+    "max_baseline_independent_relative_error": 3.68660124718245e-15,
+    "n_mutations": 31,
+    "n_x136_false_accepts": 31,
+    "n_x139_strict_rejections": 31,
+    "clean_control_pass": true,
+    "baseline_pass": true,
+    "target_gate_pass": false,
+    "strict_reference_pass": true
+  },
+  "baseline": {
+    "n_source_files": 89,
+    "n_hash_matches": 89,
+    "n_rows": 94,
+    "n_row_matches": 94,
+    "max_relative_error": 0.0,
+    "counts_equal": true,
+    "verdict_counts_equal": true,
+    "predictions_equal": true,
+    "predictions": {
+      "sign_prediction": {
+        "statement": "every simulation record declaring Re >= 1e6 sits above the line at its declared Re",
+        "records": 59,
+        "violations": [],
+        "confirmed": true
+      },
+      "ladder_prediction": {
+        "statement": "every record exposing both Reynolds numbers has collision/declared < 1e-2",
+        "records": 68,
+        "violations": [],
+        "confirmed": true
+      },
+      "low_re_control": {
+        "statement": "records declaring Re <= 1e4 stay within a factor 5 of their own line",
+        "records": 2,
+        "credible_records": 0,
+        "min_steps_required": 1000.0,
+        "min_ratio": 0.972070768854008,
+        "max_ratio": 0.972070768854008,
+        "violations": [],
+        "evaluable": false
+      }
+    },
+    "independent_rows": {
+      "n_rows": 94,
+      "n_row_matches": 94,
+      "max_relative_error": 3.68660124718245e-15,
+      "errors": []
+    },
+    "errors": []
+  },
+  "clean_control": {
+    "clean_rows": 2,
+    "clean_x136_repo_errors": [],
+    "clean_x139_repo_errors": [],
+    "clean_x136_bundle_errors": [],
+    "clean_x139_bundle_errors": [],
+    "valid_solver_run_x136_errors": [],
+    "valid_solver_run_x139_errors": [],
+    "pass": true
+  },
+  "mutations": [
+    {
+      "name": "negative_ct",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/result/Ct_cv: C_T must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "zero_ct",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/result/Ct_cv: C_T must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "negative_re",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/configuration/reynolds: re_declared must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "zero_re",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/configuration/reynolds: re_declared must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "tau_below_half",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/configuration/tau: tau must be greater than 0.5"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "negative_collision_nu",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/configuration/collision_nu: collision_nu must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "negative_lattice_speed",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/configuration/lattice_speed: lattice_speed must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "negative_hull_length",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/configuration/hull_length: hull_length must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "negative_steps",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/configuration/steps: steps must be nonnegative"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "warmup_exceeds_steps",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/configuration/warmup_steps: warmup_steps exceeds steps"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "y_plus_mean_outside_bounds",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/result/y_plus_mean: y_plus_mean is outside declared y_plus_bounds"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "y_plus_max_above_bound",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/result/y_plus_max: y_plus_max is outside declared y_plus_bounds"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "y_plus_min_below_bound",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/result/y_plus_min: y_plus_min is outside declared y_plus_bounds"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "rejected_fraction_above_one",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/result/maximum_rejected_fraction: maximum_rejected_fraction must not exceed 1"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "observer_difference_negative",
+      "class": "semantic_scalar",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/result/observer_difference_pct: observer_difference_pct must be nonnegative"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "series_step_string",
+      "class": "series_integrity",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/ct_time_series[0]/step: series step/time must be a real JSON number"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "series_step_bool",
+      "class": "series_integrity",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/ct_time_series[0]/step: series step/time must be a real JSON number"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "series_duplicate_step",
+      "class": "series_integrity",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/ct_time_series: series step/time values must be strictly increasing"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "series_unsorted_step",
+      "class": "series_integrity",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/ct_time_series: series step/time values must be strictly increasing"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "series_missing_ct_sample",
+      "class": "series_integrity",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/ct_time_series[1]: series sample has no total C_T field"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "series_non_dict_sample",
+      "class": "series_integrity",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "/ct_time_series[2]: series sample must be an object"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "series_negative_ct",
+      "class": "series_integrity",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 2,
+      "x139_errors": [
+        "/ct_time_series[0]/ct_cv: C_T must be positive",
+        "/ct_time_series[0]/ct_cv: C_T must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "series_zero_ct",
+      "class": "series_integrity",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 2,
+      "x139_errors": [
+        "/ct_time_series[0]/ct_cv: C_T must be positive",
+        "/ct_time_series[0]/ct_cv: C_T must be positive"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "missing_results",
+      "class": "source_completeness",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: required regular file is missing"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "renamed_results",
+      "class": "source_completeness",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: required regular file is missing"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "missing_solver_run",
+      "class": "source_completeness",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs: evidence directory is empty"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "results_replaced_by_directory",
+      "class": "source_completeness",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: required regular file is missing"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "bundle_json_symlink",
+      "class": "bundle_path_provenance",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "saved evidence JSON: symbolic links are not evidence files"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "bundle_markdown_symlink",
+      "class": "bundle_path_provenance",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "saved evidence Markdown: symbolic links are not evidence files"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "bundle_json_outside_root",
+      "class": "bundle_path_provenance",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "saved evidence JSON: path escapes the evidence root"
+      ],
+      "x139_exception": null
+    },
+    {
+      "name": "bundle_markdown_outside_root",
+      "class": "bundle_path_provenance",
+      "x136_accepted": true,
+      "x136_error_count": 0,
+      "x136_errors": [],
+      "x136_exception": null,
+      "x139_rejected": true,
+      "x139_error_count": 1,
+      "x139_errors": [
+        "saved evidence Markdown: path escapes the evidence root"
+      ],
+      "x139_exception": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "X139-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X136 validates numeric type and finiteness but not physical semantics: nonpositive C_T/Re, tau<=0.5, negative flow/viscosity/step values, inconsistent warmup, out-of-range y+ statistics, and invalid fractions are accepted.",
+      "evidence": [
+        "negative_ct",
+        "zero_ct",
+        "negative_re",
+        "zero_re",
+        "tau_below_half",
+        "negative_collision_nu",
+        "negative_lattice_speed",
+        "negative_hull_length",
+        "negative_steps",
+        "warmup_exceeds_steps",
+        "y_plus_mean_outside_bounds",
+        "y_plus_max_above_bound",
+        "y_plus_min_below_bound",
+        "rejected_fraction_above_one",
+        "observer_difference_negative"
+      ],
+      "remediation": "Apply concept-specific positivity, range, integer, tau, warmup, and y+ bound checks before building the report."
+    },
+    {
+      "id": "X139-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X136 does not enforce series integrity: string/boolean steps, duplicate or decreasing steps, missing C_T samples, non-object samples, and nonpositive series C_T values are silently accepted or dropped.",
+      "evidence": [
+        "series_step_string",
+        "series_step_bool",
+        "series_duplicate_step",
+        "series_unsorted_step",
+        "series_missing_ct_sample",
+        "series_non_dict_sample",
+        "series_negative_ct",
+        "series_zero_ct"
+      ],
+      "remediation": "Require every series sample to be an object with a positive total C_T and a positive numeric step/time; require strictly increasing step/time values."
+    },
+    {
+      "id": "X139-F3",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X136 has no source-completeness manifest: the required results file may be deleted, renamed, or replaced by a directory, and the last solver-run JSON may be deleted, while the repository gate still returns no errors.",
+      "evidence": [
+        "missing_results",
+        "renamed_results",
+        "missing_solver_run",
+        "results_replaced_by_directory"
+      ],
+      "remediation": "Require the benchmark results file to be a regular file and require a nonempty regular-file solver-run set whenever that evidence directory exists."
+    },
+    {
+      "id": "X139-F4",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X136 validates bundle contents but not bundle path provenance: saved JSON/Markdown may be symbolic links or regular files outside the evidence root and still be accepted.",
+      "evidence": [
+        "bundle_json_symlink",
+        "bundle_markdown_symlink",
+        "bundle_json_outside_root",
+        "bundle_markdown_outside_root"
+      ],
+      "remediation": "Require both bundle files to be regular, non-symlink files whose every path component remains inside the evidence root."
+    }
+  ],
+  "checks_not_run": [
+    "flow-solver run or physical C_T accuracy assessment",
+    "remote execution",
+    "concurrency, permissions, rollback, and large-allocation exhaustion testing",
+    "independent second-model reproduction"
+  ],
+  "disposition": "request_changes_to_X136_before_use_as_a_strict_evidence_gate"
+}
