@@ -1,0 +1,13 @@
+{
+  "lane": "X243",
+  "report_id": 40566,
+  "published_at": "2026-12-30T19:55:24.366339+00:00",
+  "http_status": 200,
+  "readback": {
+    "status": "published",
+    "title_match": true,
+    "markdown_sha256_match": true,
+    "figures": 1
+  },
+  "payload_bytes": 102007
+}

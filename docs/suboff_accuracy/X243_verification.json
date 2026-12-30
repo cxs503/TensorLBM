@@ -1,0 +1,33 @@
+{
+  "lane": "X243",
+  "generated_at": "2026-12-30T19:55:24.366339+00:00",
+  "audited_source": "src/tensorlbm/suboff_segmented_run.py",
+  "audited_source_sha256": "fda273848cbaff085dbb5a0ae1186830be4f18902e6baa6c890433d9ebec99b7",
+  "audit_base_commit": "5ee6c1a0a",
+  "campaign": {
+    "controls": 3,
+    "mutations": 15,
+    "legacy_false_accepts": 15,
+    "strict_rejects": 15,
+    "strict_accepted_controls": 3,
+    "artifact_rejects": 9,
+    "prediction_matched": true,
+    "check_rc": 0
+  },
+  "tests": {
+    "x243": "63 passed, 0 failed, 0 skipped, 1 third-party deprecation warning",
+    "existing_segmented_suites": "40 passed, 0 failed, 0 skipped"
+  },
+  "remote_jobs": 0,
+  "solver_steps": 0,
+  "node_hours": 0.0,
+  "report_id": 40566,
+  "report_readback": "published, title match, markdown sha256 match, 1 embedded figure",
+  "limitations": [
+    "self-audit; independent verification pending",
+    "synthetic q=27 checkpoint fixtures, no solver run",
+    "physical C_T accuracy not evaluated",
+    "repair proposal is a diff only; existing files unchanged"
+  ],
+  "all_checks_pass": true
+}
