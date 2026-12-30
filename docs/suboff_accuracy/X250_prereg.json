@@ -1,0 +1,23 @@
+{
+  "lane": "X250",
+  "kind": "audit",
+  "target": "tools/suboff_accuracy/x244_x240_toctou_audit.py _read_single_link / validate_strict",
+  "hypothesis": "X244 在 fstat 前以阻塞方式 os.open 最终路径；当 manifest、report 或 Markdown 为 FIFO 时会无限阻塞，而 directory/symlink/hardlink 会被拒绝。先以 dir_fd+no-follow stat 验证普通单链接文件、再以 O_NONBLOCK 打开并复验 fstat 的 X250 读取器将 6/6 拒绝非普通文件、4/4 接受合法控件，并使完整门在 2 s 内返回。",
+  "predicted_sign": "X244 FIFO 3/3 timeout；X244 其他非普通文件 3/3 reject；X250 invalid 6/6 reject、honest 4/4 accept",
+  "predicted_magnitude": {
+    "x244_fifo_timeout": 3,
+    "x244_other_reject": 3,
+    "x250_invalid_reject": 6,
+    "x250_honest_accept": 4,
+    "timeout_s": 2.0,
+    "crashes": 0
+  },
+  "distinguishing_experiment": "在固定合法归档中分别把 manifest/report/Markdown 替换为 FIFO，并把 manifest/report/Markdown 分别替换为 directory/symlink/hardlink；用独立子进程和 2 s 超时比较 X244 与 X250 完整严格门，记录 timeout/return/rc 与文件元数据。",
+  "falsification_condition": "任一 FIFO 未被 X244 阻塞、任一其他非普通文件被 X244 接受、X250 假接受/误拒合法控件、X250 超过 2 s、或出现非零 crash。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x250_x244_nonregular_audit.py audit",
+    "python3 tools/suboff_accuracy/x250_x244_nonregular_audit.py check",
+    "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x250_test_x244_nonregular_audit.py"
+  ],
+  "created_at": "2026-12-30T20:30:12.970343+00:00"
+}
