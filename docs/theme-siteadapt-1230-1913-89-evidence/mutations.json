@@ -1,0 +1,177 @@
+{
+  "baseline_cumulative_verdict": "PASS",
+  "baseline_upstream_verdict": "PASS",
+  "contract_script_sha256": "308fb3016b95a9a9b945ad28b7b4e1652522bfd16e690263a5fc24daec11a640",
+  "cumulative_rejected": 16,
+  "missed": 0,
+  "records": [
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_ratio_min",
+      "reasons": [
+        "identity: preregistered threshold ratio_min must equal 1.8"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_ratio_max",
+      "reasons": [
+        "identity: preregistered threshold ratio_max must equal 2.08"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_max_tail_cv",
+      "reasons": [
+        "identity: preregistered threshold max_tail_cv must equal 0.05"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_max_repeat_ratio_spread",
+      "reasons": [
+        "identity: preregistered threshold max_repeat_ratio_spread must equal 0.1"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_geometry_L_over_B_min",
+      "reasons": [
+        "identity: preregistered threshold geometry_L_over_B_min must equal 8.3"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_geometry_L_over_B_max",
+      "reasons": [
+        "identity: preregistered threshold geometry_L_over_B_max must equal 8.9"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_geometry_Cb_min",
+      "reasons": [
+        "identity: preregistered threshold geometry_Cb_min must equal 0.55"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_geometry_Cb_max",
+      "reasons": [
+        "identity: preregistered threshold geometry_Cb_max must equal 0.68"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "config_log_every",
+      "reasons": [
+        "identity: repeat 1 soft force row count does not match steps/log_every",
+        "identity: repeat 1 soft tail first step does not match force schedule",
+        "identity: repeat 1 hard force row count does not match steps/log_every",
+        "identity: repeat 1 hard tail first step does not match force schedule"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "sres_steps",
+      "reasons": [
+        "identity: repeat 1 soft SRES steps does not match config"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "sres_warm",
+      "reasons": [
+        "identity: repeat 1 soft SRES warm does not match config"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "sres_re",
+      "reasons": [
+        "identity: repeat 1 soft SRES re does not match config"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "sres_grid",
+      "reasons": [
+        "identity: repeat 1 soft SRES grid does not match geometry"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "sres_P",
+      "reasons": [
+        "identity: repeat 1 soft SRES P does not match config"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "sres_eps",
+      "reasons": [
+        "identity: repeat 1 soft SRES eps does not match config"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    },
+    {
+      "cumulative_verdict": "FAIL",
+      "mutation": "sres_tag",
+      "reasons": [
+        "identity: repeat 1 soft SRES tag is not canonical"
+      ],
+      "rejected": true,
+      "upstream_false_accept": true,
+      "upstream_verdict": "PASS"
+    }
+  ],
+  "schema": "tensorlbm-suboff-soft-hard-cumulative-mutations/1",
+  "total": 16,
+  "upstream_false_accepts": 16,
+  "upstream_script_sha256": "7888fda025afede4fca568e0572cb867a256afa5d0bbd6f5fbb67931302931dd",
+  "verdict": "PASS"
+}
