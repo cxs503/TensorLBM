@@ -1,0 +1,98 @@
+{
+  "schema": "suboff-x135-verification/v1",
+  "tool": "X135",
+  "target": "X134",
+  "reviewed_commit": "a74e8e93c6a76ebb363e1abd534c5f89e997613c",
+  "commits": [
+    "5c689aab6",
+    "684712ece"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x135_test_x134_adversarial_audit.py",
+      "exit_code": 0,
+      "passed": 82,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "stdout_tail": "===================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n82 passed, 1 warning in 0.41s\n"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x135_test_x134_adversarial_audit.py tools/suboff_accuracy/x134_test_x125_adversarial_audit.py",
+      "exit_code": 0,
+      "passed": 186,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "stdout_tail": "==================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n186 passed, 1 warning in 0.62s\n"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x135_x134_adversarial_audit.py --check",
+      "exit_code": 0,
+      "result": {
+        "baseline_pass": true,
+        "ok": true,
+        "reference_rejections": 23,
+        "strict_reference_pass": true,
+        "target_false_accepts": 23,
+        "target_gate_pass": false
+      }
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x135_x134_adversarial_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x135_test_x134_adversarial_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "status": "complete",
+    "n_files": 6,
+    "n_clean": 6,
+    "files": [
+      {
+        "path": "tools/suboff_accuracy/x135_x134_adversarial_audit.py",
+        "exit_code": 0,
+        "output": "[]"
+      },
+      {
+        "path": "tools/suboff_accuracy/x135_test_x134_adversarial_audit.py",
+        "exit_code": 0,
+        "output": "[]"
+      },
+      {
+        "path": "docs/suboff_accuracy/X135_prereg.json",
+        "exit_code": 0,
+        "output": "[]"
+      },
+      {
+        "path": "docs/suboff_accuracy/X135_x134_adversarial_audit.json",
+        "exit_code": 0,
+        "output": "[]"
+      },
+      {
+        "path": "docs/suboff_accuracy/X135_x134_adversarial_audit.md",
+        "exit_code": 0,
+        "output": "[]"
+      },
+      {
+        "path": "docs/suboff_accuracy/X135_verification.json",
+        "exit_code": 0,
+        "output": "[]"
+      }
+    ]
+  },
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "node_hours": 0.0,
+  "notes": [
+    "Same-executor verification; independent review pending.",
+    "No physical C_T accuracy or engineering acceptance is claimed."
+  ]
+}
