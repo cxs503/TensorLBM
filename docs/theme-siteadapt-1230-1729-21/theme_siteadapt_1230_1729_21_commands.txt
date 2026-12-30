@@ -1,0 +1,15 @@
+$ python3 tools/theme_siteadapt_1230_1729_21_t08_cumulative_strict_gate.py --check
+exit_code=0
+stdout={"overall": "PASS", "preceding_strict_false_accepts": 16, "cumulative_rejects": 16, "control_accepts": 4}
+
+$ python3 -m pytest -q tests/test_theme_siteadapt_1230_1729_21_t08_cumulative_strict_gate.py
+exit_code=0
+30 passed, 1 warning
+
+$ python3 -m pytest -q tests/test_theme_siteadapt_1229_1733_34_t08_audit.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_gate.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_evidence.py tests/test_theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py tests/test_theme-siteadapt-1230-1346-04_t08_write_witness.py tests/test_theme-siteadapt-1230-1509-40_t08_input_witness.py tests/test_theme_siteadapt_1230_1729_21_t08_cumulative_strict_gate.py
+exit_code=0
+224 passed, 1 warning in 14.55s
+
+$ python3 -c "import sys; sys.path.insert(0,'/root/tp-agent'); import site_gate as sg; print(sg.scan_strict(open(sys.argv[1],encoding='utf-8').read()))" <file>
+exit_code=0
+[] for every added/modified repository file

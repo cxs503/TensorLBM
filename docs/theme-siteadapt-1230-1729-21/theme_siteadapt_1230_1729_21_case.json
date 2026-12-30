@@ -1,0 +1,71 @@
+{
+  "schema_version": "tensorlbm.siteadapt.t08.cumulative_strict.case.v1",
+  "task_key": "theme-siteadapt-1230-1729-21",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: SUBOFF 生产快速路径吞吐回归证据完整性——语义非法报告假接受率与合法报告接受率",
+  "decision": "是否在现有 T08 raw-JSON 严格门之上累积完整语义契约，再允许跨运行性能回归比较",
+  "alternatives": [
+    {
+      "id": "keep-preceding-strict",
+      "description": "继续使用仅做 raw-JSON/部分精确类型检查的现行严格门"
+    },
+    {
+      "id": "cumulative-strict",
+      "description": "组合 raw-JSON 严格加载、既有数值自洽检查和独立 18 行语义契约"
+    }
+  ],
+  "hypothesis": "现行严格门会接受内核状态、dtype、容差和路由矩阵的语义变异；累积门可在不拒绝合法控件的前提下拒绝这些变异",
+  "metrics": [
+    "preceding_strict_false_accept_count",
+    "cumulative_reject_count",
+    "legal_control_accept_count",
+    "pytest_pass_count"
+  ],
+  "baseline_and_controls": {
+    "canonical_archive": "docs/evidence/theme_siteadapt_t08/micro.json",
+    "canonical_sha256": "594243b5f9d3b03500c4cfc1c4e8a69549ecf50eed8aef381e56a4d6c1d5fcfe",
+    "legal_controls": [
+      "null_git_sha",
+      "alternate_timestamp",
+      "alternate_seed",
+      "alternate_machine_class"
+    ]
+  },
+  "predeclared_thresholds": {
+    "mutation_total": 16,
+    "required_preceding_strict_false_accepts": 16,
+    "required_cumulative_rejects": 16,
+    "legal_control_total": 4,
+    "required_legal_control_accepts": 4,
+    "minimum_new_pytest_passes": 20,
+    "related_suite_required_failures": 0
+  },
+  "variables_and_confounders": {
+    "controlled": "同一 canonical 报告、同一进程、同一评估阈值；每个反例只改一个语义概念",
+    "changed": "内核状态键、machine_class、output_dtype、tolerance、kernel availability、order_index、route_order、行顺序",
+    "confounders": [
+      "不测量吞吐，故不涉及频率、负载或编译器波动",
+      "same-process 审计不等同于异模型独立复核"
+    ]
+  },
+  "repetition_rationale": "JSON 合同变异是确定性的；每个预声明反例运行一次即可判定接受/拒绝，pytest 再独立重复全部断言",
+  "environment": {
+    "python": "3.11.6",
+    "pytest": "9.2.0",
+    "torch_imported_by_gate": false,
+    "execution_scope": "container-only micro tests"
+  },
+  "analysis": "逐项记录 preceding_strict 与 cumulative 的原始状态；汇总计数必须同时满足 16/16、16/16、4/4，否则 verdict=FAIL",
+  "safety_and_resource_limits": "无远端作业、无下载、无生产服务调用；单条命令 <60 s",
+  "interpretation_limits": [
+    "不宣称 SUBOFF 物理精度或工程可用性",
+    "不宣称性能提升",
+    "工程验收留给异模型独立复核"
+  ],
+  "source_sha256": {
+    "archive": "594243b5f9d3b03500c4cfc1c4e8a69549ecf50eed8aef381e56a4d6c1d5fcfe",
+    "preceding_strict_gate": "043c355c23a7fb33fc4561944b4cd85715e0f37fc602ea239fcf9e58af2f60d8",
+    "semantic_audit": "06c485c13056f45244f8f877b756fc0ca5ebb61bc8bc5edb97671258b6afe637",
+    "cumulative_gate": "b490a6848bce2c8374e7f99344efe62f9e55e20efb062af6ad6c6cbba0738b82"
+  }
+}
