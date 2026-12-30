@@ -1,0 +1,92 @@
+{
+  "schema": "tensorlbm.suboff.geometric-sensitivity-mutations.v1",
+  "mutation_count": 12,
+  "legacy_false_accept_count": 12,
+  "strict_reject_count": 12,
+  "rows": [
+    {
+      "mutation": "nan_ad_gradient",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 6,
+      "strict_rejects": true,
+      "first_failure": "ad.gradients.r_over_l: expected a finite number"
+    },
+    {
+      "mutation": "infinite_fd_loss",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_failure": "fd.evals.0.0003.r_over_l.plus_loss: expected a finite number"
+    },
+    {
+      "mutation": "bool_L",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_failure": "config.L: expected a real number"
+    },
+    {
+      "mutation": "negative_fd_step",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_failure": "fd.steps: expected the predeclared three-step sweep"
+    },
+    {
+      "mutation": "wrong_fd_ranking",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 2,
+      "strict_rejects": true,
+      "first_failure": "fd.metrics.0.0003.ranking: does not match recomputation"
+    },
+    {
+      "mutation": "wrong_archive_delta",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 2,
+      "strict_rejects": true,
+      "first_failure": "archive.max_relative_diff: stored value does not match recomputation"
+    },
+    {
+      "mutation": "zero_all_gradients",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 9,
+      "strict_rejects": true,
+      "first_failure": "ad.gradients: an active hull gradient is zero"
+    },
+    {
+      "mutation": "extra_root_key",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_failure": "root: keys differ: ['unexpected']"
+    },
+    {
+      "mutation": "missing_source_commit",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_failure": "root: keys differ: ['source_commit']"
+    },
+    {
+      "mutation": "non_utc_timestamp",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_failure": "created_utc: timestamp must be UTC"
+    },
+    {
+      "mutation": "raw_loss_drift",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 3,
+      "strict_rejects": true,
+      "first_failure": "fd.evals.0.0003.r_over_l.gradient: stored value does not match recomputation"
+    },
+    {
+      "mutation": "repeat_gradient_drift",
+      "legacy_schema_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_failure": "ad.repeat_gradients: repeat is not bitwise equal"
+    }
+  ]
+}
