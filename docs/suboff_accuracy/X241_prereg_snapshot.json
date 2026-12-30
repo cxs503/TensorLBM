@@ -1,0 +1,65 @@
+{
+  "lane": "X241",
+  "kind": "audit",
+  "target": "X236 strict_merge_resume_artifacts non-identity current_meta/current_config override binding",
+  "hypothesis": "X236 只验证覆盖对象的身份键，而 X231 将覆盖对象整体写入合并工件；因此 current_meta 的 chunks/steps/n_series_samples 与 current_config 的 warmup_steps/resumed_from_step/steps，以及额外审批/验证字段，会在身份完全一致时被假接受。X241 在委托 X236 前要求覆盖对象与当前工件内嵌对象全字段类型敏感一致，并拒绝额外声明字段，可拒绝 12/12，同时接受 6/6 合法控件。",
+  "predicted_sign": "X236 false_accept; X241 reject",
+  "predicted_magnitude": {
+    "x236_false_accept": 12,
+    "x241_reject": 12,
+    "legal_control_total": 6,
+    "x241_legal_accept": 6,
+    "crashes": 0
+  },
+  "distinguishing_experiment": "从 X236 已归档的真实 4 样本同构续跑输入生成 safe merge；保持身份字段不变，仅对 current_meta/current_config 的非身份字段施加预声明 12 类单概念变异，并分别运行 X236 与 X241。合法控件覆盖 canonical、JSON roundtrip、键重排、runner-carried prefix、1+3 分块和 benign audit note。",
+  "falsification_condition": "若 X236 拒绝任一预声明变异，或 X241 拒绝任一合法控件，则相应预测被证伪；不得修改预声明集合来掩盖结果。",
+  "planned_runs": [
+    {
+      "run_id": "x241_local_override_binding_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "purpose": "static/container-only mutation audit of archived X236 evidence"
+    }
+  ],
+  "mutations": [
+    "meta_chunks_cleared",
+    "meta_chunks_count_tampered",
+    "meta_steps_shifted",
+    "meta_n_series_samples_shifted",
+    "config_warmup_steps_shifted",
+    "config_warmup_steps_bool",
+    "config_resumed_from_step_shifted",
+    "config_resumed_from_step_null",
+    "config_steps_shifted",
+    "meta_extra_approval",
+    "config_extra_verification",
+    "meta_extra_stationarity_claim"
+  ],
+  "controls": [
+    "canonical_safe_merge",
+    "json_roundtrip",
+    "reordered_keys",
+    "runner_carried_prefix",
+    "one_then_three_chunks",
+    "benign_audit_note"
+  ],
+  "resource_limits": {
+    "container_only": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "target_commit": "8b5fd1bc53990d8ff82f6d69b3e32d4d09e28a84",
+  "target_sha256": {
+    "tools/suboff_accuracy/x236_x231_resume_input_audit.py": "ab8aff61094c166d3a7bcdd6ff17e9e669f69c4525726419f62a4c44ba12d70a",
+    "tools/suboff_accuracy/x236_test_x231_resume_input_audit.py": "1d713772811705ba4313ff3033dbcfc909a3878fadd90374f29806c747a114de",
+    "docs/suboff_accuracy/X236_resume_input_audit.json": "f1781a5223cc78006c62c2e788f08d30093576b39c1d20c8faaba68b8cb5e91b",
+    "docs/suboff_accuracy/X236_resume_input_audit.md": "45f9868b6e29b051729475fc409e80119434579e957282ae18e260d2531f5935",
+    "tools/suboff_accuracy/x231_resume_merge_guard.py": "efc8a595c80a2f586f6cd3045076a0d20f9f58648303325333fa9057d465041f",
+    "docs/suboff_accuracy/X231_resume_merge_audit.json": "eab5410bf6b6a288afeb596657681ed649ebe0b8b74479a175fe321845cb2b16"
+  },
+  "created_at": "2026-12-30T19:34:07.425126+00:00",
+  "updates": []
+}
