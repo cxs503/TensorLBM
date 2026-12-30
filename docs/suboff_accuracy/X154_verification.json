@@ -1,0 +1,137 @@
+{
+  "artifacts": {
+    "docs/suboff_accuracy/X154_pinned_x127_bundle.json": {
+      "bytes": 329971,
+      "sha256": "fbbd58016a2ff26dc4965e2ce849f89ee717d1ce4842f5fa31d9454a396772ee"
+    },
+    "docs/suboff_accuracy/X154_report_receipt.json": {
+      "bytes": 605,
+      "sha256": "5e152365ec59d0cb1d901106d816280c63845e42448ae70437c1a7497d8b2219"
+    },
+    "docs/suboff_accuracy/X154_x127_adversarial_audit.json": {
+      "bytes": 13858,
+      "sha256": "7966efa6dc11281e12c186621189ae440f084a363cc63b38ab1bc79e31a2d8b8"
+    },
+    "docs/suboff_accuracy/X154_x127_adversarial_audit.md": {
+      "bytes": 5309,
+      "sha256": "256b67e78a3cdd4e7a40eea02013921b1c21da55754c0903885c86e5a469afb9"
+    },
+    "tools/suboff_accuracy/x154_test_x127_adversarial_audit.py": {
+      "bytes": 8555,
+      "sha256": "4748af174383ca25faf122f279c02ad07fc6f303b1b1d68567fbe0ff1eafae77"
+    },
+    "tools/suboff_accuracy/x154_x127_adversarial_audit.py": {
+      "bytes": 34396,
+      "sha256": "b64bacdad26efd48de4f4196d0001d657bd4856777a54522387781da62889e3e"
+    }
+  },
+  "base_commit": "d51a3440cc74370d891c6f5cc73a48681192f9c6",
+  "commands": [
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x154_x127_adversarial_audit.py tools/suboff_accuracy/x154_test_x127_adversarial_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x154_x127_adversarial_audit.py audit",
+      "exit_code": 0,
+      "summary": {
+        "baseline_x127_reproduced": true,
+        "n_crashes": 0,
+        "n_honest_controls": 4,
+        "n_invalid_cases": 10,
+        "n_x127_false_accept": 10,
+        "n_x154_honest_accept": 4,
+        "n_x154_invalid_reject": 10,
+        "target_gate_pass": false,
+        "thresholds_passed": true
+      }
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x154_x127_adversarial_audit.py check",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "reason": "target_gate_pass=false reproduces the real X127 defect",
+      "summary": {
+        "baseline_x127_reproduced": true,
+        "n_crashes": 0,
+        "n_honest_controls": 4,
+        "n_invalid_cases": 10,
+        "n_x127_false_accept": 10,
+        "n_x154_honest_accept": 4,
+        "n_x154_invalid_reject": 10,
+        "target_gate_pass": false,
+        "thresholds_passed": true
+      }
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x154_test_x127_adversarial_audit.py",
+      "cores": 8,
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 60,
+      "skipped": 0,
+      "test_wall_s": 9.33
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "POST /tensor/reports",
+      "exit_code": 0,
+      "readback_ok": true,
+      "report_id": 40112,
+      "status": "published"
+    }
+  ],
+  "compute_jobs": [
+    {
+      "cores": 8,
+      "invalid_reason": "staged checkout lacked pinned Git history; superseded by the self-contained pinned artifact bundle",
+      "rc": 1,
+      "run": "portability-probe",
+      "valid": false,
+      "waited_s": 60,
+      "wall_s": 96
+    },
+    {
+      "cores": 8,
+      "note": "60 passed in 9.33s",
+      "rc": 0,
+      "run": "final-regression",
+      "valid": true,
+      "waited_s": 40,
+      "wall_s": 102
+    }
+  ],
+  "generated_utc": "2026-12-30T06:52:14.941433+00:00",
+  "progress_report": {
+    "figure_count": 1,
+    "id": 40112,
+    "mission_match": true,
+    "payload_bytes": 100137,
+    "post_http": 200,
+    "readback_ok": true,
+    "six_sections_ok": true,
+    "title_match": true
+  },
+  "resource": {
+    "audit_wall_s": 2.6736231185495853,
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0
+  },
+  "reviewed_commit": "28eff7742259017015b7e25f64b262992db3b835",
+  "schema": "suboff-accuracy-x154-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X154_pinned_x127_bundle.json": [],
+    "docs/suboff_accuracy/X154_report_receipt.json": [],
+    "docs/suboff_accuracy/X154_verification.json": [],
+    "docs/suboff_accuracy/X154_x127_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X154_x127_adversarial_audit.md": [],
+    "tools/suboff_accuracy/x154_test_x127_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x154_x127_adversarial_audit.py": []
+  },
+  "status": "pending_independent_review"
+}

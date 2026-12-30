@@ -1,0 +1,17 @@
+{
+  "figure_base64_bytes": 93800,
+  "figure_count": 1,
+  "mission_id": 36568,
+  "mission_match": true,
+  "no_field_cloud_reason": "No solver was run; the embedded figure compares evidence-gate decisions instead of physical fields.",
+  "payload_bytes": 100137,
+  "post_http": 200,
+  "readback_ok": true,
+  "report_id": 40112,
+  "schema": "suboff-accuracy-x154-report-receipt/v1",
+  "site_gate": [],
+  "six_sections_ok": true,
+  "status": "published",
+  "title": "DONE — implementation complete, pending independent verification — X154: 10/10 X127 false accepts; 60 tests pass",
+  "title_match": true
+}
