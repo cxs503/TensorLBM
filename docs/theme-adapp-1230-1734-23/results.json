@@ -1,0 +1,212 @@
+{
+  "canonical": {
+    "eligibility_reasons": [
+      "FD raw perturbed losses are not archived",
+      "no independent-model engineering verification is recorded"
+    ],
+    "engineering_eligible": false,
+    "fd_raw_losses_status": "withheld",
+    "independent_recompute_comparisons": 6,
+    "independent_recompute_max_abs_diff": 1.3234889800848443e-23,
+    "integrity_pass": true,
+    "recomputed_gates": {
+      "bf16_20": true,
+      "bf16_40": true,
+      "fd_20": true,
+      "fd_40": true,
+      "fp32_20": true,
+      "fp32_40": true,
+      "stability_bf16": true,
+      "stability_fp32": true
+    },
+    "recomputed_rows": [
+      {
+        "rel_bf16": 0.002153089835309368,
+        "rel_fd": 4.815555699439622e-07,
+        "rel_fp32": 5.2603671129847395e-08,
+        "steps": 20
+      },
+      {
+        "rel_bf16": 0.004237442974362262,
+        "rel_fd": 6.685403543869132e-07,
+        "rel_fp32": 1.1661905812483783e-07,
+        "steps": 40
+      }
+    ],
+    "review_status": "pending_independent_review",
+    "source_file_count": 17
+  },
+  "checks_not_run": [
+    "new solver rollout",
+    "FD raw perturbed-loss reproduction",
+    "experimental SUBOFF C_T comparison",
+    "mesh-convergence or turbulence-model sensitivity",
+    "independent-model engineering verification"
+  ],
+  "controls": [
+    {
+      "accepted": true,
+      "detail": "accepted",
+      "name": "canonical"
+    },
+    {
+      "accepted": true,
+      "detail": "accepted",
+      "name": "compact"
+    },
+    {
+      "accepted": true,
+      "detail": "accepted",
+      "name": "sorted_keys"
+    },
+    {
+      "accepted": true,
+      "detail": "accepted",
+      "name": "reordered_maps"
+    }
+  ],
+  "criteria": {
+    "engineering_eligibility_remains_closed": true,
+    "independent_metrics_within_tolerance": true,
+    "new_accepts_all_legal_controls": true,
+    "new_rejects_all_mutations": true,
+    "old_accepts_all_semantic_mutations": true,
+    "old_gate_accepts_canonical": true
+  },
+  "disposition": "request_changes_for_provenance_use; cumulative_gate_accepts_the_pinned_arithmetic_bundle_but_keeps_engineering_eligibility_closed",
+  "identity": {
+    "environment_file_sha256": "db90dcf67fb6a23d89a1825ee9da211193fdb4410085b6f31f603b4d724f2a2e",
+    "gate_source_sha256": "e7b1755a1daca033d015607c65c9121155d181d2d48b8fd036fdb887653ae3a2",
+    "old_gate_source_sha256": "f42ce9356216cdbc35440fbe31ddbaac907ba900c2bc916cf04afefbe549a13e",
+    "payload_file_sha256": "1fd17add19c8dba7c273dbf358ddc90a3a7880d6f3d267978a8b583f2650f71d",
+    "payload_object_sha256": "6fefd5fa139ad9ea774ddb59da691cad7b7c7fdd4d4538b2d705b49341874842"
+  },
+  "independence_limitation": "This audit was executed by the same executor and is not independent-model engineering verification. Source hashes bind code identity, not the original unrecorded software environment.",
+  "mutations": [
+    {
+      "class": "semantic",
+      "name": "all_gradient_scale",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "semantic",
+      "name": "all_loss_offset",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "semantic",
+      "name": "fd_gradient_scale",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "semantic",
+      "name": "gradient_translation",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "semantic",
+      "name": "bf16_gradient_rounding",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "semantic",
+      "name": "fp32_gradient_rounding",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "semantic",
+      "name": "fd_gradient_rounding",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "semantic",
+      "name": "loss_tolerance_drift",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "metadata",
+      "name": "source_hash_drift",
+      "new_accept": false,
+      "new_detail": "EvidenceError: source provenance map mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "metadata",
+      "name": "payload_object_hash_drift",
+      "new_accept": false,
+      "new_detail": "EvidenceError: payload object hash is not pinned",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "metadata",
+      "name": "fd_raw_losses_overclaim",
+      "new_accept": false,
+      "new_detail": "EvidenceError: FD raw-loss completeness declaration mismatch",
+      "old_accept": true,
+      "old_detail": "accepted"
+    },
+    {
+      "class": "metadata",
+      "name": "engineering_acceptance_overclaim",
+      "new_accept": false,
+      "new_detail": "EvidenceError: engineering acceptance must remain false",
+      "old_accept": true,
+      "old_detail": "accepted"
+    }
+  ],
+  "overstated_claims": [
+    "Arithmetic consistency does not establish artifact authenticity.",
+    "Final FD gradients do not replace the missing raw perturbed losses.",
+    "The audit environment is not the original T10 rollout environment.",
+    "Integrity acceptance is not engineering acceptance."
+  ],
+  "pass": true,
+  "reference_qualification": {
+    "experimental_reference": "none",
+    "fd_check": "final central-difference gradients only; raw perturbed losses withheld",
+    "gradient_reference": "archived FP64 AD gradient"
+  },
+  "remote_jobs": [],
+  "schema": "theme-adapp-1230-1734-23/audit-results/v1",
+  "summary": {
+    "engineering_eligible": false,
+    "independent_recompute_comparisons": 6,
+    "independent_recompute_max_abs_diff": 1.3234889800848443e-23,
+    "legal_control_acceptances": 4,
+    "legal_control_total": 4,
+    "mutation_total": 12,
+    "new_false_accepts": 0,
+    "new_mutation_rejections": 12,
+    "old_semantic_false_accepts": 8,
+    "old_total_false_accepts": 12,
+    "semantic_mutation_total": 8,
+    "source_file_count": 17
+  },
+  "task_key": "theme-adapp-1230-1734-23"
+}

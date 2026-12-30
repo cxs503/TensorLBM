@@ -1,0 +1,9 @@
+{
+  "device": "cpu",
+  "dtype": "float64",
+  "note": "Environment of this evidence audit only; the original T10 rollout environment was not recorded.",
+  "numpy": "2.4.6",
+  "python": "3.11.6",
+  "schema": "theme-adapp-1230-1734-23/audit-environment/v1",
+  "torch": "2.7.1"
+}
