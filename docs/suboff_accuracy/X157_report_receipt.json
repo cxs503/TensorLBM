@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-12-30T07:15:48.384052+00:00",
+  "figure_count": 1,
+  "figure_ok": true,
+  "mission_id": 36583,
+  "mission_match": true,
+  "readback_ok": true,
+  "report_id": 40120,
+  "schema": "suboff-accuracy/x157-report-receipt/v1",
+  "six_sections_ok": true,
+  "status": "published",
+  "title": "DONE — X157 finds 14/14 semantic false accepts in X153; strict gate rejects 14/14"
+}

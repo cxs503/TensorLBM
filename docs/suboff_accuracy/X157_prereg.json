@@ -1,0 +1,32 @@
+{
+  "lane": "X157",
+  "kind": "audit",
+  "target": "X153",
+  "hypothesis": "X153 strict_validate_case 仍接受四类语义缺陷：(1) ct_normalization/ct_ref_normalization 仅以 S_analytic 子串判定，缺少动压或含 no/may/undefined 歧义仍被接受；(2) 可选 reference_conversion_factor 从不校验；(3) summary.ct_over_cd_scaled_error 与其它汇总误差字段从不校验；(4) 除唯一面积比检查外的内嵌检查可被一致篡改或追加伪造通过检查。预声明 14/14 非法变异被 X153 假接受，而 X157 全字段严格门 14/14 拒绝、9/9 合法控件接受。",
+  "predicted_sign": "X153 对 14 个非法变异均返回空错误列表；X157 对每个变异返回非空错误列表",
+  "predicted_magnitude": "n_x153_false_accept=14/14；n_x157_strict_rejected=14/14；n_legal_controls=9；n_x157_legal_controls_accepted=9/9；4/4 案例物理系数独立复算最大相对差<=1e-12",
+  "distinguishing_experiment": "以 X153 strict_repair_case 生成的合法案例为基，分别注入标签缺动压、no/may/undefined 歧义、参考换算因子+1%、汇总误差+1%或缺失、网格检查一致篡改、伪造通过检查、面积比检查 detail 改称 WSA；比较 X153 strict_validate_case 与 X157 严格门的判定。合法控件只重排或增加非语义元数据，必须继续被接受。",
+  "falsification_condition": "若 X153 拒绝任一预声明非法变异，或 X157 拒绝任一合法控件，则相应假设证伪；不得修改预声明变异或阈值来迎合结果。",
+  "planned_runs": [
+    "x157_static_audit_v1 (0 solver steps, deterministic static audit)",
+    "x157_mutation_audit_v1 (14 predeclared invalid mutations + 9 legal controls, deterministic)",
+    "x157_regression_v1 (X153+X157 pytest, deterministic)"
+  ],
+  "created_at": "2026-12-30T07:08:54Z",
+  "updates": [
+    {
+      "created_at": "2026-12-30T07:14:21Z",
+      "note": "Observed without changing preregistered mutations or thresholds: X153 false-accepted 14/14 invalid mutations with 0 crashes; X157 rejected 14/14 and accepted 9/9 legal controls; four-case raw-force recompute max relative difference 1.9126476219620242e-16; X157 pytest 65 passed.",
+      "observed": {
+        "n_mutations": 14,
+        "n_x153_false_accept": 14,
+        "n_x153_uncaught_crash": 0,
+        "n_x157_strict_rejected": 14,
+        "n_legal_controls": 9,
+        "n_x157_legal_controls_accepted": 9,
+        "max_physical_coefficient_relative_difference": 1.9126476219620242e-16,
+        "pytest_passed": 65
+      }
+    }
+  ]
+}

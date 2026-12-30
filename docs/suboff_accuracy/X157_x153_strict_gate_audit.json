@@ -1,0 +1,444 @@
+{
+  "checks_not_run": [
+    "No flow-solver step or new force history was produced.",
+    "Stationarity and the frozen three-part statistical gate were not assessed.",
+    "No physical C_T error against the SUBOFF experiment was evaluated.",
+    "No different-model or human review was performed; the reviewer shares the author's model family.",
+    "No concurrency, permissions, rollback, or resource-exhaustion test was performed.",
+    "The original text force files are not present in this repository snapshot; source hashes are compared between archived transcriptions."
+  ],
+  "disposition": "request_changes",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": {
+        "mutations": [
+          "ct_normalization_missing_dynamic_pressure",
+          "ct_normalization_ambiguous_may",
+          "ct_normalization_undefined_analytic",
+          "ct_ref_normalization_no_conversion",
+          "ct_ref_normalization_ambiguous_may",
+          "ct_ref_normalization_missing_conversion_semantics"
+        ],
+        "n_false_accept": 6
+      },
+      "finding": "X153 accepts labels that omit the dynamic-pressure factor or contain no/may/undefined conversion ambiguity because it only searches for the S_analytic substring.",
+      "id": "X157-F1",
+      "likelihood": "certain",
+      "remediation": "Require the complete canonical C_T and C_T_ref label strings, including dynamic pressure and explicit WSA-to-analytic conversion semantics.",
+      "scope": "X153 normalization-label validation",
+      "severity": "major"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "mutation": "reference_conversion_factor_plus_1pct",
+        "n_false_accept": 1
+      },
+      "finding": "X153 accepts a reference_conversion_factor that is 1% wrong because the field is never read.",
+      "id": "X157-F2",
+      "likelihood": "certain",
+      "remediation": "When present, recompute S_WSA/S_analytic and require relative error <=1e-12.",
+      "scope": "X153 optional reference_conversion_factor",
+      "severity": "major"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "mutations": [
+          "summary_ct_over_cd_scaled_error_plus_1pct",
+          "summary_ct_over_cd_scaled_error_missing",
+          "summary_max_fx_summary_scaled_error_plus_1pct",
+          "summary_fx_last_scaled_error_plus_1pct"
+        ],
+        "n_false_accept": 4
+      },
+      "finding": "X153 ignores ct_over_cd_scaled_error, max_fx_summary_scaled_error, and fx_last_scaled_error, so corrupted or missing summary evidence is accepted.",
+      "id": "X157-F3",
+      "likelihood": "certain",
+      "remediation": "Compare every canonical summary field to the independently repaired case while allowing only extra non-semantic metadata.",
+      "scope": "X153 summary validation",
+      "severity": "major"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "mutations": [
+          "grid_cell_count_coherent_wrong",
+          "fabricated_passing_check",
+          "ratio_check_detail_claims_wsa"
+        ],
+        "n_false_accept": 3
+      },
+      "finding": "X153 accepts a coherently wrong grid-cell check, an appended fabricated passing check, and a ratio-check detail that claims WSA.",
+      "id": "X157-F4",
+      "likelihood": "certain",
+      "remediation": "Authenticate the canonical check-name set and compare all known check fields; reject duplicate, missing, or fabricated checks.",
+      "scope": "X153 embedded-check validation",
+      "severity": "major"
+    },
+    {
+      "blocking": false,
+      "evidence": {
+        "max_physical_coefficient_relative_difference": 1.9126476219620242e-16,
+        "n_cases": 4
+      },
+      "finding": "The underlying four-case physical coefficient migration remains reproducible from archived raw forces within floating-point roundoff.",
+      "id": "X157-F5",
+      "likelihood": "certain",
+      "remediation": "Retain the force-invariance regression tests and replace the fail-open semantic gate with the X157 reference gate.",
+      "scope": "X153 physical coefficient migration",
+      "severity": "info"
+    }
+  ],
+  "independent_recompute": {
+    "cases": [
+      {
+        "correct_anchor_rel_err_pct": 135541.85160948115,
+        "ct_ref_analytic": 0.003145446292654411,
+        "ct_ref_wsa": 0.0031420662705313055,
+        "max_physical_coefficient_relative_difference": 0.0,
+        "name": "L12_rest",
+        "source_hash_match": true,
+        "strict_repaired_case_valid": true,
+        "strict_repaired_errors": []
+      },
+      {
+        "correct_anchor_rel_err_pct": 136060.79273193606,
+        "ct_ref_analytic": 0.003145446292654411,
+        "ct_ref_wsa": 0.0031420662705313055,
+        "max_physical_coefficient_relative_difference": 1.912647621962024e-16,
+        "name": "L12_uniform",
+        "source_hash_match": true,
+        "strict_repaired_case_valid": true,
+        "strict_repaired_errors": []
+      },
+      {
+        "correct_anchor_rel_err_pct": 72840.07081008372,
+        "ct_ref_analytic": 0.003145446292654411,
+        "ct_ref_wsa": 0.0031420662705313055,
+        "max_physical_coefficient_relative_difference": 1.9126476219620242e-16,
+        "name": "L20_rest",
+        "source_hash_match": true,
+        "strict_repaired_case_valid": true,
+        "strict_repaired_errors": []
+      },
+      {
+        "correct_anchor_rel_err_pct": 73692.48336517753,
+        "ct_ref_analytic": 0.003145446292654411,
+        "ct_ref_wsa": 0.0031420662705313055,
+        "max_physical_coefficient_relative_difference": 0.0,
+        "name": "L20_uniform",
+        "source_hash_match": true,
+        "strict_repaired_case_valid": true,
+        "strict_repaired_errors": []
+      }
+    ],
+    "max_physical_coefficient_relative_difference": 1.9126476219620242e-16,
+    "n_cases": 4,
+    "n_source_hash_matches": 4,
+    "n_strict_repaired_valid": 4
+  },
+  "legal_controls": {
+    "controls": [
+      {
+        "name": "fully_repaired_base",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      },
+      {
+        "name": "reordered_coefficient_keys",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      },
+      {
+        "name": "extra_top_level_metadata",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      },
+      {
+        "name": "extra_coefficient_metadata",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      },
+      {
+        "name": "explicit_dual_reference_fields",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      },
+      {
+        "name": "reordered_checks",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      },
+      {
+        "name": "extra_check_metadata",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      },
+      {
+        "name": "extra_raw_fx_metadata",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      },
+      {
+        "name": "extra_summary_metadata",
+        "x153_outcome": "false_accept",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x157_strict_accepted": true
+      }
+    ],
+    "n_controls": 9,
+    "n_x157_accepted": 9
+  },
+  "mutation_suite": {
+    "base_x153_outcome": "false_accept",
+    "mutations": [
+      {
+        "name": "ct_normalization_missing_dynamic_pressure",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "ct_normalization_ambiguous_may",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "ct_normalization_undefined_analytic",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "ct_ref_normalization_no_conversion",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "ct_ref_normalization_ambiguous_may",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "ct_ref_normalization_missing_conversion_semantics",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "reference_conversion_factor_plus_1pct",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "reference_conversion_factor relative error 0.01000000000000004 exceeds 9.9999999999999998e-13"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "summary_ct_over_cd_scaled_error_plus_1pct",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "summary.ct_over_cd_scaled_error does not match the canonical repaired value"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "summary_ct_over_cd_scaled_error_missing",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "missing summary.ct_over_cd_scaled_error",
+          "missing summary.ct_over_cd_scaled_error"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "summary_max_fx_summary_scaled_error_plus_1pct",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "summary.max_fx_summary_scaled_error does not match the canonical repaired value"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "grid_cell_count_coherent_wrong",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "checks[grid_cell_count].actual does not match the canonical repaired value",
+          "checks[grid_cell_count].expected does not match the canonical repaired value"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "fabricated_passing_check",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "summary.n_checks does not match the canonical repaired value",
+          "summary.n_pass does not match the canonical repaired value",
+          "unexpected non-canonical checks: fabricated_audit_check"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "ratio_check_detail_claims_wsa",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "checks[ct_over_cd_equals_area_ratio].detail does not match the canonical repaired value"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      },
+      {
+        "name": "summary_fx_last_scaled_error_plus_1pct",
+        "x153_errors": [],
+        "x153_exception": null,
+        "x153_outcome": "false_accept",
+        "x157_errors": [
+          "summary.fx_last_scaled_error does not match the canonical repaired value"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x157_strict_rejected": true
+      }
+    ],
+    "n_mutations": 14,
+    "n_x153_correct_rejection": 0,
+    "n_x153_false_accept": 14,
+    "n_x153_uncaught_crash": 0,
+    "n_x157_strict_rejected": 14
+  },
+  "overstated_claims": [
+    "X153's 24/24 rejection of the X152 mutation list does not establish strictness outside that list.",
+    "The X157 reference gate is an audit implementation and remains pending independent review; it is not proof of engineering usability.",
+    "No physical C_T accuracy, stationarity, or experimental-error claim is made by this static audit."
+  ],
+  "reference": {
+    "analytic_area_m2": 5.991554691192238,
+    "analytic_richardson_m2": 5.991554691192238,
+    "ct_ref_analytic": 0.003145446292654411,
+    "ct_ref_wsa": 0.0031420662705313055,
+    "frustum_coarse_m2": 5.991554674715083,
+    "frustum_fine_m2": 5.9915546870729495,
+    "length_m": 4.356,
+    "pi_dl_area_m2": 6.955763269708958,
+    "r_over_l": 0.058343057176196034,
+    "reference_conversion_factor": 1.0010757322831814,
+    "samples_coarse": 100001.0,
+    "samples_fine": 200001.0,
+    "wsa_m2": 5.998
+  },
+  "schema": "suboff-accuracy/x157-x153-strict-gate-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "stationarity_assessed": false
+  },
+  "source_files": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "docs/suboff_accuracy/X152_target_X150_evidence.json": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8",
+    "docs/suboff_accuracy/X153_x152_strict_gate_audit.json": "244eb7c7d58a0ca2398c7c77664ab6567a3291a461b030de6cc4ed80679a4b69",
+    "docs/suboff_accuracy/X153_x152_strict_gate_audit.md": "5f1ca7b447b79102bb64ce1a5233dc1b9a79df799847a0ebb9d14be707dc24f7",
+    "docs/suboff_accuracy/X157_prereg.json": "d3d7757511a29106efafb43157fb9106661fadfc62415206bae269c584395983",
+    "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+    "tools/suboff_accuracy/x153_audit_x152.py": "23915d7f7a57a93318162d520746800f33425c89ffc2ab6af7fb4fe32340a72b",
+    "tools/suboff_accuracy/x153_test_audit_x152.py": "8e4d1a4d4f98b6c4f75f194c147631d78436003b6fdd82e60365db230dd5ad36",
+    "tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py": "6a4349a9f5941138697c784227dfe58ab9511b2bc56f3ff382f76c77d838a7ad",
+    "tools/suboff_accuracy/x157_x153_strict_gate_audit.py": "e0d771c229d971619a3d454a7ed9ddb68dba6cbb32f7cd7e1e235f1ced9d1b18"
+  },
+  "summary": {
+    "max_physical_coefficient_relative_difference": 1.9126476219620242e-16,
+    "n_cases": 4,
+    "n_legal_controls": 9,
+    "n_mutations": 14,
+    "n_source_hash_matches": 4,
+    "n_strict_repaired_valid": 4,
+    "n_x153_correct_rejection": 0,
+    "n_x153_false_accept": 14,
+    "n_x153_uncaught_crash": 0,
+    "n_x157_legal_controls_accepted": 9,
+    "n_x157_strict_rejected": 14
+  },
+  "target": {
+    "artifact_sha256": {
+      "docs/suboff_accuracy/X153_prereg.json": "01fd0caa206d91c31cb395e1e207e1c1e2c61bd98374c52e7ccfc9a63d57a630",
+      "docs/suboff_accuracy/X153_x152_strict_gate_audit.json": "244eb7c7d58a0ca2398c7c77664ab6567a3291a461b030de6cc4ed80679a4b69",
+      "docs/suboff_accuracy/X153_x152_strict_gate_audit.md": "5f1ca7b447b79102bb64ce1a5233dc1b9a79df799847a0ebb9d14be707dc24f7",
+      "tools/suboff_accuracy/x153_audit_x152.py": "23915d7f7a57a93318162d520746800f33425c89ffc2ab6af7fb4fe32340a72b",
+      "tools/suboff_accuracy/x153_test_audit_x152.py": "8e4d1a4d4f98b6c4f75f194c147631d78436003b6fdd82e60365db230dd5ad36"
+    },
+    "commit": "122f49cde96c59560ee488a7d76d876379bf5c55",
+    "prereg_sha256": "d3d7757511a29106efafb43157fb9106661fadfc62415206bae269c584395983"
+  }
+}
