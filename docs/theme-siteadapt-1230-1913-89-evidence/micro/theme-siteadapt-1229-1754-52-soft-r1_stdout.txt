@@ -1,0 +1,7 @@
+FX step=1 fx=3.392641e+00 fy=-4.768372e-07 fz=3.814697e-06
+FX step=2 fx=2.626811e+00 fy=1.430511e-06 fz=-1.907349e-06
+FX step=3 fx=2.374017e+00 fy=-9.536743e-07 fz=0.000000e+00
+FX step=4 fx=2.091573e+00 fy=-1.907349e-06 fz=1.907349e-06
+FX step=5 fx=1.948522e+00 fy=-9.536743e-07 fz=3.814697e-06
+SRES {"tag": "theme-siteadapt-1229-1754-52-soft-r1", "L": 20.0, "grid": [42, 42, 120], "n_cells": 211680, "P": 1, "pin": "none", "stream": "slice", "init": "rest", "gemm_backend": "torch", "threads": [1], "cpus": [128], "thread_budget": {"requested": 1, "allowed_per_rank": 128, "effective": 1, "affinity_cpus": 128, "ranks": 1, "placement": "affinity", "total_allowed_cpus": 128}, "nzl": [42], "tau": 0.5036, "u_in": 0.06, "re": 1000.0, "eps": 0.5, "warm": 2, "steps": 5, "ms_per_step": 68.508, "ms_min": 67.184, "mlups": 3.09, "setup_s_max": 3.3, "bbox_cells": 13357, "finite": true, "torch": "2.7.1", "r_over_l": 0.058343056589365005, "fx_last": 1.948521614074707, "fx_mean_tail": 1.948521614074707, "fx_min_tail": 1.948521614074707, "fx_max_tail": 1.948521614074707, "wall_s": 4.0}
+SDONE

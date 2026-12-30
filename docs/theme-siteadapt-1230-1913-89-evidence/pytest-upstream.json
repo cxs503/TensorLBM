@@ -1,0 +1,8 @@
+{
+  "command": "/usr/bin/python3 -m pytest -q tests/test_theme-siteadapt-1229-1609-71-soft-hard.py tests/test_theme-siteadapt-1229-1754-52-soft-hard-audit.py",
+  "exit_code": 0,
+  "passed": 28,
+  "failed": 0,
+  "skipped": 0,
+  "duration_s": 40.54
+}

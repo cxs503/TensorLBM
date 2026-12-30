@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "name": "repeat 1 soft",
+      "passed": true
+    },
+    {
+      "name": "repeat 1 hard",
+      "passed": true
+    }
+  ],
+  "contract_script_sha256": "308fb3016b95a9a9b945ad28b7b4e1652522bfd16e690263a5fc24daec11a640",
+  "reasons": [],
+  "result_sha256": "2c4a106dd6fe7b3665e8851bc987980f2daca69e144dd85eb80a57686f3ab319",
+  "verdict": "PASS"
+}

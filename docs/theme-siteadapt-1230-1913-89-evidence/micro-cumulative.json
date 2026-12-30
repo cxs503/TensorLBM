@@ -1,0 +1,49 @@
+{
+  "contract_script_sha256": "308fb3016b95a9a9b945ad28b7b4e1652522bfd16e690263a5fc24daec11a640",
+  "ratio_mean": null,
+  "ratio_spread": 0.0,
+  "reasons": [
+    "upstream: voxel block coefficient outside the preregistered range",
+    "upstream: repeat 1 hard C_D is not finite and positive",
+    "upstream: no valid soft/hard C_D ratio"
+  ],
+  "result_sha256": "2c4a106dd6fe7b3665e8851bc987980f2daca69e144dd85eb80a57686f3ab319",
+  "run_identity": {
+    "checks": [
+      {
+        "name": "repeat 1 soft",
+        "passed": true
+      },
+      {
+        "name": "repeat 1 hard",
+        "passed": true
+      }
+    ],
+    "reasons": [],
+    "verdict": "PASS"
+  },
+  "schema": "tensorlbm-suboff-soft-hard-cumulative-contract/1",
+  "soft_over_hard_cd_ratios": [],
+  "upstream": {
+    "checks": [
+      {
+        "name": "repeat 1 soft",
+        "passed": true
+      },
+      {
+        "name": "repeat 1 hard",
+        "passed": false
+      }
+    ],
+    "ratio_mean": null,
+    "ratio_spread": 0.0,
+    "reasons": [
+      "voxel block coefficient outside the preregistered range",
+      "repeat 1 hard C_D is not finite and positive",
+      "no valid soft/hard C_D ratio"
+    ],
+    "soft_over_hard_cd_ratios": [],
+    "verdict": "FAIL"
+  },
+  "verdict": "FAIL"
+}
