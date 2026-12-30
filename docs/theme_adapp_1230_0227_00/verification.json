@@ -1,0 +1,101 @@
+{
+  "commands": [
+    {
+      "command": "/usr/bin/python3 -m pytest -q tests/test_theme_adapp_1230_0227_00_vjp_audit.py --disable-warnings --maxfail=1",
+      "name": "pytest_new",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "...................                                                      [100%]\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n19 passed, 1 warning in 3.72s\n"
+    },
+    {
+      "command": "/usr/bin/python3 -m pytest -q tests/test_mixed_ad.py tests/test_theme_adapp_1229_1651_08_mixed_vjp_overhead.py tests/test_theme_adapp_1229_2224_65_mixed_vjp_second_order.py tests/test_gemm_step.py --disable-warnings --maxfail=1",
+      "name": "pytest_related",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "........................................................................ [ 93%]\n.....                                                                    [100%]\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n77 passed, 1 warning in 6.40s\n"
+    },
+    {
+      "command": "/usr/bin/python3 tools/theme_adapp_1230_0227_00_vjp_audit.py --check --results docs/theme-adapp-1229-1651-08_mixed_vjp/results.json --smoke docs/theme-adapp-1229-1651-08_mixed_vjp/suboff_smoke.json --tests docs/theme-adapp-1229-1651-08_mixed_vjp/test_evidence.json",
+      "name": "check_archived",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"errors\": [],\n  \"max_relative_difference\": 2.0059200892692132e-16,\n  \"ok\": true,\n  \"raw_metric_samples\": 63,\n  \"recomputed\": {\n    \"gate\": {\n      \"legacy_over_optimized_total\": 1.0880267555965752,\n      \"observed_reduction\": 0.08090495490463323,\n      \"parity_pass\": true,\n      \"pass\": true,\n      \"performance_pass\": true\n    },\n    \"scopes\": {\n      \"legacy_mixed_fp32\": {\n        \"backward_us\": {\n          \"max\": 465.77288210392,\n          \"median\": 454.5418719450633,\n          \"min\": 447.3118931055069\n        },\n        \"forward_us\": {\n          \"max\": 251.50964905818304,\n          \"median\": 248.60329926013947,\n          \"min\": 241.95837477842966\n        },\n        \"total_us\": {\n          \"max\": 717.2825311621029,\n          \"median\": 702.4782672524452,\n          \"min\": 689.2702678839365\n        }\n      },\n      \"optimized_mixed_fp32\": {\n        \"backward_us\": {\n          \"max\": 405.37256747484207,\n          \"median\": 394.6915914614995,\n          \"min\": 387.8386865059535\n        },\n        \"forward_us\": {\n          \"max\": 261.54567052920663,\n          \"median\": 251.2033854921659,\n          \"min\": 247.95390665531156\n        },\n        \"total_us\": {\n          \"max\": 666.9182380040486,\n          \"median\": 645.6442947189013,\n          \"min\": 635.792593161265\n        }\n      },\n      \"torch_mm_fp64\": {\n        \"backward_us\": {\n          \"max\": 395.54716646671295,\n          \"median\": 381.42232596874237,\n          \"min\": 370.18069873253506\n        },\n        \"forward_us\": {\n          \"max\": 201.23595496018729,\n          \"median\": 191.83967262506485,\n          \"min\": 182.94281015793484\n        },\n        \"total_us\": {\n          \"max\": 596.7831214269003,\n          \"median\": 573.7789571285248,\n          \"min\": 553.1235088904699\n        }\n      }\n    }\n  },\n  \"summary_stats\": 27\n}\n"
+    },
+    {
+      "command": "/usr/bin/python3 tools/theme_adapp_1230_0227_00_vjp_audit.py --check --results docs/theme_adapp_1230_0227_00/fresh_results.json",
+      "name": "check_fresh",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\n  \"errors\": [],\n  \"max_relative_difference\": 2.0556380629651939e-16,\n  \"ok\": true,\n  \"raw_metric_samples\": 63,\n  \"recomputed\": {\n    \"gate\": {\n      \"legacy_over_optimized_total\": 1.1145433273831558,\n      \"observed_reduction\": 0.10277153392689797,\n      \"parity_pass\": true,\n      \"pass\": true,\n      \"performance_pass\": true\n    },\n    \"scopes\": {\n      \"legacy_mixed_fp32\": {\n        \"backward_us\": {\n          \"max\": 485.32665024201077,\n          \"median\": 412.5363677740097,\n          \"min\": 397.31153349081677\n        },\n        \"forward_us\": {\n          \"max\": 263.52816571791965,\n          \"median\": 215.07073690493903,\n          \"min\": 208.3499332269033\n        },\n        \"total_us\": {\n          \"max\": 748.8548159599304,\n          \"median\": 627.0717009902,\n          \"min\": 605.66146671772\n        }\n      },\n      \"optimized_mixed_fp32\": {\n        \"backward_us\": {\n          \"max\": 426.66225880384445,\n          \"median\": 343.62044682105386,\n          \"min\": 336.71778440475464\n        },\n        \"forward_us\": {\n          \"max\": 281.21268004179,\n          \"median\": 219.4228818019231,\n          \"min\": 216.33111933867139\n        },\n        \"total_us\": {\n          \"max\": 707.8749388456345,\n          \"median\": 562.6265803972881,\n          \"min\": 553.048903743426\n        }\n      },\n      \"torch_mm_fp64\": {\n        \"backward_us\": {\n          \"max\": 402.80673901240027,\n          \"median\": 343.9892654617628,\n          \"min\": 332.85956333080924\n        },\n        \"forward_us\": {\n          \"max\": 205.57678242524463,\n          \"median\": 166.8710559606552,\n          \"min\": 160.84705541531247\n        },\n        \"total_us\": {\n          \"max\": 608.383521437645,\n          \"median\": 510.860321422418,\n          \"min\": 493.7066187461217\n        }\n      }\n    }\n  },\n  \"summary_stats\": 27\n}\n"
+    }
+  ],
+  "schema_version": 1,
+  "site_gate": [
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/plan.md",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "tools/theme_adapp_1230_0227_00_vjp_audit.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "tests/test_theme_adapp_1230_0227_00_vjp_audit.py",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/fresh_results.json",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/fresh_results.table.md",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/results.json",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/report.md",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/pytest_new.txt",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/pytest_related.txt",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/check_archived.txt",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "output": "[]",
+      "path": "docs/theme_adapp_1230_0227_00/check_fresh.txt",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ]
+}
