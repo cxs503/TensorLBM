@@ -1,0 +1,63 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "future stationarity after extension",
+    "independent human review"
+  ],
+  "independence_limitations": [
+    "The same executor performed the review; no second model or human repeated it.",
+    "The X137 baseline is replayed, but the frozen X59 statistical gate is not reimplemented.",
+    "Candidate payloads are synthesized from the deterministic trusted payload; one-to-one real-builder equivalence is regression-tested.",
+    "No solver step, remote job, grid-convergence study, or experimental accuracy comparison was performed."
+  ],
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x165_test_x137_self_gate_audit.py",
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 42,
+    "skipped": 0
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x165-verification/v1",
+  "site_gate": {
+    "invocation": "site_gate.scan_strict(file_text)",
+    "results": {
+      "docs/suboff_accuracy/X165_prereg.json": [],
+      "docs/suboff_accuracy/X165_verification.json": [],
+      "docs/suboff_accuracy/X165_x137_self_gate_audit.json": [],
+      "docs/suboff_accuracy/X165_x137_self_gate_audit.md": [],
+      "tools/suboff_accuracy/x165_test_x137_self_gate_audit.py": [],
+      "tools/suboff_accuracy/x165_x137_self_gate_audit.py": []
+    }
+  },
+  "summary": {
+    "n_baseline_evidence_mutations": 14,
+    "n_baseline_fields_compared": 633,
+    "n_baseline_legal_controls": 8,
+    "n_baseline_numeric_probes": 10,
+    "n_baseline_runs_reconstructed": 28,
+    "n_baseline_strict_rejections": 32,
+    "n_legal_control_strict_accepts": 6,
+    "n_legal_control_target_accepts": 6,
+    "n_legal_controls": 6,
+    "n_new_mutations": 18,
+    "n_strict_rejections": 18,
+    "n_target_false_accepts": 12,
+    "n_target_rejections": 6,
+    "n_trusted_source_hashes": 6
+  },
+  "tool_check": {
+    "command": "python3 tools/suboff_accuracy/x165_x137_self_gate_audit.py --check",
+    "evidence_match": true,
+    "exit_code": 1,
+    "strict_gate_pass": true,
+    "target_gate_pass": false
+  }
+}
