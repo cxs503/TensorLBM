@@ -233,16 +233,18 @@ def _validate_population(f: torch.Tensor) -> None:
 def _validate_mask(mask: torch.Tensor, f: torch.Tensor) -> None:
     """Validate the hard-solid mask contract without breaking autograd.
 
-    A hard mask is geometry metadata, not a soft weight: it must be a boolean
-    tensor with exactly the three spatial shape entries of ``f`` on the same
-    device.  In particular, floating NaN/Inf values must not be allowed to
-    reach ``band_plan``, where a false ``solid > 0`` test can silently turn an
-    invalid mask into an empty (identity) geometry.
+    A hard mask is geometry metadata, not a soft weight: it must be a dense
+    strided boolean tensor with exactly the three spatial shape entries of ``f``
+    on the same device.  In particular, floating NaN/Inf values must not be
+    allowed to reach ``band_plan``, where a false ``solid > 0`` test can silently
+    turn an invalid mask into an empty (identity) geometry.
     """
     if not isinstance(mask, torch.Tensor):
         raise ValueError("mask must be a boolean torch.Tensor")
     if mask.dtype != torch.bool:
         raise ValueError("mask must have dtype torch.bool")
+    if mask.layout != torch.strided or mask.is_nested:
+        raise ValueError("mask must be a dense strided tensor")
     expected = tuple(f.shape[1:])
     if mask.ndim != 3 or tuple(mask.shape) != expected:
         raise ValueError(f"mask must have shape {expected}")

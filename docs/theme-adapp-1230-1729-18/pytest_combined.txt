@@ -1,0 +1,28 @@
+........................................................................ [ 45%]
+........................................................................ [ 91%]
+.............                                                            [100%]
+=============================== warnings summary ===============================
+tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:21
+  repo/tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:21: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at runtime/aten/src/ATen/Context.cpp:816.)
+    "sparse_coo": torch.sparse_coo_tensor(
+
+tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:24
+  repo/tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:24: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at runtime/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+    "sparse_csr": torch.sparse_csr_tensor(
+
+../../../.local/lib/python3.11/site-packages/torch/nested/__init__.py:254
+  python/site-packages/torch/nested/__init__.py:254: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at runtime/aten/src/ATen/NestedTensorImpl.cpp:177.)
+    return _nested.nested_tensor(
+
+tests/test_theme_adapp_1230_0850_71_roll_step.py::test_suboff_drag_and_geometry_gradients_are_bitwise
+  /usr/lib/python3.11/site-packages/pyparsing/core.py:26: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+
+tests/test_theme_adapp_1230_0850_71_roll_step.py::test_suboff_drag_and_geometry_gradients_are_bitwise
+  repo/src/tensorlbm/boundary/boundaries.py:783: DeprecationWarning: invalid escape sequence '\p'
+    """Zero-gradient (Neumann) outlet boundary condition (D2Q9).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+(triton absent): 22 files: test_backend_dispatch.py, test_backend_family_parity.py, test_capability_registry.py, test_checkpoint.py, test_codegen_pin.py, test_free_energy_soy_cupy_dropin.py, test_gpu_core_path.py, test_hardware_portability.py, test_hetero_equivalence.py, test_precision_policy.py, test_reporters.py, test_selective_halo_exchange.py, test_torch_fallback.py, test_triton_autograd_path.py, test_triton_backend_guards.py, test_triton_fused.py, test_triton_fused_asymmetric.py, test_triton_fused_diff.py, test_triton_kernel_smag_closure.py, test_triton_obstacle_wall_parity.py, test_triton_suboff_mass_reduce.py, test_voxel_accel.py
+157 passed, 5 warnings in 28.98s
