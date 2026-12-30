@@ -1,0 +1,166 @@
+{
+  "schema": "theme-siteadapt-1230-0126-67-sme-timing-contract/v1",
+  "kind": "benchmark_contract_probe",
+  "is_performance_measurement": false,
+  "summary": {
+    "failure_cases": 8,
+    "failure_rejected": 8,
+    "failure_false_accepts": 0,
+    "expected_messages": 8,
+    "legal_controls": 4,
+    "legal_passed": 4,
+    "status": "PASS"
+  },
+  "failures": [
+    {
+      "benchmark": "fp64",
+      "phase": "warmup",
+      "position": "first",
+      "fail_at_call": 1,
+      "warmup": 2,
+      "repeats": 2,
+      "raised": true,
+      "error": "route became unavailable during warmup",
+      "calls": 1,
+      "rejected": true,
+      "expected_message": true
+    },
+    {
+      "benchmark": "fp64",
+      "phase": "warmup",
+      "position": "later",
+      "fail_at_call": 2,
+      "warmup": 2,
+      "repeats": 2,
+      "raised": true,
+      "error": "route became unavailable during warmup",
+      "calls": 2,
+      "rejected": true,
+      "expected_message": true
+    },
+    {
+      "benchmark": "fp64",
+      "phase": "timing",
+      "position": "first",
+      "fail_at_call": 2,
+      "warmup": 1,
+      "repeats": 2,
+      "raised": true,
+      "error": "route became unavailable during timing",
+      "calls": 2,
+      "rejected": true,
+      "expected_message": true
+    },
+    {
+      "benchmark": "fp64",
+      "phase": "timing",
+      "position": "later",
+      "fail_at_call": 3,
+      "warmup": 1,
+      "repeats": 2,
+      "raised": true,
+      "error": "route became unavailable during timing",
+      "calls": 3,
+      "rejected": true,
+      "expected_message": true
+    },
+    {
+      "benchmark": "bf16",
+      "phase": "warmup",
+      "position": "first",
+      "fail_at_call": 1,
+      "warmup": 2,
+      "repeats": 2,
+      "raised": true,
+      "error": "route became unavailable during warmup",
+      "calls": 1,
+      "rejected": true,
+      "expected_message": true
+    },
+    {
+      "benchmark": "bf16",
+      "phase": "warmup",
+      "position": "later",
+      "fail_at_call": 2,
+      "warmup": 2,
+      "repeats": 2,
+      "raised": true,
+      "error": "route became unavailable during warmup",
+      "calls": 2,
+      "rejected": true,
+      "expected_message": true
+    },
+    {
+      "benchmark": "bf16",
+      "phase": "timing",
+      "position": "first",
+      "fail_at_call": 2,
+      "warmup": 1,
+      "repeats": 2,
+      "raised": true,
+      "error": "route became unavailable during timing",
+      "calls": 2,
+      "rejected": true,
+      "expected_message": true
+    },
+    {
+      "benchmark": "bf16",
+      "phase": "timing",
+      "position": "later",
+      "fail_at_call": 3,
+      "warmup": 1,
+      "repeats": 2,
+      "raised": true,
+      "error": "route became unavailable during timing",
+      "calls": 3,
+      "rejected": true,
+      "expected_message": true
+    }
+  ],
+  "legal_controls": [
+    {
+      "benchmark": "fp64",
+      "return_value": null,
+      "calls": 5,
+      "sample_count": 3,
+      "finite_positive": true,
+      "median_matches": true,
+      "min_matches": true,
+      "max_matches": true,
+      "passed": true
+    },
+    {
+      "benchmark": "fp64",
+      "return_value": true,
+      "calls": 5,
+      "sample_count": 3,
+      "finite_positive": true,
+      "median_matches": true,
+      "min_matches": true,
+      "max_matches": true,
+      "passed": true
+    },
+    {
+      "benchmark": "bf16",
+      "return_value": null,
+      "calls": 5,
+      "sample_count": 3,
+      "finite_positive": true,
+      "median_matches": true,
+      "min_matches": true,
+      "max_matches": true,
+      "passed": true
+    },
+    {
+      "benchmark": "bf16",
+      "return_value": true,
+      "calls": 5,
+      "sample_count": 3,
+      "finite_positive": true,
+      "median_matches": true,
+      "min_matches": true,
+      "max_matches": true,
+      "passed": true
+    }
+  ]
+}
