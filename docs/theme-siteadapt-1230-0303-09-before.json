@@ -1,0 +1,1259 @@
+{
+  "invalid": [
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "L_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "zero length divides the grid scale",
+      "tau_hex": "0x1.0000000000000p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "L_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative length yields negative grid sizes",
+      "tau_hex": "0x1.fc504816f0069p-2",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "cannot convert float NaN to integer",
+      "name": "L_nan",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite length",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "cannot convert float infinity to integer",
+      "name": "L_inf",
+      "outcome": "raised",
+      "raise_type": "OverflowError",
+      "rationale": "non-finite length",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "L_string",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "wrong type reaches float()/round()",
+      "tau_hex": "0x1.01d7dbf487fccp-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "L_bool",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "bool passes as an int without a type check",
+      "tau_hex": "0x1.001797cc39ffdp-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "float() argument must be a string or a real number, not 'complex'",
+      "name": "L_complex",
+      "outcome": "raised",
+      "raise_type": "TypeError",
+      "rationale": "complex is not a real scalar",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "L_subcell",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "positive but rounds to a zero-cell axis",
+      "tau_hex": "0x1.00025bfad2999p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "float division by zero",
+      "name": "re_zero",
+      "outcome": "raised",
+      "raise_type": "ZeroDivisionError",
+      "rationale": "division by zero in tau",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "re_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative viscosity tau < 0.5",
+      "tau_hex": "0x1.ff43419e30015p-2",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "re_nan",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-finite tau",
+      "tau_hex": "nan",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "re_inf",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "tau collapses to 0.5",
+      "tau_hex": "0x1.0000000000000p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "u_in_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "degenerate zero-speed flow",
+      "tau_hex": "0x1.0000000000000p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "u_in_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "reversed inflow and tau < 0.5",
+      "tau_hex": "0x1.ff43419e30015p-2",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "u_in_nan",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-finite inflow",
+      "tau_hex": "nan",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "u_in_inf",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-finite inflow",
+      "tau_hex": "inf",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "eps_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "zero soft bandwidth divides the SDF ratio",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "eps_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative bandwidth inverts the hull mask",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "eps_nan",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-finite soft weight",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "eps_inf",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "weight collapses to the constant 0.5",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "rho0_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "zero equilibrium density",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "rho0_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative equilibrium density",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "rho0_nan",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-finite density",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "steps_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "silent success with zero force rows",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "steps_float",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-integral step count reaches range()",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "steps_bool",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "bool step count accepted as 1",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "warm_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative warm-up silently skipped",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "warm_float",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-integral warm-up",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "log_every_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "deferred ZeroDivisionError in the worker",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "log_every_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative sampling period",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "P_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "no slabs allocated",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "P_bool",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "bool slab count",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "P_above_nz",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "more slabs than z-planes",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "init_wrong_case",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "typo silently degrades to uniform",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "init_unknown",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "unknown mode silently degrades to uniform",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "init_int",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "wrong type for an enum field",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "stream_unknown",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "unknown stream mode fails only in the worker",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "pin_unknown",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "unknown pin silently disables placement",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "threads_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "deferred torch.set_num_threads failure",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "threads_bool",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "bool thread count",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "mults_list",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-dict geometry multipliers",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "mults_string",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-dict geometry multipliers",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "tag_int",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-string tag in the result record",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "cpu",
+      "message": "",
+      "name": "fx_file_path",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-string output path",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "L_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative length in the distributed config",
+      "tau_hex": "0x1.fc504816f0069p-2",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "eps_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "inverted hull mask in the distributed config",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "float division by zero",
+      "name": "re_zero",
+      "outcome": "raised",
+      "raise_type": "ZeroDivisionError",
+      "rationale": "division by zero in the distributed tau",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "u_in_nan",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-finite inflow in the distributed config",
+      "tau_hex": "nan",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "rho0_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative density in the distributed config",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "warm_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative warm-up in the distributed config",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "log_every_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "zero log period in the distributed config",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "init_unknown",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "unknown init in the distributed config",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "pin_unknown",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "unknown pin in the distributed config",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "stream_unknown",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "unknown stream in the distributed config",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "threads_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative thread count",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "mults_tuple",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-dict multipliers",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "n_nodes_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "zero nodes",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "n_nodes_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative nodes",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "p_local_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "zero workers per node",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "p_local_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative workers per node",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "node_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative node index",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "node_out_of_range",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "node index >= n_nodes",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "nstrip_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "zero communication strips",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "nstrip_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative communication strips",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "halo_groups_zero",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "zero halo groups",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "mode_unknown",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "unknown distributed mode",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "overlap_string",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-bool overlap flag",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "local_rank_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative local rank",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "local_rank_out_of_range",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "local rank >= p_local",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "master_port_negative",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "negative port",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "master_port_too_large",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "port above 65535",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "balance_file_int",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-string balance file path",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "master_addr_int",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "non-string master address",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    },
+    {
+      "arm": "dist",
+      "message": "",
+      "name": "P_above_nz",
+      "outcome": "accepted",
+      "raise_type": null,
+      "rationale": "more slabs than z-planes",
+      "tau_hex": "0x1.005e5f30e7ff6p-1",
+      "value_error": false
+    }
+  ],
+  "mutations": {
+    "rows": [
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "L=0.0",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "re=0.0",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "re=-1000.0",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "u_in=-0.06",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "eps=-0.5",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "rho0=-1.0",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "steps=-1",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "warm=-1",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "log_every=0",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "P must be in 1..nz",
+        "name": "P=0",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "init='typo'",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "stream='copy'",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "pin='core'",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "threads=-1",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "mults=[]",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "cpu",
+        "message": "max_wall must be a finite non-negative real scalar",
+        "name": "max_wall=nan",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "max_wall must be a finite non-negative real scalar",
+        "name": "max_wall=-1.0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "max_wall must be a finite non-negative real scalar",
+        "name": "max_wall=True",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "side effect before config validation",
+        "name": "tag=5",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "dist",
+        "message": "process group init before config validation",
+        "name": "dist.L=-20.0",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "dist",
+        "message": "process group init before config validation",
+        "name": "dist.eps=-0.5",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "dist",
+        "message": "process group init before config validation",
+        "name": "dist.steps=-1",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "dist",
+        "message": "process group init before config validation",
+        "name": "dist.init='typo'",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "dist",
+        "message": "process group init before config validation",
+        "name": "dist.n_nodes=0",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "dist",
+        "message": "process group init before config validation",
+        "name": "dist.mode='full'",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "dist",
+        "message": "process group init before config validation",
+        "name": "dist.max_wall=nan",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      },
+      {
+        "arm": "dist",
+        "message": "process group init before config validation",
+        "name": "dist.max_wall=True",
+        "outcome": "raised",
+        "raise_type": "AssertionError",
+        "value_error": false
+      }
+    ]
+  },
+  "schema": "tensorlbm.siteadapt.config-contract/1",
+  "smoke": {
+    "rest": {
+      "L": 4.0,
+      "finite": true,
+      "fx_last": "0x1.db84040000000p-1",
+      "fx_mean_tail": "0x1.db84040000000p-1",
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "has_error": false,
+      "steps": 2,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    },
+    "uniform": {
+      "L": 4.0,
+      "finite": true,
+      "fx_last": "0x1.0aab8c0000000p+0",
+      "fx_mean_tail": "0x1.0aab8c0000000p+0",
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "has_error": false,
+      "steps": 2,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    }
+  },
+  "summary": {
+    "invalid_accepted": 69,
+    "invalid_raised_other": 4,
+    "invalid_rejected_value_error": 1,
+    "invalid_total": 74,
+    "mutation_accepted": 0,
+    "mutation_rejected_value_error": 3,
+    "mutation_total": 27,
+    "smoke_ok": true,
+    "valid_ok": true,
+    "verdict_pass": false
+  },
+  "valid": {
+    "cpu": [
+      {
+        "fingerprint": {
+          "P": 1,
+          "class": "SuboffFastConfig",
+          "grid": {
+            "L_hex": "0x1.0000000000000p+2",
+            "cx_hex": "0x1.0000000000000p+3",
+            "cy_hex": "0x1.0000000000000p+2",
+            "cz_hex": "0x1.0000000000000p+2",
+            "nx": 24,
+            "ny": 8,
+            "nz": 8
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            8,
+            8,
+            24
+          ],
+          "tau_hex": "0x1.005e5f30e7ff6p-1"
+        },
+        "index": 0
+      },
+      {
+        "fingerprint": {
+          "P": 2,
+          "class": "SuboffFastConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 1
+      },
+      {
+        "fingerprint": {
+          "P": 8,
+          "class": "SuboffFastConfig",
+          "grid": {
+            "L_hex": "0x1.e000000000000p+5",
+            "cx_hex": "0x1.e000000000000p+6",
+            "cy_hex": "0x1.f800000000000p+5",
+            "cz_hex": "0x1.f800000000000p+5",
+            "nx": 360,
+            "ny": 126,
+            "nz": 126
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            126,
+            126,
+            360
+          ],
+          "tau_hex": "0x1.058793dd97f63p-1"
+        },
+        "index": 2
+      },
+      {
+        "fingerprint": {
+          "P": 1,
+          "class": "SuboffFastConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x1.e000000000000p+4",
+          "mults": [
+            [
+              "r_over_l",
+              "0x1.a92a305532618p-5"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 3
+      }
+    ],
+    "dist": [
+      {
+        "fingerprint": {
+          "P": 2,
+          "class": "SuboffFastDistConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 0
+      },
+      {
+        "fingerprint": {
+          "P": 4,
+          "class": "SuboffFastDistConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 1
+      },
+      {
+        "fingerprint": {
+          "P": 2,
+          "class": "SuboffFastDistConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 2
+      }
+    ]
+  }
+}
