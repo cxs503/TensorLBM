@@ -1,0 +1,23 @@
+{
+  "combined_suite": {
+    "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_siteadapt_1230_0742_24_policy_matrix_audit.py tests/test_theme_siteadapt_1229_2301_90_gitignore_audit.py tests/test_theme_siteadapt_1229_1922_24_repo_hygiene_audit.py",
+    "exit_code": 0,
+    "summary": {
+      "failed": 0,
+      "passed": 92,
+      "skipped": 0
+    },
+    "wall_seconds": 7.078
+  },
+  "new_suite": {
+    "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_siteadapt_1230_0742_24_policy_matrix_audit.py",
+    "exit_code": 0,
+    "summary": {
+      "failed": 0,
+      "passed": 31,
+      "skipped": 0
+    },
+    "wall_seconds": 2.368
+  },
+  "output_file": "docs/theme-siteadapt-1230-0742-24_policy_matrix_pytest.txt"
+}
