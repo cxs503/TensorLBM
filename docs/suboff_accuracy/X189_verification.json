@@ -1,0 +1,65 @@
+{
+  "commands": [
+    {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x189_test_x185_adversarial_audit.py",
+      "failed": 0,
+      "name": "x189_pytest",
+      "passed": 36,
+      "rc": 0,
+      "skipped": 0,
+      "stdout_tail": "36 passed, 1 warning in 0.63s",
+      "wall_s": 1.1735822930932045
+    },
+    {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x185_test_x180_adversarial_audit.py",
+      "failed": 0,
+      "name": "x185_regression_pytest",
+      "passed": 56,
+      "rc": 0,
+      "skipped": 0,
+      "stdout_tail": "56 passed, 1 warning in 0.59s",
+      "wall_s": 1.1351517401635647
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x189_x185_adversarial_audit.py --check",
+      "failed": 0,
+      "name": "x189_check",
+      "passed": 0,
+      "rc": 0,
+      "skipped": 0,
+      "stdout_tail": "X189 --check PASS",
+      "wall_s": 0.22418873012065887
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x189_x185_adversarial_audit.py --selftest",
+      "failed": 0,
+      "name": "x189_selftest",
+      "passed": 0,
+      "rc": 0,
+      "skipped": 0,
+      "stdout_tail": "X189 SELFTEST PASS",
+      "wall_s": 0.2189890295267105
+    }
+  ],
+  "invariants": {
+    "all_commands_rc_zero": true,
+    "all_site_gate_empty": true,
+    "x185_56_passed": true,
+    "x189_36_passed": true
+  },
+  "physical_C_T_accuracy_evaluated": false,
+  "remote_jobs": [],
+  "schema": "suboff-x189-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X189_prereg.json": [],
+    "docs/suboff_accuracy/X189_verification.json": [],
+    "docs/suboff_accuracy/X189_x185_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X189_x185_adversarial_audit.md": [],
+    "tools/suboff_accuracy/x189_test_x185_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x189_x185_adversarial_audit.py": []
+  },
+  "solver_steps": 0,
+  "status": "implementation complete, pending independent verification",
+  "tool": "X189",
+  "wall_s": 3.397278059273958
+}
