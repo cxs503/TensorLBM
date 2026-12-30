@@ -1,0 +1,10 @@
+{
+  "task_key": "theme-siteadapt-1230-0824-47",
+  "verdict": "PASS",
+  "mutation_count": 16,
+  "legacy_false_accept_count": 16,
+  "strict_reject_count": 16,
+  "control_count": 4,
+  "strict_control_accept_count": 4,
+  "unexpected": []
+}

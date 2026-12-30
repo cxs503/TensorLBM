@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "path": "tools/theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py",
+      "findings": []
+    },
+    {
+      "path": "tests/test_theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-0824-47/README.md",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-0824-47/case.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-0824-47/commands.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-0824-47/pytest.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-0824-47/pytest_related.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-0824-47/results.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-0824-47/site_gate.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-0824-47/verdict.json",
+      "findings": []
+    }
+  ],
+  "all_clear": true
+}

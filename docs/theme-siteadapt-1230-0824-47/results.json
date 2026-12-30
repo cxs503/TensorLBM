@@ -1,0 +1,317 @@
+{
+  "schema_version": "tensorlbm.siteadapt.t08.strict_evidence.v1",
+  "task_key": "theme-siteadapt-1230-0824-47",
+  "tool": "theme-siteadapt-1230-0824-47_t08_strict_evidence_gate",
+  "tool_version": "1.0.0",
+  "archive": {
+    "path": "docs/evidence/theme_siteadapt_t08/micro.json",
+    "sha256": "594243b5f9d3b03500c4cfc1c4e8a69549ecf50eed8aef381e56a4d6c1d5fcfe",
+    "bytes": 15652
+  },
+  "legacy_gate": {
+    "path": "tools/theme_siteadapt_1229_1902_15_t08_regression_gate.py",
+    "sha256": "cb5caa610106f81a8b50261996d92e84b35ab342b1c6d976c81cea92c5b5b9dd"
+  },
+  "strict_gate": {
+    "path": "tools/theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py",
+    "sha256": "043c355c23a7fb33fc4561944b4cd85715e0f37fc602ea239fcf9e58af2f60d8"
+  },
+  "predeclared": {
+    "mutation_count": 16,
+    "control_count": 4,
+    "required_legacy_false_accepts": 16,
+    "required_strict_rejects": 16,
+    "required_strict_control_accepts": 4
+  },
+  "clean_self": {
+    "legacy": {
+      "status": "ACCEPT",
+      "gate_status": "PASS"
+    },
+    "strict": {
+      "status": "ACCEPT",
+      "gate_status": "PASS"
+    }
+  },
+  "mutations": [
+    {
+      "id": "dup_top_schema_version",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'schema_version'"
+        ]
+      }
+    },
+    {
+      "id": "dup_top_kind",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'kind'"
+        ]
+      }
+    },
+    {
+      "id": "dup_top_summary",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'summary'"
+        ]
+      }
+    },
+    {
+      "id": "dup_top_config",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'config'"
+        ]
+      }
+    },
+    {
+      "id": "dup_top_rows",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'rows'"
+        ]
+      }
+    },
+    {
+      "id": "dup_top_control_table",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'control_table'"
+        ]
+      }
+    },
+    {
+      "id": "dup_nested_summary_row_count",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'row_count'"
+        ]
+      }
+    },
+    {
+      "id": "dup_nested_config_threads",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'threads'"
+        ]
+      }
+    },
+    {
+      "id": "dup_nested_row_available",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'available'"
+        ]
+      }
+    },
+    {
+      "id": "dup_nested_control_available",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'available'"
+        ]
+      }
+    },
+    {
+      "id": "dup_nested_control_ratio",
+      "class": "duplicate_key",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "duplicate JSON key: 'latency_ratio_vs_control'"
+        ]
+      }
+    },
+    {
+      "id": "summary_row_count_float",
+      "class": "type_coercion",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "summary.row_count must be an exact JSON integer"
+        ]
+      }
+    },
+    {
+      "id": "summary_available_count_float",
+      "class": "type_coercion",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "summary.available_count must be an exact JSON integer"
+        ]
+      }
+    },
+    {
+      "id": "summary_unavailable_count_float",
+      "class": "type_coercion",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "summary.unavailable_count must be an exact JSON integer"
+        ]
+      }
+    },
+    {
+      "id": "control_shape_float",
+      "class": "type_coercion",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "control_table[0].shape must contain three exact JSON integers"
+        ]
+      }
+    },
+    {
+      "id": "control_available_int",
+      "class": "type_coercion",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "REJECT",
+        "problems": [
+          "control_table[0].available must be a JSON boolean"
+        ]
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "clean_archive",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      }
+    },
+    {
+      "id": "indented_json",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      }
+    },
+    {
+      "id": "reordered_keys",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      }
+    },
+    {
+      "id": "integral_ratio_numbers",
+      "legacy": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      },
+      "strict": {
+        "status": "ACCEPT",
+        "gate_status": "PASS"
+      }
+    }
+  ],
+  "summary": {
+    "mutation_count": 16,
+    "legacy_false_accept_count": 16,
+    "strict_reject_count": 16,
+    "control_count": 4,
+    "strict_control_accept_count": 4,
+    "unexpected": []
+  },
+  "verdict": "PASS"
+}

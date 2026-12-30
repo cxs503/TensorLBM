@@ -1,0 +1,36 @@
+{
+  "task_key": "theme-siteadapt-1230-0824-47",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: SUBOFF production fast-path throughput evidence integrity",
+  "decision": "Whether ambiguous or type-coerced T08 JSON may enter cross-run regression decisions",
+  "alternatives": [
+    "legacy T08 loader and validator",
+    "strict raw-JSON wrapper plus legacy numerical evaluator"
+  ],
+  "hypothesis": "The legacy path false-accepts duplicate keys and selected type coercions; the strict path rejects all predeclared invalid mutations while accepting legal serialization controls.",
+  "metrics": [
+    "legacy_false_accept_count",
+    "strict_reject_count",
+    "strict_control_accept_count",
+    "unexpected_count"
+  ],
+  "baseline": "docs/evidence/theme_siteadapt_t08/micro.json",
+  "predeclared": {
+    "mutation_count": 16,
+    "control_count": 4,
+    "required_legacy_false_accepts": 16,
+    "required_strict_rejects": 16,
+    "required_strict_control_accepts": 4
+  },
+  "stopping_rule": "PASS only if all 16 mutations are legacy false accepts and strict rejections, all 4 controls are strict acceptances, and unexpected is empty.",
+  "analysis": "Exact counts from raw replay; no threshold tuning after results.",
+  "environment": {
+    "runtime": "local CPU",
+    "remote_jobs": 0,
+    "torch_import_required": false
+  },
+  "limitations": [
+    "Evidence-specific mutation formatting",
+    "Independent review pending"
+  ]
+}
