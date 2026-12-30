@@ -1,0 +1,30 @@
+{
+  "lane": "X251",
+  "kind": "audit",
+  "target": "X244 validate_strict/_call_gate result-type contract",
+  "hypothesis": "X244 对 X240/X154 返回结果未执行严格类型合同：ok 为字符串/映射时被 bool() 真值化，n_independent_checks 为不可整型值时 X244 崩溃，errors 为 None/整数时崩溃，errors 为字符串时产生误拒；X251 严格代理将拒绝全部 14/14 变异并接受 4/4 合法控件。",
+  "predicted_sign": "X244 false-accept 7/14, crash 4/14, false-reject 1/14, correct-reject 2/14; X251 strict reject 14/14 and accept 4/4 controls.",
+  "predicted_magnitude": {
+    "n_mutations": 14,
+    "x244_false_accept": 7,
+    "x244_crash": 4,
+    "x244_false_reject": 1,
+    "x244_correct_reject": 2,
+    "x251_strict_reject": 14,
+    "legal_controls": 4
+  },
+  "distinguishing_experiment": "在真实 X244 归档快照上注入仅改变门返回类型的 X240/X154 代理，分别调用 X244.validate_strict 与 X251.strict_validate；合法控件使用真实 X240/X154 模块。严格代理同时校验结果必须为 dict、ok 必须为 bool、errors 必须为 str 列表、n_independent_checks 必须为非负 int 且非 bool。",
+  "falsification_condition": "若 X244 假接受/崩溃/误拒/正确拒绝计数不等于 7/4/1/2，或 X251 未拒绝 14/14，或合法控件少于 4/4，则预测证伪并按实际结果报告。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x251_x244_result_contract_audit.py --write",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x251_test_x244_result_contract_audit.py",
+    "python3 tools/suboff_accuracy/x251_x244_result_contract_audit.py --check"
+  ],
+  "created_at": "2026-12-30T20:34:58.982765+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T20:35:14.107035+00:00",
+      "update": "运行前分类澄清：M09 的 errors=\"warning\" 本身违反 str-list 合同，X244 的拒绝属于正确 fail-closed，不计误拒；预声明计数澄清为 X244 假接受 7、崩溃 4、误拒 0、正确拒绝 3。核心假设与 14/14 严格拒绝、4/4 合法控件不变。"
+    }
+  ]
+}

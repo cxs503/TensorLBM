@@ -1,0 +1,58 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "filesystem TOCTOU stress",
+    "independent human review"
+  ],
+  "independence_limitations": [
+    "The same executor performed the audit; no second model or human repeated it.",
+    "The audit exercises the Python result contract, not filesystem races or solver physics.",
+    "The real archive snapshot is read in place; no production file is modified."
+  ],
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x251_test_x244_result_contract_audit.py",
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 48,
+    "skipped": 0
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x251-verification/v1",
+  "site_gate": {
+    "invocation": "site_gate.scan_strict(file_text)",
+    "results": {
+      "docs/suboff_accuracy/X251_prereg.json": [],
+      "docs/suboff_accuracy/X251_verification.json": [],
+      "docs/suboff_accuracy/X251_x244_result_contract_audit.json": [],
+      "docs/suboff_accuracy/X251_x244_result_contract_audit.md": [],
+      "tools/suboff_accuracy/x251_test_x244_result_contract_audit.py": [],
+      "tools/suboff_accuracy/x251_x244_result_contract_audit.py": []
+    }
+  },
+  "summary": {
+    "n_legal_controls": 4,
+    "n_legal_strict_accept": 4,
+    "n_legal_target_accept": 4,
+    "n_mutations": 14,
+    "n_strict_reject": 14,
+    "n_target_correct_reject": 2,
+    "n_target_crash": 4,
+    "n_target_false_accept": 8,
+    "n_target_false_reject": 0,
+    "n_target_prediction_mismatch": 1
+  },
+  "tool_check": {
+    "command": "python3 tools/suboff_accuracy/x251_x244_result_contract_audit.py --check",
+    "evidence_match": true,
+    "exit_code": 0,
+    "strict_gate_pass": true,
+    "target_gate_pass": false
+  }
+}
