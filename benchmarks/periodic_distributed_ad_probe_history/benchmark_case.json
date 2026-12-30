@@ -1,0 +1,25 @@
+{
+  "scope": "Historical two-rank, FP64 periodic D3Q19 sharded AD replay and recorded seam-gradient checks.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/theme_adapp_1230_0009_37_periodic_distributed.py",
+    "tests/test_theme_adapp_1230_0009_37_periodic_distributed.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/theme_adapp_1230_0009_37_periodic_distributed.md",
+    "docs/architecture/migrations/cylinder-v4-concurrent-evidence-2026-12-30.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme_adapp_1230_0009_37/periodic_ad_probe.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1230_0009_37/checks.json",
+    "docs/evidence/theme_adapp_1230_0009_37/probe_stdout.txt",
+    "docs/evidence/theme_adapp_1230_0009_37/probe_stderr.txt",
+    "docs/evidence/theme_adapp_1230_0009_37/pytest.txt"
+  ]
+}

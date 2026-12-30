@@ -5,17 +5,24 @@
   },
   "source": [
     "tools/theme_siteadapt_1229_2112_09_node_selection_audit.py",
-    "tests/test_theme_siteadapt_1229_2112_09_node_selection.py"
+    "tests/test_theme_siteadapt_1229_2112_09_node_selection.py",
+    "tools/siteadapt_node_class.py",
+    "tools/theme-siteadapt-1229-2316-99_node_class_type_audit.py",
+    "tests/test_theme_siteadapt_1229_2316_99_node_class_type.py"
   ],
   "config": [],
   "documentation": [
     "docs/theme_siteadapt_1229_2112_09_node_selection.md",
     "docs/evidence/theme-siteadapt-1229-2112-09/node_selection_audit.md",
-    "docs/architecture/migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json"
+    "docs/architecture/migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json",
+    "docs/architecture/migrations/cylinder-v4-concurrent-evidence-2026-12-30.json",
+    "docs/evidence/siteadapt/theme-siteadapt-1229-2316-99_node_class_type_audit.md"
   ],
   "reference_files": [],
   "results": [
-    "docs/evidence/theme-siteadapt-1229-2112-09/node_selection_audit.json"
+    "docs/evidence/theme-siteadapt-1229-2112-09/node_selection_audit.json",
+    "docs/evidence/siteadapt/theme-siteadapt-1229-2316-99_node_class_type_before.json",
+    "docs/evidence/siteadapt/theme-siteadapt-1229-2316-99_node_class_type_after.json"
   ],
   "evidence": [
     "docs/evidence/theme-siteadapt-1229-2112-09/audit_rc.txt",
