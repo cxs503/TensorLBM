@@ -1,0 +1,42 @@
+{
+  "schema": "tensorlbm.rank-svd-output-contract.commands/1",
+  "task_key": "theme-siteadapt-1230-1837-62",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 benchmarks/theme_siteadapt_1230_1837_62_svd_output_contract.py --output docs/theme-siteadapt-1230-1837-62/before.json",
+      "exit_code": 1,
+      "meaning": "expected pre-change reproduction: 2/2 malformed arms failed"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 benchmarks/theme_siteadapt_1230_1837_62_svd_output_contract.py --output docs/theme-siteadapt-1230-1837-62/after.json",
+      "exit_code": 0,
+      "meaning": "post-change six-case contract run"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -O benchmarks/theme_siteadapt_1230_1837_62_svd_output_contract.py --output docs/theme-siteadapt-1230-1837-62/after_optimized.json",
+      "exit_code": 0,
+      "meaning": "optimized-Python run; byte-identical to after.json"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q --cache-clear tests/test_theme_siteadapt_1230_1837_62_svd_output_contract.py",
+      "exit_code": 0,
+      "meaning": "23 passed, 1 warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q --cache-clear tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py tests/test_theme_siteadapt_1230_1116_37_rank_scale.py tests/test_theme_siteadapt_1229_1902_10_rank_fallback.py tests/test_theme_siteadapt_1230_1432_24_t06_linalg_19x19.py tests/test_solver3d.py",
+      "exit_code": 0,
+      "meaning": "151 passed, 1 warning"
+    },
+    {
+      "command": "python3 -m py_compile src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py benchmarks/theme_siteadapt_1230_1837_62_svd_output_contract.py tests/test_theme_siteadapt_1230_1837_62_svd_output_contract.py",
+      "exit_code": 0,
+      "meaning": "syntax compilation"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "meaning": "whitespace and patch hygiene"
+    }
+  ],
+  "remote_jobs": 0
+}

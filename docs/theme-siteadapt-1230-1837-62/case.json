@@ -1,0 +1,32 @@
+{
+  "schema": "tensorlbm.rank-svd-output-contract.case/1",
+  "task_key": "theme-siteadapt-1230-1837-62",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: SUBOFF production fast-path no-LAPACK wheel rank-assertion reliability",
+  "decision": "Reject malformed LAPACK singular-value outputs and use the pure-torch fallback.",
+  "hypothesis": "The pre-change helper accepts float32 and unsorted SVD outputs and misranks both predeclared cases; contract validation removes both false accepts without changing valid float64 behavior.",
+  "metrics": [
+    "exact rank agreement with independent normalized NumPy SVD",
+    "fallback invocation count for malformed and valid backend arms",
+    "valid float64 fast-path call count"
+  ],
+  "baseline": "docs/theme-siteadapt-1230-1837-62/before.json",
+  "control": "four valid float64 backend arms in the same six-case run",
+  "thresholds": {
+    "rank": "exact integer equality",
+    "malformed_fallback_calls": 1,
+    "valid_fallback_calls": 0,
+    "valid_svd_calls": 1
+  },
+  "stopping_rule": "Stop after the two predeclared malformed classes and four valid controls are reproduced; no threshold tuning after observing results.",
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "torch": "2.7.1",
+    "device": "cpu",
+    "instruction_set_family": "loongarch64",
+    "threads": 1
+  },
+  "reference_qualification": "Independent algebraic float64 NumPy SVD on a max-normalized matrix; not experimental data and not a physical validation reference.",
+  "remote_jobs": 0
+}

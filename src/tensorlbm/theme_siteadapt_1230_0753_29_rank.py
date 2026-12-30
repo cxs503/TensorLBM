@@ -80,6 +80,21 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
     return torch.sort(values, descending=True).values[: min(rows, columns)]
 
 
+def _valid_singular_values(values: object, shape: tuple[int, int]) -> bool:
+    """Return whether a backend result satisfies the float64 SVD contract."""
+    if not isinstance(values, torch.Tensor):
+        return False
+    if values.dtype != torch.float64 or values.ndim != 1:
+        return False
+    if values.numel() != min(shape):
+        return False
+    if not bool(torch.all(torch.isfinite(values))):
+        return False
+    if bool(torch.any(values < 0.0)):
+        return False
+    return values.numel() < 2 or bool(torch.all(values[:-1] >= values[1:]))
+
+
 def _rank_threshold_f64(
     values: torch.Tensor,
     shape: tuple[int, int],
@@ -109,6 +124,8 @@ def rank_f64_robust(matrix: np.ndarray, tol: float | None = None) -> int:
     is an absolute minimum cutoff.  In both cases one additional roundoff band
     is added, so values at the numerical boundary are conservatively treated as
     unresolved.  LAPACK and pure-torch singular-value paths share this policy.
+    A LAPACK result must be finite, nonnegative, float64, and descending;
+    malformed output is rejected in favor of the pure-torch fallback.
     """
     matrix = _as_f64_matrix(matrix, square=False)
     tol = _coerce_tolerance(tol, allow_none=True, positive=False)
@@ -134,15 +151,12 @@ def rank_f64_robust(matrix: np.ndarray, tol: float | None = None) -> int:
 
     try:
         values = torch.linalg.svdvals(torch.tensor(work, dtype=torch.float64))
-        if (
-            values.ndim != 1
-            or values.numel() != min(matrix.shape)
-            or not bool(torch.all(torch.isfinite(values)))
-            or bool(torch.any(values < 0.0))
-        ):
+        if not _valid_singular_values(values, matrix.shape):
             raise ValueError("invalid singular values from LAPACK")
     except Exception:  # pragma: no cover - depends on the installed wheel
         values = _singular_values_f64_pure_torch(work)
+        if not _valid_singular_values(values, matrix.shape):
+            raise RuntimeError("pure-torch fallback returned invalid singular values")
 
     threshold = _rank_threshold_f64(
         values, matrix.shape, tol, value_scale=value_scale
