@@ -1,0 +1,67 @@
+{
+  "closure": {
+    "K": 2,
+    "expected_probe_counts": [
+      0,
+      0,
+      2
+    ],
+    "observed_probe_counts": [
+      2,
+      2,
+      2
+    ],
+    "probe_start": 4,
+    "steps": 6
+  },
+  "implementation_path": "examples/theme-adapp-1229-1538-45_ckpt_segment.py",
+  "implementation_sha256": "f2146ce4ff081f4eede86375fbb3e3bc56a664ad0e5a736033a6af5244e39449",
+  "mutation_audit": {
+    "old_false_accepts": 6,
+    "old_rtol": 1e-06,
+    "reference": "plain-autograd K=0 initial-state gradient",
+    "rows": [
+      {
+        "mutation": "global-sign",
+        "norm_relative_error": 0.0,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "cyclic-shift",
+        "norm_relative_error": 1.4027076355060764e-16,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "adjacent-swap",
+        "norm_relative_error": 1.4027076355060764e-16,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "quarter-turn",
+        "norm_relative_error": 0.0,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "reverse",
+        "norm_relative_error": 1.4027076355060764e-16,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      },
+      {
+        "mutation": "householder",
+        "norm_relative_error": 0.0,
+        "old_norm_only_accepted": true,
+        "strict_full_vector_accepted": false
+      }
+    ],
+    "strict_false_accepts": 0,
+    "strict_rtol": 1e-12
+  },
+  "phase": "pre-fix",
+  "reference_qualification": "internal plain-autograd control; not an experimental reference",
+  "schema": "segment-checkpoint-strict-evidence/1"
+}

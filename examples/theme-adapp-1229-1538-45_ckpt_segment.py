@@ -156,7 +156,11 @@ def segment_checkpoint_rollout(
     for seg_idx in range(n_full):
         seg_start = seg_idx * checkpoint_interval
 
-        def _segment(f_in: torch.Tensor, outlet_prev: torch.Tensor | None):
+        def _segment(
+            f_in: torch.Tensor,
+            outlet_prev: torch.Tensor | None,
+            seg_start: int = seg_start,
+        ):
             return _run_steps(f_in, outlet_prev, checkpoint_interval, seg_start)
 
         f, seg_probes, outlet_face = torch.utils.checkpoint.checkpoint(
