@@ -1,0 +1,74 @@
+{
+  "schema": "suboff-accuracy-x142-verification/v1",
+  "lane": "X142",
+  "commit": "a97c46d79d11cbabe743d49065d73cc7d9198d47",
+  "target_commit": "e755aa2072ea5a85e90b4ef0539f647418739ae8",
+  "verified_at": "2026-12-30T04:19:30.109798+00:00",
+  "commands": [
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x142_x139_adversarial_audit.py tools/suboff_accuracy/x142_test_x139_adversarial_audit.py",
+      "rc": 0,
+      "result": "pass"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x142_x139_adversarial_audit.py --selftest",
+      "rc": 0,
+      "result": "strict_reference_pass=true; 31/31 X139 false accepts; 31/31 X142 rejections"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x142_test_x139_adversarial_audit.py",
+      "rc": 0,
+      "result": "56 passed, 0 failed, 0 skipped, 1 third-party deprecation warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x139_test_x136_adversarial_audit.py tools/suboff_accuracy/x142_test_x139_adversarial_audit.py",
+      "rc": 0,
+      "result": "124 passed, 0 failed, 0 skipped, 1 third-party deprecation warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x136_test_x132_adversarial_audit.py tools/suboff_accuracy/x139_test_x136_adversarial_audit.py tools/suboff_accuracy/x142_test_x139_adversarial_audit.py",
+      "rc": 0,
+      "result": "202 passed, 0 failed, 0 skipped, 1 third-party deprecation warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x142_x139_adversarial_audit.py --check",
+      "rc": 1,
+      "result": "expected fail-closed rc=1; evidence_match=true; target_gate_pass=false; strict_reference_pass=true"
+    },
+    {
+      "command": "git diff --cached --check",
+      "rc": 0,
+      "result": "pass"
+    }
+  ],
+  "site_gate": {
+    "docs/suboff_accuracy/X142_prereg.json": [],
+    "docs/suboff_accuracy/X142_x139_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X142_x139_adversarial_audit.md": [],
+    "tools/suboff_accuracy/x142_x139_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x142_test_x139_adversarial_audit.py": []
+  },
+  "artifact_sha256": {
+    "docs/suboff_accuracy/X142_prereg.json": "087841bcfa002c9cb07b7ba0a94c165d1d17774db2eeb50e2904be9647e2edf6",
+    "docs/suboff_accuracy/X142_x139_adversarial_audit.json": "7875bdadaa04b32bf2a85d9fc4574726d99c9ce77feb6369bc27425d85b22862",
+    "docs/suboff_accuracy/X142_x139_adversarial_audit.md": "cddb02a35c6cc9ac5303a4dbbf3cad75fe18aefd74690eba0f4b0bbe429aa601",
+    "tools/suboff_accuracy/x142_x139_adversarial_audit.py": "c4ee9e529130c693ef6aa71847899fa156ca780d50849d9e5d4c65576d298587",
+    "tools/suboff_accuracy/x142_test_x139_adversarial_audit.py": "8b001a18eeca9901a1d0b2bbc45a2efc07eea105786da6ae5fcbb0e876643e54"
+  },
+  "resources": {
+    "wall_s": 282.607,
+    "tool_calls": 29,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "solver_steps": 0
+  },
+  "checks_not_run": [
+    "flow-solver run or physical C_T accuracy assessment",
+    "remote execution",
+    "concurrency, permissions, rollback, and large-allocation exhaustion testing",
+    "independent second-model reproduction",
+    "production integration of the stronger X142 reference contract"
+  ],
+  "disposition": "request_changes_to_X139_before_use_as_a_strict_evidence_gate",
+  "status": "pending_independent_review"
+}

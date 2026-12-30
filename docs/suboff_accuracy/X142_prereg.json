@@ -1,0 +1,53 @@
+{
+  "lane": "X142",
+  "kind": "audit",
+  "target": "X139",
+  "hypothesis": "X139 严格证据门虽复现 X136 的 31/31 缺陷，但仍会接受别名阴影、单样本/空/歧义序列、y+ 与热身内部矛盾、缺失物理范围检查、锚点字符串/布尔类型混淆、无源清单以及非 UTC/符号链接证据包；预声明 31 类新变异中 X139 至少接受 24 类，而 X142 严格参考门 31/31 拒绝。",
+  "predicted_sign": "X139 false-accept count positive; X142 strict rejection count equals mutation count.",
+  "predicted_magnitude": "31 predeclared mutations; predicted X139 accepts >=24/31 and X142 rejects 31/31; baseline X136 source hashes 89/89, X21 rows 94/94, X139 committed artifact tree differences 0, X139 old mutations 31/31.",
+  "distinguishing_experiment": "在隔离临时仓库逐类注入别名/序列/内部语义/锚点类型/源清单/路径变异，分别调用 X139 strict_validate_repo/bundle 与 X142 独立严格门；合法干净、含 solver_run 与证据包对照必须两者均接受。",
+  "falsification_condition": "若 X139 拒绝 >=8/31（即假接受 <=23），或 X142 严格门接受任一预声明畸形变异，或任一合法对照被拒绝，或 89/89、94/94、31/31 基线复现失败，则本假设证伪。",
+  "planned_runs": [
+    {
+      "run_id": "x142_local_audit_v1",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "mutations": 31,
+      "scale": "container JSON/path probes only"
+    }
+  ],
+  "mutation_names": [
+    "alias_warmup_exceeds_steps",
+    "alias_steps_duplicate",
+    "alias_warmup_equal_steps",
+    "steps_warmup_uint53_overflow",
+    "series_empty",
+    "series_single_string_step",
+    "series_single_missing_ct",
+    "series_one_dict_plus_scalar",
+    "series_two_dicts_missing_steps",
+    "series_two_scalars",
+    "series_step_fractional",
+    "series_second_step_alias_invalid",
+    "series_duplicate_step_alias",
+    "series_single_bool_step",
+    "y_plus_mean_below_min",
+    "y_plus_max_below_min",
+    "y_plus_max_below_mean",
+    "warmup_equals_steps",
+    "lattice_speed_above_quarter",
+    "zero_steps_zero_warmup",
+    "smagorinsky_cs_above_one",
+    "case_string_length",
+    "case_string_speed",
+    "case_string_viscosity",
+    "sp0_string_reference",
+    "sp0_bool_reference",
+    "bundle_generated_utc_non_utc_offset",
+    "root_symlink",
+    "manifest_missing_listed_evidence",
+    "manifest_unlisted_evidence",
+    "manifest_missing"
+  ],
+  "created_at": "2026-12-30T04:14:23.055654+00:00"
+}
