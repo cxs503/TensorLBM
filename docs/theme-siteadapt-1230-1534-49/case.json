@@ -1,0 +1,34 @@
+{
+  "boundaries": {
+    "inlet": "zouhe",
+    "outlet": "convective",
+    "walls": "free-slip"
+  },
+  "device": "cpu",
+  "dtype": "float64",
+  "grid": {
+    "nx": 20,
+    "ny": 10,
+    "nz": 8
+  },
+  "initial_noise_amplitude": 0.02,
+  "name": "hard-mask-zouhe-convective-fp64",
+  "observables": {
+    "cd": "force_x / (0.5 * rho0 * u_in**2 * pi * radius**2)",
+    "energy": "sum_fluid 0.5 * rho * |u|**2",
+    "final_state_relative_difference": "max_abs_diff / max_abs_reference",
+    "history_relative_difference": "max_elementwise_abs_diff / max(abs_reference, 1e-300)"
+  },
+  "rho0": 1.0,
+  "seed": 23,
+  "sphere": {
+    "cx": 10.0,
+    "cy": 5.0,
+    "cz": 4.0,
+    "radius": 2.3
+  },
+  "steps": 20,
+  "tau": 0.5036,
+  "threads": 1,
+  "u_in": 0.08
+}

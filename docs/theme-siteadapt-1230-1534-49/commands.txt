@@ -1,0 +1,17 @@
+Commands and exit codes
+========================
+
+1. PYTHONPATH=$PWD/src python3 tools/theme-siteadapt-1230-1534-49_t10_hard_mask_equivalence.py --output-dir docs/theme-siteadapt-1230-1534-49
+   exit=0
+
+2. PYTHONPATH=$PWD/src python3 tools/theme-siteadapt-1230-1534-49_t10_hard_mask_equivalence.py --output-dir docs/theme-siteadapt-1230-1534-49 --check
+   exit=0
+
+3. PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-1534-49_t10_hard_mask_equivalence.py --disable-warnings --maxfail=1
+   exit=0; 18 passed, 1 warning in 5.11s
+
+4. PYTHONPATH=$PWD/src pytest -q tests/test_differentiable_step_equivalence.py tests/test_gemm_step.py --disable-warnings --maxfail=1
+   exit=0; 41 passed, 1 warning in 24.79s
+
+5. site_gate.scan_strict on every added file
+   exit=0; all findings lists were []
