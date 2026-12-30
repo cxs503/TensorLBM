@@ -1,0 +1,12 @@
+{
+  "lane": "X184",
+  "kind": "audit",
+  "target": "X59/X49/X116 归档力史定常分类（统一复审全仓 SUBOFF 力/CT 时程）",
+  "hypothesis": "用 X59 fail-closed 门统一复审后：(H1) 4 条基准 run 判定与 X59 证据逐值一致（0/4 定常，max rel diff 0.0）；(H2) 全部 X 车道微跑序列（60-2667 样本）无一达到协议 §4 三件（完整 FTT 块 <8 或漂移/趋势/CI95 超门），即当前归档中不存在可直接进 SP1 误差预算的定常力史；(H3) 每条序列的补齐步数 = max(0, ceil(10*FTT)-n_samples)，其中 4 基准 run 需补齐 >0 步（1200 样本 < 10 FTT）。",
+  "predicted_sign": "negative（无归档力史可救为定常）",
+  "predicted_magnitude": "4 基准 run 与 X59 共享数值 max rel diff = 0.0；X 车道序列完整 FTT 块数 ≤ 2（60 样本）或按 2667 样本序列的 FTT 计 <8",
+  "distinguishing_experiment": "同一 assess_stationarity 门同时跑 4 基准 run（有 X59 独立证据可逐值对照）与 X 车道序列（无先验判定）；若 X 车道序列出现定常判定而基准 run 复现失败，则门实现或序列提取有缺陷，本单结论作废",
+  "falsification_condition": "任一基准 run 判定/数值与 X59 证据不一致（max rel diff > 0），或任一 X 车道序列被门判为 stationary（则 H2 证伪，需人工复核该序列配置）",
+  "planned_runs": "x184-archive-review（容器内单进程，0 solver 步，0 远端作业）",
+  "created_at": "2026-12-30T12:04:39.375276+00:00"
+}

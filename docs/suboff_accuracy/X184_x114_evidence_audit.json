@@ -1,0 +1,332 @@
+{
+  "schema": "suboff-accuracy-x184-x114-evidence-audit/v1",
+  "generated_at": "2026-12-30T12:05:30.577322+00:00",
+  "target": {
+    "target_commit": "9cc31341f678",
+    "target_tool": "tools/suboff_accuracy/x114_x10_normalization_audit.py",
+    "target_tool_sha256": "9d9b85efd1cdae92d591513eb0133a6377021e5d10efcb94d2edf0109002e1d7",
+    "target_evidence": "docs/suboff_accuracy/X114_x10_normalization_audit.json",
+    "target_evidence_sha256": "5fb9aac8d0b89cd068d647d9009da35b2835057cacad8bbc61c01b82d7581a8f",
+    "target_source_hashes": {
+      "x10": "bd77b2bac155c31caf6db1aefb387702e60477e8a2636e3490f32a53589bb8d1",
+      "x10_report": "af7c11923ceefe57b6c520ce90406b2dc20b6b5df271bc736cc5f956afaf001f",
+      "production": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+      "stationarity": "a5f40b8aef6cb0a65503d48e45d95763fba864bbf87b38b1a93030b73ab6cb15",
+      "cad": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b"
+    },
+    "current_source_hashes": {
+      "x10": "bd77b2bac155c31caf6db1aefb387702e60477e8a2636e3490f32a53589bb8d1",
+      "x10_report": "af7c11923ceefe57b6c520ce90406b2dc20b6b5df271bc736cc5f956afaf001f",
+      "production": "6703134a13051280712cb0fb6dc0e69fd7adb96dc5e8502fdddfd4ea816014bc",
+      "stationarity": "a5f40b8aef6cb0a65503d48e45d95763fba864bbf87b38b1a93030b73ab6cb15",
+      "cad": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b"
+    },
+    "current_source_drift": {
+      "production": {
+        "target": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+        "current": "6703134a13051280712cb0fb6dc0e69fd7adb96dc5e8502fdddfd4ea816014bc"
+      }
+    },
+    "identity_errors": []
+  },
+  "scope": {
+    "solver_runs": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "physical_accuracy_claim": false,
+    "valid_ct_claim": false,
+    "only_total_force": true,
+    "independence": "independent static reimplementation; target solver not rerun"
+  },
+  "independent_recomputation": {
+    "area_ratio_recomputed": 0.315764851272794,
+    "geometry_errors": {
+      "analytic_area_m2_at_L4p356": 1.4823838978506815e-16,
+      "analytic_area_ratio_recomputed": 0.0,
+      "x10_area_ratio": 0.0,
+      "area_ratio_rel_error": 0.0
+    },
+    "per_run": {
+      "L40_Re1e3": {
+        "ct_series_max_scaled_error": 0.0,
+        "normalization_max_scaled_error": 0.0,
+        "stationarity_exact": true,
+        "solver_tail_max_scaled_error": 0.0,
+        "x10_over_correct_analytic": 2.88,
+        "x10_over_correct_pidl": 2.88
+      },
+      "L40_Re3p162e3": {
+        "ct_series_max_scaled_error": 0.0,
+        "normalization_max_scaled_error": 0.0,
+        "stationarity_exact": true,
+        "solver_tail_max_scaled_error": 0.0,
+        "x10_over_correct_analytic": 2.8799999999999994,
+        "x10_over_correct_pidl": 2.88
+      },
+      "L40_Re1e4": {
+        "ct_series_max_scaled_error": 0.0,
+        "normalization_max_scaled_error": 0.0,
+        "stationarity_exact": true,
+        "solver_tail_max_scaled_error": 0.0,
+        "x10_over_correct_analytic": 2.88,
+        "x10_over_correct_pidl": 2.88
+      },
+      "L60_Re1e3": {
+        "ct_series_max_scaled_error": 0.0,
+        "normalization_max_scaled_error": 0.0,
+        "stationarity_exact": true,
+        "solver_tail_max_scaled_error": 0.0,
+        "x10_over_correct_analytic": 6.48,
+        "x10_over_correct_pidl": 6.479999999999999
+      },
+      "L60_Re3p162e3": {
+        "ct_series_max_scaled_error": 0.0,
+        "normalization_max_scaled_error": 0.0,
+        "stationarity_exact": true,
+        "solver_tail_max_scaled_error": 0.0,
+        "x10_over_correct_analytic": 6.48,
+        "x10_over_correct_pidl": 6.4799999999999995
+      },
+      "L60_Re1e4": {
+        "ct_series_max_scaled_error": 0.0,
+        "normalization_max_scaled_error": 0.0,
+        "stationarity_exact": true,
+        "solver_tail_max_scaled_error": 0.0,
+        "x10_over_correct_analytic": 6.4799999999999995,
+        "x10_over_correct_pidl": 6.4799999999999995
+      }
+    },
+    "summary_max_scaled_error": 0.0,
+    "max_relative_or_scaled_error": 1.4823838978506815e-16
+  },
+  "mutation_campaign": [
+    {
+      "name": "tau_plus_10pct",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "L40_Re1e3.config.tau: mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "r_over_l_rebound",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 3,
+      "strict_first_error": "L40_Re1e3.config.r_over_l: mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "summary_tail_rebound",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "L40_Re1e3.solver.fx_mean_tail: not bound to raw tail",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "raw_fx_history_rebound",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "L40_Re1e3.solver.fx_mean_tail: not bound to raw tail",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "transverse_force_changed",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_first_error": "raw_payload: canonical digest mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "generated_at_rebound",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 1,
+      "strict_first_error": "raw_payload: canonical digest mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "timing_zeroed",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 3,
+      "strict_first_error": "L40_Re1e3.solver.wall_s: must be positive",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "scope_independence_overclaim",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "scope: exact contract mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "limitation_removed",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "limitations: exact contract mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "note_overclaim",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "L40_Re1e3.note: unexpected claim text",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "summary_validated_flag",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "summary: key set mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "config_extra_wall_model",
+      "old_accepted": true,
+      "old_error_count": 0,
+      "old_first_error": null,
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "L40_Re1e3.config: key set mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "force_step_reordered",
+      "old_accepted": false,
+      "old_error_count": 2,
+      "old_first_error": "L40_Re1e3.force_history.step: schedule mismatch",
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "L40_Re1e3.force_history[1].step: mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "source_hash_zeroed",
+      "old_accepted": false,
+      "old_error_count": 2,
+      "old_first_error": "sources: hash map does not match reviewed source files",
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "sources: target snapshot hash mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "stationary_set_true",
+      "old_accepted": false,
+      "old_error_count": 2,
+      "old_first_error": "L40_Re1e3.stationarity: strict-gate replay mismatch",
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "L40_Re1e3.stationarity: strict replay mismatch",
+      "raw_digest_changed": true
+    },
+    {
+      "name": "mutation_result_flipped",
+      "old_accepted": false,
+      "old_error_count": 1,
+      "old_first_error": "mutation_campaign: stored results do not match replay",
+      "strict_rejected": true,
+      "strict_error_count": 2,
+      "strict_first_error": "mutation_campaign: unresolved mutation",
+      "raw_digest_changed": true
+    }
+  ],
+  "legal_controls": {
+    "canonical": {
+      "accepted": true,
+      "errors": []
+    },
+    "mapping_order_only": {
+      "accepted": true,
+      "errors": []
+    },
+    "integral_number_format_only": {
+      "accepted": true,
+      "errors": []
+    },
+    "harmless_extra_top_level_metadata": {
+      "accepted": true,
+      "errors": []
+    }
+  },
+  "summary": {
+    "n_mutations": 16,
+    "old_false_accepts": 12,
+    "old_expected_pattern_matched": true,
+    "strict_rejects": 16,
+    "n_legal_controls": 4,
+    "legal_accepts": 4,
+    "max_independent_error": 1.4823838978506815e-16,
+    "verdict": "X114_GATE_FAIL_OPEN_CONFIRMED"
+  },
+  "findings": [
+    {
+      "id": "X184-F1",
+      "severity": "high",
+      "title": "Physical configuration is not fully bound",
+      "evidence": "tau_plus_10pct is accepted by X114; r_over_l_rebound is accepted after derived normalization is refreshed."
+    },
+    {
+      "id": "X184-F2",
+      "severity": "high",
+      "title": "Summary tail force is not bound to the raw tail",
+      "evidence": "summary_tail_rebound is accepted after summary error and normalization are refreshed; X114 records but does not gate the discrepancy."
+    },
+    {
+      "id": "X184-F3",
+      "severity": "high",
+      "title": "Raw force history has no immutable artifact binding",
+      "evidence": "raw_fx_history_rebound is accepted after all derived fields are refreshed; transverse force changes are also accepted."
+    },
+    {
+      "id": "X184-F4",
+      "severity": "medium",
+      "title": "Timing, limitation, note, and overclaim fields are unchecked",
+      "evidence": "Six predeclared metadata/claim mutations are accepted by X114."
+    },
+    {
+      "id": "X184-F5",
+      "severity": "medium",
+      "title": "Canonical evidence is stale against current source",
+      "evidence": "Current production source hash differs from the target snapshot; the unmodified X114 --check returns rc=1 on current main."
+    }
+  ],
+  "limitations": [
+    "No solver or remote job was run; raw force histories are audited as committed artifacts, not regenerated.",
+    "The strict gate is bound to the exact X114 evidence file hash and canonical raw payload digest.",
+    "The target production source changed after the X114 snapshot; current-source equivalence is not claimed.",
+    "Physical error against the experimental anchor is not evaluated; all six target runs remain not stationary.",
+    "Engineering acceptance is pending independent review by a different model family."
+  ],
+  "status": "pending_independent_review"
+}
