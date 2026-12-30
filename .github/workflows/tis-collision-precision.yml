@@ -5,6 +5,7 @@ on:
       - 'src/tensorlbm/collision_precision.py'
       - 'tests/test_tis_collision_precision.py'
       - 'benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py'
+      - 'benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py'
       - '.github/workflows/tis-collision-precision.yml'
   workflow_dispatch:
 permissions:
@@ -80,4 +81,90 @@ jobs:
         with:
           name: tis-collision-cpu-evidence
           path: reports/tis-collision
+          if-no-files-found: warn
+  depth8-long-cpu:
+    needs: collision-cpu
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: fp64-native
+            dtype: float64
+            policy: native
+            rounding: nearest
+          - case: fp32-native
+            dtype: float32
+            policy: native
+            rounding: joint
+          - case: fp32-nearest
+            dtype: float32
+            policy: fp64_nearest
+            rounding: joint
+          - case: fp32-four-moment
+            dtype: float32
+            policy: four_moment
+            rounding: joint
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONPATH: src
+      CASE: ${{ matrix.case }}
+      DTYPE: ${{ matrix.dtype }}
+      POLICY: ${{ matrix.policy }}
+      ROUNDING: ${{ matrix.rounding }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+      - name: Record execution identity
+        run: |
+          mkdir -p "reports/depth8/$CASE"
+          git rev-parse HEAD > "reports/depth8/$CASE/commit.txt"
+          python -c 'import torch, platform; print(platform.platform(), torch.__version__)' > "reports/depth8/$CASE/environment.txt"
+          python -m pip freeze > "reports/depth8/$CASE/dependencies.txt"
+      - name: Eight-interface 64-step continuous physical calculation
+        run: |
+          set -o pipefail
+          timeout 100m python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py \
+            --depth 8 --steps 64 --dtype "$DTYPE" --rounding "$ROUNDING" \
+            --collision-policy "$POLICY" \
+            --progress-jsonl "reports/depth8/$CASE/$CASE.jsonl" \
+            --out "reports/depth8/$CASE/$CASE.json" 2>&1 | tee "reports/depth8/$CASE/run.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-depth8-${{ matrix.case }}
+          path: reports/depth8/${{ matrix.case }}
+          if-no-files-found: warn
+  depth8-gate:
+    needs: [collision-cpu, depth8-long-cpu]
+    if: ${{ always() && needs.collision-cpu.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tis-depth8-*
+          path: reports/depth8-input
+      - name: Fail closed on incomplete or failed evidence
+        run: |
+          mkdir -p reports/depth8-gate
+          python benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py \
+            --input reports/depth8-input --out reports/depth8-gate/comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tis-depth8-gate
+          path: reports/depth8-gate
           if-no-files-found: warn
