@@ -1,0 +1,16 @@
+{
+  "schema": "suboff-x168-report-receipt/v1",
+  "lane": "X168",
+  "report_id": 40184,
+  "mission_id": 36651,
+  "status": "published",
+  "title": "DONE — implementation complete, pending independent verification — X168: 6/6 non-stationary, 3 period-2 hard cases",
+  "payload_bytes": 47282,
+  "figure_name": "X168_comparison",
+  "readback": {
+    "found": true,
+    "mission_id": 36651,
+    "status": "published"
+  },
+  "created_at": "2026-12-30T09:27:30.744578+00:00"
+}
