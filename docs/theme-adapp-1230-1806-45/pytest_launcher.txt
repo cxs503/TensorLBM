@@ -1,0 +1,3 @@
+command: PYTHONPATH=src pytest -q tests/test_theme_adapp_1229_1820_71_launcher_fail_closed.py
+rc: 0
+10 passed, 1 warning in 32.92s

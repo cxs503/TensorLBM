@@ -1,0 +1,416 @@
+{
+ "schema": "suboff-ad-runtime-request-audit/1",
+ "subject_sha256": "e30790d01923e86a99730944cbd96a720b9bf678358454e547701b0c69d4462a",
+ "base_config": {
+  "L": 4.0,
+  "n_steps": 1,
+  "device": "cpu",
+  "dtype": "float64",
+  "solver": "gemm",
+  "form": "split",
+  "backward_precision": "float64",
+  "checkpoint": false,
+  "mults": {}
+ },
+ "invalid_unguarded": [
+  {
+   "name": "steps_zero",
+   "field": "steps",
+   "outcome": "RuntimeError",
+   "message": "stack expects a non-empty TensorList",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_negative",
+   "field": "steps",
+   "outcome": "RuntimeError",
+   "message": "stack expects a non-empty TensorList",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_float",
+   "field": "steps",
+   "outcome": "TypeError",
+   "message": "'float' object cannot be interpreted as an integer",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_bool",
+   "field": "steps",
+   "outcome": "returned",
+   "loss": 116.70750854480009,
+   "loss_finite": true,
+   "steps": 1,
+   "fwd_steps": null,
+   "fd": {}
+  },
+  {
+   "name": "steps_nan",
+   "field": "steps",
+   "outcome": "ValueError",
+   "message": "cannot convert float NaN to integer",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_inf",
+   "field": "steps",
+   "outcome": "OverflowError",
+   "message": "cannot convert float infinity to integer",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fwd_steps_negative",
+   "field": "fwd_steps",
+   "outcome": "returned",
+   "loss": 116.70750854480009,
+   "loss_finite": true,
+   "steps": 1,
+   "fwd_steps": null,
+   "fd": {}
+  },
+  {
+   "name": "fwd_steps_float",
+   "field": "fwd_steps",
+   "outcome": "TypeError",
+   "message": "'float' object cannot be interpreted as an integer",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fwd_steps_bool",
+   "field": "fwd_steps",
+   "outcome": "returned",
+   "loss": 116.70750854480009,
+   "loss_finite": true,
+   "steps": 1,
+   "fwd_steps": 1,
+   "fd": {}
+  },
+  {
+   "name": "fd_rel_zero",
+   "field": "fd_rel",
+   "outcome": "ZeroDivisionError",
+   "message": "float division by zero",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_negative",
+   "field": "fd_rel",
+   "outcome": "returned",
+   "loss": 116.70750854480009,
+   "loss_finite": true,
+   "steps": 1,
+   "fwd_steps": null,
+   "fd": {
+    "r_over_l": {
+     "-0.01": {
+      "rel_step": -0.01,
+      "loss_plus": 117.71877389522705,
+      "loss_minus": 115.71666737253864,
+      "g_fd": -1715.8052899439651,
+      "g_ad": -1715.6304176391902,
+      "rel_err": 0.00010192889038161427
+     }
+    }
+   }
+  },
+  {
+   "name": "fd_rel_nan",
+   "field": "fd_rel",
+   "outcome": "ValueError",
+   "message": "fluid weight must contain only finite values",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_inf",
+   "field": "fd_rel",
+   "outcome": "ValueError",
+   "message": "fluid weight must contain only finite values",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_empty",
+   "field": "fd_rel",
+   "outcome": "ValueError",
+   "message": "could not convert string to float: ''",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_trailing_comma",
+   "field": "fd_rel",
+   "outcome": "ValueError",
+   "message": "could not convert string to float: ''",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_param_unknown",
+   "field": "fd_params",
+   "outcome": "KeyError",
+   "message": "'not_a_param'",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_params_none",
+   "field": "fd_params",
+   "outcome": "returned",
+   "loss": 116.70750854480009,
+   "loss_finite": true,
+   "steps": 1,
+   "fwd_steps": null,
+   "fd": {}
+  },
+  {
+   "name": "fd_rel_mixed_nan",
+   "field": "fd_rel",
+   "outcome": "ValueError",
+   "message": "fluid weight must contain only finite values",
+   "pre_startup_value_error": false
+  }
+ ],
+ "invalid_guarded": [
+  {
+   "name": "steps_zero",
+   "field": "steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_negative",
+   "field": "steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_float",
+   "field": "steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_bool",
+   "field": "steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_nan",
+   "field": "steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "steps_inf",
+   "field": "steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fwd_steps_negative",
+   "field": "fwd_steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fwd_steps_float",
+   "field": "fwd_steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fwd_steps_bool",
+   "field": "fwd_steps",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_zero",
+   "field": "fd_rel",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_negative",
+   "field": "fd_rel",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_nan",
+   "field": "fd_rel",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_inf",
+   "field": "fd_rel",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_empty",
+   "field": "fd_rel",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_trailing_comma",
+   "field": "fd_rel",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_param_unknown",
+   "field": "fd_params",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_params_none",
+   "field": "fd_params",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  },
+  {
+   "name": "fd_rel_mixed_nan",
+   "field": "fd_rel",
+   "outcome": "StartupEntered",
+   "message": "process-group startup reached",
+   "pre_startup_value_error": false
+  }
+ ],
+ "legal_controls": [
+  {
+   "name": "steps_1",
+   "loss_bits": "405d2d47d1eb63a5",
+   "fx_bits": [
+    "3ff3b6d943d12cd4"
+   ],
+   "gradient_bits": {
+    "r_over_l": "c09ace858c339c93",
+    "sail_scale": null,
+    "fin_scale": null,
+    "l_over_d_mult": "c04c807127f74e5e",
+    "nose_len_mult": "0000000000000000",
+    "stern_len_mult": "bfaf1b0ed032cae9",
+    "sail_x_mult": null
+   },
+   "gradient_sha256": "435dd13bb6b2cb0097deb4c4920358906803c0175b5fe94b6088afc6a804c8c1",
+   "fd_values": [],
+   "all_finite": true
+  },
+  {
+   "name": "steps_2",
+   "loss_bits": "405995ab63f28f2f",
+   "fx_bits": [
+    "3ff3b6d943d12cd4",
+    "3fedb83e5e9118e4"
+   ],
+   "gradient_bits": {
+    "r_over_l": "c0981b824f610e2c",
+    "sail_scale": null,
+    "fin_scale": null,
+    "l_over_d_mult": "c0488beff2c2314e",
+    "nose_len_mult": "0000000000000000",
+    "stern_len_mult": "bfa742eba12c76d9",
+    "sail_x_mult": null
+   },
+   "gradient_sha256": "667cb59ce77db188acf54c8d8c61813baaaa3e7288ba2fb26309b0fcd7c5388a",
+   "fd_values": [],
+   "all_finite": true
+  },
+  {
+   "name": "fwd_steps_1",
+   "loss_bits": "405d2d47d1eb63a5",
+   "fx_bits": [
+    "3ff3b6d943d12cd4"
+   ],
+   "gradient_bits": {
+    "r_over_l": "c09ace858c339c93",
+    "sail_scale": null,
+    "fin_scale": null,
+    "l_over_d_mult": "c04c807127f74e5e",
+    "nose_len_mult": "0000000000000000",
+    "stern_len_mult": "bfaf1b0ed032cae9",
+    "sail_x_mult": null
+   },
+   "gradient_sha256": "435dd13bb6b2cb0097deb4c4920358906803c0175b5fe94b6088afc6a804c8c1",
+   "fd_values": [],
+   "all_finite": true
+  },
+  {
+   "name": "fd_rel_1e_2",
+   "loss_bits": "405d2d47d1eb63a5",
+   "fx_bits": [
+    "3ff3b6d943d12cd4"
+   ],
+   "gradient_bits": {
+    "r_over_l": "c09ace858c339c93",
+    "sail_scale": null,
+    "fin_scale": null,
+    "l_over_d_mult": "c04c807127f74e5e",
+    "nose_len_mult": "0000000000000000",
+    "stern_len_mult": "bfaf1b0ed032cae9",
+    "sail_x_mult": null
+   },
+   "gradient_sha256": "435dd13bb6b2cb0097deb4c4920358906803c0175b5fe94b6088afc6a804c8c1",
+   "fd_values": [
+    {
+     "g_fd_bits": "c09acf389ded5483",
+     "g_ad_bits": "c09ace858c339c93",
+     "rel_err_bits": "3f1ab85500b93b46"
+    }
+   ],
+   "all_finite": true
+  },
+  {
+   "name": "fd_rel_1e_3",
+   "loss_bits": "405d2d47d1eb63a5",
+   "fx_bits": [
+    "3ff3b6d943d12cd4"
+   ],
+   "gradient_bits": {
+    "r_over_l": "c09ace858c339c93",
+    "sail_scale": null,
+    "fin_scale": null,
+    "l_over_d_mult": "c04c807127f74e5e",
+    "nose_len_mult": "0000000000000000",
+    "stern_len_mult": "bfaf1b0ed032cae9",
+    "sail_x_mult": null
+   },
+   "gradient_sha256": "435dd13bb6b2cb0097deb4c4920358906803c0175b5fe94b6088afc6a804c8c1",
+   "fd_values": [
+    {
+     "g_fd_bits": "c09ace875692e1c1",
+     "g_ad_bits": "c09ace858c339c93",
+     "rel_err_bits": "3eb11961baf0ecc8"
+    }
+   ],
+   "all_finite": true
+  }
+ ],
+ "summary": {
+  "invalid_cases": 18,
+  "unguarded_returned": 5,
+  "unguarded_raised": 13,
+  "guarded_pre_startup_value_errors": 0,
+  "guarded_startup_sentinels": 18,
+  "legal_controls": 5,
+  "legal_all_finite": true
+ }
+}
