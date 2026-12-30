@@ -1,0 +1,79 @@
+{
+  "lane": "X236",
+  "kind": "audit",
+  "target": "X231 tools/suboff_accuracy/x231_resume_merge_guard.py public merge_resume_artifacts input contract",
+  "hypothesis": "X231 信任 current_meta/current_config 覆盖而不核对当前工件内嵌身份，并跳过缺失的当前 schema/壁面方案及 previous/current 发散或非有限状态；因此 12 类预声明非法输入会被 merge_resume_artifacts 全部假接受。X236 在调用 X231 前绑定覆盖与内嵌身份、要求方案存在且一致、拒绝发散/非有限状态并校验参考面积类型，可拒绝 12/12，同时接受 6/6 合法控件。",
+  "predicted_sign": "X231 false_accept; X236 reject",
+  "predicted_magnitude": {
+    "x231_false_accept": 12,
+    "x236_reject": 12,
+    "legal_control_total": 6,
+    "x236_legal_accept": 6
+  },
+  "distinguishing_experiment": "从 X231 已归档的真实 4 样本同构续跑输入生成 safe merge；对公共输入分别施加预声明 12 类单概念变异，并运行 X231 与 X236 两个合并器。合法控件覆盖 canonical、JSON roundtrip、键重排、runner-carried prefix、1+3 分块和 benign audit_note。",
+  "falsification_condition": "若 X231 拒绝任一预声明非法输入，或 X236 拒绝任一合法控件，则相应预测被证伪；不得修改预声明集合来掩盖结果。",
+  "planned_runs": [
+    {
+      "run_id": "x236_local_resume_input_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "purpose": "static/container-only mutation audit of archived X231 evidence"
+    }
+  ],
+  "mutations": [
+    "embedded_run_id_conflicts_with_meta_override",
+    "embedded_anchor_conflicts_with_meta_override",
+    "embedded_grid_conflicts_with_meta_override",
+    "embedded_reference_source_conflicts_with_meta_override",
+    "embedded_shape_conflicts_with_config_override",
+    "embedded_lattice_speed_conflicts_with_config_override",
+    "current_schema_missing",
+    "current_wall_scheme_missing",
+    "previous_diverged_at_step_nonnull",
+    "previous_finite_false",
+    "current_finite_false",
+    "previous_and_current_reference_area_bool"
+  ],
+  "controls": [
+    "canonical_safe_merge",
+    "json_roundtrip",
+    "reordered_keys",
+    "runner_carried_prefix",
+    "one_then_three_chunks",
+    "benign_audit_note"
+  ],
+  "resource_limits": {
+    "container_only": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "target_sha256": {
+    "tools/suboff_accuracy/x231_resume_merge_guard.py": "efc8a595c80a2f586f6cd3045076a0d20f9f58648303325333fa9057d465041f",
+    "tools/suboff_accuracy/x231_test_resume_merge_guard.py": "cfee061aea2739169c4b29fb02b11f76bd56198f17d78adab303bacab89abd14",
+    "docs/suboff_accuracy/X231_resume_merge_audit.json": "eab5410bf6b6a288afeb596657681ed649ebe0b8b74479a175fe321845cb2b16",
+    "docs/suboff_accuracy/X231_resume_merge_audit.md": "704829c0a752ffd691157b79fa0827a6c22b28a9dd2c9df64a20cb7fb79caedf"
+  },
+  "created_at": "2026-12-30T19:10:53.174773+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-30T19:15:46.984171+00:00",
+      "result": "Predeclared predictions confirmed: X231 false accepted 12/12 invalid public inputs; X236 rejected 12/12 and accepted 6/6 legal controls. Targeted pytest 63 passed; combined X231+X236 pytest 105 passed; normal and optimized --check rc=0; 0 solver steps, 0 remote jobs, 0 node-hours. Report 40536 published and read back with matching title, mission association, Markdown digest, and figure metadata. Pending independent review.",
+      "observed": {
+        "x231_false_accepts": 12,
+        "x236_rejections": 12,
+        "legal_control_total": 6,
+        "x236_legal_accepts": 6,
+        "targeted_pytest_passed": 63,
+        "combined_pytest_passed": 105,
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "gpu_jobs": 0,
+        "node_hours": 0.0,
+        "report_id": 40536
+      }
+    }
+  ]
+}
