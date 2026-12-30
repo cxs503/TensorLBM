@@ -1,0 +1,77 @@
+{
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x143_x141_adversarial_audit.py --run",
+      "exit_code": 0,
+      "result": "wrote deterministic JSON and Markdown"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x143_test_x141_adversarial_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 60,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x143_test_x141_adversarial_audit.py tools/suboff_accuracy/x141_test_x135_adversarial_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 135,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x143_x141_adversarial_audit.py --check",
+      "exit_code": 1,
+      "expected": true,
+      "result": "target defects reproduced; evidence check ok=true"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x143_x141_adversarial_audit.py tools/suboff_accuracy/x143_test_x141_adversarial_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "commits": [
+    "5af50213430d7403f4d7c5bab0ce9626b2b97ce3 X143 records 135-test regression and preregistered outcome",
+    "b3c1d839dcf6e6fc60a2a3880c6edc6942d329f0 X143 audits X141 candidate gate: 8 false accepts, 5 false rejections",
+    "1450db1f2952b1f284d7303e7fd00ebcc90592e8 X143 preregisters audit of X141 confirmation-candidate gate"
+  ],
+  "evidence": {
+    "baseline_pass": true,
+    "hypothesis_supported": true,
+    "legal_controls": 8,
+    "reference_correct": 13,
+    "reference_pass": true,
+    "x141_false_accepts": 8,
+    "x141_false_rejections": 5
+  },
+  "lane": "X143",
+  "node_hours": 0.0,
+  "remote_jobs": [],
+  "schema": "suboff-x143-verification/v1",
+  "site_gate": {
+    "files": [
+      "docs/suboff_accuracy/X143_prereg.json",
+      "docs/suboff_accuracy/X143_x141_adversarial_audit.json",
+      "docs/suboff_accuracy/X143_x141_adversarial_audit.md",
+      "tools/suboff_accuracy/x143_x141_adversarial_audit.py",
+      "tools/suboff_accuracy/x143_test_x141_adversarial_audit.py"
+    ],
+    "results": [
+      "[]",
+      "[]",
+      "[]",
+      "[]",
+      "[]"
+    ]
+  },
+  "solver_steps": 0,
+  "status": "待独立复核",
+  "target": "X141",
+  "verified_at": "2026-12-30T04:22:59.756467+00:00"
+}

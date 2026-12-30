@@ -1,0 +1,144 @@
+{
+  "schema": "suboff-m36124-independent-results/v1",
+  "source_commit": "a2837f873cddee04ff3dccf857b68d2cc9497357",
+  "script_sha256": "a37cd19a64f1d3ccaec2abf88cb8ad5eccc8c9337b7a21dffdbb5d956303c82c",
+  "config": {
+    "L": 12.0,
+    "n_steps": 50,
+    "device": "cpu",
+    "dtype": "float64",
+    "solver": "gemm",
+    "form": "split",
+    "init": "rest",
+    "weight_mode": "sdf",
+    "checkpoint": false,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "epsilon": 0.5,
+    "probe_start": 0,
+    "wall_method": "free-slip",
+    "backward_precision": "float64",
+    "fd_eps": 0.0001,
+    "torch_num_threads": 1,
+    "torch_version": "2.7.1"
+  },
+  "theta0": {
+    "r_over_l": 0.058343057176196034,
+    "sail_scale": 1.0,
+    "fin_scale": 1.0,
+    "l_over_d_mult": 1.0,
+    "nose_len_mult": 1.0,
+    "stern_len_mult": 1.0,
+    "sail_x_mult": 1.0
+  },
+  "baseline": {
+    "fx": 0.6996236704577199,
+    "cd": 7.363095725079262,
+    "r_over_l": 0.058343057176196034
+  },
+  "ad_grads": {
+    "r_over_l": -92.1882239668796,
+    "sail_scale": 0.0,
+    "fin_scale": 0.0,
+    "l_over_d_mult": -3.191990111071964,
+    "nose_len_mult": -0.09176279836589636,
+    "stern_len_mult": -0.231895107225695,
+    "sail_x_mult": 0.0
+  },
+  "ad_grads_repeat": {
+    "r_over_l": -92.1882239668796,
+    "sail_scale": 0.0,
+    "fin_scale": 0.0,
+    "l_over_d_mult": -3.191990111071964,
+    "nose_len_mult": -0.09176279836589636,
+    "stern_len_mult": -0.231895107225695,
+    "sail_x_mult": 0.0
+  },
+  "fd_grads": {
+    "r_over_l": -92.18851359840573,
+    "sail_scale": 0.0,
+    "fin_scale": 0.0,
+    "l_over_d_mult": -3.191990881870055,
+    "nose_len_mult": -0.09176279755163108,
+    "stern_len_mult": -0.23189512107890664,
+    "sail_x_mult": 0.0
+  },
+  "relative_errors": {
+    "r_over_l": 3.1417311639419417e-06,
+    "sail_scale": 0.0,
+    "fin_scale": 0.0,
+    "l_over_d_mult": 2.414787883843641e-07,
+    "nose_len_mult": 8.873588228870082e-09,
+    "stern_len_mult": 5.973912503606225e-08,
+    "sail_x_mult": 0.0
+  },
+  "sensitivity_ranking_ad": [
+    "r_over_l",
+    "l_over_d_mult",
+    "stern_len_mult",
+    "nose_len_mult",
+    "sail_scale",
+    "fin_scale",
+    "sail_x_mult"
+  ],
+  "sensitivity_ranking_fd": [
+    "r_over_l",
+    "l_over_d_mult",
+    "stern_len_mult",
+    "nose_len_mult",
+    "sail_scale",
+    "fin_scale",
+    "sail_x_mult"
+  ],
+  "thresholds": {
+    "ad_fd_rel": 0.001,
+    "ad_repeat_atol": 0.0,
+    "ad_repeat_rtol": 0.0
+  },
+  "archived_comparison": {
+    "status": "compared",
+    "path": "docs/evidence/ad_opt1/m36124_sensitivity.json",
+    "sha256": "b36f4f4aa9a669d3c756cb217ee741ead190deaa6f65fcf8dcc0c80f1cccb670",
+    "max_abs_difference": 1.7763568394002505e-11,
+    "differences": {
+      "ad_grads": {
+        "r_over_l": 0.0,
+        "sail_scale": 0.0,
+        "fin_scale": 0.0,
+        "l_over_d_mult": 1.3322676295501878e-15,
+        "nose_len_mult": 4.163336342344337e-17,
+        "stern_len_mult": 2.7755575615628914e-17,
+        "sail_x_mult": 0.0
+      },
+      "fd_grads": {
+        "r_over_l": 1.7763568394002505e-11,
+        "sail_scale": 0.0,
+        "fin_scale": 0.0,
+        "l_over_d_mult": 1.7763568394002505e-11,
+        "nose_len_mult": 4.440892098500626e-12,
+        "stern_len_mult": 1.3322676295501878e-11,
+        "sail_x_mult": 0.0
+      },
+      "cd_base": 8.881784197001252e-16
+    },
+    "rankings_exact": true,
+    "exact": false,
+    "within_absolute_tolerance": true,
+    "absolute_tolerance": 1e-09
+  },
+  "checks": {
+    "ad_repeat_exact": true,
+    "fd_recompute_exact": true,
+    "relative_errors_recompute_exact": true,
+    "baseline_normalization_exact": true,
+    "rankings_recompute_exact": true,
+    "ad_fd_rankings_exact": true,
+    "ad_fd_within_limit": true,
+    "all_gradients_finite": true,
+    "archived_within_tolerance": true,
+    "archived_rankings_exact": true
+  },
+  "overall_pass": true,
+  "raw_audit_sha256": "ff561957b15ab69a7a1c83712b6d4c89b578e30f958f9b61a076d88a614a9245"
+}

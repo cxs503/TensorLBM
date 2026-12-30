@@ -1,0 +1,111 @@
+{
+  "schema": "suboff-m36124-independent-raw/v1",
+  "source_commit": "a2837f873cddee04ff3dccf857b68d2cc9497357",
+  "script_sha256": "a37cd19a64f1d3ccaec2abf88cb8ad5eccc8c9337b7a21dffdbb5d956303c82c",
+  "config": {
+    "L": 12.0,
+    "n_steps": 50,
+    "device": "cpu",
+    "dtype": "float64",
+    "solver": "gemm",
+    "form": "split",
+    "init": "rest",
+    "weight_mode": "sdf",
+    "checkpoint": false,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "epsilon": 0.5,
+    "probe_start": 0,
+    "wall_method": "free-slip",
+    "backward_precision": "float64",
+    "fd_eps": 0.0001,
+    "torch_num_threads": 1,
+    "torch_version": "2.7.1"
+  },
+  "theta0": {
+    "r_over_l": 0.058343057176196034,
+    "sail_scale": 1.0,
+    "fin_scale": 1.0,
+    "l_over_d_mult": 1.0,
+    "nose_len_mult": 1.0,
+    "stern_len_mult": 1.0,
+    "sail_x_mult": 1.0
+  },
+  "baseline": {
+    "fx": 0.6996236704577199,
+    "cd": 7.363095725079262,
+    "r_over_l": 0.058343057176196034
+  },
+  "ad": {
+    "pass1": {
+      "r_over_l": -92.1882239668796,
+      "sail_scale": 0.0,
+      "fin_scale": 0.0,
+      "l_over_d_mult": -3.191990111071964,
+      "nose_len_mult": -0.09176279836589636,
+      "stern_len_mult": -0.231895107225695,
+      "sail_x_mult": 0.0
+    },
+    "pass2": {
+      "r_over_l": -92.1882239668796,
+      "sail_scale": 0.0,
+      "fin_scale": 0.0,
+      "l_over_d_mult": -3.191990111071964,
+      "nose_len_mult": -0.09176279836589636,
+      "stern_len_mult": -0.231895107225695,
+      "sail_x_mult": 0.0
+    }
+  },
+  "fd": {
+    "r_over_l": {
+      "h": 0.0001,
+      "theta_plus": 0.05844305717619604,
+      "theta_minus": 0.05824305717619603,
+      "loss_plus": 7.353893664714765,
+      "loss_minus": 7.372331367434446
+    },
+    "sail_scale": {
+      "h": 0.0001,
+      "theta_plus": 1.0001,
+      "theta_minus": 0.9999,
+      "loss_plus": 7.363095725079262,
+      "loss_minus": 7.363095725079262
+    },
+    "fin_scale": {
+      "h": 0.0001,
+      "theta_plus": 1.0001,
+      "theta_minus": 0.9999,
+      "loss_plus": 7.363095725079262,
+      "loss_minus": 7.363095725079262
+    },
+    "l_over_d_mult": {
+      "h": 0.0001,
+      "theta_plus": 1.0001,
+      "theta_minus": 0.9999,
+      "loss_plus": 7.362776582086855,
+      "loss_minus": 7.363414980263229
+    },
+    "nose_len_mult": {
+      "h": 0.0001,
+      "theta_plus": 1.0001,
+      "theta_minus": 0.9999,
+      "loss_plus": 7.3630865489527,
+      "loss_minus": 7.3631049015122105
+    },
+    "stern_len_mult": {
+      "h": 0.0001,
+      "theta_plus": 1.0001,
+      "theta_minus": 0.9999,
+      "loss_plus": 7.363072536232388,
+      "loss_minus": 7.363118915256604
+    },
+    "sail_x_mult": {
+      "h": 0.0001,
+      "theta_plus": 1.0001,
+      "theta_minus": 0.9999,
+      "loss_plus": 7.363095725079262,
+      "loss_minus": 7.363095725079262
+    }
+  }
+}

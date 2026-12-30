@@ -1,0 +1,20 @@
+{
+  "command": "PYTHONPATH=src tools/theme_adapp_1230_0339_27_m36124_audit.py check --raw docs/theme-adapp-1230-0339-27/raw_audit.json --results docs/theme-adapp-1230-0339-27/results.json",
+  "returncode": 0,
+  "stdout": {
+    "overall_pass": true,
+    "checks": {
+      "ad_repeat_exact": true,
+      "fd_recompute_exact": true,
+      "relative_errors_recompute_exact": true,
+      "baseline_normalization_exact": true,
+      "rankings_recompute_exact": true,
+      "ad_fd_rankings_exact": true,
+      "ad_fd_within_limit": true,
+      "all_gradients_finite": true,
+      "archived_within_tolerance": true,
+      "archived_rankings_exact": true
+    }
+  },
+  "stderr": ""
+}

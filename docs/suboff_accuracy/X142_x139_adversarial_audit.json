@@ -1,0 +1,613 @@
+{
+  "schema": "suboff-accuracy-x142-x139-adversarial-audit/v1",
+  "target": {
+    "name": "X139 strict evidence gate for the X136/X21 archived Reynolds-number report",
+    "commit": "e755aa2072ea5a85e90b4ef0539f647418739ae8",
+    "tool": "tools/suboff_accuracy/x139_x136_adversarial_audit.py",
+    "evidence": "docs/suboff_accuracy/X139_x136_adversarial_audit.json",
+    "tool_sha256": "7425386ec7e33af1b15f825858a8269eafa7beae14f2f4ba86b20411d7c9ff17",
+    "evidence_json_sha256": "81cb733c99fb03e1dfa342a50cf22f0d1af3d7371f0de0913b7a3cd25d5e38df",
+    "evidence_markdown_sha256": "784d629c8708b1f5ca534cb6a99335cce55ee68f833c5eb9b8a05eefd705cade"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "independence_limitation": "One executor implemented and ran the audit; no second model or external reviewer has repeated it. Baseline hashes and row arithmetic are recomputed in X142, while target mutation behavior is re-executed through the archived X139 entry points.",
+    "reference_contract_note": "The X142 strict reference intentionally adds a source manifest and paired warmup contract; it is an audit reference, not a drop-in production validator."
+  },
+  "summary": {
+    "n_baseline_source_hashes": 89,
+    "n_baseline_hash_matches": 89,
+    "n_baseline_rows": 94,
+    "n_baseline_row_matches": 94,
+    "max_baseline_relative_error": 0.0,
+    "n_target_artifact_tree_errors": 0,
+    "n_target_old_mutations": 31,
+    "n_target_old_mutation_matches": 31,
+    "n_mutations": 31,
+    "n_x139_false_accepts": 31,
+    "n_x142_strict_rejections": 31,
+    "clean_control_pass": true,
+    "baseline_pass": true,
+    "target_gate_pass": false,
+    "strict_reference_pass": true
+  },
+  "baseline": {
+    "n_target_source_hashes": 89,
+    "n_target_hash_matches": 89,
+    "n_target_rows": 94,
+    "n_target_row_matches": 94,
+    "max_target_row_relative_error": 0.0,
+    "n_target_artifact_tree_errors": 0,
+    "target_artifact_errors": [],
+    "n_target_old_mutations": 31,
+    "n_target_old_mutation_matches": 31,
+    "target_clean_control_pass": true,
+    "row_errors": []
+  },
+  "clean_control": {
+    "clean_rows": 4,
+    "clean_x139_repo_errors": [],
+    "clean_x142_repo_errors": [],
+    "clean_x139_bundle_errors": [],
+    "clean_x142_bundle_errors": [],
+    "valid_solver_run_x139_errors": [],
+    "valid_solver_run_x142_errors": [],
+    "pass": true
+  },
+  "mutations": [
+    {
+      "name": "alias_warmup_exceeds_steps",
+      "class": "alias_and_exact_integer",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "/configuration: duplicate aliases for numeric concept warmup_steps: warmup_steps, warmup",
+        "/configuration: steps and warmup_steps must each appear exactly once"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "alias_steps_duplicate",
+      "class": "alias_and_exact_integer",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "/configuration: duplicate aliases for numeric concept steps: steps, n_steps",
+        "/configuration: steps and warmup_steps must each appear exactly once"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "alias_warmup_equal_steps",
+      "class": "alias_and_exact_integer",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "/configuration: duplicate aliases for numeric concept warmup_steps: warmup_steps, warmup",
+        "/configuration: steps and warmup_steps must each appear exactly once"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "steps_warmup_uint53_overflow",
+      "class": "alias_and_exact_integer",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "/configuration/warmup_steps: warmup_steps must be less than steps",
+        "/configuration: sampling window must be at least 20 percent of steps"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_empty",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/ct_time_series: series must not be empty"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_single_string_step",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/ct_time_series[0]/step: series step must be a positive JSON integer"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_single_missing_ct",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/ct_time_series[0]: series sample must contain exactly one total C_T field"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_one_dict_plus_scalar",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/ct_time_series[1]: series sample must be an object"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_two_dicts_missing_steps",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "/ct_time_series[0]: series sample must contain exactly one step/time field",
+        "/ct_time_series[1]: series sample must contain exactly one step/time field"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_two_scalars",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "/ct_time_series[0]: series sample must be an object",
+        "/ct_time_series[1]: series sample must be an object"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_step_fractional",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/ct_time_series[0]/step: series step must be a positive JSON integer"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_second_step_alias_invalid",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/ct_time_series[1]: series sample must contain exactly one step/time field"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_duplicate_step_alias",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "/ct_time_series[0]: series sample must contain exactly one step/time field",
+        "/ct_time_series[1]: series sample must contain exactly one step/time field"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "series_single_bool_step",
+      "class": "series_contract",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/ct_time_series[0]/step: series step must be a positive JSON integer"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "y_plus_mean_below_min",
+      "class": "internal_statistics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/result: y_plus statistics must satisfy min <= mean <= max"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "y_plus_max_below_min",
+      "class": "internal_statistics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/result: y_plus statistics must satisfy min <= mean <= max"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "y_plus_max_below_mean",
+      "class": "internal_statistics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/result: y_plus statistics must satisfy min <= mean <= max"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "warmup_equals_steps",
+      "class": "internal_statistics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "/configuration/warmup_steps: warmup_steps must be less than steps",
+        "/configuration: sampling window must be at least 20 percent of steps"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "lattice_speed_above_quarter",
+      "class": "physical_range",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/configuration/lattice_speed: lattice_speed must be below 0.25"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "zero_steps_zero_warmup",
+      "class": "physical_range",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/configuration/steps: steps must be a positive JSON integer"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "smagorinsky_cs_above_one",
+      "class": "physical_range",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "/configuration/smagorinsky_cs: smagorinsky_cs must not exceed 1"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "case_string_length",
+      "class": "anchor_type_semantics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "case/conventions/L_max_m: L_max_m must be a real JSON number"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "case_string_speed",
+      "class": "anchor_type_semantics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "case/anchors[0]/speed_kn: speed_kn must be a real JSON number"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "case_string_viscosity",
+      "class": "anchor_type_semantics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "case/conventions/nu_m2_s: nu_m2_s must be a real JSON number"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "sp0_string_reference",
+      "class": "anchor_type_semantics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "SP0/normalization/frozen_gate_reference: C_T reference must be a real JSON number"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "sp0_bool_reference",
+      "class": "anchor_type_semantics",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "SP0/normalization/frozen_gate_reference: C_T reference must be a real JSON number"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "bundle_generated_utc_non_utc_offset",
+      "class": "bundle_path_and_timezone",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "saved evidence.generated_utc: timezone must be UTC"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "root_symlink",
+      "class": "bundle_path_and_timezone",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 6,
+      "x142_errors": [
+        "evidence root must not be a symbolic link",
+        "benchmarks/LBM-SUBOFF-BENCH/case.json: evidence root must not be a symbolic link",
+        "docs/suboff_accuracy/SP0_analysis.json: evidence root must not be a symbolic link",
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: evidence root must not be a symbolic link",
+        "docs/evidence/suboff-extra.json: evidence root must not be a symbolic link"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "manifest_missing_listed_evidence",
+      "class": "source_manifest",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 2,
+      "x142_errors": [
+        "docs/evidence/suboff-extra.json: required regular file is missing",
+        "benchmarks/LBM-SUBOFF-BENCH/source_manifest.json: listed source is missing: docs/evidence/suboff-extra.json"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "manifest_unlisted_evidence",
+      "class": "source_manifest",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/source_manifest.json: source is not listed in manifest: docs/evidence/suboff-unlisted.json"
+      ],
+      "x142_exception": null
+    },
+    {
+      "name": "manifest_missing",
+      "class": "source_manifest",
+      "x139_accepted": true,
+      "x139_error_count": 0,
+      "x139_errors": [],
+      "x139_exception": null,
+      "x142_rejected": true,
+      "x142_error_count": 1,
+      "x142_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/source_manifest.json: required regular file is missing"
+      ],
+      "x142_exception": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "X142-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X139 cross-field checks inspect only the first alias and convert step counts to binary64, so duplicate aliases and a warmup/steps pair above 2^53 evade exact integer validation.",
+      "evidence": [
+        "alias_warmup_exceeds_steps",
+        "alias_steps_duplicate",
+        "alias_warmup_equal_steps",
+        "steps_warmup_uint53_overflow"
+      ],
+      "remediation": "Reject duplicate numeric-concept aliases and compare step counts as exact JSON integers before any float conversion."
+    },
+    {
+      "id": "X142-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X139 recognizes a series only when at least two dictionaries and one step key are present, and it validates only the first step/time alias; empty, singleton, scalar, missing-step, fractional-step, and ambiguous series are accepted.",
+      "evidence": [
+        "series_empty",
+        "series_single_string_step",
+        "series_single_missing_ct",
+        "series_one_dict_plus_scalar",
+        "series_two_dicts_missing_steps",
+        "series_two_scalars",
+        "series_step_fractional",
+        "series_second_step_alias_invalid",
+        "series_duplicate_step_alias",
+        "series_single_bool_step"
+      ],
+      "remediation": "Validate every series-named list as a nonempty sequence of objects with exactly one positive total C_T and exactly one strictly increasing step/time field; require integer step/iteration fields."
+    },
+    {
+      "id": "X142-F3",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X139 checks y+ values only against declared bounds and only rejects warmup>steps, allowing min/mean/max contradictions and a zero-length sampling window.",
+      "evidence": [
+        "y_plus_mean_below_min",
+        "y_plus_max_below_min",
+        "y_plus_max_below_mean",
+        "warmup_equals_steps"
+      ],
+      "remediation": "Enforce min<=mean<=max and require 0<=warmup<steps with at least 20 percent of steps remaining for sampling."
+    },
+    {
+      "id": "X142-F4",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Required anchor files are only JSON-parsed; string and boolean values for length, speed, viscosity, and the frozen C_T reference are coerced by report generation and accepted.",
+      "evidence": [
+        "case_string_length",
+        "case_string_speed",
+        "case_string_viscosity",
+        "sp0_string_reference",
+        "sp0_bool_reference"
+      ],
+      "remediation": "Validate anchor conventions and the frozen reference as finite positive JSON numbers, explicitly rejecting booleans and strings."
+    },
+    {
+      "id": "X142-F5",
+      "severity": "high",
+      "blocking": true,
+      "finding": "X139 has no source-completeness manifest for docs/evidence files, so deletion of listed evidence, addition of unlisted evidence, and removal of the manifest itself are all accepted.",
+      "evidence": [
+        "manifest_missing_listed_evidence",
+        "manifest_unlisted_evidence",
+        "manifest_missing"
+      ],
+      "remediation": "Require a strict manifest and compare its unique relative regular-file set exactly against the scanned source set."
+    },
+    {
+      "id": "X142-F6",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "Bundle validation accepts non-UTC timezone offsets and an evidence root that is itself a symbolic link.",
+      "evidence": [
+        "bundle_generated_utc_non_utc_offset",
+        "root_symlink"
+      ],
+      "remediation": "Require generated_utc to have zero UTC offset and reject a symlink evidence root before checking child paths."
+    },
+    {
+      "id": "X142-F7",
+      "severity": "medium",
+      "blocking": true,
+      "finding": "Physical range checks are incomplete: lattice speed above the low-Mach necessary bound, zero-step runs, and Smagorinsky coefficients above one are accepted.",
+      "evidence": [
+        "lattice_speed_above_quarter",
+        "zero_steps_zero_warmup",
+        "smagorinsky_cs_above_one"
+      ],
+      "remediation": "Require positive steps, lattice_speed<0.25, and 0<=smagorinsky_cs<=1 in addition to the existing positivity checks."
+    }
+  ],
+  "checks_not_run": [
+    "flow-solver run or physical C_T accuracy assessment",
+    "remote execution",
+    "concurrency, permissions, rollback, and large-allocation exhaustion testing",
+    "independent second-model reproduction",
+    "production integration of the stronger X142 reference contract"
+  ],
+  "disposition": "request_changes_to_X139_before_use_as_a_strict_evidence_gate"
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "CPU GEMM microbenchmark runner and its shipped comparison input. The tracked comparison values have no host or measurement provenance in the file.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/lbm_micro_gemm_bench.py",
+    "tests/test_lbm_micro_gemm_bench.py"
+  ],
+  "config": [
+    "benchmarks/baseline.json"
+  ],
+  "documentation": [
+    "docs/architecture/migrations/benchmark-wheel-deadline-and-gemm-discovery-2026-12-30.json"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": []
+}

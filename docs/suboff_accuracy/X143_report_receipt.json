@@ -1,0 +1,9 @@
+{
+  "http_status": 200,
+  "lane": "X143",
+  "published_at": "2026-12-30T04:23:27.960517+00:00",
+  "report_id": 40041,
+  "scenario_key": "suboff",
+  "schema": "suboff-x143-report-receipt/v1",
+  "title": "DONE — X143 audits X141: 8 false accepts, 5 false rejections, 135 tests pass"
+}
