@@ -1,0 +1,10 @@
+{
+  "src/tensorlbm/kernels/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py": [],
+  "tools/theme_siteadapt_1230_1044_19_bf16_out_alias.py": [],
+  "tests/test_theme_siteadapt_1230_1044_19_bf16_out_alias.py": [],
+  "docs/theme_siteadapt_1230_1044_19/before.json": [],
+  "docs/theme_siteadapt_1230_1044_19/after.json": [],
+  "docs/theme_siteadapt_1230_1044_19/pytest.txt": [],
+  "docs/theme_siteadapt_1230_1044_19/pytest.exitcode": [],
+  "docs/theme_siteadapt_1230_1044_19/report.md": []
+}
