@@ -1,0 +1,520 @@
+{
+  "baseline": {
+    "committed_artifact_reproduced": true,
+    "max_budget_rel_diff": 0.0,
+    "n_budget_matches": 4,
+    "n_budget_rows": 4,
+    "n_evidence_rows": 5,
+    "n_original_control_accepts": 7,
+    "n_original_controls": 7,
+    "n_source_hash_matches": 5,
+    "n_target_defects": 35,
+    "n_target_probes": 35,
+    "original_numeric_coverage_control_present": true
+  },
+  "baseline_pass": true,
+  "checks_not_run": [
+    "Remote solver execution",
+    "Independent run-length wall-clock validation",
+    "Main-anchor C_T accuracy or stationarity",
+    "Full repository test suite",
+    "Independent second-model review",
+    "Catalog-level duplicate-id selection test",
+    "Concurrency, permissions, rollback, and large-allocation exhaustion"
+  ],
+  "disposition": "REQUEST_CHANGES",
+  "disposition_reason": "X134's strict reference still accepts inconsistent budgets, numeric categorical placeholders, and missing or malformed row ids; do not use it to promote future confirmation candidates until repaired.",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": "11/11 budget mutations were ELIGIBLE; X135 rejected 11/11.",
+      "id": "F1",
+      "remediation": "When step-time fields are present, require all three and recompute wall_s, wall_h, node_hours, and rank_hours; require nodes/node_hours and procs/rank_hours to be paired.",
+      "severity": "HIGH",
+      "title": "Strict reference never recomputes budget identities or count/cost pairing"
+    },
+    {
+      "blocking": true,
+      "evidence": "7/7 categorical mutations were ELIGIBLE. X134's own C04 legal control is a numeric-coverage row, which is not semantically categorical.",
+      "id": "F2",
+      "remediation": "Require non-empty strings for lattice, GEMM, checkpoint, collision, and wall_treatment; replace the numeric-coverage legal control with a string-category control.",
+      "severity": "HIGH",
+      "title": "REAL categorical dimensions accept numeric placeholders and nonpositive numbers"
+    },
+    {
+      "blocking": true,
+      "evidence": "5/5 missing, null, empty, container, or boolean ids were ELIGIBLE.",
+      "id": "F3",
+      "remediation": "Require a non-empty string id before a row can be eligible; catalog-level validation should also reject duplicate ids.",
+      "severity": "HIGH",
+      "title": "Row identity is not validated before candidate selection"
+    },
+    {
+      "blocking": false,
+      "evidence": "X134 test_legal_controls_are_accepted requires C04 to pass, so the current green suite protects the categorical false-accept behavior.",
+      "id": "F4",
+      "remediation": "Add invariant tests for budget identities, count/cost pairing, categorical string semantics, and row identity rather than only replaying X125 probes.",
+      "severity": "MEDIUM",
+      "title": "Existing X134 tests encode the invalid numeric-category control"
+    }
+  ],
+  "hypothesis_supported": true,
+  "independence_limitations": [
+    "Same executor and working-tree context; no second model or human reviewer repeated this audit",
+    "The stricter reference shares the frozen protocol thresholds and checked-in X134 evidence",
+    "No solver run, remote job, accelerator job, or physical C_T accuracy evaluation"
+  ],
+  "overstated_claims_avoided": [
+    "No archived or new C_T is claimed accurate or stationary",
+    "No engineering acceptance or independent verification is claimed",
+    "The X134 baseline and current zero-eligible X119 snapshot are preserved"
+  ],
+  "probes": {
+    "controls": [
+      {
+        "description": "full consistent budget and string categories",
+        "id": "L01",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "cost-only wall-hour budget",
+        "id": "L02",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "consistent two-node thirty-two-rank budget",
+        "id": "L03",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "zero Mach",
+        "id": "L04",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "L=120 with matching coverage",
+        "id": "L05",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "budget grade B",
+        "id": "L06",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "null node pair and consistent rank pair",
+        "id": "L07",
+        "reference_accepted": true,
+        "target_accepted": true
+      },
+      {
+        "description": "empty withheld_reasons and two completed runs",
+        "id": "L08",
+        "reference_accepted": true,
+        "target_accepted": true
+      }
+    ],
+    "n_controls": 8,
+    "n_probes": 23,
+    "n_reference_control_accepts": 8,
+    "n_reference_rejections": 23,
+    "n_target_control_accepts": 8,
+    "n_target_false_accepts": 23,
+    "n_target_untyped_exceptions": 0,
+    "probes": [
+      {
+        "description": "wall_s differs from s_per_step times steps",
+        "family": "budget_identity",
+        "id": "B01",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "wall_h differs from wall_s divided by 3600",
+        "family": "budget_identity",
+        "id": "B02",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "node_hours differs from wall_h times nodes",
+        "family": "budget_identity",
+        "id": "B03",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "rank_hours differs from wall_h times procs",
+        "family": "budget_identity",
+        "id": "B04",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "steps differs from the step-time identity",
+        "family": "budget_identity",
+        "id": "B05",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "nodes differs from the node-hour identity",
+        "family": "budget_identity",
+        "id": "B06",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "procs differs from the rank-hour identity",
+        "family": "budget_identity",
+        "id": "B07",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "nodes is positive but node_hours is null",
+        "family": "budget_pairing",
+        "id": "B08",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "procs is positive but rank_hours is null",
+        "family": "budget_pairing",
+        "id": "B09",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "node_hours is present but nodes is absent",
+        "family": "budget_pairing",
+        "id": "B10",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "rank_hours is present but procs is absent",
+        "family": "budget_pairing",
+        "id": "B11",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "lattice REAL value is numeric",
+        "family": "categorical_semantics",
+        "id": "C01",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "GEMM REAL value is numeric",
+        "family": "categorical_semantics",
+        "id": "C02",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "checkpoint REAL value is numeric",
+        "family": "categorical_semantics",
+        "id": "C03",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "collision REAL value is numeric",
+        "family": "categorical_semantics",
+        "id": "C04",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "wall_treatment REAL value is numeric",
+        "family": "categorical_semantics",
+        "id": "C05",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "lattice REAL value is negative numeric",
+        "family": "categorical_semantics",
+        "id": "C06",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "GEMM REAL value is zero numeric",
+        "family": "categorical_semantics",
+        "id": "C07",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "row id is missing",
+        "family": "row_identity",
+        "id": "I01",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "row id is null",
+        "family": "row_identity",
+        "id": "I02",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "row id is empty",
+        "family": "row_identity",
+        "id": "I03",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "row id is a list",
+        "family": "row_identity",
+        "id": "I04",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "row id is boolean",
+        "family": "row_identity",
+        "id": "I05",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      }
+    ]
+  },
+  "reviewed_commit": "a74e8e93c6a76ebb363e1abd534c5f89e997613c",
+  "schema": "suboff-x134-strict-reference-adversarial-audit/v1",
+  "scope": [
+    "Read-only reproduction of X134 committed evidence and its 35 X125 counterexamples",
+    "Twenty-three predeclared single-concept mutations of budget identity, categorical semantics, and row identity",
+    "Eight legal controls covering full and cost-only budgets, multi-rank accounting, zero Mach, L=120, grade B, and null optional pairs",
+    "Independent Decimal budget-identity and string-category reference"
+  ],
+  "source_sha256": {
+    "docs/suboff_accuracy/X134_x125_adversarial_audit.json": "a16aabbfd2c1fc9d04c7dbbcf93e69450eba91e3f37f6205a4bf7f4abbed5abe",
+    "docs/suboff_accuracy/X134_x125_adversarial_audit.md": "62a8b9127d25e772ef936e2e9e8b3f60ef66a27bcaf671ac7b644da753063133",
+    "tools/suboff_accuracy/x134_test_x125_adversarial_audit.py": "a78ff953d3eefbbe39d7dfd767ae28664448695ddf81410267cbab70bf41f35d",
+    "tools/suboff_accuracy/x134_x125_adversarial_audit.py": "263aedfc620b411080d00b7c208e48f899b81527ed0deb047eb8c2c4ae477d4d"
+  },
+  "strict_reference_pass": true,
+  "target": "X134",
+  "target_gate_pass": false,
+  "target_last_commit": "a74e8e93c6a76ebb363e1abd534c5f89e997613c",
+  "tool": "X135"
+}
