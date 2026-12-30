@@ -259,6 +259,24 @@ def _validate_positive_scalar(name: str, value: Any, *, allow_tensor: bool) -> N
         raise ValueError(f"{name} must be finite and positive")
 
 
+def _validate_drag_scalar(name: str, value: Any, *, positive: bool) -> None:
+    """Validate one drag-normalisation scalar without detaching valid tensors."""
+    if isinstance(value, torch.Tensor):
+        if value.ndim != 0 or value.dtype == torch.bool or value.is_complex():
+            raise ValueError(f"{name} must be a real scalar or 0-dim tensor")
+        detached = value.detach()
+        if not bool(torch.isfinite(detached)) or (positive and not bool(detached > 0)):
+            qualifier = "finite and positive" if positive else "finite"
+            raise ValueError(f"{name} must be {qualifier}")
+        return
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise ValueError(f"{name} must be a real scalar or 0-dim tensor")
+    numeric = float(value)
+    if not math.isfinite(numeric) or (positive and numeric <= 0.0):
+        qualifier = "finite and positive" if positive else "finite"
+        raise ValueError(f"{name} must be {qualifier}")
+
+
 def _validate_suboff_mults(mults: dict | None) -> dict:
     """Return a validated copy of the differentiable SUBOFF geometry overrides.
 
@@ -400,9 +418,16 @@ class SuboffAdConfig:
         """``Cd = fx / (0.5 rho0 u_in^2 pi D L)`` with ``D = 2 r_over_l L`` (bare hull).
 
         Pass the geometry's tensor ``r_over_l`` when differentiating with respect to that
-        parameter; otherwise the normalisation is a detached Python float.
+        parameter; otherwise the normalisation is a detached Python float.  The force and every
+        normalisation scalar must be finite real scalars; ratio, length, speed and density must
+        additionally be positive.  Validation reads detached values only and preserves the graph.
         """
         r = self.r_over_l if r_over_l is None else r_over_l
+        _validate_drag_scalar("fx", fx, positive=False)
+        _validate_drag_scalar("r_over_l", r, positive=True)
+        _validate_drag_scalar("L", self.L, positive=True)
+        _validate_drag_scalar("u_in", self.u_in, positive=True)
+        _validate_drag_scalar("rho0", self.rho0, positive=True)
         return fx / (0.5 * self.rho0 * self.u_in**2 * math.pi * 2.0 * r * self.L * self.L)
 
 

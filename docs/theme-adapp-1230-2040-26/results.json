@@ -1,0 +1,780 @@
+{
+  "contract": {
+    "fixed_value_error_rejected": 42,
+    "gradient_passed": 4,
+    "gradient_total": 4,
+    "invalid_total": 42,
+    "legacy_raised": 7,
+    "legacy_returned": 35,
+    "micro_rollout_passed": true,
+    "relative_tolerance": 1e-12,
+    "valid_bitwise_passed": 12,
+    "valid_total": 12
+  },
+  "gradients": {
+    "loss": 21.064277879938718,
+    "rows": [
+      {
+        "ad": 10.532138939969359,
+        "analytic": 10.532138939969359,
+        "parameter": "fx",
+        "passed": true,
+        "relative_error": 0.0
+      },
+      {
+        "ad": -361.30836843805696,
+        "analytic": -361.3083684380569,
+        "parameter": "r_over_l",
+        "passed": true,
+        "relative_error": 1.5732660471315184e-16
+      },
+      {
+        "ad": -702.1425959979573,
+        "analytic": -702.1425959979573,
+        "parameter": "u_in",
+        "passed": true,
+        "relative_error": 0.0
+      },
+      {
+        "ad": -21.064277879938718,
+        "analytic": -21.064277879938718,
+        "parameter": "rho0",
+        "passed": true,
+        "relative_error": 0.0
+      }
+    ]
+  },
+  "invalid_cases": [
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be finite",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "nan",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "fx_nan"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be finite",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "inf",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "fx_pos_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be finite",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "-inf",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "fx_neg_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "10.532138939969359",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "fx_bool"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": "TypeError",
+        "finite": null,
+        "repr": null,
+        "result_type": null,
+        "status": "raised"
+      },
+      "name": "fx_string"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "(10.532138939969359+0j)",
+        "result_type": "complex",
+        "status": "returned"
+      },
+      "name": "fx_complex"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": "TypeError",
+        "finite": null,
+        "repr": null,
+        "result_type": null,
+        "status": "raised"
+      },
+      "name": "fx_none"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be finite",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "tensor(nan, dtype=torch.float64)",
+        "result_type": "torch.torch.float64",
+        "status": "returned"
+      },
+      "name": "fx_tensor_nan"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be finite",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "tensor(inf, dtype=torch.float64)",
+        "result_type": "torch.torch.float64",
+        "status": "returned"
+      },
+      "name": "fx_tensor_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "tensor(10.5321)",
+        "result_type": "torch.torch.float32",
+        "status": "returned"
+      },
+      "name": "fx_tensor_bool"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": null,
+        "repr": "tensor(10.5321+0.j, dtype=torch.complex128)",
+        "result_type": "torch.torch.complex128",
+        "status": "returned"
+      },
+      "name": "fx_tensor_complex"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "fx must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "tensor([10.5321, 21.0643], dtype=torch.float64)",
+        "result_type": "torch.torch.float64",
+        "status": "returned"
+      },
+      "name": "fx_tensor_vector"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "nan",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "r_nan"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "0.0",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "r_pos_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "-0.0",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "r_neg_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": "ZeroDivisionError",
+        "finite": null,
+        "repr": null,
+        "result_type": null,
+        "status": "raised"
+      },
+      "name": "r_zero"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "-21.064277879938718",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "r_negative"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "1.228047400400427",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "r_bool"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": "TypeError",
+        "finite": null,
+        "repr": null,
+        "result_type": null,
+        "status": "raised"
+      },
+      "name": "r_string"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "(21.064277879938718+0j)",
+        "result_type": "complex",
+        "status": "returned"
+      },
+      "name": "r_complex"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "tensor(nan, dtype=torch.float64)",
+        "result_type": "torch.torch.float64",
+        "status": "returned"
+      },
+      "name": "r_tensor_nan"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "tensor(0., dtype=torch.float64)",
+        "result_type": "torch.torch.float64",
+        "status": "returned"
+      },
+      "name": "r_tensor_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "tensor(inf, dtype=torch.float64)",
+        "result_type": "torch.torch.float64",
+        "status": "returned"
+      },
+      "name": "r_tensor_zero"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "tensor(-21.0643, dtype=torch.float64)",
+        "result_type": "torch.torch.float64",
+        "status": "returned"
+      },
+      "name": "r_tensor_negative"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "tensor(1.2280)",
+        "result_type": "torch.torch.float32",
+        "status": "returned"
+      },
+      "name": "r_tensor_bool"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": null,
+        "repr": "tensor(21.0643+0.j, dtype=torch.complex128)",
+        "result_type": "torch.torch.complex128",
+        "status": "returned"
+      },
+      "name": "r_tensor_complex"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "r_over_l must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "tensor([21.0643, 20.4675], dtype=torch.float64)",
+        "result_type": "torch.torch.float64",
+        "status": "returned"
+      },
+      "name": "r_tensor_vector"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "L must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": "ZeroDivisionError",
+        "finite": null,
+        "repr": null,
+        "result_type": null,
+        "status": "raised"
+      },
+      "name": "L_zero"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "L must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "21.064277879938718",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "L_negative"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "L must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "nan",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "L_nan"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "L must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "0.0",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "L_pos_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "L must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "3033.2560147111753",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "L_bool"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "u_in must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": "ZeroDivisionError",
+        "finite": null,
+        "repr": null,
+        "result_type": null,
+        "status": "raised"
+      },
+      "name": "u_zero"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "u_in must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "21.064277879938718",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "u_negative"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "u_in must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "nan",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "u_nan"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "u_in must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "0.0",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "u_pos_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "u_in must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "0.07583140036777936",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "u_bool"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "rho0 must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": "ZeroDivisionError",
+        "finite": null,
+        "repr": null,
+        "result_type": null,
+        "status": "raised"
+      },
+      "name": "rho_zero"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "rho0 must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "-21.064277879938718",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "rho_negative"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "rho0 must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": false,
+        "repr": "nan",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "rho_nan"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "rho0 must be finite and positive",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "0.0",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "rho_pos_inf"
+    },
+    {
+      "fixed": {
+        "exception": "ValueError",
+        "message": "rho0 must be a real scalar or 0-dim tensor",
+        "status": "rejected"
+      },
+      "legacy": {
+        "exception": null,
+        "finite": true,
+        "repr": "21.064277879938718",
+        "result_type": "float",
+        "status": "returned"
+      },
+      "name": "rho_bool"
+    }
+  ],
+  "micro_rollout": {
+    "L": 4.0,
+    "dtype": "float64",
+    "gradient": -1715.6304176391902,
+    "gradient_relative_error": 0.0,
+    "legacy_gradient": -1715.6304176391902,
+    "legacy_loss": 116.70750854480009,
+    "loss": 116.70750854480009,
+    "loss_bitwise_equal": true,
+    "passed": true,
+    "steps": 1
+  },
+  "probe_sha256": "4222bbce878a0e3e2adea6699cdce4698e1677d59e76b80c0c575531ce4ceec4",
+  "schema_version": 1,
+  "task_key": "theme-adapp-1230-2040-26",
+  "valid_controls": [
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "float_positive",
+      "result_type": "float",
+      "value": "21.064277879938718"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "float_negative",
+      "result_type": "float",
+      "value": "-21.064277879938718"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "python_int",
+      "result_type": "float",
+      "value": "21.064277879938718"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "fp32_tensors",
+      "result_type": "torch.torch.float32",
+      "value": "tensor(21.0643)"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "fp64_negative_tensors",
+      "result_type": "torch.torch.float64",
+      "value": "tensor(-21.0643, dtype=torch.float64)"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "fp16_tensors",
+      "result_type": "torch.torch.float16",
+      "value": "tensor(21.0625, dtype=torch.float16)"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "bf16_tensors",
+      "result_type": "torch.torch.bfloat16",
+      "value": "tensor(21., dtype=torch.bfloat16)"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "tensor_fx_float_r",
+      "result_type": "torch.torch.float64",
+      "value": "tensor(21.0643, dtype=torch.float64)"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "float_fx_tensor_r",
+      "result_type": "torch.torch.float64",
+      "value": "tensor(21.0643, dtype=torch.float64)"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "default_ratio",
+      "result_type": "float",
+      "value": "21.04873244286332"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "tensor_physical_parameters",
+      "result_type": "torch.torch.float64",
+      "value": "tensor(21.0643, dtype=torch.float64)"
+    },
+    {
+      "bitwise_equal_to_formula": true,
+      "bitwise_equal_to_legacy": true,
+      "name": "configured_ratio",
+      "result_type": "float",
+      "value": "20.131924596728314"
+    }
+  ]
+}

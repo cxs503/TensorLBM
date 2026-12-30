@@ -1,0 +1,6 @@
+src/tensorlbm/suboff_ad.py: []
+tools/theme_adapp_1230_2040_26_drag_normalization_probe.py: []
+tests/test_theme_adapp_1230_2040_26_drag_normalization_contract.py: []
+docs/theme-adapp-1230-2040-26/results.json: []
+docs/theme-adapp-1230-2040-26/test_evidence.json: []
+docs/theme-adapp-1230-2040-26/REPORT.md: []
