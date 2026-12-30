@@ -1,0 +1,34 @@
+{
+  "checks_not_run": [
+    "non-Linux platform execution",
+    "independently built wheel without LAPACK",
+    "remote CPU runner timing",
+    "independent model-family review"
+  ],
+  "checks_performed": [
+    "three real timeout escape probes",
+    "one real normal-exit escape probe",
+    "subreaper state restoration",
+    "normal completion control",
+    "legal L=4 one-step numerical equivalence",
+    "12 evidence mutations plus CLI tamper rejection",
+    "48 pytest tests across new and related suites"
+  ],
+  "disposition": "implementation complete, pending independent verification",
+  "evidence_checks": {
+    "checks_passed": 11,
+    "checks_total": 11,
+    "passed": true
+  },
+  "implementation_complete": true,
+  "independent_verification": "pending",
+  "pytest_totals": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 48
+  },
+  "results_sha256": "6cdbbbfbadf9a6ebabbead0e10435c14cc593b48bc390dbcac96842695eda75d",
+  "schema": "theme-siteadapt-escape-verification/1",
+  "source_sha256": "c4f582572a9434b5eebcc424701377b5b8bd1328d3b4fa57f03efdd20e815656"
+}

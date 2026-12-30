@@ -1,0 +1,29 @@
+{
+  "runs": [
+    {
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_0431_43_escape_cleanup.py",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 26,
+      "time_s": 10.635
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_0345_30_benchmark_deadline.py tests/test_suboff_fast_cpu_node_smoke.py",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 22,
+      "time_s": 27.539
+    }
+  ],
+  "schema": "theme-siteadapt-escape-pytest/1",
+  "totals": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 48
+  }
+}

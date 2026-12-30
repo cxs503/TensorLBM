@@ -1,0 +1,3 @@
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_0431_43_escape_cleanup.py
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_0345_30_benchmark_deadline.py tests/test_suboff_fast_cpu_node_smoke.py
+totals: tests=48 failures=0 errors=0 skipped=0

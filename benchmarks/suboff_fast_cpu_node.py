@@ -25,9 +25,9 @@ Usage (generic; P and the thread count come from arguments or from the NUMA layo
 ``--P`` defaults to the number of NUMA domains that hold at least one core of the current
 affinity mask, and ``--threads`` defaults to *unset* (the solver then picks its own default, one
 NUMA domain's cores minus two); pass ``--threads N`` to pin it explicitly.
-``--max-wall`` bounds each repeat independently.  On expiry the whole solver process group is
-terminated, partial output is retained, and the repeat is recorded as a failure with return code
-124.  Omitting the option preserves the historical unbounded driver path.
+``--max-wall`` bounds each repeat independently.  On expiry the solver process group and any
+adopted escaped descendants are terminated, partial output is retained, and the repeat is
+recorded as a failure with return code 124.  Omitting the option preserves the historical unbounded driver path.
 
 Node identity is deliberately not recorded: the JSON carries only an operator-supplied label and
 numeric node signatures (core count, domain count, load, free memory).
@@ -36,6 +36,7 @@ numeric node signatures (core count, domain count, load, free memory).
 from __future__ import annotations
 
 import argparse
+import ctypes
 import datetime as _dt
 import hashlib
 import json
@@ -47,6 +48,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 SCHEMA = "tensorlbm-suboff-fast-cpu-node-bench/1"
@@ -235,7 +237,9 @@ def _argparse_positive_seconds(value: str) -> float:
         raise argparse.ArgumentTypeError(str(exc)) from exc
 
 
-def _terminate_process_group(proc: subprocess.Popen) -> None:
+def _terminate_process_group(
+    proc: subprocess.Popen, protected_pids: set[int] | None = None
+) -> None:
     """Terminate a timed-out solver and every worker in its process group."""
     if os.name == "posix":
         try:
@@ -255,6 +259,8 @@ def _terminate_process_group(proc: subprocess.Popen) -> None:
             proc.wait(timeout=0.5)
         except subprocess.TimeoutExpired:
             pass
+        if protected_pids is not None:
+            _terminate_child_processes(protected_pids | {proc.pid})
         return
     proc.terminate()
     try:
@@ -262,6 +268,8 @@ def _terminate_process_group(proc: subprocess.Popen) -> None:
     except subprocess.TimeoutExpired:
         proc.kill()
         proc.wait(timeout=0.5)
+    if protected_pids is not None:
+        _terminate_child_processes(protected_pids | {proc.pid})
 
 
 def _partial_text(value: object) -> str:
@@ -270,6 +278,83 @@ def _partial_text(value: object) -> str:
     if isinstance(value, bytes):
         return value.decode("utf-8", errors="replace")
     return str(value)
+
+
+_PR_SET_CHILD_SUBREAPER = 36
+_PR_GET_CHILD_SUBREAPER = 37
+
+
+@contextmanager
+def _child_subreaper():
+    """Temporarily adopt orphaned descendants on Linux.
+
+    A solver worker can start a new session and leave the process group
+    created for the benchmark child.  As a subreaper, this driver adopts such
+    workers when their parent exits, so timeout cleanup can kill them
+    explicitly instead of leaving them behind with the output pipes open.
+    """
+    if os.name != "posix" or not Path("/proc/self/task").is_dir():
+        yield False
+        return
+    libc = ctypes.CDLL(None, use_errno=True)
+    try:
+        prctl = libc.prctl
+    except AttributeError:
+        yield False
+        return
+    prctl.restype = ctypes.c_int
+    previous = ctypes.c_int()
+    if prctl(_PR_GET_CHILD_SUBREAPER, ctypes.byref(previous), 0, 0, 0) != 0:
+        yield False
+        return
+    if prctl(_PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) != 0:
+        yield False
+        return
+    try:
+        yield True
+    finally:
+        prctl(_PR_SET_CHILD_SUBREAPER, previous.value, 0, 0, 0)
+
+
+def _child_pids() -> set[int]:
+    """Return direct children of every thread in this process."""
+    root = Path("/proc/%d/task" % os.getpid())
+    try:
+        tasks = list(root.iterdir())
+    except OSError:
+        return set()
+    children: set[int] = set()
+    for task in tasks:
+        try:
+            values = (task / "children").read_text(encoding="utf-8").split()
+        except OSError:
+            continue
+        for value in values:
+            try:
+                children.add(int(value))
+            except ValueError:
+                continue
+    return children
+
+
+def _terminate_child_processes(protected_pids: set[int]) -> None:
+    """Kill and reap newly adopted descendants without unbounded waiting."""
+    deadline = time.monotonic() + 0.5
+    while time.monotonic() < deadline:
+        children = _child_pids() - protected_pids
+        if not children:
+            return
+        for pid in children:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+        for pid in children:
+            try:
+                os.waitpid(pid, os.WNOHANG)
+            except (ChildProcessError, OSError):
+                pass
+        time.sleep(0.01)
 
 
 def _run_solver(
@@ -287,41 +372,47 @@ def _run_solver(
         )
         return completed.stdout, completed.stderr, completed.returncode, False
 
-    proc = subprocess.Popen(
-        cmd,
-        cwd=str(cwd),
-        env=env,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        start_new_session=(os.name == "posix"),
-    )
-    try:
-        stdout, stderr = proc.communicate(timeout=max_wall_s)
-        return stdout, stderr, proc.returncode, False
-    except subprocess.TimeoutExpired:
-        _terminate_process_group(proc)
+    protected_children = _child_pids()
+    with _child_subreaper() as subreaper_enabled:
+        proc = subprocess.Popen(
+            cmd,
+            cwd=str(cwd),
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            start_new_session=(os.name == "posix"),
+        )
         try:
-            stdout, stderr = proc.communicate(timeout=1.0)
-        except subprocess.TimeoutExpired as exc:
-            # Never turn a solver deadline into another unbounded driver wait.
+            stdout, stderr = proc.communicate(timeout=max_wall_s)
+            if subreaper_enabled:
+                _terminate_child_processes(protected_children | {proc.pid})
+            return stdout, stderr, proc.returncode, False
+        except subprocess.TimeoutExpired:
+            _terminate_process_group(
+                proc, protected_children if subreaper_enabled else None
+            )
             try:
-                proc.kill()
-            except OSError:
-                pass
-            try:
-                proc.wait(timeout=1.0)
-            except subprocess.TimeoutExpired:
-                pass
-            for stream in (proc.stdout, proc.stderr):
-                if stream is not None:
-                    try:
-                        stream.close()
-                    except OSError:
-                        pass
-            stdout = _partial_text(exc.output)
-            stderr = _partial_text(exc.stderr)
-        return stdout, stderr, 124, True
+                stdout, stderr = proc.communicate(timeout=1.0)
+            except subprocess.TimeoutExpired as exc:
+                # Never turn a solver deadline into another unbounded driver wait.
+                try:
+                    proc.kill()
+                except OSError:
+                    pass
+                try:
+                    proc.wait(timeout=1.0)
+                except subprocess.TimeoutExpired:
+                    pass
+                for stream in (proc.stdout, proc.stderr):
+                    if stream is not None:
+                        try:
+                            stream.close()
+                        except OSError:
+                            pass
+                stdout = _partial_text(exc.output)
+                stderr = _partial_text(exc.stderr)
+            return stdout, stderr, 124, True
 
 
 def _json_object_without_duplicate_keys(pairs: list[tuple[str, object]]) -> dict:
