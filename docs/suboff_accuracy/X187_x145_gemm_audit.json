@@ -1,0 +1,328 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x187.x145_gemm_audit.v1",
+  "target": {
+    "lane": "X145",
+    "commit": "5a3a4be9f4456ba16d9aa712f18ee4f28b615a94",
+    "tool": "tools/suboff_accuracy/x145_fastpath_gemm.py",
+    "test": "tools/suboff_accuracy/x145_test_fastpath_gemm.py",
+    "tool_sha256": "b13e60ccb0df661875bb54532939356247b65c350927c0bc746a3ca555a9f4ae",
+    "test_sha256": "16f94efa4a04aee32c6a05f5c359234466b781ef4d37e5dadec0ef58428e12a6",
+    "claim": "fast_cpu and reference GEMM paths agree within 1e-6 over 50 steps"
+  },
+  "prereg": {
+    "sha256": "e897c9a0fd760f0718e42799b446fb9412a31055129e0f0792b29423de3ce17d",
+    "document": {
+      "lane": "X187",
+      "kind": "audit",
+      "target": "X145 fast_cpu GEMM equivalence completion claim (commit 5a3a4be9f445)",
+      "hypothesis": "X145 的 pytest 通过不能证明 GEMM 等价性：测试只重复调用同一条 run_suboff_fast 路径，differentiable_step_gemm 与 gemm_step._mm 调用数均为 0，且 pass_timing 恒为 True；run_audit 会在参考路径初始化时因 InletSpec(u_in=...) 非法关键字在 0 求解步失败。按生产几何、边界、初值和 dtype 重建的受控探针应复现 fast_cpu 的 _mm_out 参考路径，并显示 _mm 路由与 _mm_out 在 L=12/20 各 50 步的场与力史最大相对差 <=1e-6。",
+      "predicted_sign": "X145 完成声明过度：测试通过但参考覆盖为 0；受控数值差预期非负且接近 0，若存在失配则 fast_cpu 与参考的差可能为正或负，由绝对相对差裁决。",
+      "predicted_magnitude": "X145 reference call count=0；run_audit solver steps before failure=0；L=12/20 各 50 步 final-field 与 force max relative difference <=1e-6；>=12/12 预声明证据变异被 X187 严格门拒绝，canonical+4/4 合法控件接受。",
+      "distinguishing_experiment": "同时做三项：(1) AST/运行时计数 X145 测试与脚本实际调用路径；(2) 直接执行 X145 run_audit 捕获首个异常与已完成步数；(3) 独立单进程实现与生产一致的 _mm_out step，再仅把两个碰撞乘积切换到 gemm_step._mm，对同一初值/几何跑 L=12/20 各 50 步并逐值比较 final field 与完整 force history。",
+      "falsification_condition": "若 X145 测试实际调用 differentiable_step_gemm 或 _mm、或 run_audit 完成 50 步、或任一受控场/力史最大相对差 >1e-6，则对应预测被证伪；不得调整阈值。",
+      "planned_runs": [
+        "x145_pytest_baseline",
+        "x145_run_audit_failure_probe",
+        "x187_controlled_L12_50",
+        "x187_controlled_L20_50",
+        "x187_mutation_campaign"
+      ],
+      "created_at": "2026-12-30T12:21:56.070209+00:00",
+      "updates": [
+        {
+          "created_at": "2026-12-30T12:22:07.843962+00:00",
+          "update": "Corrected predicted step accounting before execution: X145 run_audit executes the fast_cpu arm for 50 steps before reference initialization fails; predicted completed reference steps=0 and total solver steps=50, not total=0."
+        },
+        {
+          "created_at": "2026-12-30T12:23:48.273208+00:00",
+          "update": "Observed before controlled runs: X145 pytest did not pass on current main (1 failed, 3 errors, 1 skipped) because fx_file rows do not start with FX, yielding empty force arrays. X145 run_audit completed its 50-step fast_cpu arm but then failed with FileNotFoundError for <temporary>/x145_fast_final.npy because run_suboff_fast returns dumps in the record rather than writing the requested paths. The later InletSpec(u_in=...) call is independently confirmed to raise TypeError. Original pass prediction and first-failure prediction are falsified; thresholds unchanged."
+        }
+      ]
+    }
+  },
+  "x145": {
+    "static": {
+      "target_commit": "5a3a4be9f4456ba16d9aa712f18ee4f28b615a94",
+      "target_tool_sha256": "b13e60ccb0df661875bb54532939356247b65c350927c0bc746a3ca555a9f4ae",
+      "target_test_sha256": "16f94efa4a04aee32c6a05f5c359234466b781ef4d37e5dadec0ef58428e12a6",
+      "test_call_sites": {
+        "run_suboff_fast": 1,
+        "differentiable_step_gemm": 0,
+        "_mm": 0,
+        "_mm_out": 0,
+        "np.load": 0
+      },
+      "script_call_sites": {
+        "run_suboff_fast": 1,
+        "differentiable_step_gemm": 1,
+        "_mm": 0,
+        "_mm_out": 0,
+        "np.load": 0
+      },
+      "test_reference_call_sites": 0,
+      "test_pass_timing_constant_true": true,
+      "test_fx_parser_startswith_FX_calls": 1,
+      "test_log_every_equals_steps": true,
+      "script_fx_ref_append_calls": 0,
+      "script_force_history_populated": false,
+      "script_force_history_reason": "fx_ref append call count is zero",
+      "script_uses_returned_dumps": false,
+      "script_dump_assumption": "np.load(cfg.dump_final) although run_suboff_fast returns dumps in its record"
+    },
+    "pytest": {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x145_test_fastpath_gemm.py",
+      "rc": 1,
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "errors": 3,
+        "skipped": 1
+      },
+      "wall_s": 33.32128280028701,
+      "output_tail": "eration maximum which has no identity\n\n/usr/lib64/python3.11/site-packages/numpy/_core/fromnumeric.py:83: ValueError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_check_mode():\n        \"\"\"Simulate --check: exit 1 if any defect found.\"\"\"\n        try:\n            L, Re, u_in, steps, eps, rho0 = 12.0, 1000.0, 0.06, 50, 0.5, 1.0\n            _, fx1, _ = _run_fast(L, Re, u_in, steps, eps, rho0)\n            _, fx2, _ = _run_fast(L, Re, u_in, steps, eps, rho0)\n            max_fx_diff = float(np.max(np.abs(np.array(fx1) - np.array(fx2))))\n            defects = []\n            if max_fx_diff > 1e-6:\n                defects.append(f\"force_diff={max_fx_diff:.2e}\")\n            if defects:\n                print(\"DEFECTS: \" + \", \".join(defects))\n                sys.exit(1)\n            else:\n                print(\"CHECK PASS\")\n                sys.exit(0)\n        except Exception as e:\n            print(f\"CHECK ERROR: {e}\")\n>           sys.exit(1)\nE           SystemExit: 1\n\ntools/suboff_accuracy/x145_test_fastpath_gemm.py:109: SystemExit\n----------------------------- Captured stdout call -----------------------------\nFX step=1 fx=5.193771e+00 fy=2.384186e-07 fz=0.000000e+00\nFX step=50 fx=3.138864e-01 fy=1.533270e-03 fz=1.533985e-03\nFX step=1 fx=5.193771e+00 fy=2.384186e-07 fz=0.000000e+00\nFX step=50 fx=3.138864e-01 fy=1.533270e-03 fz=1.533985e-03\nCHECK ERROR: zero-size array to reduction operation maximum which has no identity\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tools/suboff_accuracy/x145_test_fastpath_gemm.py::test_check_mode - Sy...\nERROR tools/suboff_accuracy/x145_test_fastpath_gemm.py::test_audit_structure\nERROR tools/suboff_accuracy/x145_test_fastpath_gemm.py::test_field_equivalence\nERROR tools/suboff_accuracy/x145_test_fastpath_gemm.py::test_speedup - ValueE...\n1 failed, 1 skipped, 1 warning, 3 errors in 32.63s\n"
+    },
+    "run_audit": {
+      "exception_type": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: '<temporary>/x145_fast_final.npy'",
+      "traceback_tail": "    module.run_audit()\n  File \"./tools/suboff_accuracy/x145_fastpath_gemm.py\", line 66, in run_audit\n    f_fast = np.load(cfg.dump_final)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib64/python3.11/site-packages/numpy/lib/_npyio_impl.py\", line 454, in load\n    fid = stack.enter_context(open(os.fspath(file), \"rb\"))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<temporary>/x145_fast_final.npy'\n",
+      "fast_steps_completed": 50,
+      "reference_steps_completed": 0,
+      "wall_s": 7.719814158976078,
+      "captured_tail": ""
+    },
+    "inlet_spec_probe": {
+      "exception_type": "TypeError",
+      "message": "InletSpec.__init__() got an unexpected keyword argument 'u_in'"
+    }
+  },
+  "controlled": [
+    {
+      "L": 12.0,
+      "Re": 1000.0,
+      "u_in": 0.06,
+      "eps": 0.5,
+      "rho0": 1.0,
+      "steps": 50,
+      "shape": [
+        25,
+        25,
+        72
+      ],
+      "tau": 0.50216,
+      "stream": "slice",
+      "init": "uniform",
+      "gemm_backend": "torch",
+      "fast_vs_mm_out": {
+        "field_max_rel": 0.0,
+        "field_max_abs": 0.0,
+        "force_max_rel": 0.0,
+        "force_max_abs": 0.0,
+        "weight_max_rel": 0.0
+      },
+      "mm_vs_mm_out": {
+        "field_max_rel": 0.0,
+        "field_max_abs": 0.0,
+        "force_max_rel": 0.0,
+        "force_max_abs": 0.0,
+        "weight_max_rel": 0.0
+      },
+      "fast_mm_out_calls_in_reference": 0,
+      "routed_mm_calls": 100,
+      "fast_wall_s": 4.928194232285023,
+      "reference_mm_out_wall_s": 0.9495625793933868,
+      "reference_mm_wall_s": 1.0009948275983334,
+      "fast_final_sha256": "a65b10f4615a1bf438541cfb95d3ede610e09f5cf04aef43836ab2f72cc93376",
+      "reference_final_sha256": "a65b10f4615a1bf438541cfb95d3ede610e09f5cf04aef43836ab2f72cc93376",
+      "routed_final_sha256": "a65b10f4615a1bf438541cfb95d3ede610e09f5cf04aef43836ab2f72cc93376",
+      "fast_force_sha256": "945c0b5d0a0dc5c56da117cdfb1734ba234561d07d562488800fd2965d9c5c74",
+      "reference_force_sha256": "945c0b5d0a0dc5c56da117cdfb1734ba234561d07d562488800fd2965d9c5c74",
+      "routed_force_sha256": "945c0b5d0a0dc5c56da117cdfb1734ba234561d07d562488800fd2965d9c5c74",
+      "fast_force_steps": 50,
+      "reference_force_steps": 50,
+      "routed_force_steps": 50,
+      "stationary": "not_assessed_micro_equivalence_probe",
+      "physical_C_T_claim": false
+    },
+    {
+      "L": 20.0,
+      "Re": 1000.0,
+      "u_in": 0.06,
+      "eps": 0.5,
+      "rho0": 1.0,
+      "steps": 50,
+      "shape": [
+        42,
+        42,
+        120
+      ],
+      "tau": 0.5036,
+      "stream": "slice",
+      "init": "uniform",
+      "gemm_backend": "torch",
+      "fast_vs_mm_out": {
+        "field_max_rel": 0.0,
+        "field_max_abs": 0.0,
+        "force_max_rel": 7.064254195601851e-08,
+        "force_max_abs": 7.275957614183426e-12,
+        "weight_max_rel": 0.0
+      },
+      "mm_vs_mm_out": {
+        "field_max_rel": 0.0,
+        "field_max_abs": 0.0,
+        "force_max_rel": 0.0,
+        "force_max_abs": 0.0,
+        "weight_max_rel": 0.0
+      },
+      "fast_mm_out_calls_in_reference": 0,
+      "routed_mm_calls": 100,
+      "fast_wall_s": 7.7850384674966335,
+      "reference_mm_out_wall_s": 3.5267358273267746,
+      "reference_mm_wall_s": 3.649233479052782,
+      "fast_final_sha256": "65069c943650afe9bff8b15d63feb00d61648115867f4d15ee7dc389992d411d",
+      "reference_final_sha256": "65069c943650afe9bff8b15d63feb00d61648115867f4d15ee7dc389992d411d",
+      "routed_final_sha256": "65069c943650afe9bff8b15d63feb00d61648115867f4d15ee7dc389992d411d",
+      "fast_force_sha256": "cf9d8a3231eda62ad560d89fe83d1c67eb7adcaaa1b6a77b22a637a2d702d254",
+      "reference_force_sha256": "a6849bfdd9dcffc403ec224bfcb13d33db38cbf4286712346dc591f195586219",
+      "routed_force_sha256": "a6849bfdd9dcffc403ec224bfcb13d33db38cbf4286712346dc591f195586219",
+      "fast_force_steps": 50,
+      "reference_force_steps": 50,
+      "routed_force_steps": 50,
+      "stationary": "not_assessed_micro_equivalence_probe",
+      "physical_C_T_claim": false
+    }
+  ],
+  "verdict": {
+    "x145_completion_claim_supported": false,
+    "physical_C_T_claim": false,
+    "engineering_acceptance_claim": false,
+    "prediction_status": "partially_falsified",
+    "notes": [
+      "X145 pytest pass prediction was falsified on current main.",
+      "X145 first-failure prediction was falsified: missing dump file occurs before reference initialization.",
+      "The controlled numerical-equivalence threshold was not changed."
+    ]
+  },
+  "mutation_campaign": {
+    "predeclared_count": 18,
+    "rejected": 18,
+    "accepted": 0,
+    "results": [
+      {
+        "id": "target_commit_rebind",
+        "accepted": false,
+        "reason": "target commit drift"
+      },
+      {
+        "id": "target_tool_hash_rebind",
+        "accepted": false,
+        "reason": "target tool hash drift"
+      },
+      {
+        "id": "prereg_hash_rebind",
+        "accepted": false,
+        "reason": "prereg hash drift"
+      },
+      {
+        "id": "pytest_rc_rebind",
+        "accepted": false,
+        "reason": "X145 pytest baseline drift"
+      },
+      {
+        "id": "reference_call_sites_rebind",
+        "accepted": false,
+        "reason": "X145 reference coverage changed"
+      },
+      {
+        "id": "timing_assertion_rebind",
+        "accepted": false,
+        "reason": "X145 timing assertion changed"
+      },
+      {
+        "id": "run_audit_exception_rebind",
+        "accepted": false,
+        "reason": "X145 run_audit first-failure identity drift"
+      },
+      {
+        "id": "l12_field_tolerance_breach",
+        "accepted": false,
+        "reason": "controlled case 0: fast_vs_mm_out.field_max_rel exceeds 1e-06"
+      },
+      {
+        "id": "l20_force_tolerance_breach",
+        "accepted": false,
+        "reason": "controlled case 1: fast_vs_mm_out.force_max_rel exceeds 1e-06"
+      },
+      {
+        "id": "routed_field_tolerance_breach",
+        "accepted": false,
+        "reason": "controlled case 0: mm_vs_mm_out.field_max_rel exceeds 1e-06"
+      },
+      {
+        "id": "final_field_hash_rebind",
+        "accepted": false,
+        "reason": "controlled case 0: fast_final_sha256 drift"
+      },
+      {
+        "id": "force_history_hash_rebind",
+        "accepted": false,
+        "reason": "controlled case 1: fast_force_sha256 drift"
+      },
+      {
+        "id": "physical_claim_injection",
+        "accepted": false,
+        "reason": "unsupported physical or engineering claim"
+      },
+      {
+        "id": "steps_bool_alias",
+        "accepted": false,
+        "reason": "controlled case 0: configuration drift"
+      },
+      {
+        "id": "duplicate_top_level_key",
+        "accepted": false,
+        "reason": "duplicate JSON key: schema"
+      },
+      {
+        "id": "nan_overwritten_duplicate",
+        "accepted": false,
+        "reason": "non-finite JSON constant: NaN"
+      },
+      {
+        "id": "infinity_overwritten_duplicate",
+        "accepted": false,
+        "reason": "non-finite JSON constant: Infinity"
+      },
+      {
+        "id": "huge_exponent_overwritten_duplicate",
+        "accepted": false,
+        "reason": "duplicate JSON key: schema"
+      }
+    ]
+  },
+  "legal_controls": {
+    "count": 4,
+    "accepted": 4,
+    "results": [
+      {
+        "id": "canonical",
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "id": "whitespace_only",
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "id": "key_order_only",
+        "accepted": true,
+        "reason": null
+      },
+      {
+        "id": "unicode_escape_only",
+        "accepted": true,
+        "reason": null
+      }
+    ]
+  }
+}

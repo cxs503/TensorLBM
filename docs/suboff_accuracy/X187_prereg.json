@@ -1,0 +1,28 @@
+{
+  "lane": "X187",
+  "kind": "audit",
+  "target": "X145 fast_cpu GEMM equivalence completion claim (commit 5a3a4be9f445)",
+  "hypothesis": "X145 的 pytest 通过不能证明 GEMM 等价性：测试只重复调用同一条 run_suboff_fast 路径，differentiable_step_gemm 与 gemm_step._mm 调用数均为 0，且 pass_timing 恒为 True；run_audit 会在参考路径初始化时因 InletSpec(u_in=...) 非法关键字在 0 求解步失败。按生产几何、边界、初值和 dtype 重建的受控探针应复现 fast_cpu 的 _mm_out 参考路径，并显示 _mm 路由与 _mm_out 在 L=12/20 各 50 步的场与力史最大相对差 <=1e-6。",
+  "predicted_sign": "X145 完成声明过度：测试通过但参考覆盖为 0；受控数值差预期非负且接近 0，若存在失配则 fast_cpu 与参考的差可能为正或负，由绝对相对差裁决。",
+  "predicted_magnitude": "X145 reference call count=0；run_audit solver steps before failure=0；L=12/20 各 50 步 final-field 与 force max relative difference <=1e-6；>=12/12 预声明证据变异被 X187 严格门拒绝，canonical+4/4 合法控件接受。",
+  "distinguishing_experiment": "同时做三项：(1) AST/运行时计数 X145 测试与脚本实际调用路径；(2) 直接执行 X145 run_audit 捕获首个异常与已完成步数；(3) 独立单进程实现与生产一致的 _mm_out step，再仅把两个碰撞乘积切换到 gemm_step._mm，对同一初值/几何跑 L=12/20 各 50 步并逐值比较 final field 与完整 force history。",
+  "falsification_condition": "若 X145 测试实际调用 differentiable_step_gemm 或 _mm、或 run_audit 完成 50 步、或任一受控场/力史最大相对差 >1e-6，则对应预测被证伪；不得调整阈值。",
+  "planned_runs": [
+    "x145_pytest_baseline",
+    "x145_run_audit_failure_probe",
+    "x187_controlled_L12_50",
+    "x187_controlled_L20_50",
+    "x187_mutation_campaign"
+  ],
+  "created_at": "2026-12-30T12:21:56.070209+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T12:22:07.843962+00:00",
+      "update": "Corrected predicted step accounting before execution: X145 run_audit executes the fast_cpu arm for 50 steps before reference initialization fails; predicted completed reference steps=0 and total solver steps=50, not total=0."
+    },
+    {
+      "created_at": "2026-12-30T12:23:48.273208+00:00",
+      "update": "Observed before controlled runs: X145 pytest did not pass on current main (1 failed, 3 errors, 1 skipped) because fx_file rows do not start with FX, yielding empty force arrays. X145 run_audit completed its 50-step fast_cpu arm but then failed with FileNotFoundError for <temporary>/x145_fast_final.npy because run_suboff_fast returns dumps in the record rather than writing the requested paths. The later InletSpec(u_in=...) call is independently confirmed to raise TypeError. Original pass prediction and first-failure prediction are falsified; thresholds unchanged."
+    }
+  ]
+}

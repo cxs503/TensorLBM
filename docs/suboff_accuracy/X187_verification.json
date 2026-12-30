@@ -1,0 +1,64 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x187.verification.v1",
+  "created_at": "2026-12-30T12:44:02.948291+00:00",
+  "commands": [
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:. python3 -m pytest -q tools/suboff_accuracy/x187_test_x145_gemm_audit.py",
+      "rc": 0,
+      "passed": 39,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1,
+      "warnings": 1,
+      "wall_s": 9.02,
+      "output_tail": ".......................................s                                 [100%]\n=============================== warnings summary ===============================\n<python-site>:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n39 passed, 1 skipped, 1 warning in 9.02s\n"
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:. python3 tools/suboff_accuracy/x187_x145_gemm_audit.py --check",
+      "rc": 0,
+      "result": {
+        "schema": "tensorlbm.suboff_accuracy.x187.x145_gemm_audit.v1",
+        "target_commit": "5a3a4be9f4456ba16d9aa712f18ee4f28b615a94",
+        "mutation_rejections": 18,
+        "legal_controls": 4,
+        "max_controlled_relative_error": 7.064254195601851e-08
+      }
+    },
+    {
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:. python3 tools/suboff_accuracy/x187_x145_gemm_audit.py --self-test",
+      "rc": 0,
+      "result": {
+        "mutation_rejections": 18,
+        "legal_controls": 4
+      }
+    },
+    {
+      "command": "git diff --check",
+      "rc": 0
+    }
+  ],
+  "x145_baseline": {
+    "rc": 1,
+    "counts": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 3,
+      "skipped": 1
+    },
+    "wall_s": 33.32128280028701
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x187_x145_gemm_audit.py": [],
+    "tools/suboff_accuracy/x187_test_x145_gemm_audit.py": [],
+    "docs/suboff_accuracy/X187_prereg.json": [],
+    "docs/suboff_accuracy/X187_x145_gemm_audit.json": [],
+    "docs/suboff_accuracy/X187_x145_gemm_audit.md": []
+  },
+  "all_site_gate_empty": true,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "max_controlled_relative_error": 7.064254195601851e-08,
+  "disposition": "pending_independent_review",
+  "rebased_onto": "6f0d078680e1ed48a36e43d2b95040d2cce70b72"
+}
